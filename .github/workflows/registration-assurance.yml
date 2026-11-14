@@ -78,3 +78,119 @@ jobs:
           python -m unittest discover -s tests/cross_module_qualification -p 'test_*.py' -v
       - name: Check contract JSON is valid
         run: python -m json.tool conductor/tracks/registration_assurance_20261113/registration-observation.schema.json > /dev/null
+
+  # Temporary PR334-only source preparation. Remove before final qualification.
+  # This creates one unreferenced blob, never a commit, ref, PR or release.
+  inventory_candidate:
+    name: Stage exact PR330 inventory blob (no ref update)
+    needs: synthetic
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.repository == 'edithatogo/careops' &&
+      github.event.pull_request.number == 334 &&
+      github.event.pull_request.head.repo.full_name == 'edithatogo/careops' &&
+      github.event.pull_request.head.ref == 'integration/pr330-qualification-inventory-20261114'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Set up exact Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: inventory_python
+        with:
+          python-version: '3.15.1'
+      - name: Prepare isolated workspace interpreter
+        env:
+          SELECTED_PYTHON: ${{ steps.inventory_python.outputs.python-path }}
+        run: |
+          test ! -e "$GITHUB_WORKSPACE/.venv-careops-ci"
+          test ! -L "$GITHUB_WORKSPACE/.venv-careops-ci"
+          "$SELECTED_PYTHON" -I -m venv "$GITHUB_WORKSPACE/.venv-careops-ci"
+      - name: Validate fixed preimage and three reviewed additions; store blob only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          "$GITHUB_WORKSPACE/.venv-careops-ci/bin/python" -I - <<'PYCODE'
+          import base64, hashlib, json, os, pathlib, platform, re, sys
+          from urllib.error import HTTPError
+          from urllib.request import Request, HTTPRedirectHandler, build_opener
+
+          expected_prefix = pathlib.Path(os.environ['GITHUB_WORKSPACE']) / '.venv-careops-ci'
+          if platform.python_version() != '3.15.1' or pathlib.Path(sys.prefix).resolve() != expected_prefix.resolve() or sys.prefix == sys.base_prefix:
+              raise SystemExit('Required isolated Python 3.15.1 unavailable.')
+          head = os.environ['SOURCE_HEAD']
+          if not re.fullmatch('[0-9a-f]{40}', head):
+              raise SystemExit('Invalid source identity.')
+          preimage = 'cbd67af8cd20e4f06c04b5b84e3574782ad4b2ae'
+          reviewed = {
+              'tests/cross_module_qualification/README.md': 'c33cdb52293cf08746624702b6f73998a1159536',
+              'tests/cross_module_qualification/fixtures/synthetic-cases.json': 'b1f0cc08a245dd9b5d1d4fd09f36c67bd45e6fd6',
+              'tests/cross_module_qualification/test_negative_qualification.py': 'dd816ee871c6189e90bfdc9f9ad1eae239e4b5d2',
+          }
+          base = 'https://api.github.com/repos/edithatogo/careops/git/'
+          tree_url = base + 'trees/' + head + '?recursive=1'
+          old_url = base + 'blobs/' + preimage
+          write_url = base + 'blobs'
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  raise RuntimeError('Redirect refused.')
+          opener = build_opener(NoRedirect())
+          def api(url, payload=None):
+              if (payload is None and url not in (tree_url, old_url)) or (payload is not None and url != write_url):
+                  raise SystemExit('API operation outside fixed source-blob scope.')
+              headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'careops-pr330-inventory'}
+              data = None
+              if payload is not None:
+                  headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
+                  headers['Content-Type'] = 'application/json'
+                  data = json.dumps(payload).encode('utf-8')
+              request = Request(url, data=data, headers=headers, method='POST' if data is not None else 'GET')
+              try:
+                  with opener.open(request, timeout=30) as response:
+                      raw = response.read(8 * 1024 * 1024 + 1)
+              except HTTPError as exc:
+                  raise SystemExit('Source-blob API refused operation, status ' + str(exc.code)) from None
+              if len(raw) > 8 * 1024 * 1024:
+                  raise SystemExit('Oversized source response.')
+              return json.loads(raw)
+          tree = api(tree_url)
+          if tree.get('truncated'):
+              raise SystemExit('Incomplete source tree.')
+          entries = {item['path']: item for item in tree['tree'] if item['type'] != 'tree'}
+          if entries['PUBLIC_SOURCE_FILES.json']['sha'] != preimage:
+              raise SystemExit('Inventory preimage changed.')
+          for path, blob in reviewed.items():
+              if entries.get(path, {}).get('sha') != blob or entries[path]['mode'] != '100644':
+                  raise SystemExit('Reviewed test blob changed: ' + path)
+          encoded = api(old_url)
+          if encoded.get('encoding') != 'base64':
+              raise SystemExit('Unexpected blob encoding.')
+          raw = base64.b64decode(''.join(encoded['content'].split()), validate=True)
+          def git_blob(data):
+              return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data, usedforsecurity=False).hexdigest()
+          if git_blob(raw) != preimage:
+              raise SystemExit('Inventory preimage digest mismatch.')
+          manifest = json.loads(raw)
+          original = json.dumps(manifest, indent=2) + '\n'
+          if original.encode() != raw:
+              raise SystemExit('Unexpected inventory serialization; refuse broad rewrite.')
+          before = manifest['files']
+          if before != sorted(set(before)):
+              raise SystemExit('Existing inventory is not unique and sorted.')
+          if set(entries) - set(before) != set(reviewed) or set(before) - set(entries):
+              raise SystemExit('Inventory delta is not exactly the three reviewed paths.')
+          actual_links = {path: item['sha'] for path, item in entries.items() if item['mode'] == '160000'}
+          if manifest['gitlinks'] != actual_links:
+              raise SystemExit('Gitlink inventory drift.')
+          manifest['files'] = sorted(before + list(reviewed))
+          if len(manifest['files']) != len(before) + 3 or set(manifest['files']) != set(entries):
+              raise SystemExit('Candidate inventory mismatch.')
+          candidate = (json.dumps(manifest, indent=2) + '\n').encode()
+          expected_blob = git_blob(candidate)
+          result = api(write_url, {'content': base64.b64encode(candidate).decode('ascii'), 'encoding': 'base64'})
+          if result.get('sha') != expected_blob:
+              raise SystemExit('Stored inventory blob identity mismatch.')
+          print(json.dumps({'source_head': head, 'preimage_blob': preimage, 'inventory_blob': expected_blob, 'sha256': hashlib.sha256(candidate).hexdigest(), 'added': sorted(reviewed), 'path_count': len(manifest['files']), 'refs_updated': False}, sort_keys=True))
+          PYCODE
