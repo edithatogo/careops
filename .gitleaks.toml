@@ -31,7 +31,7 @@ regexes = ['''^\s*"(?:key|meetingKey|decisionKey|targetRecordKey)": "(?:decision
 # PR334 source review, 2026-11-15: only the five historical Process test findings.
 # Both full test blobs and their local HMAC consumers were inspected. The values
 # below are deliberately fictional test inputs, not endpoint authentication;
-# the short input tests rejection and OTHER_TEST_KEY is a Python symbol.
+# SECRET and OTHER_TEST_KEY at the call sites are Python variable references.
 # All conditions are required: exact commit, rule, path and complete source line.
 # No whole commit/path/rule is exempt. New commits and staged/non-Git inputs do
 # not satisfy these commit conditions, even when their bytes are identical.
@@ -50,7 +50,7 @@ regexTarget = "line"
 regexes = [
   '''^\s*SECRET = "synthetic-test-secret-with-at-least-32-bytes"\s*$''',
   '''^\s*raw, pseudonym_secret="another synthetic secret of 32 bytes", observed_at=OBSERVED_AT\s*$''',
-  '''^\s*parse_eml_observation\(raw, pseudonym_secret="short", observed_at=OBSERVED_AT\)\s*$''',
+  '''^\s*"From: somebody", pseudonym_secret=SECRET, observed_at=OBSERVED_AT\s*$''',
 ]
 
 # Reviewed test blob a89f46bf7aa16ac472bb777f500b287ea4e2be6d; lines 17, 70.
