@@ -42,6 +42,17 @@ conductor/tracks/*
 !conductor/tracks/portfolio_maximal_governance_20260711/
 !conductor/tracks/fix-flow-corruption/
 !conductor/tracks/fix-flow-corruption/**
+
+# Reviewed recovery planning files only; other material in this track stays ignored.
+!conductor/tracks/recovered_source_integration_20261115/
+conductor/tracks/recovered_source_integration_20261115/*
+!conductor/tracks/recovered_source_integration_20261115/index.md
+!conductor/tracks/recovered_source_integration_20261115/spec.md
+!conductor/tracks/recovered_source_integration_20261115/plan.md
+!conductor/tracks/recovered_source_integration_20261115/evidence.md
+!conductor/tracks/recovered_source_integration_20261115/metadata.json
+!conductor/tracks/recovered_source_integration_20261115/source-manifest.json
+!conductor/tracks/recovered_source_integration_20261115/source-dispositions.json
 conductor/*.md
 !conductor/index.md
 !conductor/product.md

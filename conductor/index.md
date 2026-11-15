@@ -11,6 +11,8 @@
 
 - [Modular suite delivery and next useful improvements](suite-delivery.md)
 
+- [Recovered source integration plan and provenance — 15 November 2026](tracks/recovered_source_integration_20261115/index.md)
+
 - [Suite CI/CD implementation](tracks/suite_ci_delivery_20261018/index.md)
 
 - [Clinical Hub migration and work continuity](tracks/suite_clinical_hub_migration_20261018/index.md)

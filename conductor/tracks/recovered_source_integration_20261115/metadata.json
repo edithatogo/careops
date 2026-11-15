@@ -1,0 +1,32 @@
+{
+  "track_id": "recovered_source_integration_20261115",
+  "title": "Recovered CareOps source integration and provenance",
+  "type": "planning",
+  "status": "in_progress",
+  "created": "2026-11-15",
+  "updated": "2026-11-15",
+  "owner": "Existing suite coordinator; existing module owners retain implementation authority",
+  "role": "supporting-recovery-plan",
+  "repository": "edithatogo/careops",
+  "baseline_commit": "11f5b224fdd0263cc9ec7f27441231eb72674a24",
+  "baseline_tree": "88943cf0cc0a4db6f74f28b341d456ed8e2cb6a1",
+  "planning_prepared": true,
+  "source_integration_complete": false,
+  "native_qualification_complete": false,
+  "operational_acceptance_complete": false,
+  "runtime_imports_in_planning_change": false,
+  "recovered_history_publication_permitted": false,
+  "source_comparison_runtime": "3.15.1",
+  "supporting_existing_prs": [304, 305, 313, 334],
+  "source_manifest": "source-manifest.json",
+  "source_dispositions": "source-dispositions.json",
+  "phases": [
+    {"id": "P0", "status": "in_progress", "scope": "Plan, evidence and publication registration"},
+    {"id": "P1", "status": "pending", "scope": "Latest source reconstruction and admission decisions"},
+    {"id": "P2", "status": "pending", "scope": "Existing standard-core and catalogue owners"},
+    {"id": "P3", "status": "pending", "scope": "Bounded module source slices"},
+    {"id": "P4", "status": "pending", "scope": "Medical Job Planning and fatigue qualification"},
+    {"id": "P5", "status": "pending", "scope": "Optional adapters, verticals and developer tooling"},
+    {"id": "P6", "status": "pending", "scope": "Per-slice shared records and integration closeout"}
+  ]
+}

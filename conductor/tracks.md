@@ -24,6 +24,10 @@
 
 # Portfolio tracks
 
+## Recovered source integration — 15 November 2026
+
+- [~] [Supporting recovery plan, source dispositions and owner handoffs](tracks/recovered_source_integration_20261115/index.md) — planning prepared; source admission and implementation pending. Supports the existing suite coordinator and module owners. No runtime import or native qualification is claimed.
+
 ## Optional local-model qualification (proposed, 8 November 2026)
 
 - [ ] [Local-model optional adapters and clinical-governance gates](tracks/local-model-optional-adapters_20261108/index.md) — source contract only; no tenant activation, confidential processing or delegated authority. Reuse N06/N09 and preserve module native owners.
