@@ -240,11 +240,21 @@ fresh source reconstruction. Independent synthetic verifier tests run with:
 ```
 
 Fresh local execution verified all **20 instances**, the complete **191-path**
-comparison and all **11 owner heads**. **43 focused tests passed, zero skipped**.
+comparison and all **11 owner heads**. **47 focused tests passed, zero skipped**.
 An independent review exposed ten evidence-tampering cases in the initial
 implementation; the corrected verifier rejects all ten while the authentic
 record still passes. The checks bind packet membership/admission, destination
 paths, rights identities, screening summaries and actual owner/mode counts.
+
+The [first PR338 hosted receipt](https://github.com/edithatogo/careops/pull/338#issuecomment-6903985663)
+preserves three new source-security findings in the initial verifier/test code,
+separately from the inherited Process history findings. The follow-up uses
+Git's native object-ID calculation for fictional fixtures, a fixed Git executable
+with an explicit read-operation set in the verifier, and an enforced temporary
+repository boundary for fixture mutations. Git protocol identities retain their
+original format; independent content evidence continues to use SHA-256. Added
+negative tests reject write/network operations and outside-fixture mutation.
+No scanner suppression, shared review-policy or gate change is included.
 
 The verifier checks identities and record consistency. It does not re-execute
 the separately evidenced bundle reconstruction, ZIP-parity or privacy-screening

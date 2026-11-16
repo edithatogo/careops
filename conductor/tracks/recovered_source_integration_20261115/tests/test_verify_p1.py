@@ -9,7 +9,6 @@ import hashlib
 import importlib.util
 import json
 import os
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -32,10 +31,30 @@ def sha256(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
+def fixture_git_environment() -> dict[str, str]:
+    return {
+        **{key: value for key, value in os.environ.items() if not key.startswith("GIT_")},
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_TERMINAL_PROMPT": "0",
+        "GIT_AUTHOR_NAME": "Synthetic fixture",
+        "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
+        "GIT_COMMITTER_NAME": "Synthetic fixture",
+        "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
+    }
+
+
 def blob_id(content: bytes) -> str:
-    """Construct Git's blob identity from fixture bytes, without the verifier."""
-    header = b"blob " + str(len(content)).encode("ascii") + b"\0"
-    return hashlib.sha1(header + content, usedforsecurity=False).hexdigest()
+    """Use read-only native Git plumbing independently of the verifier."""
+    result = subprocess.run(
+        ["git", "hash-object", "--stdin"],
+        input=content,
+        cwd=tempfile.gettempdir(),
+        env=fixture_git_environment(),
+        capture_output=True,
+        check=True,
+    )
+    return result.stdout.decode("ascii").strip()
 
 
 def manifest_digest(manifest: dict) -> str:
@@ -384,21 +403,13 @@ class GitIdentityTests(EvidenceAssertions):
     """Small independent histories expose evidence that JSON shape cannot prove."""
 
     def git(self, repo: Path, *args: str) -> str:
-        executable = shutil.which("git")
-        self.assertIsNotNone(executable, "Git is required for these object-identity tests")
-        environment = {
-            **{key: value for key, value in os.environ.items() if not key.startswith("GIT_")},
-            "GIT_CONFIG_NOSYSTEM": "1",
-            "GIT_CONFIG_GLOBAL": os.devnull,
-            "GIT_TERMINAL_PROMPT": "0",
-            "GIT_AUTHOR_NAME": "Synthetic fixture",
-            "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
-            "GIT_COMMITTER_NAME": "Synthetic fixture",
-            "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
-        }
-        result = subprocess.run(  # noqa: S603 -- isolated synthetic repos, fixed arguments, no shell
-            [executable, "-C", str(repo), "-c", "core.hooksPath=" + os.devnull, *args],
-            env=environment,
+        owned_root = Path(self.temporary.name).resolve()
+        resolved_repo = repo.resolve()
+        if not resolved_repo.is_relative_to(owned_root):
+            raise ValueError("fixture-repository-outside-temporary-directory")
+        result = subprocess.run(
+            ["git", "-C", str(resolved_repo), "-c", "core.hooksPath=" + os.devnull, *args],
+            env=fixture_git_environment(),
             capture_output=True,
             check=True,
         )
@@ -523,6 +534,52 @@ class GitIdentityTests(EvidenceAssertions):
     def test_independent_source_main_and_owner_histories_match_the_record(self) -> None:
         self.validate_document()
         self.validate_git()
+
+    def test_verifier_refuses_an_empty_git_operation(self) -> None:
+        before = self.git(self.public, "show-ref")
+        self.assert_rejected("git-read-operation", verify.git, self.public)
+        self.assertEqual(self.git(self.public, "show-ref"), before)
+
+    def test_verifier_refuses_git_writes_without_changing_refs_or_config(self) -> None:
+        refs_before = self.git(self.public, "show-ref")
+        config = self.public / ".git" / "config"
+        config_before = config.read_bytes()
+        operations = [
+            ("update-ref", "refs/heads/unexpected", self.record["public_main"]["commit"]),
+            ("config", "--local", "fixture.forbidden", "true"),
+        ]
+        for operation in operations:
+            with self.subTest(operation=operation[0]):
+                self.assert_rejected("git-read-operation", verify.git, self.public, *operation)
+                self.assertEqual(self.git(self.public, "show-ref"), refs_before)
+                self.assertEqual(config.read_bytes(), config_before)
+
+    def test_verifier_refuses_transport_operations_without_side_effects(self) -> None:
+        public_refs = self.git(self.public, "show-ref")
+        archive_refs = self.git(self.archive, "show-ref")
+        clone_path = Path(self.temporary.name) / "unexpected-clone"
+        operations = [
+            ("fetch", str(self.archive), "HEAD"),
+            ("push", str(self.archive), "HEAD:refs/heads/unexpected"),
+            ("clone", str(self.archive), str(clone_path)),
+        ]
+        for operation in operations:
+            with self.subTest(operation=operation[0]):
+                self.assert_rejected("git-read-operation", verify.git, self.public, *operation)
+                self.assertEqual(self.git(self.public, "show-ref"), public_refs)
+                self.assertEqual(self.git(self.archive, "show-ref"), archive_refs)
+                self.assertFalse((self.public / ".git" / "FETCH_HEAD").exists())
+                self.assertFalse(clone_path.exists())
+
+    def test_fixture_helper_refuses_a_repository_outside_its_temporary_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as outside_name:
+            outside = Path(outside_name)
+            sentinel = outside / "untouched.txt"
+            sentinel.write_bytes(b"Fictional external sentinel.\n")
+            with self.assertRaisesRegex(ValueError, "fixture-repository-outside-temporary-directory"):
+                self.git(outside, "init", "--quiet")
+            self.assertEqual(list(outside.iterdir()), [sentinel])
+            self.assertEqual(sentinel.read_bytes(), b"Fictional external sentinel.\n")
 
     def test_omitted_root_existing_exception_is_rejected_after_counts_are_adjusted(self) -> None:
         self.record["paths"].pop(0)

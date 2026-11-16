@@ -264,10 +264,11 @@ def verify_artifacts(manifest: Record, roots: list[Path]) -> int:
 
 
 def git(repo: Path, *args: str) -> bytes:
-    """Read immutable local Git objects using argument arrays, never a shell."""
+    """Read local Git objects through a fixed executable and read-operation set."""
     require(GIT is not None, "git-unavailable")
+    require(bool(args) and args[0] in {"cat-file", "diff", "ls-tree", "rev-list", "rev-parse"}, "git-read-operation")
     result = subprocess.run(  # noqa: S603 -- fixed Git reads, no shell
-        [cast(str, GIT), "-C", str(repo), *args], capture_output=True, check=False
+        ["git", "-C", str(repo), *args], capture_output=True, shell=False, check=False
     )
     require(result.returncode == 0, "git-read-failed")
     return result.stdout
