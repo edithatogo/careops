@@ -1,10 +1,47 @@
 # Audit evidence and remaining gaps
 
-This is a sanitized source audit record dated 15 November 2026. It contains
+This is a sanitized source audit record updated 16 November 2026. It contains
 artifact identities, source paths and review findings. Raw artifacts, operational
 evidence and private recovery history remain outside this repository.
 
-## Fresh comparison baseline
+## Fresh P1 evidence — 16 November 2026
+
+The [P1 handoff](p1-handoff.md) and [machine record](p1-reconciliation.json)
+supersede the earlier local-availability and later-release hash gaps. They retain
+the P0 comparisons below as dated evidence. Receiving main remains
+`11f5b224fdd0263cc9ec7f27441231eb72674a24`; PR337's P0 head remains unchanged.
+
+All 20 supplied instances were verified from actual bytes. Both independent
+bundle routes reconstruct source commit
+`b356e39f1b7e290d938b6b7c5c2ccb80010d4048`, tree
+`51cd16ba6a579de7522ccd5e9c578c0b515e3075`; both pass strict object checks.
+The annotated tag is separately recorded. Three release ZIPs pass CRC/path
+parity with exactly 28 CRLF-only differences each. The previously missing
+three ZIP SHA-256 values are now in [the manifest](source-manifest.json).
+
+The latest 4,157 regular files comprise 3,966 main matches, 30 divergences and
+161 absent paths. All 191 exceptions, including 73 changes across 24 post-root
+commits, have per-path decisions against 11 exact owner heads. None of those
+73 source blobs occurs in an inspected owner tree. All 20 P0 tooling paths
+absent from main already match PR314; no competing restoration is assigned.
+
+The record preserves 21 exact licence/notice/provenance contexts and ten static
+findings/qualification boundaries. Content screening of all 191 exceptions
+with the pinned main checker and no approvals returned zero pattern findings.
+Rights/privacy admission and receiving-owner acceptance remain held. No archived
+application code/tests were executed; 170 inspected test functions are not
+170 passes. Current source and the 3,972 differing shared-path modes are retained.
+
+The new [verifier](tools/verify_p1.py) executed against all 20 instances and
+actual private-source/public-main/owner Git objects successfully. Its focused
+[independent synthetic tests](tests/test_verify_p1.py) and exact-candidate
+review/publication results are recorded in the P1 PR. Full-history security
+failures in PR337 were inspected from actual job logs and handed to the sole
+shared integrator in [PR334](https://github.com/edithatogo/careops/pull/334#issuecomment-6903394546).
+The [handoff](p1-handoff.md) records finding identities, attribution limits and
+separate PR334 controls. Those passes do not transfer to this candidate.
+
+## Retained P0 comparison baseline — 15 November 2026
 
 | Property | Observed value |
 | --- | --- |
@@ -81,16 +118,18 @@ and original-source rights decisions.
 | --- | --- |
 | Original pre-snapshot development history | Preserve as an acknowledged historical gap; do not fabricate commits or import private history. |
 | External gitlink objects absent from the ZIPs/bundles | Resolve required public pinned source through its current owner; preserve independent repositories and terms. |
-| Later release bytes not freshly compared here; three ZIP SHA-256 values not retained | REC-010–012 rehydrate, hash and compare before dependent source imports. |
+| P0 later-release availability/hash gap | Resolved by fresh P1 recovery, hashing, two-route reconstruction and owner comparison. Preserve the earlier attribution above. |
 | Five expansion modules reportedly absent from authoritative `portfolio/repos.json` despite catalogue entries | Verify against the reconstructed latest source; reconcile accepted registrations atomically in REC-060. |
 | Catalogue README/planned status versus existing source; inconsistent 145/153/152 test and 31/35 metric counts in prior artifacts | Derive status and counts from accepted source plus fresh test evidence; preserve historical receipts without using them as current truth. |
-| Fatigue activation accepts missing status and synthetic labels do not establish provenance in prior inspected source | REC-042–043 confirm, repair and demonstrate negative refusal before admitting that source. |
+| Fatigue activation/provenance and additional contract defects | Fresh P1 static inspection confirms the defects. Receiving policy/data authority must accept a synthetic candidate and demonstrate negative refusal before admission. |
 | Optional Trove/Graph and operational vertical acquisition deferred | REC-050–052 preserve explicit optional scope; source contracts do not imply collectors or native enforcement. |
 | Medical Job Planning capability/rights/native gaps | Existing track and MJP-005 govern; no automatic legacy-directory rename or full archive admission. |
 
 ## Inspected active owner references
 
-These are the inspected heads, not approvals or promises about future status.
+These are the P0 inspected heads, not approvals or promises about future status.
+The P1 machine record extends comparison to 11 pinned heads and the handoff
+records actual PR337/PR334 job-log inspection.
 
 | PR | Inspected head | Scope retained |
 | --- | --- | --- |

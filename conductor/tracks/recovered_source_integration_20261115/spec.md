@@ -7,8 +7,9 @@ workforce releases and lock patch while retaining maintained public history,
 current module authority and independent module operation.
 
 The deliverable is an ordered source-integration programme with explicit
-provenance and per-path dispositions. This first change publishes the programme;
-subsequent source changes are separate owner-reviewed increments.
+provenance and per-path dispositions. P0 publishes the programme; bounded P1
+implements reproducible evidence validation and fresh source reconciliation.
+Application source changes are separate owner-reviewed increments.
 
 ## Requirements
 
@@ -52,18 +53,23 @@ subsequent source changes are separate owner-reviewed increments.
 | Catalogue schema, seed register, validator and maintenance definition | `modules/careops-catalogue/`, subject to the existing catalogue design | Catalogue track and #305; standard core/source migration #304. CKAN remains the conceptual design basis; native SharePoint remains the intended baseline. |
 | Metric dictionary and consumer bindings | Candidate `modules/careops-metrics/` source, after contract/owner review | Existing metric consumers and suite coordinator; avoid a second authoritative metric registry. |
 | Incident safety signals, committee pack and scorecard manifests | Existing `modules/careops-incidents/` | Incidents composition/native owners and Metrics consumer contract. |
-| Practitioner lifecycle/register contracts | Reconcile with `modules/careops-registration-assurance/` and Decisions authority first | Registration track, #326/#330 and Decisions owners; decide consolidation versus a distinct justified scope before choosing a new path. |
-| Trainee progression source from later bundles | Owner-selected module/contract after P1 reconstruction | Training/credentialing and Decisions owners; later bytes have not been freshly compared in this pass. |
+| Practitioner COI/outside-work declarations | Owner-selected declaration/governance scope; destination unselected | Confirm Decisions/governance and workforce-policy receiving authority. #326 is identity/credentialing consultation only. Fresh inspection found prefix-based actor authorization requiring exact-role qualification. |
+| Trainee progression source from later bundles | Owner-selected module/contract; destination unselected | Seven latest paths are freshly reconciled. Training/progression authority and receiving owner remain unconfirmed. |
 | Worked-hours interface and data-owner policy template | Existing `modules/careops-workforce/contracts/` | Workforce BI owner; feed/model ownership remains intact. A template does not establish an approved policy. |
 | Legacy workforce application | Capability-level reconciliation in `modules/careops-medical-job-planning/` | Existing Medical Job Planning track, rights decision MJP-005 and #314/#330. Workforce BI remains a separate consumer. |
 | Fatigue logic from later bundles | Owner-selected source contract after negative qualification | Medical Job Planning/Workforce authority owners; no industrial-policy or native assurance implied. |
 | Decisions semantic-model generator and source tests | Existing Decisions reporting source and track | Decisions reporting/authority owners; reconcile #332 and Finance reporting #333 where contracts overlap. |
-| Equipment/assets and consumer engagement vertical contracts | Existing RIMS/portfolio vertical work or justified owned contract | Existing RIMS medallion and full-data-utilisation tracks; acquisition remains a separately planned capability. |
+| Equipment/assets and consumer engagement vertical contracts | Existing RIMS/portfolio vertical work or justified owned contract | Confirm receiving authority; #319's bibliometrics scope does not establish acquisition ownership. Acquisition remains a separately planned capability. |
 | Optional Trove/Graph adapters and gate-status reporting | Existing N09/RIMS and engineering contracts | Native adapter owner and #313; reporting state is not enforcement. |
-| Developer skill files and bootstrap helper | Separately reviewed development tooling only | Rights, supported tools and repository instruction owners; no runtime module activation. |
+| Developer skill files and bootstrap helper | Existing PR314 tooling paths after separate review | Twenty P0 paths match that branch exactly. Verify upstream licence/parity and bootstrap side effects; no installation or runtime activation. |
 
 These destinations are proposals until each owner resolves semantic overlap and
 admission. Prefix or filename resemblance is not evidence of a successful rename.
+
+The exact [P1 packets and holds](p1-handoff.md) refine these proposals. Existing
+PR304/305/313 and module lanes remain authoritative. Coordinator
+`6af804a0-2e6c-83ec-b207-9e72c38da276` / PR334 is the sole shared integrator;
+adjacent scope is not receiving-owner acceptance.
 
 ## Explicit exclusions from P0
 
@@ -71,6 +77,11 @@ The planning change does not import module code, alter `.careops/module.json`,
 change portfolio registrations, replace existing track statuses, repair other
 PRs, modify CI/security policy or initialize external gitlinks. It publishes only
 the supporting track, navigation and exact inventory/ignore admissions.
+
+P1 adds only sanitized reconciliation metadata, an artifact/Git evidence verifier,
+synthetic verifier tests and this track's updated evidence/handoff. It preserves
+PR337's published P0 head. It does not import recovered application source,
+private histories or operational evidence, or duplicate PR334's shared fixes.
 
 Subsequent source integration does not by itself authorize tenant configuration,
 deployment bindings, purchase, consent, notification sending, AHPRA access,

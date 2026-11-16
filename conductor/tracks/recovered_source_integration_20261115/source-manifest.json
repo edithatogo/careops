@@ -1,17 +1,18 @@
 {
   "schema_version": 1,
   "purpose": "Sanitized identities of the supplied recovery artifacts; not an import approval",
-  "audit_date": "2026-11-15",
+  "audit_date": "2026-11-16",
   "received_file_instances": 20,
   "distinct_artifacts": 16,
   "intake_complete_for_supplied_set": true,
   "original_development_history_complete": false,
-  "all_later_release_bytes_freshly_recompared": false,
+  "all_later_release_bytes_freshly_recompared": true,
   "raw_artifacts_published": false,
   "evidence_classes": {
     "fresh_source_comparison": "Archive identity and contents compared with pinned public main using repository-local Python 3.15.1; see source-dispositions.json",
     "recovered_input_audit": "Identity/content findings retained from the recovered-input audit; no fresh application runtime qualification",
-    "prior_complete_history_audit": "Earlier bundle reconstruction and release ZIP checks; latest bytes must be rehydrated before dependent imports"
+    "prior_complete_history_audit": "Earlier bundle reconstruction and release ZIP checks; latest bytes must be rehydrated before dependent imports",
+    "fresh_reconstruction_20261116": "Fresh artifact hashes, two isolated bundle routes with strict Git checks, tag peeling and release ZIP parity under repository-local Python 3.15.1; no archived application execution or source admission"
   },
   "artifacts": [
     {
@@ -21,7 +22,7 @@
       "sha256": "dc05e6f8844b988d2da2b231cfeca5b3f4766ad984dbdd354c67894def910022",
       "instances": 1,
       "kind": "git_bundle",
-      "evidence_class": "prior_complete_history_audit"
+      "evidence_class": "fresh_reconstruction_20261116"
     },
     {
       "id": "full_history_v070",
@@ -30,7 +31,7 @@
       "sha256": "18f6eb55e0bb2c404d3ff7538ee1d2b3eb371cd4b32d97f597953ca45da53299",
       "instances": 1,
       "kind": "git_bundle",
-      "evidence_class": "prior_complete_history_audit"
+      "evidence_class": "fresh_reconstruction_20261116"
     },
     {
       "id": "incremental_v060",
@@ -39,7 +40,7 @@
       "sha256": "559cc1546a236f1e37ee25618cdd90a1810670323972ea3247a78ec6ee40bec0",
       "instances": 1,
       "kind": "git_bundle",
-      "evidence_class": "prior_complete_history_audit"
+      "evidence_class": "fresh_reconstruction_20261116"
     },
     {
       "id": "incremental_v070",
@@ -48,7 +49,7 @@
       "sha256": "30c5c1e2cc6d65050f45cf8d6a259da22ad72507cdb6023ffac51dc25e01f695",
       "instances": 1,
       "kind": "git_bundle",
-      "evidence_class": "prior_complete_history_audit"
+      "evidence_class": "fresh_reconstruction_20261116"
     },
     {
       "id": "incremental_v071",
@@ -57,40 +58,40 @@
       "sha256": "c3f2a11b6a1f3e05d4aee8535e37576728c543ae2cdfed0b6cc3ee1b2ef4c8f9",
       "instances": 1,
       "kind": "git_bundle",
-      "evidence_class": "prior_complete_history_audit"
+      "evidence_class": "fresh_reconstruction_20261116"
     },
     {
       "id": "release_v060",
       "filename": "careops-v0.6.0.zip",
       "size_bytes": 9867624,
-      "sha256": null,
-      "sha256_gap": "Not retained in the earlier audit summary; compute during REC-010",
+      "sha256": "5af4cf28b58976532fdd280cfbc97be505565fd7e841b742bb8234df2e23a585",
       "regular_files": 4152,
       "instances": 1,
       "kind": "source_zip",
-      "evidence_class": "prior_complete_history_audit"
+      "evidence_class": "fresh_reconstruction_20261116",
+      "previously_unrecorded_sha256_resolved": "2026-11-16"
     },
     {
       "id": "release_v070",
       "filename": "careops-v0.7.0.zip",
       "size_bytes": 9877267,
-      "sha256": null,
-      "sha256_gap": "Not retained in the earlier audit summary; compute during REC-010",
+      "sha256": "4356675c36f505079851a706f596155c10dd55414ca705116d7ae2ed6e537b4b",
       "regular_files": 4157,
       "instances": 1,
       "kind": "source_zip",
-      "evidence_class": "prior_complete_history_audit"
+      "evidence_class": "fresh_reconstruction_20261116",
+      "previously_unrecorded_sha256_resolved": "2026-11-16"
     },
     {
       "id": "release_v071",
       "filename": "careops-v0.7.1.zip",
       "size_bytes": 9879428,
-      "sha256": null,
-      "sha256_gap": "Not retained in the earlier audit summary; compute during REC-010",
+      "sha256": "3768e7845f3fbfd749e5e66fd70f79742c3b0c84741708b66e5e9792ba564dd6",
       "regular_files": 4157,
       "instances": 1,
       "kind": "source_zip",
-      "evidence_class": "prior_complete_history_audit"
+      "evidence_class": "fresh_reconstruction_20261116",
+      "previously_unrecorded_sha256_resolved": "2026-11-16"
     },
     {
       "id": "updated_earlier",
@@ -140,7 +141,9 @@
     {
       "id": "workforce_app_v043",
       "filename": "careops-workforce-app_v0.4.3(1).zip",
-      "aliases": ["careops-workforce-app_v0.4.3 (1)(1).zip"],
+      "aliases": [
+        "careops-workforce-app_v0.4.3 (1)(1).zip"
+      ],
       "size_bytes": 151778,
       "sha256": "3b9664e84e559eb5bf3f3a27d4cc3480f7eaab605295b6e5637a31bdd1d45868",
       "regular_files": 81,
@@ -166,8 +169,8 @@
       "instances": 1,
       "kind": "git_bundle",
       "prerequisite_commit": "6b819d90891ad368415942ed0987c8dcb54c9383",
-      "evidence_class": "recovered_input_audit",
-      "connectivity_limit": "Standalone pack/object inspection does not replace full prerequisite reconstruction"
+      "evidence_class": "fresh_reconstruction_20261116",
+      "connectivity_limit": "Prerequisite verification now passed in the separately reconstructed complete private object store; no recovered history is published"
     },
     {
       "id": "v050",
@@ -181,7 +184,7 @@
     }
   ],
   "recovered_history": {
-    "evidence_class": "prior_complete_history_audit",
+    "evidence_class": "fresh_reconstruction_20261116",
     "topology": "25 commits, one independent parentless snapshot root, linear chain",
     "post_root_commits": 24,
     "reported_root_to_tip_changed_paths": 73,
@@ -221,13 +224,15 @@
         "annotated_tag_object": "a959a2cdbd2d4236221119e3698c984f8462e54d",
         "cumulative_commits": 25
       }
-    ]
+    ],
+    "latest_tree": "51cd16ba6a579de7522ccd5e9c578c0b515e3075",
+    "fresh_reconstruction_routes": 2,
+    "strict_fsck": "passed_both_routes"
   },
   "limits": [
-    "A complete supplied input set does not establish complete original development history.",
-    "An artifact hash verifies identity, not licensing, confidentiality, behavioural or native acceptance.",
-    "Historical execution receipts remain historical; current source qualification uses the exact repository-local runtime.",
-    "Unknown hashes remain null rather than inferred from filenames or release trees.",
-    "ZIP file-mode metadata is not authoritative; preserve current Git modes unless separately reviewed."
+    "A complete supplied input set does not establish original pre-snapshot development history.",
+    "Artifact identity, declared licences and source screening do not grant source or native admission.",
+    "Historical application test receipts remain historical; P1 executes recovery tooling only.",
+    "Source content and Git mode differences are separate; current maintained modes remain controlling."
   ]
 }
