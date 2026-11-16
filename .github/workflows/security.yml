@@ -30,6 +30,11 @@ jobs:
           ) || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
+    - name: Harden the runner (Audit all outbound calls)
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
+      with:
+        egress-policy: audit
+
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         persist-credentials: false
@@ -87,6 +92,11 @@ jobs:
           ) || 'ubuntu-latest' }}
     timeout-minutes: 2
     steps:
+    - name: Harden the runner (Audit all outbound calls)
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
+      with:
+        egress-policy: audit
+
     - name: Require all security jobs to succeed
       env:
         RESULTS: ${{ join(needs.*.result, ',') }}
@@ -106,6 +116,11 @@ jobs:
           ) || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
+    - name: Harden the runner (Audit all outbound calls)
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
+      with:
+        egress-policy: audit
+
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         persist-credentials: false
@@ -163,6 +178,11 @@ jobs:
           ) || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
+    - name: Harden the runner (Audit all outbound calls)
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
+      with:
+        egress-policy: audit
+
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         persist-credentials: false
