@@ -107,6 +107,75 @@ class BootstrapTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 BOOT.read_json(path)
 
+    def test_case_variant_shared_site_columns_are_refused(self):
+        manifest = BOOT.read_json(BOOT.ROOT / BOOT.MANIFESTS['careops-catalogue'])
+        duplicate = copy.deepcopy(manifest['core']['sharedSiteColumns'][0])
+        duplicate['name'] = duplicate['name'].lower()
+        manifest['core']['sharedSiteColumns'].append(duplicate)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / BOOT.MANIFESTS['careops-catalogue']
+            path.parent.mkdir(parents=True)
+            path.write_text(BOOT.canonical(manifest), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Duplicate site column'):
+                BOOT.compile_plan(['careops-catalogue'], root=root)
+
+    def test_dangling_library_column_reference_is_refused(self):
+        manifest = BOOT.read_json(BOOT.ROOT / BOOT.MANIFESTS['careops-catalogue'])
+        manifest['core']['libraries'][0]['columns'].append('CAT_Missing')
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / BOOT.MANIFESTS['careops-catalogue']
+            path.parent.mkdir(parents=True)
+            path.write_text(BOOT.canonical(manifest), encoding='utf-8')
+            with self.assertRaises(KeyError):
+                BOOT.compile_plan(['careops-catalogue'], root=root)
+
+    def test_core_compiles_with_only_its_schema_and_no_optional_providers(self):
+        baseline = BOOT.compile_plan(['careops-catalogue'])
+        source = BOOT.ROOT / BOOT.MANIFESTS['careops-catalogue']
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / BOOT.MANIFESTS['careops-catalogue']
+            path.parent.mkdir(parents=True)
+            path.write_bytes(source.read_bytes())
+            self.assertEqual(BOOT.compile_plan(['careops-catalogue'], root=root), baseline)
+            self.assertFalse((root / 'modules').exists())
+        self.assertEqual(baseline['plan']['profile'], 'standard-m365')
+        self.assertEqual(baseline['plan']['nativeExecution'], 'not-executed')
+
+    def test_additive_dataset_kind_preserves_existing_field_identities(self):
+        current = BOOT.compile_plan(['careops-catalogue'])['inventory']
+        earlier = BOOT.read_json(BOOT.ROOT / BOOT.MANIFESTS['careops-catalogue'])
+        datasets = earlier['core']['lists'][0]
+        datasets['columns'] = [c for c in datasets['columns'] if c['name'] != 'DatasetKind']
+        datasets['indexed'].remove('DatasetKind')
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / BOOT.MANIFESTS['careops-catalogue']
+            path.parent.mkdir(parents=True)
+            path.write_text(BOOT.canonical(earlier), encoding='utf-8')
+            previous = BOOT.compile_plan(['careops-catalogue'], root=root)['inventory']
+        self.assertEqual(previous['siteColumns'], current['siteColumns'])
+        self.assertEqual(previous['contentTypes'], current['contentTypes'])
+        for resource in previous['resources']:
+            successor = next(r for r in current['resources'] if r['name'] == resource['name'])
+            for column in resource['fields']:
+                self.assertIn(column, successor['fields'])
+
+    def test_identity_columns_keep_native_uuid_qualification_pending(self):
+        package = BOOT.compile_plan(['careops-catalogue'])
+        expected = {'Catalogue_Datasets': 'DatasetID',
+                    'Catalogue_Resources': 'ResourceID', 'Catalogue_Assets': 'CAT_AssetID'}
+        for resource in package['inventory']['resources']:
+            column = next(c for c in resource['fields'] if c['name'] == expected[resource['name']])
+            self.assertEqual(column['type'], 'Text')
+            self.assertTrue(column['required'])
+            self.assertTrue(column['unique'])
+        self.assertTrue(any('UUID allocation and cross-list links' in check
+                            for check in package['plan']['nativeChecksRemaining']))
+        self.assertEqual(package['plan']['nativeExecution'], 'not-executed')
+
     def test_dictionary_is_safe_for_spreadsheet_opening(self):
         inventory = {'resources': [{'name': 'Example', 'fields': [{
             'name': 'Title', 'type': 'Text', 'required': False, 'unique': False,

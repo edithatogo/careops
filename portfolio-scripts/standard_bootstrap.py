@@ -173,10 +173,13 @@ def compile_plan(modules: list[str], *, root: Path = ROOT, existing: dict | None
         inputs.append({'module': module, 'path': source_path,
                        'sha256': hashlib.sha256((root / source_path).read_bytes()).hexdigest()})
         shared = {}
+        shared_names = set()
         for column in core.get('sharedSiteColumns', []):
             row, xml = field(module, 'site', column, set())
-            if row['name'] in shared:
+            key = row['name'].casefold()
+            if key in shared_names:
                 raise ValueError('Duplicate site column')
+            shared_names.add(key)
             shared[row['name']] = row
             site_columns.append(row)
             actions.append({'verb': 'createSiteColumnXml', 'schemaXml': xml, 'pushChanges': False})
