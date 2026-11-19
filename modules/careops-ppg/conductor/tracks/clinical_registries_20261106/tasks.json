@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "trackId": "clinical_registries_20261106",
+  "scope": "Existing track task decomposition; source/local/native evidence levels remain separate",
+  "executionPolicy": "Task cards define finite work; they do not create chats/agents, transfer ownership, authorise writes/sends or reopen archived work",
+  "tasks": [
+    {
+      "id": "L01",
+      "title": "Map framework and Attachments 1/2",
+      "status": "complete",
+      "workType": "Local analysis",
+      "dependencies": [],
+      "inputs": [
+        "phase0-results.md",
+        "phase2-registration.md"
+      ],
+      "deliverables": [
+        "phase3-attachment-mapping.md",
+        ".local/clinical-registries-20261106/attachment-mapping/manifest.json"
+      ],
+      "completionCheck": [
+        "531 typed mapped nodes, including 218 coded rows and 68 workbook practice cells; source hashes/exact locators and coverage dispositions retained",
+        "Recorded verification and unchanged manifest; commit 7b9fca7b"
+      ],
+      "ownerBoundary": "This isolated clinical-registry planning lane; no native/cache/journal scope",
+      "executionPrompt": "For L01 only, consume the retained exact-hash originals and existing source mapping. If no source input changed, reuse the completed pack. If a new edition is explicitly selected, extend its mapping with exact PDF/printed-page or worksheet/cell locators, source conditions and separate local keys; review/fix and update only this task evidence. Do not wait for native registration.",
+      "limits": [
+        "No atomic legal completeness, applicability, sufficiency or native requirement admission claim"
+      ],
+      "expectedArtifactPaths": [
+        "phase3-attachment-mapping.md",
+        ".local/clinical-registries-20261106/attachment-mapping/manifest.json"
+      ],
+      "artifactPathBasis": "Existing completed output paths"
+    },
+    {
+      "id": "L02",
+      "title": "Define expected evidence and custody",
+      "status": "complete",
+      "workType": "Local design",
+      "dependencies": [
+        "L01"
+      ],
+      "inputs": [
+        "phase3-attachment-mapping.md"
+      ],
+      "deliverables": [
+        "phase3-expected-evidence.md",
+        ".local/clinical-registries-20261106/expected-evidence/manifest.json"
+      ],
+      "completionCheck": [
+        "Every retained node has operator/participation demonstrations, authoritative home, proposed accountable/custodian functions and unresolved questions",
+        "1,062 scoped rows; identities/assignments Unknown; verification retained; commit 4c8afa22"
+      ],
+      "ownerBoundary": "This isolated clinical-registry planning lane; no native/cache/journal scope",
+      "executionPrompt": "For L02 only, use the frozen mapping and expected-evidence pack. Reuse unchanged results; update only changed expectations if new input is supplied. Specify demonstration, record home, maintaining/accountable function, review trigger and unverified facts per scope. Do not assign people or request documents.",
+      "limits": [
+        "Not an operational evidence inventory, actual appointment or sufficiency decision"
+      ],
+      "expectedArtifactPaths": [
+        "phase3-expected-evidence.md",
+        ".local/clinical-registries-20261106/expected-evidence/manifest.json"
+      ],
+      "artifactPathBasis": "Existing completed output paths"
+    },
+    {
+      "id": "L03",
+      "title": "Finish registry and participation design",
+      "status": "complete",
+      "workType": "Local design",
+      "dependencies": [
+        "L01",
+        "L02"
+      ],
+      "inputs": [
+        "spec.md",
+        "phase3-expected-evidence.md"
+      ],
+      "deliverables": [
+        "register-design.md",
+        ".local/clinical-registries-20261106/register-design/manifest.json"
+      ],
+      "completionCheck": [
+        "Local/external/shared/unknown operation, independent episodes, ownership/purpose, authority, dataset versions, reporting and review-date rules covered",
+        "Baseline field dispositions, fictional cases and 25 unexecuted native scenarios checked; commit 790e8fef"
+      ],
+      "ownerBoundary": "This isolated clinical-registry planning lane; no native/cache/journal scope",
+      "executionPrompt": "For L03 only, consume the approved specification and completed design. Reuse it unchanged unless a concrete design input changes. Resolve that change across registry/participation scope, authority/dataset/report/review history and readable forms/views; preserve unknowns and exact source evidence.",
+      "limits": [
+        "No actual operating inventory, legal/ethics decision, role acceptance or installation"
+      ],
+      "expectedArtifactPaths": [
+        "register-design.md",
+        ".local/clinical-registries-20261106/register-design/manifest.json"
+      ],
+      "artifactPathBasis": "Existing completed output paths"
+    },
+    {
+      "id": "L04",
+      "title": "Reconcile CareOps, PPG, RIMS and Clinical Hub contracts",
+      "status": "complete",
+      "workType": "Source/design reconciliation",
+      "dependencies": [
+        "L03"
+      ],
+      "inputs": [
+        "register-design.md",
+        "integration-map.md"
+      ],
+      "deliverables": [
+        "repository-reconciliation.md",
+        ".local/clinical-registries-20261106/repo-reconciliation/manifest.json"
+      ],
+      "completionCheck": [
+        "Pinned hosted and selected local source contracts, source versus native states, namespace/version/scope/ownership differences documented",
+        "186 field dispositions and 18 interface pointers checked; no other checkout changed; commit 2be2858a"
+      ],
+      "ownerBoundary": "This isolated clinical-registry planning lane; no native/cache/journal scope",
+      "executionPrompt": "For L04 only, use the retained pinned contract snapshots and crosswalk. Reuse unchanged receipts. For an explicitly selected changed contract, inspect the exact affected hosted/local version read-only and update its field/identity/compatibility disposition. Preserve other writers and do not repeat broad orientation or native reads.",
+      "limits": [
+        "Bounded source comparison, not current deployed parity, producer promotion or runtime acceptance"
+      ],
+      "expectedArtifactPaths": [
+        "repository-reconciliation.md",
+        ".local/clinical-registries-20261106/repo-reconciliation/manifest.json"
+      ],
+      "artifactPathBasis": "Existing completed output paths"
+    },
+    {
+      "id": "L05",
+      "title": "Prepare implementation and staging assets",
+      "status": "complete",
+      "workType": "Offline assets",
+      "dependencies": [
+        "L02",
+        "L03",
+        "L04"
+      ],
+      "inputs": [
+        "register-design.md",
+        "repository-reconciliation.md",
+        "phase3-expected-evidence.md"
+      ],
+      "deliverables": [
+        "implementation-assets.md",
+        ".local/clinical-registries-20261106/implementation-assets/manifest.json"
+      ],
+      "completionCheck": [
+        "186 definitions, 19 exact-header templates, 29-record fixture, rules/checker/composer and 14-step native checklist available",
+        "CSV/JSON round trip and targeted corruption/preservation checks passed; native readiness false; commit 551fc8bb"
+      ],
+      "ownerBoundary": "This isolated clinical-registry planning lane; no native/cache/journal scope",
+      "executionPrompt": "For L05 only, use the existing implementation asset pack. Reuse its verification for unchanged files. If a concrete field/contract change is supplied, update affected definitions/templates/examples/rules and verify their exact round trip and preservation cases with the explicit repo-local Python 3.15.1 profile. Do not import natively.",
+      "limits": [
+        "Staging format only; no actual native payload, qualified field/permission, source registration or deployment"
+      ],
+      "expectedArtifactPaths": [
+        "implementation-assets.md",
+        ".local/clinical-registries-20261106/implementation-assets/manifest.json"
+      ],
+      "artifactPathBasis": "Existing completed output paths"
+    },
+    {
+      "id": "L06",
+      "title": "Review and reconcile track execution tasks",
+      "status": "complete",
+      "workType": "Track documentation",
+      "dependencies": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05"
+      ],
+      "inputs": [
+        "plan.md",
+        "metadata.json",
+        "index.md"
+      ],
+      "deliverables": [
+        "tasks.json",
+        "tasks.md",
+        "task-review.md",
+        "plan.md"
+      ],
+      "completionCheck": [
+        "Each selected workstream has a stable task ID, input/dependency, concrete deliverable, proof, owner boundary and self-contained execution prompt",
+        "Current plan/index/metadata and historical snapshot reconcile without claiming native completion"
+      ],
+      "ownerBoundary": "This isolated clinical-registry planning lane; no native/cache/journal scope",
+      "executionPrompt": "For L06 only, reconcile current task status against exact owned deliverables/receipts. Reuse unchanged checks, preserve historical source/native facts, correct stale active summaries, and update this existing track and its owned index entry. Do not create new chats/tracks or commission native work.",
+      "limits": [
+        "Overall track remains in progress; archived lanes and shared/canonical indices are not reopened"
+      ],
+      "expectedArtifactPaths": [
+        "tasks.json",
+        "tasks.md",
+        "task-review.md",
+        "plan.md"
+      ],
+      "artifactPathBasis": "Existing completed output paths"
+    },
+    {
+      "id": "S01",
+      "title": "Resolve source-faithful B36 import compatibility",
+      "status": "complete",
+      "workType": "Bounded canonical source task",
+      "dependencies": [
+        "L01",
+        "L04",
+        "L05"
+      ],
+      "inputs": [
+        "repository-reconciliation.md",
+        "implementation-assets.md"
+      ],
+      "deliverables": [
+        "Future source-faithful conversion decision/adapter and affected checks",
+        "Scoped source commit/handoff plus exact source integration receipt if code changes"
+      ],
+      "completionCheck": [
+        "Actual duplicate-code source occurrences remain distinct without silent renumbering, code omission, kind relabelling to evade checks or weakened uniqueness",
+        "Affected checks and ordinary hooks pass; graph/native admission not inferred"
+      ],
+      "ownerBoundary": "Current CareOps/PPG source integrator and selected isolated source lane; no native scope",
+      "executionPrompt": "When S01 is selected, verify the current source integrator/worktree, inspect the exact requirement conversion/uniqueness contract and the two retained B36 source occurrences. Implement the smallest source-faithful compatible representation, add only affected preservation/collision checks, run normal hooks and give one scoped source handoff. No native write.",
+      "limits": [
+        "Guarded draft PR302 locally qualified and ordinarily published; protected canonical admission and required hosted check success remain pending. No exception authorised. No native write."
+      ],
+      "expectedArtifactPaths": [
+        "source-conversion-handoff.md"
+      ],
+      "artifactPathBasis": "Planned output/reference locations, not files asserted present or a change to original owner receipt custody",
+      "preparationEvidence": "source-conversion-handoff.md; private native-requirements/S01-draft-source-qualification-reference.json and original integrator terminal receipt"
+    },
+    {
+      "id": "S02",
+      "title": "Clarify portable versus private native-contract references",
+      "status": "complete",
+      "workType": "Source portability/documentation",
+      "dependencies": [
+        "L04"
+      ],
+      "inputs": [
+        "repository-reconciliation.md"
+      ],
+      "deliverables": [
+        "Local portable-reference disposition distinguishing the historical source revision from the current local checkout",
+        "Private audit of exact local source blobs and the historical revision"
+      ],
+      "completionCheck": [
+        "The historical missing paths are accurately labelled and their present local source references resolve",
+        "No private bindings/journals copied; current hosted publication and native field parity are not inferred"
+      ],
+      "ownerBoundary": "This chat owns the selected local track disposition; retained native owners keep private bindings",
+      "executionPrompt": "Local reference clarification is complete. Reopen only for a selected hosted-packaging or deployed-parity question; preserve private bindings and do not infer native acceptance.",
+      "limits": [
+        "Current hosted publication and native field parity remain unverified",
+        "This is source-reference clarification, not a new runtime or native deployment"
+      ],
+      "expectedArtifactPaths": [
+        "repository-reconciliation.md"
+      ],
+      "artifactPathBasis": "Planned output/reference locations, not files asserted present or a change to original owner receipt custody",
+      "scope": "local_portable_reference_clarification",
+      "completionEvidence": "repository-reconciliation.md; private owner CLI tranche portable-reference-audit.json"
+    },
+    {
+      "id": "N01",
+      "title": "Qualify bounded CQR catalogue create operation",
+      "status": "complete",
+      "workType": "Native qualification",
+      "dependencies": [],
+      "inputs": [
+        "phase1-write-qualification-design.md",
+        "phase1-qualification.md"
+      ],
+      "deliverables": [
+        "Original owner permission/effects/capability/one-send intent/readback/replay receipt or explicit operation-specific failure"
+      ],
+      "completionCheck": [
+        "Consume exact actual-operation evidence; source hold is not removed by login, source guard changes or local tests",
+        "Uncertain outcomes reconciled read-only under the original journal"
+      ],
+      "ownerBoundary": "Current bounded CQR owner assigned by user; original authentication renewal and unrelated objects/journals preserved",
+      "executionPrompt": "Reuse the completed exact CQR create-only receipt; do not redispatch. Qualify other operations separately and preserve existing journals and shared authentication ownership.",
+      "limits": [
+        "Exact source Publication create-only qualification; generic hold and capture/update/delete qualifications unchanged."
+      ],
+      "expectedArtifactPaths": [
+        ".local/clinical-registries-20261106/bindings/owner-catalogue-qualification-receipt-reference.json"
+      ],
+      "artifactPathBasis": "Planned output/reference locations, not files asserted present or a change to original owner receipt custody",
+      "completionEvidence": "native-requirements.md; private bindings/owner-catalogue-qualification-receipt-reference.json and exact create-only terminal receipt"
+    },
+    {
+      "id": "N02",
+      "title": "Register selected originals and resolve actual source join",
+      "status": "complete",
+      "workType": "Native source registration",
+      "dependencies": [
+        "N01"
+      ],
+      "inputs": [
+        "phase2-registration.md",
+        "implementation-assets.md"
+      ],
+      "deliverables": [
+        "Actual Publication/Edition/Capture/Framework identities, retained originals and metadata/version/hash readback",
+        "Missing-only replay and initiative acquisition evidence receipt"
+      ],
+      "completionCheck": [
+        "Fresh owner prewrite identity/conflict check, qualified capture-library operation, actual FrameworkKey membership and source rights preserved",
+        "Exact native rows/original downloads/hash/version and zero-duplicate replay proved"
+      ],
+      "ownerBoundary": "This chat for explicitly reassigned bounded CQR source registration; unrelated objects/journals/authentication renewal unchanged",
+      "executionPrompt": "After N01 and the required library operation are actually qualified, register only missing selected originals/rows from the frozen source packet. Recheck current selected matches, resolve the real framework anchor, preserve conflicts/history and supply exact saved row/file/version/hash/replay receipts. Do not use proposed aliases as admitted native keys.",
+      "limits": [
+        "Historical 3,278-row UI matching is reusable discovery evidence, not a current prewrite absence or persistence proof"
+      ],
+      "expectedArtifactPaths": [
+        ".local/clinical-registries-20261106/phase2-registration/native-registration-readback.json",
+        "phase2-registration.md"
+      ],
+      "artifactPathBasis": "Planned output/reference locations, not files asserted present or a change to original owner receipt custody",
+      "completionEvidence": "native-requirements.md; private native-requirements/source-admission-verification.json, exact source/finalization/original/delivery terminal receipts"
+    },
+    {
+      "id": "N03",
+      "title": "Bind the registry domain to exact existing native targets",
+      "status": "complete",
+      "workType": "Bounded read/binding",
+      "dependencies": [],
+      "inputs": [
+        "register-design.md",
+        "implementation-assets.md",
+        "phase1-bindings.md"
+      ],
+      "deliverables": [
+        "Completed selected native binding worksheet and target-fit decision",
+        "Exact current schema/access/operation-effect qualification receipts for selected domain writes"
+      ],
+      "completionCheck": [
+        "Inspect only relevant existing inventory/candidate targets; reuse compatible records or define minimal missing Registry/Participation layout",
+        "Actual object IDs/field names/types/choices/keys/history/access/effects pinned; no fabricated binding"
+      ],
+      "ownerBoundary": "This chat owns read-only selected domain inspection and private worksheet; no native writer or authentication renewal claimed",
+      "executionPrompt": "For N03 only, coordinate the exact object scope and perform bounded read-only target/schema/effect inspection using the existing qualified route. Fill the selected binding worksheet and propose only missing compatible domain fields/layout. Qualify any intended write separately; do not mutate during discovery or require completed source registration for independent core-domain binding.",
+      "limits": [
+        "Read-only missing-layout decision complete; actual domain objects/fields and runtime writes are not created or qualified. N05 retains those gates."
+      ],
+      "expectedArtifactPaths": [
+        ".local/clinical-registries-20261106/implementation-assets/native-bindings.qualified.csv"
+      ],
+      "artifactPathBasis": "Planned output/reference locations, not files asserted present or a change to original owner receipt custody",
+      "completionEvidence": "native-domain-binding.md; private native-domain-binding/qualification.json and manifest.json; completed missing-layout alternative, no native writes"
+    },
+    {
+      "id": "N04",
+      "title": "Persist source-bound requirements and scoped evidence expectations",
+      "status": "complete",
+      "workType": "Native requirements/evidence",
+      "dependencies": [
+        "N02",
+        "N03",
+        "S01"
+      ],
+      "inputs": [
+        "phase3-attachment-mapping.md",
+        "phase3-expected-evidence.md",
+        "implementation-assets.md"
+      ],
+      "deliverables": [
+        "Actual selected requirement/expectation/responsibility/context identities and exact saved source/locator/hierarchy readback",
+        "Project-delivery evidence-context linkage receipt"
+      ],
+      "completionCheck": [
+        "Actual source keys, compatible B36 representation, current native shape and exact permitted operation exist",
+        "Preserve prior records, unknown assignments, source versus local provenance and source-valid scheme; no clinical finding inferred"
+      ],
+      "ownerBoundary": "This chat for explicitly reassigned CQR requirements/expectations/responsibility/context fields only; consume canonical integrator receipts",
+      "executionPrompt": "After actual source admission, compatible conversion and native-operation binding, persist only the selected source-qualified requirement/expectation/context set. Read back identities/hierarchy/locators/version/scope and explicit Unknown/Not-assessed states. Link project delivery evidence separately; do not clone operational evidence or invent an appointment.",
+      "limits": [
+        "Does not approve an operational registry or promote a generic/NSQHS outcome vocabulary"
+      ],
+      "expectedArtifactPaths": [
+        ".local/clinical-registries-20261106/native-acceptance/requirements-expectations-readback.json"
+      ],
+      "artifactPathBasis": "Planned output/reference locations, not files asserted present or a change to original owner receipt custody",
+      "preparationEvidence": "native-requirements.md; private requirements-preview-review.json, requirements-payload-verification.json, retained local proposal source and complete prepared packet",
+      "preparationStatus": "complete_local_graph_and_native_payload_preparation; actual requirement/expectation/responsibility item persistence pending",
+      "executionState": "blocked_awaiting_required_checks_and_canonical_admission",
+      "blocker": "Draft PR302 is locally qualified and ordinarily published, but required hosted jobs cannot start because of GitHub billing/spending restriction. No new CQR exception is authorised."
+    },
+    {
+      "id": "N05",
+      "title": "Implement minimal registry and participation records",
+      "status": "complete",
+      "workType": "Native domain implementation",
+      "dependencies": [
+        "N03"
+      ],
+      "inputs": [
+        "register-design.md",
+        "implementation-assets.md"
+      ],
+      "deliverables": [
+        "Saved minimal Registry/Participation capability and finite fictional cohort with views",
+        "Exact owner-access/key/field/history/domain-readback receipt"
+      ],
+      "completionCheck": [
+        "Two fictional registries/three initial episodes with independent scope; a rejoin episode only within the selected finite plan",
+        "Preserve pre-existing rows/human fields; qualified conditional writes and actual readback required"
+      ],
+      "ownerBoundary": "Recorded selected Registry/Participation native-object writer; source/cache/journals remain with existing owners",
+      "executionPrompt": "When N05 is selected and exact operations are qualified, implement only missing compatible domain records/forms/views from the design and finite write plan. Save/read back the labelled fictional local/external cohort, separate authority/data/report/review metadata and selected-owner access. Do not wait for optional RIMS/Hub/Catalogue adapters or turn every logical group into a list.",
+      "limits": [
+        "Core domain work need not wait for source catalogue writes; source-bound assurance/navigation remains incomplete until N04"
+      ],
+      "expectedArtifactPaths": [
+        ".local/clinical-registries-20261106/native-acceptance/domain-cohort-readback.json"
+      ],
+      "artifactPathBasis": "Planned output/reference locations, not files asserted present or a change to original owner receipt custody",
+      "completionEvidence": "native-domain-implementation.md; private verification.json, exact payload/schema/view/history receipts and zero-write replay"
+    },
+    {
+      "id": "N06",
+      "title": "Prove scoped navigation, preservation and bounded recovery",
+      "status": "complete",
+      "workType": "Native acceptance",
+      "dependencies": [
+        "N04",
+        "N05"
+      ],
+      "inputs": [
+        "implementation-assets.md",
+        "register-design.md"
+      ],
+      "deliverables": [
+        "Completed selected 14-step native acceptance receipts and open-step dispositions",
+        "Frozen evidence/version and duplicate/conflict/isolated recovery proof"
+      ],
+      "completionCheck": [
+        "Actual forward/reverse source/evidence/context links, per-scope rationale, history/date cues and correct denominators",
+        "Unchanged replay creates no duplicates; changed/uncertain writes stop; isolated recovery preserves originals"
+      ],
+      "ownerBoundary": "This chat owns the selected CQR evidence and assessment scope; shared authentication and unrelated objects remain with existing owners",
+      "executionPrompt": "The selected owner-only fictional acceptance is complete. Reuse retained native receipts; reopen only for a selected change. Restricted-user testing and real registry population remain deferred.",
+      "limits": [
+        "The shared navigation link is visible to the existing site audience; no permission was changed and other-user access was not tested",
+        "No send/activation, inferred clinical assurance or fabricated native recovery"
+      ],
+      "expectedArtifactPaths": [
+        ".local/clinical-registries-20261106/native-acceptance/checklist-results.json"
+      ],
+      "artifactPathBasis": "Planned output/reference locations, not files asserted present or a change to original owner receipt custody",
+      "preparationEvidence": "independent-progress-20261107.md; private native-acceptance/checklist-results.json and operator-guide.md",
+      "completionStillGated": false,
+      "independentProgress": "Fictional owner navigation, shared-evidence version handling, frozen history and isolated recovery are verified. Two proposed mappings have distinct rationales; an on-demand change detector produced two Received review leads, preserving the earlier assessments. The result is catalogued. Restricted-user testing and real registry population remain deferred. See native-delivery-handoff.md. The owner CLI verified the authenticated file-ID content URL. An Option-click in the signed-in owner session downloaded byte-identical evidence from the original URL; an earlier personal view canceled the ordinary click in the internal browser. A corrected personal view subsequently downloaded the unchanged original URL with an ordinary click and matched the retained bytes.",
+      "scope": "fictional_owner_only_technical_acceptance",
+      "sharedNavigationFollowup": "User-selected fictional-pilot site navigation link added once, existing navigation preserved and signed-in owner click verified; other-user access not tested."
+    },
+    {
+      "id": "N07",
+      "title": "Close technical handoff with operational limits explicit",
+      "status": "complete",
+      "workType": "Delivery handoff",
+      "dependencies": [
+        "N06"
+      ],
+      "dependencyDisposition": "N06 is complete for the selected fictional owner-only technical scope; restricted-user testing remains deferred by the user.",
+      "inputs": [
+        "implementation-assets.md",
+        "spec.md"
+      ],
+      "deliverables": [
+        "Actual initiative delivery-evidence catalogue and final usable-register guide",
+        "Scoped source-integrator terminal handoff, user feedback and open operational decisions recorded separately"
+      ],
+      "completionCheck": [
+        "Owner-only handoff and the selected N06 shared-evidence result are catalogued; deferred restricted-access and real-registry census/owner/applicability/clinical approval remain separate",
+        "Preserve source licensing/history, private captures/bindings/journals and existing shared-index writer"
+      ],
+      "ownerBoundary": "Current source integrator owns canonical/shared promotion; original native owners retain objects",
+      "executionPrompt": "Owner-only technical handoff completed by user direction. Reopen only for a selected change; preserve the deferred restricted-access and operational limits and do not claim production or clinical approval.",
+      "limits": [
+        "No whole-track completion from local assets; no unrequested production adoption, real registry census or new governance panel",
+        "No claim that restricted-user denial, automatic monitoring or clinical review was verified"
+      ],
+      "expectedArtifactPaths": [
+        "native-delivery-handoff.md",
+        ".local/clinical-registries-20261106/native-acceptance/operator-guide.md"
+      ],
+      "artifactPathBasis": "Planned output/reference locations, not files asserted present or a change to original owner receipt custody",
+      "preparationEvidence": "independent-progress-20261107.md; private native-acceptance/checklist-results.json and operator-guide.md",
+      "completionStillGated": false,
+      "independentProgress": "The user accepted owner-only closure and fictional-workflow usability. The final handoff and subsequent N06 shared-evidence result are catalogued and linked. Restricted-user testing remains deferred. See native-delivery-handoff.md. The authenticated direct-file CLI route was subsequently catalogued and linked. The owner original-URL download result is catalogued and linked; its personal view also provides a verified normal-click SharePoint download. The corrected personal-view normal-click result is also catalogued and linked."
+    }
+  ],
+  "deferredRoadmap": {
+    "restrictedUserAccess": {
+      "status": "deferred_by_user",
+      "date": "2026-11-15",
+      "path": "roadmap/restricted-user-access.md",
+      "activeCompletionDependency": false,
+      "requiresExplicitReselection": true
+    },
+    "operationalRegistryPopulation": {
+      "status": "deferred_by_user",
+      "date": "2026-11-07",
+      "path": "roadmap/operational-registry-population.md",
+      "includes": [
+        "O01–O05 operational source discovery and collection",
+        "real registry and participation records",
+        "CHHHS-wide source population and coverage"
+      ],
+      "activeCompletionDependency": false,
+      "requiresExplicitReselection": true
+    }
+  }
+}

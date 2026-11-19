@@ -1,0 +1,57 @@
+# Candidate for the existing private CareOps repo. Not installed or activated.
+name: GrantConnect captured-source archive
+on:
+  workflow_dispatch:
+    inputs:
+      capture_commit:
+        description: Exact 40-character commit holding the permitted public source capture
+        required: true
+      observed_utc:
+        description: Actual source capture time, ending Z (not dispatch time)
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: grantconnect-public-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      HF_DATASET: ${{ vars.GRANTCONNECT_HF_DATASET }}
+      HF_COLLECTION: ${{ vars.GRANTCONNECT_HF_COLLECTION }}
+      RIGHTS_REFERENCE: ${{ vars.GRANTCONNECT_RIGHTS_REFERENCE }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        id: python
+        with:
+          python-version: '3.15.1'
+      - name: Verify exact interpreter and stage only fixed capture path
+        env:
+          CAPTURE_COMMIT: ${{ inputs.capture_commit }}
+          BOOTSTRAP_PYTHON: ${{ steps.python.outputs.python-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CAPTURE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$CAPTURE_COMMIT" HEAD
+          mkdir -p "$RUNNER_TEMP/grantconnect"
+          git show "$CAPTURE_COMMIT:archive-intake/grantconnect/source.xml" > "$RUNNER_TEMP/grantconnect/source.xml"
+          "$BOOTSTRAP_PYTHON" -m venv .archive-venv
+          .archive-venv/bin/python -c 'import sys; assert sys.version_info[:3] == (3,15,1)'
+      - name: Install qualified publisher version
+        run: .archive-venv/bin/python -m pip install 'huggingface_hub==2.4.0'
+      - name: Publish one atomic generation and verify exact commit bytes
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          OBSERVED_UTC: ${{ inputs.observed_utc }}
+        run: |
+          .archive-venv/bin/python scripts/grantconnect_hf_archive.py "$RUNNER_TEMP/grantconnect/source.xml" \
+            --observed-utc "$OBSERVED_UTC" --rights-reference "$RIGHTS_REFERENCE" \
+            --output "$RUNNER_TEMP/grantconnect/bundle" --dataset "$HF_DATASET" \
+            --collection "$HF_COLLECTION" --publish

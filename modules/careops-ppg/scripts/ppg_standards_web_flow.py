@@ -25,6 +25,14 @@ def build(bindings):
     for slot in SLOTS:read('Recheck_'+slot,slot)
     condition='@and('+','.join("equals(body('Read_"+slot+"'),body('Recheck_"+slot+"'))" for slot in SLOTS)+')'
     actions['Source_snapshot_stable']={'type':'If','runAfter':{previous:['Succeeded']},'expression':condition,'actions':{'Report_context':{'type':'Compose','runAfter':{},'inputs':{'context':"@outputs('Parsed_context')",'scriptSHA256':bindings['scriptSHA256'],'contractSHA256':bindings['contractSHA256'],'nativeWrites':0,'notificationsEnabled':False}}},'else':{'actions':{'Hold_changed_source':{'type':'Terminate','runAfter':{},'inputs':{'runStatus':'Failed','runError':{'code':'StandardsSourceChanged','message':'Standards or catalogue changed during validation. No record changed; inspect and run a fresh check.'}}}}}}
+    actions['Relationship_recheck_summary']={'type':'Compose','runAfter':{'Source_snapshot_stable':['Succeeded']},'inputs':{
+        'documentUID':"@triggerBody()?['documentUID']",'requestedVersion':"@triggerBody()?['documentVersion']",
+        'outgoingDependencies':"@length(outputs('Parsed_context')?['outgoingDependencies'])",
+        'incomingDependencies':"@length(outputs('Parsed_context')?['incomingDependencies'])",
+        'otherEditionLinks':"@length(outputs('Parsed_context')?['otherEditionLinks'])",
+        'recheckRequired':"@outputs('Parsed_context')?['recheckRequired']",
+        'directAccepted':"@length(outputs('Parsed_context')?['directAccepted'])",
+        'currentAuthorityVerified':False,'productionRecordWrites':0}}
     schema={'type':'object','properties':{k:{'type':'string','title':t,'x-ms-dynamically-added':True,'x-ms-content-hint':'TEXT'} for k,t in [('documentUID','Document UID'),('documentVersion','Document version')]},'required':['documentUID','documentVersion']}
     definition={'$schema':'https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#','contentVersion':'1.0.0.0','parameters':{'$authentication':{'type':'SecureObject','defaultValue':{}},'$connections':{'type':'Object','defaultValue':{}}},'triggers':{'manual':{'type':'Request','kind':'Button','inputs':{'schema':schema}}},'actions':actions,'outputs':{}}
     return {'properties':{'displayName':'PPG | On-demand standards and relationship check','state':'Stopped','definition':definition,'connectionReferences':refs}}

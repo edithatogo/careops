@@ -70,7 +70,7 @@ class ControlledQualificationTests(unittest.TestCase):
         with self.assertRaises(ValueError):build(s,t,b)
 
     def test_site_and_original_schema_remain_bound(self):
-        s,t,b=fixture();b['siteUrl']='https://contoso.sharepoint.com/site'
+        s,t,b=fixture();b['siteUrl']='https://other.sharepoint.com/site'
         with self.assertRaises(ValueError):build(s,t,b)
         s,t,b=fixture();b['expectedInput'].pop('text')
         with self.assertRaises(ValueError):build(s,t,b)

@@ -1,0 +1,490 @@
+[
+  {
+    "source_id": "arc-awards-api",
+    "enabled": false,
+    "title": "Australian Research Council grants dataset API",
+    "authority_url": "https://www.arc.gov.au/funding-research/funding-outcomes/grants-dataset",
+    "api_url": "https://dataportal.arc.gov.au/NCGP/API/grants?page%5Bnumber%5D=1&page%5Bsize%5D=1",
+    "intake": "api",
+    "health_status": "unverified",
+    "authority_type": "Australian Government statutory agency",
+    "format": "json_api",
+    "record_kind": "awarded_grant_context",
+    "access": "public documented paginated JSON API",
+    "coverage": "ARC grant award records only; excluded from open-opportunity intake",
+    "eligibility_scope": "No opportunity or applicant eligibility inference",
+    "reconciliation": {
+      "source_id_path": "data[].id",
+      "stable_key_prefix": "arc:",
+      "entity": "awarded_grant",
+      "admission": "context_only"
+    },
+    "last_verified": "2026-09-27",
+    "sample_fixture": null,
+    "qualification": {
+      "observed_at": "2026-10-23T00:00:00Z",
+      "access": {
+        "status": "unverified",
+        "decision": "unresolved",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/NCGP/Web/Grant/Help"
+        ]
+      },
+      "response_schema": {
+        "status": "unverified",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/NCGP/Web/Grant/Help"
+        ]
+      },
+      "bounded_sample": {
+        "status": "unverified",
+        "evidence_refs": []
+      },
+      "complete_pagination": {
+        "status": "unverified",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/NCGP/Web/Grant/Help"
+        ]
+      },
+      "replay_keyset": {
+        "status": "unverified",
+        "evidence_refs": []
+      },
+      "stable_identity": {
+        "status": "unverified",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/NCGP/Web/Grant/Help"
+        ]
+      },
+      "round_semantics": {
+        "status": "unverified",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/NCGP/Web/Grant/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "lifecycle_semantics": {
+        "status": "unverified",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/NCGP/Web/Grant/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "reuse_terms": {
+        "status": "unverified",
+        "decision": "unresolved",
+        "evidence_refs": [
+          "https://www.arc.gov.au/about-arc/strategies-and-policies/copyright",
+          "https://www.arc.gov.au/funding-research/funding-outcomes/grants-dataset"
+        ]
+      },
+      "entity_reconciliation": {
+        "status": "unverified",
+        "evidence_refs": [
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "arc-rgs-awards-api",
+    "enabled": false,
+    "title": "Australian Research Council RGS Grants Search API",
+    "authority_url": "https://dataportal.arc.gov.au/RGS/Web/Grants/Help",
+    "api_url": "https://dataportal.arc.gov.au/RGS/API/grants?page%5Bnumber%5D=1&page%5Bsize%5D=1",
+    "intake": "api",
+    "health_status": "verified_sample",
+    "authority_type": "Australian Research Council Research Grants Services",
+    "format": "json_api",
+    "record_kind": "awarded_grant_context",
+    "access": "Public documented paginated JSON API; official help defines initiated-award scope, static/current fields and Active/Closed statuses. RGS footer says All Rights Reserved; reuse terms and complete-snapshot consistency remain unverified",
+    "coverage": "Initiated ARC and other RGS-managed grants; awards context only, excluded from open-opportunity intake",
+    "eligibility_scope": "No opportunity or applicant eligibility inference",
+    "reconciliation": {
+      "source_id_path": "data[].id",
+      "stable_key_prefix": "rgs:",
+      "entity": "awarded_grant",
+      "admission": "context_only"
+    },
+    "last_verified": "2026-10-23",
+    "sample_fixture": null,
+    "qualification": {
+      "observed_at": "2026-10-23T00:00:00Z",
+      "access": {
+        "status": "verified",
+        "decision": "public",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/RGS/Web/Grants/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "response_schema": {
+        "status": "verified",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/RGS/Web/Grants/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "bounded_sample": {
+        "status": "verified",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/RGS/Web/Grants/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "complete_pagination": {
+        "status": "partial",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/RGS/Web/Grants/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "replay_keyset": {
+        "status": "unverified",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/RGS/Web/Grants/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "stable_identity": {
+        "status": "partial",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/RGS/Web/Grants/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "round_semantics": {
+        "status": "partial",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/RGS/Web/Grants/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "lifecycle_semantics": {
+        "status": "partial",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/RGS/Web/Grants/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "reuse_terms": {
+        "status": "unverified",
+        "decision": "unresolved",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/RGS/Web/Grants/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "entity_reconciliation": {
+        "status": "partial",
+        "evidence_refs": [
+          "https://dataportal.arc.gov.au/RGS/Web/Grants/Help",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "queensland-grants-finder-catalogue-api",
+    "enabled": false,
+    "title": "Queensland Government Grants Finder CKAN catalogue API",
+    "authority_url": "https://www.data.qld.gov.au/dataset/grants-finder",
+    "api_url": "https://www.data.qld.gov.au/api/3/action/package_show?id=grants-finder",
+    "intake": "api",
+    "health_status": "unverified",
+    "authority_type": "Queensland Government open data portal",
+    "format": "ckan_json",
+    "record_kind": "source_metadata_only",
+    "access": "public CKAN API",
+    "coverage": "Package and resource metadata only; excluded from opportunity and award intake",
+    "eligibility_scope": "No opportunity or applicant eligibility inference",
+    "reconciliation": {
+      "source_id_path": "result.id",
+      "stable_key_prefix": "qld-ckan-package:",
+      "entity": "source_catalogue",
+      "admission": "metadata_only"
+    },
+    "contribution_resource_index": {
+      "api_url": "https://www.data.qld.gov.au/api/3/action/datastore_search?resource_id=cca41845-9898-4efe-9ca0-17fbd44a3321&limit=100&offset=0",
+      "resource_id": "cca41845-9898-4efe-9ca0-17fbd44a3321",
+      "resource_name": "Grants Finder Checklist Contribution Resources",
+      "records_observed": null,
+      "source_id_path": "result.records[].Resource",
+      "record_kind": "agency_contribution_resource_pointer",
+      "admission": "metadata_only",
+      "observed_on": "2026-09-28",
+      "receipt": null
+    },
+    "last_verified": "2026-09-28",
+    "sample_fixture": null,
+    "qualification": {
+      "observed_at": "2026-10-23T00:00:00Z",
+      "access": {
+        "status": "verified",
+        "decision": "public",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/api/3/action/package_show?id=grants-finder",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "response_schema": {
+        "status": "verified",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/api/3/action/package_show?id=grants-finder",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "bounded_sample": {
+        "status": "unverified",
+        "evidence_refs": []
+      },
+      "complete_pagination": {
+        "status": "not_applicable",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/api/3/action/package_show?id=grants-finder",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "replay_keyset": {
+        "status": "not_applicable",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/api/3/action/package_show?id=grants-finder",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "stable_identity": {
+        "status": "partial",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/api/3/action/package_show?id=grants-finder",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "round_semantics": {
+        "status": "not_applicable",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/dataset/grants-finder",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "lifecycle_semantics": {
+        "status": "not_applicable",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/dataset/grants-finder",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "reuse_terms": {
+        "status": "unverified",
+        "decision": "unresolved",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/dataset/grants-finder",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "entity_reconciliation": {
+        "status": "unverified",
+        "evidence_refs": [
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "queensland-health-qgip-review-candidates-api",
+    "enabled": false,
+    "title": "Queensland Health Queensland Government Investment Portal dataset",
+    "authority_url": "https://www.data.qld.gov.au/dataset/qh-queensland-government-investment-portal-qgip",
+    "api_url": "https://www.data.qld.gov.au/api/3/action/datastore_search?resource_id=03db77e8-d6af-46db-8c39-724d4c8c140c&limit=100&offset=0",
+    "intake": "api",
+    "health_status": "unverified",
+    "authority_type": "Queensland Government open data portal",
+    "format": "ckan_datastore_json",
+    "record_kind": "opportunity_candidate",
+    "access": "public CKAN API; package licence CC-BY-3.0",
+    "coverage": "Queensland Health annual assistance catalogue; explicit Open plus Grant rows enter a review-only candidate queue",
+    "eligibility_scope": "Candidate metadata only; do not infer applicant eligibility, current availability or canonical identity",
+    "reconciliation": {
+      "source_id_path": "result.records[].Service ID",
+      "stable_key_prefix": "qgip-candidate:",
+      "entity": "opportunity_candidate",
+      "admission": "candidate_only"
+    },
+    "source_resource_id": "03db77e8-d6af-46db-8c39-724d4c8c140c",
+    "source_package_id": "55e12628-5b50-448c-ad27-fa79930e0991",
+    "source_license": "CC-BY-3.0",
+    "source_updated_at_observed": "2026-02-11T04:31:12.900845",
+    "identity_semantics": "Complete 2026-10-16 and 2026-10-23 snapshots match by ordered digest and per-Service-ID raw/business hashes; 400 rows and six review candidates, with no additions, removals, content changes or candidate transitions observed. Continuity is not proof of immutable Service ID, program/round identity, or authoritative lifecycle/deletion semantics.",
+    "freshness_policy": "Annual catalogue; rows older than 365 days are marked Needs Review; all candidates require review",
+    "last_verified": "2026-10-23",
+    "sample_fixture": null,
+    "qualification": {
+      "observed_at": "2026-10-23T00:00:00Z",
+      "access": {
+        "status": "unverified",
+        "decision": "unresolved",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/dataset/qh-queensland-government-investment-portal-qgip/resource/03db77e8-d6af-46db-8c39-724d4c8c140c"
+        ]
+      },
+      "response_schema": {
+        "status": "unverified",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/dataset/qh-queensland-government-investment-portal-qgip/resource/03db77e8-d6af-46db-8c39-724d4c8c140c"
+        ]
+      },
+      "bounded_sample": {
+        "status": "unverified",
+        "evidence_refs": []
+      },
+      "complete_pagination": {
+        "status": "unverified",
+        "evidence_refs": []
+      },
+      "replay_keyset": {
+        "status": "unverified",
+        "evidence_refs": []
+      },
+      "stable_identity": {
+        "status": "unverified",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/dataset/qh-queensland-government-investment-portal-qgip/resource/03db77e8-d6af-46db-8c39-724d4c8c140c"
+        ]
+      },
+      "round_semantics": {
+        "status": "unverified",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/dataset/qh-queensland-government-investment-portal-qgip/resource/03db77e8-d6af-46db-8c39-724d4c8c140c",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "lifecycle_semantics": {
+        "status": "unverified",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/dataset/qh-queensland-government-investment-portal-qgip/resource/03db77e8-d6af-46db-8c39-724d4c8c140c",
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      },
+      "reuse_terms": {
+        "status": "verified",
+        "decision": "permitted",
+        "evidence_refs": [
+          "https://www.data.qld.gov.au/dataset/qh-queensland-government-investment-portal-qgip/resource/03db77e8-d6af-46db-8c39-724d4c8c140c"
+        ]
+      },
+      "entity_reconciliation": {
+        "status": "unverified",
+        "evidence_refs": [
+          "docs/GRANTS_DELIVERY_REVIEW.md"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "us-grants-gov-nih-pa-25-301",
+    "enabled": false,
+    "title": "NIH PA-25-301 — exact Grants.gov opportunity",
+    "authority_url": "https://grants.nih.gov/grants/guide/pa-files/PA-25-301.html",
+    "api_url": "https://api.grants.gov/v1/api/search2",
+    "request_method": "POST",
+    "request_body": {
+      "oppNum": "PA-25-301",
+      "rows": 10,
+      "oppStatuses": "forecasted|posted|closed|archived"
+    },
+    "intake": "api",
+    "health_status": "verified_sample",
+    "authority_type": "US Department of Health and Human Services / National Institutes of Health",
+    "format": "grants_gov_json",
+    "record_kind": "funding_opportunity",
+    "access": "Public documented read-only search and detail API; no account, API key or new consent used",
+    "coverage": "Only FON PA-25-301 / Grants.gov ID357812; all four search statuses; one complete exact-query result. Not general NIH or US funding coverage.",
+    "eligibility_scope": "Source applicant text retained; no CHHHS eligibility or relevance decision. Applicant-local time and effective due dates remain unresolved.",
+    "official_row_hosts": [
+      "grants.nih.gov"
+    ],
+    "reconciliation": {
+      "source_id_path": "data.oppHits[].id",
+      "stable_key_prefix": "GRANT:",
+      "entity": "opportunity",
+      "admission": "opportunity"
+    },
+    "last_verified": "2026-10-24",
+    "sample_fixture": null,
+    "qualification": {
+      "observed_at": "2026-10-24T00:28:30.794897+00:00",
+      "access": {
+        "status": "verified",
+        "evidence_refs": [
+          "https://www.grants.gov/api/api-guide",
+          "docs/NIH_SOURCE_ADMISSION.md"
+        ],
+        "decision": "public"
+      },
+      "response_schema": {
+        "status": "verified",
+        "evidence_refs": [
+          "https://www.grants.gov/api/common/fetchopportunity",
+          "docs/NIH_SOURCE_ADMISSION.md"
+        ]
+      },
+      "bounded_sample": {
+        "status": "verified",
+        "evidence_refs": [
+          "https://www.grants.gov/api/common/search2",
+          "docs/NIH_SOURCE_ADMISSION.md"
+        ]
+      },
+      "complete_pagination": {
+        "status": "verified",
+        "evidence_refs": [
+          "https://www.grants.gov/api/common/search2",
+          "docs/NIH_SOURCE_ADMISSION.md"
+        ]
+      },
+      "replay_keyset": {
+        "status": "verified",
+        "evidence_refs": [
+          "docs/NIH_SOURCE_ADMISSION.md"
+        ]
+      },
+      "stable_identity": {
+        "status": "verified",
+        "evidence_refs": [
+          "https://www.grants.gov/system-to-system/grantor-system-to-system/web-services/create-opportunity-package",
+          "docs/NIH_SOURCE_ADMISSION.md"
+        ]
+      },
+      "round_semantics": {
+        "status": "verified",
+        "evidence_refs": [
+          "https://grants.nih.gov/grants/guide/pa-files/PA-25-301.html",
+          "docs/NIH_SOURCE_ADMISSION.md"
+        ]
+      },
+      "lifecycle_semantics": {
+        "status": "verified",
+        "evidence_refs": [
+          "https://grants.gov/help/search-grants/search-grants-tab",
+          "docs/NIH_SOURCE_ADMISSION.md"
+        ]
+      },
+      "reuse_terms": {
+        "status": "verified",
+        "evidence_refs": [
+          "https://www.grants.gov/api/terms-conditions",
+          "docs/NIH_SOURCE_ADMISSION.md"
+        ],
+        "decision": "permitted"
+      },
+      "entity_reconciliation": {
+        "status": "verified",
+        "evidence_refs": [
+          "docs/NIH_SOURCE_ADMISSION.md"
+        ]
+      }
+    },
+    "lifecycle_policy": "Reacquire exact search and detail twice before each operator intake. Reject missing/extra hits, changed identity, unpublished/non-posted status, malformed or changed replay, or incomplete schedule. Preserve last-good; investigate/requalify status changes, never infer deletion from absence. No automatic tombstones.",
+    "freshness_policy": "Refresh before each operator intake and on a source notice; recurrence remains outside admission acceptance. Do not present stale observations as current.",
+    "attribution_formatter": "config/grants-source-attribution.form.json"
+  }
+]

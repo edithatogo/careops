@@ -1,5 +1,8 @@
 import sys,unittest,io,zipfile,hashlib
 from pathlib import Path
+from uuid import UUID
+
+SYNTHETIC_TEMPLATE_UID = str(UUID(int=2))
 from xml.sax.saxutils import escape
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from ppg_sharepoint_cover import FIELDS,inspect_cover,admit_cover,build_qualification_flow
@@ -32,7 +35,7 @@ class CoverTests(unittest.TestCase):
             'Empty':{'type':'Compose','inputs':None},
             'Read':{'type':'OpenApiConnection','inputs':{'host':{'apiId':'/providers/Microsoft.PowerApps/apis/shared_sharepointonline','operationId':'HttpRequest','connectionName':'shared_sharepointonline'},'authentication':"@parameters('$authentication')",'parameters':{}}}}}}}
         before=copy.deepcopy(base)
-        pin={'ServerRelativeUrl':'/sites/test/template.docx','UniqueId':'22222222-2222-4222-8222-222222222222','ETag':'"1"'}
+        pin={'ServerRelativeUrl':'/sites/test/template.docx','UniqueId':SYNTHETIC_TEMPLATE_UID,'ETag':'"1"'}
         args=('https://example.sharepoint.com/sites/test','11111111-1111-4111-8111-111111111111',pin,'/sites/test/outputs/template.docx',values)
         result=build_qualification_flow(base,*args)
         self.assertEqual(base,before)
@@ -67,7 +70,7 @@ class CoverTests(unittest.TestCase):
         with self.assertRaises(ValueError):inspect_cover(raw,v)
     def test_probe_is_standard_copy_only_and_preserves_template(self):
         _,values=fixture();base={'properties':{'displayName':'Fictional','connectionReferences':{'shared_sharepointonline':{'tier':'Standard','id':'/providers/Microsoft.PowerApps/apis/shared_sharepointonline'}},'definition':{'actions':{'Read':{'type':'OpenApiConnection','inputs':{'host':{'apiId':'/providers/Microsoft.PowerApps/apis/shared_sharepointonline','operationId':'HttpRequest','connectionName':'shared_sharepointonline'},'parameters':{}}}}}}}
-        pin={'ServerRelativeUrl':'/sites/test/template.docx','UniqueId':'22222222-2222-4222-8222-222222222222','ETag':'"1"'}
+        pin={'ServerRelativeUrl':'/sites/test/template.docx','UniqueId':SYNTHETIC_TEMPLATE_UID,'ETag':'"1"'}
         flow=build_qualification_flow(base,'https://example.sharepoint.com/sites/test','11111111-1111-4111-8111-111111111111',pin,'/sites/test/outputs/template.docx',values)
         self.assertEqual(flow['properties']['state'],'Stopped')
         copy=flow['properties']['definition']['actions']['Copy_cover']['inputs']

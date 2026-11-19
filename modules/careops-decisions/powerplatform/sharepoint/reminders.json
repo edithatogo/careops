@@ -1,0 +1,124 @@
+{
+  "schema": "decisions.workspace.sharepoint-flow.v1",
+  "flow": {
+    "name": "reminders",
+    "displayName": "Reminders",
+    "solution": "Decisions SharePoint meeting profile",
+    "track": "track-06-automation-integrations_20260502",
+    "status": "source-contract; native-binding-and-parity-pending",
+    "trigger": {
+      "type": "schedule",
+      "schedule": {
+        "frequency": "daily",
+        "timeZone": "Australia/Sydney"
+      },
+      "manualInputs": [
+        "reminderWindowHours"
+      ]
+    },
+    "inputs": {
+      "sourceFields": [
+        "dft_MeetingId",
+        "dft_Subject",
+        "dft_StartDateTime",
+        "dft_InviteRequested",
+        "dft_LastReminderSentOn",
+        "dft_MeetingStatus"
+      ],
+      "environmentVariables": [
+        "decisions_ReminderWindowHours",
+        "decisions_IntegrationLogRetentionDays"
+      ],
+      "readinessChecks": [
+        "decisions_ReminderWindowHours is configured before reminder queries run",
+        "only meetings with status Scheduled and InviteRequested are eligible for reminders",
+        "a meeting is skipped if a reminder was already sent within the current reminder window",
+        "a meeting switchboard check is resolved before reminders are sent for that meeting"
+      ]
+    },
+    "outputs": {
+      "preview": "Eligible meeting identities and reminder content for review",
+      "sharepointWrites": [
+        "dft_IntegrationLog preview receipt only"
+      ]
+    },
+    "idempotency": {
+      "strategy": "skip-if-reminder-sent-this-window",
+      "keyFields": [
+        "dft_MeetingId",
+        "dft_LastReminderSentOn"
+      ],
+      "replayGuard": "meeting id + last reminder timestamp + reminder window"
+    },
+    "environmentVariableMapping": [
+      {
+        "variable": "decisions_ReminderWindowHours",
+        "type": "Number",
+        "purpose": "Hours before meeting start to consider a reminder due",
+        "usedInStep": "check-reminder-due",
+        "sampleValue": "24"
+      },
+      {
+        "variable": "decisions_IntegrationLogRetentionDays",
+        "type": "Number",
+        "purpose": "Retention period for integration log entries",
+        "usedInStep": "all",
+        "sampleValue": "90"
+      }
+    ],
+    "retryPolicy": {
+      "type": "none"
+    },
+    "connectorCalls": [
+      {
+        "connector": "SharePoint",
+        "action": "Get items from bound meeting List with indexed time/meeting filter and pagination"
+      },
+      {
+        "connector": "SharePoint",
+        "action": "Create uniquely keyed preview receipt in existing IntegrationLog"
+      }
+    ],
+    "steps": [
+      {
+        "name": "load-eligible-meetings",
+        "kind": "sharepoint.getItems",
+        "list": "dft_Meeting",
+        "predicate": "Configured window, current occurrence, requested reminder and resolved meeting switchboard"
+      },
+      {
+        "name": "prepare-preview",
+        "kind": "compose",
+        "values": "Selected meeting identities and reviewed reminder text; no dispatch"
+      },
+      {
+        "name": "record-preview",
+        "kind": "sharepoint.createItem",
+        "list": "dft_IntegrationLog",
+        "status": "Preview",
+        "idempotency": "Source-qualified meeting + source revision + window + operation key; reuse exact receipt"
+      }
+    ],
+    "storageContract": {
+      "schema": "schema.json",
+      "logicalFields": "Existing dft_ symbols are logical field aliases; resolve through exact private list/column bindings. Do not treat them as confirmed native internal names.",
+      "identity": "Resolve source-qualified RecordKey to one numeric item ID; zero/multiple matches stop. Preserve original source IDs.",
+      "writes": "Read exact target and ETag; conditional MERGE; stop on 412 or uncertain acknowledgement. Never wildcard ETag or blind upsert.",
+      "effects": "Readiness conditions terminate the branch; logging Skipped must not fall through to external effects. No automatic mutation retries.",
+      "relations": "Validate source-qualified reference existence; no inferred authority or permission from list values."
+    },
+    "behaviorLimit": "No actual notification action is implemented. Do not update LastReminderSentOn or record delivery success from preview generation. Delivery remains Off.",
+    "replacesContract": "powerplatform/src/flows/reminders.yaml"
+  },
+  "testHooks": [
+    {
+      "name": "reminders-daily-run",
+      "description": "Run the scheduled reminder flow and confirm eligible meetings receive a reminder log and skipped meetings do not.",
+      "expected": [
+        "eligible meetings get a reminder log entry each",
+        "recently reminded meetings are skipped",
+        "integration log success and skip rows written per meeting"
+      ]
+    }
+  ]
+}

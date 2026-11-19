@@ -1,5 +1,3 @@
-# Copyright 2026 PPG Workbench contributors
-# SPDX-License-Identifier: Apache-2.0
 """Minimal portable standards/evidence checks; no native writes or decisions.
 
 Reuses the existing hierarchy contract. Native field bindings and source captures

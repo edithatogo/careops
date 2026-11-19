@@ -8,18 +8,40 @@ import argparse
 import json
 from pathlib import Path
 from urllib.parse import urlparse
+import re
+from uuid import UUID
 
 SOURCE_FIELDS = ('rawSourceRecordRef', 'sourceAsOfUtc', 'sourceCustodian',
                  'sourceDocumentId', 'sourceNextReviewDateRaw', 'sourceNextReviewMonth',
                  'sourceRisk', 'sourceRowNumber', 'sourceSnapshotRef', 'sourceStatus', 'sourceTitle')
 
 
+def private_output_path(path, root=None):
+    """Tenant-bound requests must stay physically inside this repo's .local."""
+    root = Path.cwd() if root is None else Path(root)
+    requested = Path(path)
+    output = (requested if requested.is_absolute() else root / requested).resolve()
+    private_root = (root / '.local').resolve()
+    if not output.is_relative_to(private_root) or output == private_root:
+        raise ValueError('Tenant-bound definitions must remain under the repo .local')
+    return output
+
+
 def build(binding, source_binding, *, manual=False, qualification_suffix=""):
-    if qualification_suffix and (not qualification_suffix.replace("-", "").isalnum() or len(qualification_suffix) > 64):
+    if not isinstance(qualification_suffix, str) or (qualification_suffix and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,63}', qualification_suffix)):
         raise ValueError("invalid qualification suffix")
     site = binding['destination']['siteUrl']
+    if not isinstance(site, str) or any(c in site for c in "'\"\\%") or any(ord(c) < 33 for c in site):
+        raise ValueError('Unsafe site binding')
+    parsed = urlparse(site)
+    if (parsed.scheme != 'https' or not parsed.hostname or not parsed.hostname.endswith('.sharepoint.com')
+            or parsed.username or parsed.password or parsed.port or parsed.query or parsed.fragment
+            or not re.fullmatch(r'/(?:sites|teams)/[A-Za-z0-9][A-Za-z0-9_-]*(?:/[A-Za-z0-9][A-Za-z0-9_-]*)*', parsed.path)):
+        raise ValueError('Expected a canonical SharePoint site binding')
     library = urlparse(site).path + '/PPG Review Evidence'
     catalogue = binding['destination']['catalogueListId']
+    if not isinstance(catalogue, str) or str(UUID(catalogue)) != catalogue:
+        raise ValueError('Expected a canonical catalogue identity')
     refs = {'shared_sharepointonline': source_binding['refs']['shared_sharepointonline']}
     actions = {}
 
@@ -268,8 +290,10 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, default=Path('.local/monthly-report/create.json'))
     parser.add_argument('--manual', action='store_true', help='Qualification trigger; production uses monthly recurrence')
     args = parser.parse_args()
-    if '.local' not in args.output.parts:
-        parser.error('Tenant-bound definitions must remain under .local')
+    try:
+        args.output = private_output_path(args.output)
+    except ValueError as error:
+        parser.error(str(error))
     request = build(json.loads(args.binding.read_text()), json.loads(args.source_binding.read_text()), manual=args.manual)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(request, indent=2) + '\n')

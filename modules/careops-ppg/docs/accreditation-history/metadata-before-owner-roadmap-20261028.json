@@ -1,0 +1,1078 @@
+{
+  "track_id": "ppg_accreditation_evidence_20261024",
+  "type": "feature",
+  "status": "in_progress",
+  "created_at": "2026-10-24T00:00:00+10:00",
+  "updated_at": "2026-10-28T09:29:07.893713+00:00",
+  "description": "Reusable standards/evidence foundation with optional accreditation workflow; NSQHS then one Clinical Care Standard then PMAQ",
+  "implementation_started": true,
+  "native_qualified": false,
+  "full_track_acceptance_achieved": false,
+  "priority": "NSQHS first, one Clinical Care Standard second, PMAQ PGY1 third",
+  "related_tracks": [
+    "ppg_external_publication_catalogue_20261024",
+    "ppg_standards_flow_sourcing_20261024",
+    "ppg_catalogue_relationship_completion_20261024"
+  ],
+  "dependency_scope": "AC-01 minimal contract with EC-02/FS-02 before population; FS-04 then EC required captures feed AC-03/04; no whole-track cycle",
+  "next_action": "Continue the existing-owner-only workflow. Requalify the saved client SDK identity through the retained shared-auth owner/same-client recipe after SDKPrincipalUnverified, then read one exact target and resume bounded evidence/reviewer/expectation and recovery checks. Do not reset shared auth or weaken pins. Other-user access testing is deferred by user scope, not an owner-use prerequisite. Preserve source authority, no-email, human judgement and Stroke/PMAQ source/native gates. Keep AC-14 Stopped; do not archive.",
+  "premium_connectors_allowed": false,
+  "copilot_required": false,
+  "contract_revision": "v3-foundation/minimal-interchange-v1",
+  "execution_sequence": [
+    "AC-01/02/10 minimal contract with EC-02/FS-02",
+    "FS-04 then EC corpus and AC-03/04/05",
+    "AC-06/11/12 NSQHS pilot",
+    "AC-07/13 and AC-16 NSQHS reference acceptance",
+    "AC-17/18/19 one Clinical Care Standard without accreditation cycle",
+    "AC-08 PMAQ fixtures then AC-20 reuse consolidation",
+    "AC-14/15 readiness/workspace and AC-09 final recovery"
+  ],
+  "future_capability_map_status": "deferred_context_only_not_commissioned",
+  "scope_expanded": false,
+  "implementation_evidence": "docs/nsqhs-acceptance-milestone-20261025.md",
+  "local_action_candidates": 151,
+  "local_subclause_leads": 281,
+  "normative_requirements_complete": true,
+  "native_writes_this_increment": 76,
+  "normative_ledger_scope": "Pinned NSQHS second edition, May 2021 capture; eight standards, 29 criteria, 151 actions, 336 lettered clauses, nine nested list items; source and native register reports retained.",
+  "native_register_qualified": true,
+  "native_workflow_qualified": "One synthetic versioned narrative path has exact source/evidence citations, forward/reverse native lookup readback, version history, unchanged replay, stale-ETag conflict rejection and explicit Unknown assessment state. One technical synthetic improvement traceability record links exact context/assessment/requirement/evidence keys with reverse-query and pagination readback; effectiveness remains Unknown and no practice judgement is made. A bounded PPG identity/version extension adds exact SharePoint file versions 1.0 and 2.0, two Proposed identity-only links, two Unknown assessments, zero-write replay, and conditional link correction with item history preserved; the publisher edition and approval remain unconfirmed; a bounded content screen now supports candidate subject relevance for the discharge source and direct textual relevance of Patient Identification to actions 6.05/6.06, with mappings still Proposed and assessments Unknown. One synthetic request/response receipt path now links an exact expectation, assessment, requirement, context, mapping and evidence file-history version; a late receipt remains unreviewed/unaccepted and the request open. Read-only reconciliation found zero duplicates and preserved human edits, Proposed/Unknown states and versions. Person-specific role assignment, reassignment, restricted-principal, review/acceptance, notification and broader recovery paths remain open. Optional official guidance navigation is additionally qualified for 167 source-locator references with exact lookup readback, indexed reverse queries, full pagination, and unchanged replay; this does not close restricted-principal, source-backed local expectation, or operational acceptance gates.",
+  "native_recovery_qualified": "Original selected synthetic pilot recovery plus additive versioned same-site recovery of narrative logical/native versions 1.0-3.0, one synthetic improvement traceability record, selected NSQHS source capture versions 1.0 and 2.0, and the PPG identity/version extension. PPG recovery includes 5 exact requirement nodes (Standard 6, criteria 19/20, actions 6.02/6.05), 2 PPG evidence-version rows and byte-verified artifacts (source versions 1.0/2.0, equal SHA-256 but distinct identities), 2 Proposed mappings and 2 Unknown assessments. The recovery-only requirements list gained optional RequirementCode and ParentRequirementKey text fields; the live requirement register was unchanged. Exact keys/fields/source links, forward/reverse navigation, page-size-one pagination, unchanged replay, zero duplicates, file hashes, and preservation of all pre-existing recovery rows read back. Earlier stale conditional conflict returned HTTP 412 and preserved the human-edit sentinel; conditional capture-reference update (ETag 1 to 2) preserved its history. The separate 533-node requirement corpus recovery was freshly reconciled on 27 October with zero missing keys or source/recovery field mismatches. CLI writer route qualified through SharePoint Owners group membership chain; separate currentuser REST route returned 403. Anonymous reads of the new recovered files returned 403 without body reads; no authenticated restricted-principal test. The recovery target inherits the same-site boundary; complete native file-history recovery across the wider source library and human acceptance remain open.",
+  "ac07_historical_source_version_20261026": "Exact SharePoint REST version GET returned source native version ID [private receipt] / label 1.0, HTTP 200, PDF signature, 2,794,382 bytes, SHA-256 f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97. Bytes match retained current source version 2.0 while native identities remain distinct. Added v1.0 bytes as a separate isolated file and verified exact byte hash on readback; conditionally updated the existing v1 capture-reference row and preserved its prior item version. Source v2.0 reference and artifact remain separate. See docs/nsqhs-ac07-historical-source-version-20261026.md and private receipts.",
+  "ac10_source_provenance": "Official workbook and infection-prevention addendum captures have action-code-only page locators for all 151 May 2021 action identities (148 workbook, 19 addendum, 16 overlap); edition equivalence is not asserted and the Commission describes evidence examples as optional. A versioned native SharePoint guidance-reference list links 167 locator records to exact requirement and capture items, with complete paged readback, indexed reverse queries, and zero-write replay. The searched CHHHS Executive Director accreditation evidence folder was empty. A read-only OneDrive search found a 2026 ELC brief marked For decision with a blank outcome and a proposed action/evidence mapping; it does not establish an approved local expectation or operational owner. Local authority remains unresolved; no obligation or identity is invented.",
+  "ac11_local_request_lifecycle": "fictional request/response and versioned narrative contract passes 50 tests and 2 subtests on Python 3.15.1; one native synthetic narrative has exact source/evidence citation, lookup readback, version history, unchanged replay and stale-ETag conflict proof, with a recovered copy retaining native versions 1.0-3.0. A native synthetic request now links exact context, expectation, assessment and requirement, carries a technical owner role/due date, and has an assignment event plus a late receipt linked to exact evidence version 1.0. Stable-key reconciliation found one request and two events, zero duplicates; read-only replay preserved the edit sentinel, Proposed mapping, Unknown assessment and both evidence versions. The request remains open; receipt is not reviewed/accepted and no operational person is assigned. A read-only alert audit found no request-list alert or reference in 37 PPG flow definitions; Power Automate failure-alert list/detail reads disagree, SharePoint sign-off remains enabled; the maker Settings pane exposes no account-wide failure-notification preference, while separate tenant/admin controls remain unexamined. Reviewed evidence, operational role binding, reassignment and restricted-user behavior remain open.",
+  "ac12_local_improvement_traceability": "fictional observation/finding/action-reference/measurement/effectiveness chain and restricted-view contract passes 61 tests and 2 subtests on Python 3.15.1; one native synthetic technical traceability case resolves context, assessment, requirement and evidence-version lookups, and reverse requirement/evidence queries return the exact row. Recovered case preserves unknown effectiveness, no owner/action, no baseline/follow-up and no human judgement. Operational practice evidence and restricted-principal readback remain open.",
+  "ac13_local_decision_change_tracking": "fictional source-backed decision/condition/change contract passes 71 tests and 2 subtests on Python 3.15.1; native decision schemas are qualified, while source links, issuer authority, records, conflict handling and recovery remain open",
+  "ac10_current_authority_recheck": "Exact read-only SharePoint read on 26 October found the CMO-hosted v4 ToR DOCX/PDF at native version 1.0 with no history; the PDF has a valid DocuSign signature over signed byte ranges but not the whole file, with certificate validation unknown. A later committee-site message contains a v5 draft dated 14 August with blank approval fields and asks for review. The 17 September minutes still call for reviewing delegations and clarifying the PP&G endorsement boundary. A targeted Outlook-browser search on 27 October found a 18 September CMO-office email with a 198 KB attachment named Standard 4 - Medication Safety Committee Terms of Reference — retained revised attachment.docx, described in the message as a revision supplied for further review. The preview's first page identifies a Medication Safety Committee ToR and names the CMO as Chair; edition and approval content were not verified. This adds evidence of a draft, not approval. The saved M365 CLI app still lacks Mail.Read; this denial is client/operation-scoped. These conflicting copies do not resolve current authority or bind the PPG catalogue custodian label to this committee. AC-10 remains partial; no request or native record was created. Private exact file/hash/version and folder-search receipts are under .local/accreditation-ac10-search-20261026/. The 28 October exact-byte SharePoint read retrieved both same-name 17 September minutes items; each is native version 1.0, has no returned history, and the two 326,337-byte files are SHA-256 identical (f0e1f633232ad89c2dc22da2e194586a4f1d4dfd19222def261aa6b4378a5d65). The minutes explicitly assign a ToR/delegations/authority review; the July 2027 annual ToR entry belongs to CGOC. This confirms review is in progress but not approval or currentness. Private receipt .local/accreditation-ac10-search-20261028/sept-minutes-exact-read-20261028.json. AC-10 remains partial.",
+  "ac10_schema_readback_20261026": "Fresh M365 CLI reads succeeded for all five bound lists. Versioning is enabled and list permissions inherited. Current custom columns include indexed stable requirement, context, evidence-version, mapping and assessment keys and typed source/capture fields. Exact schema and group identity receipts are private.",
+  "ac17_candidate_selection": "Prepared June 2026 ACSQHC Stroke Clinical Care Standard. Local byte captures cover current PDF/DOCX, eight quality statements, 25 current METEOR definitions, support dispositions, archived 2015/2019 PDFs and 17 prior definitions. Public METEOR confirms set-level supersession (817660 supersedes 719072). A 27 October standard-page fetch of all 17 retained 2019 item IDs returned HTTP 200, but no page exposed Relational Attributes or a superseded term; the retained ledger records all 17 Qualified. The API endpoint inventory lists search and GET-by-ID but no revision-history endpoint. The API is free but requires a natural-person account, registration and approval, then key generation; no account or request was created. Current/prior crosswalk and sequential history remain unverified. Five longer PDF/DOCX paragraphs have source page locators; all 107 short DOCX paragraphs now have PDF page locators, 96 from unique normalized token positions and 11 from rendered-page/context reconciliation with capture hashes; all 694 DOCX paragraphs have a match or explicit disposition, including 668 whitespace-normalized page matches, 19 ordered token-only matches, five longer layout-normalized paragraphs, one text-box heading, and one remaining contact-block mismatch at paragraph 761; all five word sequences are accounted for after hyphenation/layout normalization. Exact current publisher HTML re-fetch had 27 volatile-only raw-byte differences; after normalizing only CSP nonces and generated accordion IDs, all 29 pages matched exactly. The retained PDF/DOCX files remain separate hashed captures. The check confirms a PDF/DOCX final-page discrepancy: PDF text layer has an unrelated hidden title, and the rendered formats differ in page count/printed page and copyright year (66/2026 versus 68/2025); full paragraph/visual parity and source completeness remain open; the Commission presents them as two format captures of one June 2026 edition, not separate editions. The 49-entry bibliography is accounted (7 Commission-issued citations, 42 third-party citations); those third-party works remain reference-only, with no full-text capture claim. AC-16 remains open; no AC-18 native population.",
+  "ac11_13_native_schema_20261026": "Six additive, versioned SharePoint lists and 101 contract fields, plus 19 native Lookup relationships to exact unique indexed stable keys, created/read back through M365 CLI. Two lists contain one synthetic narrative and one synthetic technical traceability case; four AC-11/13 request, response-event, decision and decision-event lists remain empty. Narrative has logical v2.0 and SharePoint versions 1.0-3.0; the case retains exact lookup links and Unknown effectiveness. Two Improvement Case lookups are unindexed under SharePoint’s 20-index ceiling while their stable-key text columns remain indexed. The isolated same-site recovery extension adds two versioned lists and restores those same two records; this is not a separate security boundary. No operational action, request/response, external decision, notification or readiness record was written. Exact receipts are private under .local/accreditation-native-links-v1-20261026/ and .local/accreditation-native-links-v1-20261026/recovery-extension/. AC-10 schema/guidance-reference substeps are complete, but approved local expectation/current role binding remains open; request/response, restricted-principal tests and full-corpus source-history recovery remain open. Selected source capture v1.0/v2.0 recovery and AC-16 human acceptance remain separate gates.",
+  "ac10_guidance_native_write_20261026": "New additive list PPG Accreditation Guidance References ([private native identifier; see the .local receipt]) inherits site permissions and has versioning plus the exact required/indexed/unique and lookup schema. 167 references (148 workbook capture native item ID [private receipt]; 19 addendum capture native item ID [private receipt]) were created through bounded M365 CLI batches. All expected fields and lookup IDs match across page-size-25 reads (25 x 6, 17, terminal empty), zero duplicates, reverse indexed queries return 148/19 by capture and representative action-key counts, and unchanged replay creates zero rows while preserving IDs and Modified timestamps. The initial comparison difference was normalized SharePoint Boolean false, with exact reread; no conflicting source or requirement rows were written. Restricted-principal behavior is untested; AC-10 remains partial because a local expectation and accountable operational owner are unavailable.",
+  "ac10_expectation_schema_readback_20261026": "The additive expectation/responsibility schema is applied and exactly read back: 38 configured fields across two new versioned lists, three lookups on those lists plus the additive request lookup to exact list/key targets, and 102 pre-existing request fields preserved (103 total). Index counts are 7/7/13; all three lists are empty and inherit permissions. Receipt is private under .local/accreditation-native-expectations-v1/postchange/schema-readback.json. This completes schema migration/readback only; AC-10 authority and current operational accountability remain unresolved.",
+  "ac10_strategic_source_followup_20261026": "A direct bounded listing and read of the ELC Strategic branch covered the May-July 2026 minutes and outstanding-actions workbook; exact current file metadata and version labels are privately retained. Text extraction found no NSQHS, Standard 4, or medication-related terms. This is not a site-wide absence claim and does not establish approval, closure, or current owner.",
+  "ac10_local_source_review_20261026": "Read-only SharePoint reads confirmed a six-page Medication Safety Committee ToR, internal edition 4.0 dated 24 March 2026, current file version 1.0. It defines monthly/annual evidence products and role-based Chair duties. The document claims endorsement/approval/noting but has blank name/signature/date fields. The latest minutes in the exact October folder (17 September meeting) state the committee's policy/procedure endorsement boundaries are under review; its action register is not a closure receipt. The PPG Catalogue's in-date Standard 4 policy custodian label is not resolved to this committee and has no identity-decision reference. A bounded CLI mailbox search failed because its app lacks Mail.Read (only Sites.Read.All); no alternate client was used. AC-10 remains partial. See docs/accreditation-evidence-expectation-followup-20261026.md.",
+  "ac11_modern_rule_inventory_20261026": "Fresh exact-site SharePoint metadata exposed GetAllRules with required Boolean flags. A POST to the exact request list included includeQuicksteps=true and includeAutomaticRules=true (sanitized transport verification) and returned zero modern rules. Legacy alerts and 37 PPG flow definitions also had no request-list path. Global notification preferences remain unexamined and Power Automate failure-alert reads disagree; no request was created or message sent. Sanitized receipt and private native response are under .local/accreditation-native-expectations-v1/postchange/request-list-rules/.",
+  "ac09_full_corpus_recovery_preflight_20261026": "Fresh owner-aware M365 CLI readback verified the exact source register and recovery list, the nested Owners-group writer membership, versioning, inherited permissions, unique indexed RequirementKey, six compatible recovery fields, and exact 2,794,382-byte source capture hash. After reconciliation, the recovery list contained all 533 manifest keys with zero missing rows, zero source/record field mismatches and zero schema differences; the source list retained 536 rows, including three out-of-manifest 2026 draft keys. Private receipt: .local/accreditation-native-links-v1-20261026/nsqhs-full-corpus-recovery-preflight-20261026T231240556Z.json.",
+  "ac09_full_corpus_recovery_native_20261026": "The separate versioned recovery requirements list now contains 533 exact NSQHS May 2021 nodes, matching all expected keys, kinds, parents, source locators, edition/capture associations and page-specific links. Sequential 25-row checkpoints covered 526 candidate creates; prior interrupted writes were reconciled by exact readback. Final read-only replay verified all 526 candidate rows with zero writes, six-page pagination, 533-node forward reachability and 533 reverse capture matches. Preserved the seven original rows, 22 pre-existing versions across the 14-row recovery baseline, and five byte-verified legacy links; no permissions changed. Recovery receipt: .local/accreditation-native-links-v1-20261026/nsqhs-full-corpus-recovery-write-receipt-attempt7-20261026.json. Target inherits same-site access; restricted-principal behavior is untested.",
+  "ac06_catalogue_currency_recheck_20261026": "Fresh exact-target reads found PPG Catalogue native item ID [private receipt] (Discharge Summary procedure), list-item version 2.0, sourceStatus OVERDUE and next review 2025-08; its content capture internally labels version 7.0 effective 2023-08 and review 2025-08, with publisher edition unconfirmed. A bounded Catalogue lookup found Patient Identification procedure native item ID [private receipt], source ID [private policy source ID; see .local receipt], IN DATE, next review 2029-07, list-item version 2.0. A 27 October exact-file readback verified the latter file identity, retained file-history versions, all three byte-identical OneDrive source identities, and bounded content locators for NSQHS actions 6.05 and 6.06; archive currency/approval is still unconfirmed. Search receipt: .local/accreditation-native-links-v1-20261026/ac06-catalogue-lookup-20261026.json.",
+  "ac06_patient_identification_review_20261027": "Catalogue native item ID [private receipt] (DocumentUID [private native identifier; see the .local receipt]; [private policy source ID; see .local receipt]) reports IN DATE/review 2029-07. Exact archive file UniqueId [private native identifier; see the .local receipt] is 1,393,259 bytes, SHA-256 d971b83fcca16cdcbf1ed78885b8023156d86f60d795b0f0ac07c7dd5a411fab; archive file versions 1.0 and 2.0 and separate list-item version 2.0 are preserved, and three distinct OneDrive source files at 1.0 have equal bytes/hash. PDF v5.0 effective 13 July 2026 has bounded relevant content at pp. 3-4, 7 and 16. No native row changed; mapping state remains Proposed and assessment Unknown. Approval/source authority, applicability, practice and effectiveness remain unverified. See docs/accreditation-ac06-patient-identification-procedure-review-20261027.md and private `.local/accreditation-native-links-v1-20261026/` receipts. A 12 October committee-packet register copy corroborates the IN DATE status, Published date 1 July 2026, and role attributions (Chair, Communicating for Safety Committee custodian; EDAH authorising role; Executive Director Allied Health hierarchy). PDF page 21 visually confirms a blank approval signature, self-referential Supersedes V5.0, and revision history ending at v4.1. Thus publication/status/role evidence does not resolve approval or current authority. Current master register v1795.0 (UniqueId [private native identifier; see the .local receipt], SHA-256 a4f2960aa072cdbaef7edd7817e87b793efce40f55f4313be3c54a62f7154037; 1,794 prior contiguous versions retained natively) independently repeats IN DATE, Published 1 July 2026 and role fields; its Last Reviewed history ends at November 2024 and does not resolve the PDF approval/revision defects. Only current register bytes were captured; prior register binaries were not downloaded. Filtered row receipt: .local/accreditation-ac10-search-20261026/master-register-target-rows-20261027.json. Authenticated browser search by exact source ID returned no results in the Clinical Leadership site or organization search; the UI displayed a Restricted Search Banner. Exact title search surfaced the existing OneDrive/archive copies and a historical signed v1.0 candidate in Final Evidence - ACHS Assessment, but opening that item returned Access Denied; no content or metadata was read. This does not prove absence or current approval. Receipt: .local/accreditation-native-links-v1-20261026/ac06-patid-sharepoint-search-20261027.json.",
+  "ac10_current_packet_review_20261027": "Fresh retained-identity M365 CLI read of the exact Committee 10 October packet and all immediate sections found only 17 September minutes and a separate Drugs and Therapeutics Management Committee action register; the ToR edit message is dated 16 September and no approved v5 ToR was present in this bounded packet. The packet's Standard 4 policy workbook row is IN DATE, review 1 June 2027, custodian Chairs Standard 4 Committee, authoriser CE, executive hierarchy Executive Director Medical Services, Published blank; comment says package returned for questions and corrected authoring signatures. This conflicts with unresolved ToR approval path and is not a valid approval or current-owner decision. Exact action-register PDF SHA-256 23a40fc8b6337170a2cb3a5397364de18de35c243c23018b4b412251c9f08947, version 1.0, has no older version and no Medication Safety ToR closure. The 985-row workbook exact capture SHA-256 938359c790927483c57fe57a22526fb35c3847e3128fcbcb81062e5fe2982b28, version 1.0, no history. AC-10 remains open; no native change, request, or permission change. See docs/accreditation-evidence-expectation-followup-20261026.md and private `.local/accreditation-ac10-search-20261026/` receipts. A later exact current master-register capture (native version 1795.0, modified 23 October 2026, same SHA-256 and identity cited in ac06_patient_identification_review_20261027) repeats the Standard 4 IN DATE / 1 June 2027 row, CE authoriser, EDMS hierarchy and returned-signatures comment, with Published blank. It also repeats Patient Identification IN DATE / Published 1 July 2026 while its recorded Last Reviewed field ends at November 2024, and Discharge Summary OVERDUE. These register assertions do not establish approval, ToR authority or current operational ownership. Private filtered rows: .local/accreditation-ac10-search-20261026/master-register-target-rows-20261027.json.",
+  "ac10_master_register_readback_20261027": "Exact read-only current SharePoint master register: file UniqueId [private native identifier; see the .local receipt], native version 1795.0, modified 2026-10-23T06:49:19Z, 2,055,398 bytes, SHA-256 a4f2960aa072cdbaef7edd7817e87b793efce40f55f4313be3c54a62f7154037. Native history lists 1,794 contiguous prior versions (1.0–1794.0); only current binary was downloaded, history unchanged. Rows: Patient Identification is IN DATE, Published 2026-07-01, next review 2029-07-01, roles Chair/EDAH/Executive Director Allied Health, Last Reviewed ends 11/2024; Standard 4 Medication Safety is IN DATE, next review 2027-06-01, CE authoriser/EDMS hierarchy, Published blank, package returned for corrected authoring signatures; Discharge Summary remains OVERDUE, next review 2025-08-01, Published blank. This readback updates source currency context but does not prove approval or authority. Private receipt: .local/accreditation-ac10-search-20261026/master-register-target-rows-20261027.json.",
+  "ac10_standard4_archive_source_versions_20261027": "Exact Catalogue native item ID [private receipt] (DocumentUID [private native identifier; see the .local receipt], source ID [private policy source ID; see .local receipt], status IN DATE/review 2027-06, list-item v2.0) links to archive native item ID [private receipt]/file UniqueId [private native identifier; see the .local receipt] (PPGPolicyEdition 3.0, list-item v2.0). Native archive file version 2.0 and prior ID512/1.0, plus two distinct OneDrive source files at 1.0, all have 617,885 bytes and SHA-256 c87657d5a553b505ec07da19070bd2af988f187a8aa9a8e225fbc18ef1c02259; native histories preserved. PDF internal v3.0 is effective 13 August 2024/review July 2026; approval page 11 names Chief Executive Officer but signature field is blank and pdfsig reports no digital signature. Master register current row says review June 2027 and package returned for corrected signatures; its Last Reviewed ends June 2024. Thus the captured 2024 bytes and duplicate file versions do not establish the Catalogue V3.0-0626 current source or approval. Exact-ID/title SharePoint search is bounded and not an exhaustive absence proof. See docs/accreditation-evidence-expectation-followup-20261026.md and private .local/accreditation-ac10-search-20261026/ captures/receipts.",
+  "ac17_local_capture_hash_audit_20261027": "Read-only repo-local Python 3.15.1 audit compared every source-ledger capture path against stored SHA-256 and available byte counts. All 78/78 unique files exist and match, zero errors. Receipt: .local/accreditation-stroke-acquisition-20261026/local-capture-audit-20261027.json. This is local byte-retention proof only; after explicit classification of the known PDF/DOCX differences, one source-completeness gap remains and sourceCompletenessClaim stays false. No native records written.",
+  "ac17_representation_disposition_20261027": "The Commission canonical 2026 resource record lists PDF and DOCX downloads under one June 2026 edition; exact current publisher URLs matched the retained capture hashes. All 694 nonempty DOCX paragraphs now have a match or explicit disposition, including the non-normative back-cover/contact block difference; all eight statements and 25 current indicator definitions remain linked. The 2025/2026 footer difference, differing pagination, and invisible PDF text-layer Colonoscopy title are retained as known representation differences. PDF and DOCX capture identities remain distinct; full equivalence is not claimed. The 2015/2019 historical PDF captures have verified archive-origin CDX digests and matching local hashes, while live-origin retrieval is unavailable. METEOR item-level history/crosswalk remains unresolved, so source completeness remains false. The 49-entry bibliography is accounted for; 42 third-party works remain reference-only and no external publication body is claimed captured. See docs/clinical-care-standard-selection-20261026.md and config/accreditation-stroke-source-ledger-v1.json.",
+  "ac17_historical_archive_disposition_20261027": "Required 2015 and October 2019 full-standard PDFs are retained from timestamped Internet Archive captures of exact Commission-hosted URLs. The archive CDX SHA-1 Base32 digests match recomputation from retained bytes; local SHA-256, byte lengths and paths also match. Current publisher URLs return 404, so no live-origin retrieval is claimed. This closes the local historical-PDF capture gap while preserving that limitation; see config/accreditation-stroke-source-ledger-v1.json and docs/clinical-care-standard-selection-20261026.md.",
+  "ac06_discharge_source_control_20261027": "Exact retained PDF capture for Catalogue native item ID [private receipt], native file versions 1.0/2.0, is 325080 bytes with SHA-256 6e3c62522994a04389fa4b058449c9224fa66873eddfc696db21bb5261dda01d. Visual inspection of page 9 found recorded approval/effective dates 18 August 2023, review date August 2025, an Executive Director Medical Services approving role and a visibly blank signature cell. The revision table records version 7.0 (August 2023) and custodian/endorsing/authorising roles. These printed assertions do not independently establish current approval or currency. Source remains overdue; mappings stay Proposed and assessments Unknown. See docs/accreditation-ac06-discharge-procedure-relevance-screen-20261026.md and private render .local/accreditation-native-links-v1-20261026/discharge-approval-page9-20261027.png. A targeted Outlook attachment-only search for the archived source filename returned no result; this narrow search does not prove absence elsewhere. No email was changed or sent.",
+  "ac06_discharge_fresh_sharepoint_read_20261027": "Read-only SharePoint refresh through the retained pinned M365 CLI Toolkit client; exact Catalogue native item ID [private receipt] remains DocumentUID [private native identifier; see the .local receipt], source ID [private policy source ID; see .local receipt], list-item version 2.0, OVERDUE/review 2025-08. Archive native item ID [private receipt]/file UniqueId [private native identifier; see the .local receipt] remains list/file v2.0, 325080 bytes; current bytes and prior native file version 1.0 both SHA-256 6e3c62522994a04389fa4b058449c9224fa66873eddfc696db21bb5261dda01d. No new version or byte change observed. This does not establish current approval or authoritative later edition; AC-06 remains open. Private receipt: .local/accreditation-ac06-20261027/fresh-sharepoint-read.json.",
+  "ac17_publisher_recheck_20261027": "Repo-local Python 3.15.1 re-fetched the exact 29 ledger URLs for the official ACSQHC catalogue, selected Stroke Standard landing/resource pages, METEOR set 817660 and 25 linked current definitions; all returned HTTP 200. Two responses were byte-identical and 27 had raw-byte differences only in response-specific CSP nonce attributes or generated accordion DOM identifiers. Exact byte comparison after normalizing only these volatile identifiers found zero remaining differences. All new raw HTML captures were preserved separately. This confirms no current selected source-content change in this check; it does not resolve item revision history, archived-origin provenance or PDF/DOCX differences. Source completeness remains false. Raw receipt: .local/accreditation-stroke-acquisition-20261026/publisher-recheck-20261027.json; validated by .local/accreditation-stroke-acquisition-20261026/publisher-recheck-audit-20261027.json. The repo-local audit script is .local/accreditation-stroke-acquisition-20261026/audit_publisher_recheck_20261027.py.",
+  "ac17_meteor_2019_item_pages_20261027": "Fetched all 17 retained 2019 indicator IDs through the public standard HTML view; 17/17 HTTP 200, zero Relational Attributes headings and zero superseded terms. SHA-256 and raw responses are private under .local/accreditation-stroke-acquisition-20261026/meteor-2019-standard-pages-20261027.json and its capture directory. The official endpoint inventory documents GET-by-ID/search for public items, not sequential revision history; no METEOR account/API request created. This does not establish a current/prior indicator crosswalk; sourceCompletenessClaim remains false. Audit: .local/accreditation-stroke-acquisition-20261026/meteor-2019-standard-pages-audit-20261027.json (17/17 hash/length matches, zero issues).",
+  "phase": "follow_on",
+  "execution_eligibility": "eligibility_required",
+  "ac06_discharge_onedrive_source_history_20261027": "The qualified retained SharePoint CLI and identity-pinned REST metadata route resolved the earlier UI search omission. Three exact OneDrive Downloads items were read by UniqueId: source PDF [private receipt] ([private native identifier; see the .local receipt]), source PDF [private receipt] ([private native identifier; see the .local receipt]), and source PDF [private receipt] ([private native identifier; see the .local receipt]). Each is 325080 bytes, native version 1.0, with no historical versions returned by the CLI; all three downloaded byte hashes equal the archived capture hash 6e3c62522994a04389fa4b058449c9224fa66873eddfc696db21bb5261dda01d. The browser search omission is resolved; no later approved edition or current policy currency is established. No native record changed; mappings remain Proposed and assessments Unknown. Private receipt: .local/accreditation-ac06-20261027/discharge-onedrive-source-history-read-20261027.json.",
+  "ac09_acceptance_reconciliation_20261027": "Independent AC-09 local/native/runtime reconciliation is documented in docs/accreditation-ac09-acceptance-reconciliation-20261027.md. The 533-node May 2021 NSQHS requirement recovery and selected synthetic case have exact readback, pagination, forward/reverse links, zero-write replay, selected hashes, and one stale-ETag 412 conflict preserving the human-edit sentinel. An earlier uncertain batch response was reconciled by exact-key readback. Anonymous file probes returned 403 without reading bodies. A fresh exact native query for a deliberately absent EvidenceVersionKey returned zero rows; the complete four-key list inventory reconciled with pagination, selecting only IDs and stable keys. Open: authenticated restricted-principal/shared-view behavior, application missing-artifact presentation, exhaustive interruption fault boundaries, all-corpus source-history recovery, evidence coverage, and human acceptance. The recovery list inherits same-site access. No readiness or accreditation conclusion.",
+  "ac09_local_missing_source_mask_20261027": "The AC-12 local evidence_view checks principal access before resolving an EvidenceVersionKey. A restricted caller receives the same generic response for an existing restricted key and a missing key, with no title, snippet, or reverse links. An authorized missing reference raises a validation error; no record is fabricated. tests/test_accreditation_improvement.py passed 13 tests on repo-local Python 3.15.1. This is local fixture proof only; native missing-artifact behavior and authenticated restricted-principal/shared-view behavior remain open.",
+  "ac09_sharepoint_cli_signin_frequency_20261027": "A fresh read-only SharePoint token attempt returned AADSTS70043 sign-in-frequency expiry. The retained Toolkit client completed the qualified same-client form_post renewal and its returned identity metadata matched the pinned account/app/tenant; subsequent exact target read confirmed the pinned identity and Catalogue native item ID [private receipt], source ID [private policy source ID; see .local receipt], status OVERDUE, archive file version 2.0 and prior version 1.0 with matching SHA-256. This requalifies scoped SharePoint reads only. It does not resolve approval/currency or restricted-principal behavior. Private receipts: .local/cloud-observation-20261024/renewal-20261027/status.json and .local/accreditation-ac06-20261027/fresh-sharepoint-read-repeat-20261027.json.",
+  "ac06_discharge_catalogue_exact_search_20261027": "After exact identity-verified SharePoint CLI renewal, a bounded read-only Catalogue query for titles beginning Discharge Summary returned only native item ID [private receipt], source ID [private policy source ID; see .local receipt], OVERDUE/review 2025-08; a matching archive-file-stem query returned only the known archive file native item ID [private receipt]. No additional candidate was found in those two targets. This is not a tenant-wide absence proof or evidence of current approval/currency. Private receipt: .local/accreditation-ac06-20261027/discharge-catalogue-exact-search.json.",
+  "ac09_nsqhs_model_app_readback_20261027": "Exact PAC appmodule/sitemap readback and signed-in Power Apps maker-portal inspection in environment Default-[private native identifier; see the .local receipt] found the sole exact-title result S&CC NSQHS Audits (app [private native identifier; see the .local receipt]), Active/Published. Its descriptor has no AppElements or entity components and only one sitemap with an empty area. The editor has no configured app pages or app data. Play failed with 0x80050016: “You don’t have permissions for these records or something may be wrong with the site map.” The error does not distinguish access from site-map cause. No app, record, or permission changed. Exact private receipt: .local/accreditation-ac09-20261027/nsqhs-model-app-detail-readback.json.",
+  "ac17_meteor_set_relationship_audit_20261027": "Fresh source-ledger audit confirmed the official set-level supersession relation 817660 → 719072 and reconciled all 25 current and 17 prior item captures. Zero current or prior item pages expose relational attributes. Fourteen indicator-code tokens recur, three legacy codes have no current same-code row (5d, 5e, 6b), and eleven current codes are new. The repeated token 2b refers to different topics/measures across editions. This resolves set membership and legacy selection rationale without asserting item aliases or semantic equivalence. Item-level version lineage remains unavailable; source completeness remains false. Receipt: .local/accreditation-stroke-acquisition-20261026/meteor-set-relationship-audit-20261027.json.",
+  "ac09_power_pages_maker_portal_ui_20261027": "In the authenticated Power Apps maker portal for environment Default-[private native identifier; see the .local receipt], the Websites > All tab displayed “No websites yet.” The qualified PAC `pages list` operation remains denied with missing prvReadpowerpagesite; the UI empty state is recorded as a scoped observation, not proof of environment-wide/tenant-wide absence. Read-only receipt: .local/accreditation-ac09-20261027/power-pages-maker-portal-ui-readback.json. No access or native objects changed.",
+  "ac09_power_apps_app_editor_ui_20261027": "Fresh BrowserOS internal-browser read opened the exact S&CC NSQHS Audits maker editor with no sign-in prompt. Its Pages canvas says to add a page; the Data pane has no rows under In your app; searching NSQHS under In your environment returned no matching table rows. This is app-scoped UI evidence, not an exhaustive environment inventory. No app, record, schema, or permission changed. Private receipt: .local/accreditation-ac09-20261027/power-apps-app-editor-ui-readback-20261027.json.",
+  "ac09_power_apps_app_play_attempt_20261027": "From the authenticated maker editor, Play returned 0x80050016 at 2026-10-27T04:02:04Z: “You don’t have permissions to these records or something may be wrong with the site map.” This is an app/runtime permission-or-site-map failure, not a login prompt; the precise cause remains ambiguous. No change occurred and it was not retried. Private receipt: .local/accreditation-ac09-20261027/power-apps-app-play-attempt-20261027T040204Z.json.",
+  "focused_review_20261027": "Fresh repo-local Python 3.15.1 reproduction of AC-04 matched the retained ledger-v5 manifest hash exactly; receipt: .local/accreditation-normative-audit-20261027-review-v1/receipt.json. Review found and fixed escaped quotes that prevented the new normative-audit test module from importing; 21 focused accreditation tests now pass. A further 30 AC-17 source-adapter, coverage, handoff, and catalogue-bridge tests passed under the existing hash-locked .local/external-catalogue-profile on Python 3.15.1, after exact interpreter/dependency/format-checker readback. Review also removed tenant-scoped native UUIDs, SharePoint locations, account addresses, and internal policy source codes from shared summaries/configuration; exact values remain in ignored .local readbacks. The guidance-map builder no longer emits native file/list IDs and its documented invocation uses .venv/bin/python. This is a focused checkpoint only; track-wide review and acceptance remain open.",
+  "focused_review_20261027_rerun": "The normal `PYTHONPATH=.` repo-local Python 3.15.1 import context passed 24 tests across tests.test_accreditation_normative_audit, tests.test_accreditation_register, tests.test_accreditation_improvement, and tests.test_versioned_publication. BrowserOS loaded the public METEOR Swagger UI schema: 41 GET operations, with Indicator search and GET-by-ID but no explicit history/revision route. Indicator includes versionId and relation links (url, method, rel, entityId), whose values for the selected items remain unavailable without an approved API subscription. A direct JSON fetch returned HTTP 403; no account/API request was created and no terms were accepted. Item lineage and source completeness remain unresolved; see the dated plan checkpoint.",
+  "ac01_ac02_ac10_ac13_local_review_20261027": "Repo-local Python 3.15.1 with PYTHONPATH=. passed 57 tests across tests.test_accreditation_contract, tests.test_accreditation_refinements, tests.test_accreditation_requests, and tests.test_accreditation_decisions. These local checks do not close native owner, source approval, restricted-principal or human-acceptance gates.",
+  "ac06_patient_identification_outlook_attachment_search_20261027": "Read-only Outlook web All folders query hasattachments:yes \"Patient Identification\" returned an empty message list; the prior exact identifier query hasattachments:yes [private local procedure identifier] also returned no results. No message was opened, no attachment was previewed/downloaded, and no mailbox record changed. This bounded search does not establish mailbox-wide absence, source approval or authority. Sanitized observation: .local/accreditation-ac06-20261027/outlook-patient-identification-search-20261027.json.",
+  "review_fix_20261027": "Conductor review found that scripts/ppg_completed_relationship_assessment.py created the local review result with default permissions. It now uses exclusive owner-only 0600 creation, covered by a test verifying private mode and no overwrite. A cross-flow guard mismatch was fixed: build_selected_prepared_verification.py now requires the exact $top=5000 complete-history URI; 20 affected tests pass. Repo-local Python 3.15.1 full discovery passes 1,492 tests with four skips; the Node suite passes 159 tests. The all-in-one runner was not run because installed .NET SDK 11.0.100-rc.1 does not match its required 10.0.402. AC-06 source approval and AC-09 access/presentation gates remain open; no completion or archive claim.",
+  "ac06_public_patient_identification_guideline_20261027": "Official Queensland Health public source search found QH-GDL-957 Patient identification and procedure matching in diagnostic imaging, version 4, effective 13 November 2024, review 12 November 2027; the official index classifies it as a statewide diagnostic imaging guideline. It is separate from local [private local procedure identifier] and does not establish local version-5 approval. See docs/accreditation-ac06-patient-identification-procedure-review-20261027.md.",
+  "ac04_normative_coverage_correction_20261027": "Independent review found the v5 audit counted but omitted 66 structural markers from both bidirectional ledgers, omitted eight explanatory-notes section spans, and did not gate those counts or the nine nested items. The corrected Python 3.15.1 audit emits 607 unique source-node keys in each ledger: unchanged 533 requirement nodes plus 66 markers and 8 notes sections. All entries are capture-bound and located; exact structural counts, 281 prior-lead reconciliation, source/record key parity and zero issue checks pass. Private manifest: .local/accreditation-normative-audit-20261027-review-v4/normative-source-audit.json; SHA-256 c928b593d0e4fa212c6e348ab784fa416e579c5f30cf5b5cda8695dc6d40f072. No normative text copied or native writes performed.",
+  "ac06_discharge_public_guideline_disambiguation_20261027": "Official Queensland Health public-source screen identified QH-GDL-416, Criteria Led Discharge, version 5.0 effective 2026-06-01 and review due 2029-06-01. It is a statewide guideline distinct from the local Discharge Summary - Completion & Distribution Procedure and does not replace it or establish local approval. The local source remains OVERDUE/review 2025-08 with a blank printed approval signature field; mappings remain Proposed and assessments Unknown. No native records changed. See docs/accreditation-ac06-discharge-procedure-relevance-screen-20261026.md.",
+  "ac06_related_discharge_planning_source_20261027": "Signed-in site-scoped SharePoint exact-title search surfaced an already captured, distinct Discharge Planning and Estimated Date of Discharge Determination Procedure, internal version 5.0, effective 2022-09-15, review due 2025-06. Its supporting-documents section lists the separate discharge-summary completion-and-distribution procedure. It is related, not a replacement edition. Three distinct OneDrive source items have byte-identical retained copies; archive metadata says currency Unconfirmed, with no replacement-edition or authoritative-source link. Search results included recovery/Catalogue rows and generated review artifacts, not independent approval evidence; the site-scoped search is not an absence proof. The target remains OVERDUE; mappings Proposed and assessments Unknown. No native records changed. See docs/accreditation-ac06-discharge-procedure-relevance-screen-20261026.md.",
+  "ac06_related_archive_native_history_20261027": "The SharePoint preview Version History pane for the related archived Discharge Planning and Estimated Date of Discharge Determination Procedure showed file versions 1.0 and 2.0, both 135 KB and modified one second apart on 2026-10-23. The UI did not expose historical bytes or hashes, so byte equality is not established. These labels are separate from printed source edition 5.0 and the three OneDrive source-copy labels 1.0, whose retained bytes were independently verified identical. No restoration or mutation occurred; this evidence does not resolve the overdue completion-and-distribution procedure's authority or currency. See docs/accreditation-ac06-discharge-procedure-relevance-screen-20261026.md and the private browser receipt.",
+  "ac09_full_corpus_current_readback_20261027": "Fresh owner-aware, read-only M365 CLI preflight paged the exact source and recovery lists: 536 source rows, including three out-of-manifest draft keys, and all 533 recovery rows across six pages. The pinned 533-key manifest reconciled with zero missing keys, zero source-field mismatches, zero recovery-field mismatches, no missing/incompatible recovery schema, and exact source/capture fields. An independent local stable-key join against the pinned manifest reproduced zero source-field and recovery-field/link mismatches. The recovered 2,794,382-byte PDF remains source version 2.0 and SharePoint storage version 1.0; its SHA-256 matches the pinned capture. No native writes occurred. Private receipts: .local/accreditation-native-links-v1-20261026/nsqhs-full-corpus-recovery-preflight-20261027T081037220Z.json and nsqhs-full-corpus-independent-audit-20261027.json. This does not establish full native file-history recovery across the wider source library or restricted-principal access.",
+  "ac17_meteor_content_comparison_20261027": "Read-only, repo-local Python 3.15.1 comparison of 17 legacy by 25 current METEOR item captures (425 pairs), with source hash/length validation and publisher fields short name, description, numerator, denominator and computation-description. A human-reviewed candidate table records likely content continuity, changed measures, code collisions and no-direct-candidate rows. Similarity ranks are triage only and sometimes surface false candidates. No source text was persisted in the private receipt; no aliases, publisher successors or revision history are inferred. Private hash-only receipt: .local/accreditation-stroke-acquisition-20261026/meteor-content-candidate-audit-20261027/meteor-item-content-candidates-20261027.json. Historical item-level lineage remains unresolved; sourceCompletenessClaim=false.",
+  "ac11_ac12_review_fixes_20261027": "Focused review fixed AC-11 narrative audit fields: EditedAt now uses the strict ISO date/timestamp parser and VersionNumber must be a positive exact integer. AC-12 improvement validation now rejects date trailing garbage, booleans as sample/numerator/denominator counts, and finding/action cross-links that belong to different findings. Repo-local Python 3.15.1 focused unittest files passed: 19 request tests and 16 improvement tests. No native data changed. This is local validator evidence; native workflow, restricted-principal access and full track acceptance remain open.",
+  "ac06_discharge_cli_access_refresh_20261027": "08:27 UTC read-only refresh via the existing pinned M365 CLI Toolkit client after same-client renewal at 07:44 UTC. Exact Catalogue/archive identities unchanged; Catalogue list remains v2.0 and archive list/file v2.0; 325080-byte current capture and prior file version 1.0 remain SHA-256 identical (6e3c62522994a04389fa4b058449c9224fa66873eddfc696db21bb5261dda01d). Confirms current CLI access to this exact target only; no writes or version changes, and no current-approval/currency claim. AC-06 remains open. Private receipt: .local/accreditation-ac06-20261027/retry-sharepoint-read-20261027t0826z.json.",
+  "ac13_timestamp_order_review_20261027": "Focused AC-13 review found timestamped response events were reduced to calendar dates before ordering, allowing reversed same-day instants to pass across timezone offsets. `scripts/ppg_accreditation_decisions.py` now compares two timezone-aware event timestamps as UTC instants and uses date-level ordering when either event is date-only or timezone-naive. Repo-local Python 3.15.1: tests/test_accreditation_decisions.py passed 18 tests; module/test py_compile and git diff --check passed. No native records changed. Local validator fix only; issuer authority, native records, conflicts and isolated recovery remain open.",
+  "ac10_refinement_validator_review_20261027": "Review of scripts/ppg_accreditation_refinements.py found limitation and supplementary-evidence lists accepted malformed/blank entries and malformed nested source objects could raise raw attribute errors. Validator now requires nonblank list strings, unique supplementary keys, and object-shaped nested records. Repo-local Python 3.15.1: tests/test_accreditation_refinements.py passed 17; py_compile and git diff --check passed. No native writes. Local validation only; authoritative expectations, real accountable owners, native review and restricted access remain open.",
+  "ac11_timestamped_history_review_20261027": "AC-11 validator review found assignment and response histories were ordered by calendar date only, allowing same-day timezone-qualified events to be processed out of UTC chronology. The validator now sorts timestamped assignment/response events by UTC instant and date-only records stably by date; regression cases prove reverse chains fail. Repo-local Python 3.15.1: tests/test_accreditation_requests.py passed 21; module/test py_compile and git diff --check passed. No native records changed. Native request handling, alert behavior, role binding and AC-10 authority-backed expectations remain open.",
+  "ac12_limitations_validation_review_20261027": "Follow-up review found AC-12 observation and measurement Limitations arrays accepted blank/non-text entries. Both now require nonblank text in every entry. Repo-local Python 3.15.1: tests/test_accreditation_improvement.py passed 17; py_compile and git diff --check passed. No native records changed. Native missing-source presentation, human review and restricted-user access remain open.",
+  "ac12_future_event_date_review_20261027": "AC-12 review found observation, completed-action and human-effectiveness judgement dates were parsed but not constrained by case as_of. The validator now rejects future dates and normalizes timezone-qualified timestamps to UTC before comparison. Repo-local Python 3.15.1: tests/test_accreditation_improvement.py passed 18; module/test py_compile and git diff --check passed. No native data changed. Local date-boundary validation only; native and human-review gates remain open.",
+  "ac11_future_event_date_review_20261027": "AC-11 review found request, completion, assignment and response dates were not bounded by case as_of. The validator now rejects future-dated request and history events while using UTC-normalized date parsing for offset timestamps. Repo-local Python 3.15.1: tests/test_accreditation_requests.py passed 22; py_compile and git diff --check passed. No native records changed. Native request handling, source-backed expectations and alert/role gates remain open.",
+  "ac12_scope_reuse_validator_review_20261027": "AC-12 fixture review found scope reuse did not require rationale, validate supplementary evidence-version keys, or require actor/decision/date for non-unknown human decisions. Validator now checks requirement identity, rationale, supplementary evidence membership/uniqueness, and dated decision provenance. Repo-local Python 3.15.1: tests/test_accreditation_improvement.py passed 21 tests; py_compile and git diff --check passed. No native data changed. Local validation only; native and human-review gates remain open.",
+  "ac13_future_event_date_review_20261027": "AC-13 review found change proposal and human impact-review dates were not bounded by case as_of. The validator now rejects future ProposedAt and ImpactReviewedAt while retaining legitimate future EffectiveAt values. The focused decision suite passed 20 tests on repo-local Python 3.15.1; module/test compilation and git diff --check passed. No native records changed. Local validator evidence only; native issuer authority, readback, conflicts and isolated recovery remain open.",
+  "ac13_decision_timestamp_order_review_20261027": "Review found decision supersession and condition-clearance checks compared issue dates only, allowing reversed same-day timezone-aware decisions. The validator now compares exact UTC instants when both issue values include timezones and falls back to date ordering otherwise. The focused decision suite passes 22 tests on repo-local Python 3.15.1; the complete seven-module accreditation slice passes 105 tests; compilation and git diff --check pass. No native records changed. Native issuer authority, readback, conflicts and isolated recovery remain open.",
+  "ac12_access_allowlist_fail_closed_review_20261027": "AC-12 access-helper review found a malformed string allow-list could pass substring membership and expose fixture title/snippet details if a caller skipped case validation. `evidence_view` now fails closed for non-object access maps, non-list allow-lists, and non-string/blank keys; reverse navigation inherits the generic restricted response. Repo-local Python 3.15.1 focused improvement suite passed 22 tests; the seven-module accreditation slice passed 106 tests; module/test compilation and git diff --check passed. No native records changed. This strengthens local fixture behavior only; authenticated native restricted-principal access remains untested.",
+  "ac12_access_allowlist_whitespace_review_20261027": "Follow-up review found whitespace-only access keys passed the existing empty-string guard. evidence_view now rejects them before key membership checks; tests.test_accreditation_improvement passes 23 tests and the connected eight-module accreditation slice passes 115 tests on repo-local Python 3.15.1. No native records changed. Authenticated restricted-principal behavior remains untested.",
+  "ac13_exact_native_preflight_20261027": "Fresh identity-verified preflight of the exact versioned PPG Accreditation External Decisions and Decision Events lists returned zero items in each; both inherit site permissions. PPG Evidence Versions has four unique keys: two synthetic NSQHS pilot versions and two versions of a separate PPG Discharge Summary source. None is an external decision source; the synthetic NSQHS file asserts only file identity, mapping and Unknown assessment. No native writes. No decision/event record or unrelated source was fabricated. Private receipt: .local/accreditation-ac13-native-20261027/preflight.json. Native source-backed decision readback, issuer authority, conflicts and isolated recovery remain open.",
+  "ac15_pilot_workspace_page_20261027": "The unpublished draft page version 0.13 renders seven paged indexed-key List views after full-scroll traversal: context, mappings, assessments, evidence versions, requirements with exact source-capture links, requests, and request events. All expected selected stable keys were present. It also shows the synthetic request/late-response view, no operational contact, and the hash/count status of the frozen local snapshot while stating nativeRecoveryQualified=false. A later editor retry showed the existing context List/view selection; fresh CLI readback preserved all seven webpart properties and page version 0.13. ETag advanced from 29 to 31 and Modified advanced during the editor session; the cause is unknown and no rollback was attempted. Continuous stale detection, native denominator counts, restricted-user behavior, and native snapshot recovery remain open. Private receipts: .local/accreditation-ac13-native-20261027/browser-full-page-view-render-20261027.json and pilot-page-webpart-inspection-v5-20261027.json.",
+  "native_lookup_roundtrip_20261027": "Fresh retained-client readback expanded the 13 populated configured lookup values across request, request-event, narrative and improvement-case records. Page-size-one reverse queries verified request/event links and narrative/improvement requirement links. Six configured relationships remain without populated values or records; the external-decision lists remain empty and no decision was fabricated. No native writes or permission changes. Private receipts: .local/accreditation-ac13-native-20261027/live-lookup-roundtrip-20261027.json and populated-link-records-readback-20261027.json.",
+  "ac14_view_scope_refresh_20261027": "Native indexed mapping/assessment views now return all four exact ReviewContextKey rows; requirements view includes all four scoped action keys and source locators; evidence view retains synthetic v1/v2 and native PPG history v1/v2. A fresh 23:27 AEST retained-Toolkit SharePoint REST GET confirms all four exact view definitions and their filters after the edits; all remain non-hidden, non-personal, non-default with row limit 50. The unpublished pilot page carries a static 23:17 AEST freshness note. A complete internal-browser accessibility-tree read verifies all seven embedded views and selected rows: context 1, mappings 4, assessments 4, evidence 4, requirements 4 with source links, requests 1, request events 2; all assessment states remain Unknown and the human-edit sentinel is visible. Microsoft native view totals/calculated columns do not support AC-14's cross-list distinct-key joins; no live denominator route is qualified. Restricted-principal behavior, continuous stale detection and dynamic denominators remain open. Private receipts: ac14-view-definitions-v4-20261027.json and ac14-page-full-render-20261027T132353Z.json.",
+  "ac14_existing_refresh_flow_inventory_20261027": "A fresh identity-validated retained-Toolkit Flow management inventory returned 86 unique account-visible personal/team flow rows in the Default environment and successfully read all 86 exact definitions. Only one Started flow referenced any of the ten AC-14 lists: PPG On-demand standards and relationship check, which referenced Standard Requirements and Standards Mappings and contained an Excel Online Business RunScriptProdV2 action. It did not reference contexts, assessments, evidence versions, requests, improvements, decisions, or decision events. The existing workbook entitlement/output are unqualified; the flow was not run or modified and does not qualify the six-metric refresh route. No other account-visible flow referenced these ten lists. This is not a tenant-wide inventory. Private receipts: .local/accreditation-ac13-native-20261027/ac14-existing-refresh-flow-inventory-20261027.json and ac14-refresh-flow-candidate-detail-20261027.json.",
+  "ac14_asof_page_refresh_20261027": "Read-only exact-key reconciliation at 23:35 AEST confirmed 0/0 missing-evidence candidate, 2/2 stale PPG source currency, 4/4 Proposed mappings, 4/4 Unknown applicability, 0/0 overdue actions and 0/0 known outstanding conditions. Conditional exact-ETag SharePoint REST MERGE updated draft page version 0.14 to 0.15 without publishing; fresh native semantic readback confirms all six values, prior seven List/view identities, and unpublished Draft state. No list rows, permissions or source-file versions changed. No existing standard refresh flow qualifies; restricted-principal access remains open. See docs/accreditation-ac14-view-row-reconciliation-20261027.md and private receipts ac14-synthetic-denominators-v3-20261027.json, ac14-page-update-readback-20261027.json, ac14-page-update-verification-20261027.json and ac14-page-list-identity-presence-20261027.json.",
+  "ac14_static_freshness_refresh_20261028": "At 09:04 AEST, the retained Toolkit client freshly reconciled all seven exact page view queries: 20 stable keys, terminal pagination, indexed fields, inherited permissions, no duplicates. The six synthetic-context denominators were 0/0 missing-evidence candidate, 2/2 stale PPG currency, 4/4 Proposed mappings, 4/4 Unknown applicability, 0/0 overdue actions, 0/0 known conditions. A conditional REST MERGE changed only the static marker, HTTP 204, page v0.18/ETag39 to Draft v0.19/ETag40. Native readback and fresh internal-browser rendering verified values, seven view bindings, recovery/snapshot links and unpublished state; no list rows, permissions or source versions changed. Continuous refresh and restricted-principal behavior remain unqualified. Private receipts: .local/accreditation-ac13-native-20261028/view-query-row-reconciliation-followup-20261028.json, ac14-synthetic-denominators-20261028-followup.json, and .local/accreditation-ac15-manifest-page-20261028/refresh-static-freshness/.",
+  "ac10_onedrive_elc_archive_reconciliation_20261028": "The exact whole-OneDrive ELC minutes archive is native version 1.0, 1,368,803 bytes, SHA-256 5a900e508defdedd35edaeb5aae1fd80a5656af73db6227a598ee6186238dc79. Four operational minute DOCX copies have identical normalized body paragraphs to the previously inspected SharePoint v1.0 files; three strategic minute files contain no relevant Medication Safety Committee/Standard 4 authority, and the one ToR reference is for a separate committee. No approved current ToR or accountable current operational owner was found. No native writes or permission changes. AC-10 remains open. Private reconciliation: .local/accreditation-ac10-search-20261028/elc-minutes-archive/content-reconciliation.json.",
+  "ac10_sharepoint_tor_candidate_reconciliation_20261028": "Authenticated SharePoint search found a captured Medication Safety Committee ToR whose last page shows edition 3.0 dated 2025-09-05 and approval dated 2025-09-12. SharePoint file-history versions 1.0 and 2.0 are retained, both displayed as 332 KB; bytes not compared. Capture metadata has blank edition, currency, replacement and authority fields, and exact QHEPS source URL returns 403. This is approved historical candidate evidence only; currentness after 2026 boundary-review work and current operational evidence-owner role remain unresolved. No writes or permission changes. Private receipt: .local/accreditation-ac10-search-20261028/sharepoint-tor-ui/observation.json.",
+  "ac10_tor_followup_searches_20261028": "A fresh authenticated SharePoint site search for exact ToR-review terms returned no results. The first page of a broad committee-2026 search showed only older captured minutes, without a newer ToR/review outcome. Exact-name/title web searches on official Queensland Health domains returned no results. These bounded searches do not prove absence; direct QHEPS URL remains 403. AC-10 stays open. Private receipt: .local/accreditation-ac10-search-20261028/sharepoint-tor-ui/followup-searches.json.",
+  "ac10_september_action_register_tor_review_20261028": "Read-only authenticated SharePoint preview of 1.4 Medication_Safety_Committee-Action_Register-September.pdf, page 1 (register meeting date 17 September 2026; search result modified 29 September 2026). Its only Terms of Reference match asks for the separate Drugs and Therapeutics Management Committee ToR/membership to be finalized and submitted to that committee for endorsement. It does not resolve the Medication Safety Committee ToR review. Two-page preview; no download, byte/hash verification, version-history read, or write. AC-10 remains open. Private observation: .local/accreditation-ac10-search-20261028/sharepoint-tor-ui/action-register-observation.json.",
+  "ac17_meteor_relationship_recheck_20261028": "Fresh public rendered-page read confirms 2026 set 817660 supersedes 2019 set 719072, their 25/17 set memberships, and current item 817898 membership in set 817660 (Standard registration date 2026-06-10). No item-to-item crosswalk or revision sequence is exposed by this bounded read. No API account, key, capture, or native write. Source completeness remains false. See docs/clinical-care-standard-selection-20261026.md and config/accreditation-stroke-source-ledger-v1.json.",
+  "ac17_meteor_code_match_candidates_20261028": "Captured current/prior item titles were parsed against the exact retained capture hashes. All 17 prior and 25 current codes were read without mismatch; 14 shared codes have exact old/current ID+hash candidate pairs, 11 current codes and three prior codes are unmatched. Same-code candidates are not publisher lineage. Item revision sequences and source completeness remain unresolved. Detailed candidate ledger: config/accreditation-stroke-source-ledger-v1.json.",
+  "ac17_meteor_item_pair_content_comparison_20261028": "Public METEOR Compare items selector resolved current item 817898 and prior item 719046. The same-code candidates have material population, applicability, numerator-detail and reference differences; comparison does not establish supersession, equivalence, formal crosswalk or revision sequence. Source completeness remains false. See docs/clinical-care-standard-selection-20261026.md#meteor-same-code-item-content-comparison--28-october-2026 and config/accreditation-stroke-source-ledger-v1.json itemPairComparison20261028.",
+  "ac14_exact_page_refresh_boundary_20261028": "Qualified CLI exact-target read at 09:28 AEST found the Clinical Leadership pilot page at Draft v0.19, ETag 41, modified 09:05 AEST. The six metrics and freshness marker are static text from the 09:04 owner-read; page-only read does not recalculate or establish current metric values. No writes, flow run, schedule, notification, or permission change. Continuous calculation and restricted-principal behavior remain open. Evidence: docs/accreditation-ac14-view-row-reconciliation-20261027.md#exact-modern-page-readback-after-refresh--28-october-2026-0928-aest.",
+  "ac17_meteor_api_route_boundary_20261028": "Official guide and subscription page specify account registration/approval and subscription keys. Direct unauthenticated GET to Indicator/817898 returned HTTP 403 from Cloudflare, not an API-auth-specific response; no conclusion about anonymous API behavior or item lineage. No account, subscription, key, or credentials were used. Item history/crosswalk and source completeness remain unresolved. See docs/clinical-care-standard-selection-20261026.md#meteor-api-route-qualification--28-october-2026 and plan.md AC-17 API route boundary.",
+  "ac17_meteor_advanced_export_audit_20261028": "Generated public Word exports for items 817898 and 719046 with Show more and Include timestamps selected. Text audit found Registration status but no Relational Attributes or visible created/modified/revision/version fields. Bounded export finding only; authenticated API/restricted registry may expose more. Hashes and lengths are recorded in config/accreditation-stroke-source-ledger-v1.json; private DOCX audit receipt is .local/accreditation-stroke-acquisition-20261026/meteor-advanced-export-20261028/metadata-export-audit.json. Source completeness remains false.",
+  "ac10_internal_browser_search_followup_20261028": "The signed-in internal browser All-files search for Medication Safety Committee Terms of Reference surfaced the retained historical archive PDF and Attach 1 Terms_of_Reference_DRAFT_FOR_REVIEW.docx in an accessible shared personal drive. Subsequent read-only Word-for-the-web review established that the draft is for Medicines Advisory Committee - Cairns and Hinterland (MACCaH), a subcommittee under the CHHHS Medication Safety Committee, not an approved parent-committee ToR. Its latest v8.0 approval and version-control sections contain placeholders. The OneDrive history lists versions 1.0-8.0 dated 4-9 September 2026; no historical bytes were read and no version was restored/downloaded/changed. No native, file, permission or mailbox state changed. AC-10 remains open. Private search observation: .local/accreditation-ac10-search-20261028/internal-browser/all-files-tor-search-followup-20261028.json; content/history receipt: .local/accreditation-ac10-search-20261028/onedrive-tor-draft-content-review-20261028T003440Z.json.",
+  "ac15_page_endpoint_reconciliation_20261028": "Fresh identity-verified exact-page reads reconciled the ETag reports: the GetFileByServerRelativePath response has file ETag {5f2b2951-6532-4317-a31b-cfba08859e1f},41; expanded ListItemAllFields metadata has __metadata.etag 40. They are different resource properties. Both resolve item PRIVATE-PILOT-PAGE-ROW, Draft v0.19, with the frozen snapshot link. The two CanvasContent1 values are also different representations: HTML on the expanded file item versus an 11-control JSON array from SitePages/Pages(43), including seven list webparts. No write. Private receipts: .local/accreditation-ac15-manifest-page-20261028/endpoint-etag-reconciliation-1793144754874.json, canvas-endpoint-comparison-1793144772223.json, canvas-endpoint-structure-1793144788426.json.",
+  "ac14_owner_read_page_refresh_20261028": "Fresh 09:48 AEST owner-read reconciled seven indexed views, 20/20 exact keys, terminal pagination, inherited permissions, and all six synthetic-only denominators (0/0 missing candidates, 2/2 stale PPG source currency, 4/4 Proposed mappings, 4/4 Unknown applicability, 0/0 overdue actions, 0/0 known conditions). A conditional MERGE changed only the static freshness marker using exact ListItem ETag 40; page advanced once from Draft v0.19 to v0.20/ETag 41. Readback retained all metrics, seven views, two text controls, three recovery links, frozen snapshot, inherited permissions and Draft state. Authenticated internal-browser render showed the new marker/metrics. No list, permission, source-version, flow, schedule or notification change. Continuous refresh, dynamic denominator calculation and authenticated restricted-principal behavior remain open. Receipts: .local/accreditation-ac13-native-20261028/ac14-synthetic-denominators-20261028-followup2.json, view-query-row-reconciliation-followup2-20261028.json, and .local/accreditation-ac15-manifest-page-20261028/refresh-static-freshness-followup2/.",
+  "ac14_cli_exact_page_read_20261028": "At 09:53 AEST the installed M365 CLI read the exact Clinical Leadership pilot page without a new sign-in: Draft v0.20, modified 09:49 AEST, file ETag {5F2B2951-6532-4317-A31B-CFBA08859E1F},42. CheckOutType=2 maps to None (not checked out) per Microsoft Learn. The file ETag and ListItem ETag 41 are different resource properties. No write, run, schedule, notification, or permission change. This confirms page identity only; static metrics remain the 09:48 owner-read snapshot and dynamic refresh/restricted-principal behavior remain open. See docs/accreditation-ac14-view-row-reconciliation-20261027.md.",
+  "ac18_local_source_handoff_revalidation_20261028": "At 09:55 AEST repo-local Python 3.15.1 regenerated the AC-18 local indicator handoff against the current source ledger and pinned capture root. It byte-verified all 25 current METEOR indicator captures, 8 quality-statement locators, the Standard PDF and set 817660 capture. The result retains zero catalogue bindings/native-eligible records, unresolved item history, no copied definition prose, no inferred quality-statement links and sourceCompletenessClaim=false. No native data changed. This is local selected-slice integrity only. Private receipt: .local/accreditation-ac18-preflight-20261028/indicator-preflight-followup-0955.json.",
+  "ac18_source_version_identity_review_fix_20261028": "Review found the prepared IndicatorVersionKey used only IndicatorKey+SourceSHA256, which could collapse identical bytes from distinct EditionKey-bound captures. The candidate now requires the assigned exact CaptureKey and prepared local rows leave IndicatorVersionKey null until that key is available. The repeated repo-local Python 3.15.1 handoff again verified 25 indicator captures, 8 quality locators, the Standard PDF and set capture; nativeEligibleRecords=0, catalogue bindings=0, unresolvedItemHistory=true and sourceCompletenessClaim=false. Python compilation/config JSON parse succeeded; tests were not run. No native changes. Receipt: .local/accreditation-ac18-preflight-20261028/indicator-preflight-followup-0957-key-fix.json (SHA-256 144501baf8f8a5918512eb136b478b9d98646dae4f11ac7ba289f7d6d777214e).",
+  "ac18_catalogue_content_search_20261028": "At 10:00 AEST, the installed M365 CLI read all 852 items from the exact PPG External Publications list (ID 5b7b25e3-5b4a-4579-85a6-7149f923376f). All 852 RecordKeys were unique and all RecordJSON payloads parsed; the full response was scanned for 25 current and 17 historical METEOR identifiers, the current Standard PDF filename, and the Stroke edition marker. No matching catalogue row was found. The title-only Stroke query also returned zero. This is exact-list evidence, not absence in all SharePoint libraries; no file content-hash inventory or owner decision was made. No native write. Private receipt: .local/accreditation-ac18-preflight-20261028/catalogue-content-reconcile-20261028T1000Z.json (SHA-256 aa76f46cf0ffb880c4d438c79b20d548327b7284e15def7e3aa8cea8c00b326e).",
+  "ac18_local_edition_binding_guard_20261028": "Review found the local preflight checked IDs/codes/URLs/order/hashes but did not enforce each source row's local edition assertion. It now requires meteor:stroke-ccs:2026 on all 25 indicator rows and acsqhc:stroke-ccs-2026 on all 8 quality-statement rows, distinct from the external catalogue EditionKey. The corrected Python 3.15.1 run reverified the captures, locators, Standard PDF and set 817660; native Catalogue keys remain null, nativeEligibleRecords=0 and sourceCompletenessClaim=false. Python compile succeeded; no tests ran and no native data changed. Receipt: .local/accreditation-ac18-preflight-20261028/indicator-preflight-followup-1001-edition-guard.json.",
+  "ac18_current_set_membership_reconciliation_20261028": "The local preflight now parses anchor links from the exact hash-verified METEOR set capture and requires all 25 prepared current indicator IDs once each in source order. The 10:02 AEST repo-local Python 3.15.1 run verified 25/25 set members, 25 indicator captures, 8 statement locators and the Standard PDF; IndicatorVersionKey remains null, native eligibility is zero and sourceCompletenessClaim=false. It does not resolve 2019-to-2026 item lineage. Python compilation succeeded; tests were not run and no native changes occurred. Receipt: .local/accreditation-ac18-preflight-20261028/indicator-preflight-followup-1002-set-membership.json (SHA-256 176382e315155fcf7f9f26a8b92e5012c6cc0c1d37b1379c2d2cb3afa7c23e5b).",
+  "ac10_outlook_attachment_verification_20261028": "Fresh read-only Outlook Web search across All folders for hasattachments:yes \"Medication Safety Committee\" opened the 18 September CMO-office message in the Medication Safety Committee Meeting Minutes - Draft conversation. Its attachment panel lists Standard 4 - Medication Safety Committee Terms of Reference — retained revised attachment.docx (198 KB displayed). Message describes it as an updated ToR supplied for further review. The attachment was not opened/downloaded; no mailbox state changed and no message was sent. Confirms a review draft only, not approval, currentness or accountable ownership. AC-10 remains open. A separate `hasattachments:yes \"ToR\" \"Medication Safety\" after:2026-09-18` query returned no results; this narrow search is not proof that no later record exists elsewhere.",
+  "ac10_inaugural_invite_followup_20261028": "A fresh authenticated Outlook search for \"Accreditation Committee\" \"inaugural\" returned the updated 1 October invitation for the 8 October inaugural meeting, plus the 23 September establishment email. The invitation repeats the organisation-level oversight remit for readiness, risks, evidence management, self-assessment and escalation, and proposes bi-monthly meetings from November 2026. It retains the same ToR and reporting-workbook attachments; no meeting outcome or later endorsement was present in this bounded result. The ToR's earlier read-only preview had unresolved approval placeholders. This does not establish current Medication Safety ToR edition or operational owner. No attachment saved, mailbox change or message sent. AC-10 remains open.",
+  "ac18_focused_regression_recheck_20261028": "Focused Python 3.15.1 run initially rejected the test fixture because it omitted the required acsqhc:stroke-ccs-2026 source-edition assertion; the production validation guard was correct. Fixture corrected and all 3 tests now pass (build, changed-byte refusal, traversal refusal). Fresh local production preflight reproduced the prior 10:02 receipt SHA-256 176382e315155fcf7f9f26a8b92e5012c6cc0c1d37b1379c2d2cb3afa7c23e5b. Zero exact catalogue bindings/native-eligible records; item history unresolved; sourceCompletenessClaim=false. No native writes. See docs/accreditation-ac18-native-shape-preflight-20261028.md. Focused local preflight tests were run after fixture correction and pass 3/3; the fresh production handoff reproduces the existing 10:02 receipt byte-for-byte.",
+  "ac18_fresh_exact_catalogue_scan_20261028": "At 2026-10-28T00:10:09Z, CLI for Microsoft 365 read all 852 items in the exact PPG External Publications list. All 852 RecordKeys are unique and all RecordJSON payloads parse. A local scan found zero rows with any of the 25 current or 17 historical METEOR identifiers and zero Stroke text matches. This is exact-list scope only and is not an absence proof across other stores; it does not supply owner-assigned publication/edition/capture keys. No native writes or permission changes. Raw receipt SHA-256 cd640775b5cc7b8914c90507def12e753d1016c4a3e0a7e93b691b2b1b9aa15e; sanitized receipt SHA-256 23196f377ca356222b92dba8c0b9f76432a2734665c1b1c6f9d189668d3e9807.",
+  "ac14_refresh_route_recheck_20261028": "FlowAgent list_environments(Default) timed out before returning results. M365 CLI flow list --environmentName Default --sharingStatus all --withSolutions returned an environment-access error that the account could not make flows in Default. These are client/operation-level failures and do not establish whether a qualifying flow exists. No flow was created, modified or started; no schedule or notification changed. AC-14 remains partial. Private receipt: .local/accreditation-ac13-native-20261028/ac14-flow-route-recheck-20261028.json.",
+  "ac14_authenticated_portal_inventory_20261028": "The already-authenticated internal browser opened the exact Default Power Automate environment. My flows showed zero found with a Loading table; All flows also remained Loading after one refresh. Shared with me reached an empty state, limited to flows shared with this account; it is not an environment-wide inventory. The account banner matched the expected Queensland Health user. No new login, native change, flow run, schedule or notification change. Superseded for same-client exact-environment reads by ac14_flowagent_targeted_inventory_20261028; no absence claim is made. Private receipt mode 0600: .local/accreditation-ac13-native-20261028/ac14-flow-portal-read-20261028.json.",
+  "ac14_flowagent_targeted_inventory_20261028": "The retained FlowAgent identity matched the authenticated user and tenant. Passing the exact Default environment ID from the internal portal made list_flows return a 50-row first page; the tool has no pagination token. Targeted name searches readiness/accreditation/denominator/metrics/freshness/summary returned no rows. The existing PPG Workspace quiet-status flow projects QW3 source/checkpoint state, and the monthly due/overdue flow is a separate report; neither implements AC-14's six cross-list denominators. Both were read only; no flow was run or modified. The bounded first page and filters do not exclude differently named flows. AC-14 remains partial. Private receipt mode 0600: .local/accreditation-ac13-native-20261028/ac14-flowagent-targeted-inventory-20261028.json.",
+  "ac10_post_inaugural_attachment_search_20261028": "Authenticated Outlook All folders searches for attachments dated after 8 October and committee minutes surfaced the earlier establishment email/invitation plus a 22 October PMAQ Accreditation Committee chair EOI with a PMAQ role description and PMAQ ToR v4.0. The latter is a distinct prevocational committee, not the CHHHS organisation-wide committee or Medication Safety Committee, and was not opened or saved. No post-inaugural CHHHS meeting minutes or approved Medication Safety ToR appeared in the visible result set; search scope does not establish absence outside it. Current ToR authority and operational owner remain unresolved. No attachment saved, mailbox state changed or message sent. AC-10 remains open.",
+  "ac16_authenticated_internal_browser_assessment_readback_20261028": "At 2026-10-28T00:30:57Z, the existing Codex internal-browser session rendered the exact SharePoint NSQHS Technical Pilot - Assessments view under the signed-in account without a sign-in prompt. Both exact assessment rows displayed Applicability=Unknown and Outcome=Unknown; the human-edit sentinel remained visible and is labelled a workflow test marker. The second rationale states that the synthetic evidence or mapping cannot mark a requirement met and that no readiness score or accreditation decision is made. This proves current-account rendering for this target only, not restricted-principal access or human review. No native data, permissions, files, or versions changed. Private mode-0600 receipt: .local/accreditation-ac15-manifest-page-20261028/internal-browser-assessment-readback-20261028T003057Z.json.",
+  "ac10_onedrive_tor_draft_content_and_history_review_20261028": "Read-only review of the exact OneDrive search result in Word for the web found v8.0 is a five-page MACCaH Terms of Reference draft, a subcommittee under the CHHHS Medication Safety Committee. The approval block still has placeholders for committee, executive sponsor, authorising authority, signature and date; the version table has <date>/xxx placeholders. OneDrive version history lists versions 1.0-8.0 dated 4-9 September 2026. No historical bytes were read; no version was restored/downloaded/changed and no mailbox, file or permission state changed. This is not an approved parent ToR or owner assignment; AC-10 remains open. Private mode-0600 receipt: .local/accreditation-ac10-search-20261028/onedrive-tor-draft-content-review-20261028T003440Z.json.",
+  "ac10_minutes_tor_search_20261028": "Read-only preview of Medication Safety Committee Minutes 17.09.2026.pdf, page 6/6: the Committee Work Plan places Terms of Reference (due July 2027), annual, Secretary under Clinical Governance Oversight Committee. This is not evidence of the Medication Safety Committee own ToR approval, currency or operational ownership. No history, bytes or hash inspected; no native state changed. Receipt: .local/accreditation-ac10-search-20261028/medication-safety-minutes-tor-search-20261028.json. AC-10 remains open.",
+  "ac10_tor_version_byte_reconciliation_20261028": "SharePoint retains ToR file versions 1.0 and 2.0. Identity-qualified M365 CLI downloaded version 1.0 (history ID 512) and current version 2.0; each is 339764 bytes with SHA-256 b3d20f9a54014af349b6824caa30a2b53aaac82a2202488c77d0b1bae36bb724, matching the captured-source hash. Both are byte-identical; native versions remain unchanged. This validates captured edition 3.0 bytes but not live QHEPS currency or current operational ownership. Private receipt: .local/accreditation-ac10-search-20261028/sharepoint-tor-versions/version-byte-reconciliation-20261028.json.",
+  "ac10_operational_root_refresh_20261028": "Fresh identity-qualified m365 spo folder list of exact ELC Operational root returned the same April (1), May (1), June (3), and July (1) folders as the 27 October inventory; all four show last modification on 24 August and no August-October folder exists under this path. This bounded folder metadata read does not establish absence elsewhere or resolve the approved ToR/current owner. No native mutation. Receipt: .local/accreditation-ac10-search-20261028/elc-operational-root-refresh-20261028.json.",
+  "ac18_v2_contract_alignment_test_20261028": "Re-ran the exact local AC-18 preflight regression suite on the explicitly selected repo-local Python 3.15.1 interpreter: all 5 tests pass. The tests assert that all five emitted structured attributes are optional Text fields in the additive v2 native contract, PublisherAttributeEvidence and SourceProseCoverage remain preflight-only, and v1 remains present. A fresh production preflight at 01:12 UTC verified 25/25 indicator captures and set memberships, 8/8 quality-statement locators, the Standard PDF, and current set capture; output SHA-256 exactly reproduces the prior 01:04 receipt aec583d3aee0e71509965b0b2a2c60b5920dea916dec3d6bc8f2d3217fe1bfba. No native records changed; catalogue identity, item history, and source-completeness gates remain open.",
+  "ac18_native_indicator_target_existence_20261028": "Fresh exact-target `m365 spo list get` returned that PPG Standard Indicator Definitions does not exist at the qualified Clinical Leadership site; fresh exact-site list inventory omitted that title. Other existing lists including PPG Standard Requirements and PPG External Publications were not treated as equivalent. The assigned owner for the absent planned target is unresolved; no creation/write is authorized by this result. No native state changed. This is exact-site scope only. Private mode-0600 receipt: .local/accreditation-ac18-preflight-20261028/native-indicator-target-existence-20261028T0113Z.json (SHA-256 1667ca93dd0345d096d3780eccac8158fb27edfa6fd9aaee09ae297864e83c3d).",
+  "ac18_indicator_target_role_owner_check_20261028": "Read the exact-site PPG Organisational Roles (3 rows), PPG Role Appointments (4), and PPG Responsibility Assignments (3) lists. Every role, holder, document and evidence reference in the returned rows is explicitly a fictional fixture; no real indicator/catalogue owner is established. Broader site Owners-group membership was not inspected. No list or schema changed. Private mode-0600 receipt: .local/accreditation-ac18-preflight-20261028/indicator-target-role-owner-check-20261028T0244Z.json (SHA-256 508ea0cc20044476f9d9d462ceb30f9aae5930fdb60b2daa494b5aba97a40c32).",
+  "ac18_selected_source_origin_and_fs_ec_scope_20261028": "Fresh curl 8.7.1 GETs of the exact June 2026 Stroke Clinical Care Standard PDF and DOCX URLs returned HTTP 200 without redirects. Their 2,195,414/2,244,947 bytes and SHA-256 values 1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945 / dd00c3804c3d29a1412f6dd9b439d4ccf8ef0108c906966b224221819054a77b match the source-ledger captures. Recursive inspection of all strings in the frozen 180-entry T1-NSQHS manifest found zero exact URL or Stroke+Standard matches; manifest hash remains 3e62ef3453958dbc40ebd2fc52ad884f206f75eccb57620a33f118770c9169f0. This does not prove full source completeness, item history, existing-flow acquisition, or native capture persistence. No native state changed. Private mode-0600 receipt: .local/accreditation-ac18-preflight-20261028/direct-origin-recheck/source-byte-parity-20261028T0241Z.json (SHA-256 513bc2a4fcd4cf185c4932c22477cd8519c3b259bac6930a760a086411e08ab5).",
+  "ac18_focused_regression_20261028": "Repo-local Python 3.15.1 ran the focused accreditation suites: tests.test_accreditation_register, tests.test_accreditation_contract, tests.test_accreditation_normative_audit, tests.test_accreditation_improvement, and tests.test_accreditation_indicator_preflight. All 56 tests passed. Command output is retained privately at .local/accreditation-focused-regression-20261028.log; no native state changed. This validates these local suites only, not full track acceptance.",
+  "ac18_full_capture_ledger_audit_20261028": "A fresh read-only audit of all 78 captureReceipts under the pinned Stroke acquisition root verified every SHA-256, every available byte count, path containment and path uniqueness; one historical indicator-set receipt has no expected byte-count field but its hash verified. All 8 quality-statement and 25 current-indicator source-to-prepared-node rows are in order, have unique keys/IDs and bind to exactly one receipt. No capture or native record changed. This proves selected ledger/capture accounting only; METEOR item-level history remains unresolved and sourceCompletenessClaim=false. Private mode-0600 receipt: .local/accreditation-ac18-preflight-20261028/full-capture-ledger-audit-20261028.json (SHA-256 5d27cd8ed2664c1a8adb68f75b1c222640c5b759da8115c019bd5318283dc42a).",
+  "ac18_nsqhs_identity_hierarchy_link_snapshot_regression_20261028": "The bounded Python 3.15.1 regression run covered tests.test_native_standards and tests.test_review_snapshot_delta: 13 tests passed. Combined with the 56 focused accreditation tests in ac18_focused_regression_20261028, this exercises the affected local identity/register/contract, hierarchy/source-audit, indicator handoff, improvement and snapshot behavior. No native indicator schema was installed or populated because the exact target and real assigned owner remain unresolved. Private mode-0600 output: .local/accreditation-native-regression-20261028.log.",
+  "ac18_browser_site_contents_target_refresh_20261028": "Using the existing authenticated internal-browser session, Site Contents for <private-sharepoint-site> rendered 51 List links and no next/previous or load-more controls. The exact PPG Standard Indicator Definitions title was absent; similarly named External Publications and Framework Editions lists were visible and not substituted. This confirms UI session access and bounded exact-site target absence, not assigned owner or permission to create a replacement. No native state changed. Private mode-0600 receipt: .local/accreditation-ac18-preflight-20261028/site-contents-target-refresh-20261028.json (SHA-256 566937fb74d0f34a10b6996ab3960d3915b361b738ff41a897014dca0d270ad4).",
+  "ac14_current_owner_read_20261028T1256AEST": {
+    "observedAtUTC": "2026-10-28T02:56:24Z",
+    "scope": "Synthetic review-context only; owner identity and exact SharePoint target verified.",
+    "manualMetrics": {
+      "missingEvidenceCandidate": "0/0",
+      "stalePpgSourceCurrency": "2/2",
+      "proposedMappings": "4/4",
+      "unknownApplicability": "4/4",
+      "overdueActions": "0/0",
+      "knownConditions": "0/0"
+    },
+    "views": {
+      "configuredViewsRead": 7,
+      "exactStableKeyRows": 20,
+      "indexed": true,
+      "terminalPagination": true,
+      "inheritedPermissions": true
+    },
+    "displayedPage": {
+      "version": "0.20",
+      "freshnessMarker": "28 October 2026 09:48 AEST",
+      "metricsMatchFreshRead": true,
+      "timestampStale": true,
+      "dynamicRefreshQualified": false
+    },
+    "nativeWrites": 0,
+    "permissionChanges": 0,
+    "limitations": [
+      "Point-in-time owner read only; does not qualify automatic refresh.",
+      "Authenticated restricted-principal row/count behavior remains untested.",
+      "No readiness score or accreditation decision inferred."
+    ],
+    "receipts": {
+      "metrics": ".local/accreditation-ac13-native-20261028/ac14-synthetic-denominators-20261028Tfresh.json",
+      "views": ".local/accreditation-ac13-native-20261028/view-query-row-reconciliation-current-20261028.json",
+      "page": ".local/accreditation-ac15-manifest-page-20261028/fresh-read-1793156184144.json"
+    }
+  },
+  "ac14_static_freshness_refresh_20261028T1256AEST": {
+    "observedAtUTC": "2026-10-28T02:58:55Z",
+    "target": "NSQHS Technical Pilot draft page, Site Pages item PRIVATE-PILOT-PAGE-ROW",
+    "prior": {
+      "version": "0.20",
+      "etag": "\"5f2b2951-6532-4317-a31b-cfba08859e1f,41\""
+    },
+    "readback": {
+      "version": "0.21",
+      "etag": "\"5f2b2951-6532-4317-a31b-cfba08859e1f,42\"",
+      "freshnessMarker": "28 October 2026 at 12:56 AEST",
+      "draft": true
+    },
+    "conditionalMergeHTTP": 204,
+    "checks": {
+      "sixMetricsPreserved": true,
+      "sevenListViewBindingsPreserved": true,
+      "recoveryAndSnapshotLinksPreserved": true,
+      "twoTextControlsPreserved": true,
+      "inheritedPermissionsPreserved": true,
+      "internalBrowserRenderedNewMarker": true
+    },
+    "nativeListWrites": 0,
+    "permissionChanges": 0,
+    "dynamicRefreshQualified": false,
+    "restrictedPrincipalBehaviorTested": false,
+    "receipt": ".local/accreditation-ac15-manifest-page-20261028/refresh-static-freshness-1256/readback-receipt.json"
+  },
+  "ac14_flowagent_table_discovery_20261028T1303AEST": {
+    "route": "FlowAgent shared_sharepointonline list_tables",
+    "observedAtUTC": "2026-10-28T03:03:12Z",
+    "environment": "<private-environment-id>",
+    "exactSite": "<private-sharepoint-site>",
+    "returnedTables": 81,
+    "requiredListsResolved": 11,
+    "itemActionExecuted": false,
+    "paginationQualified": false,
+    "runtimeQualified": false,
+    "nativeWrites": 0,
+    "receipt": ".local/accreditation-ac13-native-20261028/flowagent-sharepoint-tables-exact-20261028T0303Z.json"
+  },
+  "ac14_flow_action_signature_preflight_20261028T1305AEST": {
+    "observedAtUTC": "2026-10-28T03:05:39Z",
+    "result": "ready",
+    "definitionValid": true,
+    "connectedSharePointReference": true,
+    "solutionWrapRisk": false,
+    "scope": "Minimal daily, single-concurrency exact-context GET only",
+    "flowCreated": false,
+    "flowRun": false,
+    "denominatorCalculationsQualified": false,
+    "runtimeQualified": false,
+    "paginationQualified": false,
+    "receipt": ".local/accreditation-ac13-native-20261028/ac14-flow-action-signature-preflight-20261028T0305Z.json"
+  },
+  "ac14_site_pages_list_metadata_20261028": {
+    "observedAtUTC": "2026-10-28T03:09:53Z",
+    "readOnly": true,
+    "identityVerified": true,
+    "listId": "28db09ba-dbba-49e9-84d0-6be9e62fff50",
+    "entityType": "SP.Data.SitePagesItem",
+    "inheritedPermissions": true,
+    "targetPageItemId": 43,
+    "flowRuntimeQualified": false,
+    "receipt": ".local/accreditation-ac13-native-20261028/site-pages-list-metadata-read-20261028.json"
+  },
+  "ac14_flow_join_inputs_read_20261028": {
+    "observedAtUTC": "2026-10-28T03:17:59Z",
+    "readOnly": true,
+    "identityVerified": true,
+    "mappingCount": 4,
+    "assessmentCount": 4,
+    "evidenceVersionCount": 2,
+    "catalogueJoinCount": 1,
+    "improvementCaseCount": 1,
+    "decisionCount": 0,
+    "decisionEventCount": 0,
+    "allQueriesTerminal": true,
+    "flowRuntimeQualified": false,
+    "receipt": ".local/accreditation-ac13-native-20261028/ac14-flow-join-inputs-20261028T0312Z.json"
+  },
+  "ac14_stopped_flow_candidate_20261028": {
+    "observedAtUTC": "2026-10-28T03:20:20Z",
+    "candidateVersion": 3,
+    "actions": 59,
+    "connector": "shared_sharepointonline",
+    "preflightV2": "ready",
+    "preflightV3DefinitionValidation": "valid",
+    "preflightV3ConnectionResolution": "network-timeout",
+    "localDependencyScan": "pass",
+    "nativeFlowCreated": false,
+    "nativeWrites": 0,
+    "receipt": ".local/accreditation-ac13-native-20261028/ac14-bounded-refresh-flow-candidate-v3.json",
+    "schemaReceipt": ".local/accreditation-ac13-native-20261028/ac14-condition-action-state-read-20261028T0324Z.json"
+  },
+  "ac14_flow_stopped_creation_20261028": {
+    "environment": "<private-environment-id>",
+    "flow_id": "<private-workflow-id>",
+    "display_name": "PPG | AC-14 Bounded Freshness Refresh",
+    "state": "Stopped",
+    "created_at": "2026-10-28T03:39:07.663Z",
+    "action_count": 68,
+    "standard_sharepoint_connection": "f702a0fd550245d5a38e4cf67f3fcf87",
+    "preflight": "ready; 1/1 connected; no solution-wrap risk",
+    "native_readback_receipt": ".local/accreditation-ac13-native-20261028/ac14-stopped-flow-native-readback-20261028.json",
+    "native_readback_receipt_sha256": "4befda48d73cc3133accb724e6d677cb8d4d59babb68a0aa8bf14bf1ec9a5e5a",
+    "candidate": ".local/accreditation-ac13-native-20261028/ac14-bounded-refresh-flow-candidate-v7.json",
+    "candidate_sha256": "faa31a2aee42a9892a3fec91e29c88a5d61e1731aed56aed2d0ef2ffdb8809fd",
+    "scope": "Native save/state/definition/connection readback only; not enabled or run; no runtime, pagination, conditional-conflict, restricted-principal, or ordinary-user proof.",
+    "top_level_action_count": 59,
+    "nested_action_count": 9
+  },
+  "ac18_target_owner_fresh_read_20261028": {
+    "site": "<private-sharepoint-site>",
+    "exactTarget": "PPG Standard Indicator Definitions",
+    "exactCliRead": "list does not exist",
+    "freshFlowAgentTableCount": 81,
+    "exactTitleMatch": false,
+    "ownerRegisters": {
+      "organisationalRoles": 3,
+      "appointments": 4,
+      "responsibilityAssignments": 3,
+      "allFixtureOnly": true
+    },
+    "ownerDetermination": "No real assigned indicator/catalogue owner established in these registers.",
+    "limitations": [
+      "Site Owners-group or broader ACL membership not audited.",
+      "Does not prove absence of owner elsewhere.",
+      "No list/schema/item/permission/version changed."
+    ],
+    "receipt": ".local/accreditation-ac18-preflight-20261028/indicator-target-owner-fresh-read-20261028.json",
+    "receipt_sha256": "aac5943304ee55c34495ef79398b60bea18a32687f5da689a80197ad1cc924c7"
+  },
+  "review_progress_20261028": {
+    "scope": "Accreditation Python validators, source/configuration, and focused tests",
+    "findings_fixed": [
+      "Malformed principalEvidenceAccess inputs now fail as explicit contract errors.",
+      "Timestamped values without an explicit UTC offset are rejected; UTC-normalized comparisons are preserved.",
+      "Corrected AC-14 flow action count from top-level-only 59 to FlowAgent total 68 (59 top-level plus nine nested actions).",
+      "AC-18 METEOR set-member verification checks the complete publisher relation field and exact item links, rejecting unexpected, duplicate, and mismatched members.",
+      "AC-18 indicator publisher code, release-date and registration-status assertions are now checked against the same byte-verified METEOR captures and carry local field-level provenance.",
+      "AC-14 no-change replay comparison now encodes the HH:mm colon to match the stored SharePoint page, preventing needless conditional writes on unchanged content."
+    ],
+    "verification": "Prior consolidated focused accreditation regression run passed 146 tests before the latest AC-18 assertion fix; the current dedicated indicator-preflight module passes 11 tests on repo-local Python 3.15.1. A fresh production-source preflight verifies 25 current indicators, 8 quality statements, exact membership in the captured 25-member set, and source-bound publisher code/date/status assertions; catalogue bindings and native eligibility remain zero and source completeness remains false. The prior 55-file relative-target audit and AC-14 stopped-flow readback remain dated evidence. Current reviewed files pass py_compile and git diff --check. One bounded AC-14 recurrence execution succeeded (63/68 actions; five branch skips); 12 selected-context list queries returned no continuation link. A stale-ETag MERGE returned 412 with unchanged readback. A corrected manual same-minute replay executed No_Change, skipped the conditional MERGE, exactly matched the current 18,320-character page canvas, and preserved v0.26/ETag 47; the flow is Stopped. The focused accreditation regression selection was rerun with repo-local Python 3.15.1 and passes 181 tests after including lifecycle helper import roots. Private receipts: .local/accreditation-ac13-native-20261028/ac14-runtime-execution-receipt-20261028.json and ac14-unchanged-replay-receipt-20261028.json.",
+    "review_status": "Partial; remaining config/docs/native acceptance review continues.",
+    "commit_or_archive": false
+  },
+  "ac18_source_assertion_review_fix_20261028": {
+    "scope": "Selected June 2026 Stroke Clinical Care Standard indicator preflight only",
+    "finding": "The preflight hash-verified each METEOR capture but did not compare PublisherCode, releaseDate, or registrationStatus from the prepared ledger to the corresponding fields in the captured page.",
+    "fix": "scripts/ppg_accreditation_indicator_preflight.py now checks the code against the exact captured short-name prefix, checks release date against content-release-date-value, checks registration status against content-registration-status-value with whitespace-before-punctuation normalization, and retains local field IDs and normalized hashes in PublisherAssertionEvidence.",
+    "verification": "Repo-local Python 3.15.1: tests.test_accreditation_indicator_preflight passed 11 tests. Fresh preflight verified 25 indicator captures, 8 quality statements, and all 25 current METEOR set members. Output mode 0600, zero catalogue bindings, zero native-eligible records, sourceCompletenessClaim=false. Output SHA-256 cd3dd3ad6c72de85937d36fec9053eafa88ad1af23e19a584bbbe17b1213ee08.",
+    "nativeChanges": 0,
+    "remaining": "METEOR item-level lineage and broader source completeness remain unresolved; no native population is qualified."
+  },
+  "ac10_onedrive_graph_identity_guard_20261028": {
+    "route": "Existing M365 CLI Toolkit client and retained account/client/tenant pins; form_post Graph identity renewal completed in the existing internal-browser session.",
+    "identityVerified": true,
+    "targetAccess": {
+      "httpStatus": 200,
+      "driveType": "business",
+      "driveHost": "<private-onedrive-host>"
+    },
+    "rootSearch": {
+      "query": "Medication Safety Committee",
+      "page": 1,
+      "pageSize": 100,
+      "resultCount": 100,
+      "hasMore": true,
+      "matchingFilenameHits": 0,
+      "receipt": ".local/accreditation-ac10-search-20261028/onedrive-root-medication-committee-page1.json",
+      "receipt_sha256": "fe51364d6a3614bc1d47776a9b0702799477f33dd0c3af06f26725da88a93633"
+    },
+    "targetedSearch": {
+      "queries": [
+        {
+          "query": "Medication Safety Committee Terms of Reference",
+          "pageSize": 50,
+          "resultCount": 50,
+          "hasMore": true,
+          "matchingFilenameHits": 0
+        },
+        {
+          "query": "Standard 4 Medication Safety Committee Terms of Reference",
+          "pageSize": 50,
+          "resultCount": 50,
+          "hasMore": true,
+          "matchingFilenameHits": 0
+        },
+        {
+          "query": "Standard 4 - Medication Safety Committee Terms of Reference — retained revised attachment.docx",
+          "pageSize": 50,
+          "resultCount": 4,
+          "hasMore": false,
+          "matchingFilenameHits": 0
+        }
+      ],
+      "receipt": ".local/accreditation-ac10-search-20261028/onedrive-root-targeted-page1.json",
+      "receipt_sha256": "1f2030da3cddd1ab717feb1062283a903f85fcf3aed9d94f2caca92e0d2c33b3"
+    },
+    "contentDownloaded": false,
+    "nativeWrites": 0,
+    "limitation": "The first pages contain broad content matches; two queries have continuations and the exact filename query returns differently named files. Search is incomplete and is not an absence result. Continue from exact missing-document identities and appropriate folder/source scope; retain every discovered version."
+  },
+  "ac14_runtime_execution_20261028": {
+    "environment": "<private-environment-id>",
+    "flow_id": "<private-workflow-id>",
+    "trigger": "Daily Recurrence, E. Australia Standard Time, no explicit start time; first recurrence ran immediately after one-time activation.",
+    "run_id": "PRIVATE-NATIVE-RUN-0034",
+    "start": "2026-10-28T04:19:52.8568606Z",
+    "end": "2026-10-28T04:19:58.0971438Z",
+    "status": "Succeeded",
+    "action_counts": {
+      "total": 68,
+      "succeeded": 63,
+      "skipped": 5,
+      "failed": 0
+    },
+    "scoped_reads": {
+      "contexts": 1,
+      "requirements": 4,
+      "assessments": 4,
+      "mappings": 4,
+      "evidenceVersions": 2,
+      "catalogue": 1,
+      "expectations": 1,
+      "requests": 1,
+      "requestEvents": 2,
+      "improvementCases": 1,
+      "externalDecisions": 0,
+      "decisionEvents": 0,
+      "continuationLinks": 0
+    },
+    "metrics": {
+      "missingEvidence": "0/0",
+      "stalePPGCurrency": "2/2",
+      "proposedMappings": "4/4",
+      "unknownApplicability": "4/4",
+      "overdueActions": "0/0",
+      "knownConditions": "0/0"
+    },
+    "page": {
+      "itemId": "PRIVATE-PILOT-PAGE-ROW",
+      "beforeVersion": "0.21",
+      "beforeETag": "42",
+      "afterVersion": "0.22",
+      "afterETag": "43",
+      "conditionalMergeStatus": 204,
+      "canvasDiff": "Only freshness-minute marker changed from 2:56 to 4:19; title, draft state, publication metadata and canvas length were unchanged."
+    },
+    "finalFlowState": "Stopped",
+    "receipt": ".local/accreditation-ac13-native-20261028/ac14-runtime-execution-receipt-20261028.json",
+    "receipt_sha256": "8c1e8bf5e57392700013af8427c65981660e4a4d2b9e0ecd89d845d860d3a390",
+    "remaining": "Isolated native recovery, restricted-principal behavior, natural-schedule reliability, and ordinary-user acceptance remain open."
+  },
+  "ac14_conflict_check_20261028": {
+    "route": "Existing M365 CLI client, exact identity pins, and same-client SharePoint REST adapter; direct CLI request interface rejected the URL before dispatch, so the previously qualified in-process adapter was reused.",
+    "target": "Unpublished Site Pages item PRIVATE-PILOT-PAGE-ROW in the exact PRIVATE-PILOT-SHAREPOINT-SITE site",
+    "before": {
+      "version": "0.22",
+      "etag": "\"5f2b2951-6532-4317-a31b-cfba08859e1f,43\"",
+      "canvas_sha256": "c1af954808d43895780f5a0a54dfce69f164c37dbfaefd88ad2e2c8450ce93f4"
+    },
+    "attempt": {
+      "count": 1,
+      "method": "conditional MERGE",
+      "if_match": "stale ETag ending ,42",
+      "http_status": 412
+    },
+    "after": {
+      "version": "0.22",
+      "etag": "\"5f2b2951-6532-4317-a31b-cfba08859e1f,43\"",
+      "canvas_sha256": "c1af954808d43895780f5a0a54dfce69f164c37dbfaefd88ad2e2c8450ce93f4",
+      "unchanged": true
+    },
+    "receipt": ".local/accreditation-ac13-native-20261028/ac14-stale-etag-conflict-receipt.json",
+    "receipt_sha256": "3d61d190f45eaf7d57cfbba53f197b886a211c03c152214c29347208735f04f7",
+    "flow_state": "Stopped",
+    "limitations": [
+      "Does not exercise concurrent-writer timing.",
+      "Does not qualify concurrent-writer timing, isolated recovery, restricted-principal access, natural-schedule reliability, or ordinary-user acceptance."
+    ]
+  },
+  "ac14_unchanged_replay_20261028": {
+    "finding": "The prior saved expression formatted the time colon literally, while SharePoint CanvasContent1 retained it as &#58;, so exact string comparison failed and caused an unnecessary MERGE.",
+    "fix": "Refresh_Block now HTML-escapes the HH:mm separator with replace(...,':','&#58;').",
+    "changePreview": {
+      "changedActions": [
+        "Refresh_Block"
+      ],
+      "unchangedActions": 58,
+      "triggerChanged": false,
+      "connectionsChanged": false
+    },
+    "verifiedReplay": {
+      "run_id": "PRIVATE-NATIVE-RUN-0035",
+      "start": "2026-10-28T04:34:13.7394905Z",
+      "end": "2026-10-28T04:34:19.4712633Z",
+      "status": "Succeeded",
+      "noChangeAction": "Succeeded",
+      "conditionalMerge": "Skipped",
+      "candidateEqualsCurrentCanvas": true,
+      "canvasLength": 18320,
+      "version": "0.26",
+      "etag": "\"5f2b2951-6532-4317-a31b-cfba08859e1f,47\"",
+      "canvasSha256": "d9f3d095c5974e51c2bb5960b5c5d1d50eac377a976528512701dea2ba9df38d"
+    },
+    "finalFlowState": "Stopped",
+    "receipt": ".local/accreditation-ac13-native-20261028/ac14-unchanged-replay-receipt-20261028.json",
+    "receipt_sha256": "6fd2105a741f8c27c905458f35e9de59f6fc6f55a7b36348c8d62cc26f775588",
+    "limitations": [
+      "One unchanged manual replay is verified; natural-schedule reliability is still open.",
+      "Isolated native recovery, restricted-principal behavior and ordinary-user acceptance remain open."
+    ]
+  },
+  "ac18_meteor_history_model_20261028": {
+    "source": "https://meteor.aihw.gov.au/content/748428",
+    "pageLastUpdated": "2026-08-25",
+    "finding": "AIHW states that superseded metadata is retained and replacement is represented by superseded relationships rather than item versioning; predecessor/replacement links appear under Relational Attributes.",
+    "reconciliation": "Retained public page/print/export audits found no item-level relationships for the 17 Qualified 2019 indicators or 25 Standard 2026 indicators. Set-level supersession remains verified; same-code candidates are not promoted to item lineage.",
+    "remaining": "Authenticated METEOR API links are unexamined; no item-level crosswalk or item history is claimed. SourceCompletenessClaim=false.",
+    "nativeChanges": 0,
+    "receipt": "config/accreditation-stroke-source-ledger-v1.json#meteorHistoryModel.faqClarification20261028"
+  },
+  "ac14_no_email_guard_20261028": {
+    "observedAtUTC": "2026-10-28T04:40:43Z",
+    "route": "Signed-in internal Power Automate browser, exact flow details page; CLI-first capability search found only flow listing and no supported failure-alert toggle.",
+    "flowId": "<private-workflow-id>",
+    "status": "Off",
+    "visibleRecentRuns": "Six runs, all Succeeded; no run was triggered during this check.",
+    "failureAlertSubscription": "FlowAgent native detail read still reports true; no suppression change was made.",
+    "platformNotificationScope": "Microsoft documents both per-run alerts and a weekly failure digest across environments; account-wide digest suppression was not verified.",
+    "decision": "Keep the flow Off. Do not run until per-run alert and weekly digest no-email behavior are both qualified.",
+    "nativeChanges": 0
+  },
+  "ac14_recurrence_anomaly_20261028T0445Z": {
+    "observedAtUTC": "2026-10-28T04:45:04Z",
+    "flowId": "<private-workflow-id>",
+    "currentState": "Stopped",
+    "lastModifiedTime": "2026-10-28T04:34:26.9393178Z",
+    "savedRecurrence": "Daily, interval 1, E. Australia Standard Time, no explicit start time",
+    "recentRuns": [
+      "PRIVATE-NATIVE-RUN-0036",
+      "PRIVATE-NATIVE-RUN-0037",
+      "PRIVATE-NATIVE-RUN-0038",
+      "PRIVATE-NATIVE-RUN-0039",
+      "PRIVATE-NATIVE-RUN-0035"
+    ],
+    "runTrigger": "Recurrence",
+    "runStatuses": "All five succeeded; observed spacing was approximately 12 to 17 seconds within each cluster.",
+    "pageReadback": "CLI read of Site Pages item PRIVATE-PILOT-PAGE-ROW confirmed Draft version 0.26, modified 2026-10-28T04:34:05Z, canvas length 18320, freshness marker 14:34 AEST.",
+    "failureAlertSubscription": true,
+    "actorAndActivationCause": "Unknown",
+    "nativeChangesByObserver": 0,
+    "receipt": ".local/accreditation-ac14-observation-20261028/recurrence-anomaly-readback.json",
+    "receipt_sha256": "8c48cb767120d2eef1ec5e598a846aba5bd1c047e7822c7c28219107fbfa7262",
+    "limitation": "This short recurrence cluster does not prove daily schedule reliability. Leave the flow stopped pending cadence and failure-notification reconciliation."
+  },
+  "review_checkpoint_20261028": {
+    "issue": "Supplementary scope-reuse evidence could duplicate the mapped version; the refinement validator also accepted an unknown version.",
+    "fix": "Both validators now require a known supplementary EvidenceVersionKey distinct from the mapped version; fixture and positive/negative regressions align to that rule.",
+    "focusedTests": "46 tests in improvement/refinement modules passed; corrected consolidated accreditation/recovery selection passed 196 tests.",
+    "python": "3.15.1 repo-local interpreter",
+    "nativeChanges": 0,
+    "status": "Local review slice closed; configuration/documentation/native review remains open."
+  },
+  "ac14_schedule_anchor_20261028T0450Z": {
+    "route": "FlowAgent edit_flow dry-run preview followed by exact-target apply and native readback",
+    "environmentId": "<private-environment-id>",
+    "flowId": "<private-workflow-id>",
+    "schedule": "Daily at 14:19 E. Australia Standard Time; startTime 2026-10-29T04:19:00Z",
+    "preimage": "Stopped, 59 top-level actions, one Standard SharePoint connection; recurrence had no startTime",
+    "postimage": "Stopped, 68 actions including nested branches, same SharePoint connection and failureAlertSubscribed=true",
+    "automaticBackup": "<workspace>/Documents/CHHHS_PPG_Workbench_Conductor_Repository_v0.1.0/.flowagent/backups/<private-environment-id>/<private-workflow-id>/2026-10-28T04-50-03-503Z.json",
+    "backupSha256": "612cab6620d15c75e9dd88cc52a2355734a4cbbbde26c1c39a62c309a8eb3da4",
+    "receipt": ".local/accreditation-ac14-observation-20261028/recurrence-correction-readback.json",
+    "receiptSha256": "c9b24cf4ea41d9c5e51e757561d3311e6e7babc33fefe126c9d98e5e8ebc6a35",
+    "flowStateChanges": 0,
+    "runsTriggered": 0,
+    "pageOrListWrites": 0,
+    "limitations": "Explicit start anchor corrects the schedule omission. The prior clustered recurrence run cause is unknown; failure-alert and weekly-digest suppression remain unqualified, so leave stopped."
+  },
+  "review_checkpoint_20261028T0458Z": {
+    "issue": "The local synthetic evidence lookup raised TypeError for an unhashable principal instead of returning the generic restricted result.",
+    "fix": "Non-string and blank principal inputs now fail closed before access-map lookup; no title, snippet, or reverse navigation is returned.",
+    "focusedTests": "tests.test_accreditation_improvement: 27 tests passed on repo-local Python 3.15.1.",
+    "nativeChanges": 0,
+    "status": "Local fix verified; full review and track acceptance remain open."
+  },
+  "ac14_recurrence_run_forensics_20261028T0503Z": {
+    "flowId": "<private-workflow-id>",
+    "currentState": "Stopped",
+    "clusteredRuns": 5,
+    "successfulPageMergeResponses": 4,
+    "mergeStatus": "HTTP 204",
+    "etagCounters": [
+      44,
+      45,
+      46,
+      47
+    ],
+    "fifthRunPageMerge": "Skipped",
+    "currentPage": "Site Pages item PRIVATE-PILOT-PAGE-ROW, Draft 0.26, modified 2026-10-28T04:34:05Z",
+    "cause": "Unknown; per-run correlation and origin names identify each run itself.",
+    "receipt": ".local/accreditation-ac14-observation-20261028/recurrence-run-action-forensics.json",
+    "receiptSha256": "e7a030623d0c9ffca49e59991594a473207a1fcdade0e95d6030e6a12d209c19",
+    "limitations": "HTTP 204 proves page-merge requests succeeded, not whether each changed page content. The saved recurrence anchor is unexercised; daily reliability and per-run/weekly notification suppression remain unqualified."
+  },
+  "review_checkpoint_20261028T0505Z": {
+    "issue": "AC-18 quality-statement locators combined PDF pages and DOCX paragraph numbers but bound only the PDF capture hash.",
+    "fix": "The local preflight verifies separate PDF and DOCX receipts/bytes, records each representation hash with its locator, validates the DOCX paragraph range/order, and creates output mode 0600 without overwrite.",
+    "focusedTests": "tests.test_accreditation_indicator_preflight: 14 tests passed on repo-local Python 3.15.1.",
+    "nativeChanges": 0,
+    "privateOutput": ".local/accreditation-ac18-preflight-20261028/indicator-preflight-representation-bound-20261028.json",
+    "privateOutputSha256": "8bd36908a19ed37aab7e3fe36127cb0e65cd9b2f8f928e68316921ec588c6d40",
+    "status": "Local source-to-representation provenance strengthened; full review and native gates remain open."
+  },
+  "review_checkpoint_20261028T0508Z": {
+    "issue": "Malformed scopeReuse containers or rows could raise an uncaught attribute error.",
+    "fix": "The validator now rejects a non-list container and non-object rows with explicit contract errors.",
+    "focusedTests": "48 tests in improvement/refinement modules passed; consolidated accreditation/recovery selector passed 200 tests.",
+    "python": "3.15.1 repo-local interpreter",
+    "nativeChanges": 0,
+    "ownerCheck": "Exact SharePoint site-owner group expansion found nine members, three Owners including the signed-in account; no artifact-level owner assignment or write authority established.",
+    "status": "Local review slice closed; complete configuration/documentation/native review and remaining acceptance gates remain open."
+  },
+  "review_checkpoint_20261028T0510Z": {
+    "issue": "Selected source captures might already exist in the native review-evidence library under different names.",
+    "check": "Exact CLI inventory read all 4800 current items and compared PPGCaptureSHA256 against all 78 unique source-ledger hashes; zero metadata matches.",
+    "limitation": "Metadata-only; files with absent or stale capture hash values were not byte-read. No native state changed.",
+    "receipt": ".local/accreditation-ac18-preflight-20261028/review-evidence-hash-inventory-audit-20261028.json",
+    "receiptSha256": "fb743027894fc28a42b9e08e120fc346f76a637b146e6dc31f8079700d1e09ae",
+    "status": "No matching captured-hash binding found in this library; AC-18 source identity/owner and completeness gates remain open."
+  },
+  "review_checkpoint_20261028T0513Z": {
+    "issue": "Capture-hash-only inventory could miss files with blank metadata that may use a different filename.",
+    "check": "Enumerated all 4800 exact PPG Review Evidence rows and compared 78 capture hashes, 103 requested/identity/final URLs, URL keys, and 78 source filenames against five native metadata fields.",
+    "result": "Zero exact value matches in PPGCaptureSHA256, PPGCaptureSourceURL, PPGSourceURLKey, PPGOriginalFilename, or FileLeafRef.",
+    "limitation": "Metadata only; no bytes were downloaded, so absence is not proven for records with missing or stale metadata.",
+    "receipt": ".local/accreditation-ac18-preflight-20261028/review-evidence-source-metadata-audit-20261028.json",
+    "receiptSha256": "21ba59f3c88dda215b11e6c02f3ab7452ad9a11a8c2ac932a7cb5d6a9c0b596b",
+    "nativeChanges": 0,
+    "status": "Candidate discovery narrowed; assigned catalogue Capture identity handoff and native population remain held."
+  },
+  "review_checkpoint_20261028T0516Z": {
+    "issue": "METEOR set membership links were validated by item ID but insecure or noncanonical links could be ignored alongside the matching relation identity.",
+    "fix": "Preflight now accepts only canonical relative content paths or HTTPS on the exact METEOR host, rejects credentials, ports, query and fragment data, and retains malformed content links as identity mismatches.",
+    "verification": "All 16 tests in tests.test_accreditation_indicator_preflight passed on Python 3.15.1. Fresh production run verified 25/25 indicators, 8/8 quality statements, and 25/25 set members; git diff --check passed.",
+    "receipt": ".local/accreditation-ac18-preflight-20261028/indicator-preflight-link-validation-20261028T0516Z.json",
+    "receiptSha256": "8bd36908a19ed37aab7e3fe36127cb0e65cd9b2f8f928e68316921ec588c6d40",
+    "nativeChanges": 0,
+    "status": "Local source-link validation improved; METEOR item history, source completeness, assigned catalogue identities, and native population remain open."
+  },
+  "ac14_browser_render_20261028T0516Z": {
+    "target": "NSQHS Technical Pilot page on Clinical Leadership (CHHHS) SharePoint site",
+    "observation": "New internal-browser tab at 15:16 AEST showed static 14:34 AEST freshness marker, 2/2 stale PPG currency rows, four Proposed mappings, four Unknown applicability/outcome values, and both PPG mappings against an OVERDUE Catalogue source.",
+    "limitation": "Rendered page only; not a cache-busted exact-list read or recurrence/runtime proof.",
+    "nativeChanges": 0,
+    "status": "AC-14 freshness remains partial and the flow remains stopped."
+  },
+  "review_checkpoint_20261028T0518Z": {
+    "issue": "The remaining AC-17 gap is whether retained current 2026 item pages expose links to historical 2019 item identities.",
+    "check": "Rehashed all 25 current HTML captures and searched their content links and lineage labels against the exact 17 historical 2019 item IDs.",
+    "result": "Zero current pages linked to a historical item ID; zero contained a searched lineage label.",
+    "limitation": "Captured rendered HTML only; authenticated API relationship fields remain unobserved.",
+    "receipt": ".local/accreditation-stroke-acquisition-20261026/item-history-crosslink-audit-20261028T0518Z.json",
+    "receiptSha256": "c689a975fda412849189f2245b1f2c6fd8e0b69e4f6b8f12502377d8e0976497",
+    "status": "No item crosswalk inferred; source completeness remains false."
+  },
+  "ac09_native_pilot_browser_reconciliation_20261028T0520Z": {
+    "check": "Fresh authenticated internal-browser reads of the selected context, requirements, mappings, assessments, and evidence-version views.",
+    "result": "One synthetic open context; four exact requirement rows; four Proposed mappings; four Unknown assessments; four evidence-version records. Human-edit sentinel remains present. PPG file versions 1.0/2.0 have separate identities and the same SHA-256.",
+    "limitation": "The source link returned the PDF URL without an accessible rendered body. Read is not a full pagination/export audit or restricted-principal test.",
+    "receipt": ".local/accreditation-ac09-20261027/native-pilot-browser-reconciliation-20261028T0520Z.json",
+    "receiptSha256": "bca0b50a8298ce16872bc8507d3d8bfd56e65eaa526569146ae1f3b0b75fcf28",
+    "nativeChanges": 0,
+    "status": "Native view readback refreshed; restricted behavior, source rendering and human acceptance remain open."
+  },
+  "ac09_cli_source_capture_readback_20261028T0523Z": {
+    "target": "Requirement-linked NSQHS May 2021 source PDF in PPG Review Evidence",
+    "nativeRead": "CLI for Microsoft 365 returned exact file UniqueId, current version 2.0 and 2794382-byte size; downloaded bytes match capture SHA-256 f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97.",
+    "history": "Exact file-version inventory returned retained native version 1.0, history ID 512.",
+    "limitation": "CLI principal/app identity was not returned. Direct historical-byte retrieval attempts returned 404 and 401 and do not prove absence; existing recovery evidence remains authoritative for v1.0 bytes.",
+    "receipt": ".local/accreditation-ac09-20261027/native-source-byte-readback-20261028T0523Z.json",
+    "receiptSha256": "a8fe1f9093f69d4d2ce9956887f90142292ddd57ed4459966bdf5bb91cd435b1",
+    "nativeChanges": 0,
+    "status": "Current exact source capture bytes and identity read back successfully; broader access and acceptance remain open."
+  },
+  "ac14_notification_control_recheck_20261028T0526Z": {
+    "check": "Identity-qualified exact FlowAgent read and CLI command discovery for notification controls.",
+    "result": "Exact AC-14 flow remains Stopped and flowFailureAlertSubscribed=true; daily anchor and Standard SharePoint connection are unchanged. Six recent runs were returned; observer triggered none.",
+    "identity": "FlowAgent Azure CLI and Connectivity identity and tenant matched; private receipt omits account name.",
+    "limitation": "No FlowAgent alert-preference operation or CLI for Microsoft 365 failure-alert unsubscribe command surfaced. Weekly digest state remains Unknown.",
+    "receipt": ".local/accreditation-ac14-observation-20261028/notification-control-recheck-20261028T0526Z.json",
+    "nativeChanges": 0,
+    "messagesSent": 0,
+    "status": "Suppression not qualified; keep flow stopped."
+  },
+  "ac14_flow_alert_opt_out_20261028T0529Z": {
+    "operation": "Exact-flow native Details opt-out, followed by independent FlowAgent readback.",
+    "result": "flowFailureAlertSubscribed=false; state remains Stopped; 68 actions, definition lastModifiedTime, recurrence and Standard SharePoint connection unchanged.",
+    "weeklyDigest": "Unknown and unchanged; no global no-email claim.",
+    "receipt": ".local/accreditation-ac14-observation-20261028/flow-alert-opt-out-readback-20261028T0529Z.json",
+    "nativeState": "One flow-specific notification preference changed; no definition, run, permission, connection, page or list change.",
+    "messagesSent": 0,
+    "status": "Per-run failure-alert gate qualified Off; AC-14 still partial."
+  },
+  "ac14_weekly_digest_settings_surface_20261028T0530Z": {
+    "check": "Read the current user-facing Power Automate maker Settings pane after exact-flow failure-alert opt-out.",
+    "result": "Pane contains Language, Regional format, Authoring Settings and Experimental Features; no failure-alert or weekly-digest preference is visible.",
+    "weeklyFailureDigest": "Unknown; Microsoft Learn describes the cross-environment failure digest but no opt-out control in the article.",
+    "messageCenterDigest": "Distinct service email, not inspected or changed.",
+    "receipt": ".local/accreditation-ac14-observation-20261028/weekly-digest-settings-check-20261028T0530Z.json",
+    "settingsSaved": false,
+    "messagesSent": 0,
+    "status": "Digest suppression remains unqualified; keep AC-14 flow stopped."
+  },
+  "review_checkpoint_20261028_fixture_only_boolean": {
+    "issue": "The AC-10 refinement validator used fixtureOnly truthiness, so malformed values such as the string false could bypass operational identity verification.",
+    "fix": "Require fixtureOnly to be an actual boolean and use the validated value consistently for expectation authors, responsibility owners, evidence reviewers, and reuse decision actors.",
+    "regression": "tests.test_accreditation_refinements.test_fixture_only_marker_must_be_a_boolean rejects string false, integer 1, and null.",
+    "verification": "Repo-local Python 3.15.1; consolidated accreditation selection passed 115 tests; scoped git diff --check passed.",
+    "nativeChanges": 0,
+    "status": "Local validator review fix verified; native configuration, documentation, and remaining acceptance gates remain open."
+  },
+  "ac18_native_indicator_target_exact_read_20261028T0533Z": {
+    "check": "Fresh exact CLI list get with permissions projection for the proposed indicator-definition target.",
+    "target": "PPG Standard Indicator Definitions in the exact PRIVATE-PILOT-SHAREPOINT-SITE site.",
+    "result": "The exact target list does not exist at the specified site.",
+    "receipt": ".local/accreditation-ac18-preflight-20261028/native-indicator-target-exact-read-20261028T0533Z.json",
+    "receiptSha256": "b43df9279eeeb3485998c3bc2ca2dca6c687f824ab87324449cbfd648660d3cf",
+    "nativeChanges": 0,
+    "limitations": [
+      "No assigned artifact owner or target permissions can be established for a nonexistent list.",
+      "Site-scoped result does not prove tenant-wide absence."
+    ],
+    "status": "Native population held pending assigned-owner and target qualification."
+  },
+  "review_checkpoint_20261028_graph_shape_guards": {
+    "issue": "Malformed accreditation graph collections and nested source/reference values could escape as incidental AttributeError or TypeError instead of contract rejection.",
+    "fix": "Validate graph/collection/row shapes, requirement source objects, context membership key arrays, and assessment mapping key arrays before joins.",
+    "regression": "tests.test_accreditation_contract covers non-object graph/rows, non-object source, malformed mapping keys, and malformed context membership.",
+    "verification": "Repo-local Python 3.15.1 consolidated accreditation selection passed 117 tests; scoped git diff --check passed.",
+    "nativeChanges": 0,
+    "status": "Local contract hardening verified; native acceptance and full track review remain open."
+  },
+  "ac17_meteor_api_lineage_route_20261028": {
+    "source": "https://meteor.aihw.gov.au/content/811642",
+    "relatedSources": [
+      "https://meteor.aihw.gov.au/content/811643",
+      "https://meteor.aihw.gov.au/MyApiSubscriptions",
+      "https://meteor.aihw.gov.au/content/811652"
+    ],
+    "finding": "The API guide documents explicit supersedes/superseded-by links and HATEOAS navigation. API access requires a person-registered account, AIHW-granted registration/subscription, and authenticated credentials.",
+    "action": "No account, registration, credential, or API request created. Await authorized API access, then inspect the exact current and historical indicator IDs and reconcile explicit relationship links.",
+    "nativeChanges": 0,
+    "sourceCompletenessClaim": false,
+    "status": "API route identified; item-level lineage remains unresolved."
+  },
+  "ac17_existing_browser_session_check_20261028T0541Z": {
+    "observedAtUTC": "2026-10-28T05:41:22Z",
+    "surface": "Codex internal browser",
+    "target": "https://meteor.aihw.gov.au/MyApiSubscriptions",
+    "observation": "The page displays Sign In and states that API registration requires login, confirmation, and subscription.",
+    "actionsTaken": [
+      "Opened the public subscription page in a new internal-browser tab."
+    ],
+    "actionsNotTaken": [
+      "No sign-in started.",
+      "No account, registration, or subscription changed."
+    ],
+    "status": "No existing authenticated METEOR session established; item-level lineage remains unresolved."
+  },
+  "ac14_bounded_decision_event_read_removal_20261028T0543Z": {
+    "finding": "The stopped flow read all rows from the shared Decision Events list without a scope filter, then asserted that the entire list was empty. The exact list has zero rows and the pilot has zero decisions.",
+    "change": "Removed Read_DecisionEvents and its status/pagination/empty-list guard clauses; Read_Page now runs after the pilot-scoped Read_Decisions query.",
+    "preview": "One action removed, two changed, 56 unchanged; trigger and connection references unchanged.",
+    "readback": "Stopped; per-flow alert subscription false; Standard SharePoint connection and daily anchor unchanged; no flow runs or messages sent.",
+    "backupSha256": "33369abb2bb1a2531069109a978e9fe38fa3a0b88657dbf8d4727518532c738b",
+    "receipt": ".local/accreditation-ac14-observation-20261028/bounded-decision-event-read-removal-20261028T0543Z.json",
+    "receiptSha256": "2751f3b8c54a19393949374be902fc1145c4fb7116a9f1676fb1e24b5dd7d632",
+    "nativeWrites": {
+      "flowDefinitionUpdates": 1,
+      "pageOrListWrites": 0
+    },
+    "weeklyFailureDigest": "Unknown",
+    "status": "Bounded read fixed; flow remains stopped pending weekly-digest and remaining AC-14 qualification."
+  },
+  "review_checkpoint_20261028_unique_assessment_mapping_references": {
+    "issue": "An assessment could list the same MappingKey more than once, duplicating an explicit relationship in the input contract.",
+    "fix": "Assessment MappingKeys now require unique, nonblank text identities.",
+    "regression": "tests.test_accreditation_contract.test_assessment_mapping_keys_must_be_unique",
+    "verification": "Repo-local Python 3.15.1 consolidated accreditation selection passed 118 tests; scoped git diff --check passed.",
+    "nativeChanges": 0,
+    "status": "Local contract review fix verified; remaining native and acceptance gates remain open."
+  },
+  "ac08_source_inventory_20261028": {
+    "source": "Fresh official-source review of the AMC framework, accredited-authorities page, Queensland PMAQ policy/resources, Queensland PMAQ framework resources, and the MBA PGY1 registration-standard page.",
+    "result": "Separated AMC-published framework components and MBA approval/registration roles from PMAQ's Queensland accreditor role and local policy/process materials. Current PMAQ page lists policy, procedures, guides, templates and conditions resources; it labels the PMAQ prevocational medical accreditation standard awaiting approval. No prior PDF was treated as operative.",
+    "artifact": "docs/accreditation-ac08-pmaq-source-inventory-20261028.md",
+    "status": "AC-08 source discovery is partial. Exact artifact capture/version/hash and PMAQ-standard approval evidence, followed by AC-19 prerequisite and fictional fixture checks, remain open.",
+    "limitations": "Direct web retrieval of the MBA registration-standard page returned HTTP 403; the indexed official result reports effective 1 January 2024. Verify through an accessible publisher route before relying on that artifact.",
+    "nativeChanges": 0
+  },
+  "ac15_rendered_draft_link_reconciliation_20261028T0553Z": {
+    "target": "Authenticated SharePoint Draft page NSQHS Technical Pilot.",
+    "observation": "At 15:53 AEST the rendered page exposed the versioned frozen-snapshot file and all three selected request-chain recovery-list links. The command bar still showed Draft. The page's freshness marker remained 14:34 AEST.",
+    "reconciles": "Supersedes the earlier dated statement that the frozen snapshot file was not linked from the draft.",
+    "limitations": "Rendered-link evidence only: no fresh denominator/list read, link click-through for every target, ordinary-user/restricted-principal test, or publication. Snapshot's embedded nativeRecoveryQualified=false is its at-freeze status; selected request-chain recovery is documented separately.",
+    "receipt": ".local/accreditation-ac15-observation-20261028/rendered-draft-link-reconciliation-20261028T0553Z.json",
+    "receiptSha256": "eb92f0154a3b40a35e2b0846e69c95c61c66428a55cdccfd09db86282b480467",
+    "nativeChanges": 0,
+    "status": "AC-15 remains partial."
+  },
+  "ac15_recovery_link_target_readback_20261028T0555Z": {
+    "result": "The existing authenticated owner session opened the expectation, request and request-event recovery Lists; the rendered synthetic row counts were 1, 1 and 2. The linked snapshot JSON caused browser navigation to abort while file-response handling took over; no status or content is inferred, and prior qualified-CLI byte verification remains separate evidence.",
+    "scope": "Owner-session UI title-level click-through only; no restricted-principal proof and no replacement of exact-key CLI reads.",
+    "nativeChanges": 0,
+    "receipt": ".local/accreditation-ac15-observation-20261028/recovery-link-target-browser-readback-20261028T0555Z.json",
+    "receiptSha256": "eb691469b05d3d3da32a82f838ddc7d1df1351fc5f866f0e2ed0bcd4e5c76b23",
+    "status": "AC-15 remains partial."
+  },
+  "ac15_anonymous_access_boundary_20261028T0555Z": {
+    "result": "Unauthenticated GET to each of the three recovery-list item endpoints ($top=1) and the frozen-snapshot JSON URL returned HTTP 403. Response bodies were discarded and redirects not followed.",
+    "limitations": "Anonymous denial only; no ordinary-user or authenticated restricted-principal test. No protected titles or snippets exposed; no permissions changed.",
+    "nativeChanges": 0,
+    "receipt": ".local/accreditation-ac15-observation-20261028/anonymous-boundary-readback-20261028T0555Z.json",
+    "receiptSha256": "2108e7cd24a7a3d820a424889157a55a458f1055f1375861e8cf512765b3dc66",
+    "status": "AC-15 and AC-09 remain partial."
+  },
+  "ac14_exact_current_flow_readback_20261028T0557Z": {
+    "result": "Exact-name flow read: Stopped, 67 actions, Recurrence trigger, last modified 05:43:18.439653Z. Six returned recent runs all succeeded; latest ended 04:34:19Z before the definition update.",
+    "limitation": "No post-update runtime or natural-recurrence proof. Weekly digest scope remains unknown; no run triggered.",
+    "nativeChanges": 0,
+    "receipt": ".local/accreditation-ac14-observation-20261028/flow-current-readback-20261028T0557Z.json",
+    "receiptSha256": "4f213be33a72b5dcb3a122d7b532477e3d61d5e7bbd46364a2a5a2bd84b73e90",
+    "status": "AC-14 remains partial; keep the flow stopped."
+  },
+  "ac14_official_digest_control_boundary_20261028": {
+    "source": "https://learn.microsoft.com/en-us/power-automate/understand-flow-failure-notifications",
+    "sourceLastUpdated": "2026-04-04",
+    "finding": "The weekly failure digest summarizes flow failures across the user's environments. The article documents flow-level settings for per-run alerts but no weekly-digest unsubscribe or preference control.",
+    "limitation": "This does not establish the scope/effect of the observed email's type-level unsubscribe route or prove that no other user setting exists.",
+    "decision": "Do not treat per-flow alert opt-out as digest suppression; leave AC-14 stopped until the no-email path is qualified.",
+    "nativeChanges": 0
+  },
+  "ac14_manual_denominator_readback_20261028T0620Z": {
+    "observedAt": "2026-10-28T06:20:32.110Z",
+    "scope": "Synthetic NSQHS technical-pilot context; edition:nsqhs-2-2021; four selected action keys.",
+    "method": "Fresh retained-client owner read of eleven exact SharePoint lists to terminal pages; exact identity, owner membership, stable keys, edition, evidence-version joins and source-currency state checked.",
+    "metrics": {
+      "missingEvidenceCandidate": "0/0",
+      "staleEvidence": "2/2",
+      "pendingMappings": "4/4",
+      "unknownApplicability": "4/4",
+      "overdueActions": "0/0",
+      "outstandingConditions": "0/0"
+    },
+    "limitations": [
+      "Manual owner-session snapshot only; no dynamic refresh or continuous currency check.",
+      "Restricted-principal behavior and post-update flow runtime/cadence remain unqualified.",
+      "No score, readiness, sufficiency, or accreditation decision inferred."
+    ],
+    "receipt": ".local/accreditation-ac13-native-20261028/ac14-synthetic-denominators-20261028T0620Z.json",
+    "receiptSha256": "aa29519529717b568cd955ed924969f3dfe57a67538d7419ee98679dc29faf14",
+    "nativeChanges": 0,
+    "messagesSent": 0,
+    "status": "Fresh manual denominator readback complete; AC-14 remains partial and stopped pending digest, privacy, and runtime/cadence gates."
+  },
+  "ac14_conditional_page_freshness_refresh_20261028T0620Z": {
+    "preimage": "Exact Site Pages item PRIVATE-PILOT-PAGE-ROW, draft 0.26, one stale freshness sentence, all six metrics matching the fresh 16:20 AEST denominator receipt.",
+    "mutation": "One conditional SharePoint REST MERGE of CanvasContent1 using the exact list-item ETag; only the freshness sentence changed.",
+    "readback": "HTTP 204; draft advanced to 0.27; exact updated canvas hash; unpublished state retained. Independent m365 spo page get confirms the 16:20 AEST marker and all six unchanged metrics.",
+    "etag": "List-item ETag 47 to 48; resource-specific page file ETag was separately returned by the CLI.",
+    "receipt": ".local/accreditation-ac14-observation-20261028/page-refresh-readback-20261028T0620Z.json",
+    "receiptSha256": "60d6ceff0caece0aa46261971da0c6cc2969c2892f1bb45e2fc1e5317e07e7b0",
+    "permissionsChanged": false,
+    "listRecordWrites": 0,
+    "fileVersionWrites": 0,
+    "messagesSent": 0,
+    "limitations": [
+      "Static as-of marker only; no dynamic refresh proof.",
+      "Owner-only readback; restricted-principal behavior remains open.",
+      "Flow remains stopped; post-update runtime/cadence and weekly digest gates remain open."
+    ],
+    "status": "Conditional correction and native readback complete; AC-14 remains partial."
+  },
+  "review_checkpoint_20261028_improvement_lookup_key": {
+    "issue": "Malformed evidence-version lookup values from an authorized synthetic fixture principal could raise TypeError instead of returning a generic restricted result.",
+    "fix": "Non-text and blank evidence-version keys now fail closed before access-map membership or graph lookup.",
+    "regression": "tests.test_accreditation_improvement.test_malformed_evidence_version_key_fails_closed covers null, list, and blank keys for forward and reverse views.",
+    "verification": "Repo-local Python 3.15.1 consolidated accreditation selection passed 119 tests; scoped git diff --check passed.",
+    "nativeChanges": 0,
+    "status": "Synthetic local-view hardening verified; it does not qualify native authorization or restricted-principal behavior."
+  },
+  "ac10_expectations_accountability_review_20261028": {
+    "review": "docs/accreditation-ac10-expectations-accountability-review-20261028.md",
+    "nativeCorrection": "ExpectationKey EnforceUniqueValues true to false; index and unique version key preserved",
+    "nativeMutationSends": 1,
+    "nativeRecordWrites": 0,
+    "allRowsAndHistoryPreserved": true,
+    "atomicSchemaConflictQualified": false,
+    "focusedTestsPassed": 141,
+    "receipt": ".local/ac10-expectations-review-20261028-r1/verification-receipt.json",
+    "receiptSHA256": "9b789cf98eb25482bbfcc26a1f331da0d895c5889bb4c57c9e9dd26b49f2801f",
+    "ac10Complete": false
+  },
+  "ac01_ac02_shared_contract_review_20261028": {
+    "scope": "AC-01/02 local shared contract implementation and review",
+    "configuration": "config/accreditation-contract-v2.json",
+    "graphContractVersion": 1,
+    "v1PreservedSHA256": "a65aed774360c0c2f44dcedae2dae77cc711a793c111d3e92b0a595c4e982fef",
+    "review": "docs/accreditation-ac01-ac02-shared-contract-review-20261028.md",
+    "localSourceBoundRequirements": 533,
+    "freshNativeCatalogueRecords": 3,
+    "retainedFileVersions": [
+      "2.0",
+      "1.0"
+    ],
+    "focusedTestsPassed": 135,
+    "receipt": ".local/ac0102-shared-contract-20261028-r1/verification-receipt-r2.json",
+    "receiptSHA256": "2e7876def93d2de4514ff91b70a405793fe78b980eaedcb8c27763cc30c7a0a7",
+    "nativeWrites": 0,
+    "messagesSent": 1,
+    "ac01Complete": false,
+    "ac02Complete": false,
+    "remaining": "Existing catalogue-owner cohort/destination-field decision, producer/full acquisition qualification, later scheme coverage and source-valid native vocabulary adoption.",
+    "handoff": {
+      "sentAtUTC": "2026-10-28T08:44:19Z",
+      "recipientThreadId": "01a16d9f-7502-7a40-b84a-e65865621d72",
+      "recipientTitle": "Implement NSQHS publication catalog",
+      "authorization": "Direct user reply: Send handoff to existing owner chat",
+      "scope": "Exact one-capture cohort and create-only association receipt destination/field boundary; contract reconciliation only",
+      "deliveryAccepted": true,
+      "confirmationReceived": false,
+      "nativeWritesRequested": false,
+      "emailsSent": 0
+    }
+  },
+  "ac08_exact_publisher_captures_20261028": "Twenty-two exact local AMC/MBA/PMAQ publisher files (PDFs and one DOCX) reconciled with URL, HTTP status and available headers, byte length, SHA-256, PDF pages and embedded dates. The MBA registration standard effective 1 January 2024 was retrieved from the official Ahpra document store (record WD23/33415). Private mode-0600 manifest .local/accreditation-ac08-pmaq-source-captures-20261028/source-capture-manifest-20261028.json; SHA-256 0fa2a1ccf9b9e7ab0e1bf4bd7cc357ab9741ac70771dedbbc45f505c41be3621. Policy approval page identifies QH-POL-476 v2.0 dated 25 September 2024; six PMAQ process documents have exact version-control assertions and approval/endorsement locators; PMAQ guide edition field remains unclear. QH-IMP-476 v3.0 has an internal approval block (Committee 3 July 2025; DDG 29 October 2025) that conflicts with the current 1 May 2026 resource index label “awaiting approval”; it is retained as a candidate only, not operative criteria. Capture is local only; no native upload, currentness inference, PMAQ standard approval or normative fixture.",
+  "ac08_sharepoint_standard_search_20261028": "Read-only M365 CLI read confirmed <private-sharepoint-site> (Clinical Leadership (CHHHS)); exact title and QH-IMP-476 searches returned zero rows in this single web. This is not a tenant-wide absence result and does not resolve the public QH index/PDF approval conflict. No native writes. Private mode-0600 receipt .local/accreditation-ac08-pmaq-source-captures-20261028/sharepoint-workbench-standard-search-20261028.json; SHA-256 834b690bb4d48f0142f6f7474b3a42302f9efa99593052bf91853e32b57b099d.",
+  "ac10_latest_approval_bearing_copy_20261028": "Fresh exact SharePoint read of CMO-folder PDF UniqueId recorded in the private receipt, version 1.0, 374597 bytes, SHA-256 e7a874705f68ad507b62a7e84adcb344d42504bb937e4c9bf753210940b306c9. Rendered page 6 shows ToR edition 4.0, the approval statement, the printed approver role of Chair and Chief Medical Officer, and date 31 July 2026. pdfsig reports valid DocuSign SHA-256 signature bytes, signed 3 August 2026; certificate validation is unknown and the whole current PDF is not covered. This is the strongest approval-bearing copy located, not proof of currentness or independent signer identity. Later v5 draft/September review evidence leaves supersession uncertain; Secretariat role is not bound to a current person owner or catalogue identity. AC-10 remains partial. No native state changed. Private mode-0600 receipt .local/accreditation-ac10-search-20261028/signed-v4-tor-approval-evidence-20261028.json (SHA-256 155e623529537d776e04dcec22c2fe3a01783b65907f0b80da00ab9aef5e95ff). Exact signed-PDF rendering at page 6 was visually checked; it shows the printed handwritten signature attributed to the named chair, with the dated approval block. The valid signature-bytes result remains limited by unknown certificate trust and unsigned trailing document bytes.",
+  "ac17_public_advanced_export_20261028": "Representative current METEOR item 817898 and historical item 719046 exported from public Advanced options with Show more and Include timestamps selected. Exact Word outputs are preserved under .local/accreditation-stroke-acquisition-20261026/public-meteor-advanced-exports/; the field audit found no item-level predecessor/successor, revision-history or timestamp field, only each item’s Indicator Set. This no-account path does not establish what the approved API may return. API account registration, approval and subscription remain unfulfilled; no account/request/native state changed. Private audit receipt SHA-256 8b09bbc150c8351d8b15fe30aebc211bdbb3d3077437d674fb95963e68b6e213. AC-17 source completeness remains false.",
+  "ac06_ac11_ac12_workflow_review_20261028": {
+    "review": "docs/accreditation-ac06-ac11-ac12-workflow-review-20261028.md",
+    "testsPassed": 153,
+    "python": "3.15.1",
+    "nativeReadback": ".local/ac12-improvement-review-20261028-r1/native-readback.json",
+    "verificationReceiptSha256": "82660e431463f75c1aef75e0d1b1569f2c196d13718a41e782f423483dc37001",
+    "nativeWrites": 0,
+    "messagesSent": 0,
+    "effectivenessOutcome": "unknown",
+    "operationalAcceptance": false,
+    "authenticatedRestrictedPrincipalQualified": false
+  },
+  "ac13_decisions_conditions_review_20261028": {
+    "review": "docs/accreditation-ac13-decisions-conditions-review-20261028.md",
+    "testsPassed": 159,
+    "focusedTestsPassed": 29,
+    "python": "3.15.1",
+    "nativeReadback": ".local/ac13-decisions-review-20261028-r1/native-readback.json",
+    "verificationReceiptSha256": "f497440701200a06922f2778b33b06cf1b7f201825dacb46c2f7f701bd847e2b",
+    "nativeDecisionRecords": 0,
+    "nativeDecisionEventRecords": 0,
+    "nativeWrites": 0,
+    "messagesSent": 0,
+    "ac13Complete": false
+  },
+  "ac09_access_recovery_review_20261028": {
+    "review": "docs/accreditation-ac09-access-recovery-review-20261028.md",
+    "testsPassed": 162,
+    "focusedTestsPassed": 29,
+    "python": "3.15.1",
+    "nativeNavigationReceipt": ".local/ac09-access-recovery-review-20261028-r1/native-recovery-navigation.json",
+    "freshReplayReceipt": ".local/ac09-access-recovery-review-20261028-r1/fresh-zero-write-replay.json",
+    "verificationReceiptSha256": "6f0d5ddc8e417e39b05d12569c6cfd8d23db75f8006027e6a6b11d60af132458",
+    "nativeWrites": 0,
+    "messagesSent": 0,
+    "permissionsChanged": false,
+    "recoveryRecordsReconciled": 4,
+    "authenticatedRestrictedPrincipalQualified": false,
+    "connectedMissingArtifactPresentationQualified": false,
+    "ac09Complete": false
+  },
+  "ac16_acceptance_review_20261028": {
+    "review": "docs/accreditation-ac16-acceptance-review-20261028.md",
+    "nativeReadback": ".local/ac16-nsqhs-acceptance-review-20261028-r1/native-current-case.json",
+    "reconciliation": ".local/ac16-nsqhs-acceptance-review-20261028-r1/acceptance-reconciliation.json",
+    "reconciliationSha256": "fc84567af5caaa917aa6b85e8eba84811f54dc45bf8110a18430a775305f5344",
+    "boundedGatesPassed": 2,
+    "partialGates": 6,
+    "humanAcceptanceRecorded": false,
+    "milestoneAccepted": false,
+    "testsReused": 162,
+    "nativeWrites": 0,
+    "messagesSent": 0,
+    "permissionsChanged": false
+  },
+  "ac17_ac18_stroke_review_20261028": {
+    "review": "docs/accreditation-ac17-ac18-stroke-review-20261028.md",
+    "testsPassed": 19,
+    "python": "3.15.1",
+    "sourcePreflight": ".local/ac17-ac18-source-preflight-review-20261028.json",
+    "verificationReceiptSha256": "78fe40e10391d8173b57f97727c83b6d179500baf812f5fe7c9e942c4d8b73e1",
+    "indicatorCapturesVerified": 25,
+    "qualityStatementLocatorsVerified": 8,
+    "nativeEligibleRecords": 0,
+    "sourceCompletenessClaim": false,
+    "nativeWrites": 0,
+    "messagesSent": 0,
+    "ac17Complete": false,
+    "ac18Complete": false
+  },
+  "ac19_second_example_review_20261028": {
+    "review": "docs/accreditation-ac19-second-example-review-20261028.md",
+    "testsPassed": 74,
+    "newExampleTestsPassed": 10,
+    "python": "3.15.1",
+    "fixture": "tests/fixtures/accreditation/second-example.json",
+    "privateReceipt": ".local/ac19-second-example-20261028-r1/verification-receipt.json",
+    "verificationReceiptSha256": "253387799db8a744dfe3854fc7154da576a564f4a1c15d70854b152efec590e1",
+    "nativeWrites": 0,
+    "messagesSent": 0,
+    "nativeWorkflowQualified": false,
+    "ac19Complete": false
+  },
+  "ac08_pmaq_portability_review_20261028": {
+    "review": "docs/accreditation-ac08-pmaq-portability-review-20261028.md",
+    "testsPassed": 24,
+    "newTestsPassed": 5,
+    "python": "3.15.1",
+    "capturesVerified": 22,
+    "distinctSourceRoles": 17,
+    "verificationReceiptSha256": "a2d9f12f6f3c700e518d38e7bbe0d1788a6d9827886256a4c8b7a2b91f4d7452",
+    "nativeWrites": 0,
+    "messagesSent": 0,
+    "normativeFixtureQualified": false,
+    "ac08Complete": false
+  },
+  "ac14_ac15_workspace_review_20261028": {
+    "review": "docs/accreditation-ac14-ac15-workspace-review-20261028.md",
+    "verificationReceiptSha256": "fcdb03666693d50c502698c9ef94ca7da8184017d102a6cf8ea069f86c27906e",
+    "privateReceipt": ".local/ac14-ac15-review-20261028-r1/verification-receipt.json",
+    "pageVersion": "0.27",
+    "viewsVerified": 7,
+    "selectedRows": 20,
+    "metricsVerified": 6,
+    "flowState": "Stopped",
+    "nativeWrites": 0,
+    "messagesSent": 0,
+    "permissionsChanged": false,
+    "ac14Complete": false,
+    "ac15Complete": false
+  },
+  "ac20_closeout_review_20261028": {
+    "review": "docs/accreditation-ac20-closeout-review-20261028.md",
+    "testsPassed": 203,
+    "python": "3.15.1",
+    "reviewExport": ".local/ac20-closeout-review-20261028-r1/review-export/manifest.json",
+    "tasksComplete": 4,
+    "tasksInProgress": 16,
+    "nativeWrites": 0,
+    "messagesSent": 0,
+    "permissionsChanged": false,
+    "ac20Complete": false,
+    "archiveQualified": false,
+    "fs02BoundedRatificationConsumed": true
+  },
+  "operating_scope": {
+    "audience": "current-owner-only",
+    "userDirection": "Just keep this with me at the moment.",
+    "ordinaryRestrictedPrincipalTests": "deferred-until-audience-expansion",
+    "permissionsChanged": false,
+    "exclusiveAccessProven": false
+  },
+  "owner_only_continuation_review_20261028": {
+    "review": "docs/accreditation-owner-only-continuation-review-20261028.md",
+    "testsPassed": 204,
+    "focusedRequestTestsPassed": 30,
+    "python": "3.15.1",
+    "nativeRevalidation": "SDKPrincipalUnverified-before-target-call",
+    "nativeWrites": 0,
+    "messagesSent": 0,
+    "permissionsChanged": false,
+    "receiptSha256": "f1955c37ca5e51adbc131b0f2cf1fcff72a83ab9b9b771e9ee7552b132985944"
+  }
+}

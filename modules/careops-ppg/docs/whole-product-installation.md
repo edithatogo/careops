@@ -138,3 +138,5 @@ baseline pin/hash. Create a new selection and request revision, retaining reques
 history; do not repin the case or relabel the historical baseline as current.
 
 After provisioning, use the object map to [commission the SharePoint dataset directory and the optional fictional PGY1 example](pgy1-portability-and-dataset-catalogue.md). The directory registers operational and supporting objects separately from recovery and installation copies. Rebind SharePoint IDs, connections and environment variables for each installation.
+
+Install or verify the [Registry upload extension](registry-upload-cli.md) after the Catalogue, Review Queue and evidence library exist.

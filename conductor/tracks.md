@@ -1,3 +1,5 @@
+# Portfolio tracks
+
 ## AHPRA registration assurance integration — 13 November 2026
 
 - [~] [Registration assurance integration contract, reference source and Conductor plan](tracks/registration_assurance_20261113/index.md): optional registration evidence service, 1.0/1.1 machine contract, synthetic qualification/review/job/coverage source and RA-T01–RA-T26 track. **Partial source only**; no AHPRA verification rights, native deployment, alerts, SoCP writes or live PIE connection. Elaborates N09.04 without replacing Decisions-owned registration/SoCP authority.
@@ -22,7 +24,10 @@
 - Four medallion JSON Schemas, six vertical contracts, flow documentation generator, non-premium SharePoint import templates and Power BI coded-field source audit are committed for source qualification. Generated 36-flow BPMN/diagram package remains a local artifact, not repository source.
 - Preserve original exported SharePoint internal columns; do not assert live Power BI model, scorecard or paginated-report remediation, permission changes or approval. Trove and other new sources remain roadmap-only until existing raw-field utilisation gaps are closed. Existing RIM-01–21 and RMD-05 owners retain their native boundaries.
 
-# Portfolio tracks
+## Current standard-suite integration — 8 November 2026
+
+- [~] [Standard core, optional modules, SharePoint bootstrap and source migration](tracks/standard_suite_20261108/index.md). Coordinates existing tracks; native qualification and protected merge remain open.
+
 
 ## Optional local-model qualification (proposed, 8 November 2026)
 
@@ -51,6 +56,12 @@
   *Link: [./tracks/credentialing_release_20260910/](./tracks/credentialing_release_20260910/)*
 
 ---
+
+- [ ] **Track: Junior medical onboarding with manager and delegate approvals**
+  *Link: [Specification and implementation packets](tracks/medical_onboarding_20261103/index.md)*
+
+- [~] **Track: Innovation and Improvement Register**
+  *Link: [Module tracks and current delivery scope](../modules/careops-improvement/conductor/tracks.md)*
 
 ## Native Microsoft production lifecycle
 
@@ -127,6 +138,10 @@ separate. Existing Approve is maintenance, not a duplicate import.
 
 - [~] **Track: Suite CI/CD qualification and implementation**
   *Link: [./tracks/suite_ci_delivery_20261018/index.md](./tracks/suite_ci_delivery_20261018/index.md)*
+
+  Current continuation: [PVR-00–10 private protection and exposure rollout](tracks/suite_ci_delivery_20261018/privacy-rollout-20261103.md).
+  Installed parent hooks active; PR240 unmerged with required blockers. Assessment,
+  candidate triage and template/other-repository/channel adoption are not complete.
 
 - [~] **Track: Python 3.15 migration and qualification**
   *Link: [./tracks/python315_qualification_20261023/index.md](./tracks/python315_qualification_20261023/index.md)*
@@ -404,3 +419,33 @@ This is **parent Conductor planning only**. It reconciles the existing RIMS auth
   *Link: [../modules/careops-ppg/conductor/tracks/policy_accreditation_20261111/index.md](../modules/careops-ppg/conductor/tracks/policy_accreditation_20261111/index.md)*
 
 Parent scope is source/workflow coordination only. The PPG module owns the implementation and its existing graph, policy editions, source surveillance and native adapters. Source-only projection does not qualify native deployment or an accreditor's judgement.
+
+## Robustness extensions — 13 November 2026
+
+- [~] [18 Diversity uncertainty and classification coverage](tracks/chhhs_public_bibliometrics_20261112/18_diversity_uncertainty/index.md) — tested paper/year-block resampling, independent taxonomy validation pending.
+- [~] [19 Historical forecast interval audit](tracks/chhhs_public_bibliometrics_20261112/19_forecast_calibration/index.md) — one-step prequential errors, CI and independent calibration pending.
+
+## CHHHS frontier science-of-science source additions — 13 November 2026
+
+- [~] [16 Source-only fractional thematic diversity](tracks/chhhs_public_bibliometrics_20261112/16_portfolio_diversity/index.md): implemented, six local tests green, independent CI/review pending.
+- [~] [17 CHHHS branded frontier symposium deck](tracks/chhhs_public_bibliometrics_20261112/17_frontier_symposium_deck/index.md): PPTX/PDF produced and locally rendered, scientific/controlled-template review pending.
+
+## Frontier science-of-science implementation — 13 November 2026
+
+- [~] [09 Field-normalised influence](tracks/chhhs_public_bibliometrics_20261112/09_normalised_impact/index.md)
+- [~] [10 Thematic evolution and co-occurrence](tracks/chhhs_public_bibliometrics_20261112/10_thematic_evolution/index.md)
+- [~] [11 Multilayer citation/coauthorship networks](tracks/chhhs_public_bibliometrics_20261112/11_multilayer_networks/index.md)
+- [~] [12 Forecast validation and prospective models](tracks/chhhs_public_bibliometrics_20261112/12_forecasting_validation/index.md)
+- [ ] [13 Population-health research priority alignment](tracks/chhhs_public_bibliometrics_20261112/13_need_alignment/index.md)
+- [ ] [14 Research translation and health-economic impact](tracks/chhhs_public_bibliometrics_20261112/14_translation_value/index.md)
+- [ ] [15 Scientometric reproducibility and external validation](tracks/chhhs_public_bibliometrics_20261112/15_reproducibility/index.md)
+
+Only well-defined source-only components currently have an implementation; no entire frontier track is archived before independent acceptance.
+
+## Rapid CHHHS research symposium evidence pathway — 12 November 2026
+
+- [~] [Track 00: recover labelled RIMS records or produce clearly provisional public-only cohort](tracks/chhhs_public_bibliometrics_20261112/00_rapid-symposium-intelligence/index.md). Source-level requirements, executable plan and data-availability audit added; original accepted 1,344-record row-level dataset not present in inspected Git trees. No analytical dataset or presentation falsely claimed.
+
+## CHHHS public publications and bibliometrics — 12 November 2026
+
+- [~] [Eight public-data bibliometric Conductor tracks](tracks/chhhs_public_bibliometrics_20261112/index.md): RIMS source boundary, historical affiliation, public metadata harvest, CSL-JSON record linkage, annual bibliometrics, citation/collaboration graphs, versioned analytics and independent verification. **Planning only; Gemini CLI activation, new data collection and hosted validation pending.** Existing RIMS source owners and historical 1,344-publication baseline remain unchanged.

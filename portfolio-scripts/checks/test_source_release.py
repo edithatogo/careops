@@ -8,6 +8,7 @@ import tarfile
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location(
     "source_release", Path(__file__).resolve().parents[1] / "build_source_release.py"
@@ -49,6 +50,25 @@ class SourceRelease(unittest.TestCase):
         git("add", ".")
         git("commit", "-qm", "Fictional reviewed source")
         return module, contents, git
+
+    def test_release_resolves_git_for_all_commands_and_fails_closed_if_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repository"
+            root.mkdir()
+            self.fixture(root)
+            executable = Path(RELEASE.shutil.which("git")).resolve(strict=True)
+            original = RELEASE.subprocess.check_output
+            with patch.object(RELEASE.subprocess, "check_output", wraps=original) as calls:
+                RELEASE.build(root, Path(tmp) / "release")
+            self.assertTrue(calls.call_args_list)
+            self.assertTrue(all(call.args[0][0] == str(executable) for call in calls.call_args_list))
+            with (
+                patch.object(RELEASE.shutil, "which", return_value=None),
+                patch.object(RELEASE.subprocess, "check_output") as launch,
+                self.assertRaisesRegex(FileNotFoundError, "Git executable is unavailable"),
+            ):
+                RELEASE.git(root, "rev-parse", "HEAD")
+            launch.assert_not_called()
 
     def test_archive_and_sbom_are_reproducible_and_match_actual_contents(self):
         with tempfile.TemporaryDirectory() as tmp:

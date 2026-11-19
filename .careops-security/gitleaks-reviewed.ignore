@@ -2,3 +2,23 @@
 # Commit:path:rule:line fingerprints. No wildcard/path/rule exemptions.
 # Reasons and reviewed blob hashes: privacy-review-20261028.md and the private suite review ledger.
 3935494b8e14530eef7ff9b315cbf43f5f285ae6:modules/clinical-hub-core/tests/test_f09_isolated_writer.py:generic-api-key:100
+
+# Individually reviewed RIMS source findings, 16 November 2026; reviewer: codex-source-review.
+# Exact blob SHA-256 716d76881b1c5758e6f0a4b2a5ecdd4ed6b6e47cb5b5eb35e41f0c168fd4f813; Natural-language validation description; no credential.
+9c43e58fbf43348ba1e46ffeb3a3f29c35b3ff3f:modules/careops-rims/docs/ARC_SOURCE_EXPORT_CLOSURE_20261029.md:generic-api-key:71
+# Exact blob SHA-256 beafe0f17f19de3a588d2e85c9f2ab2f1477bf56e43439605f675f067d41aa34; Natural-language source-key and duplicate/orphan description; no credential.
+9c43e58fbf43348ba1e46ffeb3a3f29c35b3ff3f:modules/careops-rims/docs/G06_RELATIONSHIP_GUARDS_20261029.md:generic-api-key:12
+# Exact blob SHA-256 b3805a519dd188fc6f0c5bd5fe7e1d031342771e47e717b6be0a3fd8e62d721d; Natural-language malformed partial-key description; no credential.
+9c43e58fbf43348ba1e46ffeb3a3f29c35b3ff3f:modules/careops-rims/docs/GRANTS_EXECUTABLE_SOURCE_CLOSURE_20261029.md:generic-api-key:39
+# Exact blob SHA-256 2cd21c099444fb63fde1216ef1b55f894fa9717d776ec682cc9b9f0682dc415a; SHA-256 of canonical keys in an explicitly synthetic export manifest.
+9c43e58fbf43348ba1e46ffeb3a3f29c35b3ff3f:modules/careops-rims/examples/webfirst-synthetic-export/manifest.json:generic-api-key:9
+# Exact blob SHA-256 cdbda20c4f3315c4f3a4a4da95e440a95f94c35ce00cd7b9fbb3798d8afdd67e; EvidenceKey is the local key variable in a dictionary constructor, not a credential.
+9c43e58fbf43348ba1e46ffeb3a3f29c35b3ff3f:modules/careops-rims/scripts/government_award_crosswalks.py:generic-api-key:287
+# Exact blob SHA-256 c5a0db8efd6bf72de1d3514e85df2558e50621d039acfa9cffe4577d33a9f56a; EvidenceKey is the local key variable in a dictionary constructor, not a credential.
+9c43e58fbf43348ba1e46ffeb3a3f29c35b3ff3f:modules/careops-rims/scripts/nhmrc_gnt_crosswalks.py:generic-api-key:129
+# Exact blob SHA-256 5a79e0eab27e6cae703f8a1c07b6cd7f2924b4d25208941363fdf9b347540201; EvidenceKey is the local key variable in a dictionary constructor, not a credential.
+9c43e58fbf43348ba1e46ffeb3a3f29c35b3ff3f:modules/careops-rims/scripts/nhmrc_app_crosswalks.py:generic-api-key:206
+# Exact blob SHA-256 ef10cd2cd0adf13b04af2d79c0bc936b6f2b3296d97ab7c0681bb4e6126f17bf; Expected canonical-key SHA-256 in an explicitly synthetic test fixture.
+9c43e58fbf43348ba1e46ffeb3a3f29c35b3ff3f:modules/careops-rims/tests/fixtures/webfirst-export-synthetic.json:generic-api-key:10
+# Exact blob SHA-256 33baff0119bc75a738a28e913fff39d5efbd9c1ef41f43b324bfb9c64c457673; Expected deterministic author identifier in a fictional unit test, not a credential.
+9c43e58fbf43348ba1e46ffeb3a3f29c35b3ff3f:modules/careops-rims/tests/test_author_registry.py:generic-api-key:13

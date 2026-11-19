@@ -1,0 +1,229 @@
+{
+  "dataset_id": "pbs_item_monthly",
+  "flow_name": "bronze_pbs_item_monthly_intake",
+  "licence": {
+    "title": "Creative Commons Attribution 3.0 Australia",
+    "url": "http://creativecommons.org/licenses/by/3.0/au/"
+  },
+  "metadata_url": "https://data.gov.au/data/api/3/action/package_show?id=medicare-statistics",
+  "resources": [
+    {
+      "id": "0f020136-4b9f-43a7-bd04-753854ec8f41",
+      "name": "September 2026 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/0f020136-4b9f-43a7-bd04-753854ec8f41/download/september-2026-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "204c093f-99ab-4a2a-b965-fba64ed00d60",
+      "name": "August 2026 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/204c093f-99ab-4a2a-b965-fba64ed00d60/download/august-2026-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "8e04d64e-c9d0-4883-9c19-0fd6c644511d",
+      "name": "July 2026 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/8e04d64e-c9d0-4883-9c19-0fd6c644511d/download/july-2026-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "58b3f8fa-b368-45e0-8a8e-629c097eab88",
+      "name": "June 2026 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/58b3f8fa-b368-45e0-8a8e-629c097eab88/download/june-2026-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "14181012-b339-4367-ad19-2ce88273d2c9",
+      "name": "Jan to Jun 2026 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/14181012-b339-4367-ad19-2ce88273d2c9/download/jan-to-jun-2026-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "cc329713-dab5-4000-94be-5c10dc606665",
+      "name": "May 2026 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/cc329713-dab5-4000-94be-5c10dc606665/download/may-2026-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "2f6e2a5b-8723-436b-b656-05c54f73771e",
+      "name": "April 2026 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/2f6e2a5b-8723-436b-b656-05c54f73771e/download/april-2026-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "f2365d64-7a3c-4111-a7d8-7277665020ff",
+      "name": "March 2026 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/f2365d64-7a3c-4111-a7d8-7277665020ff/download/march-2026-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "96b0c8fb-25e9-4353-8657-a88a1960d1c9",
+      "name": "February 2026 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/96b0c8fb-25e9-4353-8657-a88a1960d1c9/download/february-2026-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "0eda3298-6e01-4873-a82e-a288832e1b14",
+      "name": "January 2026 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/0eda3298-6e01-4873-a82e-a288832e1b14/download/january-2026-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "e88376e4-dfe0-4ac4-af2e-36147217b4c6",
+      "name": "December 2025 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/e88376e4-dfe0-4ac4-af2e-36147217b4c6/download/december-2025-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "68c18c6f-501f-4ef3-8dee-0c66cdbf8d55",
+      "name": "November 2025 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/68c18c6f-501f-4ef3-8dee-0c66cdbf8d55/download/november-2025-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "d33b4db2-c72a-45e1-9f35-b56326112c73",
+      "name": "Jan to Jun 2025 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/d33b4db2-c72a-45e1-9f35-b56326112c73/download/jan-to-jun-2025-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "6b9fed72-229e-4dbf-8e66-7ccdf1ccad09",
+      "name": "Jul to Dec 2025 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/6b9fed72-229e-4dbf-8e66-7ccdf1ccad09/download/jul-to-dec-2025-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "05bbe45c-c6d0-4086-8add-14cf43baea0f",
+      "name": "Jan to Jun 2024 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/05bbe45c-c6d0-4086-8add-14cf43baea0f/download/jan-to-jun-2024-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "a09012dc-2f59-45fb-8868-55ba44d97fd5",
+      "name": "Jul to Dec 2024 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/a09012dc-2f59-45fb-8868-55ba44d97fd5/download/jul-to-dec-2024-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "d114b326-5ca1-44a7-aae8-8aef02e111af",
+      "name": "Jan to Jun 2023 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/d114b326-5ca1-44a7-aae8-8aef02e111af/download/jan-to-jun-2023-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "16af0b8a-770a-4b89-b7ba-a550c965b55b",
+      "name": "Jul to Dec 2023 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/16af0b8a-770a-4b89-b7ba-a550c965b55b/download/jul-to-dec-2023-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "b89bd8bf-69df-4b06-85da-ed4c7dea4e55",
+      "name": "Jan to Jun 2022 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/b89bd8bf-69df-4b06-85da-ed4c7dea4e55/download/jan-to-jun-2022-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "ed1192f1-896b-4e85-a2a5-d49b8ce4283e",
+      "name": "Jul to Dec 2022 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/ed1192f1-896b-4e85-a2a5-d49b8ce4283e/download/jul-to-dec-2022-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "6e8d355b-8295-48dc-a872-9288e289b728",
+      "name": "Jan to Jun 2021 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/6e8d355b-8295-48dc-a872-9288e289b728/download/jan-to-jun-2021-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "7508ac4c-5ded-4b67-b27f-1fa645d1d840",
+      "name": "Jul to Dec 2021 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/7508ac4c-5ded-4b67-b27f-1fa645d1d840/download/jul-to-dec-2021-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "100e6800-823e-490a-99b6-f8403ec19faf",
+      "name": "Jan to Jun 2020 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/100e6800-823e-490a-99b6-f8403ec19faf/download/jan-to-jun-2020-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "9ddbe383-3ea6-4180-be1d-b844fc413af4",
+      "name": "Jul to Dec 2020 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/9ddbe383-3ea6-4180-be1d-b844fc413af4/download/jul-to-dec-2020-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "178c93ed-70f2-4a90-873e-e0f5e525a590",
+      "name": "Jan to Jun 2019 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/178c93ed-70f2-4a90-873e-e0f5e525a590/download/jan-to-jun-2019-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "ea694895-596d-4057-8e81-7b58c0213427",
+      "name": "Jul to Dec 2019 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/ea694895-596d-4057-8e81-7b58c0213427/download/jul-to-dec-2019-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "bd4582a8-9d3d-40c8-992b-7d15cfea7058",
+      "name": "Jan to Jun 2018 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/bd4582a8-9d3d-40c8-992b-7d15cfea7058/download/jan-to-jun-2018-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "079a2ea1-8044-4cdd-8257-b7b5fc671577",
+      "name": "Jul to Dec 2018 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/079a2ea1-8044-4cdd-8257-b7b5fc671577/download/jul-to-dec-2018-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "6c9ca732-54e8-4cdf-a198-5c734871f051",
+      "name": "Jan to Jun 2017 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/6c9ca732-54e8-4cdf-a198-5c734871f051/download/jan-to-jun-2017-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "5b7b3ee7-e5be-4568-b06a-941b71500421",
+      "name": "Jul to Dec 2017 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/5b7b3ee7-e5be-4568-b06a-941b71500421/download/jul-to-dec-2017-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "f02fc87e-f9ad-4836-a66b-de1ff80b0303",
+      "name": "Jan to Jun 2016 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/f02fc87e-f9ad-4836-a66b-de1ff80b0303/download/jan-to-jun-2016-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "94a6b3ea-e666-4956-9d86-ee8b9faa3b64",
+      "name": "Jul to Dec 2016 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/94a6b3ea-e666-4956-9d86-ee8b9faa3b64/download/jul-to-dec-2016-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "5e54ff5c-052b-448b-92bb-dd35de9b1bff",
+      "name": "Jan to Jun 2015 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/5e54ff5c-052b-448b-92bb-dd35de9b1bff/download/jan-to-jun-2015-pbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "e7bb815c-8bfa-4698-85d4-694063fccf89",
+      "name": "Jul to Dec 2015 - PBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/e7bb815c-8bfa-4698-85d4-694063fccf89/download/jul-to-dec-2015-pbs-item-data.csv",
+      "format": "CSV"
+    }
+  ],
+  "headers": [
+    "Year",
+    "Item Number",
+    "State",
+    "Scheme",
+    "Month of Processing",
+    "Patient Category",
+    "Services",
+    "Benefit"
+  ],
+  "schema_version": 1,
+  "acquisition_max_bytes": 67108864,
+  "attribution": "Services Australia, PBS monthly item utilisation",
+  "selection": "All listed publisher item-data CSV resources and later releases of this same product, including historical half-year files. Preserve each file/revision separately; overlapping release coverage is not a union or a deduplicated analytical series. Exclude Medicare enrolment and PBS ATC products."
+}

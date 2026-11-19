@@ -1,0 +1,65 @@
+{
+  "dataset_id": "geography_dpa_gp",
+  "flow_name": "bronze_geography_dpa_gp_intake",
+  "schema_version": 1,
+  "download_url": "https://data.gov.au/data/dataset/7d889af7-9506-4eb5-930e-cefe6b5f39c1/resource/b08c23ce-5db4-4cc7-a473-d9db7d491464/download/dpa_gps_2025a.zip",
+  "metadata_url": "https://data.gov.au/data/api/3/action/package_show?id=distribution-priority-area-for-general-practitioners",
+  "layers": [
+    {
+      "name": "DPA_GPs_2025a.dbf",
+      "fields": [
+        {
+          "name": "DPA_REC_ID",
+          "type": "N",
+          "length": 10,
+          "decimals": 0
+        },
+        {
+          "name": "DPA_Ctch",
+          "type": "C",
+          "length": 50,
+          "decimals": 0
+        },
+        {
+          "name": "DPA_MM2",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        },
+        {
+          "name": "Shape_Leng",
+          "type": "F",
+          "length": 19,
+          "decimals": 11
+        },
+        {
+          "name": "Shape_Area",
+          "type": "F",
+          "length": 19,
+          "decimals": 11
+        }
+      ],
+      "crs_wkt": "GEOGCS[\"GCS_GDA_1994\",DATUM[\"D_GDA_1994\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]"
+    }
+  ],
+  "key_fields": [
+    "DPA_REC_ID"
+  ],
+  "licence": {
+    "title": "Creative Commons Attribution 2.5 Australia",
+    "url": "http://creativecommons.org/licenses/by/2.5/au/"
+  },
+  "attribution": "Distribution Priority Area GP; Australian Government Department of Health, Disability and Ageing",
+  "acquisition_max_bytes": 134217728,
+  "archive_max_decoded_bytes": 536870912,
+  "archive_max_members": 100,
+  "minimum_free_bytes": 536870912,
+  "shape_types": [
+    0,
+    5
+  ],
+  "source_value_policy": "All features, fixed-width DBF source values/raw records, source CRS and exact original archives. No reprojection, ring reorientation, repair, simplification, eligibility computation or HHS joins.",
+  "dbf_encoding": "utf-8",
+  "dbf_encoding_basis": "Publisher CPG UTF-8",
+  "key_policy": "publisher_feature_identity"
+}

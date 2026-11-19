@@ -1,0 +1,92 @@
+{
+  "fixtureOnly": true,
+  "realServiceActivity": false,
+  "humanReviewClaimed": false,
+  "realIssuerAuthorityVerified": false,
+  "description": "Constructed technical decision/condition/change source. No actual decision, award, external submission or service change. All roles and action references are fictional.",
+  "package": {
+    "contractVersion": 1,
+    "fixtureOnly": true,
+    "nativeWrites": false,
+    "submissionEnabled": false,
+    "notificationsEnabled": false,
+    "decisions": [
+      {
+        "DecisionKey": "fixture:nsqhs-decisions-cli-20261028:decision:1",
+        "IssuerRef": "role:synthetic-technical-issuer",
+        "AuthorityRef": "authority:fictional-technical-only",
+        "FrameworkKey": "nsqhs-2-2021",
+        "ReviewContextKey": "review-context:nsqhs-tech-pilot-20261025",
+        "ScopeKeys": [
+          "scope:synthetic-non-personal:2026-10-25"
+        ],
+        "DecisionOutcome": "Fictional technical disposition only; no accreditation award",
+        "SourceEvidenceVersionKey": "fixture:nsqhs-decisions-cli-20261028:evidence:version:1",
+        "SourceLocator": "JSON Pointer /package/decisions/0",
+        "IssuedAt": "2025-01-10",
+        "EffectiveFrom": "2025-02-01",
+        "EffectiveTo": "2025-12-31",
+        "SupersedesDecisionKey": null
+      },
+      {
+        "DecisionKey": "fixture:nsqhs-decisions-cli-20261028:decision:2",
+        "IssuerRef": "role:synthetic-technical-issuer",
+        "AuthorityRef": "authority:fictional-technical-only",
+        "FrameworkKey": "nsqhs-2-2021",
+        "ReviewContextKey": "review-context:nsqhs-tech-pilot-20261025",
+        "ScopeKeys": [
+          "scope:synthetic-non-personal:2026-10-25"
+        ],
+        "DecisionOutcome": "Fictional technical disposition only; no accreditation award",
+        "SourceEvidenceVersionKey": "fixture:nsqhs-decisions-cli-20261028:evidence:version:1",
+        "SourceLocator": "JSON Pointer /package/decisions/1",
+        "IssuedAt": "2026-01-15",
+        "EffectiveFrom": "2026-01-15",
+        "EffectiveTo": null,
+        "SupersedesDecisionKey": "fixture:nsqhs-decisions-cli-20261028:decision:1"
+      }
+    ],
+    "conditions": [
+      {
+        "ConditionKey": "fixture:nsqhs-decisions-cli-20261028:condition:1",
+        "DecisionKey": "fixture:nsqhs-decisions-cli-20261028:decision:2",
+        "DescriptionRef": "JSON Pointer /package/conditions/0",
+        "DueDate": "2026-05-01",
+        "ConditionState": "outstanding",
+        "Overdue": true,
+        "InternalActionRef": {
+          "SourceSystem": "fictional-source-fixture",
+          "RecordType": "FictionalAction",
+          "RecordKey": "fixture:nsqhs-decisions-cli-20261028:action:1",
+          "RecordVersion": "1",
+          "State": "completed"
+        },
+        "responseHistory": [
+          {
+            "ResponseEventKey": "fixture:nsqhs-decisions-cli-20261028:response:1",
+            "State": "prepared",
+            "OccurredAt": "2026-04-20",
+            "ActorRef": "agent:cli-technical-validation",
+            "Rationale": "Fictional internal response prepared; no external submission occurred.",
+            "PreviousResponseEventKey": null
+          }
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "ChangeKey": "fixture:nsqhs-decisions-cli-20261028:change:1",
+        "DecisionKey": "fixture:nsqhs-decisions-cli-20261028:decision:2",
+        "ReviewContextKey": "review-context:nsqhs-tech-pilot-20261025",
+        "AffectedScopeKey": "scope:synthetic-non-personal:2026-10-25",
+        "ChangeType": "proposed service model change",
+        "ProposedAt": "2026-05-05",
+        "EffectiveAt": null,
+        "ImpactState": "pending",
+        "NotificationDetermination": "unknown",
+        "SubmissionState": "not-submitted",
+        "ExternalResponseState": "not-received"
+      }
+    ]
+  }
+}

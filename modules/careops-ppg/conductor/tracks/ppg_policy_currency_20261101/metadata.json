@@ -1,0 +1,51 @@
+{
+  "track_id": "ppg_policy_currency_20261101",
+  "type": "feature",
+  "status": "blocked",
+  "completed": [
+    "PC-01",
+    "PC-02",
+    "PC-03",
+    "PC-04",
+    "PC-05",
+    "PC-06a",
+    "PC-07a",
+    "PC-08"
+  ],
+  "roadmap": [],
+  "blocked": [
+    "PC-06b: incomplete full-notice coverage",
+    "PC-07b: 45 retained policy-body identity/source holds"
+  ],
+  "currentReview": {
+    "leads": 428,
+    "candidates": 136,
+    "unresolved": 292,
+    "qualifiedPolicyBodies": 942,
+    "unqualifiedPolicyBodies": 45,
+    "newBodyBindings": 3,
+    "newCandidateLeads": 3,
+    "newPolicyLinks": 3,
+    "noticeBulletinsPrepared": 25,
+    "noticeRowsPrepared": 831,
+    "noticeRowsSelected": 28,
+    "fullNoticesUnmatched": 291,
+    "incompleteNotices": 1,
+    "panelFullNoticesReviewed": 199,
+    "noticeRecoveries": 148,
+    "additionalCatalogueRowsOutsideReview": 10,
+    "verifiedCorpusNoticeReviews": 295,
+    "verifiedCorpusIdentityReviews": 48,
+    "candidateEvidenceReviewed": 136,
+    "candidateEvidenceSupport": {
+      "supported": 135,
+      "uncertain": 0,
+      "unsupported": 1
+    },
+    "uncertainCandidateFollowup": {
+      "supported": 6,
+      "uncertain": 0,
+      "unsupported": 1
+    }
+  }
+}

@@ -1,6 +1,23 @@
+## Current suite direction — 8 November 2026
+
+Use [the standard suite](../docs/standard-suite.md) and [executable migration queue](../docs/source-migration-plan.md). The selected consolidation programme supersedes the dated independent-repository default below. Integrated source stays maintained here; every deployed capability remains optional. Clinical Hub is a standalone-capable child of Decisions, PPG is policy management, and Catalogue describes datasets/resources. Preserve current native owners and existing premium work as optional profiles. Track source implementation in [standard suite integration](tracks/standard_suite_20261108/index.md).
+
+The optional Sim source pin is now `e013dcbfff4fa5ac2c0e60d03b06d3a11f75afc1`.
+The receiving adapter accepted a fresh fictional scenario run produced by that
+revision on Rust 1.99.1. The earlier source pins below record their original checkpoints.
+
 ## Selected implemented-service continuation — 2 November 2026
 
 [Executable portfolio ordering](implemented-service-gap-plan-20261102.md) records the completed bounded RIMS repair/recovery and documentation, pending RMD-05 natural qualification, completed selected PPG PG-01/04/05 and remaining PG-02/03. Clinical Hub CHG-01/02 packaging is closed against retained maker/PAC export evidence; CHG-03/04 remain deferred unless an actual defect is selected. This user-selected planning increment does not reopen accepted fictional software or confer native activation/send authority. Planning ownership and exact worktree/paths/next operation are in that plan; existing integrators and native owners retain their lanes.
+
+## Current privacy continuation — 3 November 2026
+
+CareOps is PRIVATE. [PVR-00–10](tracks/suite_ci_delivery_20261018/privacy-rollout-20261103.md)
+records actual installed hooks and unmerged PR240, retained security/artifact
+blockers, outstanding candidate triage and the executable repository/template and
+upload/document coverage queue. Existing public-source cutover receipts below
+are historical, not current visibility or permission to publish. Cross-repository
+assessment remains with its existing owner; no duplicate scans or native work.
 
 # Modular suite delivery — 18 October 2026
 
@@ -594,3 +611,115 @@ bind with the ALM helper and verify terminal refresh, binding and readback.
 ## Reusable meeting system (selected 10 November 2026)
 
 Use [the source-and-native executable track](tracks/reusable_meeting_system_20261110/index.md). Clinical Hub is a standalone capable meeting workspace and optional logical Decisions submodule. Reuse existing H2 profile/occurrence resolver, one authoritative decision/action register and standard Microsoft 365 connectors. No Copilot or premium core. Deterministic preflight, carry-forward and calendar reconciliation precede optional AI. Source-only multi-forum blueprints do not qualify native deployment. Existing correspondence commissioning and H2 native blockers remain unchanged.
+
+## Archive source reconciliation — 16 November 2026
+
+Writing chat `01a1e417-4dc8-7a61-95c5-a1af2cb7bfd3` reconciled
+`codex/careops-archive-reconciliation-20261116` in a dedicated managed worktree;
+its exact path is recorded in the ignored private ownership receipt. The source
+scope was `.github/CODEOWNERS`, `careops-approve/conductor/tech-stack.md`,
+`conductor/tracks.md` and this handoff. The corrections and restored
+improvement-register track link were committed through the registered primary
+checkout, and the temporary branch was pruned. The app retained the clean,
+detached worktree as the task's primary checkout.
+
+On the user's subsequent direction, GitHub reported the repository private after
+the visibility change; main branch protection was still reported. The five named
+local directories were consolidated into matching, private, restore-verified
+archives on two local volumes and their originals were pruned. Exact paths,
+checksums, branch dispositions and recovery instructions remain in the private
+receipt. The clean-history candidate and its 16 child histories remain separate
+from CareOps main. Its restored repositories and child pins passed connectivity
+and identity checks; external interpreter links and pre-existing broken optional
+links are recorded. The older source snapshot's 107-path staged index is also
+preserved: 94 paths match current main and 13 differ. No later source was replaced
+with those older versions, and legacy private history was not imported. Native
+scope was the requested GitHub visibility change only; no email, deployment,
+flow run or push occurred. Existing native owners retain their assignments.
+
+### Staged source reconciliation
+
+The same writing chat reviewed all 13 differing staged paths against their
+captured base and current main; exact path dispositions remain in the private
+receipt. The later Improvement Register analytics changes, onboarding entries
+and source inventory additions were retained. The missing bounded XML parser,
+Git executable resolution and Improvement Register catalog entry were restored;
+the dependency inventory was regenerated from current tracked declarations.
+Focused checks passed for XML parsing, source release, runtime qualification,
+the generated inventory and the public-source boundary. A broader 184-test parent
+run found one existing Workforce delivery-catalog omission; that entry was
+reconciled with the source registry, and the affected topology and delivery
+tests passed on rerun. Existing RIMS catalog edits remain with their worktree
+owner. These source checks do not establish native runtime or protected-merge
+acceptance. The earlier detached archive-reconciliation worktree was later
+released and archived through the app; its recovery record remains private.
+
+## Remote reconciliation and privacy scan — 16 November 2026
+
+Writing chat `01a1e417-4dc8-7a61-95c5-a1af2cb7bfd3` owns the source integration
+in `codex/careops-remote-privacy-reconcile-20261116`; the actual managed
+worktree and private receipts are recorded in the existing ownership record.
+The candidate combines local source with remote main at `11f5b224`, preserving
+the existing exact privacy reviews, source inventory, module contracts and
+native owners. Existing RIMS worktree catalog edits remain with their owner.
+
+The privacy change scans every selected outgoing text identity in bounded
+batches under the existing batch limits. Synthetic tests and the pinned offline
+model qualified the fail-closed behavior. The managed chain and its exact legacy
+Gitleaks reviews were installed with hash readback and rollback checks; a test
+with the proposed ref was refused for unreviewed Presidio detections. The
+partial outgoing audit and source-security results remain private. Source
+security and the six hosted checks are not yet green, and remote main's linear
+history requirement remains in force. Next operation: individually review or
+correct outstanding findings, repeat the actual managed pre-push gate, then
+qualify a protected linear integration on the current remote head. The ABS
+structure intake now rejects DTDs with focused tests. Native scope is GitHub
+source delivery only; no tenant deployment, flow activation or email is
+authorised by this entry.
+
+An imported AC-14 operational record contained native account and tenant
+details. Its exact original is preserved in private recovery and the current
+source file now contains a boundary-safe summary. Earlier candidate commits
+still contain the original: they are not approved for upload. Further source
+boundary review and a verified linear delivery candidate are required.
+
+The remote RIMS gitlink was replaced by integrated source in the candidate.
+An exact comparison with the private archived upstream pin found 444 identical
+files, 209 changed files requiring semantic review, and 116 excluded
+organisation-specific Power BI files. The complete pinned upstream tree and
+comparison are retained in private recovery; the exclusions do not establish
+redistribution rights or completion of the changed-file review.
+
+## Linear source candidate — 17 November 2026
+
+Writing chat `01a1e417-4dc8-7a61-95c5-a1af2cb7bfd3` owns
+`codex/careops-linear-20261117` in the managed reconciliation worktree. Its
+staged source is based on the verified remote main; the prior reconciled branch
+and original evidence remain in private recovery. The RIMS owner's separate
+checkout and native objects retain their assignments. Next: finish exact privacy
+and source-security review, reconcile the remaining RIMS differences, then run
+the installed hooks and current-head checks before any private push.
+
+The offline diagnostic selected 5,199 staged files and reported 23,975 alerts
+on its frozen input; 359 exact diagram-geometry findings have since been
+reviewed. The complete candidate and updated controls require another actual
+managed-hook evaluation. Staged Gitleaks and the legacy privacy check also
+reported findings; historical commit fingerprints do not approve staged paths.
+No directory or blanket exception is authorized.
+
+The RIMS source restores portable pinned validation and adds fail-closed
+validation, absence and readback dependencies to the manual commit builder.
+Archive folders and qualification counts now come from a matching private
+profile. Exact-key and selected-field registry reconciliation were also restored
+from the preserved pin without replacing the newer source-freshness checks.
+The legacy artifact downloader now validates Fabric destinations and output
+paths, refuses redirects and preserves existing revisions. Ninety-six focused
+synthetic source tests pass; native deployment, execution and exact target
+acceptance remain separate. Conflicting archived PPG variants and the original
+RIMS native handoffs are preserved privately for their owners.
+
+The first source-security run also exposed conflict markers that were already
+committed in the PPG RSS recovery generator and its test. The compatible
+workbook-binding correction and its fictional regression were retained, and
+the focused recovery/persistence tests passed. This source repair does not
+establish native flow deployment or runtime qualification.

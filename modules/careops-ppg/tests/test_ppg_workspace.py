@@ -13,7 +13,7 @@ spec.loader.exec_module(w)
 
 class WorkspaceTests(unittest.TestCase):
     def test_manifest_and_future_capability(self):
-        m = json.loads((ROOT / 'config/workspace.example.json').read_text())
+        m = json.loads((ROOT / 'config/workspace-manifest.json').read_text())
         self.assertTrue(w.validate(m))
         future = copy.deepcopy(m['capabilities'][0])
         future.update(key='future-example', lifecycle='planned', resources=[], dependencies=['catalogue'])
@@ -24,7 +24,7 @@ class WorkspaceTests(unittest.TestCase):
             w.validate(m)
 
     def test_schema_rejects_invalid_types_and_unresolved_resources(self):
-        m = json.loads((ROOT / 'config/workspace.example.json').read_text())
+        m = json.loads((ROOT / 'config/workspace-manifest.json').read_text())
         m['statusPolicy']['notifications'] = True
         with self.assertRaises(ValueError):
             w.validate(m)
@@ -106,6 +106,21 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(w.project_status(source, checkpoint, attempt, now)['status'], 'unknown')
         source['sourceETag'] = 'v3'
         self.assertEqual(w.project_status(source, checkpoint, attempt, now)['status'], 'held')
+
+    def test_boolean_readback_count_cannot_project_healthy(self):
+        now = datetime(2026, 10, 15, 4, tzinfo=timezone.utc)
+        source = {'checkedUtc': '2026-10-15T03:59:00Z', 'sourceETag': 'v1'}
+        checkpoint = {'status': 'completed', 'asOfUtc': '2026-10-15T03:00:00Z',
+                      'centralSourceETag': 'v1', 'readbackCount': True}
+        attempt = {'status': 'completed', 'asOfUtc': checkpoint['asOfUtc']}
+        self.assertEqual(w.project_status(source, checkpoint, attempt, now)['status'], 'unknown')
+
+    def test_missing_or_unrecognised_display_health_is_unknown(self):
+        now = datetime(2026, 10, 15, 4, tzinfo=timezone.utc)
+        for health in (None, 'invented', [], True):
+            status = {'projectedAt': now.isoformat(), 'status': health}
+            self.assertEqual(w.display_status(status, now), 'unknown')
+        self.assertEqual(w.display_status({'projectedAt': now.isoformat()}, now), 'unknown')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,423 @@
+{
+  "schema": "careops-rims.private-binding-source/1",
+  "sourceOnly": true,
+  "deployable": false,
+  "emailDelivery": "Off",
+  "properties": {
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "ICTRPQuery": {
+          "defaultValue": "Cairns",
+          "type": "String"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "title": "ICTRP public search query"
+                }
+              }
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          }
+        }
+      },
+      "actions": {
+        "Query": {
+          "runAfter": {},
+          "type": "Compose",
+          "inputs": "@trim(parameters('ICTRPQuery'))"
+        },
+        "Guard_query": {
+          "runAfter": {
+            "Query": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(and(greaterOrEquals(length(outputs('Query')),2),lessOrEquals(length(outputs('Query')),128),not(contains(outputs('Query'),'*'))),or(empty(triggerBody()?['query']),equals(triggerBody()?['query'],outputs('Query')))),true,json('ICTRP_EXPORT_REJECTED'))"
+        },
+        "Get_portal": {
+          "runAfter": {
+            "Guard_query": [
+              "Succeeded"
+            ]
+          },
+          "limit": {
+            "timeout": "PT1M"
+          },
+          "type": "Http",
+          "inputs": {
+            "method": "GET",
+            "uri": "https://trialsearch.who.int/",
+            "headers": {
+              "User-Agent": "RIMS-ICTRP-export-qualification/1.0"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "Guard_home": {
+          "runAfter": {
+            "Get_portal": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(outputs('Get_portal')?['statusCode'],200),less(length(string(body('Get_portal'))),200000),contains(string(body('Get_portal')),'id=\"__VIEWSTATE\" value=\"'),contains(string(body('Get_portal')),'id=\"__EVENTVALIDATION\" value=\"'),contains(string(body('Get_portal')),'name=\"TextBox1\"')),true,json('ICTRP_EXPORT_REJECTED'))"
+        },
+        "Anonymous_session": {
+          "runAfter": {
+            "Guard_home": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@concat('ApplicationGatewayAffinityCORS=',first(split(last(split(string(outputs('Get_portal')?['headers']?['Set-Cookie']),'ApplicationGatewayAffinityCORS=')),';')),'; ','ApplicationGatewayAffinity=',first(split(last(split(string(outputs('Get_portal')?['headers']?['Set-Cookie']),'ApplicationGatewayAffinity=')),';')),'; ','ASP.NET_SessionId=',first(split(last(split(string(outputs('Get_portal')?['headers']?['Set-Cookie']),'ASP.NET_SessionId=')),';')))"
+        },
+        "Guard_session": {
+          "runAfter": {
+            "Anonymous_session": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(contains(string(outputs('Get_portal')?['headers']?['Set-Cookie']),'ASP.NET_SessionId='),contains(string(outputs('Get_portal')?['headers']?['Set-Cookie']),'ApplicationGatewayAffinity=')),true,json('ICTRP_EXPORT_REJECTED'))"
+        },
+        "Search_form": {
+          "runAfter": {
+            "Guard_session": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@concat('__VIEWSTATE=',uriComponent(first(split(last(split(string(body('Get_portal')),'id=\"__VIEWSTATE\" value=\"')),'\"'))),'&','__VIEWSTATEGENERATOR=',uriComponent(first(split(last(split(string(body('Get_portal')),'id=\"__VIEWSTATEGENERATOR\" value=\"')),'\"'))),'&','__EVENTVALIDATION=',uriComponent(first(split(last(split(string(body('Get_portal')),'id=\"__EVENTVALIDATION\" value=\"')),'\"'))),'&__VIEWSTATEENCRYPTED=&__EVENTTARGET=&__EVENTARGUMENT=&__LASTFOCUS=&Button1=Search&ListBoxPhase=All&TextBox1=',uriComponent(outputs('Query')))"
+        },
+        "Search": {
+          "runAfter": {
+            "Search_form": [
+              "Succeeded"
+            ]
+          },
+          "limit": {
+            "timeout": "PT1M"
+          },
+          "type": "Http",
+          "inputs": {
+            "method": "POST",
+            "uri": "https://trialsearch.who.int/",
+            "headers": {
+              "User-Agent": "RIMS-ICTRP-export-qualification/1.0",
+              "Content-Type": "application/x-www-form-urlencoded",
+              "Cookie": "@outputs('Anonymous_session')"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "body": "@outputs('Search_form')"
+          }
+        },
+        "Guard_results": {
+          "runAfter": {
+            "Result_label": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(outputs('Search')?['statusCode'],200),less(length(string(body('Search'))),2000000),equals(length(split(string(body('Search')),'id=\"Label3\"')),2),or(contains(outputs('Result_label'),' trial found for: '),contains(outputs('Result_label'),' trials found for: ')),endsWith(outputs('Result_label'),concat(' found for: ',outputs('Query'))),contains(string(body('Search')),'name=\"Button7\"'),contains(string(body('Search')),'id=\"__VIEWSTATE\" value=\"'),not(contains(string(body('Search')),'User Unauthorised'))),true,json('ICTRP_EXPORT_REJECTED'))"
+        },
+        "Registration_count": {
+          "runAfter": {
+            "Guard_results": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(contains(outputs('Result_label'),' records for '),int(first(split(outputs('Result_label'),' records for '))),if(contains(outputs('Result_label'),' record for '),int(first(split(outputs('Result_label'),' record for '))),null))"
+        },
+        "Trial_count": {
+          "runAfter": {
+            "Registration_count": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@int(last(split(first(split(outputs('Result_label'),' trial')),' ')))"
+        },
+        "Guard_count": {
+          "runAfter": {
+            "Trial_count": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(greater(outputs('Trial_count'),0),lessOrEquals(outputs('Trial_count'),1000),greaterOrEquals(coalesce(outputs('Registration_count'),outputs('Trial_count')),outputs('Trial_count'))),true,json('ICTRP_EXPORT_REJECTED'))"
+        },
+        "Export_form": {
+          "runAfter": {
+            "Guard_count": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@concat('__VIEWSTATE=',uriComponent(first(split(last(split(string(body('Search')),'id=\"__VIEWSTATE\" value=\"')),'\"'))),'&','__VIEWSTATEGENERATOR=',uriComponent(first(split(last(split(string(body('Search')),'id=\"__VIEWSTATEGENERATOR\" value=\"')),'\"'))),'&','__EVENTVALIDATION=',uriComponent(first(split(last(split(string(body('Search')),'id=\"__EVENTVALIDATION\" value=\"')),'\"'))),'&__VIEWSTATEENCRYPTED=&__EVENTTARGET=&__EVENTARGUMENT=&__LASTFOCUS=&Button7=Export+to+CSV&DropDownList1=10')"
+        },
+        "Export_CSV": {
+          "runAfter": {
+            "Export_form": [
+              "Succeeded"
+            ]
+          },
+          "limit": {
+            "timeout": "PT1M"
+          },
+          "type": "Http",
+          "inputs": {
+            "method": "POST",
+            "uri": "https://trialsearch.who.int/",
+            "headers": {
+              "User-Agent": "RIMS-ICTRP-export-qualification/1.0",
+              "Content-Type": "application/x-www-form-urlencoded",
+              "Cookie": "@outputs('Anonymous_session')"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "body": "@outputs('Export_form')"
+          }
+        },
+        "CSV_base64": {
+          "runAfter": {
+            "Export_CSV": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@body('Export_CSV')?['$content']"
+        },
+        "Guard_CSV": {
+          "runAfter": {
+            "CSV_base64": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(outputs('Export_CSV')?['statusCode'],200),contains(toLower(string(outputs('Export_CSV')?['headers']?['Content-Disposition'])),'ictrpresults.csv'),greater(length(outputs('CSV_base64')),50),lessOrEquals(length(outputs('CSV_base64')),6000000),startsWith(base64ToString(outputs('CSV_base64')),'TrialID,'),contains(base64ToString(outputs('CSV_base64')),'Last Refreshed on'),contains(base64ToString(outputs('CSV_base64')),'Bridging flag truefalse')),true,json('ICTRP_EXPORT_REJECTED'))"
+        },
+        "Archive_name": {
+          "runAfter": {
+            "Guard_CSV": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@concat('who-ictrp-',workflow()?['run']?['name'],'.csv')"
+        },
+        "Save_CSV": {
+          "runAfter": {
+            "Archive_name": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "folderPath": "/Documents/CHHHS Research System - DEV/01 Source archive",
+              "name": "@outputs('Archive_name')",
+              "body": "@base64ToBinary(outputs('CSV_base64'))"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Read_CSV": {
+          "runAfter": {
+            "Save_CSV": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat('/Documents/CHHHS Research System - DEV/01 Source archive/',outputs('Archive_name'))",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Verify_CSV": {
+          "runAfter": {
+            "Read_CSV": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(body('Read_CSV')?['$content'],outputs('CSV_base64')),true,json('ICTRP_EXPORT_REJECTED'))"
+        },
+        "Manifest": {
+          "runAfter": {
+            "Verify_CSV": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "format": "rims-who-ictrp-public-export-v1",
+            "source": "WHO ICTRP",
+            "source_url": "https://trialsearch.who.int/",
+            "terms_url": "https://www.who.{{private.binding001}}",
+            "query": "@outputs('Query')",
+            "captured_at": "@utcNow()",
+            "run": "@workflow()?['run']?['name']",
+            "archive_name": "@outputs('Archive_name')",
+            "portal_registration_count": "@outputs('Registration_count')",
+            "portal_trial_count": "@outputs('Trial_count')",
+            "csv_wire_bytes_readback_verified": true,
+            "who_processing_date_location": "CSV Last Refreshed on; preserve each row separately from Export date",
+            "bridged_records": "Export rows are trial representatives; related registrations may be omitted",
+            "all_registry_records_complete": false,
+            "canonical_promotion": false,
+            "scheduled": false,
+            "capture_complete": true,
+            "query_binding": "explicit saved ICTRPQuery parameter; conflicting trigger input refused"
+          }
+        },
+        "Save_manifest": {
+          "runAfter": {
+            "Manifest": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "folderPath": "/Documents/CHHHS Research System - DEV/01 Source archive",
+              "name": "@concat('who-ictrp-',workflow()?['run']?['name'],'.complete.json')",
+              "body": "@string(outputs('Manifest'))"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Read_manifest": {
+          "runAfter": {
+            "Save_manifest": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat('/Documents/CHHHS Research System - DEV/01 Source archive/who-ictrp-',workflow()?['run']?['name'],'.complete.json')",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Verify_manifest": {
+          "runAfter": {
+            "Read_manifest": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(body('Read_manifest')?['$content'],base64(string(outputs('Manifest')))),true,json('ICTRP_EXPORT_REJECTED'))"
+        },
+        "Result_label": {
+          "runAfter": {
+            "Search": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@trim(last(split(first(split(first(split(last(split(string(body('Search')),'id=\"Label3\"')),'</span>')),'</font>')),'>')))"
+        }
+      },
+      "outputs": {}
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "connectionName": "{{private.binding004}}",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "displayName": "SharePoint",
+        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+        "brandColor": "",
+        "tier": "Standard",
+        "apiName": "sharepointonline",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      }
+    },
+    "state": "Stopped"
+  },
+  "bindings": [
+    {
+      "key": "binding001",
+      "occurrences": 1
+    },
+    {
+      "key": "binding002",
+      "occurrences": 4
+    },
+    {
+      "key": "binding004",
+      "occurrences": 1
+    }
+  ]
+}

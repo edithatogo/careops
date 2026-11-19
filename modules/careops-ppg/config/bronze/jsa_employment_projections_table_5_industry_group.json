@@ -1,0 +1,63 @@
+{
+  "dataset_id": "jsa_employment_projections_table_5_industry_group",
+  "flow_name": "bronze_jsa_employment_projections_table_5_industry_group_intake",
+  "landing_url": "https://www.jobsandskills.gov.au/data/employment-projections",
+  "download_host": "www.jobsandskills.gov.au",
+  "filename_prefix": "employment_projections_-_",
+  "data_sheet": "Table_5 Industry Group",
+  "context_sheet": "Contents",
+  "dimension_headers": [
+    null,
+    null,
+    null,
+    null,
+    "{month} {start_year} ('000)",
+    "{month} {mid_year} ('000)",
+    "{month} {end_year} ('000)",
+    "Level \n('000)",
+    "%",
+    "Level \n('000)",
+    "%"
+  ],
+  "selection": "Every published row and value in Table_5 Industry Group including totals and hierarchical/NFD records; full workbook and all headers/footnotes/context retained without forecast recomputation",
+  "schema_version": 1,
+  "acquisition_max_bytes": 30000000,
+  "licence_reference": "https://www.jobsandskills.gov.au/copyright-and-disclaimer",
+  "licence_statement": "CC BY 4.0 general JSA terms, subject to stated exclusions and attribution",
+  "attribution": "Victoria University for Jobs and Skills Australia, Employment Projections, Table_5 Industry Group",
+  "workbook_sheets": [
+    "Contents",
+    "Data_Dictionary",
+    "Table_1 Industry Division",
+    "Table_2 Major Occupation",
+    "Table_3 Skill Level",
+    "Table_4 State & Territory",
+    "Table_5 Industry Group",
+    "Table_6 Occupation Unit Group"
+  ],
+  "layout": "projection_rows",
+  "header_row": 9,
+  "required_dimension_indexes": [
+    3
+  ],
+  "release_precision": "projection_window",
+  "required_title_cells": {
+    "A6": "Table 5 - Employment Projections by Industry Group (ANZSIC 3-digit level), Persons, Australia",
+    "A8": "Industry Level",
+    "B8": "NFD Indicator",
+    "C8": "ANZSIC Code",
+    "D8": "Industry",
+    "E8": "Baseline",
+    "F8": "Projected",
+    "G8": "Projected",
+    "H8": "5-Year Change",
+    "J8": "10-Year Change"
+  },
+  "label_column": 4,
+  "measure_start_column": 5,
+  "footer_prefixes": [
+    "1. Skill level ",
+    "1. Skill levels ",
+    "2. Skill levels "
+  ]
+}

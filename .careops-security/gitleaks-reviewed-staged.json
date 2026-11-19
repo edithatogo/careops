@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "8.30.1",
+  "config_sha256": "1d39b9542a63e754b79174cdc5fd685e707974d6115f100ffe6d2a4ce11eae33",
+  "reviews": [
+    {
+      "path": "modules/careops-rims/examples/webfirst-synthetic-export/manifest.json",
+      "blob_sha256": "2cd21c099444fb63fde1216ef1b55f894fa9717d776ec682cc9b9f0682dc415a",
+      "rule": "generic-api-key",
+      "start_line": 9,
+      "end_line": 9,
+      "start_column": 5,
+      "end_column": 94,
+      "reason": "SHA-256 over six fictional TEST publication keys.",
+      "reviewer": "codex-source-review"
+    },
+    {
+      "path": "modules/careops-rims/scripts/government_award_crosswalks.py",
+      "blob_sha256": "0548a7a1801597b3d8bf6ece80aefa0c37ef15c24459aa8941b97caacf8aa015",
+      "rule": "generic-api-key",
+      "start_line": 296,
+      "end_line": 296,
+      "start_column": 50,
+      "end_column": 71,
+      "reason": "Fixed relationship-kind label in source code.",
+      "reviewer": "codex-source-review"
+    },
+    {
+      "path": "modules/careops-rims/scripts/nhmrc_app_crosswalks.py",
+      "blob_sha256": "0680b1e6a5e43896ac9dc7a668a0f486eeb5edc185f4eaaeb81af196a5d8e9cf",
+      "rule": "generic-api-key",
+      "start_line": 211,
+      "end_line": 211,
+      "start_column": 41,
+      "end_column": 63,
+      "reason": "Fixed relationship-kind label in source code.",
+      "reviewer": "codex-source-review"
+    },
+    {
+      "path": "modules/careops-rims/scripts/nhmrc_gnt_crosswalks.py",
+      "blob_sha256": "63926b574332c7df901520fa30c6b638fa9daaa1a570f83d670f0f6f6742cb8e",
+      "rule": "generic-api-key",
+      "start_line": 134,
+      "end_line": 134,
+      "start_column": 41,
+      "end_column": 63,
+      "reason": "Fixed relationship-kind label in source code.",
+      "reviewer": "codex-source-review"
+    },
+    {
+      "path": "modules/careops-rims/tests/fixtures/webfirst-export-synthetic.json",
+      "blob_sha256": "ef10cd2cd0adf13b04af2d79c0bc936b6f2b3296d97ab7c0681bb4e6126f17bf",
+      "rule": "generic-api-key",
+      "start_line": 10,
+      "end_line": 10,
+      "start_column": 5,
+      "end_column": 92,
+      "reason": "SHA-256 over six fictional TEST publication keys.",
+      "reviewer": "codex-source-review"
+    },
+    {
+      "path": "modules/careops-rims/tests/test_author_registry.py",
+      "blob_sha256": "33baff0119bc75a738a28e913fff39d5efbd9c1ef41f43b324bfb9c64c457673",
+      "rule": "generic-api-key",
+      "start_line": 13,
+      "end_line": 13,
+      "start_column": 61,
+      "end_column": 90,
+      "reason": "Deterministic hash of a fictional test identifier.",
+      "reviewer": "codex-source-review"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "contractVersion": 1,
+  "fixtureOnly": true,
+  "nativeWrites": false,
+  "submissionEnabled": false,
+  "notificationsEnabled": false,
+  "decisions": [
+    {
+      "DecisionKey": "dec-old",
+      "IssuerRef": "issuer1",
+      "AuthorityRef": "authority1",
+      "FrameworkKey": "fixture-edition-1",
+      "ReviewContextKey": "ctx1",
+      "ScopeKeys": ["scope1"],
+      "DecisionOutcome": "conditional accreditation",
+      "SourceEvidenceVersionKey": "ev1",
+      "SourceLocator": "fictional decision page 1",
+      "IssuedAt": "2025-01-10",
+      "EffectiveFrom": "2025-02-01",
+      "EffectiveTo": "2025-12-31",
+      "SupersedesDecisionKey": null
+    },
+    {
+      "DecisionKey": "dec-current",
+      "IssuerRef": "issuer1",
+      "AuthorityRef": "authority1",
+      "FrameworkKey": "fixture-edition-1",
+      "ReviewContextKey": "ctx1",
+      "ScopeKeys": ["scope1"],
+      "DecisionOutcome": "conditional accreditation",
+      "SourceEvidenceVersionKey": "ev3",
+      "SourceLocator": "fictional decision page 2",
+      "IssuedAt": "2026-01-15",
+      "EffectiveFrom": "2026-01-15",
+      "EffectiveTo": null,
+      "SupersedesDecisionKey": "dec-old"
+    }
+  ],
+  "conditions": [
+    {
+      "ConditionKey": "cond1",
+      "DecisionKey": "dec-current",
+      "DescriptionRef": "fictional condition source locator",
+      "DueDate": "2026-05-01",
+      "ConditionState": "outstanding",
+      "Overdue": true,
+      "InternalActionRef": {
+        "SourceSystem": "fake-hub",
+        "RecordType": "Action",
+        "RecordKey": "action17",
+        "RecordVersion": "1",
+        "State": "completed"
+      },
+      "responseHistory": [
+        {
+          "ResponseEventKey": "condresp1",
+          "State": "prepared",
+          "OccurredAt": "2026-04-20",
+          "ActorRef": "role1",
+          "Rationale": "Fictional internal response prepared; no external submission occurred.",
+          "PreviousResponseEventKey": null
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "ChangeKey": "change1",
+      "DecisionKey": "dec-current",
+      "ReviewContextKey": "ctx1",
+      "AffectedScopeKey": "scope1",
+      "ChangeType": "proposed service model change",
+      "ProposedAt": "2026-05-05",
+      "EffectiveAt": null,
+      "ImpactState": "reviewed",
+      "ImpactReviewerRef": "reviewer1",
+      "ImpactDecisionRef": "impact-review1",
+      "ImpactRationale": "Fictional review identified a possible external notification obligation; actual authority was not contacted.",
+      "ImpactReviewedAt": "2026-05-06",
+      "NotificationDetermination": "required",
+      "SubmissionState": "not-submitted",
+      "ExternalResponseState": "not-received"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "dataset_id": "jsa_osl_6digit_anzsco2022",
+  "flow_name": "bronze_jsa_osl_6digit_anzsco2022_intake",
+  "landing_url": "https://www.jobsandskills.gov.au/data/occupation-shortage",
+  "download_host": "www.jobsandskills.gov.au",
+  "data_sheet": "{year} OSL (ANZSCO 2022)",
+  "context_sheet": "Contents",
+  "dimension_headers": [
+    "Occupation code (ANZSCO 2022)",
+    "Occupation title",
+    "NS - No Shortage\nS - Shortage\nR - Regional Shortage\nM - Metro Shortage",
+    "Confidence label",
+    "Skill level ",
+    "Major Occupation Group"
+  ],
+  "selection": "All published ANZSCO 2022 national source rows and six columns; full three-sheet original/context retained, no classification union or row cap",
+  "schema_version": 1,
+  "acquisition_max_bytes": 30000000,
+  "licence_reference": "https://www.jobsandskills.gov.au/copyright-and-disclaimer",
+  "licence_statement": "CC BY 4.0 general JSA terms, subject to stated exclusions and attribution",
+  "attribution": "Jobs and Skills Australia, Occupation Shortage List, ANZSCO 2022",
+  "workbook_sheets": [
+    "Contents",
+    "{year} OSL (ANZSCO 2022)",
+    "{year} OSL (OSCA 2024)"
+  ],
+  "layout": "rows",
+  "header_row": 8,
+  "required_dimension_indexes": [
+    0,
+    1,
+    2,
+    4,
+    5
+  ],
+  "release_precision": "year",
+  "annual_filename_suffix": "_occupation_shortage_list_-_6_digit_anzsco_and_osca",
+  "required_title_cells": {
+    "A5": "{year} Occupational Shortage List (ANZSCO 2022)",
+    "C7": "{year} National Rating"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "schema": "careops-rims.additional-native-source/1",
+  "readDate": "2026-11-19",
+  "baselineSolutionFlows": 36,
+  "additionalCapturedFlows": 10,
+  "enumerationScope": "21 visible RIMS Flow API resources joined to the selected 36-component Dataverse solution using resourceid; not a tenant-wide or every-solution absence claim",
+  "templatesDeployable": false,
+  "nativeRuntimeAcceptance": false,
+  "flows": [
+    {
+      "key": "grants-email-worker",
+      "source": "portfolio/rims/flows/additional/grants-email-worker.source.json",
+      "sha256": "8082b99b1f27b37ba68315fd1e777b5e80e89de11f71c4beed0d44434d4ae8eb",
+      "observedState": "Started",
+      "observedLastModified": "2026-11-14T00:46:13.3210841Z",
+      "relatedSource": "modules/careops-rims/scripts/prepare_grants_delivery_worker.py",
+      "relatedSourceParity": "unverified",
+      "definitionInverseComparison": "pass",
+      "privateBindingCount": 7,
+      "topLevelActions": 20,
+      "nestedActions": 22,
+      "connectors": [
+        "shared_office365",
+        "shared_sharepointonline"
+      ],
+      "structuralErrors": [],
+      "premiumCandidates": [],
+      "unqualifiedConnectors": []
+    },
+    {
+      "key": "who-ictrp-public-csv",
+      "source": "portfolio/rims/flows/additional/who-ictrp-public-csv.source.json",
+      "sha256": "955ab28e976ec5c56832b7ac71e5b2f819780b26f14b71f6e269067744f502da",
+      "observedState": "Stopped",
+      "observedLastModified": "2026-11-06T11:26:25.2580747Z",
+      "relatedSource": "modules/careops-rims/scripts/who_ictrp_source_evidence.py",
+      "relatedSourceParity": "unverified",
+      "definitionInverseComparison": "pass",
+      "privateBindingCount": 3,
+      "topLevelActions": 25,
+      "nestedActions": 25,
+      "connectors": [
+        "shared_sharepointonline"
+      ],
+      "structuralErrors": [],
+      "premiumCandidates": [
+        "ACTION_Http"
+      ],
+      "unqualifiedConnectors": []
+    },
+    {
+      "key": "grantconnect-ready-register",
+      "source": "portfolio/rims/flows/additional/grantconnect-ready-register.source.json",
+      "sha256": "b2a4a619b9dba2e6018a371487ba7a300cdcbea0e12401645d9dbc6bc8808bb9",
+      "observedState": "Started",
+      "observedLastModified": "2026-11-06T09:33:05.9759781Z",
+      "relatedSource": "modules/careops-rims/scripts/grantconnect_ready_flow.py",
+      "relatedSourceParity": "unverified",
+      "definitionInverseComparison": "pass",
+      "privateBindingCount": 9,
+      "topLevelActions": 2,
+      "nestedActions": 50,
+      "connectors": [
+        "shared_sharepointonline"
+      ],
+      "structuralErrors": [],
+      "premiumCandidates": [],
+      "unqualifiedConnectors": []
+    },
+    {
+      "key": "crossref-incremental-doi",
+      "source": "portfolio/rims/flows/additional/crossref-incremental-doi.source.json",
+      "sha256": "9c2246cce4a63994776650fdef29db54346282c7576180dba069198401b5628b",
+      "observedState": "Started",
+      "observedLastModified": "2026-11-04T04:01:07.7177675Z",
+      "relatedSource": "modules/careops-rims/scripts/prepare_crossref_register_bridge.py",
+      "relatedSourceParity": "unverified",
+      "definitionInverseComparison": "pass",
+      "privateBindingCount": 8,
+      "topLevelActions": 89,
+      "nestedActions": 137,
+      "connectors": [
+        "shared_sharepointonline"
+      ],
+      "structuralErrors": [],
+      "premiumCandidates": [
+        "ACTION_Http"
+      ],
+      "unqualifiedConnectors": []
+    },
+    {
+      "key": "grants-business-notifications",
+      "source": "portfolio/rims/flows/additional/grants-business-notifications.source.json",
+      "sha256": "376aebd9659c436f8e49b0782293d96ff880846d0cb7966d4f5d759803165525",
+      "observedState": "Started",
+      "observedLastModified": "2026-11-02T03:39:34.9633795Z",
+      "relatedSource": "modules/careops-rims/scripts/prepare_grants_business_notifications.py",
+      "relatedSourceParity": "unverified",
+      "definitionInverseComparison": "pass",
+      "privateBindingCount": 9,
+      "topLevelActions": 18,
+      "nestedActions": 75,
+      "connectors": [
+        "shared_office365",
+        "shared_sharepointonline"
+      ],
+      "structuralErrors": [],
+      "premiumCandidates": [],
+      "unqualifiedConnectors": []
+    },
+    {
+      "key": "calendar-subscriptions",
+      "source": "portfolio/rims/flows/additional/calendar-subscriptions.source.json",
+      "sha256": "9f8ee075bfd6ba3d04560c88378929e5005bd739e541a155fd4bd68f9055dc3e",
+      "observedState": "Started",
+      "observedLastModified": "2026-11-02T03:09:37.5092716Z",
+      "relatedSource": "modules/careops-rims/scripts/prepare_live_grants_calendar.py",
+      "relatedSourceParity": "unverified",
+      "definitionInverseComparison": "pass",
+      "privateBindingCount": 12,
+      "topLevelActions": 19,
+      "nestedActions": 78,
+      "connectors": [
+        "shared_office365",
+        "shared_sharepointonline"
+      ],
+      "structuralErrors": [],
+      "premiumCandidates": [],
+      "unqualifiedConnectors": []
+    },
+    {
+      "key": "calendar-classification-signal",
+      "source": "portfolio/rims/flows/additional/calendar-classification-signal.source.json",
+      "sha256": "43f7e13a91a1ed585c27433a58b6c3625069140ed82b80fd4c9e5447f825885e",
+      "observedState": "Started",
+      "observedLastModified": "2026-11-02T03:05:05.1246696Z",
+      "relatedSource": "modules/careops-rims/scripts/prepare_live_grants_calendar.py",
+      "relatedSourceParity": "unverified",
+      "definitionInverseComparison": "pass",
+      "privateBindingCount": 4,
+      "topLevelActions": 1,
+      "nestedActions": 1,
+      "connectors": [
+        "shared_sharepointonline"
+      ],
+      "structuralErrors": [],
+      "premiumCandidates": [],
+      "unqualifiedConnectors": []
+    },
+    {
+      "key": "calendar-deadline-signal",
+      "source": "portfolio/rims/flows/additional/calendar-deadline-signal.source.json",
+      "sha256": "43f7e13a91a1ed585c27433a58b6c3625069140ed82b80fd4c9e5447f825885e",
+      "observedState": "Started",
+      "observedLastModified": "2026-11-02T02:59:21.6699835Z",
+      "relatedSource": "modules/careops-rims/scripts/prepare_live_grants_calendar.py",
+      "relatedSourceParity": "unverified",
+      "definitionInverseComparison": "pass",
+      "privateBindingCount": 4,
+      "topLevelActions": 1,
+      "nestedActions": 1,
+      "connectors": [
+        "shared_sharepointonline"
+      ],
+      "structuralErrors": [],
+      "premiumCandidates": [],
+      "unqualifiedConnectors": []
+    },
+    {
+      "key": "calendar-preference-signal",
+      "source": "portfolio/rims/flows/additional/calendar-preference-signal.source.json",
+      "sha256": "43f7e13a91a1ed585c27433a58b6c3625069140ed82b80fd4c9e5447f825885e",
+      "observedState": "Started",
+      "observedLastModified": "2026-11-02T02:59:17.7178861Z",
+      "relatedSource": "modules/careops-rims/scripts/prepare_live_grants_calendar.py",
+      "relatedSourceParity": "unverified",
+      "definitionInverseComparison": "pass",
+      "privateBindingCount": 4,
+      "topLevelActions": 1,
+      "nestedActions": 1,
+      "connectors": [
+        "shared_sharepointonline"
+      ],
+      "structuralErrors": [],
+      "premiumCandidates": [],
+      "unqualifiedConnectors": []
+    },
+    {
+      "key": "grantconnect-rss-bootstrap",
+      "source": "portfolio/rims/flows/additional/grantconnect-rss-bootstrap.source.json",
+      "sha256": "15268aa20a7a9f123f9f739c1bc7e62445b3f1b80a2a0f07dd59a9e46ea05f31",
+      "observedState": "Stopped",
+      "observedLastModified": "2026-10-31T03:24:47.4647759Z",
+      "relatedSource": "modules/careops-rims/scripts/grantconnect_rss.py",
+      "relatedSourceParity": "unverified",
+      "definitionInverseComparison": "pass",
+      "privateBindingCount": 1,
+      "topLevelActions": 2,
+      "nestedActions": 2,
+      "connectors": [
+        "shared_rss"
+      ],
+      "structuralErrors": [],
+      "premiumCandidates": [],
+      "unqualifiedConnectors": [
+        "shared_rss"
+      ]
+    }
+  ]
+}

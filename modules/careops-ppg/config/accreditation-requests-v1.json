@@ -1,0 +1,45 @@
+{
+  "contractVersion": 1,
+  "status": "local-fixture-contract-native-binding-unqualified",
+  "purpose": "AC-11 request-to-reviewed-evidence lifecycle; manual delivery only",
+  "entities": {
+    "request": {
+      "key": "RequestKey",
+      "dedupeKey": "RequestDedupeKey",
+      "identityFields": ["RequestKey", "RequestDedupeKey", "ReviewContextKey", "AssessmentKey", "ExpectationVersionKey", "RequirementKey", "ScopeKey", "DueDate"],
+      "references": ["ReviewContextKey", "AssessmentKey", "ExpectationVersionKey", "RequirementKey", "ScopeKey"],
+      "assignmentHistory": "append-only owner/delegate events with prior-event link and effective time",
+      "states": ["open", "completed", "cancelled"],
+      "completion": "human identity, decision reference, date and rationale required"
+    },
+    "response": {
+      "key": "ResponseEventKey",
+      "states": ["received", "reviewed", "accepted", "rejected"],
+      "evidenceIdentity": ["MappingKey", "EvidenceVersionKey"],
+      "invariant": "mapping must belong to the assessment and retain exact request scope, requirement, context and evidence version"
+    },
+    "narrative": {
+      "key": "NarrativeKey",
+      "versionKey": "NarrativeVersionKey",
+      "identityFields": ["AssessmentKey", "RequirementKey", "ScopeKey", "ReviewContextKey"],
+      "logicalFields": ["Body", "Citations", "GapRefs", "ImprovementRefs", "HumanEdited", "EditedByIdentityRef", "EditedAt", "SupersedesVersionKey"],
+      "versioning": "append-only; never overwrite a human-edited version",
+      "citation": "exact mapping, evidence version and locator; mapping is part of the assessment"
+    }
+  },
+  "delivery": {
+    "mode": "manual",
+    "enabled": false,
+    "emailEnabled": false,
+    "directAlertPaths": [],
+    "indirectAlertPaths": [],
+    "ownerAndDelegateView": "keys, due date and request state only"
+  },
+  "invariants": {
+    "receivedIsNotReviewedOrAccepted": true,
+    "evidencePresenceDoesNotChangeAssessment": true,
+    "unknownAssessmentRemainsExplicit": true,
+    "replayPreservesHumanEdits": true,
+    "operationalIdentitiesRequireSeparateQualification": true
+  }
+}

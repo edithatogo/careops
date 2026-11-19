@@ -35,8 +35,8 @@ def git(root: Path, *args: str) -> bytes:
     return result.stdout
 
 
-def selected_text(root: Path, tip: str, bases: list[str], policy: dict) -> list[dict]:
-    """Inspect every changed blob and message in outgoing commits, including deletions later."""
+def iter_selected_text(root: Path, tip: str, bases: list[str], policy: dict):
+    """Yield every changed text blob and message, including content deleted later."""
     if any(not OID.fullmatch(value) for value in [tip, *bases]):
         raise Refusal("invalid_object_id")
     if git(root, "cat-file", "-t", tip).strip() != b"commit":
@@ -48,32 +48,28 @@ def selected_text(root: Path, tip: str, bases: list[str], policy: dict) -> list[
     )
     if len(commits) > policy["maxCommits"]:
         raise Refusal("commit_limit")
-    selected, seen, total = [], set(), 0
+    seen = set()
 
-    def add(identity: str, blob: bytes) -> None:
-        nonlocal total
+    def item(identity: str, blob: bytes) -> dict | None:
         if len(blob) > policy["maxBlobBytes"]:
             raise Refusal("blob_limit")
         if b"\0" in blob:
-            return  # Existing exact document/binary approval gate still applies.
+            return None  # Existing exact document/binary approval gate still applies.
         try:
             text = blob.decode("utf-8")
         except UnicodeDecodeError:
-            return  # Binary/unsupported encoding is covered by the original gate.
-        total += len(blob)
-        if total > policy["maxTotalBytes"] or len(selected) >= policy["maxBlobs"]:
-            raise Refusal("text_scope_limit")
-        selected.append(
-            {
-                "identity": hashlib.sha256(identity.encode()).hexdigest(),
-                "blob_sha256": hashlib.sha256(blob).hexdigest(),
-                "text": text,
-            }
-        )
+            return None  # Binary/unsupported encoding is covered by the original gate.
+        return {
+            "identity": hashlib.sha256(identity.encode()).hexdigest(),
+            "blob_sha256": hashlib.sha256(blob).hexdigest(),
+            "text": text,
+        }
 
     for commit in commits:
         message = git(root, "show", "-s", "--format=%B", commit)
-        add("message:" + hashlib.sha256(message).hexdigest(), message)
+        current = item("message:" + hashlib.sha256(message).hexdigest(), message)
+        if current is not None:
+            yield current
         paths = git(
             root,
             "diff-tree",
@@ -104,8 +100,23 @@ def selected_text(root: Path, tip: str, bases: list[str], policy: dict) -> list[
             seen.add((name, oid))
             if int(git(root, "cat-file", "-s", oid)) > policy["maxBlobBytes"]:
                 raise Refusal("blob_limit")
-            add("path:" + name + ":" + oid, raw)
-            add(name + ":" + oid, git(root, "cat-file", "blob", oid))
+            for identity, content in (
+                ("path:" + name + ":" + oid, raw),
+                (name + ":" + oid, git(root, "cat-file", "blob", oid)),
+            ):
+                current = item(identity, content)
+                if current is not None:
+                    yield current
+
+
+def selected_text(root: Path, tip: str, bases: list[str], policy: dict) -> list[dict]:
+    """Return one bounded selection; callers needing larger ranges must batch."""
+    selected, total = [], 0
+    for current in iter_selected_text(root, tip, bases, policy):
+        total += len(current["text"].encode())
+        if total > policy["maxTotalBytes"] or len(selected) >= policy["maxBlobs"]:
+            raise Refusal("text_scope_limit")
+        selected.append(current)
     return selected
 
 

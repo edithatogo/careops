@@ -225,8 +225,8 @@ def check_source(base: str | None) -> None:
         raise ValueError('source security review required')
 
 
-def check_dependencies() -> None:
-    paths = tracked(ROOT)
+def select_dependency_locks(paths: list[str], root: Path = ROOT) -> list[tuple[str, str]]:
+    """Select active lock formats, including hash-locked requirements text files."""
     selected = []
     for path in paths:
         if '/.careops-security/upstream/' in path or '/.careops-security/shared/' in path:
@@ -234,8 +234,17 @@ def check_dependencies() -> None:
         name = Path(path).name
         if name.startswith('requirements') and name.endswith('.lock'):
             selected.append(('requirements.txt:', path))
+        elif name.startswith('requirements') and name.endswith('.txt'):
+            data = (root / path).read_bytes()
+            if b'--hash=sha256:' in data or b'--hash sha256:' in b' '.join(data.split()):
+                selected.append(('requirements.txt:', path))
         elif name in ('uv.lock', 'Cargo.lock', 'package-lock.json', 'packages.lock.json'):
             selected.append(('', path))
+    return selected
+
+
+def check_dependencies() -> None:
+    selected = select_dependency_locks(tracked(ROOT))
     if not selected:
         raise ValueError('no active locks selected')
     with tempfile.TemporaryDirectory(prefix='dependency-positive-') as folder:

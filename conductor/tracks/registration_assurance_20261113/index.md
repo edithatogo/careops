@@ -1,8 +1,8 @@
 # AHPRA registration assurance → CareOps — Conductor integration track
 
-**Status:** Source-contract design and partial independently authored synthetic reference implementation; not native-deployed or operationally authorised.  
-**Created:** 13 November 2026. **Track ID:** `REGASSURE-20261113`.  
-**Source:** user-supplied AHPRA registration monitoring v3.1 archive (67 files; internal package only).  
+**Status:** Source-contract design and partial independently authored synthetic reference implementation; not native-deployed or operationally authorised.<br>
+**Created:** 13 November 2026. **Track ID:** `REGASSURE-20261113`.<br>
+**Source:** user-supplied AHPRA registration monitoring v3.1 archive (67 files; internal package only).<br>
 **Destination:** active `edithatogo/careops`, not a new independent repository.
 
 ## Objective

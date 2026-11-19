@@ -3,7 +3,7 @@ import unittest
 from tests.test_review_snapshot_delta import export
 from scripts.ppg_annotation_disposition import prepare
 
-OP = '00000000-0000-4000-8000-000000000102'
+OP = '2b95350a-208d-47ba-97a8-73d65578018c'
 
 
 class Disposition(unittest.TestCase):

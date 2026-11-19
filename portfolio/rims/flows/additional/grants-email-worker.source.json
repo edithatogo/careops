@@ -1,0 +1,521 @@
+{
+  "schema": "careops-rims.private-binding-source/1",
+  "sourceOnly": true,
+  "deployable": false,
+  "emailDelivery": "Off",
+  "properties": {
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "EventJSON": {
+          "defaultValue": "{{private.binding001}}",
+          "type": "String"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          }
+        }
+      },
+      "actions": {
+        "Event": {
+          "runAfter": {},
+          "type": "Compose",
+          "inputs": "@json(parameters('EventJSON'))"
+        },
+        "Caller": {
+          "runAfter": {
+            "Event": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/currentuser?$select=Id,Email",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Guard_caller": {
+          "runAfter": {
+            "Caller": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(toLower(body('Caller')?['Email']),'{{private.binding008}}'),greater(int(body('Caller')?['Id']),0)),true,json('GRANTS_LIVE_DELIVERY_GUARD_FAILED'))"
+        },
+        "Read_ledger_boundary": {
+          "runAfter": {
+            "Guard_caller": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/lists(guid'{{private.binding005}}')?$select=ReadSecurity,WriteSecurity,EnableVersioning",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Guard_ledger_private": {
+          "runAfter": {
+            "Read_ledger_boundary": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(body('Read_ledger_boundary')?['ReadSecurity'],2),equals(body('Read_ledger_boundary')?['WriteSecurity'],2),equals(body('Read_ledger_boundary')?['EnableVersioning'],true)),true,json('GRANTS_LIVE_DELIVERY_GUARD_FAILED'))"
+        },
+        "Guard_delivery_enabled": {
+          "runAfter": {
+            "Guard_ledger_private": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(not(equals(outputs('Event')?['NoSendQualification'],true)),true,json('GRANTS_LIVE_DELIVERY_GUARD_FAILED'))"
+        },
+        "Read_event": {
+          "runAfter": {
+            "Guard_delivery_enabled": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "GET",
+              "parameters/uri": "@concat('_api/web/lists(guid''{{private.binding005}}'')/items?$filter=Title eq ''',uriComponent(replace(outputs('Event')?['EventKey'],'''','''''')),'''&$top=2')",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Guard_unique": {
+          "runAfter": {
+            "Read_event": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(lessOrEquals(length(body('Read_event')?['value']),1),true,json('GRANTS_LIVE_DELIVERY_GUARD_FAILED'))"
+        },
+        "If_unclaimed": {
+          "actions": {
+            "Claim_event": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "HttpRequest"
+                },
+                "parameters": {
+                  "dataset": "{{private.binding003}}",
+                  "parameters/method": "POST",
+                  "parameters/uri": "_api/web/lists(guid'{{private.binding005}}')/items",
+                  "parameters/headers": {
+                    "Accept": "application/json;odata=minimalmetadata",
+                    "Content-Type": "application/json;odata=nometadata"
+                  },
+                  "parameters/body": {
+                    "OpportunityKey": "@outputs('Event')?['OpportunityKey']",
+                    "EventType": "@outputs('Event')?['EventType']",
+                    "Revision": "@outputs('Event')?['Revision']",
+                    "EventIdentity": "@outputs('Event')?['EventIdentity']",
+                    "Title": "@outputs('Event')?['EventKey']",
+                    "UserKey": "@string(body('Caller')?['Id'])",
+                    "Channel": "email",
+                    "Status": "pending_attempt",
+                    "Attempt": 1,
+                    "DryRun": false,
+                    "AttemptHistory": "[{\"attempt\":1,\"status\":\"pending_attempt\"}]"
+                  }
+                },
+                "retryPolicy": {
+                  "type": "none"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Send_once": {
+              "runAfter": {
+                "Claim_event": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2"
+                },
+                "parameters": {
+                  "emailMessage/To": "{{private.binding007}}",
+                  "emailMessage/Subject": "@outputs('Event')?['Subject']",
+                  "emailMessage/Body": "@outputs('Event')?['BodyHtml']",
+                  "emailMessage/Importance": "Normal"
+                },
+                "retryPolicy": {
+                  "type": "none"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Guard_unique": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {}
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@length(body('Read_event')?['value'])",
+                  0
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Event')?['ReceiptOnly']",
+                    true
+                  ]
+                }
+              }
+            ]
+          },
+          "type": "If"
+        },
+        "Read_claim": {
+          "runAfter": {
+            "If_unclaimed": [
+              "Succeeded",
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "GET",
+              "parameters/uri": "@concat('_api/web/lists(guid''{{private.binding005}}'')/items?$filter=Title eq ''',uriComponent(replace(outputs('Event')?['EventKey'],'''','''''')),'''&$top=2')",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Guard_claim": {
+          "runAfter": {
+            "Read_claim": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(length(body('Read_claim')?['value']),1),equals(first(body('Read_claim')?['value'])?['EventIdentity'],outputs('Event')?['EventIdentity']),equals(first(body('Read_claim')?['value'])?['UserKey'],string(body('Caller')?['Id'])),equals(first(body('Read_claim')?['value'])?['DryRun'],false),equals(first(body('Read_claim')?['value'])?['Attempt'],1)),true,json('GRANTS_LIVE_DELIVERY_GUARD_FAILED'))"
+        },
+        "Read_sent_folder": {
+          "runAfter": {
+            "Guard_claim": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "connectionName": "shared_office365",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "Uri": "https://graph.microsoft.com/v1.0/me/mailFolders/sentitems?$select=id",
+              "Method": "GET",
+              "ContentType": "application/json"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Read_outbox_folder": {
+          "runAfter": {
+            "Read_sent_folder": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "connectionName": "shared_office365",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "Uri": "https://graph.microsoft.com/v1.0/me/mailFolders/outbox?$select=id",
+              "Method": "GET",
+              "ContentType": "application/json"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Read_receipt": {
+          "runAfter": {
+            "Read_outbox_folder": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "connectionName": "shared_office365",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "Uri": "@concat('https://graph.microsoft.com/v1.0/me/messages?$select=id,subject,parentFolderId,toRecipients,internetMessageId,isDraft&$top=10&$filter=subject eq ''',uriComponent(replace(outputs('Event')?['Subject'],'''','''''')),'''')",
+              "Method": "GET",
+              "ContentType": "application/json"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Guard_receipt_complete": {
+          "runAfter": {
+            "Read_receipt": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(empty(body('Read_receipt')?['@odata.nextLink']),lessOrEquals(length(body('Read_receipt')?['value']),10)),true,json('GRANTS_LIVE_DELIVERY_GUARD_FAILED'))"
+        },
+        "Exact_receipt": {
+          "runAfter": {
+            "Guard_receipt_complete": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Read_receipt')?['value']",
+            "where": "@and(equals(item()?['subject'],outputs('Event')?['Subject']),and(not(equals(item()?['parentFolderId'],body('Read_sent_folder')?['id'])),not(equals(item()?['parentFolderId'],body('Read_outbox_folder')?['id'])),equals(item()?['isDraft'],false)))"
+          }
+        },
+        "Sent_receipt": {
+          "runAfter": {
+            "Guard_receipt_complete": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Read_receipt')?['value']",
+            "where": "@and(equals(item()?['subject'],outputs('Event')?['Subject']),equals(item()?['parentFolderId'],body('Read_sent_folder')?['id']))"
+          }
+        },
+        "Guard_receipt_unique": {
+          "runAfter": {
+            "Exact_receipt": [
+              "Succeeded"
+            ],
+            "Sent_receipt": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(lessOrEquals(length(body('Exact_receipt')),1),lessOrEquals(length(body('Sent_receipt')),1)),true,json('GRANTS_LIVE_DELIVERY_GUARD_FAILED'))"
+        },
+        "Record_outcome": {
+          "runAfter": {
+            "Guard_receipt_unique": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "POST",
+              "parameters/uri": "@concat('_api/web/lists(guid''{{private.binding005}}'')/items(',string(first(body('Read_claim')?['value'])?['Id']),')')",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata",
+                "Content-Type": "application/json;odata=nometadata",
+                "X-HTTP-Method": "MERGE",
+                "IF-MATCH": "@first(body('Read_claim')?['value'])?['odata.etag']"
+              },
+              "parameters/body": {
+                "Status": "@if(equals(length(body('Exact_receipt')),1),'succeeded',if(equals(length(body('Sent_receipt')),1),'submitted','unknown'))",
+                "ProviderID": "@if(equals(length(body('Exact_receipt')),1),coalesce(first(body('Exact_receipt'))?['internetMessageId'],first(body('Exact_receipt'))?['id']),if(equals(length(body('Sent_receipt')),1),coalesce(first(body('Sent_receipt'))?['internetMessageId'],first(body('Sent_receipt'))?['id']),null))",
+                "AttemptHistory": "@string(union(createArray(setProperty(setProperty(json('{}'),'attempt',1),'status','pending_attempt')),json(if(empty(outputs('Event')?['RetainedAttemptHistory']),'[]',outputs('Event')?['RetainedAttemptHistory'])),json(coalesce(first(body('Read_claim')?['value'])?['AttemptHistory'],'[]')),createArray(setProperty(setProperty(setProperty(json('{}'),'attempt',1),'status',if(equals(length(body('Exact_receipt')),1),'succeeded',if(equals(length(body('Sent_receipt')),1),'submitted','unknown'))),'observed_utc',utcNow()))))"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Result": {
+          "runAfter": {
+            "Record_outcome": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "DryRun": false,
+            "Recipient": "{{private.binding007}}",
+            "EventKey": "@outputs('Event')?['EventKey']",
+            "ReceiptMatched": "@equals(length(body('Exact_receipt')),1)",
+            "AutomaticRetry": false
+          }
+        }
+      }
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "connectionName": "{{private.binding009}}",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "displayName": "SharePoint",
+        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+        "brandColor": "",
+        "tier": "Standard",
+        "apiName": "sharepointonline",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      },
+      "shared_office365": {
+        "connectionName": "{{private.binding006}}",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+        "displayName": "Office 365 Outlook",
+        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+        "brandColor": "#0078D4",
+        "tier": "Standard",
+        "apiName": "office365",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      }
+    },
+    "state": "Stopped"
+  },
+  "bindings": [
+    {
+      "key": "binding001",
+      "occurrences": 1
+    },
+    {
+      "key": "binding003",
+      "occurrences": 6
+    },
+    {
+      "key": "binding005",
+      "occurrences": 5
+    },
+    {
+      "key": "binding006",
+      "occurrences": 1
+    },
+    {
+      "key": "binding007",
+      "occurrences": 2
+    },
+    {
+      "key": "binding008",
+      "occurrences": 1
+    },
+    {
+      "key": "binding009",
+      "occurrences": 1
+    }
+  ]
+}

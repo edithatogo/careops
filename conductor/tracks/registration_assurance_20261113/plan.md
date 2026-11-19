@@ -1,8 +1,8 @@
 # REGASSURE-20261113 — executable Conductor integration plan
 
-**Stage:** source-only reference implementation partially delivered; G0 rights and G1 durability/qualification remain open, G2/G3 not authorised.  
-**Implementation location:** `edithatogo/careops` on a feature branch; proposed implementation root `modules/careops-registration-assurance/` only after source admission and selected module architecture acceptance.  
-**Parent dependencies:** N03 register ownership, N05 checks, N07 workbench, N09.04 optional Ahpra/Workforce adapter, N10 assurance and N12 operations.  
+**Stage:** source-only reference implementation partially delivered; G0 rights and G1 durability/qualification remain open, G2/G3 not authorised.<br>
+**Implementation location:** `edithatogo/careops` on a feature branch; proposed implementation root `modules/careops-registration-assurance/` only after source admission and selected module architecture acceptance.<br>
+**Parent dependencies:** N03 register ownership, N05 checks, N07 workbench, N09.04 optional Ahpra/Workforce adapter, N10 assurance and N12 operations.<br>
 **Authoritative contracts:** [integration](../../../docs/credentialing/registration-assurance-integration-contract.md), [requirements](requirements.md), [design](design.md), [machine observation schema](registration-observation.schema.json).
 
 ## Work strategy

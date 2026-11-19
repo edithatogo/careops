@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -116,6 +117,42 @@ class DestinationTests(unittest.TestCase):
         ):
             gate.notify()  # Only the optional notification is swallowed; main returns failure.
 
+    def test_final_destination_readback_refuses_changed_or_unavailable_refs(self):
+        with patch.object(gate, "check_transport_rewrites") as rewrite:
+            with patch.object(gate, "destination", return_value=["old", "new"]):
+                gate.confirm_destination("qualified-url", POLICY, ["old"])
+            rewrite.assert_called_once()
+            with patch.object(gate, "destination", return_value=["new"]):
+                with self.assertRaises(gate.Refusal):
+                    gate.confirm_destination("qualified-url", POLICY, ["old"])
+            with patch.object(gate, "destination", side_effect=gate.Refusal("unavailable")):
+                with self.assertRaises(gate.Refusal):
+                    gate.confirm_destination("qualified-url", POLICY, ["old"])
+
+    def test_legacy_timeout_refuses_before_final_destination_check(self):
+        payload = ("refs/heads/a " + "a" * 40 + " refs/heads/a " + "0" * 40 + "\n").encode()
+
+        def command(args, **kwargs):
+            if args[0] == "git":
+                return str(HERE.parent).encode()
+            self.assertEqual(gate.LEGACY_AUDIT_TIMEOUT_SECONDS, kwargs["timeout"])
+            raise subprocess.TimeoutExpired(args, kwargs["timeout"])
+
+        with (
+            patch.object(gate.sys, "argv", ["pre_push.py", "origin", "qualified-url", "--legacy", "legacy.py"]),
+            patch.object(gate.sys, "stdin", types.SimpleNamespace(buffer=io.BytesIO(payload))),
+            patch.object(gate, "run", side_effect=command),
+            patch.object(gate, "git", return_value=b"false"),
+            patch.object(gate, "check_transport_rewrites"),
+            patch.object(gate, "destination", return_value=[]),
+            patch.object(gate, "scan_outgoing"),
+            patch.object(gate, "confirm_destination") as confirm,
+            patch.object(gate, "notify"),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            self.assertEqual(1, gate.main())
+            confirm.assert_not_called()
+
 
 class GitScopeTests(unittest.TestCase):
     def setUp(self):
@@ -163,6 +200,108 @@ class GitScopeTests(unittest.TestCase):
             scan.selected_text(
                 self.root, tip, [self.base], {**POLICY, "maxTotalBytes": 1}
             )
+
+    def test_batches_cover_intermediate_deleted_text_and_messages(self):
+        (self.root / "transient.txt").write_text("fictional transient source")
+        self.commit()
+        (self.root / "transient.txt").unlink()
+        (self.root / "sample.txt").write_text("fictional final source")
+        tip = self.commit()
+        expected = list({item["identity"]: item for item in
+                         scan.iter_selected_text(self.root, tip, [self.base], POLICY)}.values())
+        seen = []
+        policy = {**POLICY, "maxBlobs": 2, "maxTotalBytes": 1000}
+
+        def inspect(_root, batch, _policy):
+            self.assertLessEqual(len(batch), policy["maxBlobs"])
+            self.assertLessEqual(sum(len(x["text"].encode()) for x in batch), policy["maxTotalBytes"])
+            seen.extend(batch)
+
+        gate.scan_outgoing(self.root, [(tip, self.base)], [self.base], policy, inspect=inspect)
+        self.assertGreater(len(expected), policy["maxBlobs"])
+        self.assertEqual(expected, seen)
+        self.assertTrue(any(x["text"] == "fictional transient source" for x in seen))
+
+
+class BoundedBatchTests(unittest.TestCase):
+    def test_all_distinct_items_scanned_once_across_tips_and_byte_boundaries(self):
+        items = [
+            {"identity": str(i), "text": value}
+            for i, value in enumerate(("a", "éé", "bbb", "c", "dddd"))
+        ]
+        by_tip = {"one": items[:3], "two": [items[1], *items[3:]]}
+        batches = []
+        policy = {**POLICY, "maxBlobs": 2, "maxTotalBytes": 5}
+
+        def select(_root, tip, bases, _policy):
+            self.assertEqual(["base"], bases)
+            yield from by_tip[tip]
+
+        def inspect(_root, batch, _policy):
+            self.assertLessEqual(len(batch), 2)
+            self.assertLessEqual(sum(len(x["text"].encode()) for x in batch), 5)
+            batches.append(list(batch))
+
+        gate.scan_outgoing(Path("."), [("one", "old"), ("two", "old")],
+                           ["base"], policy, select=select, inspect=inspect)
+        self.assertGreater(len(batches), 1)
+        self.assertEqual(items, [item for batch in batches for item in batch])
+
+    def test_late_batch_refusal_blocks_and_empty_scope_checks_model(self):
+        items = [{"identity": str(i), "text": "safe"} for i in range(5)]
+        calls = []
+
+        def select(_root, _tip, _bases, _policy):
+            yield from items
+
+        def refuse_later(_root, batch, _policy):
+            calls.append(list(batch))
+            if len(calls) == 2:
+                raise gate.Refusal("synthetic_finding")
+
+        policy = {**POLICY, "maxBlobs": 2, "maxTotalBytes": 100}
+        with self.assertRaises(gate.Refusal):
+            gate.scan_outgoing(Path("."), [("one", "old")], [], policy,
+                               select=select, inspect=refuse_later)
+        self.assertEqual([2, 2], list(map(len, calls)))
+        empty = []
+        gate.scan_outgoing(Path("."), [], [], policy,
+                           inspect=lambda _root, batch, _policy: empty.append(batch))
+        self.assertEqual([[]], empty)
+
+    def test_late_selection_error_never_authorizes_a_partially_scanned_range(self):
+        inspected = []
+
+        def select(*_args):
+            for number in range(3):
+                yield {"identity": str(number), "text": "safe"}
+            raise gate.Refusal("git_read_failed")
+
+        with self.assertRaises(gate.Refusal):
+            gate.scan_outgoing(Path("."), [("one", "old")], [],
+                               {**POLICY, "maxBlobs": 2}, select=select,
+                               inspect=lambda _root, batch, _policy: inspected.append(list(batch)))
+        self.assertEqual([2], list(map(len, inspected)))
+
+    def test_invalid_or_single_oversized_batch_fails_closed(self):
+        item = {"identity": "fixture", "text": "oversized"}
+        for changes in ({"maxBlobs": 0}, {"maxTotalBytes": 0},
+                        {"maxBlobs": True}, {"maxTotalBytes": 3}):
+            with self.subTest(changes=changes), self.assertRaises(gate.Refusal):
+                gate.scan_outgoing(Path("."), [("one", "old")], [],
+                                   {**POLICY, **changes},
+                                   select=lambda *_args: iter([item]),
+                                   inspect=lambda *_args: self.fail("must not scan"))
+
+    def test_operational_batches_keep_large_allowed_item_intact(self):
+        items = [{"identity": str(i), "text": "x"} for i in range(gate.SCAN_BATCH_ITEMS + 1)]
+        items.append({"identity": "large", "text": "x" * (gate.SCAN_BATCH_BYTES + 1)})
+        seen = []
+        gate.scan_outgoing(Path("."), [("one", "old")], [], POLICY,
+                           select=lambda *_args: iter(items),
+                           inspect=lambda _root, batch, _policy: seen.append(list(batch)))
+        self.assertEqual([gate.SCAN_BATCH_ITEMS, 1, 1], list(map(len, seen)))
+        self.assertEqual(items, [item for batch in seen for item in batch])
 
 
 class EngineUnitTests(unittest.TestCase):
@@ -227,6 +366,136 @@ class EngineUnitTests(unittest.TestCase):
 
 
 class ManagedInstallationTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("gitleaks"), "Qualified Gitleaks is required")
+    def test_scoped_staged_reviews_keep_legacy_chain_and_rollback(self):
+        """Exercise a complete scoped install in disposable repositories."""
+        installer = module("install_managed")
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder).resolve()
+            root = base / "repo"
+            subprocess.run(["git", "init", "-q", str(root)], check=True, capture_output=True)
+            source = root / ".careops-security"
+            source.mkdir()
+            shutil.copyfile(HERE / "install_managed.py", source / "install_managed.py")
+            for name in installer.FILES:
+                shutil.copyfile(HERE / name, source / name)
+            (source / "gitleaks-reviewed.ignore").write_bytes(b"# Historical reviews\n")
+            fictional = root / "fictional.py"
+            fictional.write_text('api_key = "' + "ghp_" + "4V5U5WT5W1wx6RY7mRkC3dxpqqEa6A2aBCDe" + '"  # gitleaks:allow\n')
+            subprocess.run(["git", "-C", str(root), "add", "fictional.py"], check=True, capture_output=True)
+            raw_report = base / "report.json"
+            scan = subprocess.run(
+                ["gitleaks", "git", ".", "--pre-commit", "--staged", "--gitleaks-ignore-path", "/dev/null",
+                 "--ignore-gitleaks-allow", "--redact", "--no-banner", "--report-format", "json", "--report-path", str(raw_report)],
+                cwd=root, capture_output=True, check=False,
+            )
+            self.assertEqual(1, scan.returncode)
+            finding = json.loads(raw_report.read_text())[0]
+            review = {"path": finding["File"], "blob_sha256": hashlib.sha256(fictional.read_bytes()).hexdigest(),
+                      "rule": finding["RuleID"], "start_line": finding["StartLine"], "end_line": finding["EndLine"],
+                      "start_column": finding["StartColumn"], "end_column": finding["EndColumn"],
+                      "reason": "Fictional test value.", "reviewer": "fixture-reviewer"}
+            config = b'title="default"\n[extend]\nuseDefault=true\n'
+            (source / "gitleaks-reviewed-staged.json").write_text(json.dumps({
+                "schemaVersion": 1, "scannerVersion": "8.30.1", "config_sha256": hashlib.sha256(config).hexdigest(),
+                "reviews": [review],
+            }))
+            subprocess.run(["git", "-C", str(root), "add", ".careops-security/gitleaks_staged.py",
+                            ".careops-security/gitleaks-reviewed-staged.json"], check=True, capture_output=True)
+            env_dir = root / ".venv-careops-privacy-hooks"
+            subprocess.run([sys._base_executable, "-m", "venv", "--without-pip", str(env_dir)], check=True, capture_output=True)
+            bundle = root / ".git/careops-privacy-hooks-v1"
+            hooks = bundle / "hooks"
+            hooks.mkdir(parents=True)
+            (bundle / "gitleaks-reviewed.ignore").write_bytes(b"# Historical reviews\n")
+            (bundle / "registry.json").write_text(json.dumps({"checkouts": {str(root): {}}}))
+            baseline = (
+                b"import os,subprocess,sys\nfrom pathlib import Path\n"
+                b"root=Path.cwd().resolve()\nenv=dict(os.environ)\n"
+                b"gitleaks=['gitleaks','git','.','--gitleaks-ignore-path','/dev/null','--ignore-gitleaks-allow','--redact','--no-banner']\n"
+                b"def run(command,**kwargs): return subprocess.run(command,check=False,**kwargs).returncode\n"
+                b"event=sys.argv[1]\nfailed=0\nif event=='pre-commit':\n"
+                b"        Path(os.environ['CHAIN_MARKER']).write_text('previous\\n')\n"
+                b"        failed|=bool(run(['git','diff','--cached','--check'],env=env))\n"
+                + installer.STAGED_SCAN_LINE
+                + b"        with Path(os.environ['CHAIN_MARKER']).open('a') as stream: stream.write('privacy\\n')\n"
+                  b"elif event=='pre-push':\n        failed=0\nelse: raise SystemExit(1)\nraise SystemExit(int(failed))\n"
+            )
+            dispatch = bundle / "dispatch.py"
+            dispatch.write_bytes(baseline)
+            before = ("#!/bin/sh\n# legacy dispatcher " + str(dispatch) + "\nexit 0\n").encode()
+            for event in ("pre-commit", "pre-push"):
+                (hooks / event).write_bytes(before)
+                (hooks / event).chmod(0o700)
+            subprocess.run(["git", "-C", str(root), "config", "core.hooksPath", str(hooks)], check=True, capture_output=True)
+            driver = """
+import hashlib,importlib.util,os,sys
+from pathlib import Path
+spec=importlib.util.spec_from_file_location('installer',sys.argv[1]); installer=importlib.util.module_from_spec(spec);spec.loader.exec_module(installer)
+original=Path(sys.argv[2]);backup=original.parent/'dispatch.before-staged-reviews.py'
+installer.DISPATCHER_BASELINE_SHA256=hashlib.sha256((backup if backup.exists() else original).read_bytes()).hexdigest()
+if sys.argv[3]=='fault':
+ original=os.replace
+ def fail_receipt(source,destination):
+  if str(destination).endswith('presidio-hook-installation.json'): raise OSError('synthetic rollback')
+  return original(source,destination)
+ os.replace=fail_receipt
+installer.main(enable_staged_reviews=True)
+"""
+            command = [str(env_dir / "bin/python"), "-I", "-c", driver, str(source / "install_managed.py"), str(dispatch)]
+            failure = subprocess.run([*command, "fault"], cwd=root, capture_output=True, check=False)
+            self.assertNotEqual(0, failure.returncode)
+            self.assertEqual(baseline, dispatch.read_bytes())
+            self.assertEqual(before, (hooks / "pre-commit").read_bytes())
+            self.assertEqual(before, (hooks / "pre-push").read_bytes())
+            self.assertFalse((bundle / "presidio-hook-installation.json").exists())
+            installed = subprocess.run([*command, "ok"], cwd=root, capture_output=True, check=False)
+            self.assertEqual(0, installed.returncode, installed.stderr.decode())
+            receipt = json.loads((bundle / "presidio-hook-installation.json").read_text())
+            guards = receipt["stagedSecretReviewCheckouts"]
+            self.assertEqual({str(root)}, set(guards))
+            self.assertEqual(installer.render_dispatcher(baseline, guards), dispatch.read_bytes())
+            self.assertEqual(baseline, (bundle / "dispatch.before-staged-reviews.py").read_bytes())
+            saved_dispatch = dispatch.read_bytes()
+            saved_commit = (hooks / "pre-commit").read_bytes()
+            saved_push = (hooks / "pre-push").read_bytes()
+            saved_receipt = (bundle / "presidio-hook-installation.json").read_bytes()
+            control = source / "gitleaks-reviewed-staged.json"
+            saved_control = control.read_bytes()
+            control.write_bytes(saved_control + b" ")
+            subprocess.run(["git", "-C", str(root), "add", ".careops-security/gitleaks-reviewed-staged.json"],
+                           check=True, capture_output=True)
+            failed_update = subprocess.run([*command, "fault"], cwd=root, capture_output=True, check=False)
+            self.assertNotEqual(0, failed_update.returncode)
+            self.assertEqual(saved_dispatch, dispatch.read_bytes())
+            self.assertEqual(saved_commit, (hooks / "pre-commit").read_bytes())
+            self.assertEqual(saved_push, (hooks / "pre-push").read_bytes())
+            self.assertEqual(saved_receipt, (bundle / "presidio-hook-installation.json").read_bytes())
+            control.write_bytes(saved_control)
+            subprocess.run(["git", "-C", str(root), "add", ".careops-security/gitleaks-reviewed-staged.json"],
+                           check=True, capture_output=True)
+            repeated = subprocess.run([*command, "ok"], cwd=root, capture_output=True, check=False)
+            self.assertEqual(0, repeated.returncode, repeated.stderr.decode())
+            self.assertEqual(saved_dispatch, dispatch.read_bytes())
+            marker = base / "chain-marker"
+            env = dict(os.environ, CHAIN_MARKER=str(marker))
+            result = subprocess.run([str(hooks / "pre-commit")], cwd=root, env=env, capture_output=True, check=False)
+            self.assertEqual(0, result.returncode, result.stderr.decode())
+            self.assertEqual("previous\nprivacy\n", marker.read_text())
+            fictional.write_text(fictional.read_text() + "# changed staged blob\n")
+            subprocess.run(["git", "-C", str(root), "add", "fictional.py"], check=True, capture_output=True)
+            result = subprocess.run([str(hooks / "pre-commit")], cwd=root, env=env, capture_output=True, check=False)
+            self.assertNotEqual(0, result.returncode)
+            self.assertEqual("previous\nprivacy\n", marker.read_text())
+            other = base / "other"
+            subprocess.run(["git", "init", "-q", str(other)], check=True, capture_output=True)
+            (other / "fictional.py").write_bytes(fictional.read_bytes())
+            subprocess.run(["git", "-C", str(other), "add", "fictional.py"], check=True, capture_output=True)
+            result = subprocess.run([str(env_dir / "bin/python"), "-I", str(dispatch), "pre-commit"],
+                                    cwd=other, env=env, capture_output=True, check=False)
+            self.assertNotEqual(0, result.returncode)
+            self.assertEqual("previous\nprivacy\n", marker.read_text())
+
     def test_actual_managed_entrypoint_and_changed_owner_refusal(self):
         """Install into a synthetic Git common dir, not the user's active hooks."""
         with tempfile.TemporaryDirectory() as folder:
@@ -234,6 +503,11 @@ class ManagedInstallationTests(unittest.TestCase):
             subprocess.run(
                 ["git", "init", "-q", str(root)], check=True, capture_output=True
             )
+            fixture = b"fictional reviewed source\n"
+            (root / "fixture.txt").write_bytes(fixture)
+            subprocess.run(["git", "-C", str(root), "add", "fixture.txt"], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(root), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "fixture"], check=True, capture_output=True)
+            fixture_commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
             source = root / ".careops-security"
             source.mkdir()
             for name in [
@@ -244,9 +518,20 @@ class ManagedInstallationTests(unittest.TestCase):
                 "presidio-reviewed-findings.json",
                 "presidio-reviewed-costing.json",
                 "presidio-reviewed-decisions.json",
+                "presidio-reviewed-rims.json",
+                "presidio-rejected-source.json",
                 "redact_legacy.py",
+                "gitleaks_staged.py",
+                "gitleaks-reviewed-staged.json",
             ]:
                 shutil.copyfile(HERE / name, source / name)
+            initial_reviews = b"# Existing exact review\n" + ("a" * 40 + ":older.py:generic-api-key:1\n").encode()
+            desired_reviews = initial_reviews + (
+                "# Synthetic review; reviewer: fixture-reviewer.\n"
+                + "# Exact blob SHA-256 " + hashlib.sha256(fixture).hexdigest() + "; Fictional fixture.\n"
+                + fixture_commit + ":fixture.txt:generic-api-key:1\n"
+            ).encode()
+            (source / "gitleaks-reviewed.ignore").write_bytes(desired_reviews)
             env = root / ".venv-careops-privacy-hooks"
             subprocess.run(
                 [sys._base_executable, "-m", "venv", "--without-pip", str(env)],
@@ -256,6 +541,7 @@ class ManagedInstallationTests(unittest.TestCase):
             bundle = root / ".git/careops-privacy-hooks-v1"
             hooks = bundle / "hooks"
             hooks.mkdir(parents=True)
+            (bundle / "gitleaks-reviewed.ignore").write_bytes(initial_reviews)
             dispatch = bundle / "dispatch.py"
             sentinel = "synthetic-diagnostic-must-not-escape"
             dispatch.write_text("print(" + repr(sentinel) + ")\n")
@@ -281,6 +567,8 @@ class ManagedInstallationTests(unittest.TestCase):
             )
             self.assertEqual(0, installed.returncode)
             self.assertTrue((bundle / "presidio-hook-installation.json").is_file())
+            self.assertEqual((source / "gitleaks-reviewed.ignore").read_bytes(),
+                             (bundle / "gitleaks-reviewed.ignore").read_bytes())
             self.assertEqual(before, (bundle / "pre-push.before-presidio").read_text())
             # A refused URL stops before gh/network/model use. Shell withholds even startup errors.
             outcome = subprocess.run(
@@ -299,12 +587,72 @@ class ManagedInstallationTests(unittest.TestCase):
             )
             self.assertEqual(0, committed.returncode)
             self.assertNotIn(sentinel.encode(), committed.stdout + committed.stderr)
+            expected_reviews = (bundle / "gitleaks-reviewed.ignore").read_bytes()
+            expected_push = (hooks / "pre-push").read_bytes()
+            expected_commit = (hooks / "pre-commit").read_bytes()
+            receipt = bundle / "presidio-hook-installation.json"
+            expected_receipt = receipt.read_bytes()
+            addition = (
+                "# Second fictional review; reviewer: fixture-reviewer.\n"
+                + "# Exact blob SHA-256 " + hashlib.sha256(fixture).hexdigest() + "; Fictional fixture.\n"
+                + fixture_commit + ":fixture.txt:another-rule:1\n"
+            ).encode()
+            (source / "gitleaks-reviewed.ignore").write_bytes(expected_reviews + addition)
+            fault = """
+import importlib.util, os, sys
+spec = importlib.util.spec_from_file_location('installer', sys.argv[1])
+installer = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(installer)
+original = os.replace
+def fail_receipt(source, destination):
+    if str(destination).endswith('presidio-hook-installation.json'):
+        raise OSError('synthetic receipt failure')
+    return original(source, destination)
+os.replace = fail_receipt
+try:
+    installer.main()
+except OSError:
+    sys.exit(0)
+sys.exit(1)
+"""
+            failed_receipt = subprocess.run(
+                [str(env / "bin/python"), "-I", "-c", fault, str(source / "install_managed.py")],
+                cwd=root, capture_output=True, check=False,
+            )
+            self.assertEqual(0, failed_receipt.returncode)
+            self.assertEqual(expected_reviews, (bundle / "gitleaks-reviewed.ignore").read_bytes())
+            self.assertEqual(expected_push, (hooks / "pre-push").read_bytes())
+            self.assertEqual(expected_commit, (hooks / "pre-commit").read_bytes())
+            self.assertEqual(expected_receipt, receipt.read_bytes())
+            (source / "gitleaks-reviewed.ignore").write_bytes(initial_reviews)
+            nonadditive = subprocess.run(command, cwd=root, capture_output=True, check=False)
+            self.assertNotEqual(0, nonadditive.returncode)
+            self.assertEqual(expected_reviews, (bundle / "gitleaks-reviewed.ignore").read_bytes())
+            self.assertEqual(expected_push, (hooks / "pre-push").read_bytes())
+            (source / "gitleaks-reviewed.ignore").write_bytes(expected_reviews)
             (hooks / "pre-push").write_text("other-owner-hook\n")
             refused = subprocess.run(
                 command, cwd=root, capture_output=True, check=False
             )
             self.assertNotEqual(0, refused.returncode)
             self.assertEqual("other-owner-hook\n", (hooks / "pre-push").read_text())
+
+    def test_gitleaks_review_sync_is_additive_exact_and_rejects_wildcards(self):
+        installer = module("install_managed")
+        entry = ("a" * 40 + ":fixture.py:generic-api-key:1\n").encode()
+        previous = b"# Exact review\n" + entry
+        blob = b"fictional reviewed blob"
+        header = ("# reviewer: fixture\n# Exact blob SHA-256 " + hashlib.sha256(blob).hexdigest() + "; Fictional fixture.\n").encode()
+        valid = ("b" * 40 + ":other.py:generic-api-key:2\n").encode()
+        reader = lambda _commit, _path: blob
+        installer.validated_gitleaks_reviews(previous, previous + header + valid, reader)
+        for invalid in (b"# replaced\n", previous + entry,
+                        previous + header + ("b" * 40 + ":*.py:generic-api-key:2\n").encode(),
+                        previous + header + ("b" * 40 + ":../file.py:generic-api-key:2\n").encode(),
+                        previous + header + valid.replace(b"other.py", b"changed.py")):
+            with self.subTest(length=len(invalid)), self.assertRaises(ValueError):
+                invalid_reader = (lambda _commit, path: b"changed" if path == "changed.py" else blob)
+                installer.validated_gitleaks_reviews(previous, invalid, invalid_reader)
 
 
 class ReviewMetadataTests(unittest.TestCase):
@@ -385,6 +733,47 @@ class ReviewMetadataTests(unittest.TestCase):
             "end": offset + 4,
         }
         self.assertFalse(gate.review_control_number(self.item(text), candidate, POLICY))
+
+    def test_cached_metadata_never_reuses_a_changed_control_or_free_text(self):
+        gate._review_control_metadata.cache_clear()
+        row = {'identity':'a'*64, 'blob_sha256':'b'*64, 'entity_index':0,
+               'start':1689, 'end':1694, 'value_sha256':'c'*64,
+               'reason':'fictional numeric layout', 'reviewer':'source review'}
+        document = {'schemaVersion':1, 'policy_sha256':hashlib.sha256((HERE/'presidio-policy.json').read_bytes()).hexdigest(), 'findings':[row]}
+        text = json.dumps(document)
+        offset = text.index('1689')
+        finding = {'entity_index':POLICY['entities'].index('PHONE_NUMBER'), 'start':offset, 'end':offset+4}
+        item = self.item(text)
+        self.assertTrue(gate.review_control_number(item, finding, POLICY))
+        self.assertTrue(gate.review_control_number(item, finding, POLICY))
+        self.assertEqual(gate._review_control_metadata.cache_info().hits, 1)
+        changed = text.replace('"start": 1689', '"reason_extra": 1689')
+        self.assertFalse(gate.review_control_number(self.item(changed), finding, POLICY))
+        row['reason'] = 'fictional escaped metadata: "start": 1689'
+        free_text = json.dumps(document)
+        start = free_text.rindex('1689')
+        self.assertFalse(gate.review_control_number(self.item(free_text), {**finding,'start':start,'end':start+4}, POLICY))
+
+    def test_ner_joined_typed_digest_pairs_never_admit_free_text(self):
+        row = {'identity':'a'*64,'blob_sha256':'b'*64,'entity_index':0,
+               'start':0,'end':1,'value_sha256':'c'*64,
+               'reason':'fictional personal text remains scanned','reviewer':'source review'}
+        document = {'schemaVersion':1,'policy_sha256':hashlib.sha256((HERE/'presidio-policy.json').read_bytes()).hexdigest(),'findings':[row]}
+        text = json.dumps(document,separators=(',',':'))
+        start = text.index('identity')
+        end = text.index('b'*64)+16
+        finding = {'entity_index':POLICY['entities'].index('PERSON'),'start':start,'end':end}
+        self.assertTrue(gate.review_control_number(self.item(text),finding,POLICY))
+        through_offset = {**finding,'end':text.index('"value_sha256"')+6}
+        self.assertTrue(gate.review_control_number(self.item(text),through_offset,POLICY))
+        self.assertFalse(gate.review_control_number(self.item(text,'other.json'),finding,POLICY))
+        self.assertFalse(gate.review_control_number(self.item(text),{**finding,'entity_index':POLICY['entities'].index('PHONE_NUMBER')},POLICY))
+        through_reason = {**finding,'end':text.index('personal text')+len('personal text')}
+        self.assertFalse(gate.review_control_number(self.item(text),through_reason,POLICY))
+        row['reason'] = 'escaped "identity":"'+'d'*64+'"'
+        escaped = json.dumps(document,separators=(',',':'))
+        a = escaped.index('escaped')
+        self.assertFalse(gate.review_control_number(self.item(escaped),{**finding,'start':a,'end':escaped.index('d'*64)+64},POLICY))
 
 
 
@@ -477,6 +866,39 @@ class ExactReviewIndexTests(unittest.TestCase):
                 refused = scan.analyze([item], POLICY, Analyzer(), {"findings": [*decoys, bad]})
                 self.assertEqual(0, refused["reviewed"])
                 self.assertTrue(refused["findings"])
+
+
+class RejectedSourceTests(unittest.TestCase):
+    def test_known_private_preimage_refused_before_scanner_or_model(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copyfile(HERE / 'presidio-policy.json', root / 'presidio-policy.json')
+            document = {'schemaVersion': 1, 'policy_sha256': hashlib.sha256((root/'presidio-policy.json').read_bytes()).hexdigest(),
+                        'rejected': [{'identity': 'a'*64, 'blob_sha256': 'b'*64, 'reason': 'confirmed private source'}]}
+            control = root / gate.REJECT_FILE
+            control.write_text(json.dumps(document))
+            item = {'identity': 'a'*64, 'blob_sha256': 'b'*64, 'text': 'ordinary source with a private binding'}
+            with patch.object(gate, 'HERE', root), patch.object(gate, 'load_reviews', side_effect=AssertionError('No positive review lookup permitted')), patch.object(gate, 'run', side_effect=AssertionError('No scanner process permitted')) as command:
+                with self.assertRaisesRegex(gate.Refusal, 'known_private_source_blob'):
+                    gate.scanner(root, [item], POLICY, command=command)
+                command.assert_not_called()
+                control.write_text(control.read_text().replace('"schemaVersion": 1', '"schemaVersion": 1, "schemaVersion": 1'))
+                with self.assertRaisesRegex(gate.Refusal, 'duplicate_rejection_member'):
+                    gate.load_rejections(POLICY)
+                control.write_text(json.dumps({**document, 'rejected': []}))
+                with self.assertRaisesRegex(gate.Refusal, 'invalid_rejection_control'):
+                    gate.load_rejections(POLICY)
+                control.unlink()
+                control.mkdir()
+                with self.assertRaisesRegex(gate.Refusal, 'nonregular_rejection_control'):
+                    gate.load_rejections(POLICY)
+                control.rmdir()
+                control.write_bytes(b' ' * (POLICY['maxBlobBytes'] + 1))
+                with self.assertRaisesRegex(gate.Refusal, 'rejection_control_scope_limit'):
+                    gate.load_rejections(POLICY)
+                control.unlink()
+                with self.assertRaises(FileNotFoundError):
+                    gate.load_rejections(POLICY)
 
 
 if __name__ == "__main__":

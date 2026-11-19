@@ -1,19 +1,21 @@
-"""Renderer qualification uses entirely fictional supplied guide definitions."""
-import unittest
+import json,unittest
+from pathlib import Path
 from scripts.ppg_pilot_guide import render
 
 
 class PilotGuide(unittest.TestCase):
-    def fixture(self):
-        return {'clinicalApproval': False, 'notificationsEnabled': False, 'title': 'Fictional guide', 'guideVersion': '1.0', 'asOf': 'fictional',
-                'subject': 'Fictional sample', 'notice': 'Unverified <input>',
-                'sections': [{'id': 'sample', 'title': 'Example', 'trigger': 'Manual',
-                    'steps': ['Preserve evidence'], 'links': [{'key': 'source', 'label': 'Source'}],
-                    'hold': 'Hold unknown facts'}]}
-
-    def test_escape_and_explicit_link_binding(self):
-        value = render(self.fixture(), {'source': 'https://example.invalid/?a="quoted"&b=1'})
-        self.assertIn('&lt;input&gt;', value)
-        self.assertIn('&quot;quoted&quot;&amp;', value)
-        for binding in [{}, {'source': 'javascript:alert(1)'}]:
-            with self.assertRaises(ValueError): render(self.fixture(), binding)
+    def setUp(self):
+        self.definition=json.loads(Path('config/review-intelligence/pilot-guide-v1.json').read_text())
+        self.bindings={l['key']:'https://example.test/'+l['key'] for s in self.definition['sections'] for l in s['links']}
+    def test_sections_links_and_authority_limits(self):
+        value=render(self.definition,self.bindings)
+        self.assertEqual(value.count('<h3>'),8)
+        self.assertIn('not a live owner service',value)
+        self.assertIn('requested V7 edition',value)
+        self.assertIn('SourceText',value)
+    def test_missing_unsafe_and_unescaped_links_refused(self):
+        with self.assertRaises(ValueError):render(self.definition,{})
+        self.bindings['workspace']='javascript:alert(1)'
+        with self.assertRaises(ValueError):render(self.definition,self.bindings)
+        self.bindings['workspace']='https://example.test/?x="quoted"&a=1'
+        value=render(self.definition,self.bindings);self.assertIn('&quot;quoted&quot;&amp;',value)

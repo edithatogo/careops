@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "track": "ppg_edition_management_20261017",
+  "reviewedOn": "2026-10-24",
+  "archived": true,
+  "allOriginalTechnicalRequirementsImplemented": true,
+  "tasks": [
+    {
+      "id": "EM-01",
+      "status": "technically_completed",
+      "evidence": "review-technical-acceptance-20261024.md"
+    },
+    {
+      "id": "EM-02",
+      "status": "technically_completed",
+      "evidence": "review-technical-acceptance-20261024.md"
+    },
+    {
+      "id": "EM-03",
+      "status": "technically_completed",
+      "evidence": "review-technical-acceptance-20261024.md"
+    },
+    {
+      "id": "EM-04",
+      "status": "technically_completed",
+      "evidence": "review-technical-acceptance-20261024.md"
+    },
+    {
+      "id": "EM-05a",
+      "status": "technically_completed",
+      "evidence": "review-technical-acceptance-20261024.md"
+    },
+    {
+      "id": "EM-05b",
+      "status": "technically_completed",
+      "evidence": "review-technical-acceptance-20261024.md"
+    },
+    {
+      "id": "EM-05c",
+      "status": "technically_completed",
+      "evidence": "review-technical-acceptance-20261024.md"
+    },
+    {
+      "id": "EM-05d",
+      "status": "technically_completed",
+      "evidence": "review-technical-acceptance-20261024.md"
+    }
+  ],
+  "originalTaskAuditPreserved": "task-audit-20261023.json",
+  "privateAcceptanceAudit": ".local/edition-variant-group-20261024/original-spec-technical-acceptance-20261024.json",
+  "unresolvedSourceCasesPreserved": true,
+  "clinicalApprovalGranted": false,
+  "thirdPartyReview": "final adoption track; deferred and unperformed"
+}

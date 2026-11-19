@@ -1,21 +1,50 @@
 # Privacy protection
 
-This standalone gate uses Python 3.15.1 standard library and Gitleaks 8.30.1.
-No PII service, model download, telemetry or additional Python package is needed.
+The legacy privacy gate uses Python 3.15.1 standard library and Gitleaks 8.30.1.
+The managed pre-push chain also requires the locked offline Presidio runtime and
+the exact qualified model. A scan never downloads a model or calls a PII service.
 CI uses read-only permissions, SHA-pinned actions, a hash-verified scanner and no
 cross-repository credentials. It uploads no scan reports or source artifacts.
+The dependency gate selects active lockfiles and hash-locked requirements text
+files, and refuses incomplete scans or a failed vulnerability positive control.
 
 Create a separate local environment with
 `uv venv --python 3.15.1 .venv-careops-privacy`, verify its actual version with
 `.venv-careops-privacy/bin/python --version`, then run
-`sh .careops-security/install.sh`. Existing hook configuration is preserved;
-chain these hooks explicitly when another hook is already installed. Local hooks
-are bypassable and must be paired with the required CI check `Privacy and secrets`.
+`sh .careops-security/install.sh` for a standalone setup. An already registered
+managed checkout updates its existing chain with the qualified repo-local
+`.venv-careops-privacy-hooks/bin/python -I .careops-security/install_managed.py`;
+the installer refuses unknown ownership or non-additive legacy reviews. Keep
+the required CI check `Privacy and secrets` alongside the pre-transfer gate.
 The pre-push hook audits exact outgoing commit ranges and their content;
 a new remote ref includes its full ancestry.
+Outgoing text is selected across every relevant commit and scanned in bounded
+batches using the existing per-batch size and item limits. Every distinct
+selected identity must pass; an oversized item, missing model, failed batch or
+incomplete selection still blocks the whole push. The legacy hook and document
+and binary reviews run after the complete text scan, as before. Before transfer,
+the guard rechecks private visibility, URL rewriting and the advertised tips
+whose already-remote history was excluded from the scan.
+The retained legacy audit has a bounded two-hour timeout; a timeout blocks the
+push and is never treated as a completed scan.
 Legacy findings deliberately block pushing until resolved or specifically reviewed.
 The pre-push scan and CI share `gitleaks-reviewed.ignore`: exact historical
 commit/path/rule/line fingerprints only; inline exemptions remain disabled.
+
+For the standalone pre-commit hook, `gitleaks-reviewed-staged.json` records only
+individually inspected staged findings. The entire staged diff is still scanned
+with the qualified Gitleaks version, the exact staged configuration and inline
+exemptions disabled. A review matches a specific file-content SHA-256, rule and
+complete line/column span. Changed bytes or scanner configuration, an additional
+finding, an incomplete scan or an index change block the commit. The control is
+read from the staged bytes; unstaged edits cannot approve a finding. Staged
+reviews do not approve historical commits for pre-push or CI.
+For a registered checkout of the qualified managed chain, the installer can
+enable this staged check with `--enable-staged-reviews`. It verifies and preserves
+the existing dispatcher, prior hooks and historical scans, records the scoped
+checkout and hashes, and refuses unknown or concurrently changed installations.
+Other registered checkouts retain their existing staged scan until explicitly
+enabled. Reinstall after changing a reviewed staged blob or its review control.
 
 Pre-commit inspects staged bytes, preserving partial staging. CI scans changed
 files and intermediate commit blobs against the PR/push base, validates the entire tracked-file inventory and
@@ -58,11 +87,24 @@ Windows checkout preserves the exact qualified helper bytes and checksums.
 
 The profile-path guard also checks Windows drive paths, including spaced names, bare roots and JSON-escaped forms. Use portable/private-home placeholders in reusable documentation. Fictional regression cases verify both rejection and ordinary system-path acceptance.
 
-The offline Presidio gate reads three fixed exact-review files:
+The offline Presidio gate reads four fixed exact-review files:
 `presidio-reviewed-findings.json`, `presidio-reviewed-costing.json` and
-`presidio-reviewed-decisions.json`. These partitions keep each control below the
+`presidio-reviewed-decisions.json`, plus `presidio-reviewed-rims.json`. These partitions keep each control below the
 unchanged file-size limit; their names grant no module-wide exemption. Every
 approval retains its policy, source identity, content hash, entity, span and value
 hash. Missing or malformed controls fail closed. Free-text review explanations
 remain scanned; source context and any private evidence must be reviewed before
 adding an exact approval.
+
+Within those four fully validated controls, a long PERSON span may join fixed
+digest keys, their opaque 64-character digests and typed offsets across commas
+and whitespace.
+That typed metadata is handled structurally. It cannot cross into a review
+explanation, reviewer text, another object, an escaped string or another path;
+other entity types retain their existing checks. The model and detector policy
+are unchanged. A bounded cache reuses only identical control text and policy.
+
+`presidio-rejected-source.json` binds confirmed private source preimages to exact
+identities and content hashes. These retired blobs are refused even if an older
+technical finding had an allowance. The source and prior review records remain
+in private recovery evidence; this control never approves a replacement blob.

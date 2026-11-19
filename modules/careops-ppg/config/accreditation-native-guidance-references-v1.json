@@ -1,0 +1,118 @@
+{
+  "contractVersion": 1,
+  "kind": "native_official_guidance_reference_schema",
+  "targetList": {
+    "title": "PPG Accreditation Guidance References",
+    "baseTemplate": 100,
+    "description": "Optional official guidance locators to exact NSQHS requirement nodes. A code match is navigation only; it is not edition equivalence, mandatory evidence, applicability, or sufficiency.",
+    "enableVersioning": true,
+    "majorVersionLimit": 50000,
+    "enableAttachments": false,
+    "enableMinorVersions": false,
+    "enableModeration": false,
+    "enableAssignToEmail": false,
+    "onQuickLaunch": false,
+    "permissions": "inherit-existing-site-permissions"
+  },
+  "fields": [
+    {
+      "internalName": "GuidanceReferenceKey",
+      "type": "Text",
+      "required": true,
+      "indexed": true,
+      "unique": true
+    },
+    {
+      "internalName": "RequirementKey",
+      "type": "Text",
+      "required": true,
+      "indexed": true,
+      "unique": false
+    },
+    {
+      "internalName": "RequirementLink",
+      "type": "Lookup",
+      "required": true,
+      "indexed": true,
+      "unique": false,
+      "targetListTitle": "PPG Standard Requirements",
+      "targetKey": "RequirementKey"
+    },
+    {
+      "internalName": "PublicationKey",
+      "type": "Text",
+      "required": true,
+      "indexed": true,
+      "unique": false
+    },
+    {
+      "internalName": "CaptureKey",
+      "type": "Text",
+      "required": true,
+      "indexed": true,
+      "unique": false
+    },
+    {
+      "internalName": "CaptureLink",
+      "type": "Lookup",
+      "required": true,
+      "indexed": true,
+      "unique": false,
+      "targetListTitle": "PPG External Publications",
+      "targetKey": "RecordKey"
+    },
+    {
+      "internalName": "SourceSHA256",
+      "type": "Text",
+      "required": true,
+      "indexed": false,
+      "unique": false
+    },
+    {
+      "internalName": "SourceLocatorJSON",
+      "type": "Note",
+      "required": true,
+      "indexed": false,
+      "unique": false
+    },
+    {
+      "internalName": "RelationBasis",
+      "type": "Choice",
+      "required": true,
+      "indexed": true,
+      "unique": false,
+      "choices": [
+        "publisher-code-only"
+      ]
+    },
+    {
+      "internalName": "EvidenceIsMandatory",
+      "type": "Boolean",
+      "required": true,
+      "indexed": false,
+      "unique": false,
+      "defaultValue": false
+    }
+  ],
+  "indexesAfterCustomFields": 7,
+  "recordProjection": {
+    "sourceFile": "config/accreditation-guidance-locators-v1.json",
+    "expectedRecords": 167,
+    "uniqueKey": "guidance-ref:{requirementKey}:{captureKey}",
+    "lookupsResolveTo": [
+      "PPG Standard Requirements.RequirementKey",
+      "PPG External Publications.RecordKey"
+    ],
+    "copySourceText": false,
+    "editionEquivalenceClaimed": false,
+    "publisherObligationClaimed": false,
+    "evidenceIsMandatory": false
+  },
+  "migration": {
+    "mode": "new-additive-list-only",
+    "existingRequirementAndPublicationRecordsRewritten": false,
+    "sourceFilesReuploaded": false,
+    "replayBehavior": "read-before-create-by-unique-GuidanceReferenceKey"
+  },
+  "nativeIdentityReceipt": ".local/accreditation-guidance-native-20261026/"
+}

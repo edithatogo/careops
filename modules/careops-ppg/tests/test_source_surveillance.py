@@ -171,6 +171,20 @@ class BrowserReceiptTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'body-free'):self.capture(failure,'bad')
         self.assertFalse((self.root/'bad').exists())
 
+    def test_http_gone_is_a_body_free_missing_observation_not_retirement(self):
+        self.capture(self.result, 'baseline')
+        failure = {k:self.result[k] for k in ['sourceKey','canonicalUrl','capturedAtUtc']}
+        failure['status'] = 410
+        snapshot = self.capture(failure, 'gone')
+        self.assertEqual(snapshot['sources'][0]['status'], 'missing')
+        self.assertFalse(snapshot['complete'])
+        self.assertFalse((self.root/'gone/fixture.raw').exists())
+        report = compare(self.root/'baseline', self.root/'gone', [])
+        self.assertEqual(report['changes'][0]['kind'], 'source-unavailable-exception')
+        self.assertFalse(report['baselinePromotionAllowed'])
+        self.assertFalse(report['baselineAdvanced'])
+        self.assertFalse(report['sourceWrites'])
+
     def test_missing_etag_stays_unknown_and_duplicate_sources_refuse(self):
         import copy
         x=copy.deepcopy(self.result);x['headers']={'etag':None}

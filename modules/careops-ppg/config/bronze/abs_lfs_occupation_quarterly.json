@@ -1,0 +1,44 @@
+{
+  "dataset_id": "abs_lfs_occupation_quarterly",
+  "flow_name": "bronze_abs_lfs_occupation_quarterly_intake",
+  "schema_version": 1,
+  "landing_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia-detailed/latest-release",
+  "download_base": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia-detailed/",
+  "filename": "EQ08.xlsx",
+  "data_sheet": "Data 1",
+  "sheets": [
+    "Contents",
+    "Table 1",
+    "Data 1"
+  ],
+  "header_row": 4,
+  "data_start_row": 5,
+  "source_headers": [
+    "Mid-quarter month",
+    "Sex",
+    "State and territory (STT): ASGS (2011)",
+    "Occupation of main job: ANZSCO (2013) v1.2",
+    "Employed total ('000)",
+    "Number of hours actually worked in all jobs ('000 Hours)"
+  ],
+  "required_table_title": "6291.0.55.001 - EQ08 - Employed persons by Occupation unit group of main job (ANZSCO), Sex, State and Territory, August 1986 onwards ",
+  "record_fields": [
+    "MonthSerialText",
+    "SexText",
+    "StateTerritoryText",
+    "OccupationText",
+    "EmployedTotalThousandsText",
+    "HoursWorkedThousandsText"
+  ],
+  "licence": {
+    "title": "ABS Creative Commons Attribution 4.0, source exceptions retained",
+    "reference": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer#copyright-and-creative-commons",
+    "verification": "Publisher terms page checked separately; do not relabel source content Apache-2.0"
+  },
+  "attribution": "Australian Bureau of Statistics, Labour Force, Australia, Detailed, EQ08",
+  "acquisition_max_bytes": 134217728,
+  "archive_max_decoded_bytes": 536870912,
+  "minimum_free_bytes": 134217728,
+  "memory_db_limit_bytes": 3221225472,
+  "source_value_policy": "Every published Data 1 row and all six columns, raw lexemes and cell/formula/cache context. Source numeric measures remain strings; no totals, hours/FTE, classifications or geography are recomputed. Data 1 ASGS 2011 and presentation ASGS 2016 statements both remain as published."
+}

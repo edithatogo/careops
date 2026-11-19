@@ -1,0 +1,21 @@
+{
+  "contractVersion": 1,
+  "status": "local-fictional-decision-contract-native-binding-unqualified",
+  "purpose": "AC-13 versioned external decision, condition and change tracking",
+  "entities": {
+    "decision": ["IssuerRef", "AuthorityRef", "FrameworkKey", "ScopeKeys", "DecisionOutcome", "SourceEvidenceVersionKey", "SourceLocator", "IssuedAt", "EffectiveFrom", "EffectiveTo", "SupersedesDecisionKey"],
+    "condition": ["DecisionKey", "DescriptionRef", "DueDate", "ConditionState", "InternalActionRef", "responseHistory"],
+    "change": ["DecisionKey", "ReviewContextKey", "AffectedScopeKey", "ProposedAt", "EffectiveAt", "ImpactState", "NotificationDetermination", "SubmissionState", "ExternalResponseState"]
+  },
+  "invariants": {
+    "decisionVocabularyPreserved": true,
+    "supersededDecisionsRetained": true,
+    "internalActionCompletionDoesNotClearCondition": true,
+    "notificationIsHumanDeterminationOnly": true,
+    "externalSubmissionEnabled": false,
+    "notificationsEnabled": false,
+    "readinessStatusChanged": false,
+    "nativeWrites": false,
+    "fixtureOnly": true
+  }
+}

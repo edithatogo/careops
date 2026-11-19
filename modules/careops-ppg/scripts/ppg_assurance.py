@@ -59,7 +59,12 @@ def validate(event: dict, history: list[dict] | None = None,
         if present('OccurredOn'):
             try:
                 value = event['OccurredOn']
-                date.fromisoformat(value) if len(value) == 10 else datetime.fromisoformat(value.replace('Z', '+00:00'))
+                if re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+                    date.fromisoformat(value)
+                else:
+                    moment = datetime.fromisoformat(value.replace('Z', '+00:00'))
+                    if moment.tzinfo is None:
+                        raise ValueError('event timestamp needs a timezone')
             except ValueError:
                 issues.append('invalid:OccurredOn')
         if event.get('Stage') == 'Publication' and event['RecordState'] == 'Recorded':

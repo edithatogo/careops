@@ -1,0 +1,229 @@
+{
+  "dataset_id": "mbs_item_monthly",
+  "flow_name": "bronze_mbs_item_monthly_intake",
+  "licence": {
+    "title": "Creative Commons Attribution 3.0 Australia",
+    "url": "http://creativecommons.org/licenses/by/3.0/au/"
+  },
+  "metadata_url": "https://data.gov.au/data/api/3/action/package_show?id=medicare-statistics",
+  "resources": [
+    {
+      "id": "7cc6378a-6656-45b4-a5a8-c0df5b4fdc9e",
+      "name": "September 2026 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/7cc6378a-6656-45b4-a5a8-c0df5b4fdc9e/download/september-2026-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "dbdde899-76ab-4d8d-a05a-46b51088b49e",
+      "name": "August 2026 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/dbdde899-76ab-4d8d-a05a-46b51088b49e/download/august-2026-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "7d4136e6-ae36-479c-aa47-f097442f3a7f",
+      "name": "July 2026 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/7d4136e6-ae36-479c-aa47-f097442f3a7f/download/july-2026-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "8067a571-715b-416b-b7b3-4db1d4d87083",
+      "name": "June 2026 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/8067a571-715b-416b-b7b3-4db1d4d87083/download/june-2026-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "1e1b269e-1ad6-4df7-81f4-86a1fd23c260",
+      "name": "Jan to Jun 2026 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/1e1b269e-1ad6-4df7-81f4-86a1fd23c260/download/jan-to-jun-2026-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "de6290df-d75e-410c-aed0-a8b986a4a88e",
+      "name": "May 2026 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/de6290df-d75e-410c-aed0-a8b986a4a88e/download/may-2026-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "faf42e98-30c6-4160-9757-1b60ccb69054",
+      "name": "April 2026 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/faf42e98-30c6-4160-9757-1b60ccb69054/download/april-2026-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "4c38e8cd-4ac1-4a5f-b131-c6e6228168fd",
+      "name": "March 2026 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/4c38e8cd-4ac1-4a5f-b131-c6e6228168fd/download/march-2026-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "7f28e02e-8593-4505-b8e4-b31169bfcf47",
+      "name": "February 2026 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/7f28e02e-8593-4505-b8e4-b31169bfcf47/download/february-2026-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "3e3ec76a-aa6b-4d1f-81e1-0e0fe26a3a0e",
+      "name": "January 2026 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/3e3ec76a-aa6b-4d1f-81e1-0e0fe26a3a0e/download/january-2026-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "e9c0aed0-2ccf-4236-b839-cc3bc30e3d25",
+      "name": "December 2025 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/e9c0aed0-2ccf-4236-b839-cc3bc30e3d25/download/december-2025-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "0117588c-2703-4fa8-a871-3aa57f660564",
+      "name": "November 2025 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/0117588c-2703-4fa8-a871-3aa57f660564/download/november-2025-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "c03363f3-a829-4583-beab-770ce7233f93",
+      "name": "Jan to Jun 2025 - MBS Item Data ",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/c03363f3-a829-4583-beab-770ce7233f93/download/jan-to-jun-2025-mbs-item-data-.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "af81b72a-c312-4b8e-8048-e50992d22b71",
+      "name": "Jul to Dec 2025 - MBS Item Data ",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/af81b72a-c312-4b8e-8048-e50992d22b71/download/jul-to-dec-2025-mbs-item-data-.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "d79ee526-b541-48ec-aa02-ea704245965d",
+      "name": "Jan to Jun 2024 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/d79ee526-b541-48ec-aa02-ea704245965d/download/jan-to-jun-2024-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "5657f9b8-be54-408b-8ce6-53b13a4a3af5",
+      "name": "Jul to Dec 2024 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/5657f9b8-be54-408b-8ce6-53b13a4a3af5/download/jul-to-dec-2024-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "dcae7fa5-f810-4ebc-9213-425ef9dff424",
+      "name": "Jan to Jun 2023 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/dcae7fa5-f810-4ebc-9213-425ef9dff424/download/jan-to-jun-2023-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "096c0b37-dfa7-481f-9d9c-0c9344ee6dd5",
+      "name": "Jul to Dec 2023 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/096c0b37-dfa7-481f-9d9c-0c9344ee6dd5/download/jul-to-dec-2023-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "0c0d8d85-44a4-477a-9e91-8d533de19538",
+      "name": "Jan to Jun 2022 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/0c0d8d85-44a4-477a-9e91-8d533de19538/download/jan-to-jun-2022-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "ae43ed23-c045-425b-a1d1-bd6b32750294",
+      "name": "Jul to Dec 2022 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/ae43ed23-c045-425b-a1d1-bd6b32750294/download/jul-to-dec-2022-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "984a6a69-7a5c-4296-af0b-4959b5cb02e5",
+      "name": "Jan to Jun 2021 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/984a6a69-7a5c-4296-af0b-4959b5cb02e5/download/jan-to-jun-2021-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "048b66c4-4465-4af8-bc68-14d3188fe353",
+      "name": "Jul to Dec 2021 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/048b66c4-4465-4af8-bc68-14d3188fe353/download/jul-to-dec-2021-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "e6a606af-c06f-4c61-a017-0d34b6443d9d",
+      "name": "Jan to Jun 2020 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/e6a606af-c06f-4c61-a017-0d34b6443d9d/download/jan-to-jun-2020-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "0b8dd788-8e95-40a1-9ae3-689a57bef13f",
+      "name": "Jul to Dec 2020 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/0b8dd788-8e95-40a1-9ae3-689a57bef13f/download/jul-to-dec-2020-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "fca1042e-f513-49a4-8158-7e5e7c58a9e9",
+      "name": "Jan to Jun 2019 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/fca1042e-f513-49a4-8158-7e5e7c58a9e9/download/jan-to-jun-2019-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "2d349601-ec76-40c3-8771-9ad982741271",
+      "name": "Jul to Dec 2019 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/2d349601-ec76-40c3-8771-9ad982741271/download/jul-to-dec-2019-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "66a4d109-4ba2-4302-87ed-02f76a50906c",
+      "name": "Jan to Jun 2018 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/66a4d109-4ba2-4302-87ed-02f76a50906c/download/jan-to-jun-2018-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "e742aa1f-1bda-40d5-9a35-c26a56f6ae16",
+      "name": "Jul to Dec 2018 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/e742aa1f-1bda-40d5-9a35-c26a56f6ae16/download/jul-to-dec-2018-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "ffa62d61-ef14-4c0e-8c9c-53f5efcf4b52",
+      "name": "Jan to Jun 2017 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/ffa62d61-ef14-4c0e-8c9c-53f5efcf4b52/download/jan-to-jun-2017-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "cc722431-d124-4f80-af0c-2a02b1c7c690",
+      "name": "Jul to Dec 2017 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/cc722431-d124-4f80-af0c-2a02b1c7c690/download/jul-to-dec-2017-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "ae8dd18d-52ca-48cb-af83-c58b8ae7ac8d",
+      "name": "Jan to Jun 2016 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/ae8dd18d-52ca-48cb-af83-c58b8ae7ac8d/download/jan-to-jun-2016-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "ac5898a5-86b3-4eb8-b821-ae1bd108f14b",
+      "name": "Jul to Dec 2016 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/ac5898a5-86b3-4eb8-b821-ae1bd108f14b/download/jul-to-dec-2016-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "efacb0fc-9861-4a94-a6d9-4986082766f8",
+      "name": "Jan to Jun 2015 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/efacb0fc-9861-4a94-a6d9-4986082766f8/download/jan-to-jun-2015-mbs-item-data.csv",
+      "format": "CSV"
+    },
+    {
+      "id": "c2408b7d-a854-4f0e-b0b4-aed696d1492b",
+      "name": "Jul to Dec 2015 - MBS Item Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/c2408b7d-a854-4f0e-b0b4-aed696d1492b/download/jul-to-dec-2015-mbs-item-data.csv",
+      "format": "CSV"
+    }
+  ],
+  "headers": [
+    "Year",
+    "Month of Processing",
+    "Group",
+    "Sub-Group",
+    "Item Number",
+    "State",
+    "Services",
+    "Benefit"
+  ],
+  "schema_version": 1,
+  "acquisition_max_bytes": 67108864,
+  "attribution": "Services Australia, MBS monthly item utilisation",
+  "selection": "All listed publisher item-data CSV resources and later releases of this same product, including historical half-year files. Preserve each file/revision separately; overlapping release coverage is not a union or a deduplicated analytical series. Exclude Medicare enrolment and PBS ATC products."
+}

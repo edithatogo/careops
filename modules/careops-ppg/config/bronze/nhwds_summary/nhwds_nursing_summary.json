@@ -1,0 +1,66 @@
+{
+  "dataset_id": "nhwds_nursing_summary",
+  "flow_name": "bronze_nhwds_nursing_summary_intake",
+  "source_url": "https://hwd.health.gov.au/resources/data/summary-nrmw.html",
+  "tables": [
+    {
+      "source_table_index": 0,
+      "row_count": 6,
+      "first_header_row": [
+        "Profession / Division",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ]
+    },
+    {
+      "source_table_index": 1,
+      "row_count": 5,
+      "first_header_row": [
+        "Profession",
+        "Headcount",
+        "Total FTE",
+        "Average Age",
+        "Average Total Hours"
+      ]
+    },
+    {
+      "source_table_index": 2,
+      "row_count": 11,
+      "first_header_row": [
+        "State",
+        "Headcount",
+        "Total FTE",
+        "Average Age",
+        "Average Total Hours"
+      ]
+    },
+    {
+      "source_table_index": 3,
+      "row_count": 9,
+      "first_header_row": [
+        "Modified Monash Model",
+        "Headcount",
+        "Total FTE",
+        "Average Age",
+        "Average Total Hours"
+      ]
+    }
+  ],
+  "private_use_authorisation": true,
+  "licence": {
+    "status": "Publisher terms inspected; transformation/republication permission remains conditional",
+    "reference": "https://hwd.health.gov.au/using-our-website/copyright.html",
+    "title": "Commonwealth copyright; unaltered personal/internal organisational use, non-commercial; disclaimers retained",
+    "restriction": "Not a blanket Creative Commons/open licence. Third-party content, website republication/reformatting and Parquet/List representation need source-term qualification before activation.",
+    "private_use_authorisation": {
+      "basis": "User confirms permission for non-public/private project use in this session",
+      "scope": "Private project bronze preservation and Parquet/List conversion",
+      "public_republication_authorised": false,
+      "publisher_notices_retained": true,
+      "not_an_unrestricted_open_licence": true
+    }
+  }
+}

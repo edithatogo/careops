@@ -9,7 +9,7 @@ from statistics import median
 
 
 def report(data):
-    if data.get('schemaVersion') != 1:
+    if type(data.get('schemaVersion')) is not int or data['schemaVersion'] != 1:
         raise ValueError('Unknown outcome observation schema')
     judgments, decisions = data['judgments'], data['decisions']
     kind = data.get('datasetKind')

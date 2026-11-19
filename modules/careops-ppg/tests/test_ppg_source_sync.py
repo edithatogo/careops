@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 MODULE = Path(__file__).resolve().parents[1] / "scripts" / "ppg_source_sync.py"
 spec = importlib.util.spec_from_file_location("sync", MODULE)
@@ -131,6 +132,35 @@ class SyncTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             self.run_sync()
         self.assertEqual(self.target.calls, [])
+
+    def test_invalid_later_operation_is_rejected_before_any_target_access(self):
+        for change in (
+                lambda plan: plan['operations'][1]['fields'].update(decision='overwrite'),
+                lambda plan: plan['operations'][1]['fields'].pop('sourceTitle'),
+                lambda plan: plan['operations'][1].update(DocumentUID=UIDS[0]),
+                lambda plan: plan['operations'][1].update(DocumentUID='invalid'),
+                lambda plan: plan['operations'][1].update(sourceRow=2)):
+            with self.subTest(change=change):
+                plan = self.plan()
+                change(plan)
+                with mock.patch.object(self.target, 'read', wraps=self.target.read) as read:
+                    with self.assertRaises(sync.SyncError):
+                        sync.reconcile(plan, self.target, self.state)
+                    read.assert_not_called()
+                self.assertEqual(self.target.calls, [])
+                self.assertFalse((self.state / 'last-successful.json').exists())
+                self.assertFalse((self.state / 'worker.lock').exists())
+
+    def test_malformed_plan_releases_lock_and_records_failure(self):
+        for plan in [None, {}, dict(self.plan(), inputCount=True),
+                     dict(self.plan(), operations=None), dict(self.plan(), allowed=['decision'])]:
+            with self.subTest(plan=plan), self.assertRaises(sync.SyncError):
+                sync.reconcile(plan, self.target, self.state)
+            self.assertFalse((self.state / 'worker.lock').exists())
+        receipts = [json.loads(p.read_text()) for p in self.state.glob('*.json')]
+        self.assertEqual(len(receipts), 5)
+        self.assertTrue(all(r['status'] == 'failed' and r['writeCount'] == 0 for r in receipts))
+        self.assertEqual(self.run_sync()['writeCount'], 2)
 
     def test_source_qualified_aliases(self):
         self.aliases[0]["source"] = "another-register"

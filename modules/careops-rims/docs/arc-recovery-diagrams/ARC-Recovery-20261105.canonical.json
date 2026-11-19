@@ -1,0 +1,1018 @@
+{
+  "schema": 1,
+  "slug": "ARC-Recovery-20261105",
+  "provenance": {
+    "status": "Saved ARC failure-control repair and bounded archive-recovery acceptance; no fresh provider acquisition.",
+    "evidence": "docs/ARC_BOUNDED_RECOVERY_20261105.md"
+  },
+  "semantics": "Documentary control-dependency abstraction. Not executable: conditions, retries, timeouts, token scheduling and connector effects remain authoritative in the Power Automate definition.",
+  "scopes": [
+    {
+      "path": "root",
+      "triggers": [
+        {
+          "label": "Recurrence",
+          "type": "Recurrence"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "Commit_manifest",
+          "type": "OpenApiConnection",
+          "children": [],
+          "run_after": {
+            "Manifest": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n1",
+          "label": "Create_exclusive_folder",
+          "type": "OpenApiConnection",
+          "children": [],
+          "run_after": {
+            "Run_folder": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Guard_exclusive_folder",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Create_exclusive_folder": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n3",
+          "label": "Guard_manifest_coverage",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Two_complete_reads": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n4",
+          "label": "Guard_source_policy",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Selected_source_policy": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n5",
+          "label": "Initialize_Files",
+          "type": "InitializeVariable",
+          "children": [],
+          "run_after": {
+            "Guard_source_policy": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n6",
+          "label": "Initialize_FirstKeys",
+          "type": "InitializeVariable",
+          "children": [],
+          "run_after": {
+            "Initialize_Keys": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n7",
+          "label": "Initialize_Keys",
+          "type": "InitializeVariable",
+          "children": [],
+          "run_after": {
+            "Initialize_Rows": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n8",
+          "label": "Initialize_Page",
+          "type": "InitializeVariable",
+          "children": [],
+          "run_after": {
+            "Initialize_Files": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n9",
+          "label": "Initialize_PageFailed",
+          "type": "InitializeVariable",
+          "children": [],
+          "run_after": {
+            "Initialize_FirstKeys": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n10",
+          "label": "Initialize_Pages",
+          "type": "InitializeVariable",
+          "children": [],
+          "run_after": {
+            "Initialize_Total": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n11",
+          "label": "Initialize_Rows",
+          "type": "InitializeVariable",
+          "children": [],
+          "run_after": {
+            "Initialize_Pages": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n12",
+          "label": "Initialize_Total",
+          "type": "InitializeVariable",
+          "children": [],
+          "run_after": {
+            "Initialize_Page": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n13",
+          "label": "Manifest",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Guard_manifest_coverage": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n14",
+          "label": "Parse_source_catalogue",
+          "type": "ParseJson",
+          "children": [],
+          "run_after": {}
+        },
+        {
+          "id": "n15",
+          "label": "Read_manifest",
+          "type": "OpenApiConnection",
+          "children": [],
+          "run_after": {
+            "Commit_manifest": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n16",
+          "label": "Run_folder",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Initialize_PageFailed": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n17",
+          "label": "Selected_source_policy",
+          "type": "Query",
+          "children": [],
+          "run_after": {
+            "Parse_source_catalogue": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n18",
+          "label": "Two_complete_reads",
+          "type": "Foreach",
+          "children": [
+            "root/Two_complete_reads/body"
+          ],
+          "run_after": {
+            "Guard_exclusive_folder": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n19",
+          "label": "Verify_manifest",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Read_manifest": [
+              "Succeeded"
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "n13",
+          "target": "n0",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n16",
+          "target": "n1",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n1",
+          "target": "n2",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n18",
+          "target": "n3",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n17",
+          "target": "n4",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n4",
+          "target": "n5",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n7",
+          "target": "n6",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n11",
+          "target": "n7",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n5",
+          "target": "n8",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n6",
+          "target": "n9",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n12",
+          "target": "n10",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n10",
+          "target": "n11",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n8",
+          "target": "n12",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n3",
+          "target": "n13",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n0",
+          "target": "n15",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n9",
+          "target": "n16",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n14",
+          "target": "n17",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n2",
+          "target": "n18",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n15",
+          "target": "n19",
+          "statuses": [
+            "Succeeded"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "root/Two_complete_reads/body",
+      "triggers": [],
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "Compare_key_sets",
+          "type": "If",
+          "children": [
+            "root/Two_complete_reads/body/Compare_key_sets/body",
+            "root/Two_complete_reads/body/Compare_key_sets/else"
+          ],
+          "run_after": {
+            "Guard_complete_set": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n1",
+          "label": "Guard_complete_set",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Read_pages": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Guard_page_entry",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Reset_Keys": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n3",
+          "label": "Latch_set_failure",
+          "type": "SetVariable",
+          "children": [],
+          "run_after": {
+            "Compare_key_sets": [
+              "Failed",
+              "TimedOut",
+              "Skipped"
+            ]
+          }
+        },
+        {
+          "id": "n4",
+          "label": "Read_pages",
+          "type": "Until",
+          "children": [
+            "root/Two_complete_reads/body/Read_pages/body"
+          ],
+          "run_after": {
+            "Guard_page_entry": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n5",
+          "label": "Reset_Keys",
+          "type": "SetVariable",
+          "children": [],
+          "run_after": {
+            "Reset_Rows": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n6",
+          "label": "Reset_Page",
+          "type": "SetVariable",
+          "children": [],
+          "run_after": {}
+        },
+        {
+          "id": "n7",
+          "label": "Reset_Rows",
+          "type": "SetVariable",
+          "children": [],
+          "run_after": {
+            "Reset_Page": [
+              "Succeeded"
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "n1",
+          "target": "n0",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n4",
+          "target": "n1",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n5",
+          "target": "n2",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n0",
+          "target": "n3",
+          "statuses": [
+            "Failed",
+            "TimedOut",
+            "Skipped"
+          ]
+        },
+        {
+          "source": "n2",
+          "target": "n4",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n7",
+          "target": "n5",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n6",
+          "target": "n7",
+          "statuses": [
+            "Succeeded"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "root/Two_complete_reads/body/Compare_key_sets/body",
+      "triggers": [],
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "Keep_first_keys",
+          "type": "SetVariable",
+          "children": [],
+          "run_after": {}
+        }
+      ],
+      "edges": []
+    },
+    {
+      "path": "root/Two_complete_reads/body/Compare_key_sets/else",
+      "triggers": [],
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "Guard_equal_keys",
+          "type": "Compose",
+          "children": [],
+          "run_after": {}
+        }
+      ],
+      "edges": []
+    },
+    {
+      "path": "root/Two_complete_reads/body/Read_pages/body",
+      "triggers": [],
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "Compare_passes",
+          "type": "If",
+          "children": [
+            "root/Two_complete_reads/body/Read_pages/body/Compare_passes/body",
+            "root/Two_complete_reads/body/Read_pages/body/Compare_passes/else"
+          ],
+          "run_after": {
+            "Increment_rows": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n1",
+          "label": "Guard_HTTP",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Record_Page": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Guard_exact_page",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Parse_Page": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n3",
+          "label": "Guard_keys",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Invalid_keys": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n4",
+          "label": "Guard_no_duplicate_keys",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Merged_keys": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n5",
+          "label": "HTTP_Page",
+          "type": "Http",
+          "children": [],
+          "run_after": {}
+        },
+        {
+          "id": "n6",
+          "label": "Increment_page",
+          "type": "IncrementVariable",
+          "children": [],
+          "run_after": {
+            "Compare_passes": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n7",
+          "label": "Increment_rows",
+          "type": "IncrementVariable",
+          "children": [],
+          "run_after": {
+            "Set_keys": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n8",
+          "label": "Invalid_keys",
+          "type": "Query",
+          "children": [],
+          "run_after": {
+            "Set_pages": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n9",
+          "label": "Latch_http_failure",
+          "type": "SetVariable",
+          "children": [],
+          "run_after": {
+            "HTTP_Page": [
+              "Failed",
+              "TimedOut",
+              "Skipped"
+            ]
+          }
+        },
+        {
+          "id": "n10",
+          "label": "Latch_page_failure",
+          "type": "SetVariable",
+          "children": [],
+          "run_after": {
+            "Increment_page": [
+              "Failed",
+              "TimedOut",
+              "Skipped"
+            ]
+          }
+        },
+        {
+          "id": "n11",
+          "label": "Merged_keys",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Page_keys": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n12",
+          "label": "Page_keys",
+          "type": "Select",
+          "children": [],
+          "run_after": {
+            "Guard_keys": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n13",
+          "label": "Parse_Page",
+          "type": "ParseJson",
+          "children": [],
+          "run_after": {
+            "Guard_HTTP": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n14",
+          "label": "Raw_Page",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "HTTP_Page": [
+              "Succeeded",
+              "Failed",
+              "TimedOut"
+            ]
+          }
+        },
+        {
+          "id": "n15",
+          "label": "Read_Page",
+          "type": "OpenApiConnection",
+          "children": [],
+          "run_after": {
+            "Save_Page": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n16",
+          "label": "Record_Page",
+          "type": "AppendToArrayVariable",
+          "children": [],
+          "run_after": {
+            "Verify_Page": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n17",
+          "label": "Save_Page",
+          "type": "OpenApiConnection",
+          "children": [],
+          "run_after": {
+            "Raw_Page": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n18",
+          "label": "Set_keys",
+          "type": "SetVariable",
+          "children": [],
+          "run_after": {
+            "Guard_no_duplicate_keys": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n19",
+          "label": "Set_pages",
+          "type": "SetVariable",
+          "children": [],
+          "run_after": {
+            "Set_total": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n20",
+          "label": "Set_total",
+          "type": "SetVariable",
+          "children": [],
+          "run_after": {
+            "Guard_exact_page": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n21",
+          "label": "Verify_Page",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Read_Page": [
+              "Succeeded"
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "n7",
+          "target": "n0",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n16",
+          "target": "n1",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n13",
+          "target": "n2",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n8",
+          "target": "n3",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n11",
+          "target": "n4",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n0",
+          "target": "n6",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n18",
+          "target": "n7",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n19",
+          "target": "n8",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n5",
+          "target": "n9",
+          "statuses": [
+            "Failed",
+            "TimedOut",
+            "Skipped"
+          ]
+        },
+        {
+          "source": "n6",
+          "target": "n10",
+          "statuses": [
+            "Failed",
+            "TimedOut",
+            "Skipped"
+          ]
+        },
+        {
+          "source": "n12",
+          "target": "n11",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n3",
+          "target": "n12",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n1",
+          "target": "n13",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n5",
+          "target": "n14",
+          "statuses": [
+            "Succeeded",
+            "Failed",
+            "TimedOut"
+          ]
+        },
+        {
+          "source": "n17",
+          "target": "n15",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n21",
+          "target": "n16",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n14",
+          "target": "n17",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n4",
+          "target": "n18",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n20",
+          "target": "n19",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n2",
+          "target": "n20",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n15",
+          "target": "n21",
+          "statuses": [
+            "Succeeded"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "root/Two_complete_reads/body/Read_pages/body/Compare_passes/body",
+      "triggers": [],
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "First_page",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "Read_first_pass_page": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n1",
+          "label": "Guard_full_page_replay",
+          "type": "Compose",
+          "children": [],
+          "run_after": {
+            "First_page": [
+              "Succeeded"
+            ]
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Read_first_pass_page",
+          "type": "OpenApiConnection",
+          "children": [],
+          "run_after": {}
+        }
+      ],
+      "edges": [
+        {
+          "source": "n2",
+          "target": "n0",
+          "statuses": [
+            "Succeeded"
+          ]
+        },
+        {
+          "source": "n0",
+          "target": "n1",
+          "statuses": [
+            "Succeeded"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "root/Two_complete_reads/body/Read_pages/body/Compare_passes/else",
+      "triggers": [],
+      "nodes": [],
+      "edges": []
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 3,
+  "purpose": "NSQHS full normative requirement ledger and bounded evidence review schema",
+  "identityModel": {
+    "stableLocalNodeKey": "RequirementKey",
+    "existingKeyPolicy": "retain values, uniqueness and existing joins; do not re-key",
+    "publisherCode": "PublisherCode; optional; only publisher-printed codes; blank for unnumbered nodes"
+  },
+  "kindModel": {
+    "legacyGroupingField": "RequirementKind",
+    "legacyChoices": [
+      "Standard",
+      "Criterion",
+      "Action"
+    ],
+    "legacyPolicy": "preserve existing required field, values and consumers as broad grouping",
+    "canonicalNodeKindField": "RequirementNodeKind",
+    "supportedKinds": [
+      "Standard",
+      "Criterion",
+      "Action group",
+      "Action",
+      "Subclause",
+      "Qualifier",
+      "Note",
+      "Quality statement",
+      "Nested list item"
+    ],
+    "canonicalPolicy": "use for exact hierarchy node classification; no duplicated population in legacy grouping is implied"
+  },
+  "sourceBindingFields": {
+    "publication": "PublicationKey",
+    "edition": "EditionKey",
+    "capture": "CaptureKey",
+    "sha256": "SourceSHA256",
+    "url": "SourceURL",
+    "locator": "SourceLocator",
+    "textPolicy": "RequirementText stays the existing human-editable summary; normative prose remains in the rights-qualified pinned source capture"
+  },
+  "scopedEntities": {
+    "reviewContext": {
+      "list": "PPG Review Contexts",
+      "key": "ReviewContextKey",
+      "scope": [
+        "ScopeKey",
+        "ScopeDescription"
+      ],
+      "purpose": "Purpose",
+      "period": [
+        "PeriodStart",
+        "PeriodEnd"
+      ],
+      "state": "ContextState"
+    },
+    "evidenceVersion": {
+      "list": "PPG Evidence Versions",
+      "key": "EvidenceVersionKey",
+      "identity": [
+        "EvidenceKey",
+        "SourceSystem",
+        "SourceItemKey",
+        "ExactVersion"
+      ],
+      "capture": [
+        "SourceURI",
+        "_x0053_HA256",
+        "ObservedAt"
+      ]
+    },
+    "mapping": {
+      "list": "PPG Standards Mappings",
+      "stableKey": "MappingKey",
+      "scopeRef": "ReviewContextKey",
+      "evidenceVersionRef": "EvidenceVersionKey",
+      "requirementRef": "RequirementKey",
+      "preserve": "existing mapping/document/version/state/rationale fields"
+    },
+    "assessment": {
+      "list": "PPG Requirement Assessments",
+      "key": "AssessmentKey",
+      "scopeRef": "ReviewContextKey",
+      "requirementRef": "RequirementKey",
+      "humanJudgement": [
+        "Applicability",
+        "Outcome",
+        "AssessmentRationale",
+        "AssessedAt"
+      ],
+      "policy": "evidence links alone never infer an outcome"
+    }
+  },
+  "workbenchScope": "existing standards-register site and bound lists only; inherited workbench permissions; no premium dependencies or generic graph service"
+}

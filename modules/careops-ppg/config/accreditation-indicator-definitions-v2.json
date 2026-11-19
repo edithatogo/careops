@@ -1,0 +1,221 @@
+{
+  "schema": "accreditation-indicator-definitions-v2",
+  "status": "candidate-contract-held-pending-ac16-ac17; source-derived structured attributes added",
+  "purpose": "Cross-scheme source-bound indicator definitions kept separate from requirement nodes and measurements",
+  "scope": {
+    "oneSharedEntityAcrossStandards": true,
+    "oneListPerStandard": false,
+    "genericGraphService": false,
+    "patientOrOperationalData": false,
+    "measurementRowsIncluded": false,
+    "accreditationCycleRequired": false
+  },
+  "identity": {
+    "IndicatorKey": {
+      "meaning": "Stable local identity for the publisher's logical indicator",
+      "candidateFormula": "meteor:<MeteorIdentifier>",
+      "rekeyAllowed": false
+    },
+    "IndicatorVersionKey": {
+      "meaning": "Stable identity for this exact retained source-capture version",
+      "candidateFormula": "indicator-version:<IndicatorKey>:<CaptureKey>",
+      "mintingPrecondition": "Use only the exact CaptureKey supplied by the assigned catalogue owner after confirming it binds the exact EditionKey and verified source-byte SHA-256; keep this key null in prepared local records until then",
+      "sourceSHA256Role": "Verify exact bytes and retain provenance; content hash alone is not a capture or edition identity",
+      "publisherRevisionSequence": "not inferred from SharePoint file versions, capture time, or a repeated publisher code"
+    },
+    "MeteorIdentifier": "Publisher identifier retained independently of IndicatorKey and PublisherCode",
+    "PublisherCode": "Optional exact printed code; never the identity key"
+  },
+  "bindings": {
+    "FrameworkKey": "Existing local standards/framework edition identity",
+    "PublicationKey": "Exact external catalogue publication key; written only after assigned catalogue-owner readback",
+    "EditionKey": "Exact external catalogue edition key; not inferred from title or release date",
+    "CaptureKey": "Exact external catalogue capture key for the byte-verified representation",
+    "SourceSHA256": "SHA-256 of the exact source capture bytes",
+    "SourceURL": "Publisher item URL retained as a source assertion",
+    "SourceLocator": "Exact item identifier and publisher locator within the captured representation",
+    "QualityStatementKey": "Optional; populate only when an explicit source relationship is evidenced; no code-prefix inference"
+  },
+  "fields": [
+    {
+      "name": "IndicatorKey",
+      "type": "Text",
+      "required": true,
+      "indexed": true,
+      "unique": true
+    },
+    {
+      "name": "IndicatorVersionKey",
+      "type": "Text",
+      "required": true,
+      "indexed": true,
+      "unique": true
+    },
+    {
+      "name": "Title",
+      "type": "Text",
+      "required": true,
+      "indexed": false,
+      "valuePolicy": "local display label from publisher identifier, not copied definition prose"
+    },
+    {
+      "name": "FrameworkKey",
+      "type": "Text",
+      "required": true,
+      "indexed": true
+    },
+    {
+      "name": "PublicationKey",
+      "type": "Text",
+      "required": true,
+      "indexed": true
+    },
+    {
+      "name": "EditionKey",
+      "type": "Text",
+      "required": true,
+      "indexed": true
+    },
+    {
+      "name": "CaptureKey",
+      "type": "Text",
+      "required": true,
+      "indexed": true
+    },
+    {
+      "name": "SourceSHA256",
+      "type": "Text",
+      "required": true,
+      "indexed": false
+    },
+    {
+      "name": "SourceURL",
+      "type": "Note",
+      "required": true,
+      "indexed": false
+    },
+    {
+      "name": "SourceLocator",
+      "type": "Text",
+      "required": true,
+      "indexed": false
+    },
+    {
+      "name": "MeteorIdentifier",
+      "type": "Text",
+      "required": false,
+      "indexed": true
+    },
+    {
+      "name": "PublisherCode",
+      "type": "Text",
+      "required": false,
+      "indexed": false
+    },
+    {
+      "name": "IndicatorSetIdentifier",
+      "type": "Text",
+      "required": false,
+      "indexed": true
+    },
+    {
+      "name": "QualityStatementKey",
+      "type": "Text",
+      "required": false,
+      "indexed": true
+    },
+    {
+      "name": "SourceOrder",
+      "type": "Number",
+      "required": false,
+      "indexed": false
+    },
+    {
+      "name": "PublisherRevisionKey",
+      "type": "Text",
+      "required": false,
+      "indexed": false,
+      "unknownRemainsNull": true
+    },
+    {
+      "name": "PublisherReleaseDateAssertion",
+      "type": "Text",
+      "required": false,
+      "indexed": false,
+      "valuePolicy": "retain the exact publisher date string; do not normalize an ambiguous locale or infer a date"
+    },
+    {
+      "name": "PublisherRegistrationStatus",
+      "type": "Text",
+      "required": false,
+      "indexed": false,
+      "retainExactPublisherAssertion": true
+    },
+    {
+      "name": "RepresentationClass",
+      "type": "Text",
+      "required": false,
+      "indexed": false
+    },
+    {
+      "name": "DataType",
+      "type": "Text",
+      "required": false,
+      "indexed": false
+    },
+    {
+      "name": "UnitOfMeasure",
+      "type": "Text",
+      "required": false,
+      "indexed": false
+    },
+    {
+      "name": "Format",
+      "type": "Text",
+      "required": false,
+      "indexed": false
+    },
+    {
+      "name": "IndicatorType",
+      "type": "Text",
+      "required": false,
+      "indexed": false,
+      "valuePolicy": "retain the exact concise source value only when present; preserve capture provenance and leave unknown blank"
+    }
+  ],
+  "preflightOnlyFields": {
+    "PublisherAttributeEvidence": "Local source-field ID and normalized-value hash audit object; not a native list column.",
+    "PublisherAssertionEvidence": "Local capture-field evidence for publisher code, release date and registration-status assertions; not a native list column.",
+    "SourceProseCoverage": "Local hash/length/word-count audit of source prose retained only in exact captures; not a native list column."
+  },
+  "contentPolicy": {
+    "definitionAndCalculationProse": "Do not copy into the register; preserve it in the exact rights-qualified source capture and navigate by CaptureKey, SourceURL and SourceLocator",
+    "shortStructuredAttributes": "Retain RepresentationClass, DataType, UnitOfMeasure, Format and IndicatorType only when present as concise structured source fields; blank remains unknown and must not be synthesized.",
+    "publisherDateAndStatus": "Retain exact source assertions only with field-level capture provenance; do not treat either as evidence of currency, approval, or local acceptance",
+    "summary": "If later added, label as a summary and keep separate from publisher text",
+    "sourceHistoryGap": "Item-level lineage remains Unknown until exact source evidence resolves it; source completeness stays false",
+    "structuredAttributeProvenance": "Prepared values identify the exact METEOR item field ID and normalized-value SHA-256. Native persistence also requires the assigned exact CaptureKey and byte-verified SourceSHA256; do not treat local extraction hashes as catalogue capture identities."
+  },
+  "migration": {
+    "mode": "additive-only",
+    "targetListTitle": "PPG Standard Indicator Definitions",
+    "preserveExistingFrameworkKeys": true,
+    "preserveExistingRequirementKeys": true,
+    "preserveExistingFieldsAndBindings": true,
+    "permissionPolicy": "inherit the existing authorized workbench site; do not broaden access",
+    "versioning": true,
+    "attachments": false,
+    "notifications": false,
+    "preconditions": [
+      "AC-16 and AC-17 dependencies are satisfied for the selected cohort",
+      "Fresh exact-target list and assigned-owner reads confirm the target is absent or compatible",
+      "Assigned external-catalogue owner supplies exact PublicationKey, EditionKey and CaptureKey values",
+      "Source captures pass byte/hash and rights checks",
+      "Export the exact pre-change state and retain an exclusive one-send journal",
+      "Read back fields, indexes, versioning and inherited permissions after provisioning",
+      "Prepared structured attribute values are read from the exact hash-verified METEOR capture and reconciled to the source element IDs; definition/computation/numerator/denominator prose remains in the source capture."
+    ],
+    "replayRule": "Read exact IndicatorVersionKey before create; unchanged replay creates zero rows; conflicts stop for reconciliation",
+    "recoveryRule": "Include indicator keys, source capture identities, versions and relationships in isolated recovery before population is called accepted"
+  }
+}
