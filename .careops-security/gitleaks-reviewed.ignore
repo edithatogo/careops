@@ -22,3 +22,17 @@
 9c43e58fbf43348ba1e46ffeb3a3f29c35b3ff3f:modules/careops-rims/tests/fixtures/webfirst-export-synthetic.json:generic-api-key:10
 # Exact blob SHA-256 33baff0119bc75a738a28e913fff39d5efbd9c1ef41f43b324bfb9c64c457673; Expected deterministic author identifier in a fictional unit test, not a credential.
 9c43e58fbf43348ba1e46ffeb3a3f29c35b3ff3f:modules/careops-rims/tests/test_author_registry.py:generic-api-key:13
+
+# Exact RIMS integration findings; reviewer: codex-independent-review.
+# Exact blob SHA-256 2cd21c099444fb63fde1216ef1b55f894fa9717d776ec682cc9b9f0682dc415a; Recomputed the matched SHA-256 from the six fictional publication keys using the maintained export digest formula.
+189fbd063b9a99c81bd300ae37f895099a136743:modules/careops-rims/examples/webfirst-synthetic-export/manifest.json:generic-api-key:9
+# Exact blob SHA-256 0548a7a1801597b3d8bf6ece80aefa0c37ef15c24459aa8941b97caacf8aa015; Parsed the matched source as a local evidence-key variable followed by a named relationship-kind argument; the expression embeds no credential.
+189fbd063b9a99c81bd300ae37f895099a136743:modules/careops-rims/scripts/government_award_crosswalks.py:generic-api-key:296
+# Exact blob SHA-256 63926b574332c7df901520fa30c6b638fa9daaa1a570f83d670f0f6f6742cb8e; Parsed the matched source as a local evidence-key variable followed by a named relationship-kind argument; the expression embeds no credential.
+189fbd063b9a99c81bd300ae37f895099a136743:modules/careops-rims/scripts/nhmrc_gnt_crosswalks.py:generic-api-key:134
+# Exact blob SHA-256 0680b1e6a5e43896ac9dc7a668a0f486eeb5edc185f4eaaeb81af196a5d8e9cf; Parsed the matched source as a local evidence-key variable followed by a named relationship-kind argument; the expression embeds no credential.
+189fbd063b9a99c81bd300ae37f895099a136743:modules/careops-rims/scripts/nhmrc_app_crosswalks.py:generic-api-key:211
+# Exact blob SHA-256 ef10cd2cd0adf13b04af2d79c0bc936b6f2b3296d97ab7c0681bb4e6126f17bf; Recomputed the matched SHA-256 from the six fictional publication keys using the maintained export digest formula.
+189fbd063b9a99c81bd300ae37f895099a136743:modules/careops-rims/tests/fixtures/webfirst-export-synthetic.json:generic-api-key:10
+# Exact blob SHA-256 33baff0119bc75a738a28e913fff39d5efbd9c1ef41f43b324bfb9c64c457673; Recomputed the matched truncated digest from the zero-padded two-block fixture identifier passed by the author-key test.
+189fbd063b9a99c81bd300ae37f895099a136743:modules/careops-rims/tests/test_author_registry.py:generic-api-key:13
