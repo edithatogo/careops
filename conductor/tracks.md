@@ -60,6 +60,8 @@
 - [ ] **Track: Junior medical onboarding with manager and delegate approvals**
   *Link: [Specification and implementation packets](tracks/medical_onboarding_20261103/index.md)*
 
+## Innovation and improvement
+
 - [~] **Track: Innovation and Improvement Register**
   *Link: [Module tracks and current delivery scope](../modules/careops-improvement/conductor/tracks.md)*
 

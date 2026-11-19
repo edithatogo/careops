@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "module": "careops-improvement",
+  "sourceKind": "reusable-source",
+  "standards": "https://github.com/edithatogo/careops/blob/main/docs/development-and-delivery.md",
+  "integrationContract": "https://github.com/edithatogo/careops/blob/main/docs/standalone-module-contract.md",
+  "releasePolicy": "development-first-verified-promotion",
+  "localGuide": "conductor/tracks.md",
+  "nativeQualification": "not-established-by-this-profile",
+  "projectOwnedCodeLicense": "Apache-2.0",
+  "standalone": true,
+  "optional": true,
+  "defaultProfile": "standard-m365",
+  "nextTasks": [
+    {
+      "id": "IIR-05",
+      "status": "in-progress",
+      "lane": "Existing Improvement Register implementation and native owners",
+      "operation": "Verify both stopped workflows and the SharePoint connection reference and environment variables in the PAC pack and unpack round trip.",
+      "tools": ["Power Platform CLI", "Python 3.15.1"],
+      "success": "The saved package contains both stopped workflows with their declared SharePoint bindings and can be rebuilt from the module source."
+    }
+  ]
+}

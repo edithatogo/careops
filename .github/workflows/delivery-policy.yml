@@ -1,10 +1,10 @@
 name: Delivery policy
 on:
   pull_request:
-    paths: ['requirements-ci.txt', 'requirements-ci.lock', '.careops/**', 'portfolio/delivery-catalog.json', 'portfolio-scripts/validate_delivery.py', 'portfolio-scripts/inventory_dependencies.py', 'portfolio-scripts/checks/test_delivery_profiles.py', '.github/workflows/delivery-policy.yml']
+    paths: ['requirements-ci.txt', 'requirements-ci.lock', '.careops/**', 'modules/careops-improvement/.careops/module.json', 'modules/careops-improvement/conductor/tracks.md', 'portfolio/delivery-catalog.json', 'portfolio-scripts/validate_delivery.py', 'portfolio-scripts/inventory_dependencies.py', 'portfolio-scripts/checks/test_delivery_profiles.py', '.github/workflows/delivery-policy.yml']
   push:
     branches: [main]
-    paths: ['requirements-ci.txt', 'requirements-ci.lock', '.careops/**', 'portfolio/delivery-catalog.json', 'portfolio-scripts/validate_delivery.py', 'portfolio-scripts/inventory_dependencies.py', 'portfolio-scripts/checks/test_delivery_profiles.py', '.github/workflows/delivery-policy.yml']
+    paths: ['requirements-ci.txt', 'requirements-ci.lock', '.careops/**', 'modules/careops-improvement/.careops/module.json', 'modules/careops-improvement/conductor/tracks.md', 'portfolio/delivery-catalog.json', 'portfolio-scripts/validate_delivery.py', 'portfolio-scripts/inventory_dependencies.py', 'portfolio-scripts/checks/test_delivery_profiles.py', '.github/workflows/delivery-policy.yml']
 permissions:
   contents: read
 concurrency:
@@ -44,5 +44,5 @@ jobs:
           echo "$GITHUB_WORKSPACE/.venv-careops-ci/bin" >> "$GITHUB_PATH"
       - name: Install the exact tooling dependencies
         run: python -m pip install --require-hashes -r requirements-ci.lock
-      - run: python portfolio-scripts/validate_delivery.py
+      - run: python portfolio-scripts/validate_delivery.py --root . --root modules/careops-improvement
       - run: python -m unittest discover -s portfolio-scripts/checks -p test_delivery_profiles.py -v
