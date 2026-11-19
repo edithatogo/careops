@@ -1,0 +1,342 @@
+{
+  "schema": "careops-rims.private-binding-source/1",
+  "sourceOnly": true,
+  "deployable": false,
+  "emailDelivery": "Off",
+  "properties": {
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "{{private.value-0016}}"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "CalendarRowsJson": {
+                  "type": "string",
+                  "description": "{{private.value-0015}}"
+                }
+              },
+              "required": [
+                "{{private.value-0013}}"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Parse_Calendar_Rows": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "{{private.value-0001}}"
+          },
+          "type": "Compose",
+          "inputs": "{{private.value-0010}}"
+        },
+        "Apply_to_each_Calendar_Row": {
+          "foreach": "{{private.value-0008}}",
+          "actions": {
+            "SharePoint_Get_items": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "{{private.value-0007}}"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "{{private.value-0020}}",
+                  "table": "{{private.value-0018}}",
+                  "$filter": "{{private.value-0014}}",
+                  "$top": 2
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "{{private.value-0023}}",
+                  "operationId": "GetItems"
+                },
+                "authentication": {
+                  "value": "{{private.value-0009}}",
+                  "type": "Raw"
+                }
+              }
+            },
+            "Condition_Duplicate_DeadlineKey": {
+              "actions": {
+                "Compose_Duplicate_DeadlineKey_Failure": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "{{private.value-0003}}"
+                  },
+                  "type": "Compose",
+                  "inputs": "{{private.value-0011}}"
+                }
+              },
+              "runAfter": {
+                "SharePoint_Get_items": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "greater": [
+                  "@length(body('SharePoint_Get_items')?['value'])",
+                  1
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "{{private.value-0005}}"
+              },
+              "type": "If"
+            },
+            "Condition_Is_New_Calendar_Row": {
+              "actions": {
+                "Create_item": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "{{private.value-0006}}"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "{{private.value-0020}}",
+                      "table": "{{private.value-0018}}",
+                      "item/ChangeKey": "@{item()?['ChangeKey']}",
+                      "item/DeadlineKey": "@{item()?['DeadlineKey']}",
+                      "item/OpportunityKey": "@{item()?['OpportunityKey']}",
+                      "item/ChangeType": "@{item()?['ChangeType']}",
+                      "item/Revision": "@{item()?['Revision']}",
+                      "item/ReviewStatus": "@{item()?['ReviewStatus']}",
+                      "item/Cancelled": "@{item()?['Cancelled']}",
+                      "item/ObservedUTC": "@{item()?['ObservedUTC']}",
+                      "item/Title": "@{item()?['ChangeKey']}",
+                      "item/PreviousRevision": "@{item()?['PreviousRevision']}",
+                      "item/PreviousDate": "@{item()?['PreviousDate']}",
+                      "item/CalculatedDate": "@{item()?['CalculatedDate']}",
+                      "item/PreviousCancelled": "@{item()?['PreviousCancelled']}",
+                      "item/SourceURL": "@{item()?['SourceURL']}"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "{{private.value-0023}}",
+                      "operationId": "PostItem"
+                    },
+                    "authentication": {
+                      "value": "{{private.value-0009}}",
+                      "type": "Raw"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Condition_Duplicate_DeadlineKey": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Condition_Exactly_One_Calendar_Row": {
+                    "actions": {
+                      "SharePoint_Update_item": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "{{private.value-0019}}"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "parameters": {
+                            "dataset": "{{private.value-0020}}",
+                            "table": "{{private.value-0018}}",
+                            "id": "@first(body('SharePoint_Get_items')?['value'])?['Id']",
+                            "item/ChangeKey": "@{item()?['ChangeKey']}",
+                            "item/DeadlineKey": "@{item()?['DeadlineKey']}",
+                            "item/OpportunityKey": "@{item()?['OpportunityKey']}",
+                            "item/ChangeType": "@{item()?['ChangeType']}",
+                            "item/Revision": "@{item()?['Revision']}",
+                            "item/ReviewStatus": "@{item()?['ReviewStatus']}",
+                            "item/Cancelled": "@{item()?['Cancelled']}",
+                            "item/ObservedUTC": "@{item()?['ObservedUTC']}",
+                            "item/Title": "{{private.value-0012}}",
+                            "item/PreviousRevision": "@{item()?['PreviousRevision']}",
+                            "item/PreviousDate": "@{item()?['PreviousDate']}",
+                            "item/CalculatedDate": "@{item()?['CalculatedDate']}",
+                            "item/PreviousCancelled": "@{item()?['PreviousCancelled']}",
+                            "item/SourceURL": "@{item()?['SourceURL']}"
+                          },
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                            "connectionName": "{{private.value-0023}}",
+                            "operationId": "PatchItem"
+                          },
+                          "authentication": {
+                            "value": "{{private.value-0009}}",
+                            "type": "Raw"
+                          }
+                        }
+                      }
+                    },
+                    "runAfter": {},
+                    "expression": {
+                      "equals": [
+                        "@length(body('SharePoint_Get_items')?['value'])",
+                        1
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "{{private.value-0017}}"
+                    },
+                    "type": "If"
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@length(body('SharePoint_Get_items')?['value'])",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "{{private.value-0002}}"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Parse_Calendar_Rows": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "{{private.value-0004}}"
+          },
+          "type": "Foreach",
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 1
+            }
+          }
+        }
+      }
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "{{private.value-0021}}",
+        "connection": {
+          "connectionReferenceLogicalName": "{{private.value-0022}}"
+        },
+        "api": {
+          "name": "{{private.value-0023}}"
+        }
+      }
+    },
+    "state": "Stopped"
+  },
+  "bindings": [
+    {
+      "key": "value-0001",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0002",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0003",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0004",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0005",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0006",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0007",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0008",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0009",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0010",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0011",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0012",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0013",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0014",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0015",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0016",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0017",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0018",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0019",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0020",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0021",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0022",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0023",
+      "occurrences": 4
+    }
+  ]
+}

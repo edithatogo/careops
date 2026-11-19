@@ -1,6 +1,8 @@
 """Fictional source preservation and disclosure-boundary regressions."""
 import copy
+import hashlib
 import importlib.util
+import json
 from pathlib import Path
 import unittest
 
@@ -61,3 +63,33 @@ class SourceTemplateTests(unittest.TestCase):
             {"long": "TENANT-EXAMPLE", "short": "TENANT"})
         self.assertEqual(template["bindings"], [{"key": "long", "occurrences": 1}])
         self.assertEqual(source.restore(template, private), source.project(fixture()))
+
+    def test_whole_values_preserve_approved_strings_containing_the_same_text(self):
+        native = fixture()
+        native["definition"]["description"] = "An EXAMPLE-CONNECTION description"
+        template, private = source.export(
+            native, {"connection": "EXAMPLE-CONNECTION"}, whole_values=True
+        )
+        self.assertEqual(template["bindings"], [{"key": "connection", "occurrences": 1}])
+        self.assertEqual(template["properties"]["definition"]["description"],
+                         native["definition"]["description"])
+        self.assertEqual(source.restore(template, private), source.project(native))
+
+    def test_saved_solution_templates_pin_their_release_candidates(self):
+        root = Path(__file__).resolve().parents[2]
+        folder = root / "portfolio/rims/flows/solution"
+        manifest = json.loads((folder / "manifest.json").read_bytes())
+        entries = manifest["flows"]
+        self.assertEqual(len(entries), 7)
+        self.assertEqual(len({row["key"] for row in entries}), len(entries))
+        for entry in entries:
+            with self.subTest(flow=entry["key"]):
+                raw = (root / entry["source"]).read_bytes()
+                candidate = (root / entry["releaseCandidate"]).read_bytes()
+                snapshot = json.loads(raw)
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["sha256"])
+                self.assertEqual(hashlib.sha256(candidate).hexdigest(), entry["releaseCandidateSha256"])
+                self.assertTrue(snapshot["sourceOnly"])
+                self.assertFalse(snapshot["deployable"])
+                self.assertEqual(snapshot["emailDelivery"], "Off")
+                self.assertEqual(snapshot["properties"]["state"], "Stopped")

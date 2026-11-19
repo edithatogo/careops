@@ -40,8 +40,8 @@ def project(properties):
     return result
 
 
-def export(properties, bindings):
-    """Replace explicitly reviewed literal spans; return source and PRIVATE map.
+def export(properties, bindings, *, whole_values=False):
+    """Replace reviewed spans or complete string values with private bindings.
 
     Detection/rights review remains the caller's responsibility. No inferred
     anonymisation or permission to upload follows from successful substitution.
@@ -56,16 +56,20 @@ def export(properties, bindings):
             or len(set(bindings.values())) != len(bindings)):
         raise ValueError("Unique named nonempty private literals required")
     inverse = {value: key for key, value in bindings.items()}
-    pattern = re.compile("|".join(re.escape(value)
-                                  for value in sorted(inverse, key=len, reverse=True)))
     counts = dict.fromkeys(bindings, 0)
+    pattern = None if whole_values else re.compile("|".join(
+        re.escape(value) for value in sorted(inverse, key=len, reverse=True)
+    ))
+
+    def token(key):
+        counts[key] += 1
+        return "{{private." + key + "}}"
 
     def substitute(text):
-        def replace(match):
-            key = inverse[match[0]]
-            counts[key] += 1
-            return "{{private." + key + "}}"
-        return pattern.sub(replace, text)
+        if pattern is None:
+            key = inverse.get(text)
+            return text if key is None else token(key)
+        return pattern.sub(lambda match: token(inverse[match[0]]), text)
 
     source = {"schema": SCHEMA, "sourceOnly": True, "deployable": False,
               "emailDelivery": "Off", "properties": transform(original, substitute),

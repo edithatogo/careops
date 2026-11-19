@@ -1,5 +1,32 @@
 # RIMS source and platform reconciliation — 19 November 2026
 
+## CLI reconciliation of the Outcomes scorecard and solution flows
+
+The Research Outcomes model is the Power BI Goals model associated with the
+live scorecard. The Power BI CLI capture joined its report, model, workspace
+and scorecard by native identity. All four domain headings and 23 indicators
+matched the maintained T18 source. The three connected goals use the expected
+Publication measures. The other 20 keep their unavailable status. Owners,
+targets and status rules remain blank.
+
+The [Outcomes model contract](../../modules/careops-rims/contracts/t18-research-outcomes-model.json)
+records the source-safe result. The [CLI comparator](../../portfolio-scripts/rims_outcomes_scorecard.py)
+checks saved Power BI Scorecard, Report, Dataset and Datasources responses
+against the existing indicator and connection contracts. Its output contains
+governed indicators and measure names. The raw responses and native identities
+are retained privately. Fabric returned ItemNotFound for the model and Power BI
+denied the model export, so the service-generated tabular definition remains
+unverified.
+
+The [solution flow manifest](../../portfolio/rims/flows/solution/manifest.json)
+pins source-only copies of seven saved Dataverse workflows. PAC returned five
+Draft and two Activated records. Restoring the private values reproduces
+every parsed workflow definition and connection reference. The corresponding
+authored release candidates are pinned in the manifest. Their trigger and
+action differences are retained for a future release review. The existing
+package builders continue to use the authored candidates. The source-only
+copies carry a Stopped state and email delivery Off.
+
 ## Live follow-up after PR 350
 
 The refreshed private grants worker binding round-trips with the original
