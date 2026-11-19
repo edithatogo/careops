@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "defaults": {
+    "annotated_figures_only": true,
+    "show_source": true,
+    "show_denominator": true,
+    "show_vintage": true,
+    "show_uncertainty": true,
+    "show_candidate_status": true,
+    "individual_rankings": false,
+    "theme": "CHHHS-inspired teal/gold; controlled template currency unverified"
+  },
+  "views": [
+    {
+      "id": "annual_output",
+      "family": "timeseries",
+      "tier": 3,
+      "status": "implemented",
+      "requires": "cohort + resolved dates"
+    },
+    {
+      "id": "impact_distribution",
+      "family": "distribution",
+      "tier": 3,
+      "status": "implemented",
+      "requires": "provider/vintage metric observations"
+    },
+    {
+      "id": "citation_network",
+      "family": "network",
+      "tier": 3,
+      "status": "implemented",
+      "requires": "work IDs + observed references"
+    },
+    {
+      "id": "source_coverage",
+      "family": "coverage",
+      "tier": 3,
+      "status": "implemented",
+      "requires": "source membership + missingness"
+    },
+    {
+      "id": "forecast_validation",
+      "family": "backtest",
+      "tier": 3,
+      "status": "implemented_data_only",
+      "requires": "complete annual cohorts + rolling origins"
+    },
+    {
+      "id": "dynamic_science_map",
+      "family": "network",
+      "tier": 3,
+      "status": "planned",
+      "requires": "validated topics + time windows"
+    },
+    {
+      "id": "theme_evolution",
+      "family": "alluvial",
+      "tier": 3,
+      "status": "implemented_renderer_requires_validated_flows",
+      "requires": "matched community/topic taxonomy across windows"
+    },
+    {
+      "id": "multilayer_graph",
+      "family": "network",
+      "tier": 4,
+      "status": "planned",
+      "requires": "typed people/work/organisation/grant/trial links"
+    },
+    {
+      "id": "normalised_impact",
+      "family": "raincloud",
+      "tier": 3,
+      "status": "planned",
+      "requires": "comparable provider eligibility + definitions"
+    },
+    {
+      "id": "citation_diffusion",
+      "family": "network",
+      "tier": 4,
+      "status": "planned",
+      "requires": "external incoming citations + guidelines"
+    },
+    {
+      "id": "geographic_collaboration",
+      "family": "map",
+      "tier": 3,
+      "status": "planned",
+      "requires": "institution geocodes + adjudicated authorships"
+    },
+    {
+      "id": "topic_maturity",
+      "family": "heatmap",
+      "tier": 3,
+      "status": "planned",
+      "requires": "validated topic assignments + years"
+    },
+    {
+      "id": "translation_pathways",
+      "family": "sankey",
+      "tier": 4,
+      "status": "implemented_link_count_bars_only",
+      "requires": "provenanced grant-study-output-policy links"
+    },
+    {
+      "id": "network_resilience",
+      "family": "network",
+      "tier": 3,
+      "status": "planned",
+      "requires": "author identity resolution + uncertainty"
+    },
+    {
+      "id": "forecast_fans",
+      "family": "fan_chart",
+      "tier": 3,
+      "status": "implemented_renderer_requires_calibrated_intervals",
+      "requires": "horizon-specific interval calibration"
+    },
+    {
+      "id": "provider_concordance",
+      "family": "upset",
+      "tier": 3,
+      "status": "planned",
+      "requires": "identity resolution + shared upstream provenance"
+    },
+    {
+      "id": "needs_alignment",
+      "family": "scatter",
+      "tier": 5,
+      "status": "implemented_renderer_requires_approved_need_data",
+      "requires": "comparable burden/service denominators and topic crosswalk"
+    },
+    {
+      "id": "open_science",
+      "family": "heatmap",
+      "tier": 3,
+      "status": "planned",
+      "requires": "data/code/trial registrations + OA observation dates"
+    },
+    {
+      "id": "novelty_disruption",
+      "family": "diagnostic",
+      "tier": 6,
+      "status": "research_only",
+      "requires": "complete focal references + citing neighbourhood + lag controls"
+    }
+  ]
+}

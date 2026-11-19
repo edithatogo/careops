@@ -1,0 +1,48 @@
+name: External research observatory (source only)
+on:
+  pull_request:
+    paths:
+      - 'portfolio-scripts/research_observatory/**'
+      - 'portfolio-scripts/checks/test_observatory*.py'
+      - 'portfolio/research-observatory/**'
+      - 'conductor/tracks/chhhs_research_observatory_20261119/**'
+      - '.github/workflows/research-observatory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        id: python_runtime
+        with:
+          python-version: '3.15.1'
+      - name: Exact repository-local runtime
+        env:
+          SELECTED_PYTHON: ${{ steps.python_runtime.outputs.python-path }}
+        run: |
+          test "$(cat .python-version)" = '3.15.1'
+          test ! -e .venv-observatory-ci && test ! -L .venv-observatory-ci
+          "$SELECTED_PYTHON" -I -m venv .venv-observatory-ci
+          .venv-observatory-ci/bin/python -I - <<'PYCODE'
+          import pathlib, platform, sys
+          assert platform.python_version() == '3.15.1'
+          assert pathlib.Path(sys.prefix).resolve() == pathlib.Path('.venv-observatory-ci').resolve()
+          assert sys.prefix != sys.base_prefix
+          PYCODE
+      - name: Offline source tests — no keys or live APIs
+        run: |
+          .venv-observatory-ci/bin/python -m unittest discover -s portfolio-scripts/checks -p 'test_observatory*.py' -v
+      - name: Compile source package
+        run: .venv-observatory-ci/bin/python -m compileall -q portfolio-scripts/research_observatory
+# Parent public-source, privacy, security and harness workflows remain mandatory.
+# Action pins copied from inspected CareOps main 11f5b224; not upgraded here.

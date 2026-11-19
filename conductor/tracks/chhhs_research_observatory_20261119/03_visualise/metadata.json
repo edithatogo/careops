@@ -1,0 +1,31 @@
+{
+  "track_id": "chhhs_research_observatory_20261119_tier3",
+  "title": "Annotated research views",
+  "tier": 3,
+  "status": "in_progress",
+  "created": "2026-11-19",
+  "parent": "chhhs_research_observatory_20261119",
+  "depends_on": [
+    "02_enrich"
+  ],
+  "source_implementation": "expanded_source_implementation_tested",
+  "compatibility_runtime": "3.13.5",
+  "required_parent_runtime": "3.15.1",
+  "upstream_applied": false,
+  "native_conductor_execution": false,
+  "independent_review": false,
+  "live_provider_qualification": false,
+  "archive_eligible": false,
+  "operational_acceptance": false,
+  "implementation_modules": [
+    "views.py",
+    "cli.py"
+  ],
+  "focused_tests": [
+    "test_observatory_advanced_views.py",
+    "test_observatory_cli.py",
+    "test_observatory_tier3.py"
+  ],
+  "last_local_test_count": 142,
+  "local_review": "author_review_pending_external_acceptance"
+}

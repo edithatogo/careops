@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:careops:research-observatory:harvest-manifest:1.0.0",
+  "title": "harvest-manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider",
+    "complete",
+    "stop_reason",
+    "normalised_records",
+    "page_ledger",
+    "query_scope",
+    "receipts",
+    "error",
+    "schema_version",
+    "scope_warning",
+    "credential_values_recorded",
+    "cohort_admission"
+  ],
+  "properties": {
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "stop_reason": {
+      "enum": [
+        "complete_query",
+        "page_budget",
+        "blocked",
+        "invalid_source",
+        "incomplete_source"
+      ]
+    },
+    "normalised_records": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "page_ledger": {
+      "type": "object"
+    },
+    "query_scope": {
+      "type": "object"
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "scope_warning": {
+      "type": "string"
+    },
+    "credential_values_recorded": {
+      "const": false
+    },
+    "cohort_admission": {
+      "const": "none"
+    }
+  }
+}
