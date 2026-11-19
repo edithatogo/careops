@@ -1,0 +1,34 @@
+{
+  "schema": "careops.chhhs-affiliation-agent-batches/1",
+  "source_snapshot": "2026-11-12",
+  "total_candidate_works": 2280,
+  "batch_size": 40,
+  "batches": 57,
+  "decisions_are": "unresolved",
+  "review_assignment_status": "not_assigned",
+  "reviewer_output_contract": [
+    "batch",
+    "openalex_id",
+    "publication_year",
+    "title",
+    "source_query_group",
+    "matched_facilities",
+    "affiliation_quoted",
+    "publisher_or_provider_url",
+    "reviewer_proposed_decision",
+    "institution_entity",
+    "reviewer_authority",
+    "review_date",
+    "review_notes"
+  ],
+  "review_procedure": [
+    "Fetch as-published author-affiliation assertions and source provenance, not article citation edges",
+    "Resolve hospital/facility identity, geography and publication-era organisation alias",
+    "Do not infer employment or ownership from OpenAlex topic or facility search hit",
+    "Classify work-level inclusion only when one as-published authorship supports it; independent organisations remain separate",
+    "If missing/ambiguous, abstain as unresolved; never invent source quotations",
+    "Second reviewer independently double-checks exclusions and stratified sample of source positives",
+    "Human institutional adjudicator accepts final decisions before confirmed-corpus publication"
+  ],
+  "safety": "No general-purpose subagent was available for execution; batch queue is ready to delegate but has not been reviewed."
+}
