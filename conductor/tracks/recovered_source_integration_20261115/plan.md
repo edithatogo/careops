@@ -1,6 +1,6 @@
 # Execution plan
 
-**Planning prepared; implementation pending.** Checkboxes record this recovery
+**P1 reconstruction and comparison implemented; admissions and acceptance remain pending.** Checkboxes record this recovery
 programme only. Existing suite and module plans retain their own completion
 criteria and owners. The work follows [the suite delivery queue](../../suite-delivery.md)
 and [portfolio workflow](../../workflow.md).
@@ -33,34 +33,53 @@ security-policy or existing owner status changes are included.
 Dependency: P0 evidence is available. Work may progress by independent module
 slice once that slice has a complete identity and comparison.
 
-- [ ] **REC-010 — rehydrate the retained later inputs.** Retrieve the previously
+- [x] **REC-010 — rehydrate the retained later inputs.** Retrieve the previously
   audited v0.6/v0.7/v0.7.1 bundles and ZIPs from retained artifacts. Verify known
   hashes; record the three ZIP SHA-256 values not preserved in this manifest.
   If an input cannot be recovered, mark only its dependent slice unresolved and
   continue independent work. Do not convert an old receipt into a fresh result.
-- [ ] **REC-011 — reconstruct privately and verify connectivity.** Verify bundle
+  Fresh result: all 20 instances verified, including all three previously missing
+  ZIP hashes, by [the P1 verifier](tools/verify_p1.py).
+- [x] **REC-011 — reconstruct privately and verify connectivity.** Verify bundle
   prerequisites and annotated tag peeling; reconstruct the complete chain,
   run strict object/connectivity checks and select v0.7.1 explicitly rather than
   the stale `master` tip. Compare ZIPs with release trees, recording known CRLF
   normalization separately from content changes. Do not publish archive refs.
-- [ ] **REC-012 — classify the latest delta.** Recompare against the then-current
+  Fresh result: both independent routes reach the same v0.7.1 commit; strict
+  object checks and release ZIP parity pass. See [P1 handoff](p1-handoff.md).
+- [x] **REC-012 — classify the latest delta.** Recompare against the then-current
   main and relevant owner PR heads. The retained audit reported 24 commits after
   the snapshot root and 73 changed paths; verify those totals and assign every
   path a destination, duplicate/no-op, superseded, rejected or deferred outcome.
   Preserve commit-to-capability provenance without manufacturing ancestry.
-- [ ] **REC-013 — resolve source admission.** For each proposed import, record
+  Fresh result: [P1 reconciliation](p1-reconciliation.json) records all 191
+  source/main exceptions, including all 73 post-root changes, against main and
+  11 exact owner heads. Each has a proposed destination or explicit deferral.
+- [~] **REC-013 — resolve source admission.** For each proposed import, record
   rights/notice review, public-content review, semantic conflicts, current owner,
   exact source identity, intended destination and required tests. Review
   third-party developer skills separately. Keep rejected/private material out
   of the public source inventory.
-- [ ] **REC-014 — preserve working source and modes.** Keep all 373 already
+  Recorded decisions cover all 191 paths; all imports remain held. Licence
+  declarations and pattern screening do not replace owner, rights or privacy
+  acceptance. Unassigned receiving lanes stay unassigned.
+- [~] **REC-014 — preserve working source and modes.** Keep all 373 already
   matching updated-only files. Reconcile the differing N09 plan with its owner.
   Compare Git modes for intended executable source individually; do not copy ZIP
-  mode defaults. Review the 20 absent tooling paths on their own merits.
+  mode defaults. The 20 P0 tooling paths absent from main exactly match PR314;
+  route them through that owner. Current source and modes are preserved. The
+  latest tree has 3,972 shared-path mode differences; no blanket mode update is
+  admitted. N09 still requires a named receiving owner.
 
 **P1 acceptance:** the latest relevant source is reproducible and each candidate
 has an actionable disposition. Intake completeness is not equated with complete
 original history, behavioural equivalence or approval to import.
+
+The [bounded handoff](p1-handoff.md) is the current execution boundary for P2–P5.
+It distinguishes prepared packets for established owners from holds requiring a
+receiving owner. No downstream runtime task starts solely because this ledger
+exists. The sole shared integrator remains coordinator
+`6af804a0-2e6c-83ec-b207-9e72c38da276` / #334.
 
 ## P2 — standard core and catalogue
 
@@ -96,16 +115,16 @@ one mandatory release or block an independent module on another optional slice.
 
 | Task | Candidate and destination | Qualification and exit evidence |
 | --- | --- | --- |
-| REC-030 | Five Metrics files; proposed metric dictionary/consumer contract | Resolve authoritative metric ownership, stable identifiers, units, denominator/time-window rules, invalid/missing bindings and schema versioning. Derive counts from candidate bytes and fresh tests. |
+| REC-030 | Seven latest Metrics files; proposed metric dictionary/consumer contract | Resolve authoritative metric ownership, stable identifiers, units, denominator/time-window rules, invalid/missing bindings and schema versioning. Receiving owner remains unconfirmed. |
 | REC-031 | Five Incidents safety/scorecard/committee-pack files | Reconcile the current Incidents contract and accepted metric identities; test valid and invalid safety inputs, missing metrics, time windows and deterministic generation. Report source-manifest scope separately from native Power BI acceptance. |
-| REC-032 | Four practitioner-register source files | Compare lifecycle and authority semantics with Registration assurance and Decisions before selecting a path. Qualify stale/missing evidence, versioning, unauthorized transition refusal and optional-provider absence. Reuse existing #326/#330 ownership. |
-| REC-033 | Trainee progression source from the latest reconstructed bundle | Confirm source identity and scope first; reconcile competency/progression authority and existing training/credentialing contracts. Test invalid progression, missing evidence and review requirements. Historical receipt totals are not acceptance. |
+| REC-032 | Four COI/outside-work declaration source files | Establish the Decisions/governance and workforce-policy receiving authority. #326 supplies identity/credentialing consultation, not automatic ownership. Replace prefix-based actor authorization with an owner-approved exact-role contract and negative cases before admission. |
+| REC-033 | Seven freshly reconstructed trainee progression files | Source identities are established; receiving progression owner and maintained destination remain unconfirmed. Reconcile competency/progression authority, invalid progression, missing evidence and review requirements. Historical receipt totals are not acceptance. |
 | REC-034 | Three Workforce worked-hours interface/policy/test files | Preserve existing Workforce feed/model authority. Qualify units, timezone/period boundaries, missing or invalid data and optional consumer compatibility. Keep data-owner approval distinct from the generic policy template. |
-| REC-035 | Three Decisions semantic-model generator/output/test files | Reconcile the existing Decisions × Clinical Hub reporting plan and #332/#333 boundaries; verify deterministic generation, measure/source identity and missing-provider behaviour. JSON source is not a deployed semantic model or report. |
+| REC-035 | Three Decisions semantic-model generator/output/test files | Confirm the reporting owner, resolve the missing Metrics contract, bound parent discovery for standalone use and specify unknown-metric completeness. Consult #332/#333 within their existing scopes; qualify deterministic generation and missing-provider behaviour. |
 
 - [ ] REC-030 — Metrics owner accepts the bounded source slice.
 - [ ] REC-031 — Incidents owner accepts safety/scorecard source.
-- [ ] REC-032 — Registration/Decisions owners resolve overlap and accept source.
+- [ ] REC-032 — Declaration and workforce-policy owners resolve authority and accept source.
 - [ ] REC-033 — Trainee owner accepts the reconstructed source contract.
 - [ ] REC-034 — Workforce owner accepts the worked-hours interface.
 - [ ] REC-035 — Decisions reporting owner accepts the source generator contract.
@@ -132,9 +151,9 @@ Workforce/data owners and [#314](https://github.com/edithatogo/careops/pull/314)
   Canvas YAML, inert flow definitions and historical 89/131/155 test receipts
   according to their actual scope; native Power Platform import/render/runtime
   remains with the existing track.
-- [ ] **REC-042 — recheck and repair fatigue activation.** The prior audit found
-  missing/empty activation status could satisfy `_activation_met`. Confirm the
-  defect in reconstructed source and add negative cases for missing, empty,
+- [ ] **REC-042 — repair fatigue activation after owner selection.** Fresh static
+  inspection confirms missing/empty/unknown status can satisfy `_activation_met`.
+  Add independent negative cases for missing, empty,
   whitespace, unassigned, unknown and unauthorized status. Define the accepted
   activation states explicitly with the existing owner before admission.
 - [ ] **REC-043 — prove provenance refusal.** A string labelled synthetic is not
@@ -143,6 +162,11 @@ Workforce/data owners and [#314](https://github.com/edithatogo/careops/pull/314)
   fail-closed behaviour where qualification is absent. Keep industrial rules
   and authority decisions separate from technical checks.
 
+Fresh static findings also require explicit duplicate handling, calendar
+adjacency, missingness, finite numerical inputs and a decision on weekly
+thresholds versus monthly observations. No archived application tests have been
+executed. These corrections belong in an admitted, owner-selected candidate.
+
 **P4 acceptance:** source rights and semantic mapping are resolved for each
 accepted capability, current negative tests demonstrate refusal and useful
 positive behaviour, and no unsupported fatigue/industrial/native readiness
@@ -150,9 +174,10 @@ claim is introduced. Unresolved capabilities remain explicitly deferred.
 
 ## P5 — optional adapters, verticals and development tooling
 
-- [ ] **REC-050 — reconcile vertical contracts.** Route the seven operational
-  medallion files and supporting expansion/admission records to existing RIMS
-  and portfolio owners. Review equipment/assets and consumer-engagement source
+- [ ] **REC-050 — reconcile vertical contracts after owner confirmation.** Route
+  the nine latest operational medallion and admission-record exceptions through
+  coordinator-confirmed receiving owners. #319's bibliometrics scope does not
+  establish equipment/consumer acquisition ownership. Review source
   products, quality/schema versions, incomplete-data handling and source rights.
   Do not create a second competing portfolio completion ledger.
 - [ ] **REC-051 — retain deferred acquisition explicitly.** Trove/Graph and new
@@ -163,9 +188,10 @@ claim is introduced. Unresolved capabilities remain explicitly deferred.
   recovered `gate.py` / gate-status reporting with #313. Keep reported status
   separate from native enforcement and source execution evidence. Do not add
   an alternate control that bypasses required checks.
-- [ ] **REC-053 — review optional developer tools.** Check rights, supported tool
-  versions, instructions and bootstrap side effects for the 20 absent tooling
-  files. Adopt only useful reviewed source in a separate tooling change; their
+- [ ] **REC-053 — review optional developer tools through PR314.** Check rights,
+  supported tool versions, instructions and bootstrap side effects for the 20
+  P0 paths already present on that owner branch and seven latest exceptions.
+  Verify selected upstream licence/file parity. Adopt only reviewed source; its
   absence does not establish a runtime product gap.
 
 **P5 acceptance:** useful contracts are admitted with their actual source scope,

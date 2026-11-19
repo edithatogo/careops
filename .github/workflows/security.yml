@@ -49,6 +49,15 @@ jobs:
         echo "$GITHUB_WORKSPACE/.venv-careops-ci/bin" >> "$GITHUB_PATH"
     - run: python portfolio-scripts/ci_delivery.py verify-lock
     - run: python -m pip install --require-hashes -r requirements-ci.lock
+    - name: Check recovered-source evidence record without private input replay
+      run: |
+        git rev-parse HEAD
+        sha256sum conductor/tracks/recovered_source_integration_20261115/tools/verify_p1.py conductor/tracks/recovered_source_integration_20261115/tests/test_verify_p1.py conductor/tracks/recovered_source_integration_20261115/p1-reconciliation.json conductor/tracks/recovered_source_integration_20261115/source-manifest.json
+        python conductor/tracks/recovered_source_integration_20261115/tools/verify_p1.py
+    - name: Qualify recovered-source evidence verifier with synthetic inputs
+      run: |
+        test -f conductor/tracks/recovered_source_integration_20261115/tests/test_verify_p1.py
+        python portfolio-scripts/run_tests.py --runner unittest --mode focused --tests-root conductor/tracks/recovered_source_integration_20261115/tests test_verify_p1.py
     - name: Bounded generative fuzz tests with shrinking and reproducible failures
       run: python -m unittest discover -s portfolio-scripts/fuzz -v
     - name: All parent source-boundary regressions
