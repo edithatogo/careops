@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "purpose": "Sanitized identities of the supplied recovery artifacts; not an import approval",
+  "audit_date": "2026-11-15",
+  "received_file_instances": 20,
+  "distinct_artifacts": 16,
+  "intake_complete_for_supplied_set": true,
+  "original_development_history_complete": false,
+  "all_later_release_bytes_freshly_recompared": false,
+  "raw_artifacts_published": false,
+  "evidence_classes": {
+    "fresh_source_comparison": "Archive identity and contents compared with pinned public main using repository-local Python 3.15.1; see source-dispositions.json",
+    "recovered_input_audit": "Identity/content findings retained from the recovered-input audit; no fresh application runtime qualification",
+    "prior_complete_history_audit": "Earlier bundle reconstruction and release ZIP checks; latest bytes must be rehydrated before dependent imports"
+  },
+  "artifacts": [
+    {
+      "id": "full_history_v060",
+      "filename": "careops-full-history-v0.6.0.bundle",
+      "size_bytes": 7271507,
+      "sha256": "dc05e6f8844b988d2da2b231cfeca5b3f4766ad984dbdd354c67894def910022",
+      "instances": 1,
+      "kind": "git_bundle",
+      "evidence_class": "prior_complete_history_audit"
+    },
+    {
+      "id": "full_history_v070",
+      "filename": "careops-full-history-v0.7.0.bundle",
+      "size_bytes": 7288451,
+      "sha256": "18f6eb55e0bb2c404d3ff7538ee1d2b3eb371cd4b32d97f597953ca45da53299",
+      "instances": 1,
+      "kind": "git_bundle",
+      "evidence_class": "prior_complete_history_audit"
+    },
+    {
+      "id": "incremental_v060",
+      "filename": "careops-v0.6.0.bundle",
+      "size_bytes": 35261,
+      "sha256": "559cc1546a236f1e37ee25618cdd90a1810670323972ea3247a78ec6ee40bec0",
+      "instances": 1,
+      "kind": "git_bundle",
+      "evidence_class": "prior_complete_history_audit"
+    },
+    {
+      "id": "incremental_v070",
+      "filename": "careops-v0.7.0.bundle",
+      "size_bytes": 20139,
+      "sha256": "30c5c1e2cc6d65050f45cf8d6a259da22ad72507cdb6023ffac51dc25e01f695",
+      "instances": 1,
+      "kind": "git_bundle",
+      "evidence_class": "prior_complete_history_audit"
+    },
+    {
+      "id": "incremental_v071",
+      "filename": "careops-v0.7.1.bundle",
+      "size_bytes": 17449,
+      "sha256": "c3f2a11b6a1f3e05d4aee8535e37576728c543ae2cdfed0b6cc3ee1b2ef4c8f9",
+      "instances": 1,
+      "kind": "git_bundle",
+      "evidence_class": "prior_complete_history_audit"
+    },
+    {
+      "id": "release_v060",
+      "filename": "careops-v0.6.0.zip",
+      "size_bytes": 9867624,
+      "sha256": null,
+      "sha256_gap": "Not retained in the earlier audit summary; compute during REC-010",
+      "regular_files": 4152,
+      "instances": 1,
+      "kind": "source_zip",
+      "evidence_class": "prior_complete_history_audit"
+    },
+    {
+      "id": "release_v070",
+      "filename": "careops-v0.7.0.zip",
+      "size_bytes": 9877267,
+      "sha256": null,
+      "sha256_gap": "Not retained in the earlier audit summary; compute during REC-010",
+      "regular_files": 4157,
+      "instances": 1,
+      "kind": "source_zip",
+      "evidence_class": "prior_complete_history_audit"
+    },
+    {
+      "id": "release_v071",
+      "filename": "careops-v0.7.1.zip",
+      "size_bytes": 9879428,
+      "sha256": null,
+      "sha256_gap": "Not retained in the earlier audit summary; compute during REC-010",
+      "regular_files": 4157,
+      "instances": 1,
+      "kind": "source_zip",
+      "evidence_class": "prior_complete_history_audit"
+    },
+    {
+      "id": "updated_earlier",
+      "filename": "careops-updated-repo(1).zip",
+      "size_bytes": 10768145,
+      "sha256": "9ec51f0d36b9faf68265878861a5c9beebd732efe7b60bd1aa20c7aaabe2a9a2",
+      "regular_files": 4492,
+      "instances": 1,
+      "kind": "source_zip",
+      "evidence_class": "fresh_source_comparison"
+    },
+    {
+      "id": "updated_enhanced",
+      "filename": "careops-updated-repo (1)(1).zip",
+      "aliases": [
+        "careops-updated-repo (2)(1).zip",
+        "careops-updated-repo (3)(1).zip",
+        "careops-updated-repo (4)(1).zip"
+      ],
+      "size_bytes": 10771990,
+      "sha256": "00e1da4d934032d05dfc21c251d603387c9325169c0befe9a9ea0228d5b2bb62",
+      "regular_files": 4494,
+      "instances": 4,
+      "kind": "source_zip",
+      "evidence_class": "fresh_source_comparison"
+    },
+    {
+      "id": "workforce_app_v041",
+      "filename": "careops-workforce-app_v0.4.1 (1)(1).zip",
+      "size_bytes": 106652,
+      "sha256": "ce2e0e36b5c335bc0dac5f734ddd0549dd7d374de7e1c8667f742d08c6ce0506",
+      "regular_files": 66,
+      "instances": 1,
+      "kind": "source_zip",
+      "evidence_class": "recovered_input_audit"
+    },
+    {
+      "id": "workforce_app_v042",
+      "filename": "careops-workforce-app_v0.4.2 (1)(1).zip",
+      "size_bytes": 134131,
+      "sha256": "922c29f0364c7e1a0d61e4d0ba0a87f5cb28416c1f143758577404ff615626a7",
+      "regular_files": 74,
+      "instances": 1,
+      "kind": "source_zip",
+      "evidence_class": "recovered_input_audit"
+    },
+    {
+      "id": "workforce_app_v043",
+      "filename": "careops-workforce-app_v0.4.3(1).zip",
+      "aliases": ["careops-workforce-app_v0.4.3 (1)(1).zip"],
+      "size_bytes": 151778,
+      "sha256": "3b9664e84e559eb5bf3f3a27d4cc3480f7eaab605295b6e5637a31bdd1d45868",
+      "regular_files": 81,
+      "instances": 2,
+      "kind": "source_zip",
+      "evidence_class": "recovered_input_audit"
+    },
+    {
+      "id": "workforce_lock_patch",
+      "filename": "careops-workforce_source-lock-regeneration(1).patch",
+      "size_bytes": 5856,
+      "sha256": "c1b4c05808b507f9c48b0f9aef17ca5f214dd4c8c4b1547d1adc58e84ce3a07c",
+      "instances": 1,
+      "kind": "source_lock_patch",
+      "evidence_class": "recovered_input_audit",
+      "disposition": "Retain as provenance; regenerate accepted current lock rather than reapply blindly"
+    },
+    {
+      "id": "incremental_v050",
+      "filename": "careops-v0.5.0(1).bundle",
+      "size_bytes": 98800,
+      "sha256": "02f5243d53ac548c32e6061a02c97481c45c6c53ad62c314d19bf72b982352d7",
+      "instances": 1,
+      "kind": "git_bundle",
+      "prerequisite_commit": "6b819d90891ad368415942ed0987c8dcb54c9383",
+      "evidence_class": "recovered_input_audit",
+      "connectivity_limit": "Standalone pack/object inspection does not replace full prerequisite reconstruction"
+    },
+    {
+      "id": "v050",
+      "filename": "careops-v0.5.0(1).zip",
+      "size_bytes": 9839815,
+      "sha256": "829acd59bb2a2925e1aa4c9a005f21c4a64bb5c770aa2daa575c336f5b1e58c7",
+      "regular_files": 4138,
+      "instances": 1,
+      "kind": "source_zip",
+      "evidence_class": "fresh_source_comparison"
+    }
+  ],
+  "recovered_history": {
+    "evidence_class": "prior_complete_history_audit",
+    "topology": "25 commits, one independent parentless snapshot root, linear chain",
+    "post_root_commits": 24,
+    "reported_root_to_tip_changed_paths": 73,
+    "master_release": "v0.7.0",
+    "latest_release": "v0.7.1",
+    "original_pre_snapshot_history_available": false,
+    "external_gitlink_objects_in_archives": false,
+    "public_history_merge_planned": false,
+    "releases": [
+      {
+        "release": "v0.4.3 snapshot baseline",
+        "commit": "6b819d90891ad368415942ed0987c8dcb54c9383",
+        "annotated_tag_object": "bb00ff0135f3f26007c59197961745a5ebfe6f66",
+        "cumulative_commits": 1
+      },
+      {
+        "release": "v0.5.0",
+        "commit": "fad55388ae92a2f1b5c298ebf122b98ea9f7cdd1",
+        "annotated_tag_object": "e8371206a82eafd626f736a8fc9c3d156991324d",
+        "cumulative_commits": 11
+      },
+      {
+        "release": "v0.6.0",
+        "commit": "9cac9ca25d66e23289eb245e74483da85e2418be",
+        "annotated_tag_object": "61d3ae1c9096953f789a20c0a496d834e850e994",
+        "cumulative_commits": 17
+      },
+      {
+        "release": "v0.7.0",
+        "commit": "32f95ea5b91425ad37f8453e2e4c08d54e864964",
+        "annotated_tag_object": "47d40ce14be1e8ffd1b26ace018138d7e5d82d27",
+        "cumulative_commits": 23
+      },
+      {
+        "release": "v0.7.1",
+        "commit": "b356e39f1b7e290d938b6b7c5c2ccb80010d4048",
+        "annotated_tag_object": "a959a2cdbd2d4236221119e3698c984f8462e54d",
+        "cumulative_commits": 25
+      }
+    ]
+  },
+  "limits": [
+    "A complete supplied input set does not establish complete original development history.",
+    "An artifact hash verifies identity, not licensing, confidentiality, behavioural or native acceptance.",
+    "Historical execution receipts remain historical; current source qualification uses the exact repository-local runtime.",
+    "Unknown hashes remain null rather than inferred from filenames or release trees.",
+    "ZIP file-mode metadata is not authoritative; preserve current Git modes unless separately reviewed."
+  ]
+}
