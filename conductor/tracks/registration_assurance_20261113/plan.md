@@ -53,6 +53,31 @@ The original task tables below describe the complete contracted work and should 
 
 **G2 evidence:** approved tenant/connector identity and regulator access, imported solution readback, actual native access failure tests, source revision and logs, demonstrated no-mail default, duplicate/recovery/restore tests, confirmed licencing and explicit **silent mode**. If source permission is unavailable, the automated PIE gate remains blocked while bounded manual work can proceed independently.
 
+### Power Automate watchlist integration — 19 November 2026
+
+The recovered v2.1 Power Automate bundle is byte-identical to the nested bundle in the v3.1 archive documented in [the source-admission decision](source-admission-decision.md). Use the recovered definitions as design evidence under RA-T01–T03. Keep the archive and its provenance receipt in the existing private evidence location. Apply RA-T02 to any proposed reuse of source assets.
+
+| Recovered flow | CareOps implementation |
+| --- | --- |
+| Ahpra Watchlist Monitor - Daily | Preserve due-check selection, comparison and run logging. Begin with fictional fixtures and a human-verified observation path. Match using exact registration identity and emit the versioned observation contract. Route material changes, ambiguity and stale evidence to review. Qualify contracted PIE Find before automated capture. |
+| Ahpra Watchlist Weekly Digest | Produce a restricted review summary of changes, overdue checks and deferred work. The recovered monitor defaults notifications to enabled and both definitions include mail actions. Keep the initial package free of mail actions under RA-T20. |
+| Ahpra Setup - Provision Lists | Provision the selected deployment's monitoring configuration, job history and evidence references idempotently. Preserve records and access on replay. Decisions owns the authoritative practitioner register and scope-of-practice decisions. |
+
+Deliver the manual and fictional slice under RA-T07–T13. Use the [deployment profiles](design.md#e-native-microsoft-implementation-variants) to select the first authorised tenant route under RA-T14–T16 and RA-T19–T20. Package the selected workflow disabled with environment-specific connection references and configuration. Verify one processing owner, restricted storage, permission enforcement, import and upgrade readback, and recovery. Check the offline-core candidate in [PR #326](https://github.com/edithatogo/careops/pull/326) before selecting shared identity, job or replay components.
+
+#### Capture rate limiting
+
+Apply these acceptance criteria under RA-T11, RA-T17–T19 and RA-T23.
+
+- **Approved limits.** Version the provider policy with the request or check budget and its window, request spacing, recheck interval, supported batch size and maximum concurrency, as applicable. Qualify one worker first. Use the issued Ahpra agreement and technical specification and any tighter local cap. Missing, expired or invalid permission or limits keep automated capture disabled and leave the manual route available. [Ahpra PIE information sheet](https://www.ahpra.gov.au/documents/default.aspx?chksum=ygED3xFopRlC4xxIULq7zw%3D%3D&dbid=AP&record=WD23%2F32732)
+- **Shared request budget.** Queue scheduled, on-demand and recovery work under the same provider-defined allowance. Coalesce duplicate checks and replay completed receipts. Durably reserve capacity before every outbound attempt, including retry and pagination. Keep uncertain attempts charged. Defer excess work, pace recovery backlogs and stop outbound attempts if capacity cannot be read or reserved. Configure retries and pagination to pass through the limiter. Verify Microsoft connector limits separately. [Microsoft flow and connector limits](https://learn.microsoft.com/power-automate/guidance/coding-guidelines/understand-limits)
+- **Persistent cooldown.** On HTTP 429, defer until the local limit and a valid Retry-After both allow the next attempt. Use bounded fallback backoff for a missing or invalid header. Persist cooldowns across runs. Pause capture on denied access and route to review. Track deferred checks, oldest pending age, rate-limit events and last successful qualified capture. Deferred work preserves the previous observation timestamp. [HTTP 429 specification](https://datatracker.ietf.org/doc/html/rfc6585#section-4)
+- **Evidence.** Instrument a fictional source and assert actual request counts and spacing under overlapping workers, pagination, retry, budget exhaustion and restart. Cover uncertain delivery, invalid policy, 429 cooldown and backlog recovery. Require zero over-budget or disabled requests, duplicate observations or false currentness. Repeat through the selected Power Automate path in the approved test environment before a silent pilot.
+
+The [first fictional capture slice](../../../modules/careops-registration-assurance/src/registration_assurance/rate_limited_capture.py) persists a fixed scope policy, attempt reservations, receipts and cooldown in a local SQLite store. A test callback supplies each fictional response. It returns an eligibility time when capacity is exhausted and holds interrupted work for reconciliation. The [capture tests](../../../modules/careops-registration-assurance/tests/test_rate_limited_capture.py) exercise dispatch, restart and replay. The durable due queue, provider-driven refresh policy, operations telemetry and native Power Automate qualification remain open.
+
+Advance to RA-T17–T18 and RA-T22–T26 after qualifying source rights, rate policy and native controls. Compare silent pilot outcomes with independent manual checks for omissions, false escalations, freshness and review burden. Verify rollback stops new requests and reconciles in-flight work before separate commissioning.
+
 ## Phase 3 — evaluation, operating decision, and release (G3)
 
 | Task | Priority / depends on | Executable work and measurable exit evidence |
