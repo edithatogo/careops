@@ -169,7 +169,14 @@ def regenerate(root: Path, output: Path, *, preview: bool = False) -> dict:
     source_arg = str(source.relative_to(root))
     if source_arg.startswith('-'):
         source_arg = './' + source_arg
-    cmd = [str(Path(uv).resolve(strict=True)), 'pip', 'compile', source_arg, '--no-config', '--generate-hashes', '--python-version', '3.15.1', '--output-file', str(output.relative_to(root)), '--quiet']
+    output_arg = str(output.relative_to(root))
+    if output_arg.startswith('-'):
+        output_arg = './' + output_arg
+    cmd = [
+        str(Path(uv).resolve(strict=True)), 'pip', 'compile', source_arg,
+        '--no-config', '--generate-hashes', '--python-version', '3.15.1',
+        '--output-file', output_arg, '--quiet',
+    ]
     if preview:
         cmd += ['--upgrade', '--prerelease', 'allow']
     subprocess.run(cmd, cwd=root, check=True)

@@ -122,6 +122,27 @@ class DeliveryTests(unittest.TestCase):
             ):
                 CI.regenerate(root, root / 'requirements-ci.lock')
 
+    def test_preview_compile_receives_dash_prefixed_paths_as_filenames(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / 'requirements-ci.txt').write_text('ruff==0.17.1\n')
+            output = root / '-preview.lock'
+            uv = root / 'uv'
+            uv.touch()
+
+            def compile_lock(command, **kwargs):
+                self.assertEqual(command[3], './-preview.in')
+                output_arg = command[command.index('--output-file') + 1]
+                self.assertEqual(output_arg, './-preview.lock')
+                (kwargs['cwd'] / output_arg).write_text('ruff==0.17.1 \\\n    --hash=sha256:' + 'a' * 64 + '\n')
+
+            with (
+                patch.object(CI.shutil, 'which', return_value=str(uv)),
+                patch.object(CI.subprocess, 'run', side_effect=compile_lock),
+            ):
+                result = CI.regenerate(root, output, preview=True)
+            self.assertEqual(result['dependencies'], {'ruff': '0.17.1'})
+
     def test_classifier_cli_keeps_account_context_out_of_logs(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
