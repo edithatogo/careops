@@ -145,6 +145,76 @@ class DictionaryAndBindingTests(unittest.TestCase):
                          ['metric-not-explicit-in-consumer'])
 
 
+class ConsumerDriftTests(unittest.TestCase):
+    def test_verified_local_scorecard_requires_explicit_manifest_metric_keys(self):
+        _d, bindings=bundle()
+        record=M.audit_consumer_paths(bindings,
+              ['portfolio/fictional-scorecard.json'],
+              {'portfolio/fictional-scorecard.json': {'metricKeys':['incidentsRate']}})
+        self.assertEqual(record['errors'],[])
+        self.assertEqual(record['holds'],[])
+        self.assertFalse(record['source_admitted'])
+        self.assertFalse(record['native_qualified'])
+
+    def test_missing_consumer_path_blocks_consumer_admission(self):
+        _d, bindings=bundle()
+        record=M.audit_consumer_paths(bindings,[],{})
+        self.assertIn('missing-consumer-path:fictional-incidents-scorecard',record['holds'])
+        self.assertFalse(record['native_qualified'])
+
+    def test_present_manifest_path_without_readback_is_a_hold(self):
+        _d, bindings=bundle()
+        record=M.audit_consumer_paths(bindings,['portfolio/fictional-scorecard.json'],{})
+        self.assertIn('missing-consumer-manifest:fictional-incidents-scorecard',record['holds'])
+
+    def test_substring_in_unrelated_manifest_field_does_not_count(self):
+        _d, bindings=bundle()
+        record=M.audit_consumer_paths(bindings,['portfolio/fictional-scorecard.json'],
+              {'portfolio/fictional-scorecard.json': {'description':'incidentsRate'}})
+        self.assertIn('unqualified-consumer-metric-reference:fictional-incidents-scorecard',record['errors'])
+
+    def test_malformed_manifest_rejected_without_crash(self):
+        _d, bindings=bundle()
+        for malformed in ([],None,1,'hello'):
+            with self.subTest(malformed=malformed):
+                record=M.audit_consumer_paths(bindings,['portfolio/fictional-scorecard.json'],
+                    {'portfolio/fictional-scorecard.json': malformed})
+                self.assertIn('unqualified-consumer-metric-reference:fictional-incidents-scorecard',record['errors'])
+
+    def test_invalid_or_duplicate_available_paths_fail_closed(self):
+        _d, bindings=bundle()
+        for paths in (None,'portfolio/fictional-scorecard.json',
+                      ['portfolio/fictional-scorecard.json']*2,
+                      ['../secrets'],[123]):
+            with self.subTest(paths=paths):
+                record=M.audit_consumer_paths(bindings,paths,{})
+                self.assertIn('invalid-available-paths',record['errors'])
+
+    def test_malformed_consumer_kind_returns_error_not_exception(self):
+        _d, bindings=bundle()
+        for bad in (None, [], {}, 1, True):
+            with self.subTest(bad=bad):
+                b=copy.deepcopy(bindings)
+                b['bindings'][0]['consumerKind']=bad
+                report=M.audit_consumer_paths(b,['portfolio/fictional-scorecard.json'],{})
+                self.assertIn('invalid-consumer-kind:fictional-incidents-scorecard',report['errors'])
+
+    def test_non_manifest_consumer_only_requires_existence_not_fabricated_schema(self):
+        _d, bindings=bundle()
+        bindings['bindings'][0]['consumerKind']='contract'
+        record=M.audit_consumer_paths(bindings,['portfolio/fictional-scorecard.json'],{})
+        self.assertEqual(record['errors'],[])
+        self.assertEqual(record['holds'],[])
+
+    def test_owner_admission_not_inferred_from_paths_and_keys(self):
+        _d, bindings=bundle()
+        record=M.audit_consumer_paths(bindings,['portfolio/fictional-scorecard.json'],
+              {'portfolio/fictional-scorecard.json': {'metricKeys':['incidentsRate']}})
+        self.assertFalse(record['source_admitted'])
+        self.assertFalse(record['native_qualified'])
+        self.assertFalse(record['operationally_accepted'])
+
+
 class RateCases(unittest.TestCase):
     def test_rate_uses_same_period_scope_and_scale(self) -> None:
         self.assertEqual(M.rate_per_1000(2, 200, '2026-10', '2026-10', 'test:site1',

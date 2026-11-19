@@ -139,6 +139,68 @@ def audit_consumer_manifest(binding: Any, manifest: Any) -> list[str]:
     return []
 
 
+def audit_consumer_paths(bindings: Any, available_paths: Any,
+                         manifests: Any) -> dict[str, Any]:
+    """Pure consumer drift preflight, never a rights or publication decision.
+
+    `available_paths` must be a separately verified exact-tree path inventory;
+    declaring a path here cannot admit its source. Record-level consumers need
+    explicit metricKeys in the supplied parsed manifest, not text substrings.
+    """
+    errors: set[str] = set()
+    holds: set[str] = set()
+    if (not isinstance(available_paths, list) or
+        any(not _path(p) for p in available_paths) or
+        len({p.casefold() for p in available_paths}) != len(available_paths)):
+        errors.add('invalid-available-paths')
+        available: set[str] = set()
+    else:
+        available = set(available_paths)
+    if not isinstance(manifests, dict) or any(not _path(p) for p in manifests):
+        errors.add('invalid-consumer-manifests')
+        parsed: dict[str, Any] = {}
+    else:
+        parsed = manifests
+    if not isinstance(bindings, dict) or not isinstance(bindings.get('bindings'), list):
+        errors.add('invalid-consumer-bindings')
+        items = []
+    else:
+        items = bindings['bindings']
+    for b in items:
+        if not isinstance(b, dict):
+            errors.add('invalid-consumer-binding')
+            continue
+        identity = b.get('bindingId')
+        if not isinstance(identity, str) or not identity or identity.strip() != identity:
+            errors.add('invalid-consumer-binding-id')
+            continue
+        ref = b.get('consumerRef')
+        if not _ref(ref):
+            errors.add('invalid-consumer-ref:' + identity)
+            continue
+        if ref['kind'] == 'none':
+            holds.add('unbound-consumer:' + identity)
+            continue
+        path = ref['reference']
+        if path not in available:
+            holds.add('missing-consumer-path:' + identity)
+            continue
+        kind = b.get('consumerKind')
+        if not isinstance(kind, str) or kind not in CONSUMER_KINDS:
+            errors.add('invalid-consumer-kind:' + identity)
+            continue
+        if kind in {'scorecard', 'paginated-report'}:
+            if path not in parsed:
+                holds.add('missing-consumer-manifest:' + identity)
+            elif audit_consumer_manifest(b, parsed[path]):
+                errors.add('unqualified-consumer-metric-reference:' + identity)
+    return {
+        'errors': sorted(errors), 'holds': sorted(holds),
+        'source_admitted': False, 'native_qualified': False,
+        'operationally_accepted': False,
+    }
+
+
 def _number(value: Any, field: str) -> Decimal:
     if isinstance(value, bool) or not isinstance(value, (int, str, Decimal)):
         raise MetricHold("invalid-" + field)
