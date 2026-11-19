@@ -1,3 +1,9 @@
+## Historical networks, affiliation assurance and recall — 19 November 2026
+- [~] [20 Complete historical network and rolling windows](tracks/chhhs_public_bibliometrics_20261112/20_full_history_network/index.md) — actual 2,280-node/2,196-edge explorer; no full cohort acceptance.
+- [~] [21 Evidence-backed facility affiliation exclusions](tracks/chhhs_public_bibliometrics_20261112/21_affiliation_source_review/index.md) — two proved Adelaide false positives, no blanket exclusion.
+- [~] [22 Lower-cost review batching and historical search hedges](tracks/chhhs_public_bibliometrics_20261112/22_parallel_review_hedges/index.md) — batch schema/plan, no agent execution claimed.
+- [~] [23 All-source historical discovery](tracks/chhhs_public_bibliometrics_20261112/23_historical_external_discovery/index.md) — pending stronger PubMed/Crossref/Europe PMC reconciliation.
+
 ## Robustness extensions — 13 November 2026
 
 - [~] [18 Diversity uncertainty and classification coverage](tracks/chhhs_public_bibliometrics_20261112/18_diversity_uncertainty/index.md) — tested paper/year-block resampling, independent taxonomy validation pending.

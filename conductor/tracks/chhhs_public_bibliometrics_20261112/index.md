@@ -98,3 +98,12 @@ Tracks are not archived until all Must requirements, independent reviews and exa
 - [16 — Fractional portfolio thematic diversity](16_portfolio_diversity/index.md): pure source-only computation locally tested, CI and independent review pending.
 - [17 — Research symposium frontier presentation](17_frontier_symposium_deck/index.md): 30-slide PPTX/PDF produced, independent release acceptance pending.
 - Existing [09–15 tracks](../../tracks.md) retain field impact, science mapping, multilayer networks, forecast validation, population need, translation and methodological evaluation. Do not duplicate or prematurely archive them.
+
+## 19 November 2026: full historic network views and review assurance
+
+- [20_full_history_network](./20_full_history_network/index.md) — source work implemented where evidenced; independent archival gates remain open.
+- [21_affiliation_source_review](./21_affiliation_source_review/index.md) — source work implemented where evidenced; independent archival gates remain open.
+- [22_parallel_review_hedges](./22_parallel_review_hedges/index.md) — source work implemented where evidenced; independent archival gates remain open.
+- [23_historical_external_discovery](./23_historical_external_discovery/index.md) — source work implemented where evidenced; independent archival gates remain open.
+
+Source explorer: [offline full historical graph](../../../docs/rims/chhhs-historical-citation-network-20261119.html). This source is provisional and is not an accepted HHS research census.

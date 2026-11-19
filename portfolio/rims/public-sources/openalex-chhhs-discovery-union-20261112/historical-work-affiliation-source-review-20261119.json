@@ -1,0 +1,33 @@
+{
+  "schema": "careops.chhhs-source-affiliation-ledger/1",
+  "source": "quality-exceptions.json and supplementary facility affiliation-review.json (snapshots 2026-11-12/13)",
+  "review_authority": "source-only finding; not independent institutional acceptance",
+  "known_work_level_nonlocal": [
+    {
+      "id": "https://openalex.org/W2974936719",
+      "reason": "Mareeba Babies Hospital, Adelaide South Australia",
+      "status": "excluded_source_evidence"
+    },
+    {
+      "id": "https://openalex.org/W2976887700",
+      "reason": "Mareeba Babies Hospital, Adelaide South Australia",
+      "status": "excluded_source_evidence"
+    }
+  ],
+  "separate_unqualified_facility_assertions": [
+    "W2322626884",
+    "W2338207467",
+    "W4324101893",
+    "W4360843917",
+    "W4402693302",
+    "W4403203148",
+    "W4413240423"
+  ],
+  "supplementary_source_review": {
+    "checked": 22,
+    "source_supported_candidates": 10,
+    "different_entity_assertions": 7,
+    "unresolved_fuzzy_matches": 5
+  },
+  "policy": "Do not infer a whole-work negative from an incorrect search-term alias; as-published other authorships may provide valid affiliation."
+}
