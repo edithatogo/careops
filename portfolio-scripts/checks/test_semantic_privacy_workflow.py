@@ -1,6 +1,9 @@
 # Copyright 2026 CareOps contributors. SPDX-License-Identifier: Apache-2.0
 """Prevent the required privacy context from omitting offline semantic checks."""
 import copy
+import os
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -58,6 +61,63 @@ class SemanticWorkflowTests(unittest.TestCase):
         value['jobs']['privacy']['steps'][0]['with']['persist-credentials'] = True
         with self.assertRaises(ValueError):
             verify(value)
+
+    def test_pr_scan_uses_source_tip_only_for_the_verified_merge_tree(self):
+        step = next(
+            step for step in self.workflow['jobs']['privacy']['steps']
+            if 'pre_push.py --ci-base' in step.get('run', '')
+        )
+        self.assertEqual(step['env']['PR_HEAD_REVISION'], '${{ github.event.pull_request.head.sha }}')
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+
+            def git(*args):
+                return subprocess.run(
+                    ['git', '-C', str(repo), *args], check=True, capture_output=True, text=True,
+                ).stdout.strip()
+
+            git('init', '--quiet', '--initial-branch=main')
+            git('config', 'user.name', 'Fictional CI')
+            git('config', 'user.email', 'ci@example.invalid')
+            git('commit', '--allow-empty', '-m', 'base fixture')
+            base = git('rev-parse', 'HEAD')
+            git('switch', '-c', 'candidate')
+            (repo / 'example.txt').write_text('fictional source\n')
+            git('add', 'example.txt')
+            git('commit', '-m', 'candidate fixture')
+            candidate = git('rev-parse', 'HEAD')
+            git('switch', 'main')
+            git('merge', '--no-ff', 'candidate', '-m', 'matching merge fixture')
+
+            recorder = repo / '.venv-careops-privacy/bin/python'
+            recorder.parent.mkdir(parents=True)
+            recorder.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
+            recorder.chmod(0o700)
+
+            def scan(event='pull_request', head=candidate):
+                env = {**os.environ, 'GITHUB_EVENT_NAME': event, 'BASE_REVISION': base, 'PR_HEAD_REVISION': head}
+                return subprocess.run(
+                    ['bash', '--noprofile', '--norc', '-eo', 'pipefail', '-c', step['run']],
+                    env=env, cwd=repo, capture_output=True, text=True,
+                )
+
+            accepted = scan()
+            self.assertEqual(accepted.returncode, 0, accepted.stderr)
+            self.assertEqual(accepted.stdout.splitlines()[-4:], ['--ci-base', base, '--ci-tip', candidate])
+            self.assertNotEqual(scan(head=base).returncode, 0)
+            git('switch', '-c', 'different-tree', base)
+            git('merge', '--no-ff', '--no-commit', 'candidate')
+            (repo / 'example.txt').write_text('different fictional source\n')
+            git('add', 'example.txt')
+            git('commit', '-m', 'different merge fixture')
+            rejected = scan()
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertEqual(rejected.stdout, '')
+
+            git('switch', 'candidate')
+            pushed = scan(event='push', head='')
+            self.assertEqual(pushed.returncode, 0, pushed.stderr)
+            self.assertEqual(pushed.stdout.splitlines()[-4:], ['--ci-base', base, '--ci-tip', candidate])
 
 
 if __name__ == '__main__':

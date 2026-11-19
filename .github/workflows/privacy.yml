@@ -61,6 +61,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_REVISION: ${{ github.event.inputs.base_commit || github.event.pull_request.base.sha || github.event.before }}
+          PR_HEAD_REVISION: ${{ github.event.pull_request.head.sha }}
         run: |
           if [[ "$BASE_REVISION" =~ ^[a-f0-9]{40}$ ]] && [[ "$BASE_REVISION" != 0000000000000000000000000000000000000000 ]]; then
             base=$(git merge-base HEAD "$BASE_REVISION")
@@ -69,6 +70,13 @@ jobs:
             exit 1
           fi
           TIP_REVISION="$(git rev-parse HEAD)"
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            [[ "$PR_HEAD_REVISION" =~ ^[a-f0-9]{40}$ ]]
+            test "$(git show -s --format=%P "$TIP_REVISION")" = "$BASE_REVISION $PR_HEAD_REVISION"
+            test "$(git rev-parse "$TIP_REVISION^{tree}")" = "$(git rev-parse "$PR_HEAD_REVISION^{tree}")"
+            # The reviewed source range contains the actual PR commits.
+            TIP_REVISION="$PR_HEAD_REVISION"
+          fi
           git merge-base --is-ancestor "$base" "$TIP_REVISION"
           .venv-careops-privacy/bin/python -I .careops-security/pre_push.py --ci-base "$base" --ci-tip "$TIP_REVISION"
       - name: Test redacted Gitleaks diagnostics
