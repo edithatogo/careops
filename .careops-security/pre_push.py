@@ -328,12 +328,18 @@ def load_rejections(policy: dict) -> set[tuple[str, str]]:
 
 def scanner(root: Path, items: list[dict], policy: dict, command=run) -> None:
     rejected = load_rejections(policy)
-    if any((item["identity"], item["blob_sha256"]) in rejected for item in items):
+    batch_bindings = {(item["identity"], item["blob_sha256"]) for item in items}
+    if batch_bindings & rejected:
         raise Refusal("known_private_source_blob")
     python = root / ".venv-careops-presidio/bin/python"
     if not python.is_file() or python.parent.parent.is_symlink():
         raise Refusal("presidio_runtime_missing")
     reviews = load_reviews(policy)
+    # Validate every partition before limiting the worker payload to this batch.
+    reviews["findings"] = [
+        review for review in reviews["findings"]
+        if (review["identity"], review["blob_sha256"]) in batch_bindings
+    ]
     payload = json.dumps(
         {
             "policy": policy,

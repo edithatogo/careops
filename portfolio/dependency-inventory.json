@@ -81,7 +81,7 @@
         },
         {
           "path": ".github/workflows/delivery-policy.yml",
-          "sha256": "6dca4762ee0cc8d42387dfa38d08c8ac9fa768b3bcb5a471c4f075c7c3d21332",
+          "sha256": "b963b2555eca5a03c132547d468043dee79ba29c5f14cf44da95c32c7d232e1a",
           "kind": "workflow"
         },
         {
@@ -141,7 +141,7 @@
         },
         {
           "path": ".github/workflows/privacy.yml",
-          "sha256": "eea835825839310a865a897283e36d0e9e5d58e062a53bcac915ee9df88464da",
+          "sha256": "e08e192ebd235b00df8bb377dad12cea0857546a244d710c3592d6cd89fa4b96",
           "kind": "workflow"
         },
         {
@@ -156,7 +156,7 @@
         },
         {
           "path": ".github/workflows/public-source.yml",
-          "sha256": "3b0d91f6cc9e83c8e66cdacf86dbde96ce6945b878e1e35f584b9cbc6f6cf581",
+          "sha256": "6143cd78fc45fb5da266f2637bce96cf4f5145c0bbee1f3ef3615b3be33d392a",
           "kind": "workflow"
         },
         {
@@ -166,17 +166,17 @@
         },
         {
           "path": ".github/workflows/reusable-source-security.yml",
-          "sha256": "4c4eec4250cab91fbcdaa0e10f78077a15c99ee68271084e694088fe595b9866",
+          "sha256": "8e6bf03b1eb5673e2ff59bd427ae3de2055cb12c5bf3025ba322d11326ca2bcf",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/rims-platform-contracts.yml",
-          "sha256": "580c5228cb4a51de545e9fa0d0a1e138b8574f468aced258619b824bf6af11d0",
+          "sha256": "4357f53997d681c52df3fe9ac1ca12e1496b53476722eb4b3b04cf3cbc57178e",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/security.yml",
-          "sha256": "0c4126ad6748e3a9ea843f7f56116117c7ee3e99b8591eaa290009068ab8a95d",
+          "sha256": "c0e78c516e0b91eab1d06f9b5e4e6ffa779d6c9ded9e8dc008d4748fac217afd",
           "kind": "workflow"
         },
         {
@@ -591,22 +591,22 @@
         },
         {
           "path": "modules/careops-rims/requirements-dev.in",
-          "sha256": "c62ab90da866ffbcaef149b0779ff44925f88a8cc003fe25fdc625fc4cfa138c",
+          "sha256": "f98c562b37da76feb15b839a42997b0ab5a57ec011ace5b29ebf890ea56fd174",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-rims/requirements-dev.txt",
-          "sha256": "62d430dbdb529f7753ae0ceb34755edba448c75375ca1a9dfa6c2a7d1b9f7a4d",
+          "sha256": "379ea87ce0a8073e2148d90c84018ad7b62446f3e843a417f04201aac4383b0f",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-rims/requirements-runtime.lock",
-          "sha256": "4c6990f0472bd8e160c831bbfac5d03385e1a6468851a73cedef54b7af5cd4ca",
+          "sha256": "8bc674e6a45407b5c34035700bf642ab8ac26917151f41ce3188cddd89292fac",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-rims/requirements-runtime.txt",
-          "sha256": "7f95b0f19cb3073287c46c2d54cd95cfcf5cbf03b4a9233ef573bd0f386d039d",
+          "sha256": "9449569b427add3fc56779ff1b792c767365718103cc4923e69136b421ebd0a5",
           "kind": "dependency-declaration"
         },
         {
@@ -636,7 +636,7 @@
         },
         {
           "path": "requirements-ci.lock",
-          "sha256": "7e6e6a0edac6f848e78e1ceee6e2d6d1f338371cf940b25e336f129191e4f0ca",
+          "sha256": "cc4d241fb1dd3e0c1d74a3a5f23721065c69f0c0741b90f36d4d01f07f3fe6d9",
           "kind": "dependency-declaration"
         },
         {
@@ -8511,15 +8511,9 @@
           "ecosystem": "runtime"
         },
         {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "boolean-py",
-          "version": "==5.0",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "cachecontrol",
-          "version": "==0.14.4",
+          "path": "modules/careops-rims/requirements-dev.in",
+          "package": "defusedxml",
+          "version": "==0.8.0rc2",
           "ecosystem": "pypi"
         },
         {
@@ -8530,26 +8524,14 @@
         },
         {
           "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "charset-normalizer",
-          "version": "==3.5.2",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
           "package": "colorama",
           "version": "non-version-reference; inspect privately",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "cyclonedx-python-lib",
-          "version": "==11.12.0",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
           "package": "defusedxml",
-          "version": "==0.7.1",
+          "version": "==0.8.0rc2",
           "ecosystem": "pypi"
         },
         {
@@ -8560,26 +8542,8 @@
         },
         {
           "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "filelock",
-          "version": "==4.2.6",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "idna",
-          "version": "==3.20",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
           "package": "iniconfig",
           "version": "==2.3.1",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "license-expression",
-          "version": "==30.4.4",
           "ecosystem": "pypi"
         },
         {
@@ -8590,32 +8554,8 @@
         },
         {
           "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "markdown-it-py",
-          "version": "==4.2.0",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "mdurl",
-          "version": "==0.1.2",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "msgpack",
-          "version": "==1.2.4",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
           "package": "openpyxl",
           "version": "==3.1.5",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "packageurl-python",
-          "version": "==0.17.6",
           "ecosystem": "pypi"
         },
         {
@@ -8627,31 +8567,7 @@
         {
           "path": "modules/careops-rims/requirements-dev.txt",
           "package": "pip",
-          "version": "==26.2.2",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "pip-api",
-          "version": "==0.0.35",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "pip-audit",
-          "version": "==2.10.1",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "pip-requirements-parser",
-          "version": "==32.0.1",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "platformdirs",
-          "version": "==4.13.5",
+          "version": "==26.3",
           "ecosystem": "pypi"
         },
         {
@@ -8662,26 +8578,14 @@
         },
         {
           "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "py-serializable",
-          "version": "==2.1.0",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
           "package": "pygments",
           "version": "==2.21.0",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "pyparsing",
-          "version": "==3.3.3",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
           "package": "pytest",
-          "version": "==9.1.1",
+          "version": "==9.2.0",
           "ecosystem": "pypi"
         },
         {
@@ -8698,38 +8602,8 @@
         },
         {
           "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "requests",
-          "version": "==2.34.2",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "rich",
-          "version": "==15.0.0",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
           "package": "ruff",
-          "version": "==0.17.3",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "sortedcontainers",
-          "version": "==2.4.0",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "tomli",
-          "version": "==2.5.0",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "tomli-w",
-          "version": "==1.2.0",
+          "version": "==0.17.5",
           "ecosystem": "pypi"
         },
         {
@@ -8740,20 +8614,14 @@
         },
         {
           "path": "modules/careops-rims/requirements-dev.txt",
-          "package": "urllib3",
-          "version": "==2.8.0",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-rims/requirements-dev.txt",
           "package": "uv",
-          "version": "==0.13.5",
+          "version": "==0.13.9",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/careops-rims/requirements-dev.txt",
           "package": "zizmor",
-          "version": "==1.32.0rc1",
+          "version": "==1.32.0",
           "ecosystem": "pypi"
         },
         {
@@ -8770,8 +8638,26 @@
         },
         {
           "path": "modules/careops-rims/requirements-runtime.lock",
+          "package": "lxml",
+          "version": "==7.0.0b1",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "modules/careops-rims/requirements-runtime.lock",
           "package": "openpyxl",
           "version": "==3.1.5",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "modules/careops-rims/requirements-runtime.lock",
+          "package": "python-docx",
+          "version": "==1.2.0",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "modules/careops-rims/requirements-runtime.lock",
+          "package": "typing-extensions",
+          "version": "==4.16.0",
           "ecosystem": "pypi"
         },
         {
@@ -8784,6 +8670,12 @@
           "path": "modules/careops-rims/requirements-runtime.txt",
           "package": "defusedxml",
           "version": "==0.8.0rc2",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "modules/careops-rims/requirements-runtime.txt",
+          "package": "python-docx",
+          "version": "==1.2.0",
           "ecosystem": "pypi"
         },
         {
@@ -10381,7 +10273,7 @@
         {
           "path": ".github/workflows/security.yml",
           "action": "edithatogo/careops/.github/workflows/reusable-source-security.yml",
-          "revision": "5cf006bce6c37c0c15db5d35055e302701a500ad",
+          "revision": "acee469d12e7d90309d81aefb0f0d36ca15c7abc",
           "immutable": true
         },
         {

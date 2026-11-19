@@ -163,6 +163,15 @@
       "profile": "modules/careops-registration-assurance/.careops/module.json",
       "nativeQualification": "not-established-by-catalog",
       "path": "modules/careops-registration-assurance"
+    },
+    {
+      "module": "careops-improvement",
+      "repository": "https://github.com/edithatogo/careops",
+      "sourceKind": "integrated-source",
+      "purpose": "Improvement initiatives, federation, and portfolio reporting. The shared register and stopped flows retain their native qualification requirements.",
+      "profile": ".careops/module.json",
+      "nativeQualification": "not-established-by-catalog",
+      "path": "modules/careops-improvement"
     }
   ]
 }

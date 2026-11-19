@@ -100,6 +100,45 @@ class DestinationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, self.assertRaises(gate.Refusal):
             gate.scanner(Path(d), [], POLICY)
 
+    def test_scanner_sends_only_reviews_for_exact_batch_bindings(self):
+        item = {"identity": "a" * 64, "blob_sha256": "b" * 64, "text": "Fictional scanner input"}
+        matching = {
+            "identity": item["identity"],
+            "blob_sha256": item["blob_sha256"],
+            "entity_index": 0,
+            "start": 0,
+            "end": 9,
+            "value_sha256": "c" * 64,
+            "reason": "synthetic test fixture",
+            "reviewer": "offline test",
+        }
+        controls = {
+            "schemaVersion": 1,
+            "findings": [
+                matching,
+                dict(matching, identity="d" * 64),
+                dict(matching, blob_sha256="e" * 64),
+            ],
+        }
+
+        def command(args, *, data, timeout):
+            payload = json.loads(data)
+            self.assertEqual([item], payload["items"])
+            self.assertEqual([matching], payload["reviews"]["findings"])
+            return json.dumps({"protocol": 1, "checked": 1, "findings": []}).encode()
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            python = root / ".venv-careops-presidio/bin/python"
+            python.parent.mkdir(parents=True)
+            python.touch()
+            with (
+                patch.object(gate, "load_rejections", return_value=set()),
+                patch.object(gate, "load_reviews", return_value=controls) as load,
+            ):
+                gate.scanner(root, [item], POLICY, command)
+            load.assert_called_once_with(POLICY)
+
     def test_failed_commands_never_echo_output(self):
         result = subprocess.CompletedProcess([], 1, b"private-output", b"private-error")
         with (
