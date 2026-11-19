@@ -30,3 +30,8 @@ The existing pinned Gemini Conductor remains authoritative. Implement/review cri
 The delivered installer adds this programme to the existing Conductor index and registry and updates the explicit public-source inventory. Dry-run is default. It refuses dirty worktrees, main/master, changed HEAD, mismatched runtime, differing existing source files or symlink paths. It never commits, pushes or merges.
 
 **19 November continuation:** source implementations expanded for recovery, concordance, alluvial/fan rendering, Dimensions Metrics, ANZCTR and aggregate crosswalks; six tiers remain unarchived pending external acceptance.
+
+
+## Current source integration, not acceptance
+
+The programme was applied on a new CareOps feature branch and is under **draft [PR #354](https://github.com/edithatogo/careops/pull/354)**. Full exact-runtime CI did not start; the existing source/clinical/security gates remain mandatory. An eight-test PubMed–OpenAlex archived-snapshot concordance auditor and pinned public-only summary are included. All six tiers remain unarchived, with their original acceptance prerequisites retained.

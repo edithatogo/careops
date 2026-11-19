@@ -16,3 +16,8 @@ Critical boundary: Local compatibility tests, authored review, source release an
 - Tested bounded behaviour: Archive gating separated from source checks: verified receipts alone cannot authenticate acceptance.
 - Source-only author review; not an independent scientific or engineering acceptance.
 - Blockers: CareOps runtime 3.15.1, live data rights/coverage, institutional attribution, independent review and protected CI. **Remain in progress; do not archive.**
+
+
+## GitHub integration gate (19 November 2026)
+
+Source branch and draft PR #354 now exist. All checked hosted jobs on the first source commit returned failure **without executing steps**, so they provide neither a test failure diagnosis nor a passing qualification receipt. Source-only checks passed locally (150 tests; Python 3.13.5), but exact Python 3.15.1 and independently authorised review are outstanding. See the hosted evidence file. **Track remains unarchived.**

@@ -11,7 +11,7 @@
   "source_implementation": "expanded_source_implementation_tested",
   "compatibility_runtime": "3.13.5",
   "required_parent_runtime": "3.15.1",
-  "upstream_applied": false,
+  "upstream_applied": true,
   "native_conductor_execution": false,
   "independent_review": false,
   "live_provider_qualification": false,
@@ -27,6 +27,9 @@
     "test_observatory_dimensions_metrics.py",
     "test_observatory_tier2.py"
   ],
-  "last_local_test_count": 142,
-  "local_review": "author_review_pending_external_acceptance"
+  "last_local_test_count": 150,
+  "local_review": "author_review_pending_external_acceptance",
+  "upstream_draft_pr": 354,
+  "first_source_commit": "c366aacc81a9147bfe35e49697e608f85c650e59",
+  "hosted_ci": "failed_before_steps_on_first_commit"
 }

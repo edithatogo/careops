@@ -1,0 +1,55 @@
+{
+  "schema": "careops.public-snapshot-concordance/1",
+  "computed_at": "2026-11-19",
+  "data_vintage": "2026-11-12/13",
+  "basis": "Direct read of two public-source CSV snapshots from the older bibliometrics feature branch; not a private register. Summary assembled separately from this implementation package.",
+  "source_refs": {
+    "pubmed_publications": {
+      "path": "portfolio/rims/public-sources/pubmed-chhhs-affiliations-20261112/publications.csv",
+      "git_blob_sha": "95a8b77f41c0cd0dd0a001936e425e3699a77de3"
+    },
+    "openalex_works": {
+      "path": "portfolio/rims/public-sources/openalex-chhhs-discovery-union-20261112/works.csv",
+      "git_blob_sha": "1ee09939dc4be6db8039a093e3f0baa3924f1a34"
+    }
+  },
+  "pubmed_source_records": 1270,
+  "openalex_candidate_records": 2280,
+  "openalex_with_pmid": 1821,
+  "openalex_without_pmid": 459,
+  "exact_pmid_overlap": 1213,
+  "pubmed_without_openalex_pmid_match": 57,
+  "openalex_with_unmatched_pmid": 608,
+  "both_doi_present": 1175,
+  "doi_exact_agreements": 1161,
+  "doi_conflicts_needing_review": 14,
+  "doi_unpaired": 38,
+  "year_comparable": 1213,
+  "year_disagreements": 187,
+  "pre_1935_candidate_records": 5,
+  "complete_year_cutoff": 2025,
+  "provisional_openalex_records": 150,
+  "periods": {
+    "2010–2017": {
+      "candidate": 444,
+      "pubmed_exact": 217
+    },
+    "2018–2025": {
+      "candidate": 974,
+      "pubmed_exact": 678
+    },
+    "2026 (provisional)": {
+      "candidate": 150,
+      "pubmed_exact": 106
+    }
+  },
+  "cohort_status": "discovery_candidates_unadjudicated",
+  "methodology_note": "PMID exact lexical overlap; DOI normalisation strips common URL/DOI prefixes and ignores case; publication year compared with PubMed pubdate. DOIs and years are source-specific assertions and disagreements may represent versions or date conventions.",
+  "limitations": [
+    "No independently confirmed institutional publication census",
+    "Known historical false-positive affiliations in OpenAlex discovery union",
+    "No adjudication of conflicting DOI strings or publication-year roles",
+    "Public snapshots are fixed 12/13 November 2026, not live updated data",
+    "No clinical, employment or research-performance conclusion implied"
+  ]
+}

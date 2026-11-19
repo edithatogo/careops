@@ -23,3 +23,8 @@ Python 3.15.1 qualification; upstream integration and PR conflicts; hosted sourc
 
 ## Deferred capabilities, not hidden failures
 Full provider bulk refresh and incremental resume; OpenAIRE/OpenCitations/Dimensions collectors; validated dynamic topic maps and multilayer explorer; institution geocodes; empirical health-need/translation inputs; causal evaluation. Their contracts and tier positions are retained; they are not labelled implemented where only a contract exists.
+
+
+## GitHub integration gate (19 November 2026)
+
+Source branch and draft PR #354 now exist. All checked hosted jobs on the first source commit returned failure **without executing steps**, so they provide neither a test failure diagnosis nor a passing qualification receipt. Source-only checks passed locally (150 tests; Python 3.13.5), but exact Python 3.15.1 and independently authorised review are outstanding. See the hosted evidence file. **Track remains unarchived.**

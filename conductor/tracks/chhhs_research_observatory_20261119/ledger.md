@@ -1,6 +1,6 @@
 # Implementation ledger — plan: conductor/tracks/chhhs_research_observatory_20261119/plan.md
 
-Ruling: preserve PR #319 and build an additive overlay — current connector has no write actions and the old PR conflicts with main; no upstream mutation is claimed.
+Ruling: preserve PR #319 and build an additive overlay — an isolated CareOps branch and draft PR #354 were subsequently created; PR #319 remains unmodified and conflicting.
 Ruling: execute compatibility diagnostics on available Python 3.13.5, retain 3.15.1 as a hard parent-qualification gate — active repository runtime is not changed.
 Ruling: implement bounded source-level capabilities for all six tiers; keep complete historical harvesting, source permissions and empirical health-need/translation evaluation open — a synthetic test is not a research result.
 Pre-flight: tiers 2–6 consume source assertions and cohort decisions from tier 1; translation and health-need scopes remain separate from publication identity; source/vintage metrics remain separate from organisational approval.
@@ -31,3 +31,11 @@ Archive disposition: no tier archived. Required parent runtime, upstream integra
 - Tier 5: versioned fractional crosswalk conserves aggregate measures; missing categories cannot silently count as zero.
 - Tier 6: split structural source-gate status from authenticated archive acceptance; independently validated decision remains required.
 - Verification: local 142/142 tests passed at Python 3.13.5. Full public-parent CI, Python 3.15.1, live source rights, cohort and publication claims remain unverified.
+
+
+## Hosted integration and final source-check evidence
+
+- Published 82 original Observatory source files and updated 3 CareOps root manifests/indexes in first feature commit `c366aacc81a9147bfe35e49697e608f85c650e59`; draft PR #354 is open.
+- Inspected all 13 triggered GitHub Actions workflows on that first commit: all returned `failure`, and sampled job records contained zero steps and `runner_id=0`; hosted verification **did not execute**. See `docs/research-observatory/HOSTED-QUALIFICATION-20261119.md`.
+- New public-only PubMed/OpenAlex exact-PMID audit covers duplicate/colliding sources and retains 14 historical mismatched DOI assertions and 187 publication-year differences without adjudication. Eight added synthetic tests failed at missing module, then passed; combined package now **150 tests passing on Python 3.13.5**. No independent clinical/scientific review.
+- Parent Python 3.15.1, final-SHA hosted CI and external/operational permissions remain outstanding. All tracks still in progress and not archive eligible.

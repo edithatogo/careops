@@ -25,3 +25,11 @@ Focused commands (from CareOps root with its qualified local Python):
 - [x] Verify focused tests: `test_observatory_tier6.py`.
 - [ ] Independent sign-off and exact-parent-runtime/hosted CI still block archival; structural evidence alone is not acceptance.
 - [ ] Archive only after every Must criterion, including independent approval, has a verifiable receipt.
+
+
+## OpenAlex / PubMed public-snapshot verification — 19 November 2026
+
+- [x] Implement exact-PMID overlap audit as an aggregate-only, public-source module (`research_observatory/public_snapshot_audit.py`).
+- [x] Add eight synthetic TDD checks for duplicate identifiers, non-overwrite, DOI conflicts, date ambiguity, provisional years and private-title exclusion.
+- [x] Record the November snapshot external-data overlap and the 14 conflicting DOI assertions (see pinned provenance).
+- [ ] Replay audited source files on the qualified host; obtain independent conflict resolution, source rights and publication-cohort acceptance.

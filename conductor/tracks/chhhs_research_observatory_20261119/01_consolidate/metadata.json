@@ -9,24 +9,29 @@
   "source_implementation": "expanded_source_implementation_tested",
   "compatibility_runtime": "3.13.5",
   "required_parent_runtime": "3.15.1",
-  "upstream_applied": false,
+  "upstream_applied": true,
   "native_conductor_execution": false,
   "independent_review": false,
   "live_provider_qualification": false,
   "archive_eligible": false,
   "operational_acceptance": false,
   "implementation_modules": [
-    "model.py",
     "adapters.py",
-    "transport.py",
     "harvest.py",
-    "reconcile.py"
+    "model.py",
+    "public_snapshot_audit.py",
+    "reconcile.py",
+    "transport.py"
   ],
   "focused_tests": [
     "test_observatory_harvest.py",
+    "test_observatory_public_snapshot_audit.py",
     "test_observatory_resume.py",
     "test_observatory_tier1.py"
   ],
-  "last_local_test_count": 142,
-  "local_review": "author_review_pending_external_acceptance"
+  "last_local_test_count": 150,
+  "local_review": "author_review_pending_external_acceptance",
+  "upstream_draft_pr": 354,
+  "first_source_commit": "c366aacc81a9147bfe35e49697e608f85c650e59",
+  "hosted_ci": "failed_before_steps_on_first_commit"
 }
