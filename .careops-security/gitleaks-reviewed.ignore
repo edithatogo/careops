@@ -36,3 +36,15 @@
 189fbd063b9a99c81bd300ae37f895099a136743:modules/careops-rims/tests/fixtures/webfirst-export-synthetic.json:generic-api-key:10
 # Exact blob SHA-256 33baff0119bc75a738a28e913fff39d5efbd9c1ef41f43b324bfb9c64c457673; Recomputed the matched truncated digest from the zero-padded two-block fixture identifier passed by the author-key test.
 189fbd063b9a99c81bd300ae37f895099a136743:modules/careops-rims/tests/test_author_registry.py:generic-api-key:13
+
+# Exact synthetic Process test findings; reviewer: codex-independent-review.
+# Exact blob SHA-256 ac2f6d2b30886f191d91dff1c4ca3094b446b9df05dcaa92b5fad29b7eeeea6a; Fixed synthetic test input for the HMAC fixture.
+6cf02b316262f3029aad9f05e112bd2cf40554ae:modules/careops-process/tests/test_email_observation.py:generic-api-key:17
+# Exact blob SHA-256 ac2f6d2b30886f191d91dff1c4ca3094b446b9df05dcaa92b5fad29b7eeeea6a; Timestamp argument in a fictional test call.
+6cf02b316262f3029aad9f05e112bd2cf40554ae:modules/careops-process/tests/test_email_observation.py:generic-api-key:70
+# Exact blob SHA-256 fd643227d7212708c19a9544702ac74f31408e7408ff56ae25449402fdefcb90; Fixed synthetic test input for the HMAC fixture.
+ca20fbb7c08b9f2c4d235b2ea959b8a2a8bd54a1:modules/careops-process/tests/test_email_observation.py:generic-api-key:17
+# Exact blob SHA-256 fd643227d7212708c19a9544702ac74f31408e7408ff56ae25449402fdefcb90; Timestamp argument in a fictional test call.
+ca20fbb7c08b9f2c4d235b2ea959b8a2a8bd54a1:modules/careops-process/tests/test_email_observation.py:generic-api-key:68
+# Exact blob SHA-256 fd643227d7212708c19a9544702ac74f31408e7408ff56ae25449402fdefcb90; Timestamp argument in a fictional test call.
+ca20fbb7c08b9f2c4d235b2ea959b8a2a8bd54a1:modules/careops-process/tests/test_email_observation.py:generic-api-key:119
