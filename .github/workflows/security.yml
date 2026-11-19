@@ -12,9 +12,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   security:
-    uses: edithatogo/careops/.github/workflows/reusable-source-security.yml@fd12958fb13e90f1f9bbe5b325bdd97cbd13b242
+    uses: edithatogo/careops/.github/workflows/reusable-source-security.yml@acee469d12e7d90309d81aefb0f0d36ca15c7abc
     with:
-      policy-revision: fd12958fb13e90f1f9bbe5b325bdd97cbd13b242
+      policy-revision: acee469d12e7d90309d81aefb0f0d36ca15c7abc
   fuzz:
     name: Configuration fuzzing and dependency audit
     runs-on: >-
