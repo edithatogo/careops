@@ -3,6 +3,13 @@
   "readDate": "2026-11-19",
   "captureMethod": "PAC Dataverse CLI",
   "templatesDeployable": false,
+  "deploymentCandidateProfile": {
+    "packageFormat": "Dataverse unmanaged solution",
+    "selection": "seven saved solution workflows",
+    "candidateState": "Draft",
+    "emailDelivery": "Off",
+    "definitionAndReferencePackReadback": "pass"
+  },
   "flows": [
     {
       "key": "dora-activity-registry-upsert",

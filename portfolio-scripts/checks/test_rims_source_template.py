@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 import unittest
+from uuid import UUID
 
 spec = importlib.util.spec_from_file_location("rims_source_template",
     Path(__file__).resolve().parents[1] / "rims_source_template.py")
@@ -93,3 +94,76 @@ class SourceTemplateTests(unittest.TestCase):
                 self.assertFalse(snapshot["deployable"])
                 self.assertEqual(snapshot["emailDelivery"], "Off")
                 self.assertEqual(snapshot["properties"]["state"], "Stopped")
+
+
+class SolutionCandidateTests(unittest.TestCase):
+    def setUp(self):
+        self.target, self.other = UUID(int=1), UUID(int=2)
+        self.validation = source._validation(Path(__file__).resolve().parents[2])
+        xml = self.validation.ET
+        self.members = {"[Content_Types].xml": b"<Types/>"}
+        solution = xml.Element("ImportExportXml")
+        manifest = xml.SubElement(solution, "SolutionManifest")
+        xml.SubElement(manifest, "UniqueName").text = source.SOLUTION_NAME
+        xml.SubElement(manifest, "Managed").text = "0"
+        roots = xml.SubElement(manifest, "RootComponents")
+        custom = xml.Element("ImportExportXml")
+        workflows = xml.SubElement(custom, "Workflows")
+        references = xml.SubElement(custom, "connectionreferences")
+        native = fixture()
+        for uid, logical in ((self.target, "fixture_required"), (self.other, "fixture_other")):
+            xml.SubElement(roots, "RootComponent", {"type": "29", "id": str(uid)})
+            path = f"Workflows/Fixture-{uid}.json"
+            node = xml.SubElement(workflows, "Workflow", {"WorkflowId": str(uid)})
+            xml.SubElement(node, "JsonFileName").text = "/" + path
+            xml.SubElement(node, "StateCode").text = "1"
+            xml.SubElement(node, "StatusCode").text = "2"
+            ref = xml.SubElement(references, "connectionreference", {"connectionreferencelogicalname": logical})
+            xml.SubElement(ref, "connectorid").text = "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            document = {"properties": {
+                "definition": native["definition"], "templateName": "Fixture",
+                "connectionReferences": {"fixture": {
+                    "api": {"name": "shared_sharepointonline"},
+                    "connection": {"connectionReferenceLogicalName": logical},
+                }},
+            }}
+            self.members[path] = json.dumps(document).encode()
+        self.members["solution.xml"] = xml.tostring(solution)
+        self.members["customizations.xml"] = xml.tostring(custom)
+        self.path = f"Workflows/Fixture-{self.target}.json"
+        self.expected = {self.target: source.project(json.loads(self.members[self.path])["properties"])}
+
+    def test_selects_workflow_and_reference_and_stages_draft(self):
+        selected = source.prepare_solution(self.members, self.expected, self.validation)
+        self.assertEqual(set(selected), source.PACKAGE_METADATA | {self.path})
+        self.assertEqual(selected[self.path], self.members[self.path])
+        custom = self.validation._safe_xml(selected["customizations.xml"])
+        workflow, = custom.findall("./Workflows/Workflow")
+        self.assertEqual((workflow.findtext("StateCode"), workflow.findtext("StatusCode")), ("0", "1"))
+        reference, = custom.findall("./connectionreferences/connectionreference")
+        self.assertEqual(reference.get("connectionreferencelogicalname"), "fixture_required")
+        source._verify_packed(selected, selected, self.validation)
+
+    def test_rejects_native_drift_and_unreviewed_nested_connector(self):
+        changed = copy.deepcopy(self.expected)
+        changed[self.target]["definition"]["actions"]["Read"]["inputs"] = "Different value"
+        with self.assertRaisesRegex(ValueError, "differ from the native export"):
+            source.prepare_solution(self.members, changed, self.validation)
+        document = json.loads(self.members[self.path])
+        document["properties"]["definition"]["actions"]["Scope"] = {
+            "type": "Scope", "actions": {"Transfer": {"type": "Http"}},
+        }
+        self.members[self.path] = json.dumps(document).encode()
+        with self.assertRaisesRegex(ValueError, "unreviewed external action"):
+            source.prepare_solution(self.members, {self.target: source.project(document["properties"])}, self.validation)
+
+    def test_readback_rejects_activated_workflow_or_changed_graph(self):
+        selected = source.prepare_solution(self.members, self.expected, self.validation)
+        armed = dict(selected)
+        armed["customizations.xml"] = armed["customizations.xml"].replace(b"<StateCode>0", b"<StateCode>1")
+        with self.assertRaisesRegex(ValueError, "draft state"):
+            source._verify_packed(selected, armed, self.validation)
+        different = dict(selected)
+        different[self.path] = different[self.path].replace(b"TENANT-EXAMPLE", b"CHANGED-EXAMPLE")
+        with self.assertRaisesRegex(ValueError, "changed a workflow definition"):
+            source._verify_packed(selected, different, self.validation)

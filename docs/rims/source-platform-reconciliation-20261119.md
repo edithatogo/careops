@@ -1,5 +1,46 @@
 # RIMS source and platform reconciliation — 19 November 2026
 
+## Queensland Health deployment candidates
+
+PAC exported the existing unmanaged solution and returned fresh saved definitions
+for the seven selected workflows. The export matched every complete definition
+and connection-reference object. The source projections and their private
+bindings reproduced those same graphs. The five Draft and two Activated native
+records were read without changing their state.
+
+The [solution candidate builder](../../portfolio-scripts/rims_source_template.py)
+uses those projections for the existing solution. It keeps the seven workflow
+identities and their required connection references. All seven workflow
+declarations in the candidate package are Draft, including the recurrence.
+PAC unpacked, packed and unpacked the candidate again. The final archive
+contained the same complete definitions and references for all seven.
+The packer allows the reviewed SharePoint and Power BI operations and checks
+the SharePoint HTTP paths. The deployment settings match the two active
+connection references read back from the tenant. The standalone templates
+still support their portable packaging route.
+
+Run the builder from the repository root with its pinned Python. Supply the
+native solution export, exact target map and separate private bindings. The
+candidate package and its deployment settings stay in ignored storage.
+
+```sh
+.venv-careops-ci/bin/python portfolio-scripts/rims_source_template.py \
+  --native-solution .local/rims/live-solution.zip \
+  --private-targets .local/rims/flow-source-targets.json \
+  --private-bindings .local/rims/flow-bindings \
+  --output-directory .local/rims/seven-candidates
+```
+
+## Full Research Outcomes model read
+
+Power BI returned the exact report and semantic model identities after renewal
+of the existing CLI sign-in. The Fabric definition request returned
+`ItemNotFound`, and the Power BI DAX metadata request returned
+`Unauthorized`. The XMLA endpoint confirmed that the account lacks permission
+to call `Discover`. The full service-generated tabular definition remains
+unverified. The retained scorecard and publication-model bindings have their
+own exact readback.
+
 ## CLI reconciliation of the Outcomes scorecard and solution flows
 
 The Research Outcomes model is the Power BI Goals model associated with the
@@ -21,11 +62,10 @@ unverified.
 The [solution flow manifest](../../portfolio/rims/flows/solution/manifest.json)
 pins source-only copies of seven saved Dataverse workflows. PAC returned five
 Draft and two Activated records. Restoring the private values reproduces
-every parsed workflow definition and connection reference. The corresponding
-authored release candidates are pinned in the manifest. Their trigger and
-action differences are retained for a future release review. The existing
-package builders continue to use the authored candidates. The source-only
-copies carry a Stopped state and email delivery Off.
+every parsed workflow definition and connection reference. The original
+standalone templates are also pinned in the manifest with their observed
+differences. The source-only copies carry a Stopped state and email delivery
+Off.
 
 ## Live follow-up after PR 350
 
@@ -58,8 +98,8 @@ preserved.
 
 The GrantConnect ready-register alternative has successful native runs. The
 legacy RSS bootstrap remains Stopped after its Forbidden feed read. Remaining
-release work covers the Research Outcomes report, live parity for the seven
-portable workflow candidates, and generator equivalence for the extra templates.
+release work covers access to the full Research Outcomes model definition and
+generator equivalence for the extra templates.
 
 ## PR 350 source edition
 
