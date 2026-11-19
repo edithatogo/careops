@@ -1,5 +1,41 @@
 # RIMS source and platform reconciliation — 19 November 2026
 
+## Live follow-up after PR 350
+
+The refreshed private grants worker binding round-trips with the original
+tracked template and the current Queensland Health definition and connection
+references. The previous binding remains available for historical verification.
+
+The latest PubMed archive passed its native register-membership check. Its
+1,288 publication identities and projected source fields match the previous
+admitted batch. A single on-demand transactional Power BI refresh completed the
+two tables used by the digest. Native key readback matched all 1,288 retained
+rows and all 1,355 canonical rows. The canonical review-field projection also
+matched exactly.
+
+The create-only SharePoint admission receipt passed native byte readback. The
+saved weekly digest reads that receipt and validates its generation, model,
+refresh, hashes, counts and freshness before querying the model. The flow
+remains Stopped with its delivery flag false. Its saved definition and existing
+connection references match the preview. All four underlying connections were
+read back as connected. A subsequent admitted batch requires
+its own verified receipt. Use the
+[receipt binding builder](../../modules/careops-rims/scripts/prepare_publication_digest_receipt.py)
+with the stopped digest preimage.
+
+SharePoint identifies the publication write target as ReviewStatus. Included,
+Needs Review and Excluded are retained reader dispositions. The field description
+says explicit exclusions stay stored and are filtered by publication readers and
+that Needs Review is informational. Existing review fields and dispositions were
+preserved.
+
+The GrantConnect ready-register alternative has successful native runs. The
+legacy RSS bootstrap remains Stopped after its Forbidden feed read. Remaining
+release work covers the Research Outcomes report, live parity for the seven
+portable workflow candidates, and generator equivalence for the extra templates.
+
+## PR 350 source edition
+
 The source edition now includes the additional GitHub implementation, the
 archived Power BI project and source projections for all ten additional visible
 flows. This is a read-only comparison with Queensland Health. Deployment,
