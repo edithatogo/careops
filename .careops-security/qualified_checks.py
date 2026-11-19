@@ -25,13 +25,17 @@ TOOLS = ROOT / '.local/security-tools'
 RULES_COMMIT = 'f1d2b562b414783763fd02a6ed2736eaed622efa'
 RULES_SHA = '9a5f1cd5c625418cc1c776120123e2d4371df9bb66e099426b17c3488e13619d'
 ASSETS = {
-    'Darwin': {
+    ('Darwin', 'arm64'): {
         'core': ('opengrep-core_osx_aarch64.tar.gz', 'cce019aba35ba0c79f74b22fc9e2f8562ca651d76d5a04d7dcc440f967e45930'),
         'osv': ('osv-scanner_darwin_arm64', 'd4926ef8da134332543be276dff157e4c170f99ad91fc48e89448a8816bdf70b'),
     },
-    'Linux': {
+    ('Linux', 'x86_64'): {
         'core': ('opengrep-core_linux_x86.tar.gz', '1a78593c369cd58a8545a1dfb2ce548139f028a1af4ea7d08bc5ce8385cde243'),
         'osv': ('osv-scanner_linux_amd64', '160c6253e2922e9e0a6a9771c5c4c40a4b3c6090b34a3cdd5e80c96cc2e4218b'),
+    },
+    ('Linux', 'aarch64'): {
+        'core': ('opengrep-core_linux_aarch64.tar.gz', 'ddf75d465d9f1571fa43b9b43291826d60c59789bb2409b45e0a98a23df8479a'),
+        'osv': ('osv-scanner_linux_arm64', '4061ef4c021ed3c47f203b818f337e351336cc5cd67c0274fc36bd1dfc728dd7'),
     },
 }
 
@@ -77,9 +81,9 @@ def fetch(url: str, digest: str, destination: Path) -> bytes:
 
 def native(kind: str) -> Path:
     system, machine = platform.system(), platform.machine()
-    if (system, machine) not in {('Darwin', 'arm64'), ('Linux', 'x86_64')}:
+    if (system, machine) not in ASSETS:
         raise ValueError('unqualified native tool platform')
-    name, digest = ASSETS[system][kind]
+    name, digest = ASSETS[system, machine][kind]
     project, version = ('opengrep/opengrep', 'v1.33.1') if kind == 'core' else ('google/osv-scanner', 'v2.7.0')
     data = fetch(f'https://github.com/{project}/releases/download/{version}/{name}', digest, TOOLS / name)
     target = TOOLS / ('qualified-core' if kind == 'core' else 'qualified-osv')

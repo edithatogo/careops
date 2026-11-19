@@ -6168,6 +6168,9 @@
       "sha256": "40a74d5809cfa8a9a4212b3790ede9bace8f929881c5d12bbc9ea8d0549f7189",
       "reason": "SHA1 with usedforsecurity=False emulates the Git blob object ID for synthetic review metadata. It supplies a fixture object identity rather than a credential or integrity algorithm.",
       "reviewer": "independent-source-security-review"
-    }
+    },
+    {"path":".careops-security/qualified_checks.py","rule":"bandit:B310","line":62,"sha256":"ee05a823cc01d4bc38f2769a9d29a0084b974e0f47f341d6e1d2c8910d4ff4a1","reason":"Only the fixed HTTPS GitHub asset hosts are accepted, credentials and query strings are refused, downloads are bounded, and the expected SHA256 is verified before execution.","reviewer":"codex source review"},
+    {"path":".careops-security/qualified_checks.py","rule":"python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit","line":44,"sha256":"ee05a823cc01d4bc38f2769a9d29a0084b974e0f47f341d6e1d2c8910d4ff4a1","reason":"The gate constructs argument vectors for Git and hash-qualified local scanners, uses no shell and imposes a timeout. The revised selector only adds hash-locked requirements files.","reviewer":"codex source review"},
+    {"path":".careops-security/qualified_checks.py","rule":"python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected","line":62,"sha256":"ee05a823cc01d4bc38f2769a9d29a0084b974e0f47f341d6e1d2c8910d4ff4a1","reason":"Only the fixed HTTPS GitHub asset hosts are accepted, credentials and query strings are refused, downloads are bounded, and the expected SHA256 is verified before execution.","reviewer":"codex source review"}
   ]
 }
