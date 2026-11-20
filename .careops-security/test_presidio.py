@@ -558,6 +558,7 @@ installer.main(enable_staged_reviews=True)
                 "presidio-reviewed-costing.json",
                 "presidio-reviewed-decisions.json",
                 "presidio-reviewed-rims.json",
+                "presidio-reviewed-observatory.json",
                 "presidio-rejected-source.json",
                 "redact_legacy.py",
                 "gitleaks_staged.py",
@@ -859,6 +860,16 @@ class ExactReviewSplitTests(unittest.TestCase):
                 (root / name).write_text(json.dumps(document))
             with patch.object(gate, "HERE", root):
                 self.assertEqual([], gate.load_reviews(POLICY)["findings"])
+                size = len(json.dumps(document).encode())
+                limits = {**POLICY, "maxBlobBytes": size, "maxTotalBytes": size * 4}
+                self.assertEqual([], gate.load_reviews(limits)["findings"])
+                with self.assertRaises(gate.Refusal):
+                    gate.load_reviews({**limits, "maxTotalBytes": size * 4 - 1})
+                extra = root / gate.OBSERVATORY_REVIEWS
+                extra.write_text(json.dumps(document) + "\n")
+                with self.assertRaises(gate.Refusal):
+                    gate.load_reviews(limits)
+                extra.write_text(json.dumps(document))
                 for name in gate.REVIEW_FILES:
                     missing = root / name
                     missing.unlink()

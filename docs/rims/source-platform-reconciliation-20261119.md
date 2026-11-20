@@ -46,9 +46,19 @@ own exact readback.
 The Research Outcomes model is the Power BI Goals model associated with the
 live scorecard. The Power BI CLI capture joined its report, model, workspace
 and scorecard by native identity. All four domain headings and 23 indicators
-matched the maintained T18 source. The three connected goals use the expected
-Publication measures. The other 20 keep their unavailable status. Owners,
-targets and status rules remain blank.
+matched the maintained T18 source. On 20 November the interactive report
+named CHHHS Research Dashboard, the four
+connected indicators and the T18 paginated report all referenced the same
+research publications semantic model. The scorecard uses a separate
+Power BI Goals model to store its goals and history. The connected indicators
+are publication outputs, open access rate, open access assessment coverage and
+study records. The other 19 indicators remain unavailable. Targets remain blank.
+
+To rebuild a private copy of the paginated report, pass the dashboard's
+Power BI Get Report JSON to `build_t18_paginated.py --source-report` with
+`--model-revision` (the source revision displayed in the report) and
+`--output`. Without either binding option, the builder produces the portable
+template. Rebuilding for an unchanged binding does not require a service import.
 
 The [Outcomes model contract](../../modules/careops-rims/contracts/t18-research-outcomes-model.json)
 records the source-safe result. The [CLI comparator](../../portfolio-scripts/rims_outcomes_scorecard.py)

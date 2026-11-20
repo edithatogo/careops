@@ -1,6 +1,6 @@
 {
   "version": "T18-scorecard-20261120.1",
-  "delivery_state": "Native four-domain scorecard and 23 indicator rows saved; four current values connected. The original three refresh histories remain qualified. Complete reader/keyboard acceptance remains separate.",
+  "delivery_state": "Four of the 23 indicators read current values from the same research model as the dashboard and paginated report. Power BI Goals stores scorecard history.",
   "native_controls": "Power BI Goals; leave unsupported style tokens to native controls",
   "groups": [
     {
@@ -301,13 +301,10 @@
       ]
     }
   ],
-  "audience": "Existing approved owner scope only; verify actual workspace audience before creation",
+  "audience": "Viewer assignments are managed separately in Power BI.",
   "qualification": [
-    "Accepted model/report revisions and 05/14/15 gates",
-    "Exact connected visual/value/month/filter parity",
-    "Documented authority for targets, owners, thresholds",
-    "No person-level or sensitive values; no new sharing or notifications",
-    "Native readback and inverse for newly owned scorecard and its generated report/model"
+    "When a connection changes, compare its saved source model, measure, filters and value.",
+    "Keep unavailable measures and unspecified targets blank. Connection changes do not grant access or send notifications."
   ],
   "capability_receipt": "private/ops/t18-delivery-20261103/scorecards-capability-read.json",
   "public_documentation": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-goals-create"

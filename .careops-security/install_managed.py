@@ -21,6 +21,7 @@ FILES = (
     "presidio-reviewed-costing.json",
     "presidio-reviewed-decisions.json",
     "presidio-reviewed-rims.json",
+    "presidio-reviewed-observatory.json",
     "presidio-rejected-source.json",
     "redact_legacy.py",
     "gitleaks-reviewed.ignore",
