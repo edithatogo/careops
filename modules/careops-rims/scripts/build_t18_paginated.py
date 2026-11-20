@@ -1,7 +1,7 @@
-"""Author a portable A4 RDL candidate using governed semantic measure identities.
+"""Build the T18 A4 report as a portable template or bind it to the dashboard's model.
 
-The connection placeholder is bound privately only after model acceptance. XML
-construction is local evidence; native RDL import and PDF rendering remain gates.
+For a bound copy, supply the dashboard's Power BI report JSON and the source
+model's revision. Keep that copy with the private deployment files.
 SPDX-License-Identifier: Apache-2.0
 """
 from __future__ import annotations
@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
+from uuid import UUID
 import xml.etree.ElementTree as ET
 
 NS = 'http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition'
@@ -110,14 +112,25 @@ def textbox(items, name, text, top, *, height='0.7cm', size='10pt', bold=False):
     return box
 
 
-def build(contract):
+def build(contract, *, source_report=None, model_revision=None):
+    if (source_report is None) != (model_revision is None):
+        raise ValueError('Supply the source report and model revision together')
+    model_id = '__ACCEPTED_MODEL_ID__'
+    revision_value = '__UNACCEPTED_MODEL_REVISION__'
+    if source_report is not None:
+        if source_report.get('reportType') != 'PowerBIReport':
+            raise ValueError('Use the interactive dashboard report as the source')
+        model_id = str(UUID(source_report['datasetId']))
+        if not re.fullmatch(r'[0-9a-fA-F]{64}', model_revision):
+            raise ValueError('Expected the SHA-256 revision of the source model')
+        revision_value = model_revision.lower()
     report = ET.Element('{' + NS + '}Report')
     node(report, 'Description', 'T18 A4 research outcomes: complete-month publication output and source-qualified snapshot evidence; unavailable domains retain evidence reasons.')
     sources = node(report, 'DataSources')
     source = node(sources, 'DataSource', Name='AcceptedRIMSModel')
     connection = node(source, 'ConnectionProperties')
     node(connection, 'DataProvider', 'PBIDATASET')
-    node(connection, 'ConnectString', 'Data Source=pbiazure://api.powerbi.com/;Identity Provider="https://login.microsoftonline.com/common, https://analysis.windows.net/powerbi/api, f0b72488-7082-488a-a7e8-eada97bd842d";Initial Catalog=sobe_wowvirtualserver-__ACCEPTED_MODEL_ID__;Integrated Security=ClaimsToken')
+    node(connection, 'ConnectString', f'Data Source=pbiazure://api.powerbi.com/;Identity Provider="https://login.microsoftonline.com/common, https://analysis.windows.net/powerbi/api, f0b72488-7082-488a-a7e8-eada97bd842d";Initial Catalog=sobe_wowvirtualserver-{model_id};Integrated Security=ClaimsToken')
     ET.SubElement(source, '{' + RD + '}SecurityType').text = 'None'
     datasets = node(report, 'DataSets')
     data = node(datasets, 'DataSet', Name='Indicators')
@@ -135,7 +148,7 @@ def build(contract):
     node(month, 'Prompt', 'Complete publication month (yyyy-MM); other domains retain their source snapshot period')
     revision = node(parameters, 'ReportParameter', Name='AcceptedModelRevision')
     node(revision, 'DataType', 'String')
-    node(node(node(revision, 'DefaultValue'), 'Values'), 'Value', '__UNACCEPTED_MODEL_REVISION__')
+    node(node(node(revision, 'DefaultValue'), 'Values'), 'Value', revision_value)
     node(revision, 'Hidden', 'true')
     node(report, 'Code', '''Public Function MonthLiteral(ByVal value As String) As String
     If Not System.Text.RegularExpressions.Regex.IsMatch(value, "\\A[0-9]{4}-(0[1-9]|1[0-2])\\z") Then
@@ -224,9 +237,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--contract', type=Path, default=Path('contracts/t18-outcome-indicators.json'))
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--source-report', type=Path, help='Private Power BI Get Report JSON for the dashboard')
+    p.add_argument('--model-revision', help='Source model revision (SHA-256)')
     a = p.parse_args()
+    try:
+        source = json.loads(a.source_report.read_bytes()) if a.source_report else None
+        report = build(json.loads(a.contract.read_bytes()), source_report=source, model_revision=a.model_revision)
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        p.error(str(exc))
     with a.output.open('xb') as f:
-        f.write(build(json.loads(a.contract.read_text())))
+        f.write(report)
 
 
 if __name__ == '__main__':

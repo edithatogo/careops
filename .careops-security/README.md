@@ -87,16 +87,19 @@ Windows checkout preserves the exact qualified helper bytes and checksums.
 
 The profile-path guard also checks Windows drive paths, including spaced names, bare roots and JSON-escaped forms. Use portable/private-home placeholders in reusable documentation. Fictional regression cases verify both rejection and ordinary system-path acceptance.
 
-The offline Presidio gate reads four fixed exact-review files:
+The offline Presidio gate reads fixed exact-review files:
 `presidio-reviewed-findings.json`, `presidio-reviewed-costing.json` and
-`presidio-reviewed-decisions.json`, plus `presidio-reviewed-rims.json`. These partitions keep each control below the
+`presidio-reviewed-decisions.json`, `presidio-reviewed-rims.json` and
+`presidio-reviewed-observatory.json`. The observatory file has one additional
+file's storage for exact receipts. The original files retain their combined
+storage limit. These partitions keep each control below the
 unchanged file-size limit; their names grant no module-wide exemption. Every
 approval retains its policy, source identity, content hash, entity, span and value
 hash. Missing or malformed controls fail closed. Free-text review explanations
 remain scanned; source context and any private evidence must be reviewed before
 adding an exact approval.
 
-Within those four fully validated controls, a long PERSON span may join fixed
+Within those fully validated controls, a long PERSON span may join fixed
 digest keys, their opaque 64-character digests and typed offsets across commas
 and whitespace.
 That typed metadata is handled structurally. It cannot cross into a review

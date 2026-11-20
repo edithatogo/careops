@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:careops:research-observatory:research-relationship:1.0.0",
+  "title": "research-relationship",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "edge_id",
+    "source_id",
+    "target_id",
+    "source_kind",
+    "target_kind",
+    "relation",
+    "provider",
+    "observed_at",
+    "evidence_url",
+    "evidence_level",
+    "causal_effect_claim"
+  ],
+  "properties": {
+    "edge_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_kind": {
+      "enum": [
+        "work",
+        "trial",
+        "grant",
+        "person",
+        "organisation",
+        "patent",
+        "policy"
+      ]
+    },
+    "target_kind": {
+      "enum": [
+        "work",
+        "trial",
+        "grant",
+        "person",
+        "organisation",
+        "patent",
+        "policy"
+      ]
+    },
+    "relation": {
+      "enum": [
+        "cites",
+        "funds",
+        "reports",
+        "authored",
+        "affiliated_with",
+        "cited_in_policy",
+        "cited_in_patent",
+        "supplements"
+      ]
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "evidence_level": {
+      "enum": [
+        "source_assertion",
+        "reviewed_link"
+      ]
+    },
+    "causal_effect_claim": {
+      "const": false
+    }
+  }
+}

@@ -33,6 +33,16 @@ class PaginatedTests(unittest.TestCase):
         self.assertIn('"UnknownCount", [K02 Unknown OA publications]', dax)
         self.assertIn('Whole retained publication register; all publication dates', dax)
 
+    def test_bound_report_changes_only_the_model_and_revision(self):
+        report = {'reportType': 'PowerBIReport', 'datasetId': '00000000-0000-4000-8000-000000000042'}
+        revision = 'ab' * 32
+        template = build(self.contract)
+        bound = build(self.contract, source_report=report, model_revision=revision)
+        self.assertEqual(bound, template.replace(b'__ACCEPTED_MODEL_ID__', report['datasetId'].encode())
+                         .replace(b'__UNACCEPTED_MODEL_REVISION__', revision.encode()))
+        with self.assertRaises(ValueError):
+            build(self.contract, source_report=report)
+
 
 if __name__ == '__main__':
     unittest.main()

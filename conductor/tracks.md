@@ -451,3 +451,8 @@ Only well-defined source-only components currently have an implementation; no en
 ## CHHHS public publications and bibliometrics — 12 November 2026
 
 - [~] [Eight public-data bibliometric Conductor tracks](tracks/chhhs_public_bibliometrics_20261112/index.md): RIMS source boundary, historical affiliation, public metadata harvest, CSL-JSON record linkage, annual bibliometrics, citation/collaboration graphs, versioned analytics and independent verification. **Planning only; Gemini CLI activation, new data collection and hosted validation pending.** Existing RIMS source owners and historical 1,344-publication baseline remain unchanged.
+
+<!-- external-research-observatory-20261119 -->
+## External research intelligence observatory — 19 November 2026
+
+- [~] [Six-tier CHHHS external research observatory](tracks/chhhs_research_observatory_20261119/index.md): source consolidation, scientometric enrichment, annotated figures, funding/trial translation, population-health comparison and validation. Separate from private RIMS adjudication; source components implemented but independent acceptance and native credentials remain pending.

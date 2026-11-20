@@ -38,3 +38,6 @@
 - [Remaining H2 native implementation: current proposal and execution queue](../modules/clinical-hub-core/conductor/h2-native-implementation.md)
 
 - [PPG policy/external standards and accreditation assurance expansion](../modules/careops-ppg/conductor/tracks/policy_accreditation_20261111/index.md)
+
+<!-- external-research-observatory-20261119 -->
+- [External Research Intelligence Observatory](tracks/chhhs_research_observatory_20261119/index.md) — six tier public and source-qualified capability; operational acceptance and research cohort validation held.
