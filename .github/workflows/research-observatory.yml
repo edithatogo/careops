@@ -33,21 +33,21 @@ jobs:
         id: python_runtime
         with:
           python-version: '3.15.1'
-      - name: Exact repository-local runtime
+      - name: Select verified repository-local Python
         env:
           SELECTED_PYTHON: ${{ steps.python_runtime.outputs.python-path }}
+          EXPECTED_PYTHON: '3.15.1'
         run: |
-          test "$(cat .python-version)" = '3.15.1'
-          test ! -e .venv-observatory-ci && test ! -L .venv-observatory-ci
+          test "$(cat .python-version)" = "$EXPECTED_PYTHON"
+          test ! -e .venv-observatory-ci
+          test ! -L .venv-observatory-ci
           "$SELECTED_PYTHON" -I -m venv .venv-observatory-ci
           .venv-observatory-ci/bin/python -I - <<'PYCODE'
-          import pathlib, platform, sys
-          assert platform.python_version() == '3.15.1'
+          import os, pathlib, platform, sys
+          assert platform.python_version() == os.environ['EXPECTED_PYTHON']
           assert pathlib.Path(sys.prefix).resolve() == pathlib.Path('.venv-observatory-ci').resolve()
           assert sys.prefix != sys.base_prefix
           PYCODE
       - name: Offline source tests — no keys or live APIs
         run: |
           .venv-observatory-ci/bin/python -m unittest discover -s portfolio-scripts/checks -p 'test_observatory*.py' -v
-# Parent public-source, privacy, security and harness workflows remain mandatory.
-# Action pins copied from inspected CareOps main 11f5b224; not upgraded here.
