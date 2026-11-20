@@ -6,7 +6,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prepare_publication_outcome_measures import PATH, MEASURES, prepare, reference_counts, add_comparison_parameter, COMPARISON_PATH
+from prepare_publication_outcome_measures import (
+    PATH, MEASURES, RETAINED_OA_VERSION, VERSION, COMPARISON_PATH,
+    add_comparison_parameter, prepare, prepare_retained_oa, reference_counts,
+)
 
 
 class PublicationOutcomesTests(unittest.TestCase):
@@ -99,6 +102,34 @@ class PublicationOutcomesTests(unittest.TestCase):
         for selection in [[], ["unknown"], ["K02 Known open publications"] * 2]:
             with self.assertRaises(ValueError):
                 prepare(raw, hashlib.sha256(raw).hexdigest(), only=selection)
+
+    def test_retained_openalex_update_preserves_partition_and_measure_names(self):
+        raw, publication = self.fixture()
+        value = json.loads(raw)
+        parts = value["definition"]["parts"]
+        columns = {
+            "PublicationSourceFields": ("CanonicalKey", "Source", "FieldPath", "ValueJSON", "ValueType", "ObservedUTC"),
+            "PublicationSourceEvidence": ("CanonicalKey", "Source", "Disposition"),
+        }
+        for table, names in columns.items():
+            tmdl = f"table {table}\n" + "".join(f"\tcolumn {n}\n" for n in names)
+            parts.append({"path": f"definition/tables/{table}.tmdl", "payloadType": "InlineBase64",
+                          "payload": base64.b64encode(tmdl.encode()).decode()})
+        for name, expression in MEASURES.items():
+            if name.startswith("K02 "):
+                body = "\n".join("\t\t\t" + line for line in expression.splitlines())
+                publication += f"\n\tmeasure '{name}' =\n{body}\n\t\tannotation RIMSMetricVersion = {VERSION}\n"
+        parts[0]["payload"] = base64.b64encode(publication.encode()).decode()
+        preimage = json.dumps(value).encode()
+        changed = prepare_retained_oa(preimage, hashlib.sha256(preimage).hexdigest())["parts"]
+        self.assertEqual(changed[1:], parts[1:])
+        text = base64.b64decode(changed[0]["payload"]).decode()
+        self.assertIn("\tpartition Publication = m\n\t\tsource = KeepOriginal", text)
+        self.assertIn('PublicationSourceFields[FieldPath] = "open_access.oa_status"', text)
+        for name in MEASURES:
+            if name.startswith("K02 "):
+                self.assertEqual(text.count(f"measure '{name}' ="), 1)
+        self.assertEqual(text.count(RETAINED_OA_VERSION), 6)
 
     def test_comparison_parameter_adds_only_table_and_model_reference(self):
         raw, _ = self.fixture()

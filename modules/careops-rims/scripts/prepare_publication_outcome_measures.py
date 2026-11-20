@@ -19,6 +19,7 @@ PATH = "definition/tables/Publication.tmdl"
 VERSION = "T18-publications-1"
 OPEN = frozenset({"gold", "green", "hybrid", "bronze", "diamond"})
 KNOWN = OPEN | {"closed"}
+RETAINED_OA_VERSION = "T18-publications-2"
 
 
 def oa_expression(statuses):
@@ -37,6 +38,92 @@ def oa_expression(statuses):
         && COALESCE(Undated, 0) = 0 && StatusValue IN {''' + allowed + '''})
 RETURN CALCULATE([Publications],
     KEEPFILTERS(TREATAS(AssessedKeys, Publication[CanonicalKey])))'''
+
+
+def retained_oa_expression(statuses):
+    allowed = ", ".join(json.dumps(s) for s in sorted(statuses))
+    known = ", ".join(json.dumps(s) for s in sorted(KNOWN))
+    return '''VAR Matched = CALCULATETABLE(VALUES(PublicationSourceEvidence[CanonicalKey]),
+    REMOVEFILTERS(PublicationSourceEvidence),
+    PublicationSourceEvidence[Source] = "OpenAlex",
+    PublicationSourceEvidence[Disposition] = "matched")
+VAR ArchivedFields = CALCULATETABLE(PublicationSourceFields,
+    REMOVEFILTERS(PublicationSourceFields),
+    PublicationSourceFields[Source] = "OpenAlex",
+    PublicationSourceFields[FieldPath] = "open_access.oa_status",
+    TREATAS(Matched, PublicationSourceFields[CanonicalKey]))
+VAR Archived = SELECTCOLUMNS(ArchivedFields,
+    "WorkKey", PublicationSourceFields[CanonicalKey],
+    "StatusValue", VAR Raw = TRIM(PublicationSourceFields[ValueJSON])
+        RETURN IF(PublicationSourceFields[ValueType] = "scalar"
+            && LEFT(Raw, 1) = UNICHAR(34) && RIGHT(Raw, 1) = UNICHAR(34),
+            LOWER(TRIM(MID(Raw, 2, MAX(LEN(Raw) - 2, 0))))),
+    "Dated", VAR Raw = PublicationSourceFields[ObservedUTC]
+        VAR Stamp = IFERROR(DATEVALUE(LEFT(Raw, 10)) + TIMEVALUE(MID(Raw, 12, 8)), BLANK())
+        RETURN LEN(Raw) >= 20 && NOT ISBLANK(Stamp)
+            && FORMAT(Stamp, "yyyy-MM-ddTHH:mm:ss") = LEFT(Raw, 19)
+            && (RIGHT(Raw, 1) = "Z" || RIGHT(Raw, 6) = "+00:00"))
+VAR ContextRows = SELECTCOLUMNS(ALL(OpenAlexPublicationContext),
+    "WorkKey", OpenAlexPublicationContext[CanonicalKey],
+    "StatusValue", LOWER(TRIM(OpenAlexPublicationContext[OpenAccessStatus_OpenAlex])),
+    "Dated", NOT ISBLANK(OpenAlexPublicationContext[OpenAccessStatus_OpenAlex_ObservedUTC]))
+VAR States = DISTINCT(SELECTCOLUMNS(UNION(ContextRows, Archived),
+    "WorkKey", [WorkKey],
+    "State", IF([Dated] && [StatusValue] IN {''' + known + '''}, [StatusValue], "unassessed")))
+VAR ByWork = GROUPBY(States, [WorkKey],
+    "StateCount", COUNTX(CURRENTGROUP(), 1),
+    "SelectedCount", SUMX(CURRENTGROUP(), IF([State] IN {''' + allowed + '''}, 1, 0)))
+VAR Eligible = SELECTCOLUMNS(
+    FILTER(ByWork, NOT ISBLANK([WorkKey]) && [StateCount] = 1 && [SelectedCount] = 1),
+    "WorkKey", [WorkKey])
+RETURN CALCULATE([Publications], KEEPFILTERS(TREATAS(Eligible, Publication[CanonicalKey])))'''
+
+
+RETAINED_OA = {
+    "K02 OA assessed publications": "[K02 Known open publications] + [K02 Known closed publications]",
+    "K02 Known open publications": retained_oa_expression(OPEN),
+    "K02 Known closed publications": retained_oa_expression({"closed"}),
+}
+
+
+def prepare_retained_oa(preimage, expected_sha256):
+    """Extend existing OA measures to retained, exactly matched OpenAlex fields."""
+    if hashlib.sha256(preimage).hexdigest() != expected_sha256:
+        raise ValueError("Native preimage hash mismatch")
+    definition = copy.deepcopy(unwrap(json.loads(preimage)))
+    by_path = {part["path"]: part for part in definition["parts"]}
+    for table, fields in {
+        "PublicationSourceFields": ("CanonicalKey", "Source", "FieldPath", "ValueJSON", "ValueType", "ObservedUTC"),
+        "PublicationSourceEvidence": ("CanonicalKey", "Source", "Disposition"),
+        "OpenAlexPublicationContext": ("CanonicalKey", "OpenAccessStatus_OpenAlex", "OpenAccessStatus_OpenAlex_ObservedUTC"),
+    }.items():
+        part = by_path[f"definition/tables/{table}.tmdl"]
+        tmdl = base64.b64decode(part["payload"], validate=True).decode()
+        if any(not re.search(r"(?m)^\tcolumn " + re.escape(field) + r"\s*$", tmdl) for field in fields):
+            raise ValueError("Retained OpenAlex field contract changed")
+
+    publication = by_path[PATH]
+    tmdl = base64.b64decode(publication["payload"], validate=True).decode()
+    for name, expression in RETAINED_OA.items():
+        header = f"\tmeasure '{name}' =\n"
+        previous = header + "\n".join("\t\t\t" + line for line in MEASURES[name].splitlines()) + "\n"
+        if tmdl.count(previous) != 1:
+            raise ValueError("Existing OA measure changed: " + name)
+        if "\n" in expression:
+            replacement = header + "\n".join("\t\t\t" + line for line in expression.splitlines()) + "\n"
+        else:
+            replacement = header.rstrip("\n") + " " + expression + "\n"
+        tmdl = tmdl.replace(previous, replacement, 1)
+    members = re.split(r"(?m)(?=^\t(?:measure|column|partition) )", tmdl)
+    prior = f"\t\tannotation RIMSMetricVersion = {VERSION}\n"
+    updated = f"\t\tannotation RIMSMetricVersion = {RETAINED_OA_VERSION}\n"
+    oa_members = [i for i, member in enumerate(members) if member.startswith("\tmeasure 'K02 ")]
+    if len(oa_members) != 6 or any(members[i].count(prior) != 1 for i in oa_members):
+        raise ValueError("Unexpected prior OA measure versions")
+    for i in oa_members:
+        members[i] = members[i].replace(prior, updated, 1)
+    publication["payload"] = base64.b64encode("".join(members).encode()).decode()
+    return definition
 
 
 MEASURES = {
@@ -213,8 +300,16 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--sha256", required=True)
     parser.add_argument("--only", action="append", choices=sorted(MEASURES))
+    parser.add_argument("--retained-oa", action="store_true",
+                        help="Extend existing OA measures with the retained matched OpenAlex snapshot")
     args = parser.parse_args()
-    result = prepare(args.preimage.read_bytes(), args.sha256, args.only)
+    preimage = args.preimage.read_bytes()
+    if args.retained_oa:
+        if args.only:
+            parser.error("--retained-oa updates the dependent OA measures together")
+        result = prepare_retained_oa(preimage, args.sha256)
+    else:
+        result = prepare(preimage, args.sha256, args.only)
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump({"definition": result}, stream, indent=2)
         stream.write("\n")

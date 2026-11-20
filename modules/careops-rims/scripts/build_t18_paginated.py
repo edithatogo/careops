@@ -30,6 +30,30 @@ def dax_string(value):
     return '"' + value.replace('"', '""') + '"'
 
 
+def publication_coverage():
+    def number(expression):
+        return f'FORMAT(COALESCE({expression}, 0), "#,0")'
+
+    def provider_counts(measure):
+        return ' & " / " & '.join(
+            number(f'CALCULATE([{measure}], PublicationSourceEvidence[Source] = {dax_string(provider)})')
+            for provider in ('Europe PMC', 'OpenAlex', 'Semantic Scholar')
+        )
+
+    lines = [
+        '"Distinct works: " & ' + number('[Publications]')
+        + ' & " | PubMed: " & ' + number('[PubMed Publications]')
+        + ' & " | DoRA: " & ' + number('[DORA Publications]')
+        + ' & " | In both: " & ' + number('[Cross-source Matches]'),
+        '"Europe PMC / OpenAlex / Semantic Scholar matched: " & ' + provider_counts('T18 Source matched pairs'),
+        '"Outside those source snapshots: " & ' + provider_counts('T18 Source outside snapshot pairs'),
+        '"Dated OpenAlex OA: " & ' + number('[K02 OA assessed publications]')
+        + ' & " | Crossref counts: " & ' + number('[T18 Crossref observed works]')
+        + ' & " | OpenCitations counts: " & ' + number('[T18 OpenCitations observed works]'),
+    ]
+    return ' & UNICHAR(10) & '.join(lines)
+
+
 def query(contract):
     rows = []
     for index, m in enumerate(contract['metrics']):
@@ -61,7 +85,8 @@ def query(contract):
         fields = {'Order': str(index), 'GroupName': dax_string(group), 'MetricID': dax_string(m['id']),
                   'Label': dax_string(m['label']), 'Value': value, 'Unit': dax_string(m['unit']),
                   'Evidence': dax_string(evidence), 'Period': period,
-                  'Numerator': 'BLANK()', 'Denominator': 'BLANK()', 'UnknownCount': 'BLANK()'}
+                  'Numerator': 'BLANK()', 'Denominator': 'BLANK()', 'UnknownCount': 'BLANK()',
+                  'PublicationCoverage': publication_coverage() if m['id'] == 'K01' else 'BLANK()'}
         if m['id'].startswith('K02.'):
             for field, measure_name in {
                 'Numerator': 'K02 Known open publications' if m['id'] == 'K02.rate' else 'K02 OA assessed publications',
@@ -138,7 +163,7 @@ def build(contract, *, source_report=None, model_revision=None):
     node(q, 'DataSourceName', 'AcceptedRIMSModel')
     node(q, 'CommandText', command_expression(contract))
     fields = node(data, 'Fields')
-    for name in ['Order', 'GroupName', 'MetricID', 'Label', 'Value', 'Unit', 'Evidence', 'Period', 'Numerator', 'Denominator', 'UnknownCount']:
+    for name in ['Order', 'GroupName', 'MetricID', 'Label', 'Value', 'Unit', 'Evidence', 'Period', 'Numerator', 'Denominator', 'UnknownCount', 'PublicationCoverage']:
         node(node(fields, 'Field', Name=name), 'DataField', '[' + name + ']')
     parameters = node(report, 'ReportParameters')
     month = node(parameters, 'ReportParameter', Name='ReportMonth')
@@ -167,12 +192,15 @@ End Function''')
     textbox(items, 'Limits', 'Retained evidence, not a complete institutional census. Unavailable is not zero impact. Snapshot counts and monthly publication cohorts are identified separately. No targets or owners are inferred.', '1.9cm', height='1.5cm')
     textbox(items, 'PublicationSummary', '= "Publication outputs: " & Format(Lookup("K01", Fields!MetricID.Value, Fields!Value.Value, "Indicators"), "#,0")', '3.8cm', size='16pt', height='1cm', bold=True)
     textbox(items, 'OASummary', '= "Whole retained register - OA among assessed: " & IIF(IsNothing(Lookup("K02.rate", Fields!MetricID.Value, Fields!Value.Value, "Indicators")), "Unavailable", Format(Lookup("K02.rate", Fields!MetricID.Value, Fields!Value.Value, "Indicators"), "0.0%")) & " | Assessment coverage: " & IIF(IsNothing(Lookup("K02.coverage", Fields!MetricID.Value, Fields!Value.Value, "Indicators")), "Unavailable", Format(Lookup("K02.coverage", Fields!MetricID.Value, Fields!Value.Value, "Indicators"), "0.0%"))', '5cm', height='1.2cm')
-    textbox(items, 'KnowledgeSummary', 'KNOWLEDGE AND REACH\nPublication output uses the selected complete month. OA describes the whole retained register, matching Clinical Analytics and its connected goals. OA numerator, denominator and unknown counts appear in the appendix. Citation comparisons require compatible field, year, type and observation windows.', '6.5cm', height='2.1cm')
+    textbox(items, 'KnowledgeSummary', 'KNOWLEDGE AND REACH\nPublication output deduplicates PubMed and DoRA for the selected complete month. Open access uses dated OpenAlex observations across the retained register. The appendix gives the counts behind both OA metrics. Citation observations retain their source.', '6.5cm', height='2.1cm')
     textbox(items, 'CapacitySummary', '= "CAPACITY AND PARTNERSHIPS" & vbCrLf & "Source-qualified study snapshot records: " & Format(Lookup("C01.study", Fields!MetricID.Value, Fields!Value.Value, "Indicators"), "#,0") & ". Study records are not active or led projects. Workforce time and partnership rates require qualified identities, roles, dates and eligible denominators."', '9cm', height='2.1cm')
     textbox(items, 'TranslationSummary', 'TRANSLATION AND COMMUNITY BENEFIT\nNo real governed adoption, aggregate health, economic or community-benefit result is inferred from publication activity or technical intake fixtures. Unavailable domains retain their specific evidence dependencies.', '11.5cm', height='2.1cm')
     textbox(items, 'StewardshipSummary', 'STEWARDSHIP AND RELIABILITY\nOpportunities, confirmed closings, held deadlines and historical coverage are separate. Award amounts need currency/cohort meaning. Source observation, acquisition, model processing and scheduled delivery are separate events.', '14cm', height='2.1cm')
     textbox(items, 'ModelRevision', '= "Model revision: " & Parameters!AcceptedModelRevision.Value', '17cm', height='1.2cm', size='9pt')
-    textbox(items, 'AppendixNotice', 'Vertical indicator sections and evidence appendix follow. Values retain their defined cohort or snapshot period, measure identity, coverage and unavailable reason. This report does not assign performance ratings.', '19cm', height='2.1cm')
+    textbox(items, 'PublicationCoverageHeading', 'PUBLICATION SOURCE COVERAGE | WHOLE REGISTER', '18.3cm', bold=True)
+    textbox(items, 'PublicationCoverage', '=Lookup("K01", Fields!MetricID.Value, Fields!PublicationCoverage.Value, "Indicators")',
+            '19cm', height='2.8cm', size='9pt')
+    textbox(items, 'AppendixNotice', 'The appendix gives each indicator’s cohort, coverage and evidence.', '22cm')
     node(node(summary, 'PageBreak'), 'BreakLocation', 'End')
     node(summary, 'KeepTogether', 'true')
     node(summary, 'Top', '0cm')

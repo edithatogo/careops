@@ -76,7 +76,7 @@
       "source_lineage": {
         "table": "Publication",
         "measure": "K02 OA rate among assessed",
-        "snapshot": "Selected accepted generation; exact model/report/source versions and hashes in private acceptance receipt"
+        "snapshot": "Dated OpenAlex context and exact matches from retained OpenAlex field observations. Conflicting statuses remain unknown."
       },
       "evidence_status": "Technical source mapping; substantive approval and native acceptance are separate",
       "refresh_expectation": "Per-source/table cadence requires custodian-qualified evidence; no source-wide freshness inferred",
@@ -110,7 +110,7 @@
       "source_lineage": {
         "table": "Publication",
         "measure": "K02 OA assessment coverage",
-        "snapshot": "Selected accepted generation; exact model/report/source versions and hashes in private acceptance receipt"
+        "snapshot": "Dated OpenAlex context and exact matches from retained OpenAlex field observations. Conflicting statuses remain unknown."
       },
       "evidence_status": "Technical source mapping; substantive approval and native acceptance are separate",
       "refresh_expectation": "Per-source/table cadence requires custodian-qualified evidence; no source-wide freshness inferred",

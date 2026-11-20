@@ -43,6 +43,20 @@ class PaginatedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build(self.contract, source_report=report)
 
+    def test_source_coverage_reads_shared_model_measures_once(self):
+        dax = query(self.contract)
+        self.assertEqual(dax.count('Distinct works: '), 1)
+        self.assertIn('[Cross-source Matches]', dax)
+        for provider in ('Europe PMC', 'OpenAlex', 'Semantic Scholar'):
+            self.assertIn(
+                f'[T18 Source outside snapshot pairs], PublicationSourceEvidence[Source] = "{provider}"', dax
+            )
+        for measure in ('K02 OA assessed publications', 'T18 Crossref observed works', 'T18 OpenCitations observed works'):
+            self.assertIn(f'[{measure}]', dax)
+        root = ET.fromstring(build(self.contract))
+        coverage = root.find(".//r:Textbox[@Name='PublicationCoverage']//r:Value", {'r': NS}).text
+        self.assertIn('Fields!PublicationCoverage.Value', coverage)
+
 
 if __name__ == '__main__':
     unittest.main()
