@@ -4,7 +4,7 @@
   "connector": "Goals",
   "headingCount": 4,
   "indicatorCount": 23,
-  "connectedIndicatorCount": 3,
+  "connectedIndicatorCount": 4,
   "groups": [
     {
       "heading": "Knowledge and reach",
@@ -44,7 +44,11 @@
       "indicators": [
         {
           "indicator": "C01.study",
-          "state": "unavailable"
+          "state": "connected",
+          "sourceMeasure": {
+            "table": "Study register",
+            "measure": "Registered study records"
+          }
         },
         {
           "indicator": "C01.projects",

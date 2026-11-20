@@ -1,5 +1,5 @@
 from copy import deepcopy
-import importlib.util
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import unittest
@@ -7,9 +7,9 @@ from uuid import UUID
 
 
 ROOT = Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location("rims_outcomes_scorecard",
+spec = spec_from_file_location("rims_outcomes_scorecard",
     ROOT / "portfolio-scripts/rims_outcomes_scorecard.py")
-scorecard = importlib.util.module_from_spec(spec)
+scorecard = module_from_spec(spec)
 spec.loader.exec_module(scorecard)
 
 
@@ -87,3 +87,12 @@ class ScorecardReconciliationTests(unittest.TestCase):
         self.assertEqual({item["indicator"] for item in indicators}, {row["id"] for row in dictionary["metrics"]})
         self.assertEqual(len(indicators), len(dictionary["metrics"]))
         self.assertEqual(snapshot["connectedIndicatorCount"], sum(item["state"] == "connected" for item in indicators))
+        children = {item["indicator_id"]: item for group in stewards["groups"] for item in group["children"]}
+        for item in indicators:
+            with self.subTest(indicator=item["indicator"]):
+                visual = children[item["indicator"]]["report_visual"]
+                self.assertEqual(item["state"] == "connected", visual is not None)
+                if visual is not None:
+                    self.assertEqual(item["sourceMeasure"], {
+                        "table": visual["table"], "measure": visual["measure"],
+                    })
