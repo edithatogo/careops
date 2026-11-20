@@ -1,5 +1,23 @@
 # Continue one track
 
+## Publication source coverage
+
+Chat `01a1f11c-bb18-7040-a1a8-b7d3e4363bb3` owns the publication coverage
+changes at `$HOME/.codex/worktrees/careops-rims-reconcile-20261119/careops` on
+`codex/rims-publication-source-coverage-20261120`. The scope covers model
+measures, the dashboard's publication source and citation views, and the
+publication coverage section in the T18 paginated report. The scorecard keeps
+its existing measure bindings. The source owners retain their collectors and
+admission history.
+
+PubMed and DoRA contribute to the deduplicated publication register. Europe
+PMC, OpenAlex and Semantic Scholar describe provider matches against that
+register. Show current works outside each frozen provider snapshot. Use
+the dated OpenAlex context and exactly matched retained OpenAlex fields for
+open-access measures. Conflicting or undated observations stay unknown. Show registered
+Crossref counts and exact-DOI OpenCitations coverage as distinct observations.
+Keep ambiguous DOI observations visible in the citation detail.
+
 ## Shared reporting and the external observatory
 
 Chat `01a1f11c-bb18-7040-a1a8-b7d3e4363bb3` integrates the T18 report builder,

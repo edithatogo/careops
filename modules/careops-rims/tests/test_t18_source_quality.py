@@ -3,7 +3,10 @@ import json
 import unittest
 
 from scripts.deploy_report_definition import fingerprint, parts
-from scripts.prepare_t18_source_quality import PAGE, prepare
+from scripts.prepare_t18_source_quality import (
+    CITATIONS_PAGE, COVERAGE_MEASURES, MODEL_PART, PAGE, prepare,
+    prepare_coverage_model, prepare_coverage_report, replace_parts,
+)
 from scripts.prepare_t18_indicator_model import DISPOSITIONS
 
 
@@ -51,6 +54,37 @@ class SourceQualityTests(unittest.TestCase):
         after = prepare(before, expected_sha256=fingerprint(before))
         with self.assertRaisesRegex(ValueError, 'already exists'):
             prepare(after, expected_sha256=fingerprint(after))
+
+    def test_coverage_preserves_core_measures_and_adds_snapshot_and_citation_views(self):
+        original = b"table 'T18 Indicator Definition'\n\tmeasure Example = 1\n\n\tcolumn Label\n"
+        model = replace_parts(fixture(), {MODEL_PART: original})
+        model_before = parts(model)
+        changed = parts(prepare_coverage_model(model, expected_sha256=fingerprint(model)))
+        self.assertEqual({p for p in changed if changed[p] != model_before[p]}, {MODEL_PART})
+        self.assertTrue(changed[MODEL_PART].startswith(b"table 'T18 Indicator Definition'\n\tmeasure Example = 1\n"))
+        self.assertTrue(changed[MODEL_PART].endswith(b'\n\tcolumn Label\n'))
+        for name in COVERAGE_MEASURES:
+            self.assertIn(f"measure '{name}' =".encode(), changed[MODEL_PART])
+
+        base = fixture()
+        base = prepare(base, expected_sha256=fingerprint(base))
+        citation_query = {'visualType': 'tableEx', 'query': {'preserve': ['RegisterCrossrefCitationCount']}}
+        extra = {CITATIONS_PAGE + 'page.json': {'displayName': 'Crossref observations', 'height': 720, 'width': 1200}}
+        for name in ('crossref-heading', 'crossref-scope', 'crossref-coverage', 'crossref-records'):
+            extra[CITATIONS_PAGE + 'visuals/' + name + '/visual.json'] = {
+                'position': {'width': 1152}, 'visual': citation_query,
+            }
+        before = replace_parts(base, {p: json.dumps(value).encode() for p, value in extra.items()})
+        updated = parts(prepare_coverage_report(before, expected_sha256=fingerprint(before)))
+        self.assertEqual(updated['definition.pbir'], parts(before)['definition.pbir'])
+        old_records = json.loads(updated[CITATIONS_PAGE + 'visuals/crossref-records/visual.json'])
+        self.assertEqual(old_records['visual'], citation_query)
+        evidence = json.loads(updated[CITATIONS_PAGE + 'visuals/opencitations-records/visual.json'])
+        evidence_columns = evidence['visual']['query']['queryState']['Values']['projections']
+        self.assertIn('OpenCitationsObservations.BindingStatus', {p['queryRef'] for p in evidence_columns})
+        doc = json.loads(updated[PAGE + 'visuals/t18-provider-dispositions/visual.json'])
+        projections = doc['visual']['query']['queryState']['Values']['projections']
+        self.assertEqual(projections[-1]['displayName'], 'Outside snapshot')
 
 
 if __name__ == '__main__':
