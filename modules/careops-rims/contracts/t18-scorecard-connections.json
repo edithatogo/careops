@@ -1,7 +1,7 @@
 {
-  "version": "T18-scorecard-20261103.1",
-  "delivery_state": "Native four-domain scorecard and 23 indicator rows saved; three connected values and refresh histories qualified. Complete reader/keyboard acceptance remains separate.",
-  "native_controls": "Power BI Goals; leave unsupported Fluent tokens to native controls",
+  "version": "T18-scorecard-20261120.1",
+  "delivery_state": "Native four-domain scorecard and 23 indicator rows saved; four current values connected. The original three refresh histories remain qualified. Complete reader/keyboard acceptance remains separate.",
+  "native_controls": "Power BI Goals; leave unsupported style tokens to native controls",
   "groups": [
     {
       "name": "Knowledge and reach",
@@ -79,13 +79,16 @@
         {
           "indicator_id": "C01.study",
           "name": "Source-qualified study records",
-          "report_visual": null,
-          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "report_visual": {
+            "table": "Study register",
+            "measure": "Registered study records"
+          },
+          "period": "Current study-register snapshot across structured source dates",
           "target": null,
           "owner": null,
           "status_rules": null,
-          "state": "unavailable-until-qualified-visual-and-data",
-          "reason": "Source dates remain structured; no inferred ongoing state"
+          "state": "native-connected-current-value-verified",
+          "reason": "Unfiltered source-qualified study records; structured dates do not imply ongoing status"
         },
         {
           "indicator_id": "C01.projects",
