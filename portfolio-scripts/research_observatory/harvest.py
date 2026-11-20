@@ -5,7 +5,8 @@ completeness. There is no scheduler, background job, paid entitlement enrolment,
 private registry input or automatic publication of harvested records.
 """
 from __future__ import annotations
-import hashlib,json,os,re,tempfile
+import errno,hashlib,json,os,re,tempfile
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import quote,urlencode,urlsplit,parse_qsl,urlunsplit
 from . import model,adapters,transport
@@ -98,26 +99,43 @@ def _cursor_url(url,provider,cursor):
     p=urlsplit(url);q=dict(parse_qsl(p.query,keep_blank_values=True));q['cursor' if provider=='openalex' else 'cursorMark']=cursor
     return urlunsplit((p.scheme,p.netloc,p.path,urlencode(q),''))
 
-def _write(path,body):
+def _write(path,body,*,replace=False):
     if isinstance(body,str):body=body.encode('utf-8')
-    if path.exists():
+    if path.exists() and not replace:
         if path.read_bytes()!=body:raise ValueError('immutable snapshot collision')
         return
-    path.write_bytes(body)
+    name=None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent,prefix='.harvest-',delete=False) as tmp:
+            name=tmp.name;tmp.write(body);tmp.flush();os.fsync(tmp.fileno())
+        os.replace(name,path)
+    finally:
+        if name is not None and os.path.exists(name):os.unlink(name)
 
 
 def _checkpoint_write(path: Path, provider: str, selector: dict, receipts: list[dict]):
     """Atomic recovery receipt. The selector is credential-free and URLs are redacted."""
     payload={'schema_version':'1.0.0','provider':provider,'selector':selector,'receipts':receipts}
-    data=json.dumps(payload,ensure_ascii=False,sort_keys=True,allow_nan=False)+'\n'
-    name=None
-    try:
-        with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=path.parent,
-                                         prefix='.checkpoint-',delete=False) as tmp:
-            name=tmp.name;tmp.write(data);tmp.flush();os.fsync(tmp.fileno())
-        os.replace(name,path)
-    finally:
-        if name is not None and os.path.exists(name):os.unlink(name)
+    _write(path,json.dumps(payload,ensure_ascii=False,sort_keys=True,allow_nan=False)+'\n',replace=True)
+
+
+@contextmanager
+def _snapshot_writer(output):
+    """The OS releases the writer lock if a harvesting process is interrupted."""
+    with (output / '.harvest.lock').open('a+b') as lock:
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            if exc.errno in (errno.EACCES, errno.EAGAIN):
+                raise ValueError('another harvest is using this snapshot directory') from exc
+            raise
+        yield
 
 
 def _checkpoint_open(path: Path, provider: str, selector: dict) -> list[dict]:
@@ -163,25 +181,48 @@ def run(provider,selector,output:Path,*,client=None,credentials=None,max_pages=1
     validate_selector(provider,selector)
     if not 1<=max_pages<=100:raise ValueError('page budget must be 1–100')
     output=Path(output)
-    if (output/'manifest.json').exists():raise FileExistsError('run directory already has a manifest; choose a new snapshot directory')
+    output.mkdir(parents=True,exist_ok=True)
+    with _snapshot_writer(output):
+        return _harvest(provider,selector,output,client,credentials,max_pages,resume)
+
+
+def _harvest(provider,selector,output,client,credentials,max_pages,resume):
+    manifest = output/'manifest.json'
     checkpoint=output/'checkpoint.json'
-    if resume and not checkpoint.exists():raise ValueError('resume requires a saved recovery checkpoint')
-    if not resume and checkpoint.exists():raise ValueError('interrupted run requires explicit resume')
-    saved=_checkpoint_open(checkpoint,provider,selector) if resume else []
+    previous = None
+    if manifest.exists():
+        if not resume:raise FileExistsError('run directory already has a manifest; choose a new snapshot directory')
+        previous = json.loads(manifest.read_bytes())
+        if not isinstance(previous,dict) or previous.get('schema_version')!='1.0.0':
+            raise ValueError('unrecognised recovery manifest')
+        if previous.get('complete') is not False or previous.get('stop_reason') not in ('page_budget','blocked'):
+            raise FileExistsError('this snapshot is final; choose a new snapshot directory')
+        if previous.get('provider')!=provider or previous.get('query_scope')!=selector:
+            raise ValueError('recovery manifest source or selector mismatch')
+    saved = []
+    if checkpoint.exists():
+        if not resume:raise ValueError('interrupted run requires explicit resume')
+        saved=_checkpoint_open(checkpoint,provider,selector)
+    elif resume and not (previous and previous['stop_reason']=='blocked' and previous.get('receipts')==[]):
+        raise ValueError('resume requires a saved recovery checkpoint')
+    if previous is not None:
+        prior_receipts = previous.get('receipts')
+        if not isinstance(prior_receipts,list) or saved[:len(prior_receipts)]!=prior_receipts:
+            raise ValueError('recovery checkpoint differs from the saved manifest')
     if len(saved)>max_pages:raise ValueError('page budget cannot be less than completed recovery pages')
-    output.mkdir(parents=True,exist_ok=True);(output/'raw').mkdir(exist_ok=True)
+    (output/'raw').mkdir(exist_ok=True)
     ledger=transport.PageLedger();receipts=[];records=[];stop='page_budget';error=None
     cli=client or transport.Client();plan=None
     try:
-        plan=request(provider,selector,credentials or {})
-        url=plan['url']
+        last_cursor=None
         if saved:
             recovered,last_cursor=_replay_checkpoint(output,provider,saved,ledger)
             receipts.extend(saved);records.extend(recovered)
             if last_cursor is None:
                 stop='complete_query' if ledger.complete else 'incomplete_source'
-            else:
-                url=_cursor_url(url,provider,last_cursor)
+        if not saved or last_cursor is not None:
+            plan=request(provider,selector,credentials or {})
+            url=_cursor_url(plan['url'],provider,last_cursor) if saved else plan['url']
         for page in range(len(saved),max_pages):
             if saved and saved[-1].get('next_cursor') is None:break
             response=cli.get(provider,url,plan['headers']);body=response.pop('body')
@@ -215,6 +256,8 @@ def run(provider,selector,output:Path,*,client=None,credentials=None,max_pages=1
         'normalised_records':len(records),'complete':ledger.complete,'stop_reason':stop,'error':error,'receipts':receipts,
         'scope_warning':'Completeness is for this exact source query only, never a verified institutional census.',
         'credential_values_recorded':False,'cohort_admission':'none'}
-    _write(output/'observations.jsonl',''.join(model.canonical_bytes(r).decode()+'\n' for r in records))
-    _write(output/'manifest.json',json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+    if len(receipts)<len(saved) and (previous is not None or (output/'observations.jsonl').exists()):
+        raise ValueError('saved pages could not be replayed; previous outputs were preserved')
+    _write(output/'observations.jsonl',''.join(model.canonical_bytes(r).decode()+'\n' for r in records),replace=resume)
+    _write(manifest,json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+'\n',replace=resume)
     return result

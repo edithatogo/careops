@@ -53,6 +53,69 @@ class HarvestResumeTests(unittest.TestCase):
                 harvest.run('openalex', {'institution': 'I123'}, out,
                     credentials={'OPENALEX_API_KEY': 'secret'})
 
+    def test_resume_normal_incomplete_runs_and_preserve_final_snapshot(self):
+        for stop in ('page_budget', 'blocked'):
+            with self.subTest(stop=stop), tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp)
+                selector = {'institution': 'I123'}
+                credentials = {'OPENALEX_API_KEY': 'fixture'}
+                def first_fetch(url, headers):
+                    if 'cursor-2' in url:
+                        return 429, {}, b''
+                    return 200, {}, self._page('W1', 'cursor-2')
+                client = transport.Client(fetch=first_fetch, min_interval=0, max_attempts=1)
+                first = harvest.run('openalex', selector, output, client=client, credentials=credentials,
+                                    max_pages=1 if stop=='page_budget' else 2)
+                self.assertEqual(first['stop_reason'], stop)
+                first_page = output / first['receipts'][0]['payload_path']
+                raw = first_page.read_bytes()
+                observations = output / 'observations.jsonl'
+                first_observation = observations.read_bytes()
+                if stop == 'blocked':
+                    blocked = harvest.run('openalex', selector, output, client=client, resume=True)
+                    self.assertEqual(blocked['receipts'], first['receipts'])
+                    self.assertEqual(observations.read_bytes(), first_observation)
+                requested = []
+                def second_fetch(url, headers):
+                    requested.append(url)
+                    return 200, {}, self._page('W2', None)
+                recovery = transport.Client(fetch=second_fetch, min_interval=0)
+                final = harvest.run('openalex', selector, output, client=recovery, credentials=credentials,
+                                    max_pages=2, resume=True)
+                self.assertTrue(final['complete'])
+                self.assertEqual(len(requested), 1)
+                self.assertIn('cursor-2', requested[0])
+                self.assertEqual(first_page.read_bytes(), raw)
+                self.assertTrue(observations.read_bytes().startswith(first_observation))
+                self.assertEqual(len(observations.read_bytes().splitlines()), 2)
+                manifest = (output / 'manifest.json').read_bytes()
+                self.assertEqual(json.loads(manifest), final)
+                with self.assertRaises(FileExistsError):
+                    harvest.run('openalex', selector, output, client=recovery, resume=True)
+                self.assertEqual((output / 'manifest.json').read_bytes(), manifest)
+                self.assertEqual(len(requested), 1)
+
+    def test_retry_after_block_before_first_page_requires_same_query(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            selector = {'openalex': 'W1'}
+            blocked = harvest.run('openalex', selector, output)
+            self.assertEqual(blocked['stop_reason'], 'blocked')
+            with self.assertRaises(ValueError):
+                harvest.run('openalex', {'openalex': 'W2'}, output, resume=True)
+            def fetch(url, headers):
+                return 200, {}, b'{"id":"https://openalex.org/W1"}'
+            done = harvest.run('openalex', selector, output, credentials={'OPENALEX_API_KEY':'fixture'},
+                               client=transport.Client(fetch=fetch, min_interval=0), resume=True)
+            self.assertTrue(done['complete'])
+
+    def test_concurrent_harvest_cannot_overwrite_another_writer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            with harvest._snapshot_writer(output), self.assertRaisesRegex(ValueError, 'another harvest'):
+                harvest.run('openalex', {'openalex':'W1'}, output)
+            self.assertFalse((output / 'manifest.json').exists())
+
     def test_mutated_previous_raw_page_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
