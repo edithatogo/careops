@@ -16,6 +16,146 @@ PAGE = 'definition/pages/ReportSection/'
 CITATIONS_PAGE = 'definition/pages/CrossrefObservations/'
 MODEL_PART = f'definition/tables/{TABLE}.tmdl'
 
+# Source fields are JSON scalars. Decode the optional escaped slash in provider
+# identifiers and keep the entire selected observation together.
+REACH_PROJECTION = '''VAR FacilityFiltered = ISFILTERED(Facility) || ISFILTERED(PublicationFacility)
+VAR FacilityKeys = VALUES(PublicationFacility[CanonicalKey])
+VAR VisibleWorks = FILTER(VALUES(Publication[CanonicalKey]),
+    NOT FacilityFiltered || Publication[CanonicalKey] IN FacilityKeys)
+VAR Matches =
+    CALCULATETABLE(VALUES(PublicationSourceEvidence[CanonicalKey]),
+        REMOVEFILTERS(PublicationSourceEvidence),
+        PublicationSourceEvidence[Source] = "OpenAlex",
+        PublicationSourceEvidence[Disposition] = "matched",
+        TREATAS(VisibleWorks, PublicationSourceEvidence[CanonicalKey]))
+VAR Fields =
+    CALCULATETABLE(PublicationSourceFields,
+        REMOVEFILTERS(PublicationSourceFields),
+        PublicationSourceFields[Source] = "OpenAlex",
+        PublicationSourceFields[ValueType] = "scalar",
+        PublicationSourceFields[FieldPath] IN {"id", "fwci", "publication_year", "type", "primary_topic.subfield.id"},
+        TREATAS(Matches, PublicationSourceFields[CanonicalKey]))
+VAR Observations = GROUPBY(Fields, PublicationSourceFields[CanonicalKey], PublicationSourceFields[ObservedUTC],
+    "PathRows", COUNTX(CURRENTGROUP(), 1),
+    "ProviderID", MAXX(CURRENTGROUP(), IF(PublicationSourceFields[FieldPath] = "id", PublicationSourceFields[ValueJSON])),
+    "YearValue", MAXX(CURRENTGROUP(), IF(PublicationSourceFields[FieldPath] = "publication_year", PublicationSourceFields[ValueJSON])),
+    "Type", MAXX(CURRENTGROUP(), IF(PublicationSourceFields[FieldPath] = "type", PublicationSourceFields[ValueJSON])),
+    "Subfield", MAXX(CURRENTGROUP(), IF(PublicationSourceFields[FieldPath] = "primary_topic.subfield.id", PublicationSourceFields[ValueJSON])),
+    "FWCIValue", MAXX(CURRENTGROUP(), IF(PublicationSourceFields[FieldPath] = "fwci", PublicationSourceFields[ValueJSON])))
+VAR Scores = ADDCOLUMNS(Observations, "Score",
+    VAR WorkKey = PublicationSourceFields[CanonicalKey]
+    VAR CanonicalYear = LOOKUPVALUE(Publication[PublicationYear], Publication[CanonicalKey], WorkKey)
+    VAR ProviderYear = IFERROR(VALUE([YearValue]), BLANK())
+    VAR FWCI = IFERROR(VALUE([FWCIValue]), BLANK())
+    VAR WorkID = SUBSTITUTE([ProviderID], UNICHAR(92) & "/", "/")
+    VAR SubfieldID = SUBSTITUTE([Subfield], UNICHAR(92) & "/", "/")
+    VAR Stamp = PublicationSourceFields[ObservedUTC]
+    VAR Observed = IFERROR(DATE(VALUE(LEFT(Stamp, 4)), VALUE(MID(Stamp, 6, 2)), VALUE(MID(Stamp, 9, 2))), BLANK())
+    RETURN IF([PathRows] = 5
+        && LEFT(WorkID, 23) = UNICHAR(34) & "https://openalex.org/W"
+        && LEN([Type]) > 2 && LEFT([Type], 1) = UNICHAR(34) && RIGHT([Type], 1) = UNICHAR(34)
+        && LEFT(SubfieldID, LEN(UNICHAR(34) & "https://openalex.org/subfields/")) = UNICHAR(34) & "https://openalex.org/subfields/" && RIGHT(SubfieldID, 1) = UNICHAR(34)
+        && NOT ISBLANK(ProviderYear) && ProviderYear = CanonicalYear
+        && NOT ISBLANK(Observed) && FORMAT(Observed, "yyyy-MM-dd") = LEFT(Stamp, 10)
+        && (RIGHT(Stamp, 1) = "Z" || RIGHT(Stamp, 6) = "+00:00")
+        && YEAR(Observed) > ProviderYear + 3
+        && NOT ISBLANK(FWCI) && FWCI >= 0, FWCI))
+VAR Works = GROUPBY(Scores, PublicationSourceFields[CanonicalKey],
+    "Candidates", COUNTX(CURRENTGROUP(), 1),
+    "FWCI", MAXX(CURRENTGROUP(), [Score]))
+VAR Eligible = FILTER(Works, [Candidates] = 1 && NOT ISBLANK([FWCI]))'''
+REACH_MEASURES = {
+    'K03 OpenAlex works with complete citation windows': (
+        REACH_PROJECTION + '\nRETURN IF(COUNTROWS(VisibleWorks) > 0, COALESCE(COUNTROWS(Eligible), 0))',
+        '#,0'),
+    'K03 OpenAlex median field-weighted citation impact': (
+        REACH_PROJECTION + '\nRETURN MEDIANX(Eligible, [FWCI])',
+        '0.00'),
+    'K03 OpenAlex citation evidence coverage': (
+        REACH_PROJECTION + '\nRETURN DIVIDE(COALESCE(COUNTROWS(Eligible), 0), COUNTROWS(VisibleWorks))',
+        '0.0%'),
+    'T18 Retained source field paths': ('''VAR Provider = SELECTEDVALUE(PublicationSourceEvidence[Source])
+VAR Matched = CALCULATETABLE(VALUES(PublicationSourceEvidence[CanonicalKey]),
+    REMOVEFILTERS(PublicationSourceEvidence[Disposition]),
+    PublicationSourceEvidence[Disposition] = "matched",
+    TREATAS(VALUES(Publication[CanonicalKey]), PublicationSourceEvidence[CanonicalKey]))
+RETURN IF(NOT ISBLANK(Provider), CALCULATE(DISTINCTCOUNT(PublicationSourceFields[FieldPath]),
+    PublicationSourceFields[Source] = Provider,
+    TREATAS(Matched, PublicationSourceFields[CanonicalKey])))''', '#,0'),
+}
+
+
+def prepare_publication_reach_model(before, *, expected_sha256):
+    """Add provider-qualified reach and coverage without changing publication rows."""
+    if fingerprint(before) != expected_sha256:
+        raise ValueError('Complete model preimage drift')
+    files = parts(before)
+    for table, names in {
+        'Publication': ('CanonicalKey', 'PublicationYear'),
+        'PublicationSourceEvidence': ('Source', 'Disposition', 'CanonicalKey'),
+        'PublicationSourceFields': ('CanonicalKey', 'Source', 'ObservedUTC', 'FieldPath', 'ValueJSON', 'ValueType'),
+        'PublicationFacility': ('CanonicalKey',),
+    }.items():
+        source = files[f'definition/tables/{table}.tmdl'].decode()
+        if any(f'\tcolumn {name}\n' not in source and f'\tcolumn {name} =' not in source for name in names):
+            raise ValueError('Publication reach source changed: ' + table)
+    source = files[MODEL_PART]
+    anchor = source.find(b'\n\tcolumn ')
+    if anchor < 0 or any(name.encode() in source for name in REACH_MEASURES):
+        raise ValueError('Publication reach measure insertion cannot be reconciled')
+    lines = ['']
+    for name, (expression, number_format) in REACH_MEASURES.items():
+        lines.append(f"\tmeasure '{name}' =")
+        lines.extend('\t\t\t' + line for line in expression.splitlines())
+        lines.extend([f'\t\tformatString: {number_format}', '\t\tdisplayFolder: T18 publication evidence', ''])
+    return replace_parts(before, {MODEL_PART: source[:anchor] + '\n'.join(lines).encode() + source[anchor:]})
+
+
+def prepare_publication_reach_report(before, *, expected_sha256):
+    """Use the existing citation and source-quality pages and retain their bindings."""
+    if fingerprint(before) != expected_sha256:
+        raise ValueError('Complete report preimage drift')
+    files = parts(before)
+    citation_page = CITATIONS_PAGE + 'page.json'
+    page = json.loads(files[citation_page])
+    if page.get('displayName') != 'Citation source observations' or page['width'] < 1200:
+        raise ValueError('Citation page identity or width changed')
+    dispositions_path = PAGE + 'visuals/t18-provider-dispositions/visual.json'
+    dispositions = json.loads(files[dispositions_path])
+    projections = dispositions['visual']['query']['queryState']['Values']['projections']
+    field_paths = direct(TABLE, 'T18 Retained source field paths', measure=True, label='Retained field paths')
+    if any(p['queryRef'] == field_paths['queryRef'] for p in projections):
+        raise ValueError('Source field coverage already present')
+    projections.append(field_paths)
+
+    y = page['height'] + 16
+    width = (page['width'] - 96) // 3
+    page['height'] = y + 216
+    docs = {citation_page: page, dispositions_path: dispositions}
+    note = ('OpenAlex field-weighted citation impact. Works need a matching publication year, '
+            'a provider type and subfield, and an observation after the publication year plus '
+            'three full years. Coverage uses the selected canonical publications. '
+            'Use each retained observation generation on its own.')
+    new = [visual(files, 'openalex-normalised-reach-scope', 'textbox',
+                  (24, y, page['width'] - 48, 76), 'OpenAlex normalised citation reach', text=note)]
+    labels = ('Eligible OpenAlex works', 'Median OpenAlex FWCI', 'OpenAlex evidence coverage')
+    for index, (measure, label) in enumerate(zip(list(REACH_MEASURES)[:3], labels, strict=True)):
+        new.append(visual(files, 'openalex-reach-' + str(index), 'card',
+                          (24 + index * (width + 24), y + 88, width, 108), label,
+                          roles={'Values': [direct(TABLE, measure, measure=True)]}))
+    existing = [json.loads(raw)['position'] for path, raw in files.items()
+                if path.startswith(CITATIONS_PAGE + 'visuals/') and path.endswith('/visual.json')]
+    if any(position['y'] + position['height'] > y for position in existing):
+        raise ValueError('Existing citation visual extends below the native canvas')
+    last_order = max((position.get('tabOrder', 0) for position in existing), default=0)
+    for index, item in enumerate(new, 1):
+        path = CITATIONS_PAGE + 'visuals/' + item['name'] + '/visual.json'
+        if path in files:
+            raise ValueError('Publication reach visual already present')
+        item['position'].update(z=100 * index, tabOrder=last_order + 1000 * index)
+        docs[path] = item
+    return replace_parts(before, {p: (json.dumps(doc, indent=2) + '\n').encode() for p, doc in docs.items()})
+
 COVERAGE_MEASURES = {
     'T18 Source outside snapshot pairs': '''VAR FacilityFiltered = ISFILTERED(Facility) || ISFILTERED(PublicationFacility)
 VAR MatchedKeys = VALUES(PublicationFacility[CanonicalKey])

@@ -86,14 +86,14 @@
     {
       "key": "publication-registry-upsert",
       "source": "portfolio/rims/flows/solution/publication-registry-upsert.source.json",
-      "sha256": "efe34d987945737791af33a0f11f336e88c6ce1ec56b0db4fe4dc31a5743e8f8",
+      "sha256": "4f1fb7095abbc0e0facf0e543e726e1d6de31a179e262ccfe8a2c1c42dec5c29",
       "observedState": "Draft",
       "releaseCandidate": "modules/careops-rims/config/flows/publication-registry-upsert.definition.json",
       "releaseCandidateSha256": "09174468b5a0971fdbab6cbb9caf8a574121cea40e931842c1f3e06927eba0a3",
       "releaseCandidateDefinitionMatchesLive": false,
       "definitionAndReferencesInverseComparison": "pass",
-      "topLevelActions": 22,
-      "privateBindingCount": 194
+      "topLevelActions": 24,
+      "privateBindingCount": 190
     }
   ]
 }

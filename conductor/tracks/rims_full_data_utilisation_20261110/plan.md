@@ -1,6 +1,23 @@
 # RIMS maximal use of existing data — Conductor implementation plan
 
-**In progress.** This is a bounded source-to-consumer utilisation workstream under existing RIMS medallion/vertical, publication-source, Power BI and native-flow owners. It does not create an acquisition service or change accepted original records.
+## Working publication slice — 21 November 2026
+
+The working model verifies PubMed and DoRA publication input together with the
+complete 1,344-work Europe PMC, OpenAlex and Semantic Scholar enrichment
+generation. The reader shows source-specific dispositions and retained field
+coverage. The OpenAlex citation measure uses five retained typed fields and
+keeps incomplete windows unassessed. Crossref and OpenCitations retain
+separate counts and citation observations.
+
+DataCite dataset references retain their existing archived assertion path.
+They need a current archive projection with exact canonical output keys
+before entering the working publication relationship table. The 17-source
+programme includes other domains and further field-level consumer work.
+
+[Publication reader and contracts](../../../modules/careops-rims/conductor/tracks/T18_outcomes_powerbi_20261021/plan.md) ·
+[Source operations](../../../modules/careops-rims/conductor/tracks/source_operations_20261121/plan.md)
+
+## Existing programme
 
 See [spec](spec.md), [MoSCoW](requirements.md), [design](design.md), [source register](../../../portfolio/rims/existing-source-adoption.json) and [136 executable per-source tasks](source-tasks.json). Use the original historical `research-publications` handoff and actual accepted private snapshots before any source use claims.
 

@@ -127,7 +127,7 @@
       "denominator": "Eligible comparable works and comparator coverage",
       "date_role": "Citation observation window and publication year",
       "eligibility": "Compare like field, publication year, work type and observation horizon; citations are reach proxies",
-      "unavailable_reason": "Qualified comparator population, aligned observation windows and normalisation unavailable",
+      "unavailable_reason": "Comparable cross-provider series is unavailable. The retained OpenAlex benchmark and its eligibility coverage are reported separately on Citation source observations.",
       "unit": "count",
       "readiness": "evidence-dependent",
       "aggregation": "Distinct identities within cohort; ratios recompute from totals; categories may overlap",

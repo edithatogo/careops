@@ -20,9 +20,13 @@ import uuid
 import zlib
 
 try:
-    from .prepare_publication_outcome_measures import VERSION as METRIC_VERSION, reference_counts, unwrap
+    from .prepare_publication_outcome_measures import (
+        RETAINED_OA_VERSION, VERSION as METRIC_VERSION, reference_counts, unwrap,
+    )
 except ImportError:
-    from prepare_publication_outcome_measures import VERSION as METRIC_VERSION, reference_counts, unwrap
+    from prepare_publication_outcome_measures import (
+        RETAINED_OA_VERSION, VERSION as METRIC_VERSION, reference_counts, unwrap,
+    )
 
 BASELINE = "PublicationOutcomeBaseline"
 FACT = "PublicationOutcomeVersionFact"
@@ -275,13 +279,13 @@ def measure_tmdl():
     return "\n".join(result) + "\n"
 
 
-def view_tmdl():
+def view_tmdl(metric_version=METRIC_VERSION):
     fields = {"SnapshotID": "string", "ViewLabel": "string", "Available": "boolean",
               "ViewOrder": "int64", **META_FIELDS}
     # ViewLabel appears in META_FIELDS; dict union retains one column definition.
     current = {"SnapshotID": dax("current"), "ViewLabel": dax("Current / restated evidence"),
                "Available": "TRUE()", "ViewOrder": "0", "CutoffExclusive": "MAXX(ReportingWindow, ReportingWindow[ReportMonthEndExclusive])",
-               "CapturedUTC": "UTCNOW()", "MetricVersion": dax(METRIC_VERSION),
+               "CapturedUTC": "UTCNOW()", "MetricVersion": dax(metric_version),
                "ModelRevision": dax(MODEL_REVISION), "ReportRevision": dax(REPORT_REVISION),
                "SourceVersions": 'CONCATENATEX(SUMMARIZE(RetainedHistoryKeys, RetainedHistoryKeys[Source], RetainedHistoryKeys[LastBatchID]), RetainedHistoryKeys[Source] & ":" & RetainedHistoryKeys[LastBatchID], "; ") & "; OpenAlex: retained raw hashes in OA evidence"',
                "InputSHA256": "BLANK()"}
@@ -299,6 +303,47 @@ def view_tmdl():
     return result
 
 
+def _current_metric_version(publication):
+    versions = set(re.findall(r"(?m)^\t+annotation RIMSMetricVersion = ([^\r\n]+)$", publication))
+    if versions == {METRIC_VERSION}:
+        return METRIC_VERSION
+    if not versions or not versions <= {METRIC_VERSION, RETAINED_OA_VERSION}:
+        raise ValueError("Governed native metric version missing or unknown")
+    members = re.split(r"(?m)(?=^\t(?:measure|column|partition) )", publication)
+    oa = [member for member in members if member.startswith("\tmeasure 'K02 ")]
+    version = f"\t\tannotation RIMSMetricVersion = {RETAINED_OA_VERSION}"
+    if len(oa) != 6 or any(member.splitlines().count(version) != 1 for member in oa):
+        raise ValueError("Current open-access measure versions disagree")
+    return RETAINED_OA_VERSION
+
+
+def reconcile_current_view_version(preimage, expected_sha256):
+    """Reconcile the current view to the saved measures without changing any frozen row."""
+    if hashlib.sha256(preimage).hexdigest() != expected_sha256:
+        raise ValueError("Exact native preimage mismatch")
+    definition = copy.deepcopy(unwrap(json.loads(preimage)))
+    by_path = {part["path"]: part for part in definition["parts"]}
+    if len(by_path) != len(definition["parts"]):
+        raise ValueError("Duplicate native definition parts require reconciliation")
+    publication = by_path["definition/tables/Publication.tmdl"]
+    metric_version = _current_metric_version(base64.b64decode(publication["payload"], validate=True).decode())
+    view = by_path[f"definition/tables/{VIEW}.tmdl"]
+    text = base64.b64decode(view["payload"], validate=True).decode()
+    anchor = 'ROW("SnapshotID", "current",'
+    if text.count(anchor) != 1:
+        raise ValueError("Current publication view definition changed")
+    head, current = text.split(anchor, 1)
+    row, separator, remainder = current.partition("\n")
+    pattern = r'("MetricVersion", ")(' + "|".join(map(re.escape, (
+        METRIC_VERSION, RETAINED_OA_VERSION,
+    ))) + r')(")'
+    row, changed = re.subn(pattern, lambda match: match[1] + metric_version + match[3], row)
+    if changed != 1 or not separator:
+        raise ValueError("Current publication view has no single recognised metric version")
+    view["payload"] = base64.b64encode((head + anchor + row + separator + remainder).encode()).decode()
+    return definition
+
+
 def prepare(preimage: bytes, expected_sha256: str, baseline):
     if hashlib.sha256(preimage).hexdigest() != expected_sha256:
         raise ValueError("Exact native preimage mismatch")
@@ -314,8 +359,9 @@ def prepare(preimage: bytes, expected_sha256: str, baseline):
         raise ValueError("Existing snapshot objects must be reconciled, never overwritten")
     publication = base64.b64decode(parts["definition/tables/Publication.tmdl"]["payload"], validate=True).decode()
     for name in ("K02 Known open publications", "K02 Known closed publications", "K02 Unknown OA publications"):
-        if f"measure '{name}'" not in publication or METRIC_VERSION not in publication:
+        if f"measure '{name}'" not in publication:
             raise ValueError("Governed native outcome definitions missing or version drift")
+    current_metric_version = _current_metric_version(publication)
     dependencies = {
         "PublicationFacility": ("CanonicalKey", "FacilityKey"),
         "Facility": ("FacilityKey",), "Date": ("Date",),
@@ -379,7 +425,7 @@ def prepare(preimage: bytes, expected_sha256: str, baseline):
            or sum(row[k] for k in ("OAOpen", "OAClosed", "OAUnknown")) != 1
            for row in baseline):
         raise ValueError("Frozen snapshot classification, identity or non-issuance contract differs")
-    generated = {BASELINE: baseline_tmdl(baseline), FACT: _table(FACT, FIELDS, fact_expression(), True, measure_tmdl()), VIEW: view_tmdl()}
+    generated = {BASELINE: baseline_tmdl(baseline), FACT: _table(FACT, FIELDS, fact_expression(), True, measure_tmdl()), VIEW: view_tmdl(current_metric_version)}
     for name, content in generated.items():
         definition["parts"].append({"path": f"definition/tables/{name}.tmdl", "payloadType": "InlineBase64", "payload": base64.b64encode(content.encode()).decode()})
     model = parts[MODEL_PATH]

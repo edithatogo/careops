@@ -1,3 +1,23 @@
+## Implementation closeout — 21 November 2026
+
+P18–P21 are the bounded ingestion qualification for the already accepted
+enrichment generation. Their controlled run, output reconciliation and
+restoration are implementation work. Natural source runs and future
+generations belong to [source operations](../source_operations_20261121/index.md).
+
+The corrected 21 November run verified 4,032 unique source/publication pairs
+over 1,344 frozen publications, with 1,311 Semantic Scholar matches and zero
+deferred. It wrote the verified registry CSV and source receipt. All 1,361
+registry source keys were unique. The key, PMID and item ETag readbacks matched
+the pre-run list.
+
+The first run exposed a second guard, which assumed that the current model and
+frozen history had equal PubMed row counts. The 11 model records beyond the
+frozen history already exist in the registry. The corrected flow verifies
+existing rows and exports the evidence when no admission is needed. Any new
+admission requires exact committed-history key parity. The final flow has its
+original recurrence and connection references and is Stopped.
+
 ## Semantic Scholar silver adoption — 7 November 2026
 
 The [accepted B2 generation](../../../docs/B2_COMMITTED_GENERATIONS_20261107.md)
@@ -80,7 +100,7 @@ Legend: `[x]` accepted evidence, `[~]` active implementation/wait with a live pr
 - [x] **P10 — Finish deferred exact-identifier lookups.** All 44 remaining
   identifiers matched. The frozen scope has zero deferred and is archived.
   [B2 acceptance](../../../docs/B2_COMMITTED_GENERATIONS_20261107.md).
-- [ ] **P11 — Retain one native continuation waiting on P10.** Existing `private/ops/2026-11-03-semantic-scholar-complete/continue-after-collection.py`, recovery session44465. Preserve one owner; verify actual process before restart. Waiting is not native completion.
+- [x] **P11 — Dispose of the original waiting continuation.** The accepted B2 adoption and P12–P17 supersede the old waiting process. The original driver remains part of the historical evidence. P18–P21 qualify the separate ingestion flow.
 
 ## C. Promote the changed generation once
 
@@ -92,10 +112,20 @@ These commands run automatically in order through P11; use them manually only af
 - [x] **P15 — Complete transactional refresh.** All four source tables completed in one transactional refresh attempt.
 - [x] **P16 — Reconcile changed native source bytes and fields.** All ten loaded replacement page hashes, 45 record payloads and field-path sets, and 4,032 live evidence rows reconciled. Reuse the accepted receipt for the other 71 pages.
 - [x] **P17 — Reconcile the canonical contract for this adoption.** All 1,351 live canonical rows and values compare exactly before and after. The monthly/export definitions were outside the four-table refresh. Reuse their earlier accepted evidence.
-- [ ] **P18 — Run the bounded native ingestion flow once.** `python "$OPS/finish-flow.py"`; exact preimage guard, temporary manual trigger, existing qualified CLI route, one run, terminalSucceeded receipt.
-- [ ] **P19 — Verify admissions and deduplication.** Read actual run action content: expected evidence counts, zero unintended admission candidates and all1,348 existing registry source keys unique. Do not collapse distinct canonical publications to deduplicate provider requests.
-- [ ] **P20 — Restore and independently read native state.** Flow driver disables and restores original recurrence and valid connection-reference map; exact stored definition and runtimeStopped readback. No schedule activation.
-- [ ] **P21 — Accept the complete generation.** `python "$OPS/verify-final-flow.py"`; require `PASS_COMPLETE_FROZEN_LOOKUP_SET`, collectionComplete true, zero deferred, accepted model/byte/run/restoration receipts. Prepared scripts or a quota checkpoint cannot close this task.
+- [x] **P18 — Run the bounded native ingestion flow.** Used the saved original
+  flow and the qualified management route with a temporary manual trigger. The
+  first attempt failed before any registry or file writes. The corrected run
+  succeeded.
+- [x] **P19 — Verify admissions and deduplication.** Runtime evidence confirmed
+  zero admissions and 1,361 unique registry keys. Independent SharePoint reads
+  before and after agreed on all keyed rows and item ETags.
+- [x] **P20 — Restore and independently read native state.** Disabled the flow,
+  restored the original recurrence and retained its connection reference map.
+  Exact stored definition and management readback confirmed Stopped.
+- [x] **P21 — Accept the complete generation.** Reused accepted B2 archive and
+  model bytes. The successful native evidence and storage receipt confirmed
+  complete collection and zero deferred. Routine execution is owned by source
+  operations.
 
 ## D. Close out without repeating accepted checks
 
@@ -123,7 +153,8 @@ Do not run a second copy while P09 owns the cache. The controller state records 
 - [x] **P26 — Publish and verify consolidated native documentation.** Two versioned files, exact byte readback/history, existing field guide22.0/catalogue35.0 with all prior controls preserved, Loop113 reopened and rendered. [Native documentation acceptance](../../../docs/PUBLICATION_FREE_API_NATIVE_DOCUMENTATION_20261103.md). No new login, schedule or sharing change.
 - [x] **P27 — Integrate the source packet through existing GitHub main.** Merge latest origin/main into the owned lane, run the required integration checks once, perform the exact packet preflight, push with normal hooks, create the bounded PR, consume required checks, merge and verify main contains the exact accepted source. Preserve the original dirty checkout and other worktrees. Do not declare this complete from a local commit or PR creation.
 
-The earlier collection hold is superseded by accepted B2 and the silver model adoption above. P18–P21 remain separate ingestion work.
+The earlier collection hold is superseded by accepted B2 and the silver model
+adoption. The 21 November controlled ingestion closeout above fulfils P18–P21.
 
 P27 terminal evidence: [PR132](https://github.com/edithatogo/research-publications/pull/132) merged as `cbbb31afdd6f12e6e4f6f7046358f58f224ca140`; all23 accepted packet paths match main exactly. Source-only validation, Python3.15.1 locked artifact dependencies, source security and the existing automated review all passed. Original dirty checkout and other worktrees were preserved.
 
@@ -132,9 +163,9 @@ P27 terminal evidence: [PR132](https://github.com/edithatogo/research-publicatio
 - [x] Verify live collector/continuation handles, retained coverage and cooldown;
   execute selected single-lookup/native-stage tests. See
   [review](review-current-20261103.md).
-- [ ] P10–P21 remain incomplete. Latest inspected attempt13 returned429 at
-  14:46 Brisbane, with next permitted request15:46 and45 deferred. Existing
-  controller and native continuation retain sole execution ownership.
+P10–P21 were incomplete at this review. Attempt 13 returned 429 at 14:46
+Brisbane, with the next permitted request at 15:46 and 45 deferred. The
+existing controller and continuation retained execution ownership for that attempt.
 
 ## Later 3 November status reconciliation — no restart
 

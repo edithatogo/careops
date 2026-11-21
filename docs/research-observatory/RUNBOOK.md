@@ -36,3 +36,9 @@ The November snapshots have 1,213 matching PubMed IDs, 14 DOI disagreements and 
 ```
 
 Code delivery uses the source tests, rights for the shipped material and the repository's protected checks. Cohort validation and independent review apply to releasing research findings. [Design](DESIGN.md) and [visualisations](VISUALISATIONS.md) describe the methods and available outputs.
+
+The 21 November technical replay ran 154 source tests on the pinned
+Python 3.15.1 interpreter and reproduced the retained public identifier
+overlap and disagreement counts. The inputs are discovery candidates.
+Recurring acquisition follows the
+[RIMS source operations plan](../../modules/careops-rims/conductor/tracks/source_operations_20261121/plan.md).

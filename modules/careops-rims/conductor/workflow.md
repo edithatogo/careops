@@ -1,3 +1,13 @@
+## Implementation and operations — 21 November 2026
+
+Apply the [implementation and operations sequence](IMPLEMENTATION_AND_OPERATIONS.md)
+to the whole RIMS programme. Implementation includes the controlled native
+verification required to prove the feature. Read the output and verify
+protected state and recovery where they are part of that feature. Track
+production rollout, naturally scheduled execution, routine monitoring and
+delivery in the operations sequence. Each retained requirement has one current
+track and keeps its original evidence and authority.
+
 ## Bronze-first layer dispatch — 7 November 2026
 
 The user-selected [bronze/silver/gold/platinum map](../docs/MEDALLION_DELIVERY.md)
@@ -6,12 +16,11 @@ retrieval, the45-item Semantic Scholar queue when access changes, and gap-only
 funding raw-generation closure in their existing tracks. Bronze has raw landing
 and committed-generation stages; neither creates new infrastructure. Accepted
 bounded captures remain accepted. Then adopt qualified generations through silver
-and gold, followed by selected platinum implementation. All email/notification
-work and scheduled verification stays in the final track registered last. Prior
-bronze deferral and digest-first ordering below are historical. No native action
-or source-wide completion is implied.
+and gold, followed by selected platinum implementation. The current operations
+sequence above governs routine work. Prior bronze deferral and digest-first
+ordering below are historical.
 
-## Execution order — 7 November 2026
+## Earlier execution order — 7 November 2026
 
 User direction supersedes prior D5/D7 sequencing: all remaining email,
 notification and scheduled-occurrence checks are held in the [last track](tracks/final_delivery_and_scheduled_checks_20261107/plan.md).

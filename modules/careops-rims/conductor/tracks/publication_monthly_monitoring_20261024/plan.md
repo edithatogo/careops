@@ -1,5 +1,10 @@
 # Plan — Publication monthly follow-up and monitoring
 
+This track owns natural monthly acceptance in the
+[RIMS operations sequence](../../IMPLEMENTATION_AND_OPERATIONS.md). The
+exporter and observer repair and controlled recovery below are completed
+implementation history.
+
 ## Current selected scope — 6 November 2026
 
 D7/RMD-05 is scheduled acceptance pending, not blocked implementation. Preserve the 1 December 2026 Brisbane 07:00 export, 10:00 deadline and 10:05 observer. One post-occurrence natural-origin/output/timeliness/correlation check remains required for monthly operational qualification. No pre-due polling, extra automation or manual substitute; unrelated core delivery can close earlier.

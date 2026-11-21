@@ -1,5 +1,12 @@
 # Final delivery and scheduled checks
 
+The [operations sequence](../../IMPLEMENTATION_AND_OPERATIONS.md) assigns
+natural collector and writer runs to [source operations](../source_operations_20261121/index.md).
+[Monthly monitoring](../publication_monthly_monitoring_20261024/index.md)
+owns RMD-05 and its existing date. This track owns authorised delivery,
+notifications and subscriptions. The earlier transfer records below preserve
+the original task references.
+
 This is the last execution track, selected by the user on 7 November 2026.
 Finish selected implementation first. All remaining email/newsletter/channel,
 notification/alert and scheduled-occurrence verification work is held here.
@@ -30,14 +37,13 @@ text are historical context, not commands to execute automatically.
 - [ ] Finalise the selected digest/send path and deliver once only after exact send authority; retain receipt/ledger outcome. Prepared content remains unsent.
 - [ ] Complete only selected email/newsletter/channel adapters and notifications, including opt-in/opt-out and duplicate suppression. Grants/collaborative extensions remain deferred until selected.
 - [ ] Qualify only selected notification/subscription lifecycle and access behavior; reuse accepted cases.
-- [ ] Reconcile due natural source/output occurrences using existing owners and schedules. RMD-05 retains its December date.
 - [ ] Record one final result in the existing handoff; no new recurring checks or blanket operating-window matrix.
 
 ## Transferred task provenance
 
 The original text below preserves IDs and conditions, including superseded dated
 requirements. It is reference material, not additional approval gates or a new
-forty-task acceptance matrix. Apply the five selected tasks above and current
+forty-task acceptance matrix. Apply the selected tasks above and current
 minimal scope. Missing evidence remains missing; do not repeat accepted work.
 
 
