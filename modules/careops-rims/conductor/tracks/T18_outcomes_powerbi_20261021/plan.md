@@ -38,5 +38,15 @@ comparable citation reach have their own scoped dispositions.
 - Publication Sources & Quality reports the retained field paths separately
   from match and missing counts. The working model returned 140 Europe PMC,
   232 OpenAlex and 45 Semantic Scholar paths.
-- The report uses the OpenAlex benchmark and coverage for eligible works.
-  The cross-provider scorecard indicator stays unavailable.
+- The interactive report compares OpenAlex, Europe PMC and Semantic Scholar
+  using the same works on each pair's latest shared UTC observation day.
+  Coverage uses the selected canonical works. The three pairs contain 1,239,
+  1,264 and 1,223 works on 2 November 2026. The paginated report includes the
+  paired counts, dates and median absolute gaps. K03 is a report comparison
+  with a separate field-weighted OpenAlex benchmark.
+- Publication Sources & Quality shows 120 DataCite candidate references to
+  current register publications. Two more references share one external DOI.
+  The paginated summary reports the linked and external scopes. The source
+  records preserve original relation type, direction and evidence lineage.
+
+[Publication technical implementation and source coverage](../../../docs/PUBLICATION_WIDER_TECHNICAL.md)

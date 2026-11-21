@@ -1,5 +1,5 @@
 {
-  "version": "T18-scorecard-20261120.1",
+  "version": "T18-scorecard-20261121.1",
   "delivery_state": "Four of the 23 indicators read current values from the same research model as the dashboard and paginated report. Power BI Goals stores scorecard history.",
   "native_controls": "Power BI Goals; leave unsupported style tokens to native controls",
   "groups": [
@@ -64,12 +64,12 @@
           "indicator_id": "K03",
           "name": "Comparable citation reach",
           "report_visual": null,
-          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "period": "Provider-pair UTC observation days shown on Citation source observations",
           "target": null,
           "owner": null,
           "status_rules": null,
-          "state": "unavailable-until-qualified-visual-and-data",
-          "reason": "Qualified comparator population, aligned observation windows and normalisation unavailable"
+          "state": "reported-as-paired-comparisons",
+          "reason": "Provider-specific medians, agreement and coverage use different eligible pairs. The report carries the comparisons alongside the separate OpenAlex field-weighted benchmark."
         }
       ]
     },

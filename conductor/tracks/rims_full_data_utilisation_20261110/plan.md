@@ -9,10 +9,13 @@ coverage. The OpenAlex citation measure uses five retained typed fields and
 keeps incomplete windows unassessed. Crossref and OpenCitations retain
 separate counts and citation observations.
 
-DataCite dataset references retain their existing archived assertion path.
-They need a current archive projection with exact canonical output keys
-before entering the working publication relationship table. The 17-source
-programme includes other domains and further field-level consumer work.
+DataCite dataset references use the existing portfolio connection table.
+The retained source files and current canonical DOI bindings agree with
+120 exposed candidate links. Two references share one external target.
+The working reports use the eight relevant publication sources with
+source-specific measures and typed references. See the
+[publication coverage and field use](../../../modules/careops-rims/docs/PUBLICATION_WIDER_TECHNICAL.md).
+The 17-source programme also has field-level work in its other domains.
 
 [Publication reader and contracts](../../../modules/careops-rims/conductor/tracks/T18_outcomes_powerbi_20261021/plan.md) ·
 [Source operations](../../../modules/careops-rims/conductor/tracks/source_operations_20261121/plan.md)
