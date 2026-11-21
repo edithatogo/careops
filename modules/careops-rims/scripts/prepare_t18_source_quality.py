@@ -6,7 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 """
 import base64
 import copy
+import hashlib
 import json
+from uuid import NAMESPACE_URL, uuid5
 
 from scripts.dashboard_reader_source import direct, visual
 from scripts.deploy_report_definition import fingerprint, parts
@@ -157,11 +159,14 @@ def prepare_publication_reach_report(before, *, expected_sha256):
         docs[path] = item
     return replace_parts(before, {p: (json.dumps(doc, indent=2) + '\n').encode() for p, doc in docs.items()})
 
+OUTSIDE_SNAPSHOT_WORK_FILTER = (
+    'NOT ISBLANK(Publication[CanonicalKey]) && (NOT FacilityFiltered || Publication[CanonicalKey] IN MatchedKeys)'
+)
 COVERAGE_MEASURES = {
-    'T18 Source outside snapshot pairs': '''VAR FacilityFiltered = ISFILTERED(Facility) || ISFILTERED(PublicationFacility)
+    'T18 Source outside snapshot pairs': f'''VAR FacilityFiltered = ISFILTERED(Facility) || ISFILTERED(PublicationFacility)
 VAR MatchedKeys = VALUES(PublicationFacility[CanonicalKey])
 VAR Works = FILTER(VALUES(Publication[CanonicalKey]),
-    NOT FacilityFiltered || Publication[CanonicalKey] IN MatchedKeys)
+    {OUTSIDE_SNAPSHOT_WORK_FILTER})
 VAR Observed = CALCULATETABLE(VALUES(PublicationSourceEvidence[CanonicalKey]),
     REMOVEFILTERS(PublicationSourceEvidence[Disposition]))
 RETURN IF(HASONEFILTER(PublicationSourceEvidence[Source]),
@@ -316,3 +321,67 @@ def prepare(before, *, expected_sha256):
             doc['position']['height'] = 264
             updates[path] = doc
     return replace_parts(before, {p: (json.dumps(doc, indent=2) + '\n').encode() for p, doc in updates.items()})
+
+
+EXPRESSION_PATH = "definition/expressions.tmdl"
+EXPRESSION = "PublicationEnrichmentSupplement"
+SOURCE_TABLES = (
+    "PublicationSourceEvidence",
+    "PublicationSourceRecordChunks",
+    "PublicationSourceArchiveChunks",
+    "PublicationSourceFields",
+)
+PROVIDERS = frozenset({"Europe PMC", "OpenAlex", "Semantic Scholar"})
+
+
+def append_enrichment_supplement(before, page, *, expected_sha256, expected_pairs):
+    """Keep the registered archive readers and admit only the supplied new pairs."""
+    if fingerprint(before) != expected_sha256:
+        raise ValueError("Complete model preimage drift")
+    if not 0 < len(page) <= 2 * 1024 * 1024:
+        raise ValueError("Expected a bounded supplemental page")
+    entries = json.loads(page)
+    pairs = {(row["key"], row["source"]) for row in entries}
+    works = {key for key, _ in pairs}
+    if (not works or pairs != {(key, provider) for key in works for provider in PROVIDERS}
+            or len(entries) != len(pairs) or pairs != expected_pairs
+            or any(not row["key"] or not row["identifier"] or row["status"] != "matched"
+                   or len(row["versions"]) != 1 or not row["versions"][0]["record"]
+                   or not row["versions"][0]["observed"] for row in entries)):
+        raise ValueError("The supplement must contain the exact matched provider/work pairs")
+
+    files = parts(before)
+    expressions = files[EXPRESSION_PATH].decode()
+    if f"expression {EXPRESSION} " in expressions:
+        raise ValueError("A previously admitted supplement must be reconciled")
+    digest = hashlib.sha256(page).hexdigest()
+    name = "publication-enrichment-" + digest[:16] + ".json"
+    encoded = base64.b64encode(page).decode()
+    chunks = ",\n\t\t\t".join(
+        json.dumps(encoded[offset:offset + 8000]) for offset in range(0, len(encoded), 8000)
+    )
+    expression = (
+        f"\n\nexpression {EXPRESSION} =\n"
+        f"\t\tBinary.FromText(Text.Combine({{\n\t\t\t{chunks}\n\t\t}}, \"\"), BinaryEncoding.Base64)\n"
+        f"\tlineageTag: {uuid5(NAMESPACE_URL, 'rims/publication/enrichment-supplement')}\n"
+    )
+    updates = {EXPRESSION_PATH: (expressions.rstrip("\n") + expression).encode()}
+
+    base_union = "Table.Combine({Selected,SilverSelected})"
+    add_page = (
+        f'if Binary.Length({EXPRESSION})={len(page)} then '
+        f'#table(type table [Name=text,Content=binary], {{{{"{name}",{EXPRESSION}}}}}) '
+        'else error "Enrichment supplement length mismatch"'
+    )
+    for table in SOURCE_TABLES:
+        path = f"definition/tables/{table}.tmdl"
+        text = files[path].decode()
+        if text.count(base_union) != 1:
+            raise ValueError("Existing archive union changed")
+        expected_guards = 0 if table == "PublicationSourceArchiveChunks" else 2
+        if text.count("=4032") != expected_guards:
+            raise ValueError("Existing publication pair count changed")
+        text = text.replace(base_union, f"Table.Combine({{Selected,SilverSelected,{add_page}}})")
+        text = text.replace("=4032", f"={4032 + len(pairs)}")
+        updates[path] = text.encode()
+    return replace_parts(before, updates)

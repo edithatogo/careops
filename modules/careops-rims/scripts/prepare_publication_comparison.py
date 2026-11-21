@@ -10,7 +10,13 @@ from scripts.build_t18_paginated import ET, NS, dax_string, publication_coverage
 from scripts.dashboard_reader_source import direct, visual
 from scripts.deploy_report_definition import fingerprint, parts
 from scripts.prepare_t18_indicator_model import TABLE
-from scripts.prepare_t18_source_quality import CITATIONS_PAGE, PAGE, replace_parts
+from scripts.prepare_t18_source_quality import (
+    CITATIONS_PAGE,
+    COVERAGE_MEASURES,
+    OUTSIDE_SNAPSHOT_WORK_FILTER,
+    PAGE,
+    replace_parts,
+)
 from scripts.xml_security import fromstring as secure_xml_fromstring
 
 MODEL_PART = f"definition/tables/{TABLE}.tmdl"
@@ -25,7 +31,7 @@ CITATION_FIELDS = {
     "Semantic Scholar": "citationCount",
 }
 STATISTICS = {
-    "Day": ("IF(NOT ISBLANK(LatestDay), FORMAT(LatestDay, \"yyyy-MM-dd\"))", None),
+    "Day": ("IF(NOT ISBLANK(SelectedDay), FORMAT(SelectedDay, \"yyyy-MM-dd\"))", None),
     "Paired works": ("IF(COUNTROWS(VisibleWorks) > 0, COALESCE(COUNTROWS(Cohort), 0))", "#,0"),
     "Coverage": ("DIVIDE(COALESCE(COUNTROWS(Cohort), 0), COUNTROWS(VisibleWorks))", "0.0%"),
     "Left median": ("MEDIANX(Cohort, [LeftCount])", "#,0.0"),
@@ -36,6 +42,17 @@ STATISTICS = {
 DATACITE_KIND = "datacite_research_output_reference"
 DATACITE_COUNT = "DataCite selected publication references"
 DATACITE_OUTSIDE = "DataCite targets outside retained publications"
+COMPARISON_DAY = (
+    "VAR CountsByDay = GROUPBY(PairsByDay, [ComparisonDay], \"PairedWorks\", COUNTX(CURRENTGROUP(), 1))",
+    "VAR SelectedDay = MAXX(TOPN(1, CountsByDay, [PairedWorks], DESC, [ComparisonDay], DESC), [ComparisonDay])",
+    "VAR Cohort = FILTER(PairsByDay, [ComparisonDay] = SelectedDay)",
+)
+COMPARISON_NOTE = (
+    "Each pair uses the shared UTC day with the most matched works. Ties go to the latest day. "
+    "Coverage is the share of selected works with both counts. Differences are left minus right. "
+    "Crossref and OpenCitations appear above with their own coverage."
+)
+APPENDIX_PERIOD = "Most complete shared UTC day"
 
 VISIBLE_WORKS = """VAR FacilityFiltered = ISFILTERED(Facility) || ISFILTERED(PublicationFacility)
 VAR FacilityKeys = VALUES(PublicationFacility[CanonicalKey])
@@ -95,8 +112,7 @@ def _comparison(left, right):
         _observations("Left", left, CITATION_FIELDS[left]),
         _observations("Right", right, CITATION_FIELDS[right]),
         "VAR PairsByDay = NATURALINNERJOIN(CleanLeft, CleanRight)",
-        "VAR LatestDay = MAXX(PairsByDay, [ComparisonDay])",
-        "VAR Cohort = FILTER(PairsByDay, [ComparisonDay] = LatestDay)",
+        *COMPARISON_DAY,
     ))
 
 
@@ -167,6 +183,32 @@ def prepare_model(before, *, expected_sha256):
     return replace_parts(before, {MODEL_PART: (source[:anchor] + "\n".join(lines) + source[anchor:]).encode()})
 
 
+def reconcile_backfill_comparisons(before, *, expected_sha256):
+    """Protect the representative same-day comparison when small batches are appended."""
+    if fingerprint(before) != expected_sha256:
+        raise ValueError("Complete model preimage drift")
+    source = parts(before)[MODEL_PART].decode()
+    indent = "\n\t\t\t"
+    old_cohort = indent.join((
+        "VAR LatestDay = MAXX(PairsByDay, [ComparisonDay])",
+        "VAR Cohort = FILTER(PairsByDay, [ComparisonDay] = LatestDay)",
+    ))
+    if source.count(old_cohort) != len(PAIRS) * len(STATISTICS):
+        raise ValueError("Existing citation comparison measures changed")
+    old_day = STATISTICS["Day"][0].replace("SelectedDay", "LatestDay")
+    if source.count(old_day) != len(PAIRS):
+        raise ValueError("Existing comparison dates changed")
+    source = source.replace(old_cohort, indent.join(COMPARISON_DAY)).replace(old_day, STATISTICS["Day"][0])
+    new_coverage = indent.join(COVERAGE_MEASURES["T18 Source outside snapshot pairs"].splitlines())
+    old_coverage = new_coverage.replace(
+        OUTSIDE_SNAPSHOT_WORK_FILTER, "NOT FacilityFiltered || Publication[CanonicalKey] IN MatchedKeys",
+    )
+    if source.count(old_coverage) != 1:
+        raise ValueError("Existing source coverage filter changed")
+    source = source.replace(old_coverage, new_coverage)
+    return replace_parts(before, {MODEL_PART: source.encode()})
+
+
 def _page_updates(files, prefix, page, visuals):
     items = [
         json.loads(raw)["position"] for path, raw in files.items()
@@ -201,9 +243,7 @@ def prepare_report(before, *, expected_sha256):
     charts = [visual(
         files, "publication-citation-comparison-note", "textbox", (24, y, width, 86),
         "Same-day citation index comparison",
-        text="Citation comparisons use works matched by both indexes on their latest shared UTC day. "
-             "Coverage is the share of selected works with both counts. Differences are left minus right. "
-             "Crossref and OpenCitations are shown separately above with their own coverage.",
+        text=COMPARISON_NOTE,
     )]
     table_height = 240
     table_spacing = 12
@@ -317,7 +357,7 @@ def prepare_paginated(before, *, expected_sha256, model_revision):
     appendix_context = (
         '""Evidence"", ""Each pair covers the same publications on its displayed UTC day. '
         'OpenAlex field-weighted impact uses a separate four-year window."", '
-        '""Period"", ""Latest shared UTC day for each pair""'
+        '""Period"", ""' + APPENDIX_PERIOD + '""'
     )
     command.text, matched = re.subn(
         r'(""MetricID"", ""K03"", ""Label"", ""[^"]+"", ""Value"", BLANK\(\), ""Unit"", ""count"", )'
@@ -340,4 +380,33 @@ def prepare_paginated(before, *, expected_sha256, model_revision):
     height.text = "4.2cm"
     notice.text = "23.2cm"
     element(".//r:Textbox[@Name='PublicationCoverage']//r:FontSize").text = "9pt"
+    return replace_parts(before, {rdl: ET.tostring(root, encoding="utf-8", xml_declaration=True)})
+
+
+def reconcile_comparison_note(before, *, expected_sha256):
+    if fingerprint(before) != expected_sha256:
+        raise ValueError("Complete report preimage drift")
+    path = CITATIONS_PAGE + "visuals/publication-citation-comparison-note/visual.json"
+    note = json.loads(parts(before)[path])
+    paragraph = note["visual"]["objects"]["general"][0]["properties"]["paragraphs"][0]["textRuns"][0]
+    if "latest shared UTC day" not in paragraph["value"]:
+        raise ValueError("Existing citation comparison note changed")
+    paragraph["value"] = COMPARISON_NOTE
+    return replace_parts(before, {path: (json.dumps(note, indent=2) + "\n").encode()})
+
+
+def reconcile_comparison_appendix(before, *, expected_sha256, model_revision):
+    if fingerprint(before) != expected_sha256 or not re.fullmatch("[0-9a-f]{64}", model_revision):
+        raise ValueError("Complete paginated preimage and model revision required")
+    files = parts(before)
+    rdl, = [path for path in files if path.endswith(".rdl")]
+    root = secure_xml_fromstring(files[rdl], forbid_dtd=True)
+    namespaces = {"r": NS}
+    command = root.find(".//r:DataSet[@Name='Indicators']/r:Query/r:CommandText", namespaces)
+    revision = root.find(".//r:ReportParameter[@Name='AcceptedModelRevision']/r:DefaultValue/r:Values/r:Value", namespaces)
+    old_period = '""Period"", ""Latest shared UTC day for each pair""'
+    if command is None or revision is None or command.text.count(old_period) != 1:
+        raise ValueError("Existing citation appendix definition changed")
+    command.text = command.text.replace(old_period, '""Period"", ""' + APPENDIX_PERIOD + '""')
+    revision.text = model_revision
     return replace_parts(before, {rdl: ET.tostring(root, encoding="utf-8", xml_declaration=True)})
