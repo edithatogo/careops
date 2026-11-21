@@ -20,6 +20,22 @@ VERSION = "T18-publications-1"
 OPEN = frozenset({"gold", "green", "hybrid", "bronze", "diamond"})
 KNOWN = OPEN | {"closed"}
 RETAINED_OA_VERSION = "T18-publications-2"
+COMPLETE_MONTH_PUBLICATIONS = """VAR HasSelection = ISFILTERED('Date'[YearMonth])
+VAR FirstVisibleDay = MIN('Date'[Date])
+VAR StartDate =
+    IF(HasSelection,
+        IF(NOT ISBLANK(FirstVisibleDay), DATE(YEAR(FirstVisibleDay), MONTH(FirstVisibleDay), 1)),
+        MAX(ReportingWindow[ReportMonthStart]))
+VAR EndExclusive = IF(NOT ISBLANK(StartDate), EDATE(StartDate, 1))
+VAR CutoffExclusive = MAX(ReportingWindow[ReportMonthEndExclusive])
+RETURN IF(
+    (NOT HasSelection || HASONEVALUE('Date'[YearMonth]))
+        && NOT ISBLANK(EndExclusive)
+        && NOT ISBLANK(CutoffExclusive)
+        && EndExclusive <= CutoffExclusive,
+    CALCULATE([Publications], REMOVEFILTERS('Date'),
+        DATESBETWEEN('Date'[Date], StartDate, EndExclusive - 1),
+        KEEPFILTERS(Publication[PublicationDatePrecision] IN {"day", "month"})))"""
 
 
 def oa_expression(statuses):

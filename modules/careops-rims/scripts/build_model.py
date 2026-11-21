@@ -4,6 +4,7 @@ import csv
 import json
 import uuid
 from pathlib import Path
+from prepare_publication_outcome_measures import COMPLETE_MONTH_PUBLICATIONS
 from project_utils import ROOT, m_text, save_json
 
 SOURCE = 'https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres'
@@ -125,7 +126,7 @@ def build() -> None:
         measure('Query Warnings','COUNTROWS(FILTER(SearchAudit, SearchAudit[Warnings] <> ""))'),
         measure('Configured Facility Searches','COUNTROWS(Facility)'),
         measure('Register Row Count','VAR N = [Publications] RETURN IF(N > 0, N, BLANK())'),
-        measure('Selected Month Publications',"VAR HasSelection = ISFILTERED('Date'[YearMonth])\nVAR ValidSelection = NOT(HasSelection) || HASONEVALUE('Date'[YearMonth])\nVAR StartDate = IF(HasSelection, DATE(YEAR(MIN('Date'[Date])), MONTH(MIN('Date'[Date])), 1), MAX(ReportingWindow[ReportMonthStart]))\nVAR EndDate = EDATE(StartDate, 1)\nRETURN IF(ValidSelection, CALCULATE([Publications], REMOVEFILTERS('Date'), DATESBETWEEN('Date'[Date], StartDate, EndDate-1), KEEPFILTERS(Publication[PublicationDatePrecision] IN {\"day\", \"month\"})), BLANK())"),
+        measure('Selected Month Publications', COMPLETE_MONTH_PUBLICATIONS),
         measure('Monthly Register Row Count','VAR N = [Selected Month Publications] RETURN IF(N > 0, N, BLANK())'),
     ]
     facility=table('Facility',[column('Facility',n) for n in ['FacilityKey','FacilityName','FacilityGroup','PubMedQuery']], 'Table.SelectColumns(FacilityDefinitions,{"FacilityKey","FacilityName","FacilityGroup","PubMedQuery"})')

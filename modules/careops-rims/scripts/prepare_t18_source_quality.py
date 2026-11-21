@@ -8,8 +8,9 @@ import base64
 import copy
 import json
 
+from scripts.dashboard_reader_source import direct, visual
 from scripts.deploy_report_definition import fingerprint, parts
-from scripts.dashboard_reader_source import visual, direct
+from scripts.prepare_crossref_registered_reader import CROSSREF_COVERAGE_EXPRESSION
 from scripts.prepare_t18_indicator_model import DISPOSITIONS, TABLE
 
 PAGE = 'definition/pages/ReportSection/'
@@ -165,9 +166,7 @@ VAR Observed = CALCULATETABLE(VALUES(PublicationSourceEvidence[CanonicalKey]),
     REMOVEFILTERS(PublicationSourceEvidence[Disposition]))
 RETURN IF(HASONEFILTER(PublicationSourceEvidence[Source]),
     COALESCE(COUNTROWS(EXCEPT(Works, Observed)), 0))''',
-    'T18 Crossref observed works': '''CALCULATE([Publications],
-    KEEPFILTERS(NOT ISBLANK(Publication[RegisterCrossrefCitationCount])),
-    KEEPFILTERS(Publication[RegisterCrossrefCitationCount] >= 0))''',
+    'T18 Crossref observed works': CROSSREF_COVERAGE_EXPRESSION,
     'T18 OpenCitations observed works': '''VAR Observed = CALCULATETABLE(VALUES(OpenCitationsObservations[CanonicalKey]),
     KEEPFILTERS(OpenCitationsObservations[BindingStatus] = "Unique exact DOI"),
     KEEPFILTERS(NOT ISBLANK(OpenCitationsObservations[CitationCount])),

@@ -12,9 +12,14 @@ import json
 import re
 
 from scripts.deploy_report_definition import fingerprint, parts
+from scripts.prepare_crossref_registered_reader import CROSSREF_COVERAGE_EXPRESSION
+from scripts.prepare_publication_outcome_measures import COMPLETE_MONTH_PUBLICATIONS
 
 TABLE = 'T18 Indicator Definition'
 PATH = 'definition/tables/' + TABLE + '.tmdl'
+PUBLICATION_PATH = 'definition/tables/Publication.tmdl'
+PUBLICATION_INDICATORS = frozenset({'K01', 'K02.rate', 'K02.coverage', 'K03'})
+DICTIONARY_PAYLOAD = re.compile(r'Binary\.FromText\("([A-Za-z0-9+/=]+)", BinaryEncoding\.Base64\)')
 DISPOSITIONS = {'matched': 'matched', 'deferred': 'deferred', 'ambiguous': 'ambiguous',
                 'missing identifier': 'missing identifier', 'no match': 'no match', 'other': None}
 
@@ -93,4 +98,59 @@ RETURN CALCULATE(COUNTROWS(SUMMARIZE(PublicationSourceEvidence,
     model['payload'] = base64.b64encode(root.encode()).decode()
     result['definition']['parts'].append({'path': PATH, 'payloadType': 'InlineBase64',
                                         'payload': base64.b64encode(text.encode()).decode()})
+    return result
+
+
+def reconcile_publication_outcomes(before, contract, *, expected_sha256):
+    """Update the publication measures and their rows in the existing dictionary."""
+    if fingerprint(before) != expected_sha256:
+        raise ValueError('Complete model preimage drift')
+    files = parts(before)
+    text = files[PATH].decode()
+    matches = list(DICTIONARY_PAYLOAD.finditer(text))
+    if len(matches) != 1:
+        raise ValueError('Expected one inline indicator dictionary')
+    payload = matches[0]
+    rows = json.loads(base64.b64decode(payload[1], validate=True))
+    observed = {row['IndicatorID']: row for row in rows}
+    desired = {row['IndicatorID']: row for row in dictionary_rows(contract)
+               if row['IndicatorID'] in PUBLICATION_INDICATORS}
+    if (len(observed) != len(rows) or desired.keys() != PUBLICATION_INDICATORS
+            or not desired.keys() <= observed.keys()
+            or any(observed[key].keys() != row.keys() for key, row in desired.items())):
+        raise ValueError('Publication indicator identities or dictionary schema changed')
+
+    for metric in contract['metrics']:
+        if metric['id'] not in PUBLICATION_INDICATORS:
+            continue
+        source = files['definition/tables/' + metric['source_table'] + '.tmdl'].decode()
+        names = [metric['measure']] if metric.get('measure') else []
+        names.extend(metric['source_lineage'].get('related_measures', []))
+        for name in names:
+            literal = re.escape(name.replace("'", "''"))
+            if not re.search(rf"(?m)^\tmeasure (?:'{literal}'|{literal})\s*=", source):
+                raise ValueError('Existing measure missing: ' + name)
+
+    updated_rows = [desired.get(row['IndicatorID'], row) for row in rows]
+    encoded = base64.b64encode(json.dumps(updated_rows, separators=(',', ':')).encode()).decode()
+    dictionary = text[:payload.start(1)] + encoded + text[payload.end(1):]
+
+    publication = files[PUBLICATION_PATH].decode()
+    for name, expression in (
+        ('Selected Month Publications', COMPLETE_MONTH_PUBLICATIONS),
+        ('Crossref count coverage', CROSSREF_COVERAGE_EXPRESSION),
+    ):
+        header = f"\tmeasure '{name}' = "
+        matches = list(re.finditer(r'(?m)^' + re.escape(header) + r'[^\r\n]+$', publication))
+        if len(matches) != 1:
+            raise ValueError('Expected one inline publication measure: ' + name)
+        match = matches[0]
+        dax = ' '.join(line.strip() for line in expression.splitlines())
+        publication = publication[:match.start()] + header + dax + publication[match.end():]
+
+    result = copy.deepcopy(before)
+    updates = {PATH: dictionary, PUBLICATION_PATH: publication}
+    for part in result['definition']['parts']:
+        if part['path'] in updates:
+            part['payload'] = base64.b64encode(updates[part['path']].encode()).decode()
     return result
