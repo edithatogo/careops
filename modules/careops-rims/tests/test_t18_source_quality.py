@@ -1,7 +1,9 @@
 import base64
 import json
 import unittest
+from pathlib import Path
 
+from scripts.build_t18_paginated import NS, build
 from scripts.deploy_report_definition import fingerprint, parts
 from scripts.prepare_publication_comparison import (
     DATACITE_COUNT, PAIRS, STATISTICS, comparison_name, prepare_paginated, prepare_report,
@@ -11,6 +13,7 @@ from scripts.prepare_t18_source_quality import (
     prepare_coverage_model, prepare_coverage_report, replace_parts,
 )
 from scripts.prepare_t18_indicator_model import DISPOSITIONS
+from scripts.xml_security import fromstring as secure_xml_fromstring
 
 
 def fixture():
@@ -43,13 +46,19 @@ class SourceQualityTests(unittest.TestCase):
             {p for p in old_files if old_files[p] != new_files[p]},
             {PAGE + "page.json", CITATIONS_PAGE + "page.json"},
         )
+        previous_bottom = 0
         for index, (left, right) in enumerate(PAIRS):
             chart = json.loads(new_files[
                 CITATIONS_PAGE + f"visuals/publication-citation-comparison-{index}/visual.json"
             ])
+            position = chart["position"]
+            self.assertGreaterEqual(position["height"], 200)
+            self.assertGreater(position["y"], previous_bottom)
+            previous_bottom = position["y"] + position["height"]
             roles = chart["visual"]["query"]["queryState"]["Values"]["projections"]
             self.assertEqual([r["field"]["Measure"]["Property"] for r in roles],
                              [comparison_name(left, right, name) for name in STATISTICS])
+        self.assertGreater(json.loads(new_files[CITATIONS_PAGE + "page.json"])["height"], previous_bottom)
         exact = json.loads(new_files[PAGE + "visuals/publication-datacite-references/visual.json"])
         filters = exact["filterConfig"]["filters"]
         self.assertEqual(filters[0]["field"]["Measure"]["Property"], DATACITE_COUNT)
@@ -61,6 +70,20 @@ class SourceQualityTests(unittest.TestCase):
         before = replace_parts(fixture(), {"fixture.rdl": b"<!DOCTYPE Report><Report/>"})
         with self.assertRaisesRegex(ValueError, "XML entities and external references"):
             prepare_paginated(before, expected_sha256=fingerprint(before), model_revision="1" * 64)
+
+    def test_paginated_appendix_directs_k03_to_the_paired_comparisons(self):
+        contract_path = Path(__file__).resolve().parents[1] / "contracts/t18-outcome-indicators.json"
+        contract = json.loads(contract_path.read_bytes())
+        before = replace_parts(fixture(), {"fixture.rdl": build(contract)})
+        after = parts(prepare_paginated(before, expected_sha256=fingerprint(before), model_revision="1" * 64))
+        root = secure_xml_fromstring(after["fixture.rdl"], forbid_dtd=True)
+        namespaces = {"r": NS}
+        value = root.findtext(".//r:Textbox[@Name='MetricValue']//r:Value", namespaces=namespaces)
+        command = root.findtext(".//r:DataSet[@Name='Indicators']/r:Query/r:CommandText", namespaces=namespaces)
+        self.assertIn('Fields!MetricID.Value = "K03"', value)
+        self.assertIn("See paired citation comparisons on page 1", value)
+        self.assertIn('IIF(IsNothing(Fields!Value.Value), "Unavailable"', value)
+        self.assertIn('""Period"", ""Latest shared UTC day for each pair""', command)
 
     def test_preserves_detail_query_binding_and_unrelated_parts(self):
         before = fixture()

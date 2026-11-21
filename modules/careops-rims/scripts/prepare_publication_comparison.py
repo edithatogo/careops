@@ -205,6 +205,8 @@ def prepare_report(before, *, expected_sha256):
              "Coverage is the share of selected works with both counts. Differences are left minus right. "
              "Crossref and OpenCitations are shown separately above with their own coverage.",
     )]
+    table_height = 240
+    table_spacing = 12
     for index, (left, right) in enumerate(PAIRS):
         bindings = [
             direct(TABLE, comparison_name(left, right, name), measure=True, label=label)
@@ -214,7 +216,8 @@ def prepare_report(before, *, expected_sha256):
         ]
         charts.append(visual(
             files, f"publication-citation-comparison-{index}", "tableEx",
-            (24, y + 88 + 122 * index, width, 116), f"{left} and {right}",
+            (24, y + 88 + (table_height + table_spacing) * index, width, table_height),
+            f"{left} and {right}",
             roles={"Values": bindings},
         ))
     docs = _page_updates(files, CITATIONS_PAGE, citation, charts)
@@ -293,7 +296,7 @@ def _paginated_coverage():
 
 
 def prepare_paginated(before, *, expected_sha256, model_revision):
-    """Add the same source comparison measures to the existing A4 summary."""
+    """Add the source comparisons and explain their scope in the appendix."""
     if fingerprint(before) != expected_sha256 or not re.fullmatch("[0-9a-f]{64}", model_revision):
         raise ValueError("Complete paginated preimage and model revision required")
     files = parts(before)
@@ -311,6 +314,23 @@ def prepare_paginated(before, *, expected_sha256, model_revision):
     if command.text.count(anchor) != 1 or not command.text.startswith('=Replace("DEFINE '):
         raise ValueError("Publication coverage command changed")
     command.text = command.text.replace(anchor, _paginated_coverage().replace('"', '""'))
+    appendix_context = (
+        '""Evidence"", ""Each pair covers the same publications on its displayed UTC day. '
+        'OpenAlex field-weighted impact uses a separate four-year window."", '
+        '""Period"", ""Latest shared UTC day for each pair""'
+    )
+    command.text, matched = re.subn(
+        r'(""MetricID"", ""K03"", ""Label"", ""[^"]+"", ""Value"", BLANK\(\), ""Unit"", ""count"", )'
+        r'""Evidence"", ""[^"]*"", ""Period"", ""[^"]*""(?=, ""Numerator"")',
+        lambda match: match[1] + appendix_context, command.text,
+    )
+    value = element(".//r:Textbox[@Name='MetricValue']//r:Value")
+    if matched != 1 or not value.text.startswith("=IIF(IsNothing(Fields!Value.Value),"):
+        raise ValueError("Citation comparison appendix changed")
+    value.text = (
+        '=IIF(Fields!MetricID.Value = "K03" AndAlso IsNothing(Fields!Value.Value), '
+        '"See paired citation comparisons on page 1", ' + value.text[1:] + ')'
+    )
     element(".//r:ReportParameter[@Name='AcceptedModelRevision']/r:DefaultValue/r:Values/r:Value").text = model_revision
     height = element(".//r:Textbox[@Name='PublicationCoverage']/r:Height")
     notice = element(".//r:Textbox[@Name='AppendixNotice']/r:Top")
