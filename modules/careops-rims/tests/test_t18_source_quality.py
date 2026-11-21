@@ -3,6 +3,9 @@ import json
 import unittest
 
 from scripts.deploy_report_definition import fingerprint, parts
+from scripts.prepare_publication_comparison import (
+    DATACITE_COUNT, PAIRS, STATISTICS, comparison_name, prepare_paginated, prepare_report,
+)
 from scripts.prepare_t18_source_quality import (
     CITATIONS_PAGE, COVERAGE_MEASURES, MODEL_PART, PAGE, prepare,
     prepare_coverage_model, prepare_coverage_report, replace_parts,
@@ -24,6 +27,41 @@ def fixture():
 
 
 class SourceQualityTests(unittest.TestCase):
+    def test_publication_comparison_keeps_the_original_pages_and_filters_candidate_links(self):
+        baseline = fixture()
+        before = replace_parts(baseline, {
+            PAGE + "page.json": json.dumps({
+                "displayName": "Publication Sources & Quality", "height": 920, "width": 1400,
+            }).encode(),
+            CITATIONS_PAGE + "page.json": json.dumps({
+                "displayName": "Citation source observations", "height": 1000, "width": 1400,
+            }).encode(),
+        })
+        old_files = parts(before)
+        new_files = parts(prepare_report(before, expected_sha256=fingerprint(before)))
+        self.assertEqual(
+            {p for p in old_files if old_files[p] != new_files[p]},
+            {PAGE + "page.json", CITATIONS_PAGE + "page.json"},
+        )
+        for index, (left, right) in enumerate(PAIRS):
+            chart = json.loads(new_files[
+                CITATIONS_PAGE + f"visuals/publication-citation-comparison-{index}/visual.json"
+            ])
+            roles = chart["visual"]["query"]["queryState"]["Values"]["projections"]
+            self.assertEqual([r["field"]["Measure"]["Property"] for r in roles],
+                             [comparison_name(left, right, name) for name in STATISTICS])
+        exact = json.loads(new_files[PAGE + "visuals/publication-datacite-references/visual.json"])
+        filters = exact["filterConfig"]["filters"]
+        self.assertEqual(filters[0]["field"]["Measure"]["Property"], DATACITE_COUNT)
+        condition = filters[0]["filter"]["Where"][0]["Condition"]["Comparison"]
+        self.assertEqual(condition["ComparisonKind"], 1)
+        self.assertEqual(condition["Right"]["Literal"]["Value"], "0L")
+
+    def test_paginated_definition_rejects_doctype(self):
+        before = replace_parts(fixture(), {"fixture.rdl": b"<!DOCTYPE Report><Report/>"})
+        with self.assertRaisesRegex(ValueError, "XML entities and external references"):
+            prepare_paginated(before, expected_sha256=fingerprint(before), model_revision="1" * 64)
+
     def test_preserves_detail_query_binding_and_unrelated_parts(self):
         before = fixture()
         result = prepare(before, expected_sha256=fingerprint(before))

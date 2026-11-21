@@ -10,10 +10,13 @@ model/report projections for the publication scope.
 
 Crossref update assertions and OpenCitations incoming observations retain
 separate source semantics. Three rows in Funding Relationship Context belong
-to its own typed admission path. An archived DataCite assertion still needs
-exact current-canonical projection for this reader. A reviewed publication
-link requires its own identity and review evidence before feeding confirmed
-relationship counts.
+to its own typed admission path. DataCite references now use the current
+canonical DOI bindings backed by their retained source files. The
+[publication assurance code](../../../modules/careops-rims/scripts/publication_relationship_assurance.py)
+tracks the original claim, exact relationship direction and dependent source
+revisions. It reopens a changed review and preserves the earlier disposition
+when evidence becomes unavailable. Confirmed relationship counts require
+applicable evidence and review authority.
 
 The two-cycle production follow-up in T14 belongs to
 [source operations](../../../modules/careops-rims/conductor/tracks/source_operations_20261121/plan.md).
