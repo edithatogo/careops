@@ -5,13 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 import json
 import re
-from xml.etree import ElementTree as ET
 
-from scripts.build_t18_paginated import NS, dax_string, publication_coverage
+from scripts.build_t18_paginated import ET, NS, dax_string, publication_coverage
 from scripts.dashboard_reader_source import direct, visual
 from scripts.deploy_report_definition import fingerprint, parts
 from scripts.prepare_t18_indicator_model import TABLE
 from scripts.prepare_t18_source_quality import CITATIONS_PAGE, PAGE, replace_parts
+from scripts.xml_security import fromstring as secure_xml_fromstring
 
 MODEL_PART = f"definition/tables/{TABLE}.tmdl"
 PAIRS = (
@@ -298,7 +298,7 @@ def prepare_paginated(before, *, expected_sha256, model_revision):
         raise ValueError("Complete paginated preimage and model revision required")
     files = parts(before)
     rdl, = [path for path in files if path.endswith(".rdl")]
-    root = ET.fromstring(files[rdl])
+    root = secure_xml_fromstring(files[rdl], forbid_dtd=True)
 
     def element(query):
         result = root.find(query, {"r": NS})

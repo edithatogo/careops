@@ -3,7 +3,9 @@ import json
 import unittest
 
 from scripts.deploy_report_definition import fingerprint, parts
-from scripts.prepare_publication_comparison import DATACITE_COUNT, PAIRS, STATISTICS, comparison_name, prepare_report
+from scripts.prepare_publication_comparison import (
+    DATACITE_COUNT, PAIRS, STATISTICS, comparison_name, prepare_paginated, prepare_report,
+)
 from scripts.prepare_t18_source_quality import (
     CITATIONS_PAGE, COVERAGE_MEASURES, MODEL_PART, PAGE, prepare,
     prepare_coverage_model, prepare_coverage_report, replace_parts,
@@ -54,6 +56,11 @@ class SourceQualityTests(unittest.TestCase):
         condition = filters[0]["filter"]["Where"][0]["Condition"]["Comparison"]
         self.assertEqual(condition["ComparisonKind"], 1)
         self.assertEqual(condition["Right"]["Literal"]["Value"], "0L")
+
+    def test_paginated_definition_rejects_doctype(self):
+        before = replace_parts(fixture(), {"fixture.rdl": b"<!DOCTYPE Report><Report/>"})
+        with self.assertRaisesRegex(ValueError, "XML entities and external references"):
+            prepare_paginated(before, expected_sha256=fingerprint(before), model_revision="1" * 64)
 
     def test_preserves_detail_query_binding_and_unrelated_parts(self):
         before = fixture()
