@@ -62,7 +62,7 @@
             "parameters": {
               "groupid": "{{private.value-0179}}",
               "datasetid": "{{private.value-0012}}",
-              "specification/query": "{{private.value-0159}}",
+              "specification/query": "EVALUATE\nVAR ProjectedPubMed = SELECTCOLUMNS(VALUES(RetainedPubMedPublications[PMID]), \"Identity\", RetainedPubMedPublications[PMID] & \"\")\nVAR ProjectedDoRA = SELECTCOLUMNS(VALUES(RetainedDoraPublications[DORAKey]), \"Identity\", RetainedDoraPublications[DORAKey] & \"\")\nVAR HistoryPubMed = SELECTCOLUMNS(FILTER(RetainedHistoryKeys, RetainedHistoryKeys[Source] = \"PubMed\"), \"Identity\", RetainedHistoryKeys[SourceID] & \"\")\nVAR HistoryDoRA = SELECTCOLUMNS(FILTER(RetainedHistoryKeys, RetainedHistoryKeys[Source] = \"DORA\"), \"Identity\", RetainedHistoryKeys[SourceID] & \"\")\nVAR PubMedMissingHistory = COALESCE(COUNTROWS(EXCEPT(ProjectedPubMed, HistoryPubMed)), 0)\nVAR PubMedHistoryOutsideProjection = COALESCE(COUNTROWS(EXCEPT(HistoryPubMed, ProjectedPubMed)), 0)\nVAR DoRAMissingHistory = COALESCE(COUNTROWS(EXCEPT(ProjectedDoRA, HistoryDoRA)), 0)\nVAR DoRAHistoryOutsideProjection = COALESCE(COUNTROWS(EXCEPT(HistoryDoRA, ProjectedDoRA)), 0)\nVAR CanonicalRows = COUNTROWS(Publication)\nVAR UniqueCanonical = DISTINCTCOUNTNOBLANK(Publication[CanonicalKey])\nVAR PubMedRows = COUNTROWS(RetainedPubMedPublications)\nVAR DoRARows = COUNTROWS(RetainedDoraPublications)\nVAR HistoryRows = COUNTROWS(RetainedHistoryKeys)\nVAR PubMedKeysUnique = PubMedRows = COUNTROWS(FILTER(ProjectedPubMed, [Identity] <> \"\"))\nVAR DoRAKeysUnique = DoRARows = COUNTROWS(FILTER(ProjectedDoRA, [Identity] <> \"\"))\nVAR UnambiguousHistory = HistoryRows = COUNTROWS(HistoryPubMed) + COUNTROWS(HistoryDoRA)\n    && COUNTROWS(HistoryPubMed) = COUNTROWS(DISTINCT(HistoryPubMed)) && COUNTROWS(HistoryDoRA) = COUNTROWS(DISTINCT(HistoryDoRA))\n    && PubMedHistoryOutsideProjection = 0 && DoRAHistoryOutsideProjection = 0\nVAR ValidProjection = PubMedRows > 0 && DoRARows > 0 && CanonicalRows > 0\n    && PubMedKeysUnique && DoRAKeysUnique && UniqueCanonical = CanonicalRows\nVAR ReadyToWrite = PubMedMissingHistory = 0 && DoRAMissingHistory = 0\nRETURN ROW(\n    \"SourceReadiness\", IF(ValidProjection && UnambiguousHistory, IF(ReadyToWrite, \"READY_FOR_STORAGE_VALIDATION\", \"REGISTER_READBACK_ONLY\"), \"INVALID_SOURCE_PROJECTION\"),\n    \"PublicationRows\", CanonicalRows,\n    \"RetainedPubMed\", PubMedRows,\n    \"RetainedDORA\", DoRARows,\n    \"HistoryRows\", HistoryRows,\n    \"PubMedMissingHistory\", PubMedMissingHistory,\n    \"PubMedHistoryOutsideProjection\", PubMedHistoryOutsideProjection,\n    \"DoRAMissingHistory\", DoRAMissingHistory,\n    \"DoRAHistoryOutsideProjection\", DoRAHistoryOutsideProjection\n)",
               "specification/serializerSettings/includeNulls": true
             },
             "host": {
@@ -77,7 +77,7 @@
             "Run_a_query_against_a_dataset": [
               "Succeeded"
             ],
-            "Run_Publication_Source_Evidence": [
+            "Condition_Incomplete_Source_Evidence": [
               "Succeeded"
             ]
           },
@@ -762,7 +762,7 @@
             "Run_OpenAlex_Context_Query": [
               "Succeeded"
             ],
-            "Filter_Publications_Requiring_Admission": [
+            "Condition_Unqualified_Publication_Admission": [
               "Succeeded"
             ]
           },
@@ -842,14 +842,14 @@
             "and": [
               {
                 "greater": [
-                  "{{private.value-0068}}",
+                  "@coalesce(body('Run_a_query_against_a_dataset')?['results']?[0]?['tables']?[0]?['rows']?[0]?['[PublicationRows]'],0)",
                   0
                 ]
               },
               {
                 "equals": [
-                  "{{private.value-0125}}",
-                  "{{private.value-0068}}"
+                  "@length(coalesce(body('Run_publication_rows_query')?['results']?[0]?['tables']?[0]?['rows'],json('[]')))",
+                  "@coalesce(body('Run_a_query_against_a_dataset')?['results']?[0]?['tables']?[0]?['rows']?[0]?['[PublicationRows]'],0)"
                 ]
               }
             ]
@@ -994,7 +994,7 @@
             "Run_publication_rows_query": [
               "Succeeded"
             ],
-            "Run_Publication_Source_Evidence": [
+            "Condition_Incomplete_Source_Evidence": [
               "Succeeded"
             ]
           },
@@ -1020,7 +1020,7 @@
             "parameters": {
               "groupid": "{{private.value-0179}}",
               "datasetid": "{{private.value-0012}}",
-              "specification/query": "{{private.value-0158}}",
+              "specification/query": "EVALUATE\nVAR FrozenScope = DISTINCTCOUNT(PublicationSourceEvidence[CanonicalKey])\nVAR Evidence = COUNTROWS(PublicationSourceEvidence)\nVAR UniquePairs = COUNTROWS(SUMMARIZE(PublicationSourceEvidence, PublicationSourceEvidence[CanonicalKey], PublicationSourceEvidence[Source]))\nVAR Providers = DISTINCTCOUNT(PublicationSourceEvidence[Source])\nVAR EuropePMCRows = CALCULATE(COUNTROWS(PublicationSourceEvidence), PublicationSourceEvidence[Source] = \"Europe PMC\")\nVAR OpenAlexRows = CALCULATE(COUNTROWS(PublicationSourceEvidence), PublicationSourceEvidence[Source] = \"OpenAlex\")\nVAR SemanticScholarRows = CALCULATE(COUNTROWS(PublicationSourceEvidence), PublicationSourceEvidence[Source] = \"Semantic Scholar\")\nVAR OutsideCurrent = COALESCE(COUNTROWS(EXCEPT(VALUES(PublicationSourceEvidence[CanonicalKey]), VALUES(Publication[CanonicalKey]))), 0)\nVAR MissingKeys = COALESCE(COUNTROWS(FILTER(PublicationSourceEvidence, ISBLANK(PublicationSourceEvidence[CanonicalKey]))), 0)\nVAR Incomplete = COALESCE(COUNTROWS(FILTER(PublicationSourceEvidence, NOT (PublicationSourceEvidence[Disposition] IN {\"matched\", \"no match\", \"missing identifier\", \"ambiguous\"}))), 0)\nVAR EFields = CALCULATE(DISTINCTCOUNT(PublicationSourceFields[FieldPath]), PublicationSourceFields[Source] = \"Europe PMC\")\nVAR AFields = CALCULATE(DISTINCTCOUNT(PublicationSourceFields[FieldPath]), PublicationSourceFields[Source] = \"OpenAlex\")\nVAR SFields = CALCULATE(DISTINCTCOUNT(PublicationSourceFields[FieldPath]), PublicationSourceFields[Source] = \"Semantic Scholar\")\nVAR RawChunks = COUNTROWS(PublicationSourceRecordChunks)\nVAR SDeferred = COALESCE(CALCULATE(COUNTROWS(PublicationSourceEvidence), PublicationSourceEvidence[Source] = \"Semantic Scholar\", PublicationSourceEvidence[Disposition] = \"deferred\"), 0)\nVAR Complete =\n    FrozenScope > 0 && Evidence = UniquePairs && Providers = 3\n    && EuropePMCRows = FrozenScope && OpenAlexRows = FrozenScope && SemanticScholarRows = FrozenScope\n    && OutsideCurrent = 0 && MissingKeys = 0 && Incomplete = 0\n    && EFields > 0 && AFields > 0 && SFields > 0 && RawChunks > 0\nRETURN ROW(\n    \"EvidenceRows\", IF(Complete, Evidence, ERROR(\"ENRICHMENT_IDENTITY_MISMATCH\")),\n    \"FrozenKeys\", FrozenScope,\n    \"UniquePairs\", UniquePairs,\n    \"OutsideCurrent\", OutsideCurrent,\n    \"CollectionComplete\", Complete,\n    \"EuropePMC\", CALCULATE(COUNTROWS(PublicationSourceEvidence), PublicationSourceEvidence[Source] = \"Europe PMC\", PublicationSourceEvidence[Disposition] = \"matched\"),\n    \"OpenAlex\", CALCULATE(COUNTROWS(PublicationSourceEvidence), PublicationSourceEvidence[Source] = \"OpenAlex\", PublicationSourceEvidence[Disposition] = \"matched\"),\n    \"RawChunks\", RawChunks,\n    \"EuropePMCFields\", EFields,\n    \"OpenAlexFields\", AFields,\n    \"SemanticScholar\", CALCULATE(COUNTROWS(PublicationSourceEvidence), PublicationSourceEvidence[Source] = \"Semantic Scholar\", PublicationSourceEvidence[Disposition] = \"matched\"),\n    \"SemanticScholarFields\", SFields,\n    \"SemanticScholarDeferred\", SDeferred,\n    \"SemanticScholarNoMatch\", COALESCE(CALCULATE(COUNTROWS(PublicationSourceEvidence), PublicationSourceEvidence[Source] = \"Semantic Scholar\", PublicationSourceEvidence[Disposition] = \"no match\"), 0),\n    \"SemanticScholarMissingIdentifier\", COALESCE(CALCULATE(COUNTROWS(PublicationSourceEvidence), PublicationSourceEvidence[Source] = \"Semantic Scholar\", PublicationSourceEvidence[Disposition] = \"missing identifier\"), 0),\n    \"SemanticScholarAmbiguous\", COALESCE(CALCULATE(COUNTROWS(PublicationSourceEvidence), PublicationSourceEvidence[Source] = \"Semantic Scholar\", PublicationSourceEvidence[Disposition] = \"ambiguous\"), 0),\n    \"SemanticScholarCoverage\", \"complete frozen lookup set\"\n)",
               "specification/serializerSettings/includeNulls": true
             },
             "host": {
@@ -1030,12 +1030,41 @@
             }
           }
         },
+        "Condition_Incomplete_Source_Evidence": {
+          "runAfter": {
+            "Run_Publication_Source_Evidence": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@equals(body('Run_Publication_Source_Evidence')?['results']?[0]?['tables']?[0]?['rows']?[0]?['[CollectionComplete]'],true)",
+              false
+            ]
+          },
+          "actions": {
+            "Terminate_Incomplete_Source_Evidence": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "INCOMPLETE_PUBLICATION_SOURCE_EVIDENCE",
+                  "message": "Publication source evidence is absent or incomplete. No registry rows were processed."
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "type": "If"
+        },
         "Get_Existing_Publication_Register": {
           "runAfter": {
             "Run_publication_rows_query": [
               "Succeeded"
             ],
-            "Run_Publication_Source_Evidence": [
+            "Condition_Incomplete_Source_Evidence": [
               "Succeeded"
             ]
           },
@@ -1188,6 +1217,35 @@
             "from": "{{private.value-0021}}",
             "select": "{{private.value-0135}}"
           }
+        },
+        "Condition_Unqualified_Publication_Admission": {
+          "runAfter": {
+            "Filter_Publications_Requiring_Admission": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@or(equals(body('Run_a_query_against_a_dataset')?['results']?[0]?['tables']?[0]?['rows']?[0]?['[SourceReadiness]'],'READY_FOR_STORAGE_VALIDATION'),and(equals(body('Run_a_query_against_a_dataset')?['results']?[0]?['tables']?[0]?['rows']?[0]?['[SourceReadiness]'],'REGISTER_READBACK_ONLY'),empty(body('Filter_Publications_Requiring_Admission'))))",
+              false
+            ]
+          },
+          "actions": {
+            "Terminate_Unqualified_Publication_Admission": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "PUBLICATION_ADMISSION_REQUIRES_COMMITTED_HISTORY",
+                  "message": "New admissions require complete committed source history. No registry rows were processed."
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "type": "If"
         }
       }
     },
@@ -1483,10 +1541,6 @@
       "occurrences": 1
     },
     {
-      "key": "value-0068",
-      "occurrences": 2
-    },
-    {
       "key": "value-0069",
       "occurrences": 1
     },
@@ -1711,10 +1765,6 @@
       "occurrences": 1
     },
     {
-      "key": "value-0125",
-      "occurrences": 1
-    },
-    {
       "key": "value-0126",
       "occurrences": 1
     },
@@ -1840,14 +1890,6 @@
     },
     {
       "key": "value-0157",
-      "occurrences": 1
-    },
-    {
-      "key": "value-0158",
-      "occurrences": 1
-    },
-    {
-      "key": "value-0159",
       "occurrences": 1
     },
     {

@@ -1,6 +1,23 @@
 # RIMS relationship assurance — executable task plan
 
-**Current status:** planning/contracts only in parent CareOps. Writing branch in `edithatogo/careops-rims` was denied (GitHub 403); RIMS module implementation not changed. No live or new source collection, native List/flow, reporting update or external share. This track defines granular tasks for Conductor implement → review → fix → evidence-qualified merge.
+## Publication relationship status — 21 November 2026
+
+The working CareOps model has 23,699 typed publication and relationship
+evidence rows across eight source labels. It preserves source-supported and
+unresolved identity states. All rows in that evidence table are marked
+Not reviewed. Use the existing typed producers, review ledger and
+model/report projections for the publication scope.
+
+Crossref update assertions and OpenCitations incoming observations retain
+separate source semantics. Three rows in Funding Relationship Context belong
+to its own typed admission path. An archived DataCite assertion still needs
+exact current-canonical projection for this reader. A reviewed publication
+link requires its own identity and review evidence before feeding confirmed
+relationship counts.
+
+The two-cycle production follow-up in T14 belongs to
+[source operations](../../../modules/careops-rims/conductor/tracks/source_operations_20261121/plan.md).
+Controlled correction, withdrawal and consumer tests remain implementation work.
 
 | Task | MoSCoW / dependency | Implementation, executable evidence and exit |
 | --- | --- | --- |

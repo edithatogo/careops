@@ -1,3 +1,17 @@
+## RIMS publication implementation and operations — 21 November 2026
+
+Chat `01a1f11c-bb18-7040-a1a8-b7d3e4363bb3` owns the scoped source changes in
+`$HOME/.codex/worktrees/careops-rims-reconcile-20261119/careops` on
+`codex/rims-feature-operations-20261121`. The owned paths are the RIMS
+Conductor plans, publication contracts and tooling, and the sanitised
+publication-registry upsert source. The controlled native scope is the existing
+publication-registry ingestion flow and the publication view in the working
+CHHHS Research Outcomes model. Complete the controlled ingestion and restore
+its original recurrence while stopped before changing the model. Exact targets,
+private bindings and recovery receipts stay in the owning private packet.
+Existing production rollout, natural runs and delivery follow the
+[implementation and operations plan](../conductor/IMPLEMENTATION_AND_OPERATIONS.md).
+
 ## Semantic Scholar silver adoption — 7 November 2026
 
 This chat owns the four publication source readers in the existing RIMS model.

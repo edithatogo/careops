@@ -1,5 +1,6 @@
 {
   "version": "T18-publications-1",
+  "current_metric_version": "T18-publications-2",
   "scope": "Selected publications output and evidence coverage; no impact judgement",
   "grain": "One included canonical publication per selected snapshot",
   "date_roles": {
@@ -10,8 +11,8 @@
   },
   "provenance_fields": ["SnapshotID", "CutoffExclusive", "CapturedUTC", "MetricVersion", "ModelRevision", "ReportRevision", "SourceVersions", "InputSHA256"],
   "views": {
-    "current": "Restated current projection; retain source batches and independent metric/model/report versions",
-    "technical_baseline": "Immutable reviewed technical capture, explicitly not issued",
+    "current": "Restated current projection with both retained OpenAlex evidence paths. The label follows the saved K02 measure version.",
+    "technical_baseline": "Immutable reviewed T18-publications-1 capture, explicitly not issued",
     "original-unavailable": "No issued original is evidenced; values remain blank and Availability false; do not reconstruct from current rows"
   },
   "metrics": {

@@ -15,6 +15,8 @@
 
 - [Modular suite delivery and next useful improvements](suite-delivery.md)
 
+- [RIMS implementation and operations](../modules/careops-rims/conductor/IMPLEMENTATION_AND_OPERATIONS.md)
+
 - [Suite CI/CD implementation](tracks/suite_ci_delivery_20261018/index.md)
 
 - [Clinical Hub migration and work continuity](tracks/suite_clinical_hub_migration_20261018/index.md)

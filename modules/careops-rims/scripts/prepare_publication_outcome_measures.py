@@ -123,6 +123,13 @@ def prepare_retained_oa(preimage, expected_sha256):
     for i in oa_members:
         members[i] = members[i].replace(prior, updated, 1)
     publication["payload"] = base64.b64encode("".join(members).encode()).decode()
+    if "definition/tables/PublicationOutcomeView.tmdl" in by_path:
+        if __package__:
+            from .prepare_publication_reporting_snapshot import reconcile_current_view_version
+        else:
+            from prepare_publication_reporting_snapshot import reconcile_current_view_version
+        updated = json.dumps(definition).encode()
+        return reconcile_current_view_version(updated, hashlib.sha256(updated).hexdigest())
     return definition
 
 

@@ -10,6 +10,27 @@
   ],
   "page_count":7,
   "forbidden_pages":["Employment","ClinicalTrialsEvidence","Demographics","Hiring"],
+  "working_publication_report": {
+    "verified_on": "2026-11-21",
+    "name": "CHHHS Research Dashboard",
+    "semantic_model": "CHHHS Research Outcomes",
+    "saved_page_count": 16,
+    "publication_pages": [
+      "Publications Overview",
+      "Monthly Publications",
+      "Publication Sources & Quality",
+      "Citation source observations",
+      "Discover source records",
+      "Excluded source records",
+      "Clinical Analytics",
+      "Selected facility evidence"
+    ],
+    "related_outputs": [
+      "CHHHS Research Outcomes scorecard",
+      "T18 Research outcomes"
+    ],
+    "evidence": "../conductor/tracks/T18_outcomes_powerbi_20261021/plan.md"
+  },
   "native_reconciliation": {
     "last_observed_at": "2026-09-25",
     "target": "CHHHS Research Publications - RIMS DEV recovery",

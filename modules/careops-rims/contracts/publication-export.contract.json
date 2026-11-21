@@ -1,6 +1,15 @@
 {
   "schema_version": "1.0",
-  "implementation_status": "local_renderer_tested_native_extraction_pending",
+  "implementation_status": "operator_run_native_csv_and_html_verified",
+  "native_acceptance": {
+    "scope": "Captured generation and selected complete month",
+    "evidence": "../docs/PUBLICATION_CYCLE_CLOSURE_20261029.md",
+    "canonical_rows": 1344,
+    "selected_month": "2026-09",
+    "selected_month_rows": 14,
+    "verification": "Independent count and key parity, then all four SharePoint file hashes",
+    "operations_track": "../conductor/tracks/publication_monthly_monitoring_20261024/plan.md"
+  },
   "fields": [
     "CanonicalKey",
     "Title",

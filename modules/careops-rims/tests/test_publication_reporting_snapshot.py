@@ -8,12 +8,38 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from prepare_publication_reporting_snapshot import (
-    BASELINE, FACT, VIEW, FIELDS, META_FIELDS, METRIC_VERSION,
-    baseline_tmdl, make_baseline, prepare, _columns,
+    BASELINE, FACT, VIEW, FIELDS, META_FIELDS, METRIC_VERSION, RETAINED_OA_VERSION,
+    baseline_tmdl, make_baseline, prepare, reconcile_current_view_version, view_tmdl, _columns,
 )
 
 
 class PublicationReportingSnapshotTests(unittest.TestCase):
+    def test_current_version_reconciliation_preserves_frozen_and_unavailable_views(self):
+        from prepare_publication_outcome_measures import MEASURES
+
+        definition = json.loads(self.preimage())["definition"]
+        by_path = {part["path"]: part for part in definition["parts"]}
+        publication = by_path["definition/tables/Publication.tmdl"]
+        source = "table Publication\n" + "".join(
+            f"\tmeasure '{name}' = 1\n\t\tannotation RIMSMetricVersion = {RETAINED_OA_VERSION}\n"
+            for name in MEASURES if name.startswith("K02 ")
+        )
+        publication["payload"] = base64.b64encode(source.encode()).decode()
+        old_view = view_tmdl()
+        view = {"path": f"definition/tables/{VIEW}.tmdl", "payloadType": "InlineBase64",
+                "payload": base64.b64encode(old_view.encode()).decode()}
+        definition["parts"].append(view)
+        raw = json.dumps(definition).encode()
+        updated = reconcile_current_view_version(raw, hashlib.sha256(raw).hexdigest())
+        self.assertEqual(updated["parts"][:-1], definition["parts"][:-1])
+        actual = base64.b64decode(updated["parts"][-1]["payload"]).decode()
+        self.assertEqual(actual, old_view.replace(
+            f'"MetricVersion", "{METRIC_VERSION}"', f'"MetricVersion", "{RETAINED_OA_VERSION}"', 1))
+        publication["payload"] = base64.b64encode(source.replace(RETAINED_OA_VERSION, METRIC_VERSION, 1).encode()).decode()
+        raw = json.dumps(definition).encode()
+        with self.assertRaisesRegex(ValueError, "measure versions disagree"):
+            reconcile_current_view_version(raw, hashlib.sha256(raw).hexdigest())
+
     def test_each_date_column_has_one_format_declaration(self):
         for name in ('CapturedUTC','PublicationDate','CutoffExclusive'):
             text=_columns({name:'dateTime'})

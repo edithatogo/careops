@@ -1,3 +1,10 @@
+## Implementation register
+
+Use the [implementation and operations sequence](IMPLEMENTATION_AND_OPERATIONS.md).
+The feature tracks below close on their selected technical requirements and
+controlled qualification. Use the operations sequence for routine live work.
+Dated entries remain as evidence and retain their task IDs.
+
 ## Semantic Scholar silver live — 7 November 2026
 
 The existing RIMS model adopted the verified B2 generation. All four source
@@ -355,7 +362,7 @@ are preserved; **RMD-05 remains pending 1 December**.
 
 ## Selected publication-source completion — 3 November 2026
 
-- [~] **Track: Complete selected free-API publication enrichment and native delivery** — [Executable tasks and evidence](tracks/publication_source_completion_20261103/index.md). Existing Europe PMC/OpenAlex/Semantic Scholar saved checkpoint is accepted. Forty-five anonymous lookups remain rate-limited; 14 identifier exceptions reviewed; earlier stale-lock recovery/resumption is retained as history. Later3November inspection found no live collector/continuation process, so safe resumption remains pending. This selected leaf preserves broader T11/E01 and conditional-provider scope. PR132/133 integrated the accepted source/documentation packet into main. The deferred collection and future native generation remain incomplete.
+- [x] **Track: Complete selected free-API publication enrichment and native delivery** — [Tasks and evidence](tracks/publication_source_completion_20261103/index.md). The three-provider generation and controlled registry run are accepted. The restored flow is Stopped. [Source operations](tracks/source_operations_20261121/index.md) owns subsequent natural runs and new generations.
 
 # Track register
 
@@ -520,9 +527,9 @@ three lanes. No native, schedule or delivery acceptance follows from these packe
 ## Reconciled later requirements — 29 October 2026
 
 - [~] [E09 collaborative research feed](tracks/collaborative_research_feed_20261022/plan.md) — owner-only/no-send technical receipts retained; broader actor, curation, persistence, solution and adoption dependencies remain explicit.
-- [x] [T18 outcomes and reader journeys](tracks/chhhs_outcomes_powerbi_20261021/plan.md) — Approved delivery increment closed after working-report keyboard and facility drillthrough acceptance.
+- [x] [T18 outcomes and reader journeys](tracks/T18_outcomes_powerbi_20261021/plan.md) — Approved delivery increment closed after working-report keyboard and facility drillthrough acceptance.
 - [~] [Monthly export and independent observer](tracks/publication_monthly_monitoring_20261024/plan.md) — November1 occurrences MISSED; existing schedules repaired and controlled native recovery verified. SharePoint/Loop documentation current. RMD-05 pending actual natural-run evidence; export07:00 monthly day 1, deadline10:00, observer10:05 daily Brisbane.
-- [~] [E08 retained operational follow-ups](archive/E08_operational_followups/plan.md) — archived administration is preserved; F03/F04 remain unaccepted and F05/F06 conditional. Reuse accepted ROR and NHMRC/MRFF archive receipts.
+- [~] [E08 retained operational follow-ups](archive/E08_operational_followups/plan.md) — F03/F04 continue in [source operations](tracks/source_operations_20261121/index.md). F05/F06 remain conditional. Reuse accepted ROR and NHMRC/MRFF archive receipts.
 
 [Source-record provenance](../audit/roadmap-record-provenance-20261029.json) binds
 this bounded import. Missing historical leaf references remain explicit original
@@ -592,11 +599,14 @@ deployable WDL; native writer/journal/immutable-read qualifications remain open.
 All lanes will converge to the same verified main before the next implementation
 round; current read-only recommendations must account for sibling work on main.
 
-- [x] [T18 outcome contracts and three reporting outputs](tracks/chhhs_outcomes_powerbi_20261021/plan.md#outcome-contracts-and-three-reporting-outputs) — Approved delivery increment closed after working-report keyboard and facility drillthrough acceptance.
+- [x] [T18 outcome contracts and three reporting outputs](tracks/T18_outcomes_powerbi_20261021/plan.md#outcome-contracts-and-three-reporting-outputs) — Approved delivery increment closed after working-report keyboard and facility drillthrough acceptance.
 ## Five-area roadmap amendment — 6 November 2026
 
 Use [the five-area delivery amendment](five-area-plan-20261106.md) and its linked roadmap/contract for the latest subject naming, CHHHS study registry, trial discovery, CERIF and restricted-API planning. Existing task IDs, evidence, owners and accepted work persist. This amendment does not authorise native dashboard changes or new source integrations.
 
-## Final track — execute last
+## Operations tracks
 
-- [ ] [Final delivery, notifications and scheduled checks](tracks/final_delivery_and_scheduled_checks_20261107/index.md) — held until preceding selected implementation finishes; existing owners retained.
+- [ ] [Production rollout and recovery](tracks/production_operations_20261121/index.md) — authorised rollout, version promotion and service recovery.
+- [ ] [Source operations](tracks/source_operations_20261121/index.md) — natural collector occurrences, operating windows and source freshness.
+- [~] [Publication monthly monitoring](tracks/publication_monthly_monitoring_20261024/index.md) — RMD-05 natural export and observer evidence on 1 December.
+- [ ] [Delivery and notifications](tracks/final_delivery_and_scheduled_checks_20261107/index.md) — selected digest issue, subscriptions and notifications after feature handoff and exact authority.
