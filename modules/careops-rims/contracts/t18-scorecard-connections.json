@@ -62,9 +62,11 @@
         },
         {
           "indicator_id": "K03",
-          "name": "Comparable citation reach",
+          "name": "Comparable citation reach (see paired comparisons)",
           "report_visual": null,
-          "period": "Provider-pair UTC observation days shown on Citation source observations",
+          "report_page": "CrossrefObservations",
+          "description": "See Citation source observations for the three same-day provider comparisons and the separate OpenAlex benchmark.",
+          "period": "Shared UTC day with the most paired works for each provider pair in the selection",
           "target": null,
           "owner": null,
           "status_rules": null,

@@ -33,9 +33,10 @@ covers the publication consumers in that programme.
 ## Native comparison and relationship results
 
 The working model contains 1,355 canonical publications. PubMed contributes
-1,288 and DoRA 709, with 642 overlaps. The accepted enrichment generation
-contains 4,032 source/work pairs. Each of the three retained enrichment
-indexes has 12 current model publications outside its captured cohort.
+1,288 and DoRA 709, with 642 overlaps. The original enrichment generation
+contains 4,032 source/work pairs. The verified backfill adds 33 exact matches
+for 11 works across the three indexes. The supplemental model archive page
+keeps the original provider response bytes and observation timestamps.
 
 | Provider pair | Same-day works | Coverage of current register | Median absolute count gap |
 | --- | ---: | ---: | ---: |
@@ -43,9 +44,9 @@ indexes has 12 current model publications outside its captured cohort.
 | OpenAlex and Semantic Scholar | 1,264 | 93.3% | 1 |
 | Europe PMC and Semantic Scholar | 1,223 | 90.3% | 2 |
 
-All three use 2 November 2026 UTC. The model compares each pair on the same
-works and UTC observation day. A known zero count participates. Missing or
-conflicting counts stay outside that pair's eligible population. Pairwise
+All three use 2 November 2026 UTC. Each pair uses the shared UTC day with the
+most matched works. Ties go to the latest day. A known zero count participates.
+Missing or conflicting counts stay outside that pair's eligible population. Pairwise
 medians describe differences between indexes. OpenAlex field-weighted impact
 has its own completed-window denominator. Crossref and OpenCitations retain
 their own count scope. See the [comparison implementation](../scripts/prepare_publication_comparison.py).

@@ -6,7 +6,7 @@ from pathlib import Path
 from scripts.build_t18_paginated import NS, build
 from scripts.deploy_report_definition import fingerprint, parts
 from scripts.prepare_publication_comparison import (
-    DATACITE_COUNT, PAIRS, STATISTICS, comparison_name, prepare_paginated, prepare_report,
+    APPENDIX_PERIOD, DATACITE_COUNT, PAIRS, STATISTICS, comparison_name, prepare_paginated, prepare_report,
 )
 from scripts.prepare_t18_source_quality import (
     CITATIONS_PAGE, COVERAGE_MEASURES, MODEL_PART, PAGE, prepare,
@@ -83,7 +83,7 @@ class SourceQualityTests(unittest.TestCase):
         self.assertIn('Fields!MetricID.Value = "K03"', value)
         self.assertIn("See paired citation comparisons on page 1", value)
         self.assertIn('IIF(IsNothing(Fields!Value.Value), "Unavailable"', value)
-        self.assertIn('""Period"", ""Latest shared UTC day for each pair""', command)
+        self.assertIn(f'""Period"", ""{APPENDIX_PERIOD}""', command)
 
     def test_preserves_detail_query_binding_and_unrelated_parts(self):
         before = fixture()
