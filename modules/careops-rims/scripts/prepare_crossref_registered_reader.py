@@ -2,11 +2,17 @@
 
 No network or native writes. SPDX-License-Identifier: Apache-2.0
 """
-import copy
 import base64
+import copy
+
 from scripts.deploy_report_definition import fingerprint, parts
 
 PATH = 'definition/tables/Publication.tmdl'
+CROSSREF_COVERAGE_EXPRESSION = (
+    "CALCULATE([Publications], "
+    "KEEPFILTERS(NOT ISBLANK(Publication[RegisterCrossrefCitationCount])), "
+    "KEEPFILTERS(Publication[RegisterCrossrefCitationCount] >= 0))"
+)
 
 
 def prepare(model, *, expected_sha256):
@@ -53,9 +59,7 @@ def prepare(model, *, expected_sha256):
         '\t\tsourceColumn: RegisterCrossrefCitationCount\n\n'
     )
     text = text.replace(marker, columns+marker, 1)
-    measure = ("\tmeasure 'Crossref count coverage' = "
-               'COALESCE(COUNTROWS(FILTER(Publication, '
-               'NOT ISBLANK(Publication[RegisterCrossrefCitationCount]))),0)\n'
+    measure = (f"\tmeasure 'Crossref count coverage' = {CROSSREF_COVERAGE_EXPRESSION}\n"
                '\t\tformatString: #,0\n\n')
     first = text.index('\tcolumn ')
     text = text[:first]+measure+text[first:]

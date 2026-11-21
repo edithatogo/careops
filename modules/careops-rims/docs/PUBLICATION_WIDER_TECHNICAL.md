@@ -5,6 +5,11 @@ existing CHHHS Research Outcomes semantic model. The native Goals scorecard
 reads the connected publication output and open-access measures from that
 model. The interactive and paginated reports carry citation comparisons.
 
+The model dictionary links K01, both K02 measures and the paired K03
+calculations to their current sources. K01 uses Brisbane's reporting cutoff
+for both default and selected months. Crossref coverage uses the same distinct
+publication cohort as the other measures when date or facility filters apply.
+
 ## Implemented source use
 
 | Source | Publication use | Evidence retained separately |
