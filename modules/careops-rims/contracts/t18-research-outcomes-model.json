@@ -134,5 +134,12 @@
         }
       ]
     }
-  ]
+  ],
+  "publication_analysis": {
+    "contract": "publication-analysis.json",
+    "table": "PublicationAnalysis",
+    "grain": "One row per edition, section, scope, metric and optional publication year",
+    "relationships": [],
+    "period": "Whole retained cohort and the displayed publication year where applicable"
+  }
 }

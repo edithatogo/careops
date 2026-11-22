@@ -14,3 +14,7 @@ immutable. Routine refresh and distribution belong to
 [Indicator definitions](../../../contracts/t18-outcome-indicators.json) ·
 [Scorecard connection contract](../../../contracts/t18-scorecard-connections.json) ·
 [Publication measure and version contract](../../../contracts/publication-outcome-metrics.json)
+
+## Publication networks and themes
+
+The [publication analysis contract](../../../contracts/publication-analysis.json) defines the whole-register analysis edition and the coverage, network, co-citation and title theme measures. One edition supplies the semantic model, interactive report, Goals connections and paginated report. The [plan](plan.md#publication-networks-and-themes) records source and native verification separately.

@@ -155,3 +155,7 @@ The [fourteen-task source-to-consumer execution plan](json-source-products-20261
 - [ ] MX-J01/J07–J10/J13/J14: qualified real retained archives, source-map review, native consumer parity, numeric/rights validation, benchmarks, full CI and protected merge.
 
 The source-only 29 focused local tests (JSON/typed/batch/HTML) passed under Python 3.13.5. Existing source map inventory tests are committed but not independently executed under the exact repository Python 3.15.1 or hosted CI. Source literal values remain restricted to accepted private processing. No Trove/new data source or premium/Copilot core dependency added.
+
+## Whole-register publication networks and themes
+
+The [T18 analysis checkpoint](../../../modules/careops-rims/conductor/tracks/T18_outcomes_powerbi_20261021/plan.md#publication-networks-and-themes) measures retained reference-list coverage by source and connects the RIMS network, co-citation, coupling and title-theme results to the four reporting products. It consumes the admitted publication cohort. The public observatory continues to use its separately defined discovery cohort.

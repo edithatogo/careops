@@ -29,7 +29,13 @@
       "CHHHS Research Outcomes scorecard",
       "T18 Research outcomes"
     ],
-    "evidence": "../conductor/tracks/T18_outcomes_powerbi_20261021/plan.md"
+    "evidence": "../conductor/tracks/T18_outcomes_powerbi_20261021/plan.md",
+    "analysis_candidate": {
+      "page": "Publication Networks & Themes",
+      "id": "PublicationNetworksThemes",
+      "table": "PublicationAnalysis",
+      "contract": "publication-analysis.json"
+    }
   },
   "native_reconciliation": {
     "last_observed_at": "2026-09-25",

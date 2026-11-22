@@ -309,5 +309,66 @@
     "Keep unavailable measures and unspecified targets blank. Connection changes do not grant access or send notifications."
   ],
   "capability_receipt": "private/ops/t18-delivery-20261103/scorecards-capability-read.json",
-  "public_documentation": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-goals-create"
+  "public_documentation": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-goals-create",
+  "publication_analysis": {
+    "contract": "publication-analysis.json",
+    "state": "source-binding-candidate",
+    "group": "Publication analysis supporting measures",
+    "period": "Whole retained RIMS publication cohort, by analysis edition",
+    "purpose": "Diagnostic measures for interpreting publication evidence and its coverage. Existing outcome indicators keep their definitions.",
+    "metrics": [
+      {
+        "id": "reference-list-coverage",
+        "name": "Works with a usable reference list",
+        "report_visual": {
+          "page_id": "PublicationNetworksThemes",
+          "visual_id": "reference-list-coverage",
+          "table": "PublicationAnalysis",
+          "measure": "RIMS reference list coverage"
+        },
+        "target": null,
+        "owner": null,
+        "status_rules": null
+      },
+      {
+        "id": "observed-citation-links",
+        "name": "Observed links between register publications",
+        "report_visual": {
+          "page_id": "PublicationNetworksThemes",
+          "visual_id": "observed-citation-links",
+          "table": "PublicationAnalysis",
+          "measure": "RIMS observed citation links"
+        },
+        "target": null,
+        "owner": null,
+        "status_rules": null
+      },
+      {
+        "id": "repeated-co-citation",
+        "name": "Repeated co-citation pairs",
+        "report_visual": {
+          "page_id": "PublicationNetworksThemes",
+          "visual_id": "repeated-co-citation",
+          "table": "PublicationAnalysis",
+          "measure": "RIMS repeated co-citation pairs"
+        },
+        "target": null,
+        "owner": null,
+        "status_rules": null
+      },
+      {
+        "id": "title-theme-coverage",
+        "name": "Works with a title theme",
+        "report_visual": {
+          "page_id": "PublicationNetworksThemes",
+          "visual_id": "title-theme-coverage",
+          "table": "PublicationAnalysis",
+          "measure": "RIMS title theme coverage"
+        },
+        "target": null,
+        "owner": null,
+        "status_rules": null
+      }
+    ]
+  }
 }

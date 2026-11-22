@@ -54,3 +54,17 @@ comparable citation reach have their own scoped dispositions.
   records preserve original relation type, direction and evidence lineage.
 
 [Publication technical implementation and source coverage](../../../docs/PUBLICATION_WIDER_TECHNICAL.md)
+
+## Publication networks and themes
+
+[Analysis contract](../../../contracts/publication-analysis.json) ·
+[Replay and consumer verification](../../../docs/PUBLICATION_ANALYSIS.md)
+
+| Work | Verification | Status |
+| --- | --- | --- |
+| Reference coverage | Reconcile linked, usable, empty, unresolved, unavailable and unlinked work counts per source against all 1,355 canonical keys. | Verified across the retained source inputs. |
+| Citation network and co-citation | Audit exact directed edges, external references, components and isolates. Reproduce co-citation and coupling by source and retain pair-level evidence privately. | Verified across the whole selected register. |
+| Theme assignments | Reapply the versioned title rules to the entire cohort. Review a stratified title sample and retain exact changes, overlaps, unclassified works and annual denominators. | Verified rule replay and stratified review. |
+| Model and dashboard | Generate one table plus a report page using the same edition. Check model columns, measures, visual bindings and exact definition deltas. | Verified candidate definitions and bindings. |
+| Scorecard and paginated report | Resolve four supporting values to the dashboard measures and append the model-bound A4 section. Check values, binding and report schema. | Verified candidate definitions and bindings. |
+| Native adoption | Verify the model import, native DAX counts, visual rendering, scorecard readback and paginated export together for the promoted edition. | Pending native adoption and runtime evidence. |
