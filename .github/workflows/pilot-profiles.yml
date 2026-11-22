@@ -1,8 +1,20 @@
 name: No-admin pilot profile safety
 on:
   pull_request:
+    paths:
+      - '.python-version'
+      - 'requirements-ci.*'
+      - 'scripts/pilot_profiles.py'
+      - 'tests/pilot_profiles/**'
+      - '.github/workflows/pilot-profiles.yml'
   push:
     branches: [main]
+    paths:
+      - '.python-version'
+      - 'requirements-ci.*'
+      - 'scripts/pilot_profiles.py'
+      - 'tests/pilot_profiles/**'
+      - '.github/workflows/pilot-profiles.yml'
 permissions:
   contents: read
 concurrency:
@@ -10,13 +22,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   pilot:
-    name: Pilot preflight (${{ matrix.python }})
+    name: Pilot preflight (3.15.1)
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ['3.15.1']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -24,11 +32,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         id: python_runtime
         with:
-          python-version: ${{ matrix.python }}
+          python-version: '3.15.1'
       - name: Select verified repository-local Python
         env:
           SELECTED_PYTHON: ${{ steps.python_runtime.outputs.python-path }}
-          EXPECTED_PYTHON: ${{ matrix.python }}
+          EXPECTED_PYTHON: '3.15.1'
         run: |
           if [ -e "$GITHUB_WORKSPACE/.venv-careops-ci" ] || [ -L "$GITHUB_WORKSPACE/.venv-careops-ci" ]; then
             echo 'Refusing a pre-existing helper environment.' >&2

@@ -76,6 +76,17 @@ A billing refusal before execution is not a tested failure or a pass; a local
 result cannot substitute for hosted checks. A green generic job does not prove
 that a module's domain tests, native operation or operational acceptance occurred.
 
+## Protected merge verification
+
+Use one private receipt for the current PR head, base, tested tree and links
+to all successful required checks. After a squash merge, add the merged commit,
+parent and tree to that receipt.
+
+Reuse tree-bound results when the tested and merged trees match and the other
+check inputs agree. Rerun checks for changed inputs. Run checks that depend on
+the new commit or its history on the actual merged range. Add post-merge
+GitHub outcomes to the receipt using `ci_delivery.py classify`.
+
 ## Compatibility and release requirements
 
 Cross-module tests must exercise actual selected optional interfaces: provider
