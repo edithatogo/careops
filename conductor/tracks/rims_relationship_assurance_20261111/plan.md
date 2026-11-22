@@ -20,7 +20,10 @@ applicable evidence and review authority.
 
 The two-cycle production follow-up in T14 belongs to
 [source operations](../../../modules/careops-rims/conductor/tracks/source_operations_20261121/plan.md).
-Controlled correction, withdrawal and consumer tests remain implementation work.
+The [publication closeout](../../../modules/careops-rims/docs/PUBLICATION_WIDER_TECHNICAL.md#conductor-contract-closeout)
+records the controlled correction and withdrawal replay through the existing
+portfolio reporting candidate. Wider cross-domain relationships retain their
+own task criteria below.
 
 | Task | MoSCoW / dependency | Implementation, executable evidence and exit |
 | --- | --- | --- |

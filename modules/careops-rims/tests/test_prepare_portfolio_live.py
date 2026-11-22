@@ -26,7 +26,9 @@ class PortfolioLiveTests(unittest.TestCase):
         self.assertEqual(parts(result['model'])['definition/tables/Publication.tmdl'],parts(model)['definition/tables/Publication.tmdl'])
         self.assertEqual(parts(result['report'])['definition/report.json'],parts(report)['definition/report.json'])
         self.assertEqual(parts(result['report'])[page+'visuals/relationship-audit/visual.json'],parts(report)[page+'visuals/relationship-audit/visual.json'])
-        self.assertIn(b'USERELATIONSHIP',parts(result['model'])['definition/tables/PortfolioConnection.tmdl'])
+        connection_table = parts(result['model'])['definition/tables/PortfolioConnection.tmdl']
+        self.assertIn(b'KEEPFILTERS(PortfolioConnection[State] = "candidate")', connection_table)
+        self.assertIn(b"measure 'Incoming source connections' = CALCULATE([Source connections], USERELATIONSHIP", connection_table)
         self.assertIn(b'Binary.ToText',parts(result['model'])['definition/expressions.tmdl'])
         payload['confirmed_business_links']=True
         with self.assertRaisesRegex(ValueError,'cannot confirm'):

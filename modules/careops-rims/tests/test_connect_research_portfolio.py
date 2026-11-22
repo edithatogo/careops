@@ -2,6 +2,7 @@
 import copy
 import unittest
 from scripts.connect_research_portfolio import connect
+from scripts.prepare_portfolio_live import rows
 
 
 class PortfolioTests(unittest.TestCase):
@@ -42,6 +43,41 @@ class PortfolioTests(unittest.TestCase):
         out = connect(**inputs)
         self.assertEqual(out['ambiguous_publication_aliases'], ['pmid:123'])
         self.assertEqual(next(e for e in out['edges'] if e['edge_key'] == 'trial-ref')['from_node'], 'publication|pmid:123')
+
+    def test_publication_correction_and_withdrawal_reach_report_rows(self):
+        inputs = self.inputs()
+        inputs['people']['people'] = []
+        notice = {
+            'edge_key': 'update-ref', 'kind': 'crossref_publication_update',
+            'from_key': 'doi:10.1234/notice', 'to_key': 'pmid:456',
+            'state': 'candidate', 'evidence': ['original-deposit'],
+        }
+        inputs['retained']['edges'].append(notice)
+        ror = {'organisations': [], 'local_reference_candidates': []}
+
+        def project():
+            portfolio = connect(**inputs)
+            publication = next(n for n in portfolio['nodes'] if n['key'] == 'PUB:2')
+            report = rows(portfolio, dict(inputs, activities=[]), ror)
+            update = next(link for link in report['PortfolioConnection'] if link['ConnectionKey'] == 'update-ref')
+            return publication['connected'], update
+
+        active, original = project()
+        self.assertTrue(active)
+        self.assertEqual(original['ToKey'], 'PUB:2')
+        notice['evidence'] = ['corrected-deposit']
+        active, corrected = project()
+        self.assertTrue(active)
+        self.assertIn('corrected-deposit', corrected['EvidenceJSON'])
+        self.assertIn('original-deposit', original['EvidenceJSON'])
+        self.assertEqual(corrected['ConnectionKey'], original['ConnectionKey'])
+
+        notice['state'] = 'withdrawn'
+        active, withdrawn = project()
+        self.assertFalse(active)
+        self.assertEqual(withdrawn['State'], 'withdrawn')
+        self.assertEqual(withdrawn['ToKey'], corrected['ToKey'])
+        self.assertEqual(withdrawn['ConnectionKey'], corrected['ConnectionKey'])
 
     def test_same_project_number_in_another_resource_cannot_resolve(self):
         inputs = self.inputs(); inputs['project_links']['records'][1]['project_id'] = 'dora-project:other-resource:1'

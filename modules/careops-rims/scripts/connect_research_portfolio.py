@@ -191,7 +191,10 @@ def connect(retained, project_links, people, publications, studies, project_bask
             if row.get('investigator'):
                 basket_diagnostics.append(dict(project_key=key, field='investigator',
                     reason='source_role_label_retained; no_person_identifier_merge'))
-    degree = Counter(endpoint for edge in edges for endpoint in (edge['from_node'], edge['to_node']))
+    degree = Counter(
+        endpoint for edge in edges if edge['state'] == 'candidate'
+        for endpoint in (edge['from_node'], edge['to_node'])
+    )
     for identity, row in nodes.items():
         row['source_keys'].sort()
         row['connected'] = degree[identity] > 0
