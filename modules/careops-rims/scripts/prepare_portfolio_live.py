@@ -103,13 +103,13 @@ def rows(portfolio, inputs, ror):
         raise ValueError('Duplicate typed entity')
     links = []
     for r in portfolio['edges']:
-        if r['state'] != 'candidate':
-            raise ValueError('Reconcile noncandidate source scope before native adoption')
+        if r['state'] not in {'candidate', 'withdrawn'}:
+            raise ValueError('A candidate or withdrawn source assertion is required')
         f, t = bykey[r['from_node']], bykey[r['to_node']]
         links.append(dict(ConnectionKey=r['edge_key'], RelationshipKind=r['kind'],
             FromEntityKey=f['EntityKey'], ToEntityKey=t['EntityKey'], FromLabel=f['Label'], ToLabel=t['Label'],
             FromType=f['EntityType'], ToType=t['EntityType'], FromKey=f['SourceKey'], ToKey=t['SourceKey'],
-            State='candidate', EvidenceJSON=wire(r['source_assertion']).decode()))
+            State=r['state'], EvidenceJSON=wire(r['source_assertion']).decode()))
     organisations = []
     for row in ror['organisations']:
         organisations.append(dict(OrganisationKey=row['SourceKey'], RORId=row['RORId'], DisplayName=row['Name'],
@@ -179,8 +179,12 @@ def prepare(model, report, payload, target, *, model_sha256, report_sha256):
         raise ValueError('Existing portfolio source requires reconciliation')
     put(result,'definition/expressions.tmdl',(old+'\n'+expression).encode())
     model_root=original['definition/model.tmdl'].decode()
-    measures={'PortfolioConnection': [('Source connections','COUNTROWS(PortfolioConnection)'),
-        ('Incoming source connections','CALCULATE(COUNTROWS(PortfolioConnection), USERELATIONSHIP(PortfolioConnection[ToEntityKey],PortfolioEntity[EntityKey]), CROSSFILTER(PortfolioConnection[FromEntityKey],PortfolioEntity[EntityKey],NONE))')],
+    measures={'PortfolioConnection': [
+        ('Source connections', 'CALCULATE(COUNTROWS(PortfolioConnection), '
+         'KEEPFILTERS(PortfolioConnection[State] = "candidate"))'),
+        ('Incoming source connections', 'CALCULATE([Source connections], '
+         'USERELATIONSHIP(PortfolioConnection[ToEntityKey],PortfolioEntity[EntityKey]), '
+         'CROSSFILTER(PortfolioConnection[FromEntityKey],PortfolioEntity[EntityKey],NONE))')],
         'PortfolioEntity':[('Source portfolio entities','COUNTROWS(PortfolioEntity)')],
         'ROROrganisation':[('Exact source ROR references','CALCULATE(COUNTROWS(ROROrganisation),ROROrganisation[ReferenceKind]="exact_source_id")')]}
     for name in ('PortfolioEntity','PortfolioConnection','ROROrganisation'):
@@ -205,6 +209,6 @@ def prepare(model, report, payload, target, *, model_sha256, report_sha256):
         v['visual']['query']['queryState']['Values']['projections']=[dict(field={'Column':{'Expression':{'SourceRef':{'Entity':entity}},'Property':c}},queryRef=entity+'.'+c,nativeQueryRef=c,displayName=c,active=True) for c in fields]
         v['visual']['visualContainerObjects']={'title':[{'properties':{'show':{'expr':{'Literal':{'Value':'true'}}},'text':{'expr':{'Literal':{'Value':"'"+title.replace("'","''")+"'"}}}}}]}
         put(report_result,'definition/pages/ProjectOutputRelationships/visuals/'+name+'/visual.json',wire(v))
-    visual('portfolio-source-connections','PortfolioConnection',['RelationshipKind','FromType','FromLabel','ToType','ToLabel','State'],1104,536,'Connected source evidence — candidate assertions; not confirmed funding or identity')
+    visual('portfolio-source-connections','PortfolioConnection',['RelationshipKind','FromType','FromLabel','ToType','ToLabel','State'],1104,536,'Source connections and withdrawal history')
     visual('portfolio-ror-reference','ROROrganisation',['DisplayName','RORId','Status','ReferenceKind','LocalOrganisationKey'],1680,336,'ROR references — exact source IDs; local label candidates remain unassigned')
     return dict(model=result,report=report_result,source_bytes=raw)
