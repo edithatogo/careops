@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 
 from scripts.build_t18_paginated import ET, NS, dax_string, node, textbox
-from scripts.dashboard_reader_source import add_page, direct, visual
+from scripts.dashboard_reader_source import add_page, direct, literal, visual
 from scripts.deploy_report_definition import fingerprint, parts
 from scripts.prepare_t18_source_quality import replace_parts
 from scripts.xml_security import fromstring as secure_xml_fromstring
@@ -207,6 +207,8 @@ def prepare_dashboard(before, expected):
                roles={"Values": [direct(TABLE, name, measure=True)]})
         for i, (key, (name, label, _, _)) in enumerate(MEASURES.items())
     ]
+    for card in cards:
+        card["visual"]["objects"]["categoryLabels"] = [{"properties": {"show": literal("false")}}]
 
     def note(name, text, y, height):
         return visual(files, name, "textbox", (32, y, 1856, height), name, text=text)
@@ -281,8 +283,17 @@ def appendix_query():
         f'{metric} = "Within-register citation links"), {prefix} & "  " & {value}, UNICHAR(10), '
         f'{TABLE}[DisplayOrder], ASC)'
     )
+    formatted = [f'FORMAT([{measure}], {dax_string(formatting)})' for measure, _, _, formatting in MEASURES.values()]
+    headline = [f'{dax_string(label + " ")} & {value}'
+                for (_, label, _, _), value in zip(MEASURES.values(), formatted, strict=True)]
+    headline_lines = [' & "   |   " & '.join(headline[i:i + 2]) for i in range(0, len(headline), 2)]
+    summary_labels = ("Reference lists", "Citation links", "Co-cited pairs", "Title themes")
     return {
         "Edition": f"SELECTEDVALUE({TABLE}[Edition])",
+        "Headline": " & UNICHAR(10) & ".join(headline_lines),
+        "HeadlineSummary": ' & "   |   " & '.join(
+            f'{dax_string(label + " ")} & {value}' for label, value in zip(summary_labels, formatted, strict=True)
+        ),
         "ReferenceCoverage": lines(COVERAGE, coverage),
         "DirectedNetwork": network,
         "CitationProjections": lines(PROJECTION, f'{prefix} & "  " & {metric} & "  " & {value}'),
@@ -311,6 +322,7 @@ def prepare_paginated(before, expected, model_revision):
     if previous is not None:
         if (previous.findtext("r:DataSourceName", namespaces=ns) != source
                 or previous.findtext("r:CommandText", namespaces=ns) != dax
+                or sections.find(".//r:Textbox[@Name='PublicationAnalysisSummary']", ns) is None
                 or sections.find(".//r:Textbox[@Name='PublicationNetworkAndThemes']", ns) is None):
             raise ValueError("Existing paginated analysis binding changed")
         return replace_parts(before, {path: ET.tostring(root, encoding="utf-8", xml_declaration=True)})
@@ -321,6 +333,17 @@ def prepare_paginated(before, expected, model_revision):
     schema = node(data, "Fields")
     for name in fields:
         node(node(schema, "Field", Name=name), "DataField", f"[{name}]")
+    summary_items = sections.find(".//r:Rectangle[@Name='SummaryPage']/r:ReportItems", ns)
+    summary_count = summary_items.find("r:Textbox[@Name='PublicationSummary']/r:Top", ns)
+    if summary_count.text != "3.8cm" or summary_items.findtext(
+        "r:Textbox[@Name='OASummary']/r:Top", namespaces=ns
+    ) != "5cm":
+        raise ValueError("Existing publication summary layout changed")
+    box = textbox(summary_items, "PublicationAnalysisSummary",
+                  '=First(Fields!HeadlineSummary.Value, "PublicationAnalysis")',
+                  "3.42cm", height="0.53cm", size="9pt")
+    box.find("r:CanGrow", ns).text = "false"
+    summary_count.text = "3.98cm"
     section = node(sections, "ReportSection")
     body = node(section, "Body")
     items = node(body, "ReportItems")
@@ -331,18 +354,19 @@ def prepare_paginated(before, expected, model_revision):
 
     textbox(items, "PublicationNetworkAndThemes", "Publication networks and themes", "0cm", height="1.05cm", size="19pt", bold=True)
     content("AnalysisEdition", "Edition", "1.12cm", "0.6cm")
-    textbox(items, "AnalysisReferenceNotes", REFERENCE_NOTE, "1.88cm", height="1.35cm", size="9pt")
-    textbox(items, "AnalysisReferenceHeading", "Usable reference lists by source", "3.3cm", bold=True)
-    content("AnalysisReferenceCoverage", "ReferenceCoverage", "4.05cm", "3.75cm")
-    textbox(items, "AnalysisNetworkNotes", NETWORK_NOTE, "7.9cm", height="1.35cm", size="9pt")
-    textbox(items, "AnalysisNetworkHeading", "Within-register citation links", "9.3cm", bold=True)
-    content("AnalysisDirectedNetwork", "DirectedNetwork", "10.02cm", "1.9cm")
-    textbox(items, "AnalysisProjectionHeading", "Co-citation and shared references", "12.03cm", bold=True)
-    content("AnalysisProjectionCounts", "CitationProjections", "12.75cm", "2.75cm")
-    textbox(items, "AnalysisThemeHeading", "Works by title theme", "15.6cm", bold=True)
-    content("AnalysisTitleThemes", "TitleThemes", "16.33cm", "6.6cm")
-    textbox(items, "AnalysisThemeNotes", THEME_NOTE, "23.03cm", height="1.38cm", size="9pt")
-    node(body, "Height", "24.5cm")
+    content("AnalysisHeadline", "Headline", "1.83cm", "1.12cm")
+    textbox(items, "AnalysisReferenceNotes", REFERENCE_NOTE, "3.13cm", height="1.35cm", size="9pt")
+    textbox(items, "AnalysisReferenceHeading", "Usable reference lists by source", "4.55cm", bold=True)
+    content("AnalysisReferenceCoverage", "ReferenceCoverage", "5.3cm", "3.75cm")
+    textbox(items, "AnalysisNetworkNotes", NETWORK_NOTE, "9.15cm", height="1.35cm", size="9pt")
+    textbox(items, "AnalysisNetworkHeading", "Within-register citation links", "10.55cm", bold=True)
+    content("AnalysisDirectedNetwork", "DirectedNetwork", "11.27cm", "1.9cm")
+    textbox(items, "AnalysisProjectionHeading", "Co-citation and shared references", "13.28cm", bold=True)
+    content("AnalysisProjectionCounts", "CitationProjections", "14cm", "2.75cm")
+    textbox(items, "AnalysisThemeHeading", "Works by title theme", "16.85cm", bold=True)
+    content("AnalysisTitleThemes", "TitleThemes", "17.58cm", "6.6cm")
+    textbox(items, "AnalysisThemeNotes", THEME_NOTE, "24.28cm", height="1.38cm", size="9pt")
+    node(body, "Height", "25.75cm")
     node(section, "Width", "18cm")
     page = node(section, "Page")
     for name, value in (("PageHeight", "29.7cm"), ("PageWidth", "21cm"), ("LeftMargin", "1.5cm"),

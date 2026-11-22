@@ -85,6 +85,8 @@ class PublicationAnalysisConsumers(unittest.TestCase):
             doc = json.loads(report_parts[f"definition/pages/{PAGE}/visuals/{identity}/visual.json"])
             measure = doc["visual"]["query"]["queryState"]["Values"]["projections"][0]["field"]["Measure"]
             self.assertEqual(measure["Property"], MEASURES[identity][0])
+            category_label = doc["visual"]["objects"]["categoryLabels"][0]["properties"]["show"]
+            self.assertEqual(category_label["expr"]["Literal"]["Value"], "false")
             self.assertIn(f"measure '{measure['Property']}'", table)
             self.assertEqual(binding["expected_current_value"], v)
             self.assertIsNone(binding["target"])
@@ -93,7 +95,14 @@ class PublicationAnalysisConsumers(unittest.TestCase):
         ns = {"r": NS}
         new_query = rdl.find("r:DataSets/r:DataSet[@Name='PublicationAnalysis']/r:Query", ns)
         self.assertEqual(new_query.findtext("r:DataSourceName", namespaces=ns), "AcceptedRIMSModel")
-        self.assertIn("PublicationAnalysis[Edition]", new_query.findtext("r:CommandText", namespaces=ns))
+        command = new_query.findtext("r:CommandText", namespaces=ns)
+        self.assertIn("PublicationAnalysis[Edition]", command)
+        for measure, _, _, formatting in MEASURES.values():
+            self.assertEqual(command.count(f'FORMAT([{measure}], "{formatting}")'), 2)
+        self.assertEqual(rdl.findtext(".//r:Textbox[@Name='AnalysisHeadline']//r:Value", namespaces=ns),
+                         '=First(Fields!Headline.Value, "PublicationAnalysis")')
+        self.assertEqual(rdl.findtext(".//r:Textbox[@Name='PublicationAnalysisSummary']//r:Value", namespaces=ns),
+                         '=First(Fields!HeadlineSummary.Value, "PublicationAnalysis")')
         self.assertEqual(len(rdl.findall("r:ReportSections/r:ReportSection", ns)), 2)
         self.assertEqual(result["scorecard"]["generation"], self.summary["generation"])
 

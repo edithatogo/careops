@@ -312,7 +312,7 @@
   "public_documentation": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-goals-create",
   "publication_analysis": {
     "contract": "publication-analysis.json",
-    "state": "source-binding-candidate",
+    "state": "native-connected-value-verified",
     "group": "Publication analysis supporting measures",
     "period": "Whole retained RIMS publication cohort, by analysis edition",
     "purpose": "Diagnostic measures for interpreting publication evidence and its coverage. Existing outcome indicators keep their definitions.",
