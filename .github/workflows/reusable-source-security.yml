@@ -13,11 +13,15 @@ jobs:
     name: Shared source security
     runs-on: >-
       ${{ github.repository == 'edithatogo/careops' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.base.ref == 'main' &&
-          vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
-          format('careops-private-pr-{0}', github.event.number) || 'ubuntu-latest' }}
+          (
+            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+              github.ref_protected && 'careops-private-main') ||
+            (github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
+              format('careops-private-pr-{0}', github.event.number))
+          ) || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
