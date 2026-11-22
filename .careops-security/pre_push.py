@@ -124,6 +124,51 @@ def push_rows(payload: bytes) -> list[tuple[str, str]]:
     return rows
 
 
+def _parse_review_rows(raw: str | bytes, policy_hash: str, max_blob: int,
+                       entity_count: int) -> list[dict]:
+    """Validate the same exact-review schema for loading and typed metadata."""
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise Refusal("duplicate_review_member")
+            result[key] = value
+        return result
+
+    value = json.loads(raw, object_pairs_hook=unique)
+    if (
+        not isinstance(value, dict)
+        or set(value) != {"schemaVersion", "policy_sha256", "findings"}
+        or type(value["schemaVersion"]) is not int
+        or value["schemaVersion"] != 1
+        or value["policy_sha256"] != policy_hash
+        or not isinstance(value["findings"], list)
+    ):
+        raise Refusal("text_review_policy_changed")
+
+    fields = {
+        "identity", "blob_sha256", "entity_index", "start", "end",
+        "value_sha256", "reason", "reviewer",
+    }
+    for row in value["findings"]:
+        if not isinstance(row, dict) or set(row) != fields:
+            raise Refusal("invalid_exact_review")
+        if any(
+            not isinstance(row[key], str) or not re.fullmatch("[a-f0-9]{64}", row[key])
+            for key in ("identity", "blob_sha256", "value_sha256")
+        ):
+            raise Refusal("invalid_review_digest")
+        if (
+            any(type(row[key]) is not int for key in ("start", "end", "entity_index"))
+            or not 0 <= row["start"] <= row["end"] <= max_blob
+            or not 0 <= row["entity_index"] < entity_count
+            or any(not isinstance(row[key], str) or not row[key] for key in ("reason", "reviewer"))
+        ):
+            raise Refusal("invalid_review_binding")
+    return value["findings"]
+
+
 @lru_cache(maxsize=4)
 def _review_control_metadata(identity: str, text: str, policy_sha256: str,
                              entities: tuple[str, ...], max_blob: int):
@@ -141,58 +186,8 @@ def _review_control_metadata(identity: str, text: str, policy_sha256: str,
     if identity not in expected:
         return None
 
-    def unique(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError("duplicate_metadata")
-            result[key] = value
-        return result
-
     try:
-        value = json.loads(text, object_pairs_hook=unique)
-        if (
-            set(value) != {"schemaVersion", "policy_sha256", "findings"}
-            or type(value["schemaVersion"]) is not int
-            or value["schemaVersion"] != 1
-        ):
-            return None
-        if (
-            value["policy_sha256"]
-            != policy_sha256
-        ):
-            return None
-        fields = {
-            "identity",
-            "blob_sha256",
-            "entity_index",
-            "start",
-            "end",
-            "value_sha256",
-            "reason",
-            "reviewer",
-        }
-        if not isinstance(value["findings"], list):
-            return None
-        for row in value["findings"]:
-            if set(row) != fields:
-                return None
-            if any(
-                not isinstance(row[k], str) or not re.fullmatch("[a-f0-9]{64}", row[k])
-                for k in ["identity", "blob_sha256", "value_sha256"]
-            ):
-                return None
-            if any(type(row[k]) is not int for k in ["start", "end", "entity_index"]):
-                return None
-            if not 0 <= row["start"] <= row["end"] <= max_blob:
-                return None
-            if not 0 <= row["entity_index"] < len(entities):
-                return None
-            if any(
-                not isinstance(row[k], str) or not row[k]
-                for k in ["reason", "reviewer"]
-            ):
-                return None
+        _parse_review_rows(text, policy_sha256, max_blob, len(entities))
         numbers = frozenset((m.start(1), m.end(1)) for m in re.finditer(
             '(?<!\\\\)"(?:start|end|entity_index)"\\s*:\\s*(0|[1-9][0-9]*)', text))
         labels = tuple((m.start(1), m.end(1)) for m in re.finditer(
@@ -204,7 +199,7 @@ def _review_control_metadata(identity: str, text: str, policy_sha256: str,
             r'(?<!\\)"(?:start|end|entity_index)"\s*:\s*(0|[1-9][0-9]*)', text))
         typed_tokens = tuple(sorted((m.start(), m.end()) for m in (*digest_tokens, *offset_tokens)))
         return numbers, labels, digests, typed_tokens
-    except (ValueError, TypeError, KeyError):
+    except (Refusal, ValueError):
         return None
 
 
@@ -250,16 +245,6 @@ def load_reviews(policy: dict) -> dict:
     policy_hash = hashlib.sha256((HERE / "presidio-policy.json").read_bytes()).hexdigest()
     combined = {"schemaVersion": 1, "policy_sha256": policy_hash, "findings": []}
     total = 0
-    fields = {"identity", "blob_sha256", "entity_index", "start", "end", "value_sha256", "reason", "reviewer"}
-
-    def unique(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise Refusal("duplicate_review_member")
-            result[key] = value
-        return result
-
     for name in REVIEW_FILES:
         path = HERE / name
         if path.is_symlink():
@@ -273,23 +258,8 @@ def load_reviews(policy: dict) -> dict:
             limit += policy["maxBlobBytes"]
         if len(raw) > policy["maxBlobBytes"] or total > limit:
             raise Refusal("review_control_scope_limit")
-        value = json.loads(raw, object_pairs_hook=unique)
-        if (set(value) != {"schemaVersion", "policy_sha256", "findings"}
-                or type(value["schemaVersion"]) is not int or value["schemaVersion"] != 1
-                or value["policy_sha256"] != policy_hash or not isinstance(value["findings"], list)):
-            raise Refusal("text_review_policy_changed")
-        for row in value["findings"]:
-            if not isinstance(row, dict) or set(row) != fields:
-                raise Refusal("invalid_exact_review")
-            if any(not isinstance(row[k], str) or not re.fullmatch("[a-f0-9]{64}", row[k])
-                   for k in ["identity", "blob_sha256", "value_sha256"]):
-                raise Refusal("invalid_review_digest")
-            if (any(type(row[k]) is not int for k in ["start", "end", "entity_index"])
-                    or not 0 <= row["start"] <= row["end"] <= policy["maxBlobBytes"]
-                    or not 0 <= row["entity_index"] < len(policy["entities"])
-                    or any(not isinstance(row[k], str) or not row[k] for k in ["reason", "reviewer"])):
-                raise Refusal("invalid_review_binding")
-        combined["findings"].extend(value["findings"])
+        rows = _parse_review_rows(raw, policy_hash, policy["maxBlobBytes"], len(policy["entities"]))
+        combined["findings"].extend(rows)
     return combined
 
 
