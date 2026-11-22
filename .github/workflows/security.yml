@@ -12,18 +12,22 @@ concurrency:
   cancel-in-progress: true
 jobs:
   security:
-    uses: edithatogo/careops/.github/workflows/reusable-source-security.yml@acee469d12e7d90309d81aefb0f0d36ca15c7abc
+    uses: edithatogo/careops/.github/workflows/reusable-source-security.yml@39a82806ccee242e78e77c2942039a2639d7f24f
     with:
-      policy-revision: acee469d12e7d90309d81aefb0f0d36ca15c7abc
+      policy-revision: 39a82806ccee242e78e77c2942039a2639d7f24f
   fuzz:
     name: Configuration fuzzing and dependency audit
     runs-on: >-
       ${{ github.repository == 'edithatogo/careops' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.base.ref == 'main' &&
-          vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
-          format('careops-private-pr-{0}', github.event.number) || 'ubuntu-latest' }}
+          (
+            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+              github.ref_protected && 'careops-private-main') ||
+            (github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
+              format('careops-private-pr-{0}', github.event.number))
+          ) || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -72,11 +76,15 @@ jobs:
     - source-security
     runs-on: >-
       ${{ github.repository == 'edithatogo/careops' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.base.ref == 'main' &&
-          vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
-          format('careops-private-pr-{0}', github.event.number) || 'ubuntu-latest' }}
+          (
+            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+              github.ref_protected && 'careops-private-main') ||
+            (github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
+              format('careops-private-pr-{0}', github.event.number))
+          ) || 'ubuntu-latest' }}
     timeout-minutes: 2
     steps:
     - name: Require all security jobs to succeed
@@ -87,11 +95,15 @@ jobs:
     name: Source security (Python 3.15 and OpenGrep)
     runs-on: >-
       ${{ github.repository == 'edithatogo/careops' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.base.ref == 'main' &&
-          vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
-          format('careops-private-pr-{0}', github.event.number) || 'ubuntu-latest' }}
+          (
+            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+              github.ref_protected && 'careops-private-main') ||
+            (github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
+              format('careops-private-pr-{0}', github.event.number))
+          ) || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -140,11 +152,15 @@ jobs:
     name: Dependency vulnerability review (OSV)
     runs-on: >-
       ${{ github.repository == 'edithatogo/careops' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.base.ref == 'main' &&
-          vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
-          format('careops-private-pr-{0}', github.event.number) || 'ubuntu-latest' }}
+          (
+            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+              github.ref_protected && 'careops-private-main') ||
+            (github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
+              format('careops-private-pr-{0}', github.event.number))
+          ) || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
