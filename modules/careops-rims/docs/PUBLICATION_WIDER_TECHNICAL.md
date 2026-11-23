@@ -100,3 +100,11 @@ The report definition keeps the state column and uses one candidate-filtered
 count for outgoing and incoming connections. Native promotion of later
 generations follows the existing rollout track. The 46-flow release remains
 in draft.
+
+## Whole-register publication analysis
+
+The [publication analysis contract and replay](PUBLICATION_ANALYSIS.md) extend
+the retained cohort with reference-list coverage, directed citation links,
+source-specific co-citation and bibliographic coupling, and reviewed title
+tags. One edition supplies the model table, dashboard page, scorecard bindings
+and paginated appendix.

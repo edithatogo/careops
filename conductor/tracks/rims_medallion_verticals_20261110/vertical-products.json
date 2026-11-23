@@ -52,6 +52,7 @@
         "research impact with uncertainty"
       ],
       "contract": "portfolio/rims/contracts/domains/publications.schema.json",
+      "analysis_contract": "modules/careops-rims/contracts/publication-analysis.json",
       "tasks": [
         {
           "id": "RIM-V-PUBLICATIONS-B01",
