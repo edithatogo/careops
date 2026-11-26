@@ -1,0 +1,33 @@
+# Source expressions use these literal tokens. Each GitHub Environment supplies its own values.
+# fabric-cicd resolves $ENV with enable_environment_variable_replacement and $workspace natively.
+find_replace:
+  - find_value: "__PBI_SQL_SERVER__"
+    item_type: SemanticModel
+    replace_value:
+      dev: "$ENV:SQL_SERVER"
+      uat: "$ENV:SQL_SERVER"
+      prod: "$ENV:SQL_SERVER"
+  - find_value: "__PBI_SQL_DATABASE__"
+    item_type: SemanticModel
+    replace_value:
+      dev: "$ENV:SQL_DATABASE"
+      uat: "$ENV:SQL_DATABASE"
+      prod: "$ENV:SQL_DATABASE"
+  - find_value: "__PBI_LAKEHOUSE_SQL_ENDPOINT__"
+    item_type: SemanticModel
+    replace_value:
+      dev: "$ENV:LAKEHOUSE_SQL_ENDPOINT"
+      uat: "$ENV:LAKEHOUSE_SQL_ENDPOINT"
+      prod: "$ENV:LAKEHOUSE_SQL_ENDPOINT"
+  - find_value: "__PBI_LAKEHOUSE_ID__"
+    item_type: SemanticModel
+    replace_value:
+      dev: "$ENV:LAKEHOUSE_ID"
+      uat: "$ENV:LAKEHOUSE_ID"
+      prod: "$ENV:LAKEHOUSE_ID"
+  - find_value: "__PBI_WORKSPACE_ID__"
+    item_type: SemanticModel
+    replace_value:
+      dev: "$workspace.$id"
+      uat: "$workspace.$id"
+      prod: "$workspace.$id"

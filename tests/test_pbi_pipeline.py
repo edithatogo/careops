@@ -1,0 +1,244 @@
+"""Offline contract tests for the Power BI release. No tenant or data-source calls."""
+
+import contextlib
+import io
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+from uuid import uuid4
+
+import yaml
+from test_pbi_lint import ROOT, fixture, write_json
+
+sys.path.insert(0, str(ROOT / "scripts"))
+import deploy
+import pbi_project
+import pbi_service
+import run_dax_tests as dax
+
+
+def uid():
+    return str(uuid4())
+
+
+def response(status, body=None, headers=None):
+    return Mock(status_code=status, headers=headers or {}, json=Mock(return_value=body))
+
+
+def table(*rows):
+    return {"results": [{"tables": [{"rows": list(rows)}]}]}
+
+
+class Discovery(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.report, self.model, _, _ = fixture(self.root)
+
+    def test_multiple_projects_and_shared_model(self):
+        other, _, _, _ = fixture(self.root / "other solution", "Second")
+        write_json(other / "definition.pbir", {"datasetReference": {"byPath": {"path": "../../Workforce.SemanticModel"}}})
+        project = pbi_project.discover(self.root)
+        self.assertEqual([m.name for m in project.models], ["Workforce", "Second"])
+        self.assertEqual(project.bindings[other].path, self.model)
+
+    def test_missing_and_remote_dependencies(self):
+        with self.assertRaises(ValueError):
+            pbi_project.discover(self.root / "absent")
+        write_json(self.report / "definition.pbir", {"datasetReference": {"byConnection": {}}})
+        with self.assertRaisesRegex(ValueError, "byPath"):
+            pbi_project.discover(self.root)
+        write_json(self.report / "definition.pbir", {"datasetReference": {"byPath": {"path": "../../Other.SemanticModel"}}})
+        with self.assertRaisesRegex(ValueError, "discovered"):
+            pbi_project.discover(self.root)
+
+    def test_no_unlinted_or_ambiguous_items(self):
+        write_json(self.root / "Ghost/.platform", {"metadata": {"type": "SemanticModel"}})
+        with self.assertRaisesRegex(ValueError, "suffix"):
+            pbi_project.discover(self.root)
+        (self.root / "Ghost/.platform").unlink()
+        second, _, _, _ = fixture(self.root / "nested", "Second")
+        platform = pbi_project.object_file(second / ".platform")
+        platform["metadata"]["displayName"] = "workforce"
+        write_json(second / ".platform", platform)
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            pbi_project.discover(self.root)
+
+    def test_missing_registered_theme(self):
+        (self.report / "StaticResources/RegisteredResources/fluent2-corporate.json").unlink()
+        with self.assertRaises(FileNotFoundError):
+            pbi_project.discover(self.root)
+
+    def test_parameter_bindings_are_scoped_and_check_all_stages(self):
+        project = pbi_project.discover(self.root)
+        path = self.model / "definition/expressions.tmdl"
+        path.write_text('expression Database = "__PBI_SQL_DATABASE__"\nexpression Workspace = "__PBI_WORKSPACE_ID__"\n')
+        rules = yaml.safe_load((ROOT / "parameter.yml").read_text())
+        for env in deploy.STAGES:
+            with self.subTest(env=env), patch.dict(os.environ, {"SQL_DATABASE": f"warehouse_{env}"}):
+                active = deploy.parameter_plan(project, rules, env)["find_replace"]
+                self.assertEqual([entry["replace_value"][env] for entry in active], ["$ENV:SQL_DATABASE", "$workspace.$id"])
+        with patch.dict(os.environ, {"SQL_DATABASE": ""}), self.assertRaisesRegex(ValueError, "SQL_DATABASE"):
+            deploy.parameter_plan(project, rules, "uat")
+        path.write_text('expression Database = "__PBI_UNKNOWN__"\n')
+        with self.assertRaisesRegex(ValueError, "Missing parameter mappings"):
+            deploy.parameter_plan(project, rules, "prod")
+
+    def test_fabric_arguments_and_post_publish_ids(self):
+        project = pbi_project.discover(self.root)
+        file = self.model / "definition/expressions.tmdl"
+        file.write_text('expression Warehouse = "__PBI_LAKEHOUSE_ID__"')
+        service = SimpleNamespace(workspace=uid(), credential=object())
+        model_id, report_id = uid(), uid()
+        calls = []
+
+        def workspace(**kwargs):
+            self.assertEqual(kwargs["repository_directory"], str(self.root))
+            self.assertEqual(kwargs["environment"], "uat")
+            self.assertEqual(kwargs["item_type_in_scope"], ["SemanticModel", "Report"])
+            self.assertIs(kwargs["token_credential"], service.credential)
+            self.assertFalse(kwargs["skip_parameterization"])
+            plan = yaml.safe_load(Path(kwargs["parameter_file_path"]).read_text())
+            self.assertEqual(plan["find_replace"][0]["replace_value"]["uat"], "$ENV:LAKEHOUSE_ID")
+            return SimpleNamespace(repository_items={"SemanticModel": {"Workforce": SimpleNamespace(guid=model_id)},
+                                                     "Report": {"Workforce": SimpleNamespace(guid=report_id)}})
+        library = SimpleNamespace(FabricWorkspace=workspace, append_feature_flag=calls.append,
+                                  publish_all_items=lambda workspace: calls.append("publish"))
+        with patch.dict(sys.modules, {"fabric_cicd": library}), patch.dict(os.environ, {"LAKEHOUSE_ID": uid()}):
+            ids = deploy.publish(project, self.root, "uat", service, ROOT / "parameter.yml")
+        self.assertEqual(calls, ["enable_environment_variable_replacement", "disable_workspace_folder_publish", "publish"])
+        self.assertEqual(ids, {self.model: model_id, self.report: report_id})
+        web = Mock()
+        web.item.side_effect = [{"id": model_id, "name": "Workforce"},
+                                {"id": report_id, "name": "Workforce", "datasetId": uid()}]
+        with self.assertRaisesRegex(RuntimeError, "binding mismatch"):
+            deploy.verify_and_refresh(web, project, ids)
+        web.refresh.assert_not_called()
+        web.item.side_effect = [{"id": model_id, "name": "Workforce"},
+                                {"id": report_id, "name": "Workforce", "datasetId": model_id}]
+        web.refresh.return_value = uid()
+        self.assertEqual(deploy.verify_and_refresh(web, project, ids)["Workforce"]["id"], model_id)
+        web.refresh.assert_called_once_with(model_id)
+
+
+class Refresh(unittest.TestCase):
+    def setUp(self):
+        self.session = Mock()
+        self.credential = Mock()
+        self.service = pbi_service.Service(uid(), self.credential, self.session)
+        self.dataset, self.refresh = uid(), uid()
+        self.path = f"{self.service.root}/datasets/{self.dataset}/refreshes"
+        self.location = self.path + "/" + self.refresh
+
+    def test_target_name_collision_and_eventual_readback(self):
+        items = [SimpleNamespace(name="Ledger")]
+        self.session.request.return_value = response(200, {"value": [{"name": "Other"}, {"name": "Ledger"}]})
+        self.service.check_targets("datasets", items)
+        self.session.request.return_value = response(200, {"value": [{"name": "Ledger"}, {"name": "Ledger"}]})
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            self.service.check_targets("datasets", items)
+        self.session.request.side_effect = [response(404), response(200, {"id": self.dataset})]
+        self.assertEqual(self.service.item("datasets", self.dataset, pause=Mock()), {"id": self.dataset})
+
+    def test_exact_request_poll_throttle_and_completion(self):
+        self.session.request.side_effect = [response(202, headers={"Location": self.location}),
+                                            response(429, headers={"Retry-After": "2"}),
+                                            response(202, {"status": "Unknown"}),
+                                            response(200, {"status": "Completed"})]
+        pause = Mock()
+        self.assertEqual(self.service.refresh(self.dataset, pause=pause), self.refresh)
+        requests = self.session.request.call_args_list
+        self.assertEqual([c.args for c in requests], [("POST", self.path)] + [("GET", self.location)] * 3)
+        self.assertEqual(pause.call_args_list[0].args, (2,))
+        self.assertEqual(requests[0].kwargs["json"]["retryCount"], 0)
+        self.assertFalse(any(c.kwargs["allow_redirects"] for c in requests))
+        self.credential.get_token.assert_called_with(pbi_service.SCOPE)
+
+    def test_rejected_missing_or_misdirected_receipt(self):
+        for reply in (response(403), response(202), response(202, headers={"Location": self.location.replace(
+                      "api.powerbi.com", "service.invalid")}), response(202, headers={"Location": self.location,
+                                                                                     "x-ms-request-id": uid()})):
+            with self.subTest(reply=reply), self.assertRaises(RuntimeError):
+                self.session.request.reset_mock()
+                self.session.request.return_value = reply
+                self.service.refresh(self.dataset)
+            self.assertEqual(self.session.request.call_count, 1)
+
+    def test_failure_and_deadline_do_not_restart_refresh(self):
+        for status in ("Failed", "Cancelled", "Disabled"):
+            self.session.request.side_effect = [response(202, headers={"x-ms-request-id": self.refresh}),
+                                                response(200, {"status": status})]
+            with self.subTest(status=status), self.assertRaisesRegex(RuntimeError, status):
+                self.service.refresh(self.dataset)
+        self.session.request.side_effect = [response(202, headers={"x-ms-request-id": self.refresh}),
+                                            response(202, {"status": "Unknown"})]
+        with self.assertRaisesRegex(RuntimeError, "Timed out"):
+            self.service.refresh(self.dataset, timeout=1, clock=Mock(side_effect=[0, 0, 0, 1]), pause=Mock())
+
+
+class DaxAssertions(unittest.TestCase):
+    def test_throttled_query_repeats_only_the_read(self):
+        service, pause = Mock(), Mock()
+        service.expect = pbi_service.Service.expect
+        service.request.side_effect = [response(429, headers={"Retry-After": "4"}), response(200, table({"[Ok]": 0}))]
+        self.assertEqual(dax.query_rows(service, uid(), "EVALUATE ROW(\"Ok\", 0)", pause=pause), [{"[Ok]": 0}])
+        pause.assert_called_once_with(4)
+        self.assertEqual(service.request.call_count, 2)
+
+    def test_suite_covers_each_discovered_model(self):
+        path = ROOT / "tests/dax-tests.json"
+        self.assertEqual(len(dax.load_suite(path, ["Workforce"])["Workforce"]), 3)
+        with self.assertRaisesRegex(ValueError, "Additional"):
+            dax.load_suite(path, ["Workforce", "Additional"])
+
+    def test_single_scalar_and_strict_types(self):
+        cond = {"kind": "number", "column": "[Variance]", "operator": "eq", "value": 0}
+        dax.assert_condition([{"[Variance]": 0}], cond)
+        for rows in ([], [{}, {}], [{}], [{"[Variance]": None}], [{"[Variance]": False}],
+                     [{"[Variance]": "0"}], [{"[Variance]": 1}]):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                dax.assert_condition(rows, cond)
+        dax.assert_condition([{"[Variance]": 0}], {"kind": "non_blank", "column": "[Variance]"})
+
+    def test_partial_results_and_malformed_responses(self):
+        payloads = [{"error": {}}, {"results": [{"error": {}, "tables": [{"rows": []}]}]},
+                    {"results": [{"tables": [{"error": {}, "rows": []}]}]},
+                    {"results": [{"tables": [{"rows": []}, {"rows": []}]}]}, {"results": [{}]}, {}]
+        for payload in payloads:
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                dax.result_rows(payload)
+
+    def test_summary_after_every_assertion_and_no_raw_rows(self):
+        suite = dax.load_suite(ROOT / "tests/dax-tests.json", ["Workforce"])
+        dataset = uid()
+        service = Mock()
+        service.expect = pbi_service.Service.expect
+        service.request.side_effect = [response(200, table({"[Loaded]": 1})), response(200, table({"[Hours]": None})),
+                                       response(200, table({"[Variance]": 987654321}))]
+        results = dax.run_cases(service, {"Workforce": dataset}, suite)
+        self.assertEqual(len(results), 3)
+        self.assertTrue(all(call.args == ("POST", f"datasets/{dataset}/executeQueries")
+                            and call.kwargs["json"]["serializerSettings"]["includeNulls"]
+                            for call in service.request.call_args_list))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "summary.md"
+            with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(path)}), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(dax.summary(results), 1)
+            summary = path.read_text()
+        self.assertIn("1 passed, 2 failed", summary)
+        self.assertNotIn("987654321", summary)
+
+    def test_receipt_must_match_environment_revision_and_all_models(self):
+        workspace, dataset = uid(), uid()
+        receipt = {"workspace": workspace, "revision": "abc", "environment": "dev",
+                   "models": {"A": {"id": dataset, "refresh_id": uid(), "status": "Completed"}}}
+        self.assertEqual(dax.refreshed_ids(receipt, workspace, "dev", "abc", ["A"]), {"A": dataset})
+        for arguments in ((uid(), "dev", "abc", ["A"]), (workspace, "uat", "abc", ["A"]),
+                          (workspace, "dev", "ef0", ["A"]), (workspace, "dev", "abc", ["A", "B"])):
+            with self.assertRaises(ValueError):
+                dax.refreshed_ids(receipt, *arguments)

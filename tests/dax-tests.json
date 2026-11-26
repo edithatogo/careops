@@ -1,0 +1,31 @@
+{
+  "Workforce": [
+    {
+      "name": "Calendar contains a date",
+      "dax_query": "EVALUATE SELECTCOLUMNS(TOPN(1, FILTER(VALUES('Date'[Date]), NOT ISBLANK('Date'[Date])), 'Date'[Date], ASC), \"Loaded\", 1)",
+      "expected_condition": {
+        "kind": "row_count",
+        "operator": "gt",
+        "value": 0
+      }
+    },
+    {
+      "name": "Paid overtime hours is populated",
+      "dax_query": "EVALUATE ROW(\"Hours\", [Paid Overtime Hours])",
+      "expected_condition": {
+        "kind": "non_blank",
+        "column": "[Hours]"
+      }
+    },
+    {
+      "name": "Paid overtime cost reconciles to payment rows",
+      "dax_query": "EVALUATE VAR Reported = [Paid Overtime Cost] VAR Payments = SUMX('Paid Overtime', 'Paid Overtime'[Payment Cost]) RETURN ROW(\"Variance\", IF(ISBLANK(Reported) || ISBLANK(Payments), BLANK(), Reported - Payments))",
+      "expected_condition": {
+        "kind": "number",
+        "column": "[Variance]",
+        "operator": "eq",
+        "value": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+# Power BI project delivery
+
+The two required PR checks are **PBIP rules** and **PBIP pipeline tests**. They run on pull requests and merge groups. On a release change merged to main, the deployment workflow validates that exact revision, publishes to dev, tests dev, publishes to UAT, tests UAT, then publishes to production. Each stage waits for all its semantic models to refresh. An environment reviewer can hold a stage using GitHub Environment protection. Manual dispatch on main repeats the promotion. GitHub serializes this workflow and retains the latest pending run when several pushes arrive during a promotion.
+
+**Python runtimes.** PR validation and DAX tests use the repository pin, 3.15.1. The isolated publisher job uses the approved exception, 3.14.10, to install Microsoft’s `fabric-cicd` 1.4.0. A completed refresh receipt passes between these jobs as a GitHub job output. The next environment waits for the successful DAX job. [Publisher metadata](https://pypi.org/project/fabric-cicd/1.4.0/)
+
+## Release source
+
+Place deployment-owned PBIP projects anywhere under `src/`. Keep each `.pbip`, its `.Report/definition.pbir`, enhanced `.Report/definition/`, `.SemanticModel/definition.pbism` and TMDL `definition/` together in source control. Both items need a Fabric `.platform` with the actual type, display name and unique logical ID. Report bindings use a relative `byPath` to a model in the release. Multiple reports can share a model. Item display names must be unique within their type and target workspace. The supplied Workforce tests use names from the existing maintained model. Add at least one substantive suite under each additional model's exact display name in `tests/dax-tests.json`.
+
+The PR check runs its synthetic controls if both revisions precede the introduction of `src/`. Removing the only release project fails validation. The deployment workflow requires real source. Keep tenant bindings, private feeds and local Power BI caches outside the tracked release.
+
+## Report and model rules
+
+Import the approved `fluent2-corporate.json` into each report. Its active custom theme must resolve through the registered resource package to the checked-in file. Inspector checks six-digit literal color overrides, legacy cards and slicers, alternative text on visuals and groups, and numeric `position.tabOrder`. The page budget is a warning at 16 non-decorative containers. Mark intentional decoration with the schema-supported visual annotation `{"name":"decorative","value":"true"}` and configure its exclusion from keyboard navigation in Desktop. Every container still needs an explicit tab order. Authors verify rendered contrast, focus sequence, meaningful text and screen-reader behavior as part of WCAG review. [Microsoft accessibility guidance](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports)
+
+Tabular Editor 2 applies the supplied level-3 BPA rules to every TMDL model. Measures can use static or dynamic formats. The financial precision rule recognises monetary names and currency formats. Annotate other fixed-precision fields with `NumericKind=FixedDecimal`. Declared keys, relationship endpoints and additional columns annotated `ForeignKey=true` must be hidden.
+
+## Environment replacement and tests
+
+Use the source tokens in the appropriate quoted TMDL connection parameters. The publisher supplies a filtered copy of `parameter.yml` to Fabric and takes each replacement from the active GitHub Environment. This supports separate SQL sources and Lakehouse SQL endpoints.
+
+| Source token | Value in the selected environment |
+| --- | --- |
+| `__PBI_SQL_SERVER__` | `SQL_SERVER` |
+| `__PBI_SQL_DATABASE__` | `SQL_DATABASE` |
+| `__PBI_LAKEHOUSE_SQL_ENDPOINT__` | `LAKEHOUSE_SQL_ENDPOINT` |
+| `__PBI_LAKEHOUSE_ID__` | `LAKEHOUSE_ID` |
+| `__PBI_WORKSPACE_ID__` | The target `FABRIC_WORKSPACE_ID`, resolved by Fabric |
+
+Before refresh, the publisher reads back the deployed model IDs and report bindings. A model refresh is submitted once as a transactional enhanced refresh. The runner polls that exact request ID and accepts the completed status. If interrupted after submission, look up the printed refresh ID in the target workspace before restarting a stage. Items published before a later failure may already exist in that workspace. Recover a released definition by promoting its reviewed source revision in a main-branch revert.
+
+DAX assertions use `row_count`, `non_blank` or `number`. Numeric comparisons accept `eq`, `gt`, `ge`, `lt` and `le`. Scalar tests require exactly one row and the named response column. A renamed DAX column such as `"Variance"` is returned as `[Variance]`. Query errors, partial responses and blank numeric results fail the stage. The GitHub step summary contains test outcomes and excludes returned data. [Execute Queries in Group](https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/execute-queries-in-group)
+
+## Setup checklist
+
+- Add the intended release projects, corporate theme and model assertions.
+- Create GitHub Environments `dev`, `uat` and `prod`. Restrict deployment to main. Store the secrets `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET` in each environment.
+- Set `FABRIC_WORKSPACE_ID` to the distinct target workspace GUID in each environment. Set the four source variables in the table wherever their tokens are used.
+- In Fabric tenant settings, enable **Service principals can call Fabric public APIs** and **Dataset Execute Queries REST API** for the service principal's security group. Grant appropriate workspace and item access through Fabric. Microsoft recommends omitting Power BI delegated and application permissions from the Entra app for this app-only route. [Tenant settings](https://learn.microsoft.com/en-us/fabric/admin/tenant-settings-index) · [Service principal setup](https://learn.microsoft.com/en-us/power-bi/developer/embedded/embed-service-principal)
+- Assign the principal Contributor or higher in each existing capacity-backed workspace. Verify write/refresh and semantic-model Read and Build access, and configure data-source credentials or gateway connections. Dev and UAT test models must support app-only Execute Queries, which excludes models with RLS or SSO enabled. The capacity must support enhanced refresh. [Query restrictions](https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/execute-queries-in-group) · [Refresh requirements](https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/refresh-dataset-in-group)
+- Require **PBIP rules** and **PBIP pipeline tests** in main branch protection. Qualify the first release in dev with its actual data and verify its GitHub job summary.

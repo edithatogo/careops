@@ -2554,3 +2554,9 @@ boundaries, documents/OCR, local recognizers and a second detector remain open.
 Account inventory/initial scans belong to the assessment owner; reuse its frozen
 receipts. Earlier public-host and green-check evidence above is historical and
 does not waive current blockers or establish protection in other repositories.
+
+## PBIP validation and deployment scaffold
+
+Chat `01a2166f-1342-76f1-a204-a055fe444b65` owns the Power BI workflows, rules, deployment and regression scripts, parameters and focused tests on `codex/pbip-cicd`. The actual managed worktree and file scope are recorded in its private `.local/pbip-cicd/ownership.md`. The next operation is local source qualification. Fabric workspaces, shared authentication and native operations retain their existing owners.
+
+The source handoff includes the user's runtime exception for the isolated 3.14.10 publisher. PR validation and DAX use 3.15.1. Nineteen focused checks passed locally. They exercised the macOS Inspector CLI, the Tabular Editor 2 command handler and TMDL reader under Mono, report binding, request-specific refresh polling and DAX assertions. The installed Microsoft package generated correctly parameterised definitions for two synthetic projects across all three stages with simulated service responses. Actionlint, Ruff and the reviewed source inventory passed. The dependency inventory records the five added workflow and lock paths. Comparison with the exact base preserved its pre-existing unrelated inventory discrepancies. The next acceptance step is a GitHub-hosted run against the deployment owner's dev source, credentials and capacity.

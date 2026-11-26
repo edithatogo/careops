@@ -130,6 +130,21 @@
           "kind": "workflow"
         },
         {
+          "path": ".github/workflows/pbi-cd-deploy.yml",
+          "sha256": "130e0715eb4a75b0940fdd24cb20d862787b0fbbbaf66c9d7fe553dc56aee279",
+          "kind": "workflow"
+        },
+        {
+          "path": ".github/workflows/pbi-cd-stage.yml",
+          "sha256": "b6744b4b762c3063e6d40a5eb2e2016402d86872e8c2c5d7f30df7d43cfd73af",
+          "kind": "workflow"
+        },
+        {
+          "path": ".github/workflows/pbi-ci-pr.yml",
+          "sha256": "a19466bed7c85b2f1efaa8ff0362ab962a697fd6f2229b4a69ec79ee2055d327",
+          "kind": "workflow"
+        },
+        {
           "path": ".github/workflows/pilot-profiles.yml",
           "sha256": "0fb06e311e89901e65a28f90c52d369f973c2731d55615762a98ce52d0394479",
           "kind": "workflow"
@@ -642,6 +657,16 @@
         {
           "path": "requirements-ci.txt",
           "sha256": "4d212a5b90b34feef9d49a9e2703f7bd3b5fea0bb2e0ef8ad5eedf6412e9ab40",
+          "kind": "dependency-declaration"
+        },
+        {
+          "path": "scripts/requirements-fabric-cicd.lock",
+          "sha256": "7ce37094b7c5befd55039c98805d34e46cc6b3e285d9fee927e74ea3dd48c1fd",
+          "kind": "dependency-declaration"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "sha256": "b2ba87f0119a8e88f9e99443f9750968c55fb9055084e5552e07fabae65d2429",
           "kind": "dependency-declaration"
         },
         {
@@ -9307,6 +9332,126 @@
           "package": "certifi",
           "version": "==2026.10.23",
           "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-fabric-cicd.lock",
+          "package": "dpath",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-fabric-cicd.lock",
+          "package": "fabric-cicd",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-fabric-cicd.lock",
+          "package": "filetype",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-fabric-cicd.lock",
+          "package": "jsonpath-ng",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-fabric-cicd.lock",
+          "package": "ply",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "azure-core",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "azure-identity",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "certifi",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "cffi",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "charset-normalizer",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "cryptography",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "idna",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "msal",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "msal-extensions",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "pycparser",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "PyJWT",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "PyYAML",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "requests",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "typing_extensions",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "scripts/requirements-pbi.lock",
+          "package": "urllib3",
+          "version": "non-version-reference; inspect privately",
+          "ecosystem": "pypi"
         }
       ],
       "actions": [
@@ -9962,6 +10107,60 @@
           "path": ".github/workflows/native-m365-roadmap.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-cd-stage.yml",
+          "action": "actions/checkout",
+          "revision": "11d5960a326750d5838078e36cf38b85af677262",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-cd-stage.yml",
+          "action": "actions/setup-python",
+          "revision": "a26af69be951a213d495a4c3e4e4022e16d87065",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-cd-stage.yml",
+          "action": "actions/checkout",
+          "revision": "11d5960a326750d5838078e36cf38b85af677262",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-cd-stage.yml",
+          "action": "actions/setup-python",
+          "revision": "a26af69be951a213d495a4c3e4e4022e16d87065",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-ci-pr.yml",
+          "action": "actions/checkout",
+          "revision": "11d5960a326750d5838078e36cf38b85af677262",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-ci-pr.yml",
+          "action": "actions/setup-python",
+          "revision": "a26af69be951a213d495a4c3e4e4022e16d87065",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-ci-pr.yml",
+          "action": "actions/setup-dotnet",
+          "revision": "26b0ec14cb23fa6904739307f278c14f94c95bf1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-ci-pr.yml",
+          "action": "actions/checkout",
+          "revision": "11d5960a326750d5838078e36cf38b85af677262",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-ci-pr.yml",
+          "action": "actions/setup-python",
+          "revision": "a26af69be951a213d495a4c3e4e4022e16d87065",
           "immutable": true
         },
         {
