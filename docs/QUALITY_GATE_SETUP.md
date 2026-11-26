@@ -1,0 +1,79 @@
+# Frontier Quality Gate
+
+The workflow runs on pull requests targeting `main` and on manual dispatch. It packs and round-trips solution source offline, submits eligible packages to Microsoft Solution Checker, and reports a weighted score and a gate decision. It performs no deployment or flow activation.
+
+## Source coverage
+
+- The workflow discovers solution roots from tracked `Other/Solution.xml` files. The current roots are CareOps Approve, Costing, Decisions Workspace, Improvement and CareOps Process. Costing supplies both managed and unmanaged variants. The gate uses Improvement's existing builder to materialise two flow definitions before packing.
+- The gate verifies package type, manifest identity, root components and the component file inventory after `pac solution unpack`. Export-declared missing dependencies fail Structure. Set `FRONTIER_REQUIRE_MANAGED=true` to require a managed release variant for every solution. Managed packaging and effective Dataverse layers are separate checks. Inspect installed dependencies and unmanaged overlays in the intended environment before deployment. [PAC solution commands](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/solution)
+- Standalone workflow definitions are scanned alongside solution workflows, including RIMS source under `portfolio/rims/flows` and `modules/careops-rims/config/flows`. The governance scan flags anonymous or unverifiable HTTP trigger authentication, embedded connection instance IDs, unresolved connection references and broad privileges in exported Dataverse roles. [HTTP trigger authentication](https://learn.microsoft.com/en-us/power-automate/oauth-authentication)
+- Canvas checks read tracked YAML or unpack `.msapp` packages with PAC's `SourceCode` layout. They flag more than 500 controls, missing `App.OnError`, more than five collection calls in `App.OnStart`, literal URLs or GUIDs, and likely non-delegation. Confirm delegation in the Maker editor against the actual connector. [Canvas source format](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/power-apps-yaml)
+- The connector linter checks tracked `*.swagger.json` files for Swagger 2.0, HTTPS, local references, unique operation IDs, response definitions and declared authentication. The Microsoft certification process adds functional and submission checks. [Custom connector certification](https://learn.microsoft.com/en-us/connectors/custom-connectors/certification-submission)
+
+## Configure GitHub and Entra
+
+Register a dedicated single-tenant Queensland Health Entra application for Checker. Give it the **PowerApps-Advisor** application permission `Analysis.All` and obtain tenant admin consent. The action authenticates at tenant scope and retains analysis in run artifacts. Select the approved non-production Queensland Health Dataverse environment. [Checker authentication and permissions](https://learn.microsoft.com/en-us/powershell/powerapps/get-started-powerapps-checker?view=pa-ps-latest)
+
+Create a GitHub environment named `frontier-solution-checker`. Store the following as **environment secrets**.
+
+| Secret | Value |
+| --- | --- |
+| `CLIENT_ID` | Application (client) ID |
+| `TENANT_ID` | Directory (tenant) ID |
+| `ENVIRONMENT_URL` | Base HTTPS URL of the designated Dataverse environment |
+| `CLIENT_SECRET` | Service principal client secret value |
+
+Microsoft's pinned `check-solution` action v1.9.2 authenticates with a client secret. Its interface currently offers no OIDC input. It uses the **Solution Checker** ruleset and a zero-High threshold. The scoring script also enforces Critical and High from the returned SARIF. [Action inputs](https://github.com/microsoft/powerplatform-actions/blob/v1.9.2/check-solution/action.yml) · [Pinned action implementation](https://github.com/microsoft/powerplatform-actions/blob/v1.9.2/src/actions/check-solution/index.ts)
+
+| GitHub variable | Configuration |
+| --- | --- |
+| `FRONTIER_CHECKER_GEO` | Approved regional Checker instance. For example, `Australia` if approved for these packages. |
+| `FRONTIER_CHECKER_ON_PR` | Set to `true` to allow Checker on trusted same-repository PRs. |
+| `FRONTIER_REQUIRE_MANAGED` | Set to `true` when qualifying managed releases. Unset allows unmanaged development packages. |
+| `FRONTIER_UPLOAD_SARIF` | Set to `true` only if the repository supports third-party code scanning uploads. |
+| `FRONTIER_RUNNER` | Optional isolated Ubuntu runner label for trusted jobs, including scorecard publication. Defaults to `ubuntu-latest`. |
+
+Enable PR credentials only if everyone who can push to a branch can be trusted with the Checker identity, or if the environment requires approval before releasing secrets for PR merge refs. Otherwise, restrict the Checker environment to protected `main` for manual dispatch. Use a fresh runner without shared PAC profiles because the action clears its PAC authentication after each run. A PR without authorised Checker coverage shows **Unavailable** and fails the full gate. Fork and Dependabot PRs receive the offline checks and a job summary. [GitHub deployment environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
+
+After configuring the environment, run one manual test on `main` and one same-repository PR when enabled. Confirm the Checker returned evidence for every eligible package and that the `Frontier scorecard` job passed before adding it to required checks. Enable SARIF uploads only on an eligible private repository with GitHub Code Security. The workflow retains the Microsoft results as private run artifacts when upload is disabled. [GitHub SARIF upload requirements](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file)
+
+## Run locally
+
+Install PAC 2.13.1 and use the repository's Python 3.15.1 interpreter. The Linux CI jobs provision the .NET 10 SDK required by their PAC install. From the repository root, create the virtual environment if needed and install the locked dependencies. The source inspector uses Git's tracked inventory and reads the working copies of those files. Add new files to the index before inspecting them. [PAC installation](https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction)
+
+```bash
+if [ ! -e .venv-careops-ci ]; then
+  uv venv --python 3.15.1 .venv-careops-ci
+fi
+.venv-careops-ci/bin/python --version
+uv pip install --python .venv-careops-ci/bin/python --require-hashes -r requirements-ci.lock
+pac help | sed -n '/^Version:/p'
+frontier_dir="$(mktemp -d)"
+.venv-careops-ci/bin/python .github/scripts/evaluate-frontier-score.py inspect \
+  --output "$frontier_dir/source"
+```
+
+Read `source/source.json` for file-level findings and `source/logs/` for PAC details. To reproduce an individual round trip, run `pac solution pack --folder <source> --zipfile <package> --packagetype <type>` followed by `pac solution unpack --folder <destination> --zipfile <package> --packagetype <type>`. Unpack an app with `pac canvas unpack --msapp <app> --sources <destination> --layout SourceCode`. [Solution CLI reference](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/solution) · [Canvas CLI reference](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/canvas)
+
+Use Microsoft **Power Platform Tools** for VS Code PAC tooling and the third-party **Power Platform Connector Linter** extension to catch spec issues while editing. Use `paconn validate --api-def apiDefinition.swagger.json` for Microsoft's local connector validation. [Power Platform Tools](https://learn.microsoft.com/en-us/power-platform/developer/howto/install-vs-code-extension) · [Connector Linter](https://marketplace.visualstudio.com/items?itemName=RichardWilson.powerplatform-connector-linter) · [paconn](https://learn.microsoft.com/en-us/connectors/custom-connectors/paconn-cli)
+
+## Read the scorecard
+
+Structure carries 20 points, Solution Checker 35, Canvas and Power Fx 15, custom connectors 10, and governance 20. Each check starts at 100% and loses 100 points per Critical, 40 per High, 10 per Medium and three per Low, down to zero. Informational findings carry no deduction. The weighted score excludes checks with no relevant files. Unavailable analysis earns zero. Medium and Low findings stay visible for review. The gate fails on any High or Critical, an unsuccessful checker run, or incomplete evidence regardless of the score.
+
+The Actions job summary and one updated comment on each eligible PR show the coverage and severity totals. The `frontier-scorecard` artifact retains detailed findings, JSON and consolidated SARIF. To reproduce a score from a completed run, put the original artifacts in separate `frontier-checker-<package-id>` directories under one folder. Use `--checker-result success` only when the Checker jobs succeeded.
+
+```bash
+.venv-careops-ci/bin/python .github/scripts/evaluate-frontier-score.py score \
+  --source "$frontier_dir/source/source.json" --sarif-dir "$frontier_dir/checker" \
+  --checker-result success --output "$frontier_dir/scorecard"
+jq -e .passed "$frontier_dir/scorecard/scorecard.json"
+```
+
+Decisions Workspace includes the Quick Start Guide as an HTML web resource. The app uses the platform's default icon and inherits its release channel. Keep these package choices when refreshing the source. [Model-driven app web resources](https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/create-edit-web-resources) · [Release channel settings](https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/channel-change)
+
+## Run an interactive Maker review
+
+1. Open **Power CAT Tools** in the approved Dataverse environment. For a new manual installation, confirm the environment permissions and licensing in Microsoft's setup guide, then install the Creator Kit core solution followed by the managed Power CAT Tools release. [Installation instructions](https://github.com/microsoft/Power-CAT-Tools/blob/main/SETUP.md)
+2. In **Code Review**, start a review of the exact solution edition. Review the patterns, app checker results and formulas that apply. For **Upload Solution** with Canvas apps, Microsoft directs makers to export from an early release cycle environment so the package contains the YAML that the tool reads. [Code Review](https://github.com/microsoft/Power-CAT-Tools/blob/main/CODE_REVIEW.md) · [Canvas export compatibility](https://github.com/microsoft/Power-CAT-Tools#important-note)
+3. In **Risk Assessment**, set the approved privilege and access-scope combinations in **Risk Settings**, then run a manual scan of the custom roles. Check live connector policy, flow bindings and Dataverse layers separately in the intended environment. Record how each material finding was addressed alongside the solution edition in the existing private review record. [Security roles risk assessment](https://github.com/microsoft/Power-CAT-Tools/blob/main/RISK_ASSESSMENT.md)

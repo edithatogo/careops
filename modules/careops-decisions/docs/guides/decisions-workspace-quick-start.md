@@ -2,7 +2,7 @@
 
 ## Open The App
 
-Use the Dylan environment app URL:
+Use the app URL supplied for the approved Queensland Health environment. The following is a placeholder.
 
 `https://environment.example.invalid/main.aspx?appid=22222222-2222-4222-8222-222222222222`
 
@@ -126,7 +126,7 @@ Administrator:
 - Monitor integration logs and AI Builder review queues.
 
 First-run checklist:
-- [ ] Confirm the app is imported, published, and accessible in the Dylan environment.
+- [ ] Confirm the app is imported, published, and accessible in the approved environment.
 - [ ] Configure feature defaults for each meeting series.
 - [ ] Review and update access rules for chair, secretariat, members, and observers.
 - [ ] Check connection references for Teams, SharePoint, Planner, and Outlook.
@@ -153,20 +153,19 @@ The workspace includes synthetic sample records for the Medication Safety Commit
 
 Synthetic records include placeholder attendees, agenda items, papers, minutes, decisions, actions, feature settings, and integration logs. They demonstrate the schema without real committee data.
 
-Real Medication Safety Committee records must come from NSW Outlook, SharePoint, Teams, or user-provided exports. Gmail is not a valid source. Before importing real data:
+Real Medication Safety Committee records must come from approved Outlook, SharePoint, Teams, or user-provided exports. Gmail is not a valid source. Before importing real data, follow these steps.
 1. Confirm the source system and authorization.
 2. Record source, source date, and import reviewer.
-3. Keep original documents in the approved NSW repository.
+3. Keep original documents in the approved source repository.
 
 ## Current Limits
 
 - See `docs/deployment/restricted-runtime-matrix.md` for the full restricted-versus-live capability split.
-- The app is published in Dylan, but Teams tab automation remains authentication-gated.
-- Connector references have been bound, but full environment-variable settings import still needs matching solution environment variable definitions.
+- Verify the app and Teams tab in the approved environment after deployment.
+- Verify connection references and matching environment-variable definitions in the approved environment before importing settings.
 - AI Builder minutes should stay disabled until capacity, prompt governance, and human review are confirmed.
-- Real committee records must come from NSW Outlook, SharePoint, Teams, or user-provided exports. Gmail is not a valid source for the NSW committee workflow.
 - **AI Builder**: Live AI minute drafting is disabled until capacity, licensing, prompt governance, and human review are confirmed. The AI Builder prompt/run tables exist but are not connected to live flows.
-- **Real-data gate**: NSW Outlook, SharePoint, or Teams source access is not yet available. All committee records remain synthetic until one of these sources is authorized.
-- **Connector blockers**: Teams, Planner, and SharePoint connection references are bound but not activated. Graph authentication has been unstable. Full connector wiring requires environment-level permissions.
+- Keep committee records synthetic until access to an approved source has been verified.
+- Teams, Planner and SharePoint wiring requires the approved connections and environment-level permissions.
 - **Environment variables**: The solution does not yet include matching `decisions_*` environment variable definitions. Full settings import is blocked until these are source-controlled and deployed.
-- **Security roles**: Dataverse security roles and team ownership rules are designed but not hardened. Current access relies on the model-driven app's built-in sharing.
+- Check the Dataverse roles, team ownership and app sharing in the approved environment before onboarding viewers.

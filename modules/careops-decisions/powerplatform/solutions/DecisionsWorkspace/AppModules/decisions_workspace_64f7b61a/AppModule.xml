@@ -2,7 +2,6 @@
 <AppModule>
   <UniqueName>decisions_workspace_64f7b61a</UniqueName>
   <IntroducedVersion>1.0.0.0</IntroducedVersion>
-  <WebResourceId>953b9fac-1e5e-e611-80d6-00155ded156f</WebResourceId>
   <OptimizedFor></OptimizedFor>
   <statecode>0</statecode>
   <statuscode>1</statuscode>
@@ -43,10 +42,4 @@
   <Descriptions>
     <Description description="CareOps Decisions workspace for governance meetings, agendas, minutes, decisions, actions, and per-meeting feature configuration." languagecode="1033" />
   </Descriptions>
-  <appsettings>
-    <appsetting settingdefinitionid.uniquename="AppChannel">
-      <iscustomizable>1</iscustomizable>
-      <value>1</value>
-    </appsetting>
-  </appsettings>
 </AppModule>
