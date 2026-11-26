@@ -4,17 +4,26 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_checker:
+        description: Run Microsoft Solution Checker on main
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 env:
+  FRONTIER_CHECKER_REQUESTED: >-
+    ${{ ((github.event_name == 'pull_request' && vars.FRONTIER_CHECKER_ON_PR == 'true') ||
+         (github.event_name == 'workflow_dispatch' && inputs.run_checker)) &&
+        'true' || 'false' }}
   FRONTIER_RUN_CHECKER: >-
     ${{ ((github.event_name == 'pull_request' &&
            vars.FRONTIER_CHECKER_ON_PR == 'true' &&
            github.event.pull_request.head.repo.full_name == github.repository &&
            github.actor != 'dependabot[bot]') ||
-         (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) &&
+         (github.event_name == 'workflow_dispatch' && inputs.run_checker && github.ref == 'refs/heads/main')) &&
         'true' || 'false' }}
 
 concurrency:
@@ -116,7 +125,7 @@ jobs:
         vars.FRONTIER_CHECKER_ON_PR == 'true' &&
         github.event.pull_request.head.repo.full_name == github.repository &&
         github.actor != 'dependabot[bot]') ||
-       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+       (github.event_name == 'workflow_dispatch' && inputs.run_checker && github.ref == 'refs/heads/main'))
     runs-on: ${{ vars.FRONTIER_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     environment: frontier-solution-checker
@@ -188,7 +197,7 @@ jobs:
           python-version-file: .python-version
       - name: Read local evidence
         # The evaluator marks absent evidence unavailable and fails the gate.
-        if: needs.source.outputs.evidence == ''
+        if: env.FRONTIER_RUN_CHECKER == 'true' && needs.source.outputs.evidence == ''
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -223,11 +232,15 @@ jobs:
             exit 1
           fi
           python -I -m venv .venv-careops-ci
+          options=()
+          if [ "$FRONTIER_CHECKER_REQUESTED" = false ]; then
+            options+=(--checker-disabled)
+          fi
           .venv-careops-ci/bin/python -B .github/scripts/evaluate-frontier-score.py score \
             --source "$RUNNER_TEMP/frontier/evidence/source.json" \
             --sarif-dir "$RUNNER_TEMP/frontier/checker" \
             --source-result "$SOURCE_RESULT" --checker-result "$CHECKER_RESULT" \
-            --output "$RUNNER_TEMP/frontier-scorecard"
+            --output "$RUNNER_TEMP/frontier-scorecard" "${options[@]}"
           printf 'summary=%s\n' "$(jq -c . "$RUNNER_TEMP/frontier-scorecard/scorecard.json")" >> "$GITHUB_OUTPUT"
       - name: Retain scorecard and upload-ready SARIF
         if: env.FRONTIER_RUN_CHECKER == 'true' && steps.evaluate.outcome == 'success'
@@ -237,7 +250,7 @@ jobs:
           path: ${{ runner.temp }}/frontier-scorecard/
           retention-days: 7
           if-no-files-found: error
-      - name: Require complete analysis and no High or Critical findings
+      - name: Require complete evidence for enabled checks and no High or Critical findings
         if: always()
         env:
           PASSED: ${{ steps.evaluate.outputs.passed }}
@@ -301,7 +314,8 @@ jobs:
               '| Check | Status | Inspected | Critical | High | Medium | Low | Info |',
               '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |',
               ...rows, '',
-              'Solution Checker coverage · ' + scorecard.scannedPackages + '/' + scorecard.expectedPackages + ' packages.',
+              scorecard.checks[1].status === 'Not applicable' ? 'Solution Checker coverage · Disabled.' :
+                'Solution Checker coverage · ' + scorecard.scannedPackages + '/' + scorecard.expectedPackages + ' packages.',
             ].join('\n');
             const issue = { ...context.repo, issue_number: context.issue.number };
             const comments = await github.paginate(github.rest.issues.listComments, { ...issue, per_page: 100 });

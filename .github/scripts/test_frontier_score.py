@@ -66,9 +66,38 @@ class FrontierScoreTests(unittest.TestCase):
         self.assertEqual(report["checks"][1]["status"], "Unavailable")
         self.assertLess(report["score"], 100)
 
+    def test_explicitly_disabled_checker_is_excluded_from_score(self):
+        report, _, runs = frontier.scorecard_report(
+            self.evidence("solution-001"), self.root, "success", "skipped", checker_disabled=True)
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["score"], 100)
+        self.assertEqual(report["checks"][1]["status"], "Not applicable")
+        self.assertEqual(report["expectedPackages"], 0)
+        self.assertEqual(runs, [])
+        self.assertIn("Solution Checker coverage · Disabled.", frontier.markdown(report))
+
+    def test_skipped_checker_blocks_when_required(self):
+        report, _, _ = frontier.scorecard_report(
+            self.evidence("solution-001"), self.root, "success", "skipped")
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["checks"][1]["status"], "Unavailable")
+
+    def test_disabling_checker_preserves_local_failures(self):
+        evidence = self.evidence("solution-001")
+        evidence["findings"].append({
+            "check": frontier.GOVERNANCE, "severity": "High", "rule": "public-http-trigger",
+            "file": "flows/example.definition.json", "detail": "Anonymous trigger",
+        })
+        for source, state in ((evidence, "success"), (self.evidence("solution-001"), "failure"), ({}, "success")):
+            with self.subTest(source=source, state=state):
+                report, _, _ = frontier.scorecard_report(
+                    source, self.root, state, "skipped", checker_disabled=True)
+                self.assertFalse(report["passed"])
+
     def test_failed_checker_job_and_malformed_report_cannot_pass(self):
         self.sarif("solution-001", [], successful=False)
-        report, _, _ = frontier.scorecard_report(self.evidence("solution-001"), self.root, "success", "failure")
+        report, _, _ = frontier.scorecard_report(
+            self.evidence("solution-001"), self.root, "success", "failure", checker_disabled=True)
         self.assertFalse(report["passed"])
         self.assertEqual(report["scannedPackages"], 0)
         self.assertEqual(report["checks"][1]["status"], "Unavailable")

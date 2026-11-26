@@ -546,10 +546,11 @@ def github_output(values):
                 output.write(f"{key}={value}\n")
 
 
-def scorecard_report(evidence, sarif_root, source_result, checker_result):
+def scorecard_report(evidence, sarif_root, source_result, checker_result, *, checker_disabled=False):
     findings = [Finding(**item) for item in evidence.get("findings", [])]
     counts = evidence.get("counts", {})
-    packages = evidence.get("packages", [])
+    checker_off = checker_disabled and checker_result == "skipped"
+    packages = [] if checker_off else evidence.get("packages", [])
     runs = []
     scanned = 0
     for package in packages:
@@ -573,7 +574,9 @@ def scorecard_report(evidence, sarif_root, source_result, checker_result):
         unavailable = (check == CHECKER and (not packages or scanned != len(packages) or checker_result == "skipped")
                        or check != CHECKER and (source_result != "success" or not counts))
         failed = bool(BLOCKING.intersection(severity)) or (check == CHECKER and checker_result in {"failure", "cancelled"})
-        if unavailable:
+        if check == CHECKER and checker_off:
+            status, earned = "Not applicable", None
+        elif unavailable:
             status, earned = "Unavailable", 0
         elif failed:
             status, earned = "Fail", max(0, 100 - sum(PENALTIES[label] * number for label, number in severity.items()))
@@ -601,7 +604,9 @@ def markdown(result):
     for row in result["checks"]:
         counts = " | ".join(str(row["counts"][label]) for label in PENALTIES)
         lines.append(f"| {row['check']} | {row['status']} | {row['inspected']} | {counts} |")
-    lines.extend(["", f"Solution Checker coverage · {result['scannedPackages']}/{result['expectedPackages']} packages.", ""])
+    checker_status = next(row["status"] for row in result["checks"] if row["check"] == CHECKER)
+    coverage = "Disabled" if checker_status == "Not applicable" else f"{result['scannedPackages']}/{result['expectedPackages']} packages"
+    lines.extend(["", f"Solution Checker coverage · {coverage}.", ""])
     return "\n".join(lines)
 
 
@@ -626,7 +631,10 @@ def evaluate(args):
         evidence = validated_source(args.source)
     except (OSError, KeyError, AttributeError, TypeError, ValueError):
         evidence = {}
-    result, findings, runs = scorecard_report(evidence, args.sarif_dir, args.source_result, args.checker_result)
+    result, findings, runs = scorecard_report(
+        evidence, args.sarif_dir, args.source_result, args.checker_result,
+        checker_disabled=args.checker_disabled,
+    )
     args.output.mkdir(parents=True, exist_ok=False)
     write_json(args.output / "scorecard.json", result)
     write_json(args.output / "findings.json", [asdict(row) for row in findings])
@@ -660,6 +668,7 @@ def main():
     states = ("success", "failure", "cancelled", "skipped")
     score.add_argument("--source-result", choices=states, default="success")
     score.add_argument("--checker-result", choices=states, default="skipped")
+    score.add_argument("--checker-disabled", action="store_true", help="Score an explicitly source-only run")
     args = parser.parse_args()
     if args.command == "inspect":
         source_inspection(args)

@@ -1,6 +1,6 @@
 # Frontier Quality Gate
 
-The workflow runs on pull requests targeting `main` and on manual dispatch. It packs and round-trips solution source offline, submits eligible packages to Microsoft Solution Checker, and reports a weighted score and a gate decision. It performs no deployment or flow activation.
+The workflow runs on pull requests targeting `main` and on manual dispatch. It packs and round-trips solution source offline and reports a weighted score and a gate decision. Microsoft Solution Checker is optional. The workflow performs no deployment or flow activation.
 
 ## Source coverage
 
@@ -10,7 +10,9 @@ The workflow runs on pull requests targeting `main` and on manual dispatch. It p
 - Canvas checks read tracked YAML or unpack `.msapp` packages with PAC's `SourceCode` layout. They flag more than 500 controls, missing `App.OnError`, more than five collection calls in `App.OnStart`, literal URLs or GUIDs, and likely non-delegation. Confirm delegation in the Maker editor against the actual connector. [Canvas source format](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/power-apps-yaml)
 - The connector linter checks tracked `*.swagger.json` files for Swagger 2.0, HTTPS, local references, unique operation IDs, response definitions and declared authentication. The Microsoft certification process adds functional and submission checks. [Custom connector certification](https://learn.microsoft.com/en-us/connectors/custom-connectors/certification-submission)
 
-## Configure GitHub and Entra
+## Enable Microsoft Solution Checker
+
+The gate runs offline by default. Set `FRONTIER_CHECKER_ON_PR=true` to opt in on pull requests, or select **Run Microsoft Solution Checker on main** when dispatching the workflow on `main`. Leave both off until the Checker identity is configured.
 
 Register a dedicated single-tenant Queensland Health Entra application for Checker. Give it the **PowerApps-Advisor** application permission `Analysis.All` and obtain tenant admin consent. The action authenticates at tenant scope and retains analysis in run artifacts. Select the approved non-production Queensland Health Dataverse environment. [Checker authentication and permissions](https://learn.microsoft.com/en-us/powershell/powerapps/get-started-powerapps-checker?view=pa-ps-latest)
 
@@ -28,14 +30,14 @@ Microsoft's pinned `check-solution` action v1.9.2 authenticates with a client se
 | GitHub variable | Configuration |
 | --- | --- |
 | `FRONTIER_CHECKER_GEO` | Approved regional Checker instance. For example, `Australia` if approved for these packages. |
-| `FRONTIER_CHECKER_ON_PR` | Set to `true` to allow Checker on trusted same-repository PRs. |
+| `FRONTIER_CHECKER_ON_PR` | Set to `true` to require Checker on PRs. Unset or `false` disables it. |
 | `FRONTIER_REQUIRE_MANAGED` | Set to `true` when qualifying managed releases. Unset allows unmanaged development packages. |
 | `FRONTIER_UPLOAD_SARIF` | Set to `true` only if the repository supports third-party code scanning uploads. |
 | `FRONTIER_RUNNER` | Optional isolated Ubuntu runner label for trusted jobs, including scorecard publication. Defaults to `ubuntu-latest`. |
 
-Enable PR credentials only if everyone who can push to a branch can be trusted with the Checker identity, or if the environment requires approval before releasing secrets for PR merge refs. Otherwise, restrict the Checker environment to protected `main` for manual dispatch. Use a fresh runner without shared PAC profiles because the action clears its PAC authentication after each run. A PR without authorised Checker coverage shows **Unavailable** and fails the full gate. Fork and Dependabot PRs receive the offline checks and a job summary. [GitHub deployment environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
+Enable PR credentials only if everyone who can push to a branch can be trusted with the Checker identity, or if the environment requires approval before releasing secrets for PR merge refs. Otherwise, restrict the Checker environment to protected `main` for manual dispatch. Use a fresh runner without shared PAC profiles because the action clears its PAC authentication after each run. Fork and Dependabot PRs receive only the offline checks and a job summary. If Checker is required on PRs, missing coverage fails the gate. [GitHub deployment environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
 
-After configuring the environment, run one manual test on `main` and one same-repository PR when enabled. Confirm the Checker returned evidence for every eligible package and that the `Frontier scorecard` job passed before adding it to required checks. Enable SARIF uploads only on an eligible private repository with GitHub Code Security. The workflow retains the Microsoft results as private run artifacts when upload is disabled. [GitHub SARIF upload requirements](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file)
+After configuring the environment, enable Checker for a manual test on `main` and test a same-repository PR if PR opt-in is enabled. Confirm that Checker returned evidence for every eligible package and that the `Frontier scorecard` job passed. Enable SARIF uploads only on an eligible private repository with GitHub Code Security. The workflow retains the Microsoft results as private run artifacts when upload is disabled. [GitHub SARIF upload requirements](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file)
 
 ## Run locally
 
@@ -59,9 +61,9 @@ Use Microsoft **Power Platform Tools** for VS Code PAC tooling and the third-par
 
 ## Read the scorecard
 
-Structure carries 20 points, Solution Checker 35, Canvas and Power Fx 15, custom connectors 10, and governance 20. Each check starts at 100% and loses 100 points per Critical, 40 per High, 10 per Medium and three per Low, down to zero. Informational findings carry no deduction. The weighted score excludes checks with no relevant files. Unavailable analysis earns zero. Medium and Low findings stay visible for review. The gate fails on any High or Critical, an unsuccessful checker run, or incomplete evidence regardless of the score.
+Structure carries 20 points, Solution Checker 35, Canvas and Power Fx 15, custom connectors 10, and governance 20. Each check starts at 100% and loses 100 points per Critical, 40 per High, 10 per Medium and three per Low, down to zero. Informational findings carry no deduction. The weighted score excludes checks marked **Not applicable**, including disabled Checker. Unavailable analysis earns zero. Medium and Low findings stay visible for review. High or Critical findings and incomplete evidence for enabled checks fail the gate regardless of the score.
 
-The Actions job summary and one updated comment on each eligible PR show the coverage and severity totals. Source-only runs pass evidence between jobs through workflow outputs and use no artifact storage. When Checker runs, the `frontier-scorecard` artifact retains detailed findings, JSON and consolidated SARIF. To reproduce a score from a completed Checker run, put the original artifacts in separate `frontier-checker-<package-id>` directories under one folder. Use `--checker-result success` only when the Checker jobs succeeded.
+The Actions job summary and one updated comment on each eligible PR show the coverage and severity totals. Source-only runs pass evidence between jobs through workflow outputs and use no artifact storage. To score a source-only run locally, replace `--checker-result success` in the example with `--checker-disabled`. When Checker runs, the `frontier-scorecard` artifact retains detailed findings, JSON and consolidated SARIF. To reproduce a score from a completed Checker run, put the original artifacts in separate `frontier-checker-<package-id>` directories under one folder. Use `--checker-result success` only when the Checker jobs succeeded.
 
 ```bash
 .venv-careops-ci/bin/python .github/scripts/evaluate-frontier-score.py score \
