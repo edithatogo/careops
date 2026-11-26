@@ -18,6 +18,11 @@ KINDS = ["SemanticModel", "Report"]
 TOKEN = re.compile(r"__PBI_[A-Z0-9_]+__")
 
 
+def model_tokens(model):
+    return {token for file in (model.path / "definition").rglob("*.tmdl")
+            for token in TOKEN.findall(file.read_text(encoding="utf-8-sig"))}
+
+
 def parameter_plan(project, mapping, environment):
     """Resolve only the source tokens this release uses. Source-independent models need no data-source variables."""
     fields = {}
@@ -27,10 +32,7 @@ def parameter_plan(project, mapping, environment):
                 or set(entry["replace_value"]) != set(STAGES)):
             raise ValueError(f"Invalid source token or incomplete environment mapping for {token}")
         fields[token] = entry
-    used = set()
-    for model in project.models:
-        for file in (model.path / "definition").rglob("*.tmdl"):
-            used.update(TOKEN.findall(file.read_text(encoding="utf-8-sig")))
+    used = set().union(*(model_tokens(model) for model in project.models))
     if unknown := used - fields.keys():
         raise ValueError("Missing parameter mappings for " + ", ".join(sorted(unknown)))
     active = []
@@ -78,7 +80,18 @@ def publish(project, source, environment, service, mapping_path):
                 for item in project.models + project.reports}
 
 
-def verify_and_refresh(service, project, ids):
+def configured_connections(service, project):
+    connection_id = os.environ.get("WORKFORCE_SHAREPOINT_CONNECTION_ID", "").strip()
+    if not connection_id:
+        return {}
+    models = [model for model in project.models if "__PBI_SHAREPOINT_SITE__" in model_tokens(model)]
+    if not models:
+        return {}
+    binding = service.sharepoint_connection(connection_id, required("WORKFORCE_SOURCE_SITE"))
+    return {model.path: binding for model in models}
+
+
+def verify_and_refresh(service, project, ids, connections=None):
     for model in project.models:
         actual = service.item("datasets", ids[model.path])
         if guid(actual["id"]) != ids[model.path] or actual["name"] != model.name:
@@ -89,6 +102,8 @@ def verify_and_refresh(service, project, ids):
         if (guid(actual["id"]) != ids[report.path] or actual["name"] != report.name
                 or guid(actual["datasetId"]) != ids[target.path]):
             raise RuntimeError(f"Published report binding mismatch for {report.name}")
+    for path, binding in (connections or {}).items():
+        service.bind_connection(ids[path], binding)
     models = {}
     for model in project.models:
         print(f"Refreshing {model.name}", flush=True)
@@ -114,11 +129,12 @@ def main():
     with power_bi() as service:
         service.check_targets("datasets", project.models)
         service.check_targets("reports", project.reports)
+        connections = configured_connections(service, project)
         try:
             ids = publish(project, args.src, args.environment, service, ROOT / "parameter.yml")
         except (BaseCustomError, AzureError, RequestException, YAMLError) as error:
             raise RuntimeError(f"Fabric publish failed ({type(error).__name__}). Inspect the last reported item.") from None
-        models = verify_and_refresh(service, project, ids)
+        models = verify_and_refresh(service, project, ids, connections)
         receipt = {"workspace": service.workspace, "environment": args.environment, "revision": revision, "models": models}
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.manifest.parent, delete=False) as stream:

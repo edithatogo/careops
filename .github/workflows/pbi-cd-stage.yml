@@ -48,6 +48,7 @@ jobs:
           LAKEHOUSE_ID: ${{ vars.LAKEHOUSE_ID }}
           WORKFORCE_SOURCE_SITE: ${{ secrets.WORKFORCE_SOURCE_SITE }}
           WORKFORCE_SOURCE_FOLDER: ${{ secrets.WORKFORCE_SOURCE_FOLDER }}
+          WORKFORCE_SHAREPOINT_CONNECTION_ID: ${{ vars.WORKFORCE_SHAREPOINT_CONNECTION_ID }}
           FABRIC_CICD_FILE_LOGGING_ENABLED: 'false'
         run: |
           set -euo pipefail

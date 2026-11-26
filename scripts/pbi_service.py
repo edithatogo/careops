@@ -9,6 +9,7 @@ from pbi_project import guid
 
 BASE = "https://api.powerbi.com/v1.0/myorg/groups"
 SCOPE = "https://analysis.windows.net/powerbi/api/.default"
+FABRIC = "https://api.fabric.microsoft.com"
 
 
 def required(name):
@@ -36,21 +37,80 @@ class Service:
         self.credential = credential
         self.session = session
 
-    def request(self, method, path, **kwargs):
+    def request(self, method, path, *, fabric=False, **kwargs):
         from azure.core.exceptions import AzureError
         from requests.exceptions import RequestException
 
         try:
-            token = self.credential.get_token(SCOPE).token
-            return self.session.request(method, self.root + "/" + path, headers={"Authorization": f"Bearer {token}"},
+            scope = FABRIC + "/.default" if fabric else SCOPE
+            root = FABRIC + "/v1" if fabric else self.root
+            token = self.credential.get_token(scope).token
+            return self.session.request(method, root + "/" + path, headers={"Authorization": f"Bearer {token}"},
                                         timeout=(10, 60), allow_redirects=False, **kwargs)
         except (AzureError, RequestException) as error:
-            raise RuntimeError(f"Power BI {method} failed ({type(error).__name__})") from None
+            raise RuntimeError(f"{'Fabric' if fabric else 'Power BI'} {method} failed ({type(error).__name__})") from None
 
     @staticmethod
     def expect(response, *codes):
         if response.status_code not in codes:
-            raise RuntimeError(f"Power BI returned HTTP {response.status_code}")
+            raise RuntimeError(f"Service returned HTTP {response.status_code}")
+
+    def sharepoint_connection(self, connection_id, site):
+        connection_id = guid(connection_id)
+        response = self.request("GET", "connections/" + connection_id, fabric=True)
+        self.expect(response, 200)
+        record = response.json()
+        details = record.get("connectionDetails", {})
+        if (record.get("id") != connection_id or record.get("connectivityType") != "ShareableCloud"
+                or details.get("type") != "SharePoint"
+                or str(details.get("path") or "").rstrip("/").casefold() != site.rstrip("/").casefold()):
+            raise ValueError("The configured connection must be a shareable SharePoint connection for WORKFORCE_SOURCE_SITE")
+        return {"id": connection_id, "connectivityType": "ShareableCloud",
+                "connectionDetails": {"type": "SharePoint", "path": details["path"]}}
+
+    def bind_connection(self, dataset, binding, *, timeout=120, clock=time.monotonic, pause=time.sleep):
+        workspace = f"workspaces/{self.workspace}"
+        dataset = guid(dataset)
+        list_path = f"{workspace}/items/{dataset}/connections"
+        deadline = clock() + timeout
+        expected_site = binding["connectionDetails"]["path"].rstrip("/").casefold()
+
+        def attached():
+            token = None
+            seen = set()
+            matching = []
+            while clock() < deadline:
+                params = {"continuationToken": token} if token else {}
+                page = self.request("GET", list_path, fabric=True, params=params)
+                if page.status_code in {404, 429, 502, 503, 504}:
+                    self.wait_for_read(page, deadline, clock, pause)
+                    continue
+                self.expect(page, 200)
+                data = page.json()
+                for item in data["value"]:
+                    source = item.get("connectionDetails", {})
+                    if (source.get("type") == "SharePoint"
+                            and str(source.get("path") or "").rstrip("/").casefold() == expected_site):
+                        matching.append(item)
+                token = data.get("continuationToken")
+                if not token:
+                    return bool(matching) and all(item.get("id") == binding["id"]
+                                                  and item.get("connectivityType") == "ShareableCloud" for item in matching)
+                if token in seen:
+                    raise RuntimeError("Fabric returned a repeated item connection continuation token")
+                seen.add(token)
+            raise RuntimeError("Timed out reading the semantic model's connections")
+
+        if attached():
+            return
+        result = self.request("POST", f"{workspace}/semanticModels/{dataset}/bindConnection",
+                              fabric=True, json={"connectionBinding": binding})
+        self.expect(result, 200)
+        while clock() < deadline:
+            if attached():
+                return
+            pause(min(5, max(0, deadline - clock())))
+        raise RuntimeError("Timed out verifying the semantic model's SharePoint connection")
 
     def check_targets(self, collection, items):
         response = self.request("GET", collection)

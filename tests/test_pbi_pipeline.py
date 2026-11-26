@@ -139,8 +139,24 @@ class Discovery(unittest.TestCase):
         web.item.side_effect = [{"id": model_id, "name": "Workforce"},
                                 {"id": report_id, "name": "Workforce", "datasetId": model_id}]
         web.refresh.return_value = uid()
-        self.assertEqual(deploy.verify_and_refresh(web, project, ids)["Workforce"]["id"], model_id)
+        binding = {"id": uid()}
+        self.assertEqual(deploy.verify_and_refresh(web, project, ids, {self.model: binding})["Workforce"]["id"], model_id)
+        web.bind_connection.assert_called_once_with(model_id, binding)
         web.refresh.assert_called_once_with(model_id)
+        self.assertEqual([call[0] for call in web.method_calls][-2:], ["bind_connection", "refresh"])
+
+    def test_sharepoint_connection_is_scoped_to_source_models(self):
+        fixture(self.root / "second", "Ledger")
+        project = pbi_project.discover(self.root)
+        (self.model / "definition/expressions.tmdl").write_text('expression Site = "__PBI_SHAREPOINT_SITE__"')
+        service = Mock()
+        settings = {"WORKFORCE_SOURCE_SITE": "https://example.sharepoint.com/sites/test",
+                    "WORKFORCE_SHAREPOINT_CONNECTION_ID": uid()}
+        with patch.dict(os.environ, settings):
+            self.assertEqual(deploy.configured_connections(service, project), {self.model: service.sharepoint_connection.return_value})
+        service.sharepoint_connection.assert_called_once_with(settings["WORKFORCE_SHAREPOINT_CONNECTION_ID"], settings["WORKFORCE_SOURCE_SITE"])
+        with patch.dict(os.environ, {"WORKFORCE_SHAREPOINT_CONNECTION_ID": ""}):
+            self.assertEqual(deploy.configured_connections(service, project), {})
 
 
 class Refresh(unittest.TestCase):
@@ -161,6 +177,47 @@ class Refresh(unittest.TestCase):
             self.service.check_targets("datasets", items)
         self.session.request.side_effect = [response(404), response(200, {"id": self.dataset})]
         self.assertEqual(self.service.item("datasets", self.dataset, pause=Mock()), {"id": self.dataset})
+
+    def test_publisher_validates_the_configured_connection(self):
+        connection = uid()
+        site = "https://example.sharepoint.com/sites/dev"
+        binding = {"id": connection, "connectivityType": "ShareableCloud",
+                   "connectionDetails": {"type": "SharePoint", "path": site}}
+        self.session.request.return_value = response(200, binding)
+        self.assertEqual(self.service.sharepoint_connection(connection, site + "/"), binding)
+        self.credential.get_token.assert_called_with(pbi_service.FABRIC + "/.default")
+        self.assertEqual(self.session.request.call_args.args, ("GET", pbi_service.FABRIC + "/v1/connections/" + connection))
+        for invalid in ({"id": uid()}, {"connectivityType": "PersonalCloud"},
+                        {"connectionDetails": {"type": "Web", "path": site}},
+                        {"connectionDetails": {"type": "SharePoint", "path": site + "-other"}}):
+            self.session.request.return_value = response(200, binding | invalid)
+            with self.subTest(change=invalid), self.assertRaises(ValueError):
+                self.service.sharepoint_connection(connection, site)
+
+    def test_sharepoint_binding_reads_all_pages_and_verifies_one_write(self):
+        binding = {"id": uid(), "connectivityType": "ShareableCloud",
+                   "connectionDetails": {"type": "SharePoint", "path": "https://example.sharepoint.com/sites/dev"}}
+        first = response(200, {"value": [], "continuationToken": "page-two"})
+        attached = response(200, {"value": [binding]})
+        automatic = response(200, {"value": [{"connectivityType": "Automatic", "connectionDetails": binding["connectionDetails"]}]})
+        self.session.request.side_effect = [first, attached]
+        self.service.bind_connection(self.dataset, binding)
+        self.assertEqual([call.args[0] for call in self.session.request.call_args_list], ["GET", "GET"])
+        self.assertEqual(self.session.request.call_args.kwargs["params"], {"continuationToken": "page-two"})
+        self.session.reset_mock()
+        self.session.request.side_effect = [automatic, response(200), response(429, headers={"Retry-After": "1"}), attached]
+        pause = Mock()
+        self.service.bind_connection(self.dataset, binding, pause=pause)
+        requests = self.session.request.call_args_list
+        self.assertEqual([call.args[0] for call in requests], ["GET", "POST", "GET", "GET"])
+        self.assertEqual(requests[1].args[1], f"{pbi_service.FABRIC}/v1/workspaces/{self.service.workspace}/semanticModels/{self.dataset}/bindConnection")
+        self.assertEqual(requests[1].kwargs["json"], {"connectionBinding": binding})
+        pause.assert_called_once_with(1)
+        self.session.reset_mock()
+        self.session.request.side_effect = [first, first]
+        with self.assertRaisesRegex(RuntimeError, "repeated"):
+            self.service.bind_connection(self.dataset, binding)
+        self.assertTrue(all(call.args[0] == "GET" for call in self.session.request.call_args_list))
 
     def test_exact_request_poll_throttle_and_completion(self):
         self.session.request.side_effect = [response(202, headers={"Location": self.location}),
