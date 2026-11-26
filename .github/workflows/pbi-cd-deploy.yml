@@ -1,0 +1,80 @@
+name: Promote Power BI projects
+
+'on':
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '.python-version'
+      - '.github/workflows/pbi-*.yml'
+      - 'linting/**'
+      - 'parameter.yml'
+      - 'scripts/pbi_*.py'
+      - 'scripts/deploy.py'
+      - 'scripts/run_dax_tests.py'
+      - 'scripts/requirements-pbi.lock'
+      - 'scripts/requirements-fabric-cicd.lock'
+      - 'tests/dax-tests.json'
+      - 'tests/test_pbi_*.py'
+  workflow_dispatch:
+    inputs:
+      through:
+        description: Last environment to deploy during this manual run
+        type: choice
+        options: [dev, uat, prod]
+        default: dev
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: power-bi-main-promotion
+  cancel-in-progress: false
+
+jobs:
+  target:
+    name: Select last deployment environment
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      through: ${{ steps.select.outputs.through }}
+    steps:
+      - name: Resolve the manual or automatic deployment target
+        id: select
+        shell: bash
+        env:
+          MANUAL_TARGET: ${{ inputs.through }}
+          AUTOMATIC_TARGET: ${{ vars.PBIP_AUTO_PROMOTE_THROUGH }}
+        run: |
+          set -euo pipefail
+          through="${MANUAL_TARGET:-${AUTOMATIC_TARGET:-prod}}"
+          case "$through" in
+            dev|uat|prod) ;;
+            *) echo "::error::The Power BI deployment target must be dev, uat or prod."; exit 1 ;;
+          esac
+          printf 'through=%s\n' "$through" >> "$GITHUB_OUTPUT"
+          printf 'This run deploys through **%s**.\n' "$through" >> "$GITHUB_STEP_SUMMARY"
+  validate:
+    needs: target
+    uses: edithatogo/careops/.github/workflows/pbi-ci-pr.yml@835468f0394fea6c84be341cfd5c0129481b15ba
+    with:
+      require_projects: true
+  dev:
+    needs: validate
+    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@835468f0394fea6c84be341cfd5c0129481b15ba
+    with:
+      target: dev
+  uat:
+    needs: [target, dev]
+    if: needs.target.outputs.through == 'uat' || needs.target.outputs.through == 'prod'
+    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@835468f0394fea6c84be341cfd5c0129481b15ba
+    with:
+      target: uat
+  prod:
+    needs: [target, uat]
+    if: needs.target.outputs.through == 'prod'
+    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@835468f0394fea6c84be341cfd5c0129481b15ba
+    with:
+      target: prod

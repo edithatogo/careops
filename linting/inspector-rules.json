@@ -1,0 +1,188 @@
+{
+  "rules": [
+    {
+      "id": "FLUENT_THEME",
+      "name": "Apply the corporate Fluent 2 theme",
+      "description": "Resolve the active custom theme through its RegisteredResources CustomTheme entry.",
+      "itemType": "Report",
+      "part": "Report",
+      "logType": "error",
+      "test": [
+        {
+          "and": [
+            {"===": [{"var": "themeCollection.customTheme.type"}, "RegisteredResources"]},
+            {
+              "in": [
+                {"var": "themeCollection.customTheme.name"},
+                {
+                  "map": [
+                    {
+                      "filter": [
+                        {"path": "$.resourcePackages[?(@.type == 'RegisteredResources')].items[*]"},
+                        {
+                          "and": [
+                            {"===": [{"var": "type"}, "CustomTheme"]},
+                            {
+                              ">": [
+                                {"strcontains": [{"var": "path"}, "(?:^|/)fluent2-corporate\\.json$"]},
+                                0
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {"var": "name"}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "id": "THEME_COLORS",
+      "name": "Use theme colors on visuals",
+      "description": "Flag literal six-digit RGB values, including quoted PBIR expression literals.",
+      "itemType": "Report",
+      "part": "AllVisuals",
+      "logType": "error",
+      "test": [
+        {
+          "none": [
+            {"path": "$..*"},
+            {
+              "and": [
+                {"===": [{"typeof": [{"var": ""}]}, "string"]},
+                {">": [{"strcontains": [{"var": ""}, "^(?:#[0-9a-fA-F]{6}|'#[0-9a-fA-F]{6}')$"]}, 0]}
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "id": "MODERN_VISUALS",
+      "name": "Use modern cards and slicers",
+      "description": "Use cardVisual for legacy cards and advancedSlicerVisual for legacy slicers.",
+      "itemType": "Report",
+      "part": "AllVisuals",
+      "logType": "error",
+      "test": [{"!": [{"in": [{"var": "visual.visualType"}, ["card", "multiRowCard", "slicer"]]}]}, true]
+    },
+    {
+      "id": "EXPLICIT_MEASURE_FIELDS",
+      "name": "Bind report aggregates to explicit measures",
+      "description": "Flag stored implicit Aggregation projections in the visual query.",
+      "itemType": "Report",
+      "part": "AllVisuals",
+      "logType": "error",
+      "test": [
+        {
+          "===": [{"count": [{"path": "$.visual.query.queryState.*.projections[*].field.Aggregation"}]}, 0]
+        },
+        true
+      ]
+    },
+    {
+      "id": "ALT_TEXT",
+      "name": "Provide alternative text or mark the container decorative",
+      "description": "Accept nonblank literal or data-bound alt text on a visual or group. The decorative annotation has the string value true.",
+      "itemType": "Report",
+      "part": "AllVisuals",
+      "logType": "error",
+      "test": [
+        {
+          "or": [
+            {
+              "some": [
+                {"var": "annotations"},
+                {
+                  "and": [{"===": [{"var": "name"}, "decorative"]}, {"===": [{"var": "value"}, "true"]}]
+                }
+              ]
+            },
+            {
+              "some": [
+                {
+                  "merge": [
+                    {"path": "$.visual.visualContainerObjects.general[*].properties.altText.expr"},
+                    {"path": "$.visualGroup.objects.general[*].properties.altText.expr"}
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      ">": [
+                        {
+                          "strcontains": [{"var": ["Literal.Value", ""]}, "^'[\\s\\S]*[^\\s'][\\s\\S]*'$"]
+                        },
+                        0
+                      ]
+                    },
+                    {"!!": [{"var": "Measure.Property"}]},
+                    {"!!": [{"var": "Column.Property"}]},
+                    {"!!": [{"var": "Aggregation.Expression"}]}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "id": "TAB_ORDER",
+      "name": "Set an explicit numeric tab order",
+      "description": "Set position.tabOrder on every container, including decorative visuals. Zero is valid.",
+      "itemType": "Report",
+      "part": "AllVisuals",
+      "logType": "error",
+      "test": [{"===": [{"typeof": [{"var": "position.tabOrder"}]}, "number"]}, true]
+    },
+    {
+      "id": "PAGE_VISUAL_BUDGET",
+      "name": "Limit a page to 15 non-decorative containers",
+      "description": "Count visual.json containers on this page. Only explicitly decorative containers are excluded.",
+      "itemType": "Report",
+      "part": "Pages",
+      "logType": "warning",
+      "test": [
+        {
+          "<=": [
+            {
+              "count": [
+                {
+                  "filter": [
+                    {"part": "Visuals"},
+                    {
+                      "!": [
+                        {
+                          "some": [
+                            {"var": "annotations"},
+                            {
+                              "and": [
+                                {"===": [{"var": "name"}, "decorative"]},
+                                {"===": [{"var": "value"}, "true"]}
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            15
+          ]
+        },
+        true
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "Workforce": [
+    {
+      "name": "Calendar contains a date",
+      "dax_query": "EVALUATE SELECTCOLUMNS(TOPN(1, FILTER(VALUES('Date'[Date]), NOT ISBLANK('Date'[Date])), 'Date'[Date], ASC), \"Loaded\", 1)",
+      "expected_condition": {
+        "kind": "row_count",
+        "operator": "gt",
+        "value": 0
+      }
+    },
+    {
+      "name": "Paid overtime hours is populated",
+      "dax_query": "EVALUATE ROW(\"Hours\", [Paid Overtime Hours])",
+      "expected_condition": {
+        "kind": "non_blank",
+        "column": "[Hours]"
+      }
+    },
+    {
+      "name": "Paid overtime cost reconciles to payment rows",
+      "dax_query": "EVALUATE VAR Reported = [Paid Overtime Cost] VAR Payments = SUMX('Paid Overtime', 'Paid Overtime'[Payment Cost]) RETURN ROW(\"Variance\", IF(ISBLANK(Reported) || ISBLANK(Payments), BLANK(), Reported - Payments))",
+      "expected_condition": {
+        "kind": "number",
+        "column": "[Variance]",
+        "operator": "eq",
+        "value": 0
+      }
+    },
+    {
+      "name": "Explicit report counts match nonblank source rows",
+      "dax_query": "EVALUATE ROW(\"Mismatches\", IF([Readiness Concept Count] == COUNTROWS(FILTER('Data Readiness', NOT ISBLANK('Data Readiness'[Concept]))), 0, 1) + IF([Source Gap Version Count] == COUNTROWS(FILTER('Source Gaps', NOT ISBLANK('Source Gaps'[Version]))), 0, 1) + IF([Evidence Dataset Count] == COUNTROWS(FILTER('Evidence Status', NOT ISBLANK('Evidence Status'[Dataset]))), 0, 1) + IF([Coverage Dataset Count] == COUNTROWS(FILTER('Source Coverage', NOT ISBLANK('Source Coverage'[Dataset]))), 0, 1))",
+      "expected_condition": {
+        "kind": "number",
+        "column": "[Mismatches]",
+        "operator": "eq",
+        "value": 0
+      }
+    },
+    {
+      "name": "Observed overtime weeks match the recorded work categories",
+      "dax_query": "EVALUATE VAR Baseline = COUNTROWS(SUMMARIZE(FILTER('Recorded Work', 'Recorded Work'[Work Type] IN {\"Overtime rate\", \"RCAL detail\"}), 'Date'[Week Starting])) RETURN ROW(\"Mismatches\", IF([Observed Overtime Weeks] == Baseline, 0, 1))",
+      "expected_condition": {
+        "kind": "number",
+        "column": "[Mismatches]",
+        "operator": "eq",
+        "value": 0
+      }
+    }
+  ]
+}
