@@ -125,6 +125,91 @@ class Service:
                     raise ValueError(f"Ambiguous {collection} name in the target workspace: {name}")
                 seen.add(key)
 
+    def fabric_targets(self, items):
+        collection = f"workspaces/{self.workspace}/items"
+        expected = {(item.kind, item.name.casefold()): item for item in items}
+        targets = {}
+        tokens = set()
+        token = None
+        while True:
+            params = {"continuationToken": token} if token else {}
+            response = self.request("GET", collection, fabric=True, params=params)
+            self.expect(response, 200)
+            body = response.json()
+            for entry in body["value"]:
+                item = expected.get((entry["type"], entry["displayName"].casefold()))
+                if item is None:
+                    continue
+                if item.path in targets or entry["displayName"] != item.name:
+                    raise ValueError(f"Ambiguous Fabric {item.kind} name in the target workspace: {item.name}")
+                targets[item.path] = self.fabric_item_id(entry, item)
+            token = body.get("continuationToken")
+            if not token:
+                return targets
+            if token in tokens or len(tokens) >= 100:
+                raise RuntimeError("Fabric item inventory pagination did not terminate")
+            tokens.add(token)
+
+    def fabric_item_id(self, body, item):
+        if (body["type"] != item.kind or body["displayName"] != item.name
+                or guid(body["workspaceId"]) != self.workspace):
+            raise RuntimeError(f"Fabric returned a different identity for {item.name}")
+        if body.get("logicalId") and guid(body["logicalId"]) != item.logical_id:
+            raise RuntimeError(f"Fabric logical ID mismatch for {item.name}")
+        return guid(body["id"])
+
+    def publish_fabric_item(self, item, definition, existing_id=None):
+        collection = f"workspaces/{self.workspace}/items"
+        if existing_id is None:
+            path = collection
+            payload = {"displayName": item.name, "type": item.kind, "definition": definition}
+            complete = 201
+        else:
+            existing_id = guid(existing_id)
+            path = f"{collection}/{existing_id}/updateDefinition"
+            payload = {"definition": definition}
+            complete = 200
+        print(f"Publishing {item.kind} {item.name}", flush=True)
+        response = self.request("POST", path, fabric=True, json=payload)
+        self.expect(response, complete, 202)
+        if response.status_code == 202:
+            response = self.wait_for_fabric_operation(response, result=existing_id is None)
+        if existing_id is not None:
+            return existing_id
+        return self.fabric_item_id(response.json(), item)
+
+    def wait_for_fabric_operation(self, response, *, result, timeout=900, pause=time.sleep, clock=time.monotonic):
+        location = response.headers.get("Location")
+        operation_id = response.headers.get("x-ms-operation-id")
+        if not operation_id and not location:
+            raise RuntimeError("Fabric accepted an item write without a correlation ID. Inspect the workspace before rerunning.")
+        operation_id = guid(operation_id or urlsplit(location).path.rsplit("/", 1)[-1])
+        operation = f"operations/{operation_id}"
+        if location and urljoin(FABRIC, location) != f"{FABRIC}/v1/{operation}":
+            raise RuntimeError("Fabric operation Location did not match the accepted operation ID")
+        print(f"Polling Fabric operation {operation_id}", flush=True)
+        deadline = clock() + timeout
+        path = operation
+        while clock() < deadline:
+            self.wait_for_read(response, deadline, clock, pause)
+            if clock() >= deadline:
+                break
+            response = self.request("GET", path, fabric=True)
+            if response.status_code in {429, 502, 503, 504}:
+                continue
+            self.expect(response, 200)
+            if path != operation:
+                return response
+            state = response.json()["status"]
+            if state == "Succeeded":
+                if result:
+                    path = operation + "/result"
+                else:
+                    return None
+            elif state not in {"NotStarted", "Running"}:
+                raise RuntimeError(f"Fabric operation {operation_id} did not succeed")
+        raise RuntimeError(f"Timed out waiting for Fabric operation {operation_id}. Inspect it before rerunning.")
+
     def item(self, collection, item_id, *, timeout=120, pause=time.sleep, clock=time.monotonic):
         path = f"{collection}/{guid(item_id)}"
         deadline = clock() + timeout

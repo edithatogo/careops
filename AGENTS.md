@@ -65,9 +65,9 @@ together. All active Python build, tool, development, test and CI execution uses
 3.15 (the current exact patch pin). Older versions are historical evidence or
 synthetic test inputs only; record and fix concrete upgrade incompatibilities. Do not replace an environment underneath a live job.
 
-The Power BI Fabric publisher has a user-approved runtime exception for Python 3.14.10
-and `fabric-cicd` 1.4.0 in its own job and virtual environment. PBIP PR validation
-and post-refresh DAX tests use the repository pin. See [Power BI project delivery](docs/power-bi-pipeline.md).
+The Fabric REST publisher, PBIP validation and post-refresh DAX tests use the
+repository Python pin. Any use of the optional `fabric-cicd` backend requires
+a hash-locked release that supports that pin. See [Power BI project delivery](docs/power-bi-pipeline.md).
 
 ## Targeted testing
 

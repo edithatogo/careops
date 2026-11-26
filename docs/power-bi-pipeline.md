@@ -2,9 +2,9 @@
 
 The two required PR checks are **PBIP rules** and **PBIP pipeline tests**. They run on pull requests and merge groups. A release change merged to main validates that exact revision and promotes through the last environment selected by the repository variable `PBIP_AUTO_PROMOTE_THROUGH`. Its values are `dev`, `uat` and `prod`. An unset variable selects production. The full sequence publishes and tests dev, publishes and tests UAT, then publishes to production. Each stage waits for all its semantic models to refresh. An environment reviewer can hold a stage using GitHub Environment protection. Manual dispatch on main defaults to dev. Select UAT or production as the last environment when a longer run is intended. GitHub serializes this workflow and retains the latest pending run when several pushes arrive during a promotion.
 
-**Python runtimes.** PR validation and DAX tests use the repository pin, 3.15.1. The isolated publisher job uses the approved exception, 3.14.10, to install Microsoft’s `fabric-cicd` 1.4.0. A completed refresh receipt passes between these jobs as a GitHub job output. The next environment waits for the successful DAX job. [Publisher metadata](https://pypi.org/project/fabric-cicd/1.4.0/)
+**Python runtime.** PR validation, the isolated publisher and DAX tests use the repository pin, 3.15.1. The workflow uses the Fabric REST backend because `fabric-cicd` 1.4.0 requires an earlier Python. The optional SDK backend requires a compatible hash-locked release. After publication and refresh succeed, a GitHub job output provides the completed refresh receipt to the DAX job. The next environment waits for a successful DAX job. [Publisher metadata](https://pypi.org/project/fabric-cicd/1.4.0/)
 
-The publisher calls the Fabric item APIs directly. A tenant that permits service-principal API publishing can use this workflow with workspace Git integration disabled. [Microsoft Fabric CI/CD library](https://microsoft.github.io/fabric-cicd/latest/)
+The publisher creates or updates reviewed item definitions through the Fabric item APIs. It publishes models before reports and reads exact item IDs from the create result or the verified workspace inventory. A tenant that permits service-principal API publishing can use this workflow with workspace Git integration disabled. A submitted Fabric operation ID is printed for recovery if a write takes longer than the polling window. [Microsoft Fabric item API](https://learn.microsoft.com/en-us/rest/api/fabric/core/items/create-item) · [Fabric operation polling](https://learn.microsoft.com/en-us/rest/api/fabric/articles/long-running-operation)
 
 ## Release source
 
@@ -30,7 +30,7 @@ Tabular Editor 2 applies the supplied level-3 BPA rules to every TMDL model. Mea
 
 ## Environment replacement and tests
 
-Use the source tokens in the appropriate quoted TMDL connection parameters. The publisher supplies a filtered copy of `parameter.yml` to Fabric and takes each replacement from the active GitHub Environment. This supports separate SQL sources and Lakehouse SQL endpoints.
+Use the source tokens in the appropriate quoted TMDL connection parameters. The publisher applies `parameter.yml` to the definition payload and takes each replacement from the active GitHub Environment. This supports separate SQL sources and Lakehouse SQL endpoints.
 
 | Source token | Value in the selected environment |
 | --- | --- |
@@ -38,7 +38,7 @@ Use the source tokens in the appropriate quoted TMDL connection parameters. The 
 | `__PBI_SQL_DATABASE__` | `SQL_DATABASE` |
 | `__PBI_LAKEHOUSE_SQL_ENDPOINT__` | `LAKEHOUSE_SQL_ENDPOINT` |
 | `__PBI_LAKEHOUSE_ID__` | `LAKEHOUSE_ID` |
-| `__PBI_WORKSPACE_ID__` | The target `FABRIC_WORKSPACE_ID`, resolved by Fabric |
+| `__PBI_WORKSPACE_ID__` | The verified target `FABRIC_WORKSPACE_ID` |
 | `__PBI_SHAREPOINT_SITE__` | Environment secret `WORKFORCE_SOURCE_SITE` from the verified private binding |
 | `__PBI_SHAREPOINT_FOLDER__` | Environment secret `WORKFORCE_SOURCE_FOLDER` from the same binding |
 

@@ -1,6 +1,7 @@
 """Publish the discovered PBIR/TMDL items, verify their bindings, and refresh each published model."""
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -9,7 +10,7 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from pbi_project import ROOT, discover, guid
+from pbi_project import ROOT, discover, guid, object_file
 from pbi_service import power_bi, required
 from run_dax_tests import load_suite
 
@@ -59,12 +60,66 @@ def parameter_plan(project, mapping, environment):
     return {"find_replace": active}
 
 
-def publish(project, source, environment, service, mapping_path):
+def publish(project, source, environment, service, mapping_path, *, backend="fabric-cicd"):
     import yaml
-    from fabric_cicd import FabricWorkspace, append_feature_flag, publish_all_items
 
     mapping = yaml.safe_load(mapping_path.read_text(encoding="utf-8"))
     active = parameter_plan(project, mapping, environment)
+    if backend == "rest":
+        return publish_rest(project, service, active, environment)
+    if backend != "fabric-cicd":
+        raise ValueError(f"Unknown Fabric publisher {backend!r}")
+    return publish_sdk(project, source, environment, service, active)
+
+
+def item_definition(item, values, model_id=None):
+    is_report = item.kind == "Report"
+    entry = "definition.pbir" if is_report else "definition.pbism"
+    folders = {"definition", "StaticResources"} if is_report else {"definition", "Copilot"}
+    files = {".platform", entry} if is_report else {".platform", entry, "diagramLayout.json"}
+    parts = []
+    for path in sorted(item.path.rglob("*")):
+        relative = path.relative_to(item.path)
+        name = relative.as_posix()
+        if path.is_symlink():
+            raise ValueError(f"Unexpected linked definition path {name}")
+        if not path.is_file() or (name not in files and relative.parts[0] not in folders):
+            continue
+        if is_report and name == entry:
+            report = object_file(path)
+            report["datasetReference"] = {"byConnection": {"connectionString": f"semanticmodelid={guid(model_id)}"}}
+            content = json.dumps(report, ensure_ascii=False).encode("utf-8")
+        elif not is_report and path.suffix == ".tmdl":
+            text = path.read_text(encoding="utf-8-sig")
+            content = TOKEN.sub(lambda match: values[match.group(0)], text).encode("utf-8")
+        else:
+            content = path.read_bytes()
+        parts.append({"path": name, "payloadType": "InlineBase64",
+                      "payload": base64.b64encode(content).decode("ascii")})
+    return {"format": "PBIR" if is_report else "TMDL", "parts": parts}
+
+
+def publish_rest(project, service, active, environment):
+    values = {}
+    for entry in active["find_replace"]:
+        replacement = entry["replace_value"][environment]
+        values[entry["find_value"]] = (service.workspace if replacement == "$workspace.$id"
+                                       else required(replacement.removeprefix("$ENV:")))
+    targets = service.fabric_targets(project.models + project.reports)
+    ids = {}
+    for model in project.models:
+        ids[model.path] = service.publish_fabric_item(model, item_definition(model, values), targets.get(model.path))
+    for report in project.reports:
+        target_model = project.bindings[report.path]
+        definition = item_definition(report, values, ids[target_model.path])
+        ids[report.path] = service.publish_fabric_item(report, definition, targets.get(report.path))
+    return ids
+
+
+def publish_sdk(project, source, environment, service, active):
+    import yaml
+    from fabric_cicd import FabricWorkspace, append_feature_flag, publish_all_items
+
     with tempfile.TemporaryDirectory(prefix="pbip-parameters-") as temp:
         # fabric-cicd validates $ENV references in the selected stage, including otherwise unused rules.
         params = Path(temp) / "parameter.yml"
@@ -117,12 +172,18 @@ def main():
     parser.add_argument("--environment", required=True, choices=STAGES)
     parser.add_argument("--src", type=Path, default=ROOT / "src")
     parser.add_argument("--manifest", type=Path, required=True, help="Runner-local completed refresh receipt")
+    parser.add_argument("--backend", choices=("rest", "fabric-cicd"), default="rest",
+                        help="Select the direct Fabric API or an installed, compatible fabric-cicd release")
     args = parser.parse_args()
     from azure.core.exceptions import AzureError
-    from fabric_cicd._common._exceptions import BaseCustomError
     from requests.exceptions import RequestException
     from yaml import YAMLError
 
+    publish_errors = (AzureError, RequestException, YAMLError)
+    if args.backend == "fabric-cicd":
+        from fabric_cicd._common._exceptions import BaseCustomError
+
+        publish_errors += (BaseCustomError,)
     revision = required("GITHUB_SHA")
     project = discover(args.src)
     load_suite(ROOT / "tests/dax-tests.json", [model.name for model in project.models])
@@ -131,8 +192,8 @@ def main():
         service.check_targets("reports", project.reports)
         connections = configured_connections(service, project)
         try:
-            ids = publish(project, args.src, args.environment, service, ROOT / "parameter.yml")
-        except (BaseCustomError, AzureError, RequestException, YAMLError) as error:
+            ids = publish(project, args.src, args.environment, service, ROOT / "parameter.yml", backend=args.backend)
+        except publish_errors as error:
             raise RuntimeError(f"Fabric publish failed ({type(error).__name__}). Inspect the last reported item.") from None
         models = verify_and_refresh(service, project, ids, connections)
         receipt = {"workspace": service.workspace, "environment": args.environment, "revision": revision, "models": models}

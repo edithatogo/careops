@@ -1,5 +1,5 @@
 # Source expressions use these literal tokens. Each GitHub Environment supplies its own values.
-# fabric-cicd resolves $ENV with enable_environment_variable_replacement and $workspace natively.
+# The publisher resolves $ENV for the selected environment and $workspace for the target workspace.
 find_replace:
   - find_value: "__PBI_SQL_SERVER__"
     item_type: SemanticModel

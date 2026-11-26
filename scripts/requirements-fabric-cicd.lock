@@ -1,4 +1,4 @@
-# Microsoft Fabric publisher v1.4.0, isolated on CPython 3.14.10.
+# Optional SDK backend reference. This SDK version requires Python below the repository pin.
 -r requirements-pbi.lock
 dpath==2.2.0 --hash=sha256:b330a375ded0a0d2ed404440f6c6a715deae5313af40bbb01c8a41d891900576
 fabric-cicd==1.4.0 --hash=sha256:b4e611cb653f3960569aba5284e1f0cfbde354eebfa25ba8f5d81420d47a3a01
