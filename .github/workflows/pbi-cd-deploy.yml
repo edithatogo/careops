@@ -33,8 +33,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  validate:
+  target:
+    name: Select last deployment environment
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      through: ${{ steps.select.outputs.through }}
+    steps:
+      - name: Resolve the manual or automatic deployment target
+        id: select
+        shell: bash
+        env:
+          MANUAL_TARGET: ${{ inputs.through }}
+          AUTOMATIC_TARGET: ${{ vars.PBIP_AUTO_PROMOTE_THROUGH }}
+        run: |
+          set -euo pipefail
+          through="${MANUAL_TARGET:-${AUTOMATIC_TARGET:-prod}}"
+          case "$through" in
+            dev|uat|prod) ;;
+            *) echo "::error::The Power BI deployment target must be dev, uat or prod."; exit 1 ;;
+          esac
+          printf 'through=%s\n' "$through" >> "$GITHUB_OUTPUT"
+          printf 'This run deploys through **%s**.\n' "$through" >> "$GITHUB_STEP_SUMMARY"
+  validate:
+    needs: target
     uses: ./.github/workflows/pbi-ci-pr.yml
     with:
       require_projects: true
@@ -44,14 +67,14 @@ jobs:
     with:
       target: dev
   uat:
-    needs: dev
-    if: github.event_name == 'push' || inputs.through == 'uat' || inputs.through == 'prod'
+    needs: [target, dev]
+    if: needs.target.outputs.through == 'uat' || needs.target.outputs.through == 'prod'
     uses: ./.github/workflows/pbi-cd-stage.yml
     with:
       target: uat
   prod:
-    needs: uat
-    if: github.event_name == 'push' || inputs.through == 'prod'
+    needs: [target, uat]
+    if: needs.target.outputs.through == 'prod'
     uses: ./.github/workflows/pbi-cd-stage.yml
     with:
       target: prod

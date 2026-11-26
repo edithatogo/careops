@@ -3,6 +3,7 @@
 import contextlib
 import io
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -31,6 +32,37 @@ def response(status, body=None, headers=None):
 
 def table(*rows):
     return {"results": [{"tables": [{"rows": list(rows)}]}]}
+
+
+class Promotion(unittest.TestCase):
+    def test_release_target(self):
+        workflow = yaml.load((ROOT / ".github/workflows/pbi-cd-deploy.yml").read_text(), Loader=yaml.BaseLoader)
+        self.assertEqual(workflow["on"]["workflow_dispatch"]["inputs"]["through"]["default"], "dev")
+        selector, = workflow["jobs"]["target"]["steps"]
+        self.assertEqual(selector["env"], {"MANUAL_TARGET": "${{ inputs.through }}",
+                                           "AUTOMATIC_TARGET": "${{ vars.PBIP_AUTO_PROMOTE_THROUGH }}"})
+        cases = [
+            ("", "", "prod"), ("", "dev", "dev"), ("", "uat", "uat"), ("", "prod", "prod"),
+            ("dev", "prod", "dev"), ("uat", "dev", "uat"), ("prod", "dev", "prod"),
+            ("", "invalid", None), ("prod\nother=value", "", None),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "output"
+            summary = Path(directory) / "summary"
+            for manual, automatic, expected in cases:
+                with self.subTest(manual=manual, automatic=automatic):
+                    output.write_text("")
+                    summary.write_text("")
+                    env = {**os.environ, "MANUAL_TARGET": manual, "AUTOMATIC_TARGET": automatic,
+                           "GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary)}
+                    run = subprocess.run(["bash", "-c", selector["run"]], env=env, capture_output=True, text=True)
+                    if expected is None:
+                        self.assertNotEqual(run.returncode, 0)
+                        self.assertEqual(output.read_text(), "")
+                    else:
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                        self.assertEqual(output.read_text(), f"through={expected}\n")
+                        self.assertIn(f"**{expected}**", summary.read_text())
 
 
 class Discovery(unittest.TestCase):

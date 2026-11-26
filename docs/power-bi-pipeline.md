@@ -1,8 +1,10 @@
 # Power BI project delivery
 
-The two required PR checks are **PBIP rules** and **PBIP pipeline tests**. They run on pull requests and merge groups. On a release change merged to main, the deployment workflow validates that exact revision, publishes to dev, tests dev, publishes to UAT, tests UAT, then publishes to production. Each stage waits for all its semantic models to refresh. An environment reviewer can hold a stage using GitHub Environment protection. Manual dispatch on main defaults to dev. Select UAT or production as the last environment when a longer run is intended. GitHub serializes this workflow and retains the latest pending run when several pushes arrive during a promotion.
+The two required PR checks are **PBIP rules** and **PBIP pipeline tests**. They run on pull requests and merge groups. A release change merged to main validates that exact revision and promotes through the last environment selected by the repository variable `PBIP_AUTO_PROMOTE_THROUGH`. Its values are `dev`, `uat` and `prod`. An unset variable selects production. The full sequence publishes and tests dev, publishes and tests UAT, then publishes to production. Each stage waits for all its semantic models to refresh. An environment reviewer can hold a stage using GitHub Environment protection. Manual dispatch on main defaults to dev. Select UAT or production as the last environment when a longer run is intended. GitHub serializes this workflow and retains the latest pending run when several pushes arrive during a promotion.
 
 **Python runtimes.** PR validation and DAX tests use the repository pin, 3.15.1. The isolated publisher job uses the approved exception, 3.14.10, to install Microsoft’s `fabric-cicd` 1.4.0. A completed refresh receipt passes between these jobs as a GitHub job output. The next environment waits for the successful DAX job. [Publisher metadata](https://pypi.org/project/fabric-cicd/1.4.0/)
+
+The publisher calls the Fabric item APIs directly. A tenant that permits service-principal API publishing can use this workflow with workspace Git integration disabled. [Microsoft Fabric CI/CD library](https://microsoft.github.io/fabric-cicd/latest/)
 
 ## Release source
 
@@ -46,7 +48,7 @@ DAX assertions use `row_count`, `non_blank` or `number`. Numeric comparisons acc
 
 ## Setup checklist
 
-- Review the release projects, corporate theme and model assertions.
+- Review the release projects, corporate theme and model assertions. Set the repository variable `PBIP_AUTO_PROMOTE_THROUGH=dev` for a dev-only automatic rollout. Select `uat` or `prod` once that stage has its workspace, publishing identity and sources. Explicit manual dispatch selects its own last environment.
 - Create GitHub Environments `dev`, `uat` and `prod`. Restrict deployment to main. Store the secrets `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET` in each environment.
 - Set `FABRIC_WORKSPACE_ID` to the distinct target workspace GUID in each environment. Set the four source variables in the table wherever their tokens are used.
 - For Workforce, set the two SharePoint environment secrets in the table and retain the feed-verification receipt for that stage. Configure `WORKFORCE_SHAREPOINT_CONNECTION_ID` for automatic binding. Give the publishing principal the User role on the selected connection and verify the data access granted by its stored credentials.
