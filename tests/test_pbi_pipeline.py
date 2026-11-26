@@ -89,6 +89,23 @@ class Discovery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing parameter mappings"):
             deploy.parameter_plan(project, rules, "prod")
 
+    def test_workforce_sharepoint_bindings(self):
+        rules = yaml.safe_load((ROOT / "parameter.yml").read_text())
+        project = pbi_project.discover(ROOT / "src" / "Workforce")
+        for stage in deploy.STAGES:
+            bindings = {"WORKFORCE_SOURCE_SITE": f"https://example.sharepoint.com/sites/{stage}",
+                        "WORKFORCE_SOURCE_FOLDER": f"Workforce {stage}"}
+            with self.subTest(stage=stage), patch.dict(os.environ, bindings):
+                active = deploy.parameter_plan(project, rules, stage)["find_replace"]
+                self.assertEqual({rule["replace_value"][stage] for rule in active},
+                                 {"$ENV:WORKFORCE_SOURCE_SITE", "$ENV:WORKFORCE_SOURCE_FOLDER"})
+        for name, value in [("WORKFORCE_SOURCE_SITE", "https://example.org/sites/dev"),
+                            ("WORKFORCE_SOURCE_SITE", "https://example.sharepoint.com/sites/dev?token=fixture"),
+                            ("WORKFORCE_SOURCE_FOLDER", "../folder")]:
+            with (self.subTest(name=name, value=value), patch.dict(os.environ, {**bindings, name: value}),
+                  self.assertRaisesRegex(ValueError, name)):
+                deploy.parameter_plan(project, rules, "dev")
+
     def test_fabric_arguments_and_post_publish_ids(self):
         project = pbi_project.discover(self.root)
         file = self.model / "definition/expressions.tmdl"
@@ -192,7 +209,7 @@ class DaxAssertions(unittest.TestCase):
 
     def test_suite_covers_each_discovered_model(self):
         path = ROOT / "tests/dax-tests.json"
-        self.assertEqual(len(dax.load_suite(path, ["Workforce"])["Workforce"]), 3)
+        self.assertEqual(len(dax.load_suite(path, ["Workforce"])["Workforce"]), 5)
         with self.assertRaisesRegex(ValueError, "Additional"):
             dax.load_suite(path, ["Workforce", "Additional"])
 
@@ -219,9 +236,10 @@ class DaxAssertions(unittest.TestCase):
         service = Mock()
         service.expect = pbi_service.Service.expect
         service.request.side_effect = [response(200, table({"[Loaded]": 1})), response(200, table({"[Hours]": None})),
-                                       response(200, table({"[Variance]": 987654321}))]
+                                       response(200, table({"[Variance]": 987654321})),
+                                       response(200, table({"[Mismatches]": 0})), response(200, table({"[Mismatches]": 0}))]
         results = dax.run_cases(service, {"Workforce": dataset}, suite)
-        self.assertEqual(len(results), 3)
+        self.assertEqual(len(results), 5)
         self.assertTrue(all(call.args == ("POST", f"datasets/{dataset}/executeQueries")
                             and call.kwargs["json"]["serializerSettings"]["includeNulls"]
                             for call in service.request.call_args_list))
@@ -230,7 +248,7 @@ class DaxAssertions(unittest.TestCase):
             with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(path)}), contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(dax.summary(results), 1)
             summary = path.read_text()
-        self.assertIn("1 passed, 2 failed", summary)
+        self.assertIn("3 passed, 2 failed", summary)
         self.assertNotIn("987654321", summary)
 
     def test_receipt_must_match_environment_revision_and_all_models(self):

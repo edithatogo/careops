@@ -7,6 +7,7 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from pbi_project import ROOT, discover, guid
 from pbi_service import power_bi, required
@@ -43,6 +44,13 @@ def parameter_plan(project, mapping, environment):
             binding = required(variable)
             if variable == "LAKEHOUSE_ID":
                 guid(binding)
+            if variable == "WORKFORCE_SOURCE_SITE":
+                site = urlsplit(binding)
+                if (site.scheme != "https" or not (site.hostname or "").endswith(".sharepoint.com")
+                        or site.username is not None or site.password is not None or site.query or site.fragment):
+                    raise ValueError("WORKFORCE_SOURCE_SITE must identify the approved SharePoint site")
+            if variable == "WORKFORCE_SOURCE_FOLDER" and not re.fullmatch(r"[\w -]+", binding):
+                raise ValueError("WORKFORCE_SOURCE_FOLDER must name a folder in the Documents library")
             if any(ord(ch) < 32 or ch in {'"', '\\'} for ch in binding) or TOKEN.search(binding):
                 raise ValueError(f"{variable} cannot be inserted as a TMDL string literal")
         active.append(entry)

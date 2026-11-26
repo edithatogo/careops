@@ -1,0 +1,3 @@
+expression 'Source Site' = "__PBI_SHAREPOINT_SITE__" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression 'Source Folder' = "__PBI_SHAREPOINT_FOLDER__" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

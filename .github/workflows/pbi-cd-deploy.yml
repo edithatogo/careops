@@ -17,6 +17,13 @@ on:
       - 'tests/dax-tests.json'
       - 'tests/test_pbi_*.py'
   workflow_dispatch:
+    inputs:
+      through:
+        description: Last environment to deploy during this manual run
+        type: choice
+        options: [dev, uat, prod]
+        default: dev
+        required: true
 
 permissions:
   contents: read
@@ -38,11 +45,13 @@ jobs:
       target: dev
   uat:
     needs: dev
+    if: github.event_name == 'push' || inputs.through == 'uat' || inputs.through == 'prod'
     uses: ./.github/workflows/pbi-cd-stage.yml
     with:
       target: uat
   prod:
     needs: uat
+    if: github.event_name == 'push' || inputs.through == 'prod'
     uses: ./.github/workflows/pbi-cd-stage.yml
     with:
       target: prod

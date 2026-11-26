@@ -46,6 +46,8 @@ jobs:
           SQL_DATABASE: ${{ vars.SQL_DATABASE }}
           LAKEHOUSE_SQL_ENDPOINT: ${{ vars.LAKEHOUSE_SQL_ENDPOINT }}
           LAKEHOUSE_ID: ${{ vars.LAKEHOUSE_ID }}
+          WORKFORCE_SOURCE_SITE: ${{ secrets.WORKFORCE_SOURCE_SITE }}
+          WORKFORCE_SOURCE_FOLDER: ${{ secrets.WORKFORCE_SOURCE_FOLDER }}
           FABRIC_CICD_FILE_LOGGING_ENABLED: 'false'
         run: |
           set -euo pipefail

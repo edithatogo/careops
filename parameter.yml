@@ -31,3 +31,15 @@ find_replace:
       dev: "$workspace.$id"
       uat: "$workspace.$id"
       prod: "$workspace.$id"
+  - find_value: "__PBI_SHAREPOINT_SITE__"
+    item_type: SemanticModel
+    replace_value:
+      dev: "$ENV:WORKFORCE_SOURCE_SITE"
+      uat: "$ENV:WORKFORCE_SOURCE_SITE"
+      prod: "$ENV:WORKFORCE_SOURCE_SITE"
+  - find_value: "__PBI_SHAREPOINT_FOLDER__"
+    item_type: SemanticModel
+    replace_value:
+      dev: "$ENV:WORKFORCE_SOURCE_FOLDER"
+      uat: "$ENV:WORKFORCE_SOURCE_FOLDER"
+      prod: "$ENV:WORKFORCE_SOURCE_FOLDER"
