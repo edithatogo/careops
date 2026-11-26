@@ -61,7 +61,7 @@ Use Microsoft **Power Platform Tools** for VS Code PAC tooling and the third-par
 
 Structure carries 20 points, Solution Checker 35, Canvas and Power Fx 15, custom connectors 10, and governance 20. Each check starts at 100% and loses 100 points per Critical, 40 per High, 10 per Medium and three per Low, down to zero. Informational findings carry no deduction. The weighted score excludes checks with no relevant files. Unavailable analysis earns zero. Medium and Low findings stay visible for review. The gate fails on any High or Critical, an unsuccessful checker run, or incomplete evidence regardless of the score.
 
-The Actions job summary and one updated comment on each eligible PR show the coverage and severity totals. The `frontier-scorecard` artifact retains detailed findings, JSON and consolidated SARIF. To reproduce a score from a completed run, put the original artifacts in separate `frontier-checker-<package-id>` directories under one folder. Use `--checker-result success` only when the Checker jobs succeeded.
+The Actions job summary and one updated comment on each eligible PR show the coverage and severity totals. Source-only runs pass evidence between jobs through workflow outputs and use no artifact storage. When Checker runs, the `frontier-scorecard` artifact retains detailed findings, JSON and consolidated SARIF. To reproduce a score from a completed Checker run, put the original artifacts in separate `frontier-checker-<package-id>` directories under one folder. Use `--checker-result success` only when the Checker jobs succeeded.
 
 ```bash
 .venv-careops-ci/bin/python .github/scripts/evaluate-frontier-score.py score \
