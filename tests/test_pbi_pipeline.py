@@ -1,7 +1,9 @@
 """Offline contract tests for the Power BI release. No tenant or data-source calls."""
 
+import base64
 import contextlib
 import io
+import json
 import os
 import subprocess
 import sys
@@ -15,7 +17,6 @@ from uuid import uuid4
 import yaml
 from test_pbi_lint import ROOT, fixture, write_json
 
-sys.path.insert(0, str(ROOT / "scripts"))
 import deploy
 import pbi_project
 import pbi_service
@@ -36,7 +37,7 @@ def table(*rows):
 
 class Promotion(unittest.TestCase):
     def test_release_target(self):
-        workflow = yaml.load((ROOT / ".github/workflows/pbi-cd-deploy.yml").read_text(), Loader=yaml.BaseLoader)
+        workflow = yaml.safe_load((ROOT / ".github/workflows/pbi-cd-deploy.yml").read_text(encoding="utf-8"))
         self.assertEqual(workflow["on"]["workflow_dispatch"]["inputs"]["through"]["default"], "dev")
         selector, = workflow["jobs"]["target"]["steps"]
         self.assertEqual(selector["env"], {"MANUAL_TARGET": "${{ inputs.through }}",
@@ -53,9 +54,12 @@ class Promotion(unittest.TestCase):
                 with self.subTest(manual=manual, automatic=automatic):
                     output.write_text("")
                     summary.write_text("")
-                    env = {**os.environ, "MANUAL_TARGET": manual, "AUTOMATIC_TARGET": automatic,
+                    env = {"MANUAL_TARGET": manual, "AUTOMATIC_TARGET": automatic,
                            "GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary)}
-                    run = subprocess.run(["bash", "-c", selector["run"]], env=env, capture_output=True, text=True)
+                    run = subprocess.run(
+                        ["/bin/bash", "--noprofile", "--norc", "-s"], input=selector["run"],
+                        env=env, cwd=directory, capture_output=True, text=True, check=False,
+                    )
                     if expected is None:
                         self.assertNotEqual(run.returncode, 0)
                         self.assertEqual(output.read_text(), "")
@@ -63,6 +67,33 @@ class Promotion(unittest.TestCase):
                         self.assertEqual(run.returncode, 0, run.stderr)
                         self.assertEqual(output.read_text(), f"through={expected}\n")
                         self.assertIn(f"**{expected}**", summary.read_text())
+
+    def test_release_calls_match_the_pinned_workflow_contracts(self):
+        directory = ROOT / ".github/workflows"
+        stages = yaml.safe_load((directory / "pbi-cd-deploy.yml").read_text(encoding="utf-8"))["jobs"]
+        calls = {
+            "validate": ("pbi-ci-pr.yml", {"require_projects": True}, {"require_projects": "boolean"}),
+            "dev": ("pbi-cd-stage.yml", {"target": "dev"}, {"target": "string"}),
+            "uat": ("pbi-cd-stage.yml", {"target": "uat"}, {"target": "string"}),
+            "prod": ("pbi-cd-stage.yml", {"target": "prod"}, {"target": "string"}),
+        }
+        for name, (filename, arguments, types) in calls.items():
+            with self.subTest(job=name):
+                job = stages[name]
+                path, delimiter, revision = job["uses"].partition("@")
+                self.assertEqual(path + delimiter, f"edithatogo/careops/.github/workflows/{filename}@")
+                self.assertRegex(revision, r"^[0-9a-f]{40}\Z")
+                pinned = subprocess.check_output(
+                    ["git", "show", f"{revision}:.github/workflows/{filename}"],
+                    cwd=ROOT, text=True, encoding="utf-8",
+                )
+                self.assertTrue(pinned == (directory / filename).read_text(encoding="utf-8"),
+                                f"Repin {filename} to its current reviewed definition")
+                callee = yaml.safe_load(pinned)["on"]["workflow_call"]
+                self.assertEqual({key: spec["type"] for key, spec in callee["inputs"].items()}, types)
+                self.assertEqual(job["with"], arguments)
+                self.assertFalse(job.get("secrets"))
+                self.assertFalse(callee.get("secrets"))
 
 
 class Discovery(unittest.TestCase):
@@ -78,6 +109,21 @@ class Discovery(unittest.TestCase):
         project = pbi_project.discover(self.root)
         self.assertEqual([m.name for m in project.models], ["Workforce", "Second"])
         self.assertEqual(project.bindings[other].path, self.model)
+
+    def test_rule_engine_requires_an_absolute_executable_and_passes_literal_arguments(self):
+        with patch.dict(os.environ, {"PBI_INSPECTOR": "PBIRInspectorCLI.exe"}):
+            with self.assertRaisesRegex(ValueError, "absolute path"):
+                pbi_project.run_rule_engine(self.report, "Report")
+        program = Path(sys.executable).resolve()
+        with patch.dict(os.environ, {"PBI_INSPECTOR": str(program)}):
+            with patch("pbi_project.subprocess.run", return_value=response(0)) as invoke:
+                pbi_project.run_rule_engine(self.report, "Report", capture=True, timeout=90)
+        invoke.assert_called_once_with(
+            [str(program), "-fabricitem", str(self.report), "-rules",
+             str(ROOT / "linting/inspector-rules.json"), "-formats", "GitHub"],
+            cwd=program.parent, shell=False, check=False, timeout=90, text=True,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        )
 
     def test_missing_and_remote_dependencies(self):
         with self.assertRaises(ValueError):
@@ -176,6 +222,64 @@ class Discovery(unittest.TestCase):
         web.bind_connection.assert_called_once_with(model_id, binding)
         web.refresh.assert_called_once_with(model_id)
         self.assertEqual([call[0] for call in web.method_calls][-2:], ["bind_connection", "refresh"])
+
+    def test_rest_publisher_uses_returned_model_id_and_updates_the_existing_report(self):
+        project = pbi_project.discover(self.root)
+        workspace, model_id, report_id, operation = [uid() for _ in range(4)]
+        tmdl = self.model / "definition/expressions.tmdl"
+        source = 'expression Database = "__PBI_SQL_DATABASE__"\nexpression Workspace = "__PBI_WORKSPACE_ID__"'
+        tmdl.write_text(source, encoding="utf-8")
+        write_json(self.model / ".pbi/localSettings.json", {"local": "fixture"})
+        service = pbi_service.Service(workspace, Mock(), Mock())
+        service.wait_for_read = Mock()
+        service.request = Mock(side_effect=[
+            response(200, {"value": [], "continuationToken": "next-page"}),
+            response(200, {"value": [{
+                "id": report_id, "type": "Report", "displayName": "Workforce", "workspaceId": workspace,
+            }]}),
+            response(202, headers={"x-ms-operation-id": operation, "Retry-After": "1",
+                                   "Location": f"{pbi_service.FABRIC}/v1/operations/{operation}"}),
+            response(429),
+            response(200, {"status": "Succeeded"}),
+            response(200, {"id": model_id, "type": "SemanticModel",
+                           "displayName": "Workforce", "workspaceId": workspace}),
+            response(200),
+        ])
+        with patch.dict(os.environ, {"SQL_DATABASE": "uat_fictional"}):
+            ids = deploy.publish(project, self.root, "uat", service, ROOT / "parameter.yml", backend="rest")
+        self.assertEqual(ids, {self.model: model_id, self.report: report_id})
+        calls = service.request.call_args_list
+        collection = f"workspaces/{workspace}/items"
+        self.assertEqual([c.args for c in calls], [
+            ("GET", collection), ("GET", collection), ("POST", collection),
+            ("GET", f"operations/{operation}"), ("GET", f"operations/{operation}"),
+            ("GET", f"operations/{operation}/result"), ("POST", f"{collection}/{report_id}/updateDefinition"),
+        ])
+        self.assertTrue(all(c.kwargs["fabric"] for c in calls))
+        self.assertEqual(calls[1].kwargs["params"], {"continuationToken": "next-page"})
+        definitions = [c.kwargs["json"]["definition"] for c in calls if c.args[0] == "POST"]
+        self.assertEqual([payload["format"] for payload in definitions], ["TMDL", "PBIR"])
+        model_parts, report_parts = [
+            {part["path"]: base64.b64decode(part["payload"]) for part in payload["parts"]}
+            for payload in definitions
+        ]
+        self.assertNotIn(".pbi/localSettings.json", model_parts)
+        self.assertEqual(model_parts["definition/expressions.tmdl"].decode(),
+                         f'expression Database = "uat_fictional"\nexpression Workspace = "{workspace}"')
+        self.assertEqual(json.loads(report_parts["definition.pbir"])["datasetReference"],
+                         {"byConnection": {"connectionString": f"semanticmodelid={model_id}"}})
+        self.assertIn("StaticResources/RegisteredResources/fluent2-corporate.json", report_parts)
+        self.assertEqual(tmdl.read_text(encoding="utf-8"), source)
+
+    def test_rest_publisher_rejects_a_different_write_operation(self):
+        project = pbi_project.discover(self.root)
+        service = pbi_service.Service(uid(), Mock(), Mock())
+        service.request = Mock(return_value=response(202, headers={
+            "x-ms-operation-id": uid(), "Location": f"{pbi_service.FABRIC}/v1/operations/{uid()}",
+        }))
+        with self.assertRaisesRegex(RuntimeError, "did not match"):
+            service.publish_fabric_item(project.models[0], {"format": "TMDL", "parts": []})
+        self.assertEqual(service.request.call_count, 1)
 
     def test_sharepoint_connection_is_scoped_to_source_models(self):
         fixture(self.root / "second", "Ledger")

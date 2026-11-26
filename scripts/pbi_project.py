@@ -138,17 +138,39 @@ def discover(source):
     return Project(models, reports, bindings)
 
 
+def run_rule_engine(item_path, kind, *, timeout=600, capture=False):
+    item_path = item_path.resolve(strict=True)
+    if kind == "SemanticModel":
+        variable = "PBI_TABULAR_EDITOR"
+        arguments = [str(item_path / "definition"), "-AX", str(ROOT / "linting/BPARules.json"), "-G", "-E"]
+    elif kind == "Report":
+        variable = "PBI_INSPECTOR"
+        arguments = ["-fabricitem", str(item_path), "-rules",
+                     str(ROOT / "linting/inspector-rules.json"), "-formats", "GitHub"]
+    else:
+        raise ValueError(f"Unsupported rule engine item type {kind!r}")
+
+    executable = Path(os.environ[variable])
+    if not executable.is_absolute():
+        raise ValueError(f"{variable} must name an absolute path to a qualified CLI")
+    executable = executable.resolve(strict=True)
+    if not executable.is_file() or not os.access(executable, os.X_OK):
+        raise ValueError(f"{variable} must name an executable file")
+    if os.name == "nt" and executable.suffix.casefold() != ".exe":
+        raise ValueError(f"{variable} must name a Windows .exe file")
+
+    return subprocess.run(
+        [str(executable), *arguments], cwd=executable.parent, shell=False, check=False,
+        timeout=timeout, text=True, stdout=subprocess.PIPE if capture else None,
+        stderr=subprocess.STDOUT if capture else None,
+    )
+
+
 def lint(project):
     failures = []
     for item in project.models + project.reports:
-        if item.kind == "SemanticModel":
-            args = [os.environ["PBI_TABULAR_EDITOR"], str(item.path / "definition"), "-AX",
-                    str(ROOT / "linting/BPARules.json"), "-G", "-E"]
-        else:
-            args = [os.environ["PBI_INSPECTOR"], "-fabricitem", str(item.path), "-rules",
-                    str(ROOT / "linting/inspector-rules.json"), "-formats", "GitHub"]
         print(f"Checking {item.path.name}", flush=True)
-        if subprocess.run(args, check=False, timeout=600).returncode:
+        if run_rule_engine(item.path, item.kind).returncode:
             failures.append(item.path.name)
     if failures:
         raise ValueError("Rule violations or tool failure in " + ", ".join(failures))

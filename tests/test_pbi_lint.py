@@ -2,13 +2,16 @@
 
 import json
 import os
-import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from uuid import NAMESPACE_DNS, uuid5
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from pbi_project import run_rule_engine
+
 REPORT_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"
 ALT = {"expr": {"Literal": {"Value": "'Net sales by month'"}}}
 
@@ -72,20 +75,17 @@ class NativeRules(unittest.TestCase):
         self.report, self.model, self.path, self.visual = fixture(Path(self.tmp.name))
 
     def inspector(self, expected, *messages):
-        text = self.check_cli([os.environ["PBI_INSPECTOR"], "-fabricitem", str(self.report), "-rules",
-                               str(ROOT / "linting/inspector-rules.json"), "-formats", "GitHub"], expected)
+        text = self.check_cli(self.report, "Report", expected)
         for message in messages:
             self.assertIn(message, text)
 
     def bpa(self, expected, *messages):
-        text = self.check_cli([os.environ["PBI_TABULAR_EDITOR"], str(self.model / "definition"), "-AX",
-                               str(ROOT / "linting/BPARules.json"), "-G", "-E"], expected)
+        text = self.check_cli(self.model, "SemanticModel", expected)
         for message in messages:
             self.assertIn(message, text)
 
-    def check_cli(self, args, expected):
-        process = subprocess.run(args, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                 timeout=90, check=False)
+    def check_cli(self, item, kind, expected):
+        process = run_rule_engine(item, kind, capture=True, timeout=90)
         self.assertEqual(process.returncode, expected, process.stdout)
         return process.stdout
 
@@ -100,8 +100,7 @@ class NativeRules(unittest.TestCase):
         self.visual["name"] = "sales"
         del self.visual["visual"]["visualContainerObjects"]
         write_json(self.path, self.visual)
-        text = self.check_cli([os.environ["PBI_INSPECTOR"], "-fabricitem", str(self.report),
-                               "-rules", str(ROOT / "linting/inspector-rules.json"), "-formats", "GitHub"], 0)
+        text = self.check_cli(self.report, "Report", 0)
         self.assertNotIn("::warning", text)
         del self.visual["position"]["tabOrder"]
         write_json(self.path, self.visual)
@@ -142,8 +141,7 @@ class NativeRules(unittest.TestCase):
         for index in range(15):
             name = f"other{index}"
             write_json(other_page / "visuals" / name / "visual.json", dict(self.visual, name=name))
-        text = self.check_cli([os.environ["PBI_INSPECTOR"], "-fabricitem", str(self.report),
-                               "-rules", str(ROOT / "linting/inspector-rules.json"), "-formats", "GitHub"], 0)
+        text = self.check_cli(self.report, "Report", 0)
         self.assertNotIn("::warning", text)
         self.visual["visual"]["visualType"] = "shape"
         del self.visual["visual"]["visualContainerObjects"]

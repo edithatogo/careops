@@ -1,6 +1,6 @@
 name: Promote Power BI projects
 
-on:
+'on':
   push:
     branches: [main]
     paths:
@@ -58,23 +58,23 @@ jobs:
           printf 'This run deploys through **%s**.\n' "$through" >> "$GITHUB_STEP_SUMMARY"
   validate:
     needs: target
-    uses: ./.github/workflows/pbi-ci-pr.yml
+    uses: edithatogo/careops/.github/workflows/pbi-ci-pr.yml@835468f0394fea6c84be341cfd5c0129481b15ba
     with:
       require_projects: true
   dev:
     needs: validate
-    uses: ./.github/workflows/pbi-cd-stage.yml
+    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@835468f0394fea6c84be341cfd5c0129481b15ba
     with:
       target: dev
   uat:
     needs: [target, dev]
     if: needs.target.outputs.through == 'uat' || needs.target.outputs.through == 'prod'
-    uses: ./.github/workflows/pbi-cd-stage.yml
+    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@835468f0394fea6c84be341cfd5c0129481b15ba
     with:
       target: uat
   prod:
     needs: [target, uat]
     if: needs.target.outputs.through == 'prod'
-    uses: ./.github/workflows/pbi-cd-stage.yml
+    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@835468f0394fea6c84be341cfd5c0129481b15ba
     with:
       target: prod
