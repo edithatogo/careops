@@ -306,6 +306,7 @@
       "purpose": "CGov-inspired credentialing administration, onboarding, job planning and outside work workflows",
       "standardRoute": "Forms, restricted Lists and maintained documents for administrative workflows; authoritative credentialing register not qualified",
       "extensions": [
+        "workforce-recruitment",
         "workforce-credentialing",
         "workforce-onboarding",
         "workforce-job-planning",
@@ -318,6 +319,23 @@
       "enabledByDefault": false,
       "requiredModules": [],
       "standardImplementation": "planned or awaiting source/profile reconciliation; not claimed installed"
+    },
+    {
+      "id": "workforce-recruitment",
+      "path": "modules/careops-workforce-recruitment",
+      "state": "source-candidate-native-unverified",
+      "parent": "careops-workforce",
+      "purpose": "Recruitment, term allocations, onboarding tasks and controlled offer drafting",
+      "standardRoute": "Restricted SharePoint Lists and document library, standard flows and maintained manual Word templates",
+      "extensions": [
+        "dataverse",
+        "word-connector"
+      ],
+      "optional": true,
+      "standalone": true,
+      "enabledByDefault": false,
+      "requiredModules": [],
+      "standardImplementation": "Offline source candidate; native permissions, connector behaviour and acceptance remain unqualified"
     }
   ],
   "contracts": {
