@@ -1,0 +1,490 @@
+{
+  "schema": "stroke-publisher-edition-history-v1",
+  "observedAt": "2026-10-29T17:45:32.700083+00:00",
+  "source": {
+    "url": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-2026.PDF",
+    "sha256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+    "edition": "June 2026",
+    "section": "Appendix: Updates in the 2026 Standard"
+  },
+  "interpretation": "Publisher edition-level change assertions joined to exact METEOR identifiers by the publisher codes in retained item titles. These are not METEOR registry supersession edges or hidden revision sequences.",
+  "relations": [
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817898",
+        "captureSHA256": "61ab9b62bcf27fa75e2fd0736ffd92c9efcbc5b1303581d11be901cdb7389793",
+        "publisherCode": "1a"
+      },
+      "prior": {
+        "meteorIdentifier": "719046",
+        "captureSHA256": "f92eea877805892b463bcd227a03122aa5c38d31d673b00af7e756b64d62ad8b",
+        "publisherCode": "1a"
+      },
+      "explicitPredecessorCode": false,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817906",
+        "captureSHA256": "f0f59539a1560b3528e4277da1d3ea6b3e0d3429941cefdc66122b2d5e6d221a",
+        "publisherCode": "2a"
+      },
+      "prior": {
+        "meteorIdentifier": "719048",
+        "captureSHA256": "bbcaa398319047f43ca30f3b4de261259577a09d137dfc8c2622079630d4bb02",
+        "publisherCode": "2a"
+      },
+      "explicitPredecessorCode": false,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817909",
+        "captureSHA256": "7951eaaee58ed327275c3176fbe78abc8169b28636a6b4e01ce3ae9a0037f7e8",
+        "publisherCode": "2b"
+      },
+      "prior": {
+        "meteorIdentifier": "719050",
+        "captureSHA256": "7fc5bf571dae09270c3bde39d326b76fe7f247d7e4bc80550b11bd6ef4907fe1",
+        "publisherCode": "2c"
+      },
+      "explicitPredecessorCode": true,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817911",
+        "captureSHA256": "fcbf6c5f9d18743156ca3581853e1ad3f31dbeb9724f52734588bc3a83d398ea",
+        "publisherCode": "2c"
+      },
+      "prior": {
+        "meteorIdentifier": "719088",
+        "captureSHA256": "d5d32c67dd9aff1526b0f5e889cdba7ae749eeccd6bb615514594f8216306952",
+        "publisherCode": "2b"
+      },
+      "explicitPredecessorCode": true,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817929",
+        "captureSHA256": "9348b24a1f6e579c993929d896e35500d30a033d1f1d7e6b2922177b049e219e",
+        "publisherCode": "2f"
+      },
+      "prior": {
+        "meteorIdentifier": "719091",
+        "captureSHA256": "c0eb8e883d7bdebab85eb07a32a97a88fa8b9584b81f048a84228cfbec5685fe",
+        "publisherCode": "2d"
+      },
+      "explicitPredecessorCode": true,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817933",
+        "captureSHA256": "391c087c4081f5d7acaa48257fdfa9f4c0ec4e90a5e553dd22d522279299a3a2",
+        "publisherCode": "3a"
+      },
+      "prior": {
+        "meteorIdentifier": "719052",
+        "captureSHA256": "943edceb1386fa884e4e91d84d5a8897d50191c926abdf36d65619ef7c20c468",
+        "publisherCode": "3a"
+      },
+      "explicitPredecessorCode": false,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817935",
+        "captureSHA256": "77ad0cce05fb8719919c7da6db7fbab35d99764b4d7da68cacc05ca071a97f1c",
+        "publisherCode": "3b"
+      },
+      "prior": {
+        "meteorIdentifier": "719054",
+        "captureSHA256": "e9648799a10034cf3bf3b3c3552966db2f3b4f46261f41f412d21ef81b5d61a1",
+        "publisherCode": "3b"
+      },
+      "explicitPredecessorCode": false,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817941",
+        "captureSHA256": "c686e764d72842a5002e9b64ce0c059dc9a55db13f80b0cc03799e276721082b",
+        "publisherCode": "4a"
+      },
+      "prior": {
+        "meteorIdentifier": "719107",
+        "captureSHA256": "413e155558a73cae0e702e99e030bdd1c54cda478914748c1c6dc96fb7ea2a97",
+        "publisherCode": "4a"
+      },
+      "explicitPredecessorCode": false,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817947",
+        "captureSHA256": "c0b09a871cc1eae3544338ae7e3b7fc88a4d8fb31f51571f1adf04743f212f16",
+        "publisherCode": "4d"
+      },
+      "prior": {
+        "meteorIdentifier": "719058",
+        "captureSHA256": "dcb60a0eccc6d6e6c3148e9b355595142257bdb48ca09ec6dabc8569bb729e4c",
+        "publisherCode": "4b"
+      },
+      "explicitPredecessorCode": true,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817951",
+        "captureSHA256": "b7726c9324abc25afcbf8c59dbc98c3376ce0995a5681966816a02c6d9782172",
+        "publisherCode": "5a"
+      },
+      "prior": {
+        "meteorIdentifier": "719060",
+        "captureSHA256": "b7991ce19e0b972ac367fccc1c7d4fb62007d41f9596f01a3b8ef36a680568f3",
+        "publisherCode": "5a"
+      },
+      "explicitPredecessorCode": false,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817953",
+        "captureSHA256": "6bb2177f27d9d187269ac2287011c440c1f6dcb8eed6ca82e57318fe240408ea",
+        "publisherCode": "5b"
+      },
+      "prior": {
+        "meteorIdentifier": "719062",
+        "captureSHA256": "2cf7a7389b07a738873e1d3cdaa5ef6df4bdc25449e59f743b7bcfa648089d87",
+        "publisherCode": "5b"
+      },
+      "explicitPredecessorCode": false,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817955",
+        "captureSHA256": "5b382b7e6d2ed8b0a0355cdf670fa06fb1a11432d02ffa4e54efd91e33bf5b45",
+        "publisherCode": "5c"
+      },
+      "prior": {
+        "meteorIdentifier": "719114",
+        "captureSHA256": "2ac0b8034339f0bf76c21b8bf9db172465f3f09a2918a330882a9c7a677366ea",
+        "publisherCode": "5c"
+      },
+      "explicitPredecessorCode": false,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-edition-amendment",
+      "current": {
+        "meteorIdentifier": "817959",
+        "captureSHA256": "9fdea9cfcdc29f9f9c4ffe417b3d81576a81c3fc4ee709da72b39b46fbba5a40",
+        "publisherCode": "7a"
+      },
+      "prior": {
+        "meteorIdentifier": "719120",
+        "captureSHA256": "735ce0fb8e2a522549ff807f74760e7c5279c444270676862439243c030c9831",
+        "publisherCode": "7a"
+      },
+      "explicitPredecessorCode": false,
+      "sourceLocator": {
+        "pdfPage": 56,
+        "printedPage": 52
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-new-in-2026",
+      "current": {
+        "meteorIdentifier": "817964",
+        "captureSHA256": "4a57885b7e4d5e1caf5acee2c531be0f322e389cb2052ac80b150de6daca55ab",
+        "publisherCode": "1b"
+      },
+      "prior": null,
+      "sourceLocator": {
+        "pdfPage": 54,
+        "printedPage": 50
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-new-in-2026",
+      "current": {
+        "meteorIdentifier": "817913",
+        "captureSHA256": "6752da574c0d53a130a1f5cfb71f2b988410d677ac2e09bef3b015615b47f2e1",
+        "publisherCode": "2d"
+      },
+      "prior": null,
+      "sourceLocator": {
+        "pdfPage": 54,
+        "printedPage": 50
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-new-in-2026",
+      "current": {
+        "meteorIdentifier": "817917",
+        "captureSHA256": "b74099d3d5e659dd453f494b87f828bf4e3ba55347dfe51500b140d7e767f539",
+        "publisherCode": "2e"
+      },
+      "prior": null,
+      "sourceLocator": {
+        "pdfPage": 54,
+        "printedPage": 50
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-new-in-2026",
+      "current": {
+        "meteorIdentifier": "817921",
+        "captureSHA256": "516524ffdc4256044cdd6113b3cbbc6d8222bafced8d495ef46d1d495ffe36b3",
+        "publisherCode": "2g"
+      },
+      "prior": null,
+      "sourceLocator": {
+        "pdfPage": 54,
+        "printedPage": 50
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-new-in-2026",
+      "current": {
+        "meteorIdentifier": "817931",
+        "captureSHA256": "d5a2ae381f6a2b2b6f5bb9db9d6f59a1ab65a5703c9e8411134f2a826acdc57c",
+        "publisherCode": "2h"
+      },
+      "prior": null,
+      "sourceLocator": {
+        "pdfPage": 54,
+        "printedPage": 50
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-new-in-2026",
+      "current": {
+        "meteorIdentifier": "817937",
+        "captureSHA256": "ef72298344dd2c3d16845a0dc744931959ff7ca2324b0d4c5d43caeaab45bbea",
+        "publisherCode": "3c"
+      },
+      "prior": null,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-new-in-2026",
+      "current": {
+        "meteorIdentifier": "817939",
+        "captureSHA256": "9c1dbd9b1fb8e266f857a564eed7661bbf84cbc0e7e6037eb74eded36bcdd628",
+        "publisherCode": "3d"
+      },
+      "prior": null,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-new-in-2026",
+      "current": {
+        "meteorIdentifier": "817943",
+        "captureSHA256": "ac204d6a9f1a1cc633f1f0db226b34ce70a920927611112c8ecb99ab7d1869e9",
+        "publisherCode": "4b"
+      },
+      "prior": null,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-new-in-2026",
+      "current": {
+        "meteorIdentifier": "817945",
+        "captureSHA256": "f6a0106ffa8d0cda6b00b5fe74b8239bd750edc1c00a062379080b061767fe75",
+        "publisherCode": "4c"
+      },
+      "prior": null,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-new-in-2026",
+      "current": {
+        "meteorIdentifier": "817949",
+        "captureSHA256": "ef3f875c56720766547b9a9fa18148374171423780a9a0115c7dbd63b5a152cb",
+        "publisherCode": "4e"
+      },
+      "prior": null,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-new-in-2026",
+      "current": {
+        "meteorIdentifier": "817961",
+        "captureSHA256": "8a3928cf2b8536fc56ab0228f7c9a632cd3fb673a1a8dc9dd28ac51e99cf7b2b",
+        "publisherCode": "8a"
+      },
+      "prior": null,
+      "sourceLocator": {
+        "pdfPage": 55,
+        "printedPage": 51
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-retired-2019-indicator",
+      "current": null,
+      "prior": {
+        "meteorIdentifier": "719116",
+        "captureSHA256": "98701d2bac29e231044b513acbb66bc3c8bb9fa3c0bb388f55b29f7c5f1bf504",
+        "publisherCode": "5d"
+      },
+      "sourceLocator": {
+        "pdfPage": 56,
+        "printedPage": 52
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-retired-2019-indicator",
+      "current": null,
+      "prior": {
+        "meteorIdentifier": "719066",
+        "captureSHA256": "d7f3741c61302edba400eaa37e35c9a27c9557ca527582a18c7d73e1fcd85de0",
+        "publisherCode": "5e"
+      },
+      "sourceLocator": {
+        "pdfPage": 56,
+        "printedPage": 52
+      },
+      "registrySupersedesVerified": false
+    },
+    {
+      "disposition": "publisher-retired-2019-indicator",
+      "current": null,
+      "prior": {
+        "meteorIdentifier": "719068",
+        "captureSHA256": "2dcf81a3701a3d5ae21e347b46c22c359a6555cabbdcee4691293846ed45dcbc",
+        "publisherCode": "6a"
+      },
+      "sourceLocator": {
+        "pdfPage": 56,
+        "printedPage": 52
+      },
+      "registrySupersedesVerified": false
+    }
+  ],
+  "summary": {
+    "amendmentMappings": 13,
+    "newCurrentIndicators": 11,
+    "explicitRetirements": 3,
+    "currentIndicatorsAccounted": 25,
+    "priorIndicatorsAccounted": 17,
+    "fullRegistryRevisionHistoryVerified": false
+  },
+  "holds": [
+    {
+      "key": "current-6a-predecessor",
+      "current": {
+        "meteorIdentifier": "817957",
+        "captureSHA256": "b6984924d2eebab10837c61cd669deef4aa7d2924398f65dee94f5c4a670672c",
+        "publisherCode": "6a"
+      },
+      "priorCandidate": {
+        "meteorIdentifier": "719070",
+        "captureSHA256": "169782804050009dc1c097c95760e2d9fe9c362e15752cb1796f6ee132f48fb4",
+        "publisherCode": "6b"
+      },
+      "reason": "Appendix labels current 6a Amended but separately retires 2019 6a. It does not identify a predecessor for current 6a or a disposition for 2019 6b. Similar subject matter does not establish a link."
+    },
+    {
+      "key": "retirement-count-conflict",
+      "reason": "Current publisher web page says four retired indicators; retained appendix explicitly lists three. No fourth retirement is inferred.",
+      "url": "https://www.safetyandquality.gov.au/clinical-care-standards/stroke",
+      "pageSHA256": "7c7cc79179fc24cdb1fa1236dd55b30bae4046019a356aa801c59eae0fb1f614"
+    },
+    {
+      "key": "registry-revision-sequence",
+      "reason": "Public METEOR pages and retained advanced exports do not supply item-level revision sequences; publisher change table is edition history only."
+    }
+  ]
+}

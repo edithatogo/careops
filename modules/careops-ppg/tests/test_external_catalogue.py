@@ -1,11 +1,14 @@
 import copy
 import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
 try:
-    from scripts.ppg_external_catalogue import official_url, page_inventory, payloads, validate, snapshot, reconstruct, changes
+    from scripts.ppg_external_catalogue import (page_inventory, payloads, validate, snapshot,
+        reconstruct, changes, filtered_list_url, prepare_reference_records,
+        prepare_exact_candidate_records)
     from jsonschema import FormatChecker
     if not {'date-time', 'uri'} <= FormatChecker.checkers.keys():
         raise unittest.SkipTest('Optional external catalogue format profile is not installed; run its hash-locked Python 3.15.1 profile')
@@ -16,56 +19,6 @@ except ModuleNotFoundError as error:
 
 
 class ExternalCatalogue(unittest.TestCase):
-    def test_meteor_origin_is_exact(self):
-        self.assertEqual(official_url('https://meteor.aihw.gov.au/content/123'), 'https://meteor.aihw.gov.au/content/123')
-        for url in ['https://meteor.aihw.gov.au.evil.test/content/123', 'https://user@meteor.aihw.gov.au/content/123']:
-            with self.assertRaises(ValueError): official_url(url)
-
-    def test_publication_metadata_requires_selected_exact_origin(self):
-        url = 'https://updates.publisher.example/resources/fictional.pdf'
-        bundle = self.fixture()
-        for record in bundle['records']:
-            record['assertions'][0]['sourceURL'] = url
-        hosts = ['updates.publisher.example']
-        with self.assertRaises(ValueError):
-            payloads(bundle)
-        self.assertEqual(len(payloads(bundle, official_hosts=hosts)), 2)
-        self.assertEqual(official_url(url, hosts), url)
-        bundle['records'][0]['assertions'][0]['sourceURL'] = url.replace(
-            '.example/', '.example.evil.test/')
-        with self.assertRaises(ValueError):
-            payloads(bundle, official_hosts=hosts)
-
-    def test_selected_origins_survive_export_recovery_and_cli(self):
-        import json
-        import subprocess
-        import sys
-        from scripts.ppg_external_catalogue import page_inventory
-        hosts = ['updates.publisher.example']
-        bundle = self.fixture()
-        for record in bundle['records']:
-            record['assertions'][0]['sourceURL'] = 'https://updates.publisher.example/doc.pdf'
-        inventory = page_inventory(
-            b'<main><h1>Fictional publisher</h1><a href="/doc.pdf?record=A%2F1">Document</a>'
-            b'<a href="https://updates.publisher.example.evil.test/doc.pdf">Spoof</a></main>',
-            'https://updates.publisher.example/index', official_hosts=hosts)
-        self.assertEqual([r['url'] for r in inventory['occurrences']],
-                         ['https://updates.publisher.example/doc.pdf?record=A%2F1'])
-        self.assertEqual(len(inventory['outsideSelectedScope']), 1)
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            rows = payloads(bundle, official_hosts=hosts)
-            export = snapshot(bundle, rows, root, official_hosts=hosts)
-            with self.assertRaises(ValueError):
-                reconstruct(export, root)
-            self.assertEqual(reconstruct(export, root, official_hosts=hosts), bundle)
-            source, target = root / 'input.json', root / 'output.json'
-            source.write_text(json.dumps(bundle))
-            subprocess.run([sys.executable, '-m', 'scripts.ppg_external_catalogue',
-                            'validate', '--input', str(source), '--output', str(target),
-                            '--official-host', hosts[0]], check=True, capture_output=True)
-            self.assertEqual(json.loads(target.read_text())['records'], 2)
-
     def fixture(self):
         assertion = dict(field='title', value='Fictional standard',
                          sourceURL='https://www.safetyandquality.gov.au/resources/fictional',
@@ -183,6 +136,105 @@ class ExternalCatalogue(unittest.TestCase):
                              'https://www.safetyandquality.gov.au/resources/fixture')
         self.assertEqual(value['occurrences'],[])
         self.assertEqual(len(value['outsideSelectedScope']),1)
+
+    def test_local_reference_navigation_preserves_hash_provenance_without_edition_guess(self):
+        uid='doc-1';original='a'*64;text_hash='b'*64
+        local={'occurrenceCount':2,'occurrences':[
+            {'key':'reference:'+'c'*64,'documentUID':uid,'sourceVersion':'v1',
+             'originalSHA256':original,'textSHA256':text_hash,'start':2,'end':8,'page':1,'line':2,
+             'literal':'NSQHS','context':'before NSQHS after','method':'literal-NSQHS-name',
+             'candidatePublicationKeys':['pub:fictional'],'resolution':'publication-only',
+             'editionKey':None,'editionResolution':'not-established-by-literal-match','versionConflict':False},
+            {'key':'reference:'+'d'*64,'documentUID':uid,'sourceVersion':'v1',
+             'originalSHA256':original,'textSHA256':text_hash,'start':9,'end':15,'page':1,'line':3,
+             'literal':'external URL','context':'external URL nearby','method':'literal-official-URL',
+             'candidatePublicationKeys':[],'resolution':'unresolved','editionKey':None,
+             'editionResolution':'not-established-by-literal-match','versionConflict':False}]}
+        local_rows=[{'ID':7,'DocumentUID':uid}]
+        local_url='https://example.sharepoint.com/sites/test/Lists/PPG%20Catalogue/AllItems.aspx'
+        ext_url='https://example.sharepoint.com/sites/test/Lists/External/AllItems.aspx'
+        prepared=prepare_reference_records(local,local_rows,observed_at='2026-10-25T00:00:00Z',
+            local_catalogue_url=local_url,external_catalogue_url=ext_url)
+        self.assertEqual(prepared['summary'],{'occurrences':2,'publicationOnlyProposals':1,
+            'unresolved':1,'exactEditionMatches':0,'nativeWrites':0,'clinicalApplicabilityAccepted':False})
+        ref=prepared['records'][0]
+        self.assertEqual(ref['publicationKey'],'pub:fictional');self.assertIsNone(ref['editionKey'])
+        self.assertEqual(ref['data']['referringDocumentListItemId'],7)
+        self.assertEqual(ref['assertions'][0]['sourceSHA256'],text_hash)
+        self.assertEqual(ref['data']['resolutionState'],'Proposed')
+        self.assertTrue(ref['data']['relatedRecordsURL'].endswith('FilterValue1=pub%3Afictional'))
+        bundle=self.fixture();bundle['records'][0]['key']='pub:fictional';bundle['records'][0]['publicationKey']='pub:fictional'
+        bundle['records'][1]['publicationKey']='pub:fictional'
+        bundle['records'].extend(prepared['records'])
+        validate(bundle)
+        rows=payloads(bundle)
+        reference_row=next(x for x in rows if x['RecordKind']=='Reference')
+        self.assertEqual(reference_row['ReferringDocumentUID'],uid)
+        self.assertIsNone(reference_row['OfficialURL'])
+        self.assertIn('FilterField1=DocumentUID',reference_row['EvidenceURL'])
+
+    def test_local_reference_navigation_rejects_unbound_or_duplicate_document_identity(self):
+        with self.assertRaisesRegex(ValueError,'Stable SharePoint'):
+            filtered_list_url('https://example.com/Lists/PPG/AllItems.aspx','DocumentUID','doc')
+        with self.assertRaisesRegex(ValueError,'Unique native'):
+            prepare_reference_records({'occurrenceCount':0,'occurrences':[]},
+                [{'ID':1,'DocumentUID':'doc'},{'ID':2,'DocumentUID':'doc'}],
+                observed_at='2026-10-25T00:00:00Z',local_catalogue_url='https://example.sharepoint.com/sites/test/Lists/PPG/AllItems.aspx',
+                external_catalogue_url='https://example.sharepoint.com/sites/test/Lists/External/AllItems.aspx')
+
+    def test_exact_local_candidates_keep_publication_edition_and_action_distinct(self):
+        original='a'*64;text_hash='b'*64;uid='doc-1'
+        local_refs={'occurrenceCount':1,'identityLedger':[{'documentUID':uid,'state':'all-retained-texts-inspected'}],
+            'occurrences':[{'key':'reference:'+'c'*64,'documentUID':uid,'sourceVersion':'v1',
+                'originalSHA256':original,'textSHA256':text_hash,'start':2,'end':20,'page':1,'line':2,
+                'literal':'National Safety and Quality Health Service Standards', 'context':'exact title',
+                'method':'literal-title','candidatePublicationKeys':['pub:fictional'],
+                'resolution':'publication-only','editionKey':None,
+                'editionResolution':'not-established-by-literal-match','versionConflict':False}]}
+        local_rows=[{'ID':7,'DocumentUID':uid}]
+        local_url='https://example.sharepoint.com/sites/test/Lists/PPG/AllItems.aspx'
+        ext_url='https://example.sharepoint.com/sites/test/Lists/External/AllItems.aspx'
+        base=prepare_reference_records(local_refs,local_rows,observed_at='2026-10-25T00:00:00Z',
+            local_catalogue_url=local_url,external_catalogue_url=ext_url)['records']
+        exact=[]
+        for i,(target,edition,kind) in enumerate([
+            ({'type':'Publication','key':'pub:fictional','title':'Fictional standard'},None,'exact_full_catalogue_title'),
+            ({'type':'Publication','key':'pub:fictional','title':'Fictional standard'},
+             {'editionKey':'edition:fictional-1','basis':'exact edition phrase'},'exact_full_catalogue_title'),
+            ({'type':'Action','key':'nsqhs-2-2021-8.04','title':'Action 8.04'},None,'explicit_action_code')]):
+            exact.append({'sourceDocumentUID':uid,'sourceVersion':'retained-sha256:'+original,
+                'originalSHA256':original,'textSHA256':text_hash,'offsetStart':3+i*3,'offsetEnd':5+i*3,
+                'lineNumber':2,'exactMatch':['NSQHS','NSQHS second edition','Action 8.04'][i],
+                'context':'preserved exact context','matchKind':kind,'target':target,
+                'status':'verified exact candidate','editionTarget':edition,'applicabilityAccepted':False})
+        ledger={'occurrences':exact,'summary':{'resolvedExactPublicationTitleOccurrences':2,
+            'advisoryCodePublicationMatches':0,'actionCodeRegisterMatches':1},
+            'nativeWrites':0,'clinicalApplicabilityAccepted':False}
+        bundle=self.fixture();bundle['records'][0]['key']='pub:fictional';bundle['records'][0]['publicationKey']='pub:fictional'
+        bundle['records'][1]['publicationKey']='pub:fictional'
+        result=prepare_exact_candidate_records(ledger,local_refs,local_rows,
+            [*bundle['records'],*base],observed_at='2026-10-25T00:00:00Z',
+            local_catalogue_url=local_url,external_catalogue_url=ext_url)
+        self.assertEqual(result['summary']['existingReferenceMatches'],3)
+        self.assertEqual(result['summary']['candidateSpansWithoutExistingReference'],0)
+        self.assertEqual(result['summary']['publicationMatches'],1)
+        self.assertEqual(result['summary']['editionMatches'],1)
+        self.assertEqual(result['summary']['actionMatches'],1)
+        bundle['records'].extend([*base,*result['references'],*result['resolutions']])
+        validate(bundle)
+        rows=payloads(bundle)
+        resolution_rows=[r for r in rows if r['RecordKind']=='Resolution']
+        self.assertTrue(all(r['ReviewState']=='Proposed' and r['OfficialURL'] is None
+                            and r['ReferringDocumentUID']==uid for r in resolution_rows))
+        self.assertEqual({json.loads(r['RecordJSON'])['data']['level'] for r in resolution_rows},
+                         {'publication','edition','action'})
+
+        for index, field_value in ((0, 'Action'), (1, 'Action'), (2, 'Publication')):
+            tampered = copy.deepcopy(bundle)
+            resolution_key = result['resolutions'][index]['key']
+            next(r for r in tampered['records'] if r['key'] == resolution_key)['data']['targetType'] = field_value
+            with self.assertRaisesRegex(ValueError, 'resolution|target'):
+                validate(tampered)
 
 
 if __name__=='__main__':unittest.main()

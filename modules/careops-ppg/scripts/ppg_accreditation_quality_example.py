@@ -1,5 +1,3 @@
-# Copyright 2026 PPG Workbench contributors
-# SPDX-License-Identifier: Apache-2.0
 """Bounded fictional second example; reuses shared graph, access and recovery."""
 from copy import deepcopy
 from datetime import date

@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "status": "qualified-native-readback",
+  "purpose": "Keep publisher guidance and scoped local evidence expectations distinct; preserve expectation versions and effective-dated responsibility without inferring current ownership.",
+  "workbenchScope": "existing existing workbench site standards-register site; inherited permissions; no messages, approvals, external sharing, or premium dependencies",
+  "lists": [
+    {
+      "title": "PPG Accreditation Expectations",
+      "versioning": true,
+      "attachments": false,
+      "assignmentEmail": false,
+      "minorVersions": false,
+      "fields": [
+        {
+          "name": "ExpectationKey",
+          "type": "Text",
+          "required": true,
+          "unique": true,
+          "indexed": true
+        },
+        {
+          "name": "ExpectationVersionKey",
+          "type": "Text",
+          "required": true,
+          "unique": true,
+          "indexed": true
+        },
+        {
+          "name": "RequirementKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "name": "ScopeKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "name": "Provenance",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "local-expectation",
+            "official-guidance"
+          ]
+        },
+        {
+          "name": "RecordNature",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "operational",
+            "synthetic-fixture"
+          ]
+        },
+        {
+          "name": "ExpectedDemonstration",
+          "type": "Note",
+          "required": true
+        },
+        {
+          "name": "SourceKind",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "SharePointItem",
+            "PublisherCapture",
+            "SyntheticFixture"
+          ]
+        },
+        {
+          "name": "SourceItemKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "name": "SourceVersion",
+          "type": "Text",
+          "required": true
+        },
+        {
+          "name": "SourceSHA256",
+          "type": "Text"
+        },
+        {
+          "name": "SourceURL",
+          "type": "URL"
+        },
+        {
+          "name": "SourceLocator",
+          "type": "Note",
+          "required": true
+        },
+        {
+          "name": "PublisherObligation",
+          "type": "Boolean",
+          "required": true,
+          "default": false
+        },
+        {
+          "name": "ApprovalState",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "proposed",
+            "adopted",
+            "not-adopted",
+            "unknown",
+            "superseded",
+            "synthetic-fixture"
+          ]
+        },
+        {
+          "name": "EffectiveFrom",
+          "type": "DateTime",
+          "dateOnly": true
+        },
+        {
+          "name": "EffectiveTo",
+          "type": "DateTime",
+          "dateOnly": true
+        },
+        {
+          "name": "SupersedesVersionKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "AuthorIdentityRef",
+          "type": "Text"
+        },
+        {
+          "name": "ApproverIdentityRef",
+          "type": "Text"
+        },
+        {
+          "name": "ApprovalReference",
+          "type": "Text"
+        },
+        {
+          "name": "ApprovedAt",
+          "type": "DateTime"
+        },
+        {
+          "name": "Rationale",
+          "type": "Note",
+          "required": true
+        }
+      ],
+      "lookups": [
+        {
+          "field": "RequirementLink",
+          "targetList": "PPG Standard Requirements",
+          "showField": "RequirementKey",
+          "required": false,
+          "indexed": true,
+          "multiValue": false,
+          "deleteBehavior": "None"
+        }
+      ]
+    },
+    {
+      "title": "PPG Accreditation Responsibilities",
+      "versioning": true,
+      "attachments": false,
+      "assignmentEmail": false,
+      "minorVersions": false,
+      "fields": [
+        {
+          "name": "ResponsibilityKey",
+          "type": "Text",
+          "required": true,
+          "unique": true,
+          "indexed": true
+        },
+        {
+          "name": "ExpectationVersionKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "name": "RequirementKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "name": "ScopeKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "name": "ResponsibilityType",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "accountable-owner",
+            "evidence-custodian",
+            "delegate"
+          ]
+        },
+        {
+          "name": "AssignmentState",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "current-confirmed",
+            "historical",
+            "unknown",
+            "synthetic-fixture"
+          ]
+        },
+        {
+          "name": "IdentityRef",
+          "type": "Text"
+        },
+        {
+          "name": "IdentityKind",
+          "type": "Choice",
+          "choices": [
+            "person",
+            "role",
+            "group",
+            "synthetic"
+          ]
+        },
+        {
+          "name": "UnknownReason",
+          "type": "Note"
+        },
+        {
+          "name": "EffectiveFrom",
+          "type": "DateTime",
+          "dateOnly": true
+        },
+        {
+          "name": "EffectiveTo",
+          "type": "DateTime",
+          "dateOnly": true
+        },
+        {
+          "name": "SourceItemKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "SourceVersion",
+          "type": "Text"
+        },
+        {
+          "name": "SourceLocator",
+          "type": "Note"
+        },
+        {
+          "name": "AuthorIdentityRef",
+          "type": "Text"
+        }
+      ],
+      "lookups": [
+        {
+          "field": "ExpectationVersionLink",
+          "targetList": "PPG Accreditation Expectations",
+          "showField": "ExpectationVersionKey",
+          "required": false,
+          "indexed": true,
+          "multiValue": false,
+          "deleteBehavior": "None"
+        },
+        {
+          "field": "RequirementLink",
+          "targetList": "PPG Standard Requirements",
+          "showField": "RequirementKey",
+          "required": false,
+          "indexed": true,
+          "multiValue": false,
+          "deleteBehavior": "None"
+        }
+      ]
+    }
+  ],
+  "existingListChanges": [
+    {
+      "list": "PPG Accreditation Requests",
+      "field": "ExpectationVersionLink",
+      "targetList": "PPG Accreditation Expectations",
+      "showField": "ExpectationVersionKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false,
+      "deleteBehavior": "None",
+      "precondition": "exact target schema readback succeeds, list has zero items, and 20-index ceiling is not exceeded"
+    }
+  ],
+  "preservation": {
+    "existingKeysAndRecordsRewritten": false,
+    "existingHumanEditsOverwritten": false,
+    "permissionsChanged": false,
+    "emailOrAlertsEnabled": false,
+    "unknownApprovalAndOwnershipRemainExplicit": true,
+    "syntheticFixtureCannotRepresentOperationalApproval": true,
+    "localExpectationsCannotBecomePublisherObligations": true
+  },
+  "readbackReceipt": ".local/accreditation-native-expectations-v1/postchange/schema-readback.json"
+}

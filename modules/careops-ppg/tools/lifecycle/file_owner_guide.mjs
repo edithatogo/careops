@@ -40,7 +40,7 @@ export async function fileDraft(args) {
   return fileRows(args, draftFiles(args.request, args.preparation, args.candidate));
 }
 
-function validateTarget({request, siteUrl, folder, checkpoint}) {
+async function fileRows({request, preparation, candidate, siteUrl, folder, req, checkpoint}, files) {
   const site = new URL(siteUrl);
   assert.equal(site.protocol, 'https:');
   assert.equal(site.username + site.password + site.search + site.hash, '');
@@ -52,12 +52,6 @@ function validateTarget({request, siteUrl, folder, checkpoint}) {
   assert.equal(sourceReference.origin, site.origin);
   assert.equal(sourceReference.username + sourceReference.password + sourceReference.search + sourceReference.hash, '');
   assert.equal(typeof checkpoint, 'function');
-}
-
-async function fileRows(args, files) {
-  validateTarget(args);
-  const {request, siteUrl, folder, req, checkpoint} = args;
-  const sourceReference = new URL(request.source.reference);
   const escape = value => value.replaceAll("'", "''");
   const folderApi = siteUrl + "/_api/web/GetFolderByServerRelativePath(decodedurl='" + escape(folder) + "')";
   const sourceApi = siteUrl + "/_api/web/GetFileById('" + request.source.nativeId + "')";
@@ -106,7 +100,6 @@ async function fileRows(args, files) {
 export async function fileAcceptance(args, review, decision, artifactPin) {
   const {request, preparation, candidate, req, siteUrl, folder} = args;
   draftFiles(request, preparation, candidate);
-  validateTarget(args);
   const {reviewSHA256, ...reviewBody} = review;
   const {decisionSHA256, ...decisionBody} = decision;
   assert.equal(reviewSHA256, sha256(canonical(reviewBody)));

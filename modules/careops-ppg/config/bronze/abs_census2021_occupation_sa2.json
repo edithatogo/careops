@@ -1,0 +1,43 @@
+{
+  "dataset_id": "abs_census2021_occupation_sa2",
+  "flow_name": "bronze_abs_census2021_occupation_sa2_intake",
+  "schema_version": 1,
+  "agency": "ABS",
+  "dataflow": "C21_G60_SA2",
+  "version": "1.0.0",
+  "data_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G60_SA2,1.0.0/all?format=csv",
+  "structure_url": "https://data.api.abs.gov.au/rest/dataflow/ABS/C21_G60_SA2/1.0.0?references=all",
+  "dimension_names": [
+    "SEXP",
+    "AGEP",
+    "OCCP",
+    "REGION",
+    "REGION_TYPE",
+    "STATE",
+    "TIME_PERIOD"
+  ],
+  "csv_columns": [
+    "DATAFLOW",
+    "SEXP",
+    "AGEP",
+    "OCCP",
+    "REGION",
+    "REGION_TYPE",
+    "STATE",
+    "TIME_PERIOD",
+    "OBS_VALUE"
+  ],
+  "selection": "All dimensions and periods in this selected dataflow; partition transport without changing selection",
+  "licence": {
+    "title": "ABS Creative Commons Attribution 4.0, source exceptions retained",
+    "reference": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer#copyright-and-creative-commons",
+    "verification": "Publisher terms page checked separately; do not relabel source content Apache-2.0"
+  },
+  "attribution": "Australian Bureau of Statistics, Census 2021 occupation by age and sex, SA2+",
+  "source_key_policy": "All publisher dimensions and source period; source codes and observed lexemes unchanged. Full dataflow, without first/last observation or period limits. Revised captures retained; no inferred deletion/delta behavior.",
+  "transport_max_bytes": 268435456,
+  "decoded_max_bytes": 8589934592,
+  "minimum_free_bytes": 134217728,
+  "record_api_full_list_required": true,
+  "delta_policy": "Full selected query; updatedAfter support and deletion semantics are not qualified for these dataflows."
+}

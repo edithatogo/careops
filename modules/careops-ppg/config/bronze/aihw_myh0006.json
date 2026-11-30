@@ -1,0 +1,21 @@
+{
+  "dataset_id": "aihw_myh0006",
+  "flow_name": "bronze_aihw_myh0006_intake",
+  "title": "AIHW MyHospitals — Number of elective surgeries",
+  "endpoint": "https://myhospitalsapi.aihw.gov.au/api/v1/measures/MYH0006/data-items",
+  "measure_code": "MYH0006",
+  "schema_version": 1,
+  "coverage": "All data items returned for MYH0006; no geographic or period filtering",
+  "pagination": "none; publisher v1 documentation",
+  "polling": {
+    "status": "proposed",
+    "frequency": "Day",
+    "interval": 1,
+    "time_zone": "E. Australia Standard Time"
+  },
+  "sharepoint_list_title": "Bronze AIHW MYH0006",
+  "licence_status": "CC-BY 3.0, publisher API page; retain attribution and original publisher wording",
+  "attribution": "Australian Institute of Health and Welfare, MyHospitals API",
+  "acquisition_max_bytes": 134217728,
+  "admission_mode": "original_metadata_then_worker_full_validation"
+}

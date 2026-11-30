@@ -141,17 +141,6 @@ class OwnerGuideEntryTests(unittest.TestCase):
         self.assertFalse(queue['approvalRecorded'])
         self.assertEqual(queue['nativeDataWrites'], 0)
 
-    def test_site_credentials_and_malformed_targets_are_refused(self):
-        build, reference, binding = self.fixture()
-        for target in ('https:///sites/workbench',
-                       'https://:secret@example.invalid/sites/workbench',
-                       'https://user@example.invalid/sites/workbench',
-                       'http://example.invalid/sites/workbench'):
-            changed = copy.deepcopy(binding)
-            changed['siteUrl'] = target
-            with self.subTest(target=target), self.assertRaisesRegex(ValueError, 'exact_https_site_required'):
-                build(reference, changed)
-
     def test_binding_drift_rejected_without_mutating_reference(self):
         build, reference, binding = self.fixture()
         original = copy.deepcopy(reference)

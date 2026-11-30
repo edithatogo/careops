@@ -38,6 +38,23 @@ class ReadinessTests(unittest.TestCase):
         self.assertIn('invalid:DocumentSHA256', validate(self.event))
         self.assertIn('required:ConditionsNotes', validate(self.event))
 
+    def test_assessed_date_cannot_be_only_a_valid_prefix(self):
+        self.event.update(Finding='Ready for decision', AssessorName='Fictional assessor',
+                          FindingSummary='Fictional finding', EvidenceReference='fictional://evidence')
+        for value in ('2026-10-15garbage', '2026-10-15T99:99:99Z', '2026-10-15T12:00:00'):
+            self.event['AssessedOn'] = value
+            with self.subTest(value=value):
+                self.assertIn('invalid:AssessedOn', validate(self.event))
+                self.assertEqual(for_version(self.event, 'v1', 'a'*64)['finding'], 'Not assessed')
+
+    def test_iso_date_and_native_timezone_timestamp_are_accepted(self):
+        self.event.update(Finding='Ready for decision', AssessorName='Fictional assessor',
+                          FindingSummary='Fictional finding', EvidenceReference='fictional://evidence')
+        for value in ('2026-10-15', '2026-10-15T00:00:00Z', '2026-10-15T10:00:00+10:00'):
+            self.event['AssessedOn'] = value
+            with self.subTest(value=value):
+                self.assertEqual(validate(self.event), [])
+
 
 if __name__ == '__main__':
     unittest.main()

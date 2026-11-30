@@ -29,6 +29,15 @@ class ReleaseSourceTests(unittest.TestCase):
     def save(self):
         (self.source / 'release.json').write_text(json.dumps(self.manifest))
 
+    def test_entity_declaration_in_hydrated_xml_is_refused_before_output(self):
+        self.raw = b'<!DOCTYPE Root [<!ENTITY e "expanded">]><Root>&e;__PPG_BINDING_00001__</Root>'
+        (self.source / 'member.xml.in').write_bytes(self.raw)
+        self.manifest['files'][0]['sha256'] = hashlib.sha256(self.raw).hexdigest()
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'entities'):
+            materialise(self.source, self.settings, self.output)
+        self.assertFalse(self.output.exists())
+
     def test_exact_bytes_crlf_and_input_preservation(self):
         before = self.settings.read_bytes()
         result = materialise(self.source, self.settings, self.output)
@@ -107,7 +116,7 @@ class ReleaseSourceTests(unittest.TestCase):
     def test_git_clean_checkout_preserves_template_bytes(self):
         import subprocess
         repo = self.root / 'git-source'; repo.mkdir()
-        source = repo / 'solutions/ExamplePPGWorkbench/v0.1.0.0'; source.mkdir(parents=True)
+        source = repo / 'solutions/CHHHSPPGWorkbench/v0.1.0.0'; source.mkdir(parents=True)
         (repo / '.gitattributes').write_bytes((Path(__file__).resolve().parents[1] / '.gitattributes').read_bytes())
         (source / 'member.xml.in').write_bytes(self.raw)
         (source / 'release.json').write_text(json.dumps(self.manifest))
@@ -117,7 +126,7 @@ class ReleaseSourceTests(unittest.TestCase):
             '-c', 'user.email=fictional@example.invalid', 'commit', '-qm', 'fixture')
         clone = self.root / 'clean-clone'
         subprocess.run(['git', 'clone', '-q', str(repo), str(clone)], check=True, capture_output=True)
-        recovered = clone / 'solutions/ExamplePPGWorkbench/v0.1.0.0'
+        recovered = clone / 'solutions/CHHHSPPGWorkbench/v0.1.0.0'
         self.assertEqual((recovered / 'member.xml.in').read_bytes(), self.raw)
         materialise(recovered, self.settings, self.output)
         self.assertEqual((self.output / 'member.xml').read_bytes(), b'<Root>fictional</Root>\r\n')
@@ -150,27 +159,3 @@ class ReleaseSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'duplicate_json_key'):
             materialise(self.source,self.settings,self.output)
         self.assertFalse(self.output.exists())
-
-    def test_sealed_external_script_is_verified_but_not_hydrated(self):
-        raw=b'function main() { return "fictional"; }\n'
-        script=self.source/'script.ts'; script.write_bytes(raw)
-        self.manifest['externalDependencies']=[{'path':'script.ts','role':'office-script','sha256':hashlib.sha256(raw).hexdigest()}]
-        self.save()
-        self.assertEqual(verify(self.source),self.manifest)
-        result=materialise(self.source,self.settings,self.output)
-        self.assertEqual(set(result['files']),{'member.xml'})
-        self.assertFalse((self.output/'script.ts').exists())
-        self.assertEqual(script.read_bytes(),raw)
-        self.assertTrue(any(c['check']=='external_dependency_hash' and c['outcome']=='pass' for c in result['assurance']['checks']))
-
-    def test_external_sources_fail_before_output_on_missing_drift_or_collision(self):
-        raw=b'fictional script'
-        script=self.source/'script.ts'; script.write_bytes(raw)
-        entry={'path':'script.ts','role':'office-script','sha256':hashlib.sha256(raw).hexdigest()}
-        for records in [[dict(entry,sha256='0'*64)],[dict(entry,path='missing.ts')],[entry,entry],
-                        [dict(entry,path='member.xml.in')],[dict(entry,path='release.json')],
-                        [dict(entry,path='../outside.ts')],[entry,dict(entry,path='SCRIPT.ts')]]:
-            with self.subTest(records=records):
-                self.manifest['externalDependencies']=records; self.save()
-                with self.assertRaises(ValueError):materialise(self.source,self.settings,self.output)
-                self.assertFalse(self.output.exists())

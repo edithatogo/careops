@@ -1,0 +1,17 @@
+# AC-07 historical source version read — 26 October 2026
+
+## Result
+
+The historical NSQHS source file version `1.0` was read from the exact SharePoint file version collection using the retained M365 CLI browser client and pinned account/tenant. The native version metadata identified file `[private native identifier; see the .local receipt]`, version ID `512`, label `1.0`, and size `2,794,382` bytes. A single read-only `GET` to the exact SharePoint REST version `$value` endpoint returned HTTP 200. The streamed body had a PDF signature, measured `2,794,382` bytes and SHA-256 `f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97`.
+
+That size and hash match the pinned May 2021 source capture and the retained current-version 2.0 bytes. The two native version identities remain distinct; the identical hash proves their file contents are byte-identical. The bounded private receipt is `.local/nsqhs-ac07-snapshot-20261025-v1/renewal-20261026-v2/historical-source-version-rest-read.json`. No additional local binary was written during this verification.
+
+## Recovery boundary
+
+The earlier `m365 spo file get` request against the historical URL returned 404; the exact REST version endpoint supersedes that result for binary retrieval. The selected source version 1.0 has since been added to the isolated versioned artifact library as `NSQHS2-2021-capture-v1.0-f9432f4b52e8465d.pdf`, with a separate `UniqueId`. Its native copy version is 1.0, its size is 2,794,382 bytes, and a fresh binary read returned HTTP 200 with the exact pinned SHA-256. The existing version 2.0 source copy and the synthetic evidence copy remain present and unchanged.
+
+The write used the qualified M365 CLI connection. A 26 October owner-chain check confirmed the pinned user through the site owner group, and the target library inherited site permissions at that time. The separately tested `currentuser` REST endpoint returned HTTP 403 at that checkpoint for this client; that denial is scoped to that endpoint and did not prevent the exact CLI role/list/file reads or the qualified writes. No permissions changed.
+
+The existing capture-version 1.0 reference row was updated with a single conditional `If-Match: "1"` change (HTTP 204). Fresh readback shows ETag `"2"`, native list-item version 2.0, the v1.0 copy link and expected hash. The prior metadata version 1.0 remains in history, and the source-version 2.0 reference remains a distinct row. Page-size-one reads returned both keys and a terminal empty page; the reference key set contains no duplicates. Detailed private receipts are in `.local/nsqhs-native-recovery-20261025-v1/source-history-recovery-extension-20261026.json` and `.local/nsqhs-ac07-snapshot-20261025-v1/renewal-20261026-v2/`.
+
+This closes selected-source v1/v2 byte retrieval and isolated representation for AC-07/AC-09. It does not recreate the original SharePoint version chain inside the recovery library: both file copies have their own native version 1.0, while original source version labels and identities are preserved in the capture-reference list. The separate 533-node NSQHS requirement corpus was subsequently recovered and freshly reconciled; see [the later corpus readback](nsqhs-native-access-isolated-recovery-20261025.md). Complete native file-history recovery across the wider source library, wider recovery and substantive acceptance remain open. Other-user testing is roadmap work.

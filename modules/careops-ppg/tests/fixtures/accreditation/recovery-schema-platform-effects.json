@@ -1,0 +1,119 @@
+[
+  {
+    "ReceiverName": "Microsoft.SharePoint.Internal.SitePages.Sharing.PageSharingEventReceiver",
+    "ReceiverAssembly": "Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.Internal.SitePages.Sharing.PageSharingEventReceiver",
+    "EventType": 309,
+    "Synchronization": 1,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "Microsoft.SharePoint.Internal.SitePages.Sharing.PageSharingEventReceiver",
+    "ReceiverAssembly": "Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.Internal.SitePages.Sharing.PageSharingEventReceiver",
+    "EventType": 310,
+    "Synchronization": 1,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "Microsoft.SharePoint.Internal.SitePages.Sharing.PageSharingEventReceiver",
+    "ReceiverAssembly": "Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.Internal.SitePages.Sharing.PageSharingEventReceiver",
+    "EventType": 311,
+    "Synchronization": 1,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "Microsoft.SharePoint.Internal.SitePages.Sharing.PageSharingEventReceiver",
+    "ReceiverAssembly": "Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.Internal.SitePages.Sharing.PageSharingEventReceiver",
+    "EventType": 312,
+    "Synchronization": 1,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "",
+    "ReceiverAssembly": "Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.Applications.HierarchyTasksList.SPHierarchyTaskListEventReceiver",
+    "EventType": 10104,
+    "Synchronization": 2,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "",
+    "ReceiverAssembly": "Microsoft.SharePoint.Taxonomy, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.Taxonomy.ContentTypeSync.Internal.SPContentTypesUsageListEventReciever",
+    "EventType": 10105,
+    "Synchronization": 2,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "",
+    "ReceiverAssembly": "Microsoft.SharePoint.Taxonomy, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.Taxonomy.ContentTypeSync.Internal.SPContentTypesUsageListEventReciever",
+    "EventType": 10106,
+    "Synchronization": 2,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "Auto-Follow New Site Event receiver",
+    "ReceiverAssembly": "Microsoft.Office.Server.UserProfiles, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.Office.Server.UserProfiles.ContentFollowingWebEventReceiver",
+    "EventType": 10204,
+    "Synchronization": 2,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "Microsoft.SharePoint.Publishing.SitePageSharingAsyncSecurityEventReceiver",
+    "ReceiverAssembly": "Microsoft.SharePoint.Publishing, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.Publishing.SitePageSharingAsyncSecurityEventReceiver",
+    "EventType": 10309,
+    "Synchronization": 2,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "Microsoft.SharePoint.Publishing.SitePageSharingAsyncSecurityEventReceiver",
+    "ReceiverAssembly": "Microsoft.SharePoint.Publishing, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.Publishing.SitePageSharingAsyncSecurityEventReceiver",
+    "EventType": 10310,
+    "Synchronization": 2,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "Microsoft.SharePoint.Publishing.SitePageSharingAsyncSecurityEventReceiver",
+    "ReceiverAssembly": "Microsoft.SharePoint.Publishing, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.Publishing.SitePageSharingAsyncSecurityEventReceiver",
+    "EventType": 10311,
+    "Synchronization": 2,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "",
+    "ReceiverAssembly": "Microsoft.SharePoint.Core, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.AccessRequestsSecurityEventReceiver",
+    "EventType": 10312,
+    "Synchronization": 2,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  },
+  {
+    "ReceiverName": "Microsoft.SharePoint.Publishing.SitePageSharingAsyncSecurityEventReceiver",
+    "ReceiverAssembly": "Microsoft.SharePoint.Publishing, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c",
+    "ReceiverClass": "Microsoft.SharePoint.Publishing.SitePageSharingAsyncSecurityEventReceiver",
+    "EventType": 10312,
+    "Synchronization": 2,
+    "SequenceNumber": 10000,
+    "ReceiverUrl": null
+  }
+]

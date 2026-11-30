@@ -1,0 +1,59 @@
+{
+  "dataset_id": "geography_mmm2023",
+  "flow_name": "bronze_geography_mmm2023_intake",
+  "schema_version": 1,
+  "download_url": "https://data.gov.au/data/dataset/f20ea7f5-e9bf-490f-a52f-03e8e56c5f21/resource/e80c4893-0512-47f9-9325-69294d6b4d63/download/mmm.zip",
+  "metadata_url": "https://data.gov.au/data/api/3/action/package_show?id=modified-monash-model-mmm-2023",
+  "layers": [
+    {
+      "name": "MMM2023.dbf",
+      "fields": [
+        {
+          "name": "MMM_CODE23",
+          "type": "N",
+          "length": 10,
+          "decimals": 0
+        },
+        {
+          "name": "MMM_NAME23",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        },
+        {
+          "name": "Shape_Leng",
+          "type": "F",
+          "length": 19,
+          "decimals": 11
+        },
+        {
+          "name": "Shape_Area",
+          "type": "F",
+          "length": 19,
+          "decimals": 11
+        }
+      ],
+      "crs_wkt": "GEOGCS[\"GCS_GDA_1994\",DATUM[\"D_GDA_1994\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]"
+    }
+  ],
+  "key_fields": [
+    "MMM_CODE23"
+  ],
+  "licence": {
+    "title": "Creative Commons Attribution 2.5 Australia",
+    "url": "http://creativecommons.org/licenses/by/2.5/au/"
+  },
+  "attribution": "Modified Monash Model 2023; Australian Government Department of Health, Disability and Ageing",
+  "acquisition_max_bytes": 134217728,
+  "archive_max_decoded_bytes": 536870912,
+  "archive_max_members": 100,
+  "minimum_free_bytes": 536870912,
+  "shape_types": [
+    0,
+    5
+  ],
+  "source_value_policy": "All features, fixed-width DBF source values/raw records, source CRS and exact original archives. No reprojection, ring reorientation, repair, simplification, eligibility computation or HHS joins.",
+  "dbf_encoding": "utf-8",
+  "dbf_encoding_basis": "Publisher CPG UTF-8",
+  "key_policy": "publisher_feature_identity"
+}

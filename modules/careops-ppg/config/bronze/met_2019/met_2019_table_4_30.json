@@ -1,0 +1,15 @@
+{
+  "dataset_id": "met_2019_table_4_30",
+  "flow_name": "bronze_met_2019_table_4_30_intake",
+  "download_url": "https://hwd.health.gov.au/resources/data/summary-met4-2019-4.30.xlsx",
+  "sheets": [
+    "Sheet 1"
+  ],
+  "private_use_authorisation": true,
+  "licence": {
+    "title": "Commonwealth/third-party copyright; user-confirmed private use",
+    "reference": "https://hwd.health.gov.au/using-our-website/copyright.html",
+    "public_republication_authorised": false
+  },
+  "attribution": "Australian Government Health Workforce Data, MET 2019, Table 4.30: Advanced trainees by state/territory, 2018-19"
+}

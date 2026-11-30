@@ -1,0 +1,46 @@
+{
+  "dataset_id": "ihacpa_nwau_weights_emergency_udg",
+  "flow_name": "bronze_ihacpa_nwau_weights_emergency_udg_intake",
+  "schema_version": 1,
+  "download_url": "https://www.ihacpa.gov.au/sites/default/files/2026-03/National_Efficient_Price_Determination_2026-27_Price_Weight_Tables.XLSX",
+  "landing_url": "https://www.ihacpa.gov.au/resources/national-efficient-price-determination-2026-27",
+  "financial_year": "2026-27",
+  "classification": "UDG V1.3",
+  "data_sheet": "Emergency - UDG",
+  "workbook_sheets": [
+    "Admitted Acute",
+    "Admitted Subacute",
+    "Admitted Mental Health",
+    "Community Mental Health",
+    "Non-Admitted",
+    "Emergency - AECC",
+    "Emergency - UDG",
+    "Hospital Acquired Complications",
+    "Avoidable Hospital Readmissions"
+  ],
+  "data_start_row": 7,
+  "required_header_cells": {
+    "B2": "Appendix N \u2013 Price weights for emergency service patients \u2013 UDG V1.3",
+    "B4": "Table 17. Emergency service price weights - Urgency Disposition Groups Version 1.3 (UDG V1.3)",
+    "B6": "UDG V1.3",
+    "C6": "Description",
+    "D6": "Price weight"
+  },
+  "record_columns": {
+    "B": "CodeText",
+    "C": "DescriptionText",
+    "D": "WeightText"
+  },
+  "code_pattern": "[A-Z0-9.]+",
+  "qualified_footer_texts": [],
+  "acquisition_max_bytes": 32000000,
+  "licence": {
+    "title": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "IHACPA publication terms, subject to third-party exclusions and attribution; no redistribution rights inferred beyond those terms"
+  },
+  "licence_reference": "https://www.ihacpa.gov.au/sites/default/files/2026-03/national_efficient_price_determination_2026-27_2.pdf",
+  "attribution": "Independent Health and Aged Care Pricing Authority, National Efficient Price Determination 2026\u201327, Emergency - UDG",
+  "source_value_policy": "Exact decoded source lexemes, including numeric classification cells and footnote text. No code cleanup, float rounding, formula execution, blank-to-zero conversion or interpretation of Nil/N/A. Styles, raw cell XML and all workbook context remain available.",
+  "list_title": "Bronze IHACPA Emergency UDG Weights"
+}

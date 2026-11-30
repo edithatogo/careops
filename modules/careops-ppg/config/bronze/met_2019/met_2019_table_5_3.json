@@ -1,0 +1,15 @@
+{
+  "dataset_id": "met_2019_table_5_3",
+  "flow_name": "bronze_met_2019_table_5_3_intake",
+  "download_url": "https://hwd.health.gov.au/resources/data/summary-met4-2019-5.3.xlsx",
+  "sheets": [
+    "Sheet 1"
+  ],
+  "private_use_authorisation": true,
+  "licence": {
+    "title": "Commonwealth/third-party copyright; user-confirmed private use",
+    "reference": "https://hwd.health.gov.au/using-our-website/copyright.html",
+    "public_republication_authorised": false
+  },
+  "attribution": "Australian Government Health Workforce Data, MET 2019, Table 5.3: Primary visa holders where the occupation is medical practitioner by visa subclass"
+}

@@ -37,7 +37,7 @@ def blank(value):
 
 
 def measure(bundle):
-    if bundle.get('schemaVersion') != 1:
+    if type(bundle.get('schemaVersion')) is not int or bundle['schemaVersion'] != 1:
         raise ValueError('unsupported export schema')
     if set(bundle.get('sources', {})) != {'cases', 'readiness', 'assurance'}:
         raise ValueError('source cohort differs from measure contract')
@@ -52,6 +52,7 @@ def measure(bundle):
     for key in ('cases', 'readiness', 'assurance'):
         source = bundle['sources'][key]
         if (source.get('complete') is not True or source.get('repeatReadVerified') is not True or source.get('nextLink') or
+                type(source.get('itemCount')) is not int or source['itemCount'] < 0 or
                 source.get('itemCount') != len(source['items']) or not source.get('resourceRef')):
             raise ValueError('incomplete native export: ' + key)
         items = source['items']

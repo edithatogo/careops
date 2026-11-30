@@ -50,4 +50,18 @@ class AssuranceTests(unittest.TestCase):
         r=for_version(e,'fictional-case','fictional-document','fictional-v1','a'*64)
         self.assertTrue(r['validRecord']);self.assertEqual(r['recordedVerificationResult'],'Not verified')
 
+    def test_recorded_timestamp_requires_timezone(self):
+        self.event['OccurredOn'] = '2026-10-16T12:00:00'
+        self.assertIn('invalid:OccurredOn', validate(self.event))
+        result = for_version(self.event, 'fictional-case', 'fictional-document', 'fictional-v1', 'a'*64)
+        self.assertFalse(result['validRecord'])
+        self.assertEqual(result['recordState'], 'Unknown')
+        self.assertEqual(result['recordedDecisionOutcome'], 'Unknown')
+
+    def test_full_iso_dates_and_native_timestamps(self):
+        for value in ('2026-10-16', '2026-10-16T00:00:00Z', '2026-10-16T10:00:00+10:00'):
+            self.event['OccurredOn'] = value
+            with self.subTest(value=value):
+                self.assertEqual(validate(self.event), [])
+
 if __name__=='__main__':unittest.main()

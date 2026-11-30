@@ -1,0 +1,2070 @@
+{
+  "schemaVersion": 1,
+  "profile": "sharepoint-meetings",
+  "scope": [
+    "clinical-hub-core",
+    "careops-decisions"
+  ],
+  "storage": "SharePoint Lists",
+  "provisioning": "reuse-existing-first; no tenant calls",
+  "commonColumns": [
+    {
+      "name": "RecordKey",
+      "type": "Text",
+      "unique": true,
+      "indexed": true
+    },
+    {
+      "name": "SourceSystem",
+      "type": "Text"
+    },
+    {
+      "name": "SourceRecordId",
+      "type": "Text"
+    },
+    {
+      "name": "SourceRevision",
+      "type": "Text"
+    },
+    {
+      "name": "MeetingKey",
+      "type": "Text",
+      "indexed": true
+    },
+    {
+      "name": "OperationKey",
+      "type": "Text",
+      "indexed": true
+    }
+  ],
+  "relationshipPolicy": "Source-qualified RecordKey text references; validate existence and restrict deletion; no cascade or inferred ACL.",
+  "permissions": "SharePoint native permissions must be qualified; AccessRule list values are policy data only.",
+  "entities": [
+    {
+      "entity": "dft_GovernanceBody",
+      "suggestedTitle": "Governance Body",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_bodycode",
+          "type": "Text",
+          "required": true,
+          "maxLength": 50,
+          "indexed": true
+        },
+        {
+          "name": "dft_bodytype",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "board",
+            "council",
+            "committee",
+            "subcommittee",
+            "working_group",
+            "project_board",
+            "executive_forum",
+            "advisory_panel",
+            "task_force",
+            "other"
+          ]
+        },
+        {
+          "name": "dft_parentgovernancebodyid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_GovernanceBody"
+        },
+        {
+          "name": "dft_ownerpersonid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_OrgPerson"
+        },
+        {
+          "name": "dft_status",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "draft",
+            "active",
+            "suspended",
+            "retired"
+          ]
+        },
+        {
+          "name": "dft_description",
+          "type": "Note",
+          "required": false,
+          "maxLength": 2000
+        },
+        {
+          "name": "dft_defaultclassification",
+          "type": "Choice",
+          "required": false,
+          "choices": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted",
+            "legal"
+          ]
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_governancebody_code",
+          "columns": [
+            "dft_bodycode"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_TermsOfReference",
+      "suggestedTitle": "Terms Of Reference",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_governancebodyid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_GovernanceBody",
+          "indexed": true
+        },
+        {
+          "name": "dft_versionnumber",
+          "type": "Number",
+          "required": true,
+          "decimals": 0,
+          "indexed": true
+        },
+        {
+          "name": "dft_effectivefrom",
+          "type": "DateTime",
+          "required": true,
+          "format": "DateOnly"
+        },
+        {
+          "name": "dft_effectiveto",
+          "type": "DateTime",
+          "required": false,
+          "format": "DateOnly"
+        },
+        {
+          "name": "dft_reviewdueon",
+          "type": "DateTime",
+          "required": false,
+          "format": "DateOnly"
+        },
+        {
+          "name": "dft_status",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "draft",
+            "current",
+            "superseded",
+            "archived"
+          ]
+        },
+        {
+          "name": "dft_quorumnumber",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "dft_quorumdenominator",
+          "type": "Choice",
+          "required": false,
+          "choices": [
+            "total_members",
+            "voting_members",
+            "appointed_members",
+            "eligible_attendees"
+          ]
+        },
+        {
+          "name": "dft_approvalstatus",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "pending",
+            "approved",
+            "rejected",
+            "withdrawn"
+          ]
+        },
+        {
+          "name": "dft_approvedon",
+          "type": "DateTime",
+          "required": false
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_tor_version_key",
+          "columns": [
+            "dft_governancebodyid",
+            "dft_versionnumber"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_CommitteeMembership",
+      "suggestedTitle": "Committee Membership",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_governancebodyid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_GovernanceBody",
+          "indexed": true
+        },
+        {
+          "name": "dft_orgpersonid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_OrgPerson",
+          "indexed": true
+        },
+        {
+          "name": "dft_membershiprole",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "chair",
+            "deputy_chair",
+            "secretary",
+            "member",
+            "alternate",
+            "observer",
+            "guest",
+            "presenter"
+          ]
+        },
+        {
+          "name": "dft_startdate",
+          "type": "DateTime",
+          "required": true,
+          "format": "DateOnly",
+          "indexed": true
+        },
+        {
+          "name": "dft_enddate",
+          "type": "DateTime",
+          "required": false,
+          "format": "DateOnly"
+        },
+        {
+          "name": "dft_membershipstatus",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "pending",
+            "active",
+            "suspended",
+            "ended"
+          ]
+        },
+        {
+          "name": "dft_votingrights",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "name": "dft_isalternate",
+          "type": "Boolean",
+          "required": true
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_membership_unique",
+          "columns": [
+            "dft_governancebodyid",
+            "dft_orgpersonid",
+            "dft_startdate"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_OrgPerson",
+      "suggestedTitle": "Org Person",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_aadobjectid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 100,
+          "indexed": true
+        },
+        {
+          "name": "dft_workemail",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200,
+          "indexed": true
+        },
+        {
+          "name": "dft_userprincipalname",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_jobtitle",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_department",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_manageremail",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_lastsyncedon",
+          "type": "DateTime",
+          "required": false
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_orgperson_objectid",
+          "columns": [
+            "dft_aadobjectid"
+          ]
+        },
+        {
+          "name": "dft_orgperson_workmail",
+          "columns": [
+            "dft_workemail"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_OrgRelationship",
+      "suggestedTitle": "Org Relationship",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_sourcepersonid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_OrgPerson",
+          "indexed": true
+        },
+        {
+          "name": "dft_targetpersonid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_OrgPerson",
+          "indexed": true
+        },
+        {
+          "name": "dft_relationshiptype",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "manager",
+            "direct_report",
+            "delegate",
+            "substitute",
+            "dotted_line",
+            "other"
+          ],
+          "indexed": true
+        },
+        {
+          "name": "dft_effectivefrom",
+          "type": "DateTime",
+          "required": false,
+          "format": "DateOnly"
+        },
+        {
+          "name": "dft_effectiveto",
+          "type": "DateTime",
+          "required": false,
+          "format": "DateOnly"
+        },
+        {
+          "name": "dft_source",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "office365_users",
+            "graph",
+            "manual",
+            "hr_feed",
+            "other"
+          ]
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_orgrelationship_unique",
+          "columns": [
+            "dft_sourcepersonid",
+            "dft_targetpersonid",
+            "dft_relationshiptype"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_FeatureDefinition",
+      "suggestedTitle": "Feature Definition",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_featurekey",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "voting",
+            "aiMinutes",
+            "transcriptImport",
+            "plannerSync",
+            "teamsPosts",
+            "sharepointPapersMinutes",
+            "outlookInvites",
+            "orgHierarchy"
+          ]
+        },
+        {
+          "name": "dft_defaultstate",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        {
+          "name": "dft_description",
+          "type": "Note",
+          "required": false,
+          "maxLength": 4000
+        },
+        {
+          "name": "dft_sortorder",
+          "type": "Number",
+          "required": false,
+          "decimals": 0
+        }
+      ],
+      "businessKeys": []
+    },
+    {
+      "entity": "dft_MeetingSeries",
+      "suggestedTitle": "Meeting Series",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_seriescode",
+          "type": "Text",
+          "required": true,
+          "maxLength": 50,
+          "indexed": true
+        },
+        {
+          "name": "dft_governancebodyid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_GovernanceBody"
+        },
+        {
+          "name": "dft_seriesownerid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_OrgPerson"
+        },
+        {
+          "name": "dft_meetingcadence",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "one_off",
+            "weekly",
+            "fortnightly",
+            "monthly",
+            "quarterly",
+            "custom"
+          ]
+        },
+        {
+          "name": "dft_recurrencerule",
+          "type": "Note",
+          "required": false,
+          "maxLength": 500
+        },
+        {
+          "name": "dft_defaultlocation",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_defaultchannelid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 100
+        },
+        {
+          "name": "dft_defaultteamid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 100
+        },
+        {
+          "name": "dft_seriesstatus",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "draft",
+            "active",
+            "paused",
+            "retired"
+          ]
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_meetingseries_code",
+          "columns": [
+            "dft_seriescode"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_FeatureTemplate",
+      "suggestedTitle": "Feature Template",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_templatecode",
+          "type": "Text",
+          "required": false,
+          "maxLength": 100
+        },
+        {
+          "name": "dft_featuredefinitionid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_FeatureDefinition"
+        },
+        {
+          "name": "dft_governancebodyid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_GovernanceBody"
+        },
+        {
+          "name": "dft_meetingseriesid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_MeetingSeries"
+        },
+        {
+          "name": "dft_state",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        {
+          "name": "dft_notes",
+          "type": "Note",
+          "required": false,
+          "maxLength": 4000
+        }
+      ],
+      "businessKeys": []
+    },
+    {
+      "entity": "dft_Meeting",
+      "suggestedTitle": "Meeting",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingseriesid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_MeetingSeries"
+        },
+        {
+          "name": "dft_subject",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingnumber",
+          "type": "Number",
+          "required": false,
+          "decimals": 0
+        },
+        {
+          "name": "dft_startdatetime",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "name": "dft_enddatetime",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_scheduledstartutc",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "name": "dft_scheduledendutc",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_actualstartutc",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_actualendutc",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_meetingstatus",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "draft",
+            "planned",
+            "invited",
+            "in_progress",
+            "minutes_drafting",
+            "ready_for_review",
+            "approved",
+            "published",
+            "cancelled",
+            "deferred"
+          ]
+        },
+        {
+          "name": "dft_externalcalendarid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200,
+          "indexed": true
+        },
+        {
+          "name": "dft_outlookeventid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_externalteamsid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_teamsjoinurl",
+          "type": "Note",
+          "required": false,
+          "maxLength": 500
+        },
+        {
+          "name": "dft_location",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_chairpersonid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_OrgPerson"
+        },
+        {
+          "name": "dft_inviterequested",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "name": "dft_invitesyncstate",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "queued",
+            "succeeded",
+            "failed",
+            "retried",
+            "skipped"
+          ]
+        },
+        {
+          "name": "dft_invitesynchash",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_invitesyncedon",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_requiredattendees",
+          "type": "Note",
+          "required": false,
+          "maxLength": 4000
+        },
+        {
+          "name": "dft_optionalattendees",
+          "type": "Note",
+          "required": false,
+          "maxLength": 4000
+        },
+        {
+          "name": "dft_teamsmessageid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_teamspostkey",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_teamspostedon",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_classification",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted",
+            "legal"
+          ]
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_meeting_external_event",
+          "columns": [
+            "dft_externalcalendarid"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_MeetingFeatureOverride",
+      "suggestedTitle": "Meeting Feature Override",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_Meeting",
+          "indexed": true
+        },
+        {
+          "name": "dft_featuredefinitionid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_FeatureDefinition",
+          "indexed": true
+        },
+        {
+          "name": "dft_state",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        {
+          "name": "dft_reason",
+          "type": "Note",
+          "required": false,
+          "maxLength": 4000
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_meetingfeatureoverride_unique",
+          "columns": [
+            "dft_meetingid",
+            "dft_featuredefinitionid"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_Attendee",
+      "suggestedTitle": "Attendee",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_Meeting",
+          "indexed": true
+        },
+        {
+          "name": "dft_orgpersonid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_OrgPerson",
+          "indexed": true
+        },
+        {
+          "name": "dft_displayname",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_emailaddress",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_response",
+          "type": "Choice",
+          "required": false,
+          "choices": [
+            "accepted",
+            "tentative",
+            "declined",
+            "none"
+          ]
+        },
+        {
+          "name": "dft_attendancestatus",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "invited",
+            "accepted",
+            "tentative",
+            "declined",
+            "not_responded",
+            "attended",
+            "absent",
+            "apology",
+            "proxy_attended"
+          ]
+        },
+        {
+          "name": "dft_attendeerole",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "member",
+            "chair",
+            "secretary",
+            "presenter",
+            "guest",
+            "observer",
+            "proxy"
+          ]
+        },
+        {
+          "name": "dft_isproxy",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "name": "dft_votingeligible",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "name": "dft_invitedon",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_responseupdatedon",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_outlookattendeeid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_attendee_unique",
+          "columns": [
+            "dft_meetingid",
+            "dft_orgpersonid"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_AgendaItem",
+      "suggestedTitle": "Agenda Item",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_Meeting",
+          "indexed": true
+        },
+        {
+          "name": "dft_sequence",
+          "type": "Number",
+          "required": true,
+          "decimals": 0,
+          "indexed": true
+        },
+        {
+          "name": "dft_agendatitle",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_purpose",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "information",
+            "discussion",
+            "decision",
+            "action",
+            "ratification",
+            "noting",
+            "other"
+          ]
+        },
+        {
+          "name": "dft_presenterid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_OrgPerson"
+        },
+        {
+          "name": "dft_timeminutes",
+          "type": "Number",
+          "required": false,
+          "decimals": 0
+        },
+        {
+          "name": "dft_minutetext",
+          "type": "Note",
+          "required": false,
+          "maxLength": 4000
+        },
+        {
+          "name": "dft_decisionsought",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "name": "dft_status",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "planned",
+            "ready",
+            "held",
+            "deferred",
+            "withdrawn"
+          ]
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_agendaitem_sequence",
+          "columns": [
+            "dft_meetingid",
+            "dft_sequence"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_Paper",
+      "suggestedTitle": "Paper",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_Meeting"
+        },
+        {
+          "name": "dft_agendaitemid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_AgendaItem"
+        },
+        {
+          "name": "dft_documentid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200,
+          "indexed": true
+        },
+        {
+          "name": "dft_documentsource",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "sharepoint",
+            "teams",
+            "email",
+            "uploaded",
+            "dataverse_file",
+            "external_link"
+          ]
+        },
+        {
+          "name": "dft_classification",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted",
+            "legal"
+          ]
+        },
+        {
+          "name": "dft_paperstatus",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "draft",
+            "submitted",
+            "circulated",
+            "superseded",
+            "withdrawn",
+            "archived"
+          ]
+        },
+        {
+          "name": "dft_ownerid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_OrgPerson"
+        },
+        {
+          "name": "dft_sharepointurl",
+          "type": "Note",
+          "required": false,
+          "maxLength": 500
+        },
+        {
+          "name": "dft_sharepointsiteid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_sharepointdriveid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_sharepointitemid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_paper_source",
+          "columns": [
+            "dft_documentid"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_Minutes",
+      "suggestedTitle": "Minutes",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_Meeting",
+          "indexed": true
+        },
+        {
+          "name": "dft_versionnumber",
+          "type": "Number",
+          "required": true,
+          "decimals": 0,
+          "indexed": true
+        },
+        {
+          "name": "dft_status",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "draft",
+            "chair_review",
+            "approved",
+            "published",
+            "archived"
+          ]
+        },
+        {
+          "name": "dft_drafttext",
+          "type": "Note",
+          "required": false,
+          "maxLength": 32000
+        },
+        {
+          "name": "dft_approvedbyid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_OrgPerson"
+        },
+        {
+          "name": "dft_approvedon",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_publishedon",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_publishedurl",
+          "type": "Note",
+          "required": false,
+          "maxLength": 500
+        },
+        {
+          "name": "dft_sharepointsiteid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_sharepointdriveid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_sharepointitemid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_classification",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted",
+            "legal"
+          ]
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_minutes_meeting_version",
+          "columns": [
+            "dft_meetingid",
+            "dft_versionnumber"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_Transcript",
+      "suggestedTitle": "Transcript",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_Meeting",
+          "indexed": true
+        },
+        {
+          "name": "dft_source",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "manual",
+            "teams_upload",
+            "graph",
+            "imported_text"
+          ]
+        },
+        {
+          "name": "dft_transcriptstatus",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "not_expected",
+            "requested",
+            "available",
+            "processed",
+            "redacted",
+            "retained",
+            "deleted"
+          ]
+        },
+        {
+          "name": "dft_classification",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted",
+            "legal"
+          ]
+        },
+        {
+          "name": "dft_transcripttext",
+          "type": "Note",
+          "required": false,
+          "maxLength": 32000
+        },
+        {
+          "name": "dft_fileurl",
+          "type": "Note",
+          "required": false,
+          "maxLength": 500
+        },
+        {
+          "name": "dft_sharepointsiteid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_sharepointdriveid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_sharepointitemid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_sourcehash",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_processedon",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_retentionstatus",
+          "type": "Choice",
+          "required": false,
+          "choices": [
+            "active",
+            "retained",
+            "redacted",
+            "deleted"
+          ]
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_transcript_meeting",
+          "columns": [
+            "dft_meetingid"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_Decision",
+      "suggestedTitle": "Decision",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_Meeting",
+          "indexed": true
+        },
+        {
+          "name": "dft_agendaitemid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_AgendaItem"
+        },
+        {
+          "name": "dft_governancebodyid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_GovernanceBody"
+        },
+        {
+          "name": "dft_decisionnumber",
+          "type": "Text",
+          "required": false,
+          "maxLength": 50,
+          "indexed": true
+        },
+        {
+          "name": "dft_decisiontext",
+          "type": "Note",
+          "required": true,
+          "maxLength": 4000
+        },
+        {
+          "name": "dft_authority",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_status",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "proposed",
+            "resolved",
+            "deferred",
+            "rescinded",
+            "superseded"
+          ]
+        },
+        {
+          "name": "dft_effectiveon",
+          "type": "DateTime",
+          "required": false,
+          "format": "DateOnly"
+        },
+        {
+          "name": "dft_reviewdueon",
+          "type": "DateTime",
+          "required": false,
+          "format": "DateOnly"
+        },
+        {
+          "name": "dft_ownerid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_OrgPerson"
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_decision_meeting_sequence",
+          "columns": [
+            "dft_meetingid",
+            "dft_decisionnumber"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_ActionItem",
+      "suggestedTitle": "Action Item",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_Meeting",
+          "indexed": true
+        },
+        {
+          "name": "dft_decisionid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_Decision"
+        },
+        {
+          "name": "dft_governancebodyid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_GovernanceBody"
+        },
+        {
+          "name": "dft_agendaitemid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_AgendaItem"
+        },
+        {
+          "name": "dft_actionnumber",
+          "type": "Text",
+          "required": false,
+          "maxLength": 50,
+          "indexed": true
+        },
+        {
+          "name": "dft_actionsummary",
+          "type": "Note",
+          "required": true,
+          "maxLength": 4000
+        },
+        {
+          "name": "dft_ownerid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_OrgPerson"
+        },
+        {
+          "name": "dft_duedate",
+          "type": "DateTime",
+          "required": false,
+          "format": "DateOnly"
+        },
+        {
+          "name": "dft_status",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "open",
+            "in_progress",
+            "blocked",
+            "completed",
+            "overdue",
+            "closed",
+            "cancelled"
+          ]
+        },
+        {
+          "name": "dft_synctoplanner",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "name": "dft_requiresplannersync",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "name": "dft_lastsynchash",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_plannersyncstatus",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "queued",
+            "succeeded",
+            "failed",
+            "retried",
+            "skipped"
+          ]
+        },
+        {
+          "name": "dft_plannersyncedon",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "name": "dft_priority",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "low",
+            "normal",
+            "high",
+            "urgent"
+          ]
+        },
+        {
+          "name": "dft_plannertaskid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_completionevidence",
+          "type": "Note",
+          "required": false,
+          "maxLength": 4000
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_action_meeting_sequence",
+          "columns": [
+            "dft_meetingid",
+            "dft_actionnumber"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_Vote",
+      "suggestedTitle": "Vote",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_Meeting",
+          "indexed": true
+        },
+        {
+          "name": "dft_decisionid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_Decision"
+        },
+        {
+          "name": "dft_agendaitemid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_AgendaItem"
+        },
+        {
+          "name": "dft_votenumber",
+          "type": "Text",
+          "required": false,
+          "maxLength": 50,
+          "indexed": true
+        },
+        {
+          "name": "dft_votetype",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "yes_no",
+            "majority",
+            "weighted",
+            "anonymous",
+            "show_of_hands",
+            "poll"
+          ]
+        },
+        {
+          "name": "dft_motiontext",
+          "type": "Note",
+          "required": true,
+          "maxLength": 4000
+        },
+        {
+          "name": "dft_status",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "planned",
+            "open",
+            "closed",
+            "recorded"
+          ]
+        },
+        {
+          "name": "dft_result",
+          "type": "Text",
+          "required": false,
+          "maxLength": 100
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_vote_unique",
+          "columns": [
+            "dft_meetingid",
+            "dft_votenumber"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_VoteResponse",
+      "suggestedTitle": "Vote Response",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_voteid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_Vote",
+          "indexed": true
+        },
+        {
+          "name": "dft_orgpersonid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_OrgPerson",
+          "indexed": true
+        },
+        {
+          "name": "dft_response",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "True",
+            "False",
+            "abstain",
+            "conflicted",
+            "absent",
+            "proxy"
+          ]
+        },
+        {
+          "name": "dft_weight",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "dft_recordedon",
+          "type": "DateTime",
+          "required": false
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_voteresponse_unique",
+          "columns": [
+            "dft_voteid",
+            "dft_orgpersonid"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_ConflictOfInterest",
+      "suggestedTitle": "Conflict Of Interest",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_meetingid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_Meeting",
+          "indexed": true
+        },
+        {
+          "name": "dft_agendaitemid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_AgendaItem"
+        },
+        {
+          "name": "dft_orgpersonid",
+          "type": "Text",
+          "required": true,
+          "references": "dft_OrgPerson",
+          "indexed": true
+        },
+        {
+          "name": "dft_conflicttype",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "declared",
+            "actual",
+            "perceived"
+          ],
+          "indexed": true
+        },
+        {
+          "name": "dft_disclosuretext",
+          "type": "Note",
+          "required": true,
+          "maxLength": 4000
+        },
+        {
+          "name": "dft_handlingdecision",
+          "type": "Choice",
+          "required": false,
+          "choices": [
+            "noted",
+            "recused",
+            "approved_to_participate",
+            "escalated"
+          ]
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_conflict_unique",
+          "columns": [
+            "dft_meetingid",
+            "dft_orgpersonid",
+            "dft_conflicttype"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_AccessRule",
+      "suggestedTitle": "Access Rule",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_scope",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "body_wide",
+            "meeting_only",
+            "agenda_item_only",
+            "document_only",
+            "role_based",
+            "external_shared"
+          ],
+          "indexed": true
+        },
+        {
+          "name": "dft_ruletype",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "allow",
+            "deny",
+            "review",
+            "exception"
+          ],
+          "indexed": true
+        },
+        {
+          "name": "dft_classification",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted",
+            "legal"
+          ],
+          "indexed": true
+        },
+        {
+          "name": "dft_governancebodyid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_GovernanceBody"
+        },
+        {
+          "name": "dft_meetingid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_Meeting"
+        },
+        {
+          "name": "dft_paperid",
+          "type": "Text",
+          "required": false,
+          "references": "dft_Paper"
+        },
+        {
+          "name": "dft_rulesummary",
+          "type": "Note",
+          "required": true,
+          "maxLength": 4000
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_accessrule_unique",
+          "columns": [
+            "dft_scope",
+            "dft_classification",
+            "dft_ruletype"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "dft_IntegrationLog",
+      "suggestedTitle": "Integration Log",
+      "columns": [
+        {
+          "name": "dft_name",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_sourcesystem",
+          "type": "Text",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "name": "dft_targetsystem",
+          "type": "Text",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "name": "dft_recordtype",
+          "type": "Text",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "name": "dft_operation",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_requestsummary",
+          "type": "Note",
+          "required": false,
+          "maxLength": 4000
+        },
+        {
+          "name": "dft_status",
+          "type": "Choice",
+          "required": true,
+          "choices": [
+            "queued",
+            "succeeded",
+            "failed",
+            "retried",
+            "skipped"
+          ]
+        },
+        {
+          "name": "dft_message",
+          "type": "Note",
+          "required": false,
+          "maxLength": 4000
+        },
+        {
+          "name": "dft_relatedrecordid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_actor",
+          "type": "Text",
+          "required": false,
+          "maxLength": 200
+        },
+        {
+          "name": "dft_correlationid",
+          "type": "Text",
+          "required": false,
+          "maxLength": 100,
+          "indexed": true
+        },
+        {
+          "name": "dft_retrycount",
+          "type": "Number",
+          "required": false,
+          "decimals": 0
+        },
+        {
+          "name": "dft_errormessage",
+          "type": "Note",
+          "required": false,
+          "maxLength": 4000
+        },
+        {
+          "name": "dft_loggedon",
+          "type": "DateTime",
+          "required": true
+        }
+      ],
+      "businessKeys": [
+        {
+          "name": "dft_integrationlog_correlation",
+          "columns": [
+            "dft_correlationid"
+          ]
+        }
+      ]
+    }
+  ],
+  "generationLogColumns": [
+    {
+      "name": "OperationKey",
+      "type": "Text",
+      "unique": true,
+      "indexed": true
+    },
+    {
+      "name": "MeetingKey",
+      "type": "Text",
+      "indexed": true
+    },
+    {
+      "name": "SourceManifest",
+      "type": "Note"
+    },
+    {
+      "name": "TemplateIdentity",
+      "type": "Note"
+    }
+  ],
+  "mappingProvenance": {
+    "source": "powerplatform/src/schema/dataverse-tables.yaml",
+    "sha256": "689c318bd903043581e0085067ab04df565226b4368eb5fc07ceedfcda816b72",
+    "purpose": "Retained schema mapping baseline; not a native migration or deployment receipt."
+  }
+}

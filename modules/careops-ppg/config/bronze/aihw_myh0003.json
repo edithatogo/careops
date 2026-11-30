@@ -1,0 +1,19 @@
+{
+  "dataset_id": "aihw_myh0003",
+  "flow_name": "bronze_aihw_myh0003_intake",
+  "title": "AIHW MyHospitals — Percentage of people who received surgery for malignant cancer within 30 days",
+  "endpoint": "https://myhospitalsapi.aihw.gov.au/api/v1/measures/MYH0003/data-items",
+  "measure_code": "MYH0003",
+  "schema_version": 1,
+  "coverage": "All data items returned for MYH0003; no geographic or period filtering",
+  "pagination": "none; publisher v1 documentation",
+  "polling": {
+    "status": "proposed",
+    "frequency": "Day",
+    "interval": 1,
+    "time_zone": "E. Australia Standard Time"
+  },
+  "sharepoint_list_title": "Bronze AIHW MYH0003",
+  "licence_status": "CC-BY 3.0, publisher API page; retain attribution and original publisher wording",
+  "attribution": "Australian Institute of Health and Welfare, MyHospitals API"
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "default": true,
+  "profile": "sharepoint-meetings",
+  "interface": "Existing SharePoint Lists/library views and existing Teams entry points; Dataverse model-driven app is optional legacy enterprise source.",
+  "recordSchema": "schema.json",
+  "connectionReferences": [
+    {
+      "connectorId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "required": true
+    }
+  ],
+  "optionalConnectors": [
+    "Planner",
+    "Microsoft Teams",
+    "Office 365 Outlook",
+    "Office 365 Users"
+  ],
+  "aiBuilderEnabled": false,
+  "deliveryEnabled": false,
+  "flows": [
+    {
+      "name": "planner-sync",
+      "file": "planner-sync.json",
+      "connectors": [
+        "Planner",
+        "SharePoint"
+      ]
+    },
+    {
+      "name": "outlook-invite-sync",
+      "file": "outlook-invite-sync.json",
+      "connectors": [
+        "Office 365 Outlook",
+        "SharePoint"
+      ]
+    },
+    {
+      "name": "teams-summary-post",
+      "file": "teams-summary-post.json",
+      "connectors": [
+        "Microsoft Teams",
+        "SharePoint"
+      ]
+    },
+    {
+      "name": "org-hierarchy-sync",
+      "file": "org-hierarchy-sync.json",
+      "connectors": [
+        "Office 365 Users",
+        "SharePoint"
+      ]
+    },
+    {
+      "name": "reminders",
+      "file": "reminders.json",
+      "connectors": [
+        "SharePoint"
+      ]
+    },
+    {
+      "name": "sharepoint-file-registration",
+      "file": "sharepoint-file-registration.json",
+      "connectors": [
+        "SharePoint"
+      ]
+    },
+    {
+      "name": "reviewed-minutes-document",
+      "file": "reviewed-minutes-document.json",
+      "connectors": [
+        "SharePoint"
+      ]
+    }
+  ],
+  "docGen": {
+    "connector": "SharePoint",
+    "operationId": "SubmitDocGenForm",
+    "creatorPrerequisites": "Verify current assigned creator entitlement, library Edit permission and feature availability. Standard connector class does not prove feature entitlement.",
+    "libraryColumnPolicy": "Reuse existing columns by exact internal name/type; map fields to generated library metadata; do not infer Word-body refresh from column updates.",
+    "outputPolicy": "New draft per revision; preserve human edits/issued history; operation reservation and output reconciliation before retry."
+  },
+  "nativeQualification": false
+}

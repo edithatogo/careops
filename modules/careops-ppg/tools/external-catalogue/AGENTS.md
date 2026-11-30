@@ -25,3 +25,11 @@ Run affected unittest modules and Node tests. Existing fixture-only tests need n
 tenant credentials; CI must not call `connect`, run a native flow or send mail.
 No schedules, new recipients, permission changes or clinical applicability follow
 from successful catalogue ingestion.
+
+Current source safety hold: the command-line adapter refuses native mutation
+modes until notification effects and conditional-write/preimage behavior are
+qualified for the exact target. The saved-session transport also refuses every
+method other than GET, including calls made through exported helpers. Helpers
+can still be supplied an independently created client: fixture use does not
+qualify such a client or authorize native writes. `plan` and `export` are read-only;
+source tests do not establish native or operational acceptance.

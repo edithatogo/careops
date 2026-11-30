@@ -1,0 +1,70 @@
+{
+  "dataset_id": "ihacpa_nwau_weights_admitted_acute",
+  "flow_name": "bronze_ihacpa_nwau_weights_admitted_acute_intake",
+  "schema_version": 1,
+  "download_url": "https://www.ihacpa.gov.au/sites/default/files/2026-03/National_Efficient_Price_Determination_2026-27_Price_Weight_Tables.XLSX",
+  "landing_url": "https://www.ihacpa.gov.au/resources/national-efficient-price-determination-2026-27",
+  "financial_year": "2026-27",
+  "classification": "AR-DRG V12.0",
+  "data_sheet": "Admitted Acute",
+  "workbook_sheets": [
+    "Admitted Acute",
+    "Admitted Subacute",
+    "Admitted Mental Health",
+    "Community Mental Health",
+    "Non-Admitted",
+    "Emergency - AECC",
+    "Emergency - UDG",
+    "Hospital Acquired Complications",
+    "Avoidable Hospital Readmissions"
+  ],
+  "data_start_row": 8,
+  "required_header_cells": {
+    "B2": "Appendix H \u2013 Price weights for admitted acute patients \u2013 AR-DRG V12.0",
+    "B4": "Table 11. Admitted acute price weights \u2013 Australian Refined Diagnosis Related Groups Version 12.0 (AR-DRG V12.0) ",
+    "B6": "AR-DRG V12.0",
+    "C6": "Description",
+    "D6": "Same-day payment list",
+    "E6": "Bundled ICU",
+    "F6": "ALOS (days, excluding designated SD and unbundled ICU)",
+    "G6": "Inlier bounds",
+    "I6": "Paediatric adjustment",
+    "J6": "Price weights",
+    "G7": "Lower bound",
+    "H7": "Upper bound",
+    "J7": "Same day",
+    "K7": "Short-stay outlier base",
+    "L7": "Short-stay outlier per diem",
+    "M7": "Inlier",
+    "N7": "Long-stay outlier per diem"
+  },
+  "record_columns": {
+    "B": "CodeText",
+    "C": "DescriptionText",
+    "D": "SameDayPaymentText",
+    "E": "BundledICUText",
+    "F": "ALOSText",
+    "G": "LowerBoundText",
+    "H": "UpperBoundText",
+    "I": "PaediatricAdjustmentText",
+    "J": "SameDayWeightText",
+    "K": "ShortStayBaseText",
+    "L": "ShortStayPerDiemText",
+    "M": "InlierWeightText",
+    "N": "LongStayPerDiemText"
+  },
+  "code_pattern": "[A-Z0-9.]+",
+  "qualified_footer_texts": [
+    "6 A16Z Posthumous organ procurement is not priced as the costs of posthumous organ procurement are currently reallocated to transplant AR-DRGs."
+  ],
+  "acquisition_max_bytes": 32000000,
+  "licence": {
+    "title": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "IHACPA publication terms, subject to third-party exclusions and attribution; no redistribution rights inferred beyond those terms"
+  },
+  "licence_reference": "https://www.ihacpa.gov.au/sites/default/files/2026-03/national_efficient_price_determination_2026-27_2.pdf",
+  "attribution": "Independent Health and Aged Care Pricing Authority, National Efficient Price Determination 2026\u201327, Admitted Acute",
+  "source_value_policy": "Exact decoded source lexemes, including numeric classification cells and footnote text. No code cleanup, float rounding, formula execution, blank-to-zero conversion or interpretation of Nil/N/A. Styles, raw cell XML and all workbook context remain available.",
+  "list_title": "Bronze IHACPA Admitted Acute Weights"
+}

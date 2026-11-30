@@ -12,12 +12,22 @@ concurrency:
   cancel-in-progress: true
 jobs:
   security:
-    uses: edithatogo/careops/.github/workflows/reusable-source-security.yml@5cf006bce6c37c0c15db5d35055e302701a500ad
+    uses: edithatogo/careops/.github/workflows/reusable-source-security.yml@39a82806ccee242e78e77c2942039a2639d7f24f
     with:
-      policy-revision: 5cf006bce6c37c0c15db5d35055e302701a500ad
+      policy-revision: 39a82806ccee242e78e77c2942039a2639d7f24f
   fuzz:
     name: Configuration fuzzing and dependency audit
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ github.repository == 'edithatogo/careops' &&
+          (
+            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+              github.ref_protected && 'careops-private-main') ||
+            (github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
+              format('careops-private-pr-{0}', github.event.number))
+          ) || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -64,7 +74,17 @@ jobs:
     - security
     - fuzz
     - source-security
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ github.repository == 'edithatogo/careops' &&
+          (
+            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+              github.ref_protected && 'careops-private-main') ||
+            (github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
+              format('careops-private-pr-{0}', github.event.number))
+          ) || 'ubuntu-latest' }}
     timeout-minutes: 2
     steps:
     - name: Require all security jobs to succeed
@@ -73,7 +93,17 @@ jobs:
       run: test "$RESULTS" = 'success,success,success'
   source-security:
     name: Source security (Python 3.15 and OpenGrep)
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ github.repository == 'edithatogo/careops' &&
+          (
+            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+              github.ref_protected && 'careops-private-main') ||
+            (github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
+              format('careops-private-pr-{0}', github.event.number))
+          ) || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -120,7 +150,17 @@ jobs:
         fi
   dependency-review:
     name: Dependency vulnerability review (OSV)
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ github.repository == 'edithatogo/careops' &&
+          (
+            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+              github.ref_protected && 'careops-private-main') ||
+            (github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
+              format('careops-private-pr-{0}', github.event.number))
+          ) || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

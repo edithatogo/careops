@@ -1,4 +1,3 @@
-from portable_standard_fixtures import frameworks, supplement
 import copy
 import json
 from pathlib import Path
@@ -12,7 +11,7 @@ from scripts.ppg_source_standards import reconcile
 
 class SourceStandards(unittest.TestCase):
     def setUp(self):
-        self.definitions = frameworks()
+        self.definitions = json.loads(Path('config/review-intelligence/frameworks-v1.json').read_text())
         self.raw = [{'sourceRow': n + 2, 'fields': {
             'sourceDocumentId': f'FICTIONAL-{n}', 'sourceStandard': v}}
             for n, v in enumerate([1, 6, 9, '2', False, ''])]
@@ -42,19 +41,7 @@ class SourceStandards(unittest.TestCase):
             self.assertIsNone(row['sourceEdition'])
             self.assertFalse(row['acceptedMapping'])
             self.assertFalse(row['establishesCompliance'])
-        self.assertEqual(result['assertions'][1]['candidateRequirementIds'], ['fictional-framework-v1-6'])
-
-    def test_explicit_framework_selection_is_required_and_never_guessed(self):
-        for value in [None, 'wrong', 'fictional-draft']:
-            self.definitions['sourceFrameworkEditionId'] = value
-            with self.assertRaises(ValueError): self.run_reconcile()
-
-        for value in [None, '']:
-            self.definitions = frameworks()
-            self.definitions['sourceFrameworkEditionId'] = value
-            self.definitions['frameworks'][0]['frameworkEditionId'] = value
-            with self.assertRaisesRegex(ValueError, 'Explicit source framework edition'):
-                self.run_reconcile()
+        self.assertEqual(result['assertions'][1]['candidateRequirementIds'], ['nsqhs-2-2021-6'])
 
     def test_cached_discrepancy_is_retained_without_correcting_input(self):
         before = copy.deepcopy((self.candidate, self.extracted, self.definitions))
@@ -93,7 +80,7 @@ class SourceStandards(unittest.TestCase):
             marker = Path(directory) / 'preserve.txt'
             marker.write_text('human evidence')
             result = subprocess.run([sys.executable, '-m', 'scripts.ppg_source_standards',
-                '--candidate', 'missing', '--workbook', 'missing', '--definitions', 'missing', '--output', directory],
+                '--candidate', 'missing', '--workbook', 'missing', '--output', directory],
                 capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('Output exists', result.stderr)

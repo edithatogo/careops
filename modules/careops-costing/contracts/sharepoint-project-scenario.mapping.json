@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contract_version": "1.0.0",
+  "status": "source-design-only-fictional-core-parity-verified-legacy-position-budget-parity-open",
+  "source_review": {
+    "solution_export": "modules/careops-costing/powerplatform/solution_bootstrap/src",
+    "entities": ["nsw_Project", "nsw_CostCentre", "nsw_BudgetSubmission", "nsw_PositionBudgetLine"],
+    "forms_per_entity": {"main": 1, "quick_create": 1, "card": 1},
+    "observed_form_gap": "The exported main, quick-create and card forms expose the primary name only; use SharePoint List forms and views for fields and do not add a separate app interface before a calculated-result interaction gap is demonstrated.",
+    "relationships": [
+      {"from": "nsw_PositionBudgetLine.nsw_Project", "to": "nsw_Project.nsw_ProjectId", "required": false},
+      {"from": "nsw_PositionBudgetLine.nsw_CostCentre", "to": "nsw_CostCentre.nsw_CostCentreId", "required": true},
+      {"from": "nsw_PositionBudgetLine.nsw_BudgetSubmission", "to": "nsw_BudgetSubmission.nsw_BudgetSubmissionId", "required": true}
+    ],
+    "formula_limit": "The public export contains calculated-field labels and precision but no auditable formula definitions for Total Cost, Rated Hourly Rate, Total Budget or Total FTE. The existing activity-cost package is a separate explicit contract and does not establish parity with those position-budget rules."
+  },
+  "identity_and_security": {
+    "source_owner_fields": ["OwnerId", "OwningBusinessUnit", "OwningTeam", "CreatedBy", "CreatedOn", "ModifiedBy", "ModifiedOn"],
+    "common_provenance_columns": [
+      {"name": "SourceOwnerRef", "type": "singleLineText", "readOnly": true},
+      {"name": "SourceOwnerType", "type": "choice", "choices": ["user", "team"], "readOnly": true},
+      {"name": "SourceBusinessUnitRef", "type": "singleLineText", "readOnly": true},
+      {"name": "SourceCreatedByRef", "type": "singleLineText", "readOnly": true},
+      {"name": "SourceCreatedAt", "type": "dateTime", "readOnly": true},
+      {"name": "SourceModifiedByRef", "type": "singleLineText", "readOnly": true},
+      {"name": "SourceModifiedAt", "type": "dateTime", "readOnly": true}
+    ],
+    "applies_to": ["CareOps Costing Projects", "CareOps Costing Cost Centres", "CareOps Costing Scenarios", "CareOps Costing Position Budget Lines"],
+    "preservation": "retain source owner and audit identities as protected provenance columns during migration; SharePoint Author/Editor history is additional evidence, not a replacement for source identities",
+    "permissions": "reconcile existing row/team/business-unit access into exact SharePoint group or item permissions before migration; do not infer permission parity from matching fields",
+    "key_check": "verify source-key uniqueness and lookup integrity against the retained solution data before creating unique List columns"
+  },
+  "interface": {
+    "entry": "SharePoint List built-in forms",
+    "views": ["Projects by active state", "Cost centres by project number", "Budget scenarios by financial year and status", "Position budget lines by scenario, project and cost centre"],
+    "additional_app": "defer until a demonstrated cross-list calculation/review gap requires it",
+    "access": "map existing approved roles to SharePoint groups and item/list permissions only after exact native rights and scope are read back"
+  },
+  "lists": [
+    {
+      "name": "CareOps Costing Projects",
+      "source_entity": "nsw_Project",
+      "identity": {"business_key": "ProjectCode", "source_id": "LegacyProjectId", "unique": true},
+      "columns": [
+        {"source": "nsw_ProjectCode", "name": "ProjectCode", "type": "singleLineText", "required": true, "unique": true, "maxLength": 20},
+        {"source": "nsw_ProjectName", "name": "ProjectName", "type": "singleLineText", "required": false, "maxLength": 100},
+        {"source": "nsw_Description", "name": "Description", "type": "multipleLinesText", "required": false, "maxLength": 500},
+        {"source": "nsw_Active", "name": "Active", "type": "boolean", "required": true},
+        {"source": "nsw_ProjectId", "name": "LegacyProjectId", "type": "singleLineText", "required": false, "readOnly": true}
+      ],
+      "history": "Enable list version history; preserve source IDs and every imported source revision."
+    },
+    {
+      "name": "CareOps Costing Cost Centres",
+      "source_entity": "nsw_CostCentre",
+      "identity": {"business_key": "CostCentreNumber", "source_id": "LegacyCostCentreId", "unique": true},
+      "columns": [
+        {"source": "nsw_CostCentreNumber", "name": "CostCentreNumber", "type": "singleLineText", "required": true, "unique": true, "maxLength": 20},
+        {"source": "nsw_CostCentreName", "name": "CostCentreName", "type": "singleLineText", "required": false, "maxLength": 100},
+        {"source": "nsw_Description", "name": "Description", "type": "multipleLinesText", "required": false, "maxLength": 500},
+        {"source": "nsw_Division", "name": "Division", "type": "singleLineText", "required": false, "maxLength": 100},
+        {"source": "nsw_Facility", "name": "Facility", "type": "singleLineText", "required": false, "maxLength": 100},
+        {"source": "nsw_FENumber", "name": "FENumber", "type": "singleLineText", "required": false, "maxLength": 20},
+        {"source": "nsw_ProjectNumber", "name": "ProjectNumber", "type": "singleLineText", "required": false, "maxLength": 20},
+        {"source": "nsw_Sector", "name": "Sector", "type": "singleLineText", "required": false, "maxLength": 100},
+        {"source": "nsw_SubDivision", "name": "SubDivision", "type": "singleLineText", "required": false, "maxLength": 100},
+        {"source": "nsw_Active", "name": "Active", "type": "boolean", "required": true},
+        {"source": "nsw_CostCentreId", "name": "LegacyCostCentreId", "type": "singleLineText", "required": false, "readOnly": true}
+      ],
+      "history": "Enable list version history; preserve source IDs and every imported source revision."
+    },
+    {
+      "name": "CareOps Costing Scenarios",
+      "source_entity": "nsw_BudgetSubmission",
+      "identity": {"business_key": "ScenarioId", "source_id": "LegacyBudgetSubmissionId", "unique": true},
+      "columns": [
+        {"source": "nsw_BudgetSubmissionId", "name": "LegacyBudgetSubmissionId", "type": "singleLineText", "required": false, "readOnly": true},
+        {"source": "nsw_BudgetSubmissionName", "name": "ScenarioName", "type": "singleLineText", "required": false, "maxLength": 100},
+        {"source": "nsw_Entity", "name": "Entity", "type": "singleLineText", "required": true, "maxLength": 50},
+        {"source": "nsw_FinancialYear", "name": "FinancialYear", "type": "singleLineText", "required": true, "maxLength": 9},
+        {"source": "nsw_PreparedBy", "name": "PreparedBy", "type": "singleLineText", "required": false, "maxLength": 100},
+        {"source": "nsw_PreparedDate", "name": "PreparedDate", "type": "dateTime", "required": false},
+        {"source": "nsw_Status", "name": "Status", "type": "choice", "required": true, "choices": ["Draft", "Submitted", "Approved", "Archived"]},
+        {"source": "nsw_SubmittedBy", "name": "SubmittedBy", "type": "singleLineText", "required": false, "maxLength": 100},
+        {"source": "nsw_SubmittedDate", "name": "SubmittedDate", "type": "dateTime", "required": false},
+        {"source": "nsw_Comments", "name": "Comments", "type": "multipleLinesText", "required": false, "maxLength": 2000},
+        {"source": "nsw_TotalBudget", "name": "TotalBudget", "type": "number", "required": false, "decimalPlaces": 2, "minimum": 0, "maximum": 1000000000, "derived": true},
+        {"source": "nsw_TotalFTE", "name": "TotalFTE", "type": "number", "required": false, "decimalPlaces": 4, "minimum": 0, "maximum": 1000000, "derived": true},
+        {"source": "ScenarioId", "name": "ScenarioId", "type": "singleLineText", "required": true, "unique": true},
+        {"source": "core", "name": "Period", "type": "singleLineText", "required": true, "pattern": "YYYY-MM"},
+        {"source": "core", "name": "EvaluatedAt", "type": "dateOnly", "required": true},
+        {"source": "core", "name": "CurrencyCode", "type": "singleLineText", "required": true, "pattern": "ISO-4217 alpha-3"},
+        {"source": "core", "name": "RateSensitivityBps", "type": "integer", "required": true, "minimum": 0},
+        {"source": "SharePoint", "name": "Project", "type": "lookup", "required": true, "target": "CareOps Costing Projects"},
+        {"source": "SharePoint", "name": "CalculationContractVersion", "type": "integer", "required": true, "default": 1},
+        {"source": "SharePoint", "name": "InputRevision", "type": "integer", "required": true, "monotonic": true}
+      ],
+      "history": "Enable list version history; imported source values and human edits remain separate versions."
+    },
+    {
+      "name": "CareOps Costing Scenario Activities",
+      "source_entity": "new activity-cost contract; no direct mapping to Position Budget Line calculation rules",
+      "identity": {"business_key": "ActivityKey", "unique": true, "format": "ScenarioId:ActivityId"},
+      "columns": [
+        {"source": "core", "name": "ActivityKey", "type": "singleLineText", "required": true, "unique": true},
+        {"source": "core", "name": "ActivityId", "type": "singleLineText", "required": true},
+        {"source": "SharePoint", "name": "Scenario", "type": "lookup", "required": true, "target": "CareOps Costing Scenarios"},
+        {"source": "core", "name": "Quantity", "type": "number", "required": true, "decimalPlaces": 4, "minimum": 0},
+        {"source": "core", "name": "QuantityUnit", "type": "singleLineText", "required": true},
+        {"source": "core", "name": "RateUnit", "type": "singleLineText", "required": true},
+        {"source": "core", "name": "UnitRateMinorUnits", "type": "integer", "required": true, "minimum": 0},
+        {"source": "SharePoint", "name": "SourceRevision", "type": "integer", "required": true, "monotonic": true}
+      ],
+      "history": "Enable list version history; never overwrite a prior source revision."
+    },
+    {
+      "name": "CareOps Costing Position Budget Lines",
+      "source_entity": "nsw_PositionBudgetLine",
+      "identity": {"business_key": "PositionBudgetLineKey", "source_id": "LegacyPositionBudgetLineId", "unique": true, "migration": "retain the existing source ID for migrated rows; assign a stable new UUID for new rows; do not assume PositionNumber is unique"},
+      "relationships": [
+        {"source": "nsw_Project", "target": "CareOps Costing Projects", "required": false},
+        {"source": "nsw_CostCentre", "target": "CareOps Costing Cost Centres", "required": true},
+        {"source": "nsw_BudgetSubmission", "target": "CareOps Costing Scenarios", "required": true}
+      ],
+      "columns": [
+        {"source": "nsw_PositionBudgetLineId", "name": "LegacyPositionBudgetLineId", "type": "singleLineText", "required": false, "readOnly": true},
+        {"source": "SharePoint", "name": "PositionBudgetLineKey", "type": "singleLineText", "required": true, "unique": true},
+        {"source": "nsw_Project", "name": "Project", "type": "lookup", "required": false, "target": "CareOps Costing Projects"},
+        {"source": "nsw_CostCentre", "name": "CostCentre", "type": "lookup", "required": true, "target": "CareOps Costing Cost Centres"},
+        {"source": "nsw_BudgetSubmission", "name": "Scenario", "type": "lookup", "required": true, "target": "CareOps Costing Scenarios"},
+        {"source": "nsw_PositionBudgetLineName", "name": "PositionBudgetLineName", "type": "singleLineText", "required": false, "maxLength": 100},
+        {"source": "nsw_PositionNumber", "name": "PositionNumber", "type": "singleLineText", "required": true, "maxLength": 50},
+        {"source": "nsw_PositionTitle", "name": "PositionTitle", "type": "singleLineText", "required": false, "maxLength": 100},
+        {"source": "nsw_PositionGrade", "name": "PositionGrade", "type": "singleLineText", "required": true, "maxLength": 50},
+        {"source": "nsw_PositionGradeYear", "name": "PositionGradeYear", "type": "singleLineText", "required": false, "maxLength": 10},
+        {"source": "nsw_EmployeeType", "name": "EmployeeType", "type": "choice", "required": true, "choices": ["FT", "PT", "CS", "CON"]},
+        {"source": "nsw_HiringStatus", "name": "HiringStatus", "type": "choice", "required": false, "choices": ["Vacant", "Recruiting", "Filled", "On Hold"]},
+        {"source": "nsw_ContractedHours", "name": "ContractedHours", "type": "number", "required": true, "decimalPlaces": 4, "minimum": 0, "maximum": 1000000},
+        {"source": "nsw_AssignedHours", "name": "AssignedHours", "type": "number", "required": false, "decimalPlaces": 4, "minimum": 0, "maximum": 1000000},
+        {"source": "nsw_BaseHours", "name": "BaseHours", "type": "number", "required": false, "decimalPlaces": 4, "minimum": 0, "maximum": 1000000},
+        {"source": "nsw_NoWeeks", "name": "NoWeeks", "type": "number", "required": false, "decimalPlaces": 2, "minimum": 0, "maximum": 1000000},
+        {"source": "nsw_ContractPeriod", "name": "ContractPeriod", "type": "integer", "required": false, "minimum": 0, "maximum": 999},
+        {"source": "nsw_BaseHourlyRate", "name": "BaseHourlyRate", "type": "currency", "required": false, "decimalPlaces": 2, "minimum": 0, "maximum": 1000000},
+        {"source": "nsw_RatedHourlyRate", "name": "RatedHourlyRate", "type": "currency", "required": false, "decimalPlaces": 2, "minimum": 0, "maximum": 1000000, "derived": true},
+        {"source": "nsw_ManualAllowanceExclSuper", "name": "ManualAllowanceExclSuper", "type": "currency", "required": false, "decimalPlaces": 2, "minimum": 0, "maximum": 1000000},
+        {"source": "nsw_ManualAllowanceInclSuper", "name": "ManualAllowanceInclSuper", "type": "currency", "required": false, "decimalPlaces": 2, "minimum": 0, "maximum": 1000000},
+        {"source": "nsw_FTE", "name": "FTE", "type": "number", "required": false, "decimalPlaces": 4, "minimum": 0, "maximum": 1000000, "derived": true},
+        {"source": "nsw_Headcount", "name": "Headcount", "type": "number", "required": false, "decimalPlaces": 4, "minimum": 0, "maximum": 1000000},
+        {"source": "nsw_AwardCode", "name": "AwardCode", "type": "singleLineText", "required": false, "maxLength": 50},
+        {"source": "nsw_ShiftworkerFlag", "name": "ShiftworkerFlag", "type": "boolean", "required": false},
+        {"source": "nsw_StartDate", "name": "StartDate", "type": "dateTime", "required": false},
+        {"source": "nsw_PositionEndDate", "name": "PositionEndDate", "type": "dateTime", "required": false},
+        {"source": "nsw_PublicHolidays", "name": "PublicHolidays", "type": "number", "required": false, "decimalPlaces": 2, "minimum": 0, "maximum": 1000000},
+        {"source": "nsw_TotalCost", "name": "TotalCost", "type": "currency", "required": false, "decimalPlaces": 2, "minimum": 0, "maximum": 1000000000, "derived": true},
+        {"source": "nsw_Comments", "name": "Comments", "type": "multipleLinesText", "required": false, "maxLength": 2000}
+      ],
+      "history": "Enable list version history; preserve source IDs, source calculations and later human edits as separate revisions."
+    }
+  ],
+  "output_library": {
+    "name": "CareOps Costing Outputs",
+    "columns": [
+      {"name": "ProjectKey", "type": "singleLineText", "indexed": true},
+      {"name": "ScenarioId", "type": "singleLineText", "indexed": true},
+      {"name": "SourceRecordIds", "type": "multipleLinesText"},
+      {"name": "InputRevision", "type": "integer"},
+      {"name": "CalculationContractVersion", "type": "integer"},
+      {"name": "TemplateVersion", "type": "singleLineText"},
+      {"name": "OutputRevision", "type": "integer"},
+      {"name": "OutputContentHash", "type": "singleLineText"},
+      {"name": "GenerationMode", "type": "choice", "choices": ["manual-template", "structured-generation"]},
+      {"name": "HumanEdited", "type": "boolean"},
+      {"name": "IssuedAt", "type": "dateTime"}
+    ],
+    "write_policy": "Create a new file/revision for regeneration; never overwrite a human-edited or issued output. Enable library version history and verify recovery before migration.",
+    "generation": "Evaluate SharePoint structured document generation against current creator entitlement and feature availability; keep the maintained manual Word template route until prerequisites and output parity are verified."
+  },
+  "cutover_gates": [
+    "Obtain the authoritative definitions for the existing position-budget calculations and independently reconcile them to the current costing core or an explicitly accepted extension.",
+    "Read back exact native List/library IDs, internal names, permissions, versioning and existing solution/data ownership.",
+    "Pass representative fictional parity and recovery cases before migrating data or changing the existing solution."
+  ]
+}

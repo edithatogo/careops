@@ -11,7 +11,7 @@ import re
 import sys
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-from powerplatform_validation import loads as strict_loads, validate_flow, validate_members, dependency_checks, report, inspect_zip, component_map
+from powerplatform_validation import loads as strict_loads, validate_flow, validate_members, dependency_checks, report, inspect_zip, component_map, _safe_xml
 
 try:
     from .check_email_safety import email_actions
@@ -64,27 +64,8 @@ def verify(source: Path) -> dict:
             raise ValueError('Duplicate release target')
         targets.add(target.casefold())
         used.update(TOKEN.findall(content.decode('utf-8') + target))
-    # External sources are sealed inputs, not hydrated solution members.
-    external = manifest.get('externalDependencies', [])
-    if not isinstance(external, list):
-        raise ValueError('Invalid external dependency declarations')
-    external_paths = set()
-    reserved = {name.casefold() for name in declared} | {'release.json'}
-    for item in external:
-        if not isinstance(item, dict) or not isinstance(item.get('path'), str):
-            raise ValueError('Invalid external dependency declaration')
-        name = relative_path(item['path']).as_posix()
-        if name.casefold() in reserved:
-            raise ValueError('Duplicate or colliding external dependency')
-        reserved.add(name.casefold())
-        external_paths.add(name)
-        path = source / name
-        if path.is_file() and path.stat().st_size > 5 * 1024 * 1024:
-            raise ValueError('External dependency exceeds bounded source size')
-    if any(c['outcome'] == 'fail' for c in dependency_checks(external, source)):
-        raise ValueError('External dependency validation failed')
     actual = {str(p.relative_to(source)) for p in source.rglob('*') if p.is_file()}
-    if actual != declared | external_paths | {'release.json'} or any(p.is_symlink() for p in source.rglob('*')):
+    if actual != declared | {'release.json'} or any(p.is_symlink() for p in source.rglob('*')):
         raise ValueError('Unexpected release member or symlink')
     if any(not isinstance(v, dict) or set(v) != {'kind', 'private'}
            or v.get('private') is not True or not isinstance(v.get('kind'), str)
@@ -97,7 +78,7 @@ def verify(source: Path) -> dict:
 
 def current_dependency_checks():
     root = Path(__file__).resolve().parents[1]
-    source_manifest = strict_loads((root / '.careops/module.json').read_bytes())
+    source_manifest = strict_loads((root / 'docs/source-manifest.json').read_bytes())
     return dependency_checks(source_manifest.get('authoringAssurance', {}).get('externalDependencies', []), root)
 
 
@@ -139,8 +120,7 @@ def materialise(source: Path, settings: Path, output: Path, *, package_type: str
             if target_is_workflow(name) and validate_flow(flow)['status'] == 'FAIL':
                 raise ValueError('Invalid workflow structure')
         elif name.endswith('.xml'):
-            import xml.etree.ElementTree as ET
-            ET.fromstring(content)
+            _safe_xml(content)
         else:
             raise ValueError('Unexpected hydrated member type')
         outputs[key] = (name, content)

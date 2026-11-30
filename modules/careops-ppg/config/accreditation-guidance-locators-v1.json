@@ -1,0 +1,3565 @@
+{
+  "contractVersion": 1,
+  "kind": "nsqhs_official_guidance_action_locator_map",
+  "sourceCaptureDate": "2026-10-26",
+  "normativeSource": {
+    "editionKey": "edition:nsqhs-2-2021",
+    "captureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+    "sha256": "f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+    "actionCount": 151
+  },
+  "guidanceSources": {
+    "workbook": {
+      "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+      "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+      "sha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+      "nativeVersionLabel": "1.0",
+      "editionKey": null,
+      "publisherDateAssertion": "November 2017",
+      "codePointerCount": 148
+    },
+    "infectionPreventionAddendum": {
+      "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+      "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+      "sha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+      "nativeVersionLabel": "1.0",
+      "editionKey": null,
+      "publisherDateAssertion": "Captured PDF states December 2025; landing page reports an update on 22 April 2026",
+      "codePointerCount": 19
+    }
+  },
+  "counts": {
+    "actionNodes": 151,
+    "actionsWithOneOrMoreGuidanceCodePointers": 151,
+    "actionsWithoutActionCodePointer": 0,
+    "workbookPointers": 148,
+    "addendumPointers": 19
+  },
+  "interpretation": {
+    "matchBasis": "publisher action code and source locator only",
+    "editionEquivalenceAsserted": false,
+    "publisherObligation": false,
+    "mandatoryEvidenceInferred": false,
+    "applicabilityOrSufficiencyJudged": false,
+    "sourceTextCopied": false,
+    "unmatchedActionCodes": [],
+    "rightsNote": "Contains source identities, codes, hashes and locators only; retained PDFs remain the authoritative text."
+  },
+  "items": [
+    {
+      "requirementKey": "nsqhs-2-2021-1.01",
+      "publisherCode": "1.01",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 10 (printed page 6); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.5114, 'yMax': 221.4597} to {'xMin': 264.1001, 'yMin': 398.3723, 'xMax': 323.6701, 'yMax': 409.3023}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 7
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.02",
+      "publisherCode": "1.02",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 10 (printed page 6); word boxes {'xMin': 168.6614, 'yMin': 425.7147, 'xMax': 187.5904, 'yMax': 436.6447} to {'xMin': 235.7729, 'yMin': 449.7147, 'xMax': 267.5469, 'yMax': 460.6447}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 8
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.03",
+      "publisherCode": "1.03",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 10 (printed page 6); word boxes {'xMin': 168.6614, 'yMin': 477.0573, 'xMax': 187.6334, 'yMax': 487.9873} to {'xMin': 350.8339, 'yMin': 501.0573, 'xMax': 381.2529, 'yMax': 511.9873}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 9
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.04",
+      "publisherCode": "1.04",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 10 (printed page 6); word boxes {'xMin': 168.6614, 'yMin': 528.3998, 'xMax': 187.9764, 'yMax': 539.3298} to {'xMin': 292.6069, 'yMin': 552.3998, 'xMax': 324.3789, 'yMax': 563.3298}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 9
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.05",
+      "publisherCode": "1.05",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 10 (printed page 6); word boxes {'xMin': 168.6614, 'yMin': 579.7423, 'xMax': 187.7074, 'yMax': 590.6723} to {'xMin': 339.5069, 'yMin': 591.7423, 'xMax': 416.0789, 'yMax': 602.6723}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 10
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.06",
+      "publisherCode": "1.06",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 10 (printed page 6); word boxes {'xMin': 168.6614, 'yMin': 619.0848, 'xMax': 187.8844, 'yMax': 630.0148} to {'xMin': 374.8861, 'yMin': 672.7541, 'xMax': 410.9991, 'yMax': 683.6841}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 11
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.07",
+      "publisherCode": "1.07",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 11 (printed page 7); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.5074, 'yMax': 221.4597} to {'xMin': 211.1811, 'yMin': 291.0336, 'xMax': 272.0861, 'yMax': 301.9636}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 12
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.08",
+      "publisherCode": "1.08",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 11 (printed page 7); word boxes {'xMin': 168.6614, 'yMin': 318.3762, 'xMax': 187.8504, 'yMax': 329.3062} to {'xMin': 326.3691, 'yMin': 413.7148, 'xMax': 362.8111, 'yMax': 424.6448}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 13
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.09",
+      "publisherCode": "1.09",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 11 (printed page 7); word boxes {'xMin': 168.6614, 'yMin': 441.0573, 'xMax': 187.8794, 'yMax': 451.9873} to {'xMin': 345.4799, 'yMin': 512.3958, 'xMax': 406.5569, 'yMax': 523.3258}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 14
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.10",
+      "publisherCode": "1.10",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 11 (printed page 7); word boxes {'xMin': 168.6614, 'yMin': 539.7383, 'xMax': 187.2944, 'yMax': 550.6683} to {'xMin': 211.1811, 'yMin': 652.7462, 'xMax': 250.4671, 'yMax': 663.6762}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 15
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.11",
+      "publisherCode": "1.11",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 12 (printed page 8); word boxes {'xMin': 168.6614, 'yMin': 137.564, 'xMax': 187.2944, 'yMax': 148.494} to {'xMin': 355.0091, 'yMin': 313.4066, 'xMax': 391.4531, 'yMax': 324.3366}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 16
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.12",
+      "publisherCode": "1.12",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 12 (printed page 8); word boxes {'xMin': 168.6614, 'yMin': 340.749, 'xMax': 187.4594, 'yMax': 351.679} to {'xMin': 211.1811, 'yMin': 394.4183, 'xMax': 256.6901, 'yMax': 405.3483}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 17
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.13",
+      "publisherCode": "1.13",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 12 (printed page 8); word boxes {'xMin': 168.6614, 'yMin': 421.7608, 'xMax': 187.5224, 'yMax': 432.6908} to {'xMin': 444.7909, 'yMin': 490.2648, 'xMax': 481.2349, 'yMax': 501.1948}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 17
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.14",
+      "publisherCode": "1.14",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 12 (printed page 8); word boxes {'xMin': 168.6614, 'yMin': 517.6073, 'xMax': 187.1544, 'yMax': 528.5373} to {'xMin': 328.4041, 'yMin': 693.4498, 'xMax': 360.3871, 'yMax': 704.3798}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 18
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.15",
+      "publisherCode": "1.15",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 13 (printed page 9); word boxes {'xMin': 168.6614, 'yMin': 137.564, 'xMax': 187.4834, 'yMax': 148.494} to {'xMin': 414.1231, 'yMin': 206.0679, 'xMax': 433.9141, 'yMax': 216.9979}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 19
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.16",
+      "publisherCode": "1.16",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 13 (printed page 9); word boxes {'xMin': 168.6614, 'yMin': 233.4105, 'xMax': 187.2124, 'yMax': 244.3405} to {'xMin': 462.6039, 'yMin': 319.5837, 'xMax': 484.4459, 'yMax': 330.5137}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 20
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.17",
+      "publisherCode": "1.17",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 13 (printed page 9); word boxes {'xMin': 168.6614, 'yMin': 346.9262, 'xMax': 187.2034, 'yMax': 357.8562} to {'xMin': 312.8169, 'yMin': 427.4301, 'xMax': 375.8339, 'yMax': 438.3601}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 21
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.18",
+      "publisherCode": "1.18",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 13 (printed page 9); word boxes {'xMin': 168.6614, 'yMin': 454.7726, 'xMax': 187.3764, 'yMax': 465.7026} to {'xMin': 364.6461, 'yMin': 520.4419, 'xMax': 396.6291, 'yMax': 531.3719}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 22
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.19",
+      "publisherCode": "1.19",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 14 (printed page 10); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.4054, 'yMax': 221.4597} to {'xMin': 382.6201, 'yMin': 264.199, 'xMax': 439.2471, 'yMax': 275.129}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 23
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.20",
+      "publisherCode": "1.20",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 14 (printed page 10); word boxes {'xMin': 168.6614, 'yMin': 292.5297, 'xMax': 187.9314, 'yMax': 303.4597} to {'xMin': 393.8939, 'yMin': 363.8683, 'xMax': 428.4279, 'yMax': 374.7983}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 24
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.21",
+      "publisherCode": "1.21",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 14 (printed page 10); word boxes {'xMin': 168.6614, 'yMin': 391.2108, 'xMax': 187.7294, 'yMax': 402.1408} to {'xMin': 361.3599, 'yMin': 415.2108, 'xMax': 397.4729, 'yMax': 426.1408}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 25
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.22",
+      "publisherCode": "1.22",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 14 (printed page 10); word boxes {'xMin': 168.6614, 'yMin': 442.5533, 'xMax': 187.8934, 'yMax': 453.4833} to {'xMin': 313.9451, 'yMin': 523.0573, 'xMax': 345.9251, 'yMax': 533.9873}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 25
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.23",
+      "publisherCode": "1.23",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 14 (printed page 10); word boxes {'xMin': 168.6614, 'yMin': 550.3998, 'xMax': 187.9564, 'yMax': 561.3298} to {'xMin': 334.9841, 'yMin': 642.9037, 'xMax': 366.3131, 'yMax': 653.8337}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 26
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.24",
+      "publisherCode": "1.24",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 14 (printed page 10); word boxes {'xMin': 168.6614, 'yMin': 670.2462, 'xMax': 187.5884, 'yMax': 681.1762} to {'xMin': 490.2369, 'yMin': 711.9155, 'xMax': 525.7339, 'yMax': 722.8455}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 27
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.25",
+      "publisherCode": "1.25",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 15 (printed page 11); word boxes {'xMin': 168.6614, 'yMin': 137.564, 'xMax': 187.9174, 'yMax': 148.494} to {'xMin': 348.0891, 'yMin': 191.2333, 'xMax': 367.6181, 'yMax': 202.1633}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 28
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.26",
+      "publisherCode": "1.26",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 15 (printed page 11); word boxes {'xMin': 168.6614, 'yMin': 218.5758, 'xMax': 187.8344, 'yMax': 229.5058} to {'xMin': 316.9279, 'yMin': 242.5758, 'xMax': 369.3939, 'yMax': 253.5058}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 28
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.27",
+      "publisherCode": "1.27",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 15 (printed page 11); word boxes {'xMin': 168.6614, 'yMin': 269.9183, 'xMax': 187.7244, 'yMax': 280.8483} to {'xMin': 340.7731, 'yMin': 347.5876, 'xMax': 362.4041, 'yMax': 358.5176}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 29
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.28",
+      "publisherCode": "1.28",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 15 (printed page 11); word boxes {'xMin': 168.6614, 'yMin': 374.9301, 'xMax': 187.8104, 'yMax': 385.8601} to {'xMin': 293.0841, 'yMin': 499.938, 'xMax': 325.0671, 'yMax': 510.868}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 30
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.29",
+      "publisherCode": "1.29",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 16 (printed page 12); word boxes {'xMin': 168.6614, 'yMin': 197.9298, 'xMax': 187.9614, 'yMax': 208.8598} to {'xMin': 339.7401, 'yMin': 239.5991, 'xMax': 377.3011, 'yMax': 250.5291}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 31
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.30",
+      "publisherCode": "1.30",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 16 (printed page 12); word boxes {'xMin': 168.6614, 'yMin': 266.9415, 'xMax': 187.9134, 'yMax': 277.8715} to {'xMin': 211.1811, 'yMin': 332.6108, 'xMax': 249.3721, 'yMax': 343.5408}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 32
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.31",
+      "publisherCode": "1.31",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 16 (printed page 12); word boxes {'xMin': 168.6614, 'yMin': 359.9533, 'xMax': 187.4404, 'yMax': 370.8833} to {'xMin': 452.4149, 'yMin': 371.9533, 'xMax': 489.9769, 'yMax': 382.8833}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 32
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.32",
+      "publisherCode": "1.32",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 16 (printed page 12); word boxes {'xMin': 168.6614, 'yMin': 399.2959, 'xMax': 187.7014, 'yMax': 410.2259} to {'xMin': 323.7419, 'yMin': 423.2959, 'xMax': 334.4109, 'yMax': 434.2259}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 33
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-1.33",
+      "publisherCode": "1.33",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 16 (printed page 12); word boxes {'xMin': 168.6614, 'yMin': 450.6384, 'xMax': 187.7594, 'yMax': 461.5684} to {'xMin': 361.3599, 'yMin': 474.6384, 'xMax': 393.1319, 'yMax': 485.5684}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 33
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.01",
+      "publisherCode": "2.01",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 20 (printed page 16); word boxes {'xMin': 168.6614, 'yMin': 230.5297, 'xMax': 187.6484, 'yMax': 241.4597} to {'xMin': 451.3679, 'yMin': 287.0336, 'xMax': 502.0959, 'yMax': 297.9636}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 37
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.02",
+      "publisherCode": "2.02",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 20 (printed page 16); word boxes {'xMin': 168.6614, 'yMin': 314.3762, 'xMax': 187.7264, 'yMax': 325.3062} to {'xMin': 346.5979, 'yMin': 382.8801, 'xMax': 397.3259, 'yMax': 393.8101}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 38
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.03",
+      "publisherCode": "2.03",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 21 (printed page 17); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.7694, 'yMax': 221.4597} to {'xMin': 435.8159, 'yMin': 240.199, 'xMax': 486.5439, 'yMax': 251.129}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 39
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.04",
+      "publisherCode": "2.04",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 21 (printed page 17); word boxes {'xMin': 168.6614, 'yMin': 267.5415, 'xMax': 188.1124, 'yMax': 278.4715} to {'xMin': 395.1009, 'yMin': 279.5415, 'xMax': 431.9869, 'yMax': 290.4715}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 40
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.05",
+      "publisherCode": "2.05",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 21 (printed page 17); word boxes {'xMin': 168.6614, 'yMin': 306.884, 'xMax': 187.8434, 'yMax': 317.814} to {'xMin': 299.6881, 'yMin': 348.5533, 'xMax': 351.0091, 'yMax': 359.4833}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 40
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.06",
+      "publisherCode": "2.06",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 21 (printed page 17); word boxes {'xMin': 168.6614, 'yMin': 375.8958, 'xMax': 188.0204, 'yMax': 386.8258} to {'xMin': 226.9789, 'yMin': 411.8958, 'xMax': 246.7739, 'yMax': 422.8258}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 41
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.07",
+      "publisherCode": "2.07",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 21 (printed page 17); word boxes {'xMin': 168.6614, 'yMin': 439.2383, 'xMax': 187.6434, 'yMax': 450.1683} to {'xMin': 294.8069, 'yMin': 463.2383, 'xMax': 314.5989, 'yMax': 474.1683}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 42
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.08",
+      "publisherCode": "2.08",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 22 (printed page 18); word boxes {'xMin': 168.6614, 'yMin': 197.9298, 'xMax': 187.9864, 'yMax': 208.8598} to {'xMin': 381.9569, 'yMin': 221.9298, 'xMax': 434.6779, 'yMax': 232.8598}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 43
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.09",
+      "publisherCode": "2.09",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 22 (printed page 18); word boxes {'xMin': 168.6614, 'yMin': 249.2722, 'xMax': 188.0154, 'yMax': 260.2022} to {'xMin': 396.2859, 'yMin': 273.2722, 'xMax': 425.9869, 'yMax': 284.2022}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 44
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.10",
+      "publisherCode": "2.10",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 22 (printed page 18); word boxes {'xMin': 168.6614, 'yMin': 300.6147, 'xMax': 187.4304, 'yMax': 311.5447} to {'xMin': 451.8679, 'yMin': 407.9533, 'xMax': 496.0409, 'yMax': 418.8833}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 44
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.11",
+      "publisherCode": "2.11",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 23 (printed page 19); word boxes {'xMin': 168.6614, 'yMin': 217.9298, 'xMax': 187.4304, 'yMax': 228.8598} to {'xMin': 364.8011, 'yMin': 283.5991, 'xMax': 417.5221, 'yMax': 294.5291}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 45
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.12",
+      "publisherCode": "2.12",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 23 (printed page 19); word boxes {'xMin': 168.6614, 'yMin': 310.9415, 'xMax': 187.5954, 'yMax': 321.8715} to {'xMin': 362.0779, 'yMin': 334.9415, 'xMax': 418.7049, 'yMax': 345.8715}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 46
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.13",
+      "publisherCode": "2.13",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 23 (printed page 19); word boxes {'xMin': 168.6614, 'yMin': 362.2841, 'xMax': 187.6584, 'yMax': 373.2141} to {'xMin': 467.8649, 'yMin': 374.2841, 'xMax': 495.4199, 'yMax': 385.2141}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 46
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-2.14",
+      "publisherCode": "2.14",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 23 (printed page 19); word boxes {'xMin': 168.6614, 'yMin': 401.6266, 'xMax': 187.2904, 'yMax': 412.5566} to {'xMin': 214.5439, 'yMin': 425.6266, 'xMax': 261.1479, 'yMax': 436.5566}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 47
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.01",
+      "publisherCode": "3.01",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 30 (printed page 26); word boxes {'xMin': 168.6614, 'yMin': 283.1297, 'xMax': 187.5324, 'yMax': 294.0597} to {'xMin': 449.6599, 'yMin': 366.4683, 'xMax': 469.5169, 'yMax': 377.3983}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 51
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 6
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.02",
+      "publisherCode": "3.02",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 30 (printed page 26); word boxes {'xMin': 168.6614, 'yMin': 393.8108, 'xMax': 187.6104, 'yMax': 404.7408} to {'xMin': 383.7489, 'yMin': 593.6533, 'xMax': 403.6069, 'yMax': 604.5833}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 52
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 7
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.03",
+      "publisherCode": "3.03",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 31 (printed page 27); word boxes {'xMin': 168.6614, 'yMin': 137.564, 'xMax': 187.6534, 'yMax': 148.494} to {'xMin': 318.3011, 'yMin': 337.4066, 'xMax': 362.7201, 'yMax': 348.3366}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 53
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 9
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.04",
+      "publisherCode": "3.04",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 31 (printed page 27); word boxes {'xMin': 168.6614, 'yMin': 364.749, 'xMax': 187.9964, 'yMax': 375.679} to {'xMin': 239.4869, 'yMin': 445.253, 'xMax': 316.0589, 'yMax': 456.183}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 54
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 11
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.05",
+      "publisherCode": "3.05",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 31 (printed page 27); word boxes {'xMin': 168.6614, 'yMin': 472.5955, 'xMax': 187.7274, 'yMax': 483.5255} to {'xMin': 297.2691, 'yMin': 687.2727, 'xMax': 329.0191, 'yMax': 698.2027}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 55
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 13
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.06",
+      "publisherCode": "3.06",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 32 (printed page 28); word boxes {'xMin': 189.9212, 'yMin': 297.4682, 'xMax': 209.1642, 'yMax': 308.3982} to {'xMin': 512.4327, 'yMin': 345.4682, 'xMax': 532.6057, 'yMax': 356.3982}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 56
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 15
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.07",
+      "publisherCode": "3.07",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 32 (printed page 28); word boxes {'xMin': 189.9212, 'yMin': 372.8107, 'xMax': 208.7872, 'yMax': 383.7407} to {'xMin': 324.4609, 'yMin': 584.6532, 'xMax': 378.4239, 'yMax': 595.5832}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 57
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 15
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.08",
+      "publisherCode": "3.08",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 33 (printed page 29); word boxes {'xMin': 189.9212, 'yMin': 137.564, 'xMax': 209.1302, 'yMax': 148.494} to {'xMin': 376.6487, 'yMin': 379.0758, 'xMax': 396.4397, 'yMax': 390.0058}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 57
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 17
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.09",
+      "publisherCode": "3.09",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 33 (printed page 29); word boxes {'xMin': 189.9212, 'yMin': 406.4183, 'xMax': 209.1592, 'yMax': 417.3483} to {'xMin': 461.0409, 'yMin': 498.9223, 'xMax': 501.3999, 'yMax': 509.8523}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 58
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 19
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.10",
+      "publisherCode": "3.10",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 33 (printed page 29); word boxes {'xMin': 189.9212, 'yMin': 526.2648, 'xMax': 208.5742, 'yMax': 537.1948} to {'xMin': 465.2747, 'yMin': 669.6034, 'xMax': 518.9087, 'yMax': 680.5334}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 59
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 21
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.11",
+      "publisherCode": "3.11",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 34 (printed page 30); word boxes {'xMin': 189.9212, 'yMin': 137.564, 'xMax': 208.5742, 'yMax': 148.494} to {'xMin': 232.4409, 'yMin': 232.9026, 'xMax': 278.2819, 'yMax': 243.8326}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 59
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 23
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.12",
+      "publisherCode": "3.12",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 34 (printed page 30); word boxes {'xMin': 189.9212, 'yMin': 260.2451, 'xMax': 208.7392, 'yMax': 271.1751} to {'xMin': 392.0482, 'yMin': 296.59721, 'xMax': 398.54865, 'yMax': 302.9694}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 60
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 25
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.13",
+      "publisherCode": "3.13",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 34 (printed page 30); word boxes {'xMin': 189.9213, 'yMin': 323.5876, 'xMax': 208.8023, 'yMax': 334.5176} to {'xMin': 379.0419, 'yMin': 505.7608, 'xMax': 406.7069, 'yMax': 516.6908}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 61
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 26
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.14",
+      "publisherCode": "3.14",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 34 (printed page 30); word boxes {'xMin': 189.9213, 'yMin': 533.1034, 'xMax': 208.4343, 'yMax': 544.0334} to {'xMin': 337.7069, 'yMin': 655.2766, 'xMax': 377.5129, 'yMax': 666.2066}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 62
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 27
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.15",
+      "publisherCode": "3.15",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 35 (printed page 31); word boxes {'xMin': 189.9213, 'yMin': 137.564, 'xMax': 208.7633, 'yMax': 148.494} to {'xMin': 495.8257, 'yMin': 230.0679, 'xMax': 531.9387, 'yMax': 240.9979}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 63
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 29
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.16",
+      "publisherCode": "3.16",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 35 (printed page 31); word boxes {'xMin': 189.9213, 'yMin': 257.4105, 'xMax': 208.4923, 'yMax': 268.3405} to {'xMin': 304.686, 'yMin': 532.0876, 'xMax': 345.044, 'yMax': 543.0176}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 64
+          },
+          "relation": "same-action-code-only"
+        },
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 3,
+            "printedPage": 31
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.17",
+      "publisherCode": "3.17",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 36 (printed page 32); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.2234, 'yMax': 221.4597} to {'xMin': 408.7291, 'yMin': 371.5376, 'xMax': 453.5381, 'yMax': 382.4676}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 33
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.18",
+      "publisherCode": "3.18",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 37 (printed page 33); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.3964, 'yMax': 221.4597} to {'xMin': 340.9611, 'yMin': 368.7029, 'xMax': 402.3741, 'yMax': 379.6329}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 35
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-3.19",
+      "publisherCode": "3.19",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 37 (printed page 33); word boxes {'xMin': 168.6614, 'yMin': 396.0454, 'xMax': 187.4254, 'yMax': 406.9754} to {'xMin': 343.7093, 'yMin': 586.7226, 'xMax': 407.6643, 'yMax': 597.6526}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:workbook-addendum",
+          "captureKey": "capture:acsqhc:nsqhs:workbook-addendum:16a6d9ea4887c0ee7e5ee226",
+          "captureSha256": "16a6d9ea4887c0ee7e5ee22686f90d31065fb1930f4fcf5636e744074e903806",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": "PDF title states Infection Prevention and Control Standard (2021); landing page reports an April 2026 update to the 2025 addendum",
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 37
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.01",
+      "publisherCode": "4.01",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 42 (printed page 38); word boxes {'xMin': 168.6614, 'yMin': 230.5297, 'xMax': 187.6094, 'yMax': 241.4597} to {'xMin': 433.1729, 'yMin': 287.0336, 'xMax': 494.3439, 'yMax': 297.9636}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 67
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.02",
+      "publisherCode": "4.02",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 42 (printed page 38); word boxes {'xMin': 168.6614, 'yMin': 314.3762, 'xMax': 187.6874, 'yMax': 325.3062} to {'xMin': 392.7919, 'yMin': 394.8801, 'xMax': 453.9539, 'yMax': 405.8101}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 68
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.03",
+      "publisherCode": "4.03",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 42 (printed page 38); word boxes {'xMin': 168.6614, 'yMin': 422.2226, 'xMax': 187.7304, 'yMax': 433.1526} to {'xMin': 239.4869, 'yMin': 478.7265, 'xMax': 316.0589, 'yMax': 489.6565}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 69
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.04",
+      "publisherCode": "4.04",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 42 (printed page 38); word boxes {'xMin': 168.6614, 'yMin': 506.0691, 'xMax': 188.0734, 'yMax': 516.9991} to {'xMin': 301.1059, 'yMin': 530.0691, 'xMax': 342.9399, 'yMax': 540.9991}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 70
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.05",
+      "publisherCode": "4.05",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 43 (printed page 39); word boxes {'xMin': 168.6614, 'yMin': 223.1297, 'xMax': 187.8044, 'yMax': 234.0597} to {'xMin': 247.8239, 'yMin': 247.1297, 'xMax': 267.6159, 'yMax': 258.0597}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 71
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.06",
+      "publisherCode": "4.06",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 43 (printed page 39); word boxes {'xMin': 168.6614, 'yMin': 274.4722, 'xMax': 187.9814, 'yMax': 285.4022} to {'xMin': 493.1979, 'yMin': 298.4722, 'xMax': 512.9899, 'yMax': 309.4022}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 72
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.07",
+      "publisherCode": "4.07",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 43 (printed page 39); word boxes {'xMin': 168.6614, 'yMin': 325.8147, 'xMax': 187.6044, 'yMax': 336.7447} to {'xMin': 295.5679, 'yMin': 349.8147, 'xMax': 352.8589, 'yMax': 360.7447}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 72
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.08",
+      "publisherCode": "4.08",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 43 (printed page 39); word boxes {'xMin': 168.6614, 'yMin': 377.1572, 'xMax': 187.9474, 'yMax': 388.0872} to {'xMin': 499.6009, 'yMin': 401.1572, 'xMax': 531.5829, 'yMax': 412.0872}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 73
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.09",
+      "publisherCode": "4.09",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 43 (printed page 39); word boxes {'xMin': 168.6614, 'yMin': 428.4998, 'xMax': 187.9764, 'yMax': 439.4298} to {'xMin': 370.9039, 'yMin': 452.4998, 'xMax': 431.7979, 'yMax': 463.4298}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 73
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.10",
+      "publisherCode": "4.10",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 44 (printed page 40); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.3914, 'yMax': 221.4597} to {'xMin': 379.1741, 'yMin': 291.0336, 'xMax': 404.2321, 'yMax': 301.9636}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 75
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.11",
+      "publisherCode": "4.11",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 44 (printed page 40); word boxes {'xMin': 168.6614, 'yMin': 318.3762, 'xMax': 187.3914, 'yMax': 329.3062} to {'xMin': 216.8189, 'yMin': 342.3762, 'xMax': 236.6749, 'yMax': 353.3062}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 76
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.12",
+      "publisherCode": "4.12",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 44 (printed page 40); word boxes {'xMin': 168.6614, 'yMin': 369.7187, 'xMax': 187.5564, 'yMax': 380.6487} to {'xMin': 283.5681, 'yMin': 438.2226, 'xMax': 322.0461, 'yMax': 449.1526}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 77
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.13",
+      "publisherCode": "4.13",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 45 (printed page 41); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.6194, 'yMax': 221.4597} to {'xMin': 396.8279, 'yMin': 222.5297, 'xMax': 438.6619, 'yMax': 233.4597}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 78
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.14",
+      "publisherCode": "4.14",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 45 (printed page 41); word boxes {'xMin': 168.6614, 'yMin': 282.5722, 'xMax': 187.2514, 'yMax': 293.5022} to {'xMin': 400.5659, 'yMin': 351.0761, 'xMax': 447.3779, 'yMax': 362.0061}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 79
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-4.15",
+      "publisherCode": "4.15",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 45 (printed page 41); word boxes {'xMin': 168.6614, 'yMin': 378.4187, 'xMax': 187.5804, 'yMax': 389.3487} to {'xMin': 260.6911, 'yMin': 420.088, 'xMax': 286.5201, 'yMax': 431.018}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 8,
+            "printedPage": 80
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.01",
+      "publisherCode": "5.01",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 51 (printed page 47); word boxes {'xMin': 168.6614, 'yMin': 217.9298, 'xMax': 187.5364, 'yMax': 228.8598} to {'xMin': 481.3649, 'yMin': 274.4337, 'xMax': 501.1569, 'yMax': 285.3637}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 83
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.02",
+      "publisherCode": "5.02",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 51 (printed page 47); word boxes {'xMin': 168.6614, 'yMin': 301.7762, 'xMax': 187.6144, 'yMax': 312.7062} to {'xMin': 397.5589, 'yMin': 370.2801, 'xMax': 417.3509, 'yMax': 381.2101}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 84
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.03",
+      "publisherCode": "5.03",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 51 (printed page 47); word boxes {'xMin': 168.6614, 'yMin': 397.6226, 'xMax': 187.6574, 'yMax': 408.5526} to {'xMin': 239.4869, 'yMin': 454.1266, 'xMax': 316.0589, 'yMax': 465.0566}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 85
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.04",
+      "publisherCode": "5.04",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 51 (printed page 47); word boxes {'xMin': 168.6614, 'yMin': 481.4691, 'xMax': 188.0004, 'yMax': 492.3991} to {'xMin': 251.9111, 'yMin': 588.8077, 'xMax': 271.7061, 'yMax': 599.7377}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 86
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.05",
+      "publisherCode": "5.05",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 51 (printed page 47); word boxes {'xMin': 168.6614, 'yMin': 616.1502, 'xMax': 187.7314, 'yMax': 627.0802} to {'xMin': 511.1899, 'yMin': 645.8195, 'xMax': 534.2869, 'yMax': 656.7495}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 87
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.06",
+      "publisherCode": "5.06",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 51 (printed page 47); word boxes {'xMin': 168.6614, 'yMin': 673.162, 'xMax': 187.9084, 'yMax': 684.092} to {'xMin': 498.1344, 'yMin': 673.162, 'xMax': 517.9254, 'yMax': 684.092}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 88
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.07",
+      "publisherCode": "5.07",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 52 (printed page 48); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.5314, 'yMax': 221.4597} to {'xMin': 495.1429, 'yMin': 252.199, 'xMax': 533.2539, 'yMax': 263.129}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 89
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.08",
+      "publisherCode": "5.08",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 52 (printed page 48); word boxes {'xMin': 168.6614, 'yMin': 279.5415, 'xMax': 187.8744, 'yMax': 290.4715} to {'xMin': 197.0079, 'yMin': 315.5415, 'xMax': 233.4519, 'yMax': 326.4715}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 90
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.09",
+      "publisherCode": "5.09",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 52 (printed page 48); word boxes {'xMin': 168.6614, 'yMin': 342.884, 'xMax': 187.9034, 'yMax': 353.814} to {'xMin': 452.9204, 'yMin': 342.884, 'xMax': 477.0594, 'yMax': 353.814}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 90
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.10",
+      "publisherCode": "5.10",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 52 (printed page 48); word boxes {'xMin': 168.6614, 'yMin': 370.2266, 'xMax': 187.3184, 'yMax': 381.1566} to {'xMin': 211.1811, 'yMin': 450.7305, 'xMax': 231.0401, 'yMax': 461.6605}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 91
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.11",
+      "publisherCode": "5.11",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 52 (printed page 48); word boxes {'xMin': 168.6614, 'yMin': 478.073, 'xMax': 187.3184, 'yMax': 489.003} to {'xMin': 301.2129, 'yMin': 490.073, 'xMax': 336.7099, 'yMax': 501.003}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 92
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.12",
+      "publisherCode": "5.12",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 52 (printed page 48); word boxes {'xMin': 168.6614, 'yMin': 521.3155, 'xMax': 187.4834, 'yMax': 532.2455} to {'xMin': 459.9679, 'yMin': 533.3155, 'xMax': 490.0129, 'yMax': 544.2455}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 92
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.13",
+      "publisherCode": "5.13",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 52 (printed page 48); word boxes {'xMin': 168.6614, 'yMin': 560.6581, 'xMax': 187.5464, 'yMax': 571.5881} to {'xMin': 374.2349, 'yMin': 709.6659, 'xMax': 415.3779, 'yMax': 720.5959}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 93
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.14",
+      "publisherCode": "5.14",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 53 (printed page 49); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.1784, 'yMax': 221.4597} to {'xMin': 405.3261, 'yMin': 293.8683, 'xMax': 431.7741, 'yMax': 304.7983}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 94
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.15",
+      "publisherCode": "5.15",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 53 (printed page 49); word boxes {'xMin': 168.6614, 'yMin': 321.2108, 'xMax': 187.5074, 'yMax': 332.1408} to {'xMin': 522.6459, 'yMin': 345.56291, 'xMax': 529.49615, 'yMax': 351.9351}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 95
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.16",
+      "publisherCode": "5.16",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 53 (printed page 49); word boxes {'xMin': 168.6614, 'yMin': 372.5533, 'xMax': 187.2364, 'yMax': 383.4833} to {'xMin': 466.9299, 'yMin': 384.5533, 'xMax': 496.2609, 'yMax': 395.4833}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 95
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.17",
+      "publisherCode": "5.17",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 53 (printed page 49); word boxes {'xMin': 168.6614, 'yMin': 411.8958, 'xMax': 187.2274, 'yMax': 422.8258} to {'xMin': 410.8119, 'yMin': 453.5651, 'xMax': 440.8559, 'yMax': 464.4951}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 96
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.18",
+      "publisherCode": "5.18",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 53 (printed page 49); word boxes {'xMin': 168.6614, 'yMin': 480.9077, 'xMax': 187.4004, 'yMax': 491.8377} to {'xMin': 415.3629, 'yMin': 492.9077, 'xMax': 435.1549, 'yMax': 503.8377}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 96
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.19",
+      "publisherCode": "5.19",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 53 (printed page 49); word boxes {'xMin': 168.6614, 'yMin': 520.2502, 'xMax': 187.4294, 'yMax': 531.1802} to {'xMin': 236.1979, 'yMin': 544.2502, 'xMax': 255.9899, 'yMax': 555.1802}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 97
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.20",
+      "publisherCode": "5.20",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 53 (printed page 49); word boxes {'xMin': 168.6614, 'yMin': 571.5927, 'xMax': 187.9554, 'yMax': 582.5227} to {'xMin': 522.6459, 'yMin': 595.94481, 'xMax': 529.49615, 'yMax': 602.317}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 9,
+            "printedPage": 97
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.21",
+      "publisherCode": "5.21",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 54 (printed page 50); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.7534, 'yMax': 221.4597} to {'xMin': 433.1489, 'yMin': 234.5297, 'xMax': 479.5619, 'yMax': 245.4597}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 98
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.22",
+      "publisherCode": "5.22",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 54 (printed page 50); word boxes {'xMin': 168.6614, 'yMin': 261.8722, 'xMax': 187.9174, 'yMax': 272.8022} to {'xMin': 359.3729, 'yMin': 285.8722, 'xMax': 405.7229, 'yMax': 296.8022}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 99
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.23",
+      "publisherCode": "5.23",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 54 (printed page 50); word boxes {'xMin': 168.6614, 'yMin': 313.2147, 'xMax': 187.9804, 'yMax': 324.1447} to {'xMin': 459.7891, 'yMin': 378.884, 'xMax': 492.2091, 'yMax': 389.814}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 99
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.24",
+      "publisherCode": "5.24",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 54 (printed page 50); word boxes {'xMin': 168.6614, 'yMin': 406.2266, 'xMax': 187.6124, 'yMax': 417.1566} to {'xMin': 251.3329, 'yMin': 462.7305, 'xMax': 312.5029, 'yMax': 473.6605}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 100
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.25",
+      "publisherCode": "5.25",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 54 (printed page 50); word boxes {'xMin': 168.6614, 'yMin': 490.073, 'xMax': 187.9414, 'yMax': 501.003} to {'xMin': 369.5359, 'yMin': 514.073, 'xMax': 387.5359, 'yMax': 525.003}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 100
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.26",
+      "publisherCode": "5.26",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 54 (printed page 50); word boxes {'xMin': 168.6614, 'yMin': 541.4155, 'xMax': 187.8584, 'yMax': 552.3455} to {'xMin': 248.6669, 'yMin': 565.4155, 'xMax': 292.1439, 'yMax': 576.3455}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 101
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.27",
+      "publisherCode": "5.27",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 54 (printed page 50); word boxes {'xMin': 168.6614, 'yMin': 592.758, 'xMax': 187.7484, 'yMax': 603.688} to {'xMin': 490.2829, 'yMin': 616.758, 'xMax': 527.1699, 'yMax': 627.688}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 101
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.28",
+      "publisherCode": "5.28",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 54 (printed page 50); word boxes {'xMin': 168.6614, 'yMin': 644.1006, 'xMax': 187.8344, 'yMax': 655.0306} to {'xMin': 469.1819, 'yMin': 727.4391, 'xMax': 506.0889, 'yMax': 738.3691}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 102
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.29",
+      "publisherCode": "5.29",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 55 (printed page 51); word boxes {'xMin': 168.6614, 'yMin': 137.564, 'xMax': 187.9854, 'yMax': 148.494} to {'xMin': 382.1991, 'yMin': 227.2333, 'xMax': 428.3561, 'yMax': 238.1633}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 103
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.30",
+      "publisherCode": "5.30",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 55 (printed page 51); word boxes {'xMin': 168.6614, 'yMin': 254.5758, 'xMax': 187.9374, 'yMax': 265.5058} to {'xMin': 358.3161, 'yMin': 332.2451, 'xMax': 378.1071, 'yMax': 343.1751}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 104
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.31",
+      "publisherCode": "5.31",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 55 (printed page 51); word boxes {'xMin': 168.6614, 'yMin': 359.5876, 'xMax': 187.4644, 'yMax': 370.5176} to {'xMin': 399.8081, 'yMin': 428.0916, 'xMax': 455.3011, 'yMax': 439.0216}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 105
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.32",
+      "publisherCode": "5.32",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 55 (printed page 51); word boxes {'xMin': 168.6614, 'yMin': 455.4341, 'xMax': 187.7254, 'yMax': 466.3641} to {'xMin': 380.9449, 'yMin': 479.4341, 'xMax': 422.1049, 'yMax': 490.3641}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 106
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.33",
+      "publisherCode": "5.33",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 55 (printed page 51); word boxes {'xMin': 168.6614, 'yMin': 506.7766, 'xMax': 187.7834, 'yMax': 517.7066} to {'xMin': 336.3319, 'yMin': 518.7766, 'xMax': 385.7729, 'yMax': 529.7066}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 106
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.34",
+      "publisherCode": "5.34",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 55 (printed page 51); word boxes {'xMin': 168.6614, 'yMin': 546.1191, 'xMax': 188.0534, 'yMax': 557.0491} to {'xMin': 286.0391, 'yMin': 614.623, 'xMax': 332.6371, 'yMax': 625.553}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 107
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.35",
+      "publisherCode": "5.35",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 56 (printed page 52); word boxes {'xMin': 168.6614, 'yMin': 137.564, 'xMax': 187.7684, 'yMax': 148.494} to {'xMin': 393.8489, 'yMin': 194.0679, 'xMax': 417.0899, 'yMax': 204.9979}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 108
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-5.36",
+      "publisherCode": "5.36",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 56 (printed page 52); word boxes {'xMin': 168.6614, 'yMin': 221.4105, 'xMax': 187.9134, 'yMax': 232.3405} to {'xMin': 399.4029, 'yMin': 277.9144, 'xMax': 422.6439, 'yMax': 288.8444}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 10,
+            "printedPage": 109
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-6.01",
+      "publisherCode": "6.01",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 60 (printed page 56); word boxes {'xMin': 168.6614, 'yMin': 230.5297, 'xMax': 187.6094, 'yMax': 241.4597} to {'xMin': 211.1811, 'yMin': 311.0336, 'xMax': 283.9031, 'yMax': 321.9636}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 11,
+            "printedPage": 113
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-6.02",
+      "publisherCode": "6.02",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 60 (printed page 56); word boxes {'xMin': 168.6614, 'yMin': 338.3762, 'xMax': 187.6874, 'yMax': 349.3062} to {'xMin': 286.5931, 'yMin': 430.8801, 'xMax': 332.1021, 'yMax': 441.8101}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 11,
+            "printedPage": 114
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-6.03",
+      "publisherCode": "6.03",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 60 (printed page 56); word boxes {'xMin': 168.6614, 'yMin': 458.2226, 'xMax': 187.7304, 'yMax': 469.1526} to {'xMin': 239.4869, 'yMin': 526.7265, 'xMax': 316.0589, 'yMax': 537.6565}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 11,
+            "printedPage": 115
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-6.04",
+      "publisherCode": "6.04",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 60 (printed page 56); word boxes {'xMin': 168.6614, 'yMin': 554.0691, 'xMax': 188.0734, 'yMax': 564.9991} to {'xMin': 291.2921, 'yMin': 646.573, 'xMax': 329.7701, 'yMax': 657.503}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 11,
+            "printedPage": 116
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-6.05",
+      "publisherCode": "6.05",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 61 (printed page 57); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.8044, 'yMax': 221.4597} to {'xMin': 293.9021, 'yMin': 288.199, 'xMax': 340.3231, 'yMax': 299.129}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 11,
+            "printedPage": 118
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-6.06",
+      "publisherCode": "6.06",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 61 (printed page 57); word boxes {'xMin': 168.6614, 'yMin': 315.5415, 'xMax': 187.9814, 'yMax': 326.4715} to {'xMin': 417.4961, 'yMin': 357.2108, 'xMax': 437.2881, 'yMax': 368.1408}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 11,
+            "printedPage": 119
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-6.07",
+      "publisherCode": "6.07",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 62 (printed page 58); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.6044, 'yMax': 221.4597} to {'xMin': 400.9009, 'yMin': 291.0336, 'xMax': 444.0719, 'yMax': 301.9636}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 11,
+            "printedPage": 120
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-6.08",
+      "publisherCode": "6.08",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 62 (printed page 58); word boxes {'xMin': 168.6614, 'yMin': 318.3762, 'xMax': 187.9474, 'yMax': 329.3062} to {'xMin': 313.5111, 'yMin': 443.384, 'xMax': 333.3031, 'yMax': 454.314}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 11,
+            "printedPage": 121
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-6.09",
+      "publisherCode": "6.09",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 63 (printed page 59); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 187.9764, 'yMax': 221.4597} to {'xMin': 211.1811, 'yMin': 276.199, 'xMax': 242.6951, 'yMax': 287.129}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 11,
+            "printedPage": 122
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-6.10",
+      "publisherCode": "6.10",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 63 (printed page 59); word boxes {'xMin': 168.6614, 'yMin': 303.5415, 'xMax': 187.3914, 'yMax': 314.4715} to {'xMin': 392.1399, 'yMin': 327.5415, 'xMax': 433.9739, 'yMax': 338.4715}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 11,
+            "printedPage": 123
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-6.11",
+      "publisherCode": "6.11",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 64 (printed page 60); word boxes {'xMin': 168.6614, 'yMin': 197.9298, 'xMax': 187.3914, 'yMax': 208.8598} to {'xMin': 306.2299, 'yMin': 254.4337, 'xMax': 325.9179, 'yMax': 265.3637}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 11,
+            "printedPage": 124
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-7.01",
+      "publisherCode": "7.01",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 68 (printed page 64); word boxes {'xMin': 168.6614, 'yMin': 230.5297, 'xMax': 186.4394, 'yMax': 241.4597} to {'xMin': 408.4449, 'yMin': 287.0336, 'xMax': 469.6149, 'yMax': 297.9636}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 12,
+            "printedPage": 127
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-7.02",
+      "publisherCode": "7.02",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 68 (printed page 64); word boxes {'xMin': 168.6614, 'yMin': 314.3762, 'xMax': 186.5174, 'yMax': 325.3062} to {'xMin': 382.0499, 'yMin': 382.8801, 'xMax': 443.2109, 'yMax': 393.8101}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 12,
+            "printedPage": 128
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-7.03",
+      "publisherCode": "7.03",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 68 (printed page 64); word boxes {'xMin': 168.6614, 'yMin': 410.2226, 'xMax': 186.5604, 'yMax': 421.1526} to {'xMin': 239.4869, 'yMin': 466.7265, 'xMax': 316.0589, 'yMax': 477.6565}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 12,
+            "printedPage": 129
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-7.04",
+      "publisherCode": "7.04",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 69 (printed page 65); word boxes {'xMin': 168.6614, 'yMin': 210.5297, 'xMax': 186.9034, 'yMax': 221.4597} to {'xMin': 245.2881, 'yMin': 291.0336, 'xMax': 265.1471, 'yMax': 301.9636}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 12,
+            "printedPage": 131
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-7.05",
+      "publisherCode": "7.05",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 69 (printed page 65); word boxes {'xMin': 168.6614, 'yMin': 318.3762, 'xMax': 186.6344, 'yMax': 329.3062} to {'xMin': 415.5059, 'yMin': 330.3762, 'xMax': 445.5509, 'yMax': 341.3062}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 12,
+            "printedPage": 132
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-7.06",
+      "publisherCode": "7.06",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 69 (printed page 65); word boxes {'xMin': 168.6614, 'yMin': 357.7187, 'xMax': 186.8114, 'yMax': 368.6487} to {'xMin': 344.6859, 'yMin': 381.7187, 'xMax': 375.7829, 'yMax': 392.6487}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 12,
+            "printedPage": 133
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-7.07",
+      "publisherCode": "7.07",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 69 (printed page 65); word boxes {'xMin': 168.6614, 'yMin': 429.7612, 'xMax': 186.4344, 'yMax': 440.6912} to {'xMin': 501.7249, 'yMin': 441.7612, 'xMax': 532.8189, 'yMax': 452.6912}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 12,
+            "printedPage": 134
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-7.08",
+      "publisherCode": "7.08",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 69 (printed page 65); word boxes {'xMin': 168.6614, 'yMin': 469.1037, 'xMax': 186.7774, 'yMax': 480.0337} to {'xMin': 343.4669, 'yMin': 481.1037, 'xMax': 393.0539, 'yMax': 492.0337}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 12,
+            "printedPage": 135
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-7.09",
+      "publisherCode": "7.09",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 70 (printed page 66); word boxes {'xMin': 168.6614, 'yMin': 217.9298, 'xMax': 186.8064, 'yMax': 228.8598} to {'xMin': 315.0811, 'yMin': 283.5991, 'xMax': 349.9021, 'yMax': 294.5291}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 12,
+            "printedPage": 136
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-7.10",
+      "publisherCode": "7.10",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 70 (printed page 66); word boxes {'xMin': 168.6614, 'yMin': 310.9415, 'xMax': 186.2214, 'yMax': 321.8715} to {'xMin': 304.7879, 'yMin': 367.4455, 'xMax': 345.3769, 'yMax': 378.3755}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 12,
+            "printedPage": 137
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.01",
+      "publisherCode": "8.01",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 74 (printed page 70); word boxes {'xMin': 168.6614, 'yMin': 280.9298, 'xMax': 187.6044, 'yMax': 291.8598} to {'xMin': 239.0301, 'yMin': 373.4337, 'xMax': 297.9301, 'yMax': 384.3637}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 141
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.02",
+      "publisherCode": "8.02",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 74 (printed page 70); word boxes {'xMin': 168.6614, 'yMin': 400.7762, 'xMax': 187.6824, 'yMax': 411.7062} to {'xMin': 211.1811, 'yMin': 469.2801, 'xMax': 247.6251, 'yMax': 480.2101}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 142
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.03",
+      "publisherCode": "8.03",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 74 (printed page 70); word boxes {'xMin': 168.6614, 'yMin': 496.6226, 'xMax': 187.7254, 'yMax': 507.5526} to {'xMin': 239.4869, 'yMin': 565.1266, 'xMax': 316.0589, 'yMax': 576.0566}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 143
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.04",
+      "publisherCode": "8.04",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 75 (printed page 71); word boxes {'xMin': 168.6614, 'yMin': 217.9298, 'xMax': 188.0684, 'yMax': 228.8598} to {'xMin': 481.3201, 'yMin': 286.4337, 'xMax': 512.8351, 'yMax': 297.3637}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 144
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.05",
+      "publisherCode": "8.05",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 75 (printed page 71); word boxes {'xMin': 168.6614, 'yMin': 313.7762, 'xMax': 187.7994, 'yMax': 324.7062} to {'xMin': 245.7161, 'yMin': 459.9494, 'xMax': 267.4571, 'yMax': 470.8794}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 145
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.06",
+      "publisherCode": "8.06",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 75 (printed page 71); word boxes {'xMin': 168.6614, 'yMin': 487.2919, 'xMax': 187.9764, 'yMax': 498.2219} to {'xMin': 305.9051, 'yMin': 621.4652, 'xMax': 364.8041, 'yMax': 632.3952}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 146
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.07",
+      "publisherCode": "8.07",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 75 (printed page 71); word boxes {'xMin': 168.6614, 'yMin': 648.8077, 'xMax': 187.5994, 'yMax': 659.7377} to {'xMin': 322.7509, 'yMin': 660.8077, 'xMax': 342.5429, 'yMax': 671.7377}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 147
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.08",
+      "publisherCode": "8.08",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 75 (printed page 71); word boxes {'xMin': 168.6614, 'yMin': 688.1502, 'xMax': 187.9424, 'yMax': 699.0802} to {'xMin': 379.9269, 'yMin': 700.1502, 'xMax': 426.4019, 'yMax': 711.0802}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 147
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.09",
+      "publisherCode": "8.09",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 75 (printed page 71); word boxes {'xMin': 168.6614, 'yMin': 727.4927, 'xMax': 187.9714, 'yMax': 738.4227} to {'xMin': 197.0079, 'yMin': 739.4927, 'xMax': 216.8029, 'yMax': 750.4227}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 148
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.10",
+      "publisherCode": "8.10",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 76 (printed page 72); word boxes {'xMin': 168.6614, 'yMin': 197.9298, 'xMax': 187.3864, 'yMax': 208.8598} to {'xMin': 224.8569, 'yMin': 221.9298, 'xMax': 283.7569, 'yMax': 232.8598}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 149
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.11",
+      "publisherCode": "8.11",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 76 (printed page 72); word boxes {'xMin': 168.6614, 'yMin': 249.2722, 'xMax': 187.3864, 'yMax': 260.2022} to {'xMin': 312.3379, 'yMin': 273.2722, 'xMax': 347.9639, 'yMax': 284.2022}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 150
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.12",
+      "publisherCode": "8.12",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 76 (printed page 72); word boxes {'xMin': 168.6614, 'yMin': 300.6147, 'xMax': 187.5514, 'yMax': 311.5447} to {'xMin': 250.6699, 'yMin': 324.6147, 'xMax': 306.3899, 'yMax': 335.5447}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 150
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    },
+    {
+      "requirementKey": "nsqhs-2-2021-8.13",
+      "publisherCode": "8.13",
+      "normativeEditionKey": "edition:nsqhs-2-2021",
+      "normativeCaptureKey": "capture:f9432f4b52e8465d36f4ec5ff9c7bbc849d98f2877df05b3f6a37b16784d0f97",
+      "normativeLocator": "PDF page 76 (printed page 72); word boxes {'xMin': 168.6614, 'yMin': 351.9573, 'xMax': 187.6144, 'yMax': 362.8873} to {'xMin': 461.0649, 'yMin': 363.9573, 'xMax': 519.9629, 'yMax': 374.8873}",
+      "officialGuidanceReferences": [
+        {
+          "publicationKey": "acsqhc:nsqhs:accreditation-workbook",
+          "captureKey": "capture:acsqhc:nsqhs:accreditation-workbook:4efd1de5886a7ecff0d05aee",
+          "captureSha256": "4efd1de5886a7ecff0d05aeeeadaa4bb23a2b59a33c9e79bda0dffdda615e422",
+          "nativeVersionLabel": "1.0",
+          "publisherEditionAssertion": null,
+          "locator": {
+            "pdfPage": 13,
+            "printedPage": 151
+          },
+          "relation": "same-action-code-only"
+        }
+      ],
+      "guidanceLocatorStatus": "code-match-only"
+    }
+  ],
+  "nativeIdentityReceipt": ".local/accreditation-guidance-native-20261026/"
+}

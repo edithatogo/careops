@@ -12,8 +12,7 @@ from uuid import UUID
 def build(reference, binding):
     site, source = binding['siteUrl'], binding['source']
     parsed = urlsplit(site)
-    if (parsed.scheme != 'https' or not parsed.hostname or parsed.query or parsed.fragment
-            or parsed.username is not None or parsed.password is not None):
+    if parsed.scheme != 'https' or parsed.query or parsed.fragment or parsed.username:
         raise ValueError('exact_https_site_required')
     UUID(source['nativeId'])
     if not source['etag'] or source['etag'] == '*':

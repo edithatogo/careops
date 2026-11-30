@@ -14,7 +14,7 @@ import shutil
 import subprocess
 
 from ppg_workspace import validate
-from ppg_source_paths import forbidden_path
+from check_publication import forbidden_path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTSIDE_SOLUTION = {'page','list','library','template','guide','receipts','archive','view','downloadable-tool','example-package','index','manual-tool','fictional-example','operator-guide','optional-local-manual-tool','frozen-report','technical-evidence','control-file','native-script','metric-dictionary','frozen-technical-projection','field-contract','optional-read-only-maintenance-tool','maintained-template','fictional-input','input-contract','native-view','manual-tool-and-fixtures','file'}
@@ -181,12 +181,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--exercise-recovery',action='store_true')
-    parser.add_argument('--workspace',type=Path,help='Reviewed workspace root containing its own manifest and source; never inferred from this toolkit')
     args=parser.parse_args()
     if args.exercise_recovery:
         result=exercise_recovery(args.output);print(json.dumps(result));return
-    if args.workspace is None: raise ValueError('Explicit reviewed workspace root required')
-    result=inventory(args.workspace)
+    result=inventory()
     args.output.mkdir(parents=True,exist_ok=False)
     (args.output/'inventory.json').write_text(json.dumps(result,indent=2))
     print(json.dumps({k:result[k] for k in ['artefactCount','capabilityCount','unknownSolutionMembershipCount','nativeWrites']}))

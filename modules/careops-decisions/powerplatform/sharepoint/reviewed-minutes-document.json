@@ -1,0 +1,54 @@
+{
+  "schema": "decisions.workspace.sharepoint-flow.v1",
+  "flow": {
+    "name": "reviewed-minutes-document",
+    "status": "source-contract; native-output-parity-pending",
+    "trigger": {
+      "type": "manual",
+      "source": "Reviewed structured minutes in the bound SharePoint List"
+    },
+    "inputs": {
+      "sourceList": "dft_Minutes",
+      "sourceFields": [
+        "RecordKey",
+        "MeetingKey",
+        "SourceRevision"
+      ],
+      "reviewedNarrative": "Authoritative reviewed SharePoint fields; transcript interpretation is human preparation."
+    },
+    "connectorCalls": [
+      {
+        "connector": "SharePoint",
+        "action": "Get item and verify pinned source ETag"
+      },
+      {
+        "connector": "SharePoint",
+        "action": "Get items for existing output and generation reservation"
+      },
+      {
+        "connector": "SharePoint",
+        "action": "Create unique generation reservation in existing IntegrationLog"
+      },
+      {
+        "connector": "SharePoint",
+        "operationId": "SubmitDocGenForm",
+        "action": "Generate a document from a form"
+      },
+      {
+        "connector": "SharePoint",
+        "action": "Get file properties and verify provenance"
+      }
+    ],
+    "reviewGate": {
+      "required": true,
+      "outputStatus": "Draft",
+      "decisionAndActionIssuance": false
+    },
+    "retryPolicy": {
+      "type": "none"
+    },
+    "outputPolicy": "Reuse exact prior output without editing it; held/uncertain reservation stops another generation. New revision preserves edited original.",
+    "compiler": "clinical-hub-core/scripts/sharepoint_document_flow.py (standalone; no Decisions runtime import)",
+    "solution": "Decisions SharePoint meeting profile"
+  }
+}

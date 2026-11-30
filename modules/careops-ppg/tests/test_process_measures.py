@@ -83,6 +83,20 @@ class ProcessTests(unittest.TestCase):
         self.bundle['sources']['cases']['repeatReadVerified']=False
         with self.assertRaises(ValueError):measure(self.bundle)
 
+    def test_export_counts_require_actual_integers(self):
+        for count in (True, 1.0):
+            bundle = copy.deepcopy(self.bundle)
+            bundle['sources']['cases']['itemCount'] = count
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                measure(bundle)
+
+    def test_schema_version_requires_actual_integer(self):
+        for version in (True, 1.0):
+            bundle = copy.deepcopy(self.bundle)
+            bundle['schemaVersion'] = version
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                measure(bundle)
+
     def test_same_day_is_measurable_zero(self):
         self.bundle['sources']['assurance']['items'][2]['OccurredOn']='2026-10-03'
         r=measure(self.bundle)['durations']['decision-to-publication']

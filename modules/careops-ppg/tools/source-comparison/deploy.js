@@ -61,12 +61,9 @@ async function deploySourceComparison(inputs) {
     const beforeHash=await hash(before);
     const target=new TextEncoder().encode(inputs.manifest.text);
     if (beforeHash !== await hash(target)) {
-      if (beforeHash !== inputs.manifest.expectedSHA256) throw new Error('manifest changed since read');
-      const metadata=await api("web/GetFileByServerRelativeUrl('"+escape(path)+"')?$select=ETag");
-      const fresh=await bytesAt(path);
-      if (await hash(fresh)!==beforeHash) throw new Error('manifest concurrent change');
-      await api("web/GetFileByServerRelativeUrl('"+escape(path)+"')/$value",{method:'POST',
-        headers:{...writes,'X-HTTP-Method':'PUT','IF-MATCH':metadata.ETag,'Content-Type':'application/octet-stream'},body:target});
+      // Binary PUT has no qualified stale-write refusal on this target. Preserve
+      // the shared manifest and hand changed content to its existing owner.
+      throw new Error('manifest differs; qualified owner update required');
     }
     if(await hash(await bytesAt(path))!==await hash(target))throw new Error('manifest readback mismatch');
   }

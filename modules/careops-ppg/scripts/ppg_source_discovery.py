@@ -342,7 +342,7 @@ class _Publication(HTMLParser):
         self.link = None
         self.links = []
         self.text = []
-        self.has_password_field = False
+        self.password = False
         self.include_navigation = include_navigation
         self.navigation_depth = 0
 
@@ -368,7 +368,7 @@ class _Publication(HTMLParser):
         if tag == 'nav':
             self.navigation_depth += 1
         if tag == 'input' and attrs.get('type', '').lower() == 'password':
-            self.has_password_field = True
+            self.password = True
         if tag in ('h1', 'h2', 'h3', 'h4'):
             if self.heading:
                 raise ValueError('malformed publication heading')
@@ -434,7 +434,7 @@ def _checked_html(data, expected_title, include_navigation=False):
     if (parser.base_url_present or parser.main_count != 1 or not parser.main_closed or parser.ignore
             or parser.link is not None or parser.heading or parser.navigation_depth or len(titles) != 1
             or normalize(titles[0]) != normalize(expected_title)
-            or parser.has_password_field or re.search(r'access denied|verify you are human|page not found|captcha', main[:500], re.I)):
+            or parser.password or re.search(r'access denied|verify you are human|page not found|captcha', main[:500], re.I)):
         raise ValueError('publication shape, title or access/error representation differs')
     return parser, titles[0]
 

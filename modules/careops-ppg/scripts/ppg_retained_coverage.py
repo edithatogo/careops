@@ -106,7 +106,7 @@ def render(report, links):
     """Readable web ledger; source assertions and current derivation stay separate."""
     for href in links.values():
         u = urlsplit(href)
-        if u.scheme != 'https' or not u.netloc or u.username or bool(u.password):
+        if u.scheme != 'https' or not u.netloc or u.username or u.password:
             raise ValueError('Expected qualified HTTPS evidence link')
     parts = ['<h2>Retained-source coverage for the historical discharge-summary pilot</h2>',
              '<p>Current procedure/template authority is open and nonblocking. Provisional comparisons are not clinical decisions or verified current-edition reviews.</p>',

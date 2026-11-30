@@ -14,7 +14,7 @@ def text(value):
 
 def render(pack, evidence_url):
     uri = urlsplit(evidence_url)
-    if uri.scheme != 'https' or not uri.netloc or uri.username or bool(uri.password):
+    if uri.scheme != 'https' or not uri.netloc or uri.username or uri.password:
         raise ValueError('Expected safe qualified evidence link')
     if any(pack.get(k) is not False for k in ['policyApproved', 'publicationAuthorised', 'notificationsEnabled']) or pack.get('humanDecision') is not None:
         raise ValueError('Expected unapproved suggestion pack')

@@ -60,40 +60,50 @@ def config_checked(config):
 
 
 class Client:
-    """Only existing CLI status and explicit GET requests; no auth mutation commands."""
+    """Silent-only reads through the existing identity-pinned Microsoft CLI SDK."""
     def __init__(self, config):
         self.config = config
-        p = subprocess.run(['m365', 'status', '--output', 'json'], capture_output=True, timeout=30)
-        require(p.returncode == 0, 'saved_client_unavailable')
-        status = json.loads(p.stdout)
-        expected = config['identity']
-        require(status.get('connectionName') == config['connectionName'] and
-                all(str(status.get(a, '')).lower() == expected[b].lower() for a, b in
-                    [('connectedAs', 'username'), ('appTenant', 'tenantId'), ('appId', 'appId')]),
-                'saved_client_identity_mismatch')
+        identity = config.get('identity', {})
+        require(isinstance(identity.get('objectId'), str) and identity['objectId'].strip()
+                and isinstance(config.get('sdkDirectory'), str)
+                and Path(config['sdkDirectory']).is_absolute(),
+                'qualified_saved_binding_required')
+        self.adapter = Path(__file__).resolve().parents[1]/'tools/cited-evidence/cli-read.mjs'
 
     def get(self, url, binary=False):
         site = urlsplit(self.config['siteUrl'])
         target = urlsplit(url)
         require(target.scheme == site.scheme and target.netloc == site.netloc and
+                not target.username and not target.password and not target.fragment and
                 target.path.startswith(site.path + '/_api/'), 'request_outside_bound_site')
         with tempfile.TemporaryDirectory(prefix='ppg-evidence-get-') as tmp:
             out = Path(tmp) / 'response'
             try:
-                p = subprocess.run(['m365', 'request', '--method', 'get', '--url', url,
-                                    '--accept', 'application/octet-stream' if binary else 'application/json;odata=nometadata',
-                                    '--filePath', str(out), '--output', 'json'],
+                p = subprocess.run(['node', str(self.adapter)],
+                                   input=json.dumps({'config': self.config, 'url': url,
+                                                     'binary': binary, 'output': str(out)}).encode(),
                                    capture_output=True, timeout=60)
             except subprocess.TimeoutExpired:
                 raise EvidenceError('native_read_timeout') from None
-            if p.returncode:
-                # Keep response bodies/errors private; only classify known HTTP statuses.
-                message = (p.stderr + p.stdout).decode('utf-8', errors='replace')
-                code = re.search(r'(?:status(?: code)?[ :]+|\bHTTP[ /])([45]\d\d)\b', message, re.I)
-                status = int(code.group(1)) if code else None
-                raise EvidenceError('denied' if status in {401, 403} else 'missing' if status == 404 else 'native_read_failed')
+            try:
+                receipt = json.loads(p.stdout)
+            except (ValueError, TypeError):
+                raise EvidenceError('qualified_reader_invalid_receipt') from None
+            status = receipt.get('status') if isinstance(receipt, dict) else None
+            if p.returncode or status != 200 or receipt.get('identityVerified') is not True:
+                reason = receipt.get('reason') if isinstance(receipt, dict) else None
+                safe_reason = reason if isinstance(reason, str) and reason in {'saved_client_cache_unavailable',
+                    'native_transport_unavailable', 'SDK_VERSION_UNQUALIFIED',
+                    'SAVED_CLIENT_BINDING_MISMATCH', 'SAVED_ACCOUNT_MISMATCH',
+                    'EXACT_TARGET_ACCOUNT_MISMATCH', 'UNEXPIRED_SAME_CLIENT_TOKEN_REQUIRED',
+                    'SDKPrincipalUnverified', 'SDKTenantUnverified', 'SDKClientMismatch',
+                    'SDKObjectIdentityUnverified'} else 'native_read_failed'
+                raise EvidenceError('denied' if status in {401, 403} else
+                                    'missing' if status == 404 else safe_reason)
             require(out.is_file() and out.stat().st_size <= MAX_BYTES, 'native_response_limit')
             raw = out.read_bytes()
+            require(type(receipt.get('bytes')) is int and receipt['bytes'] == len(raw),
+                    'native_response_invalid')
             if binary:
                 return raw
             try:

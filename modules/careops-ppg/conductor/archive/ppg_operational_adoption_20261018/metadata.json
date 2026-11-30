@@ -1,0 +1,165 @@
+{
+  "track_id": "ppg_operational_adoption_20261018",
+  "type": "feature",
+  "status": "completed",
+  "created_at": "2026-10-18T00:00:00+10:00",
+  "description": "Owner and agent technical acceptance; other-person participation on optional roadmap",
+  "phase": "follow_on",
+  "execution_eligibility": "ready",
+  "dependencies": [
+    "ppg_process_reporting_20261016",
+    "ppg_guided_workspace_20261017"
+  ],
+  "owner_role": "This user and repository agents; no other human required",
+  "next_action": "Current owner/agent technical scope and removed-scope dispositions are complete. Reuse existing agent/native evidence; optional other-person access/expert/benefit work is roadmap-only, not an active track dependency. Real benefits remain Not measured and original historical full acceptance remains false. No invitations or additional identities.",
+  "native_qualified": false,
+  "full_track_acceptance_achieved": false,
+  "priority_rank": 3,
+  "task_slice_priority": {
+    "OA-01": 3,
+    "OA-03": 3,
+    "OA-02": 6,
+    "OA-04": 7,
+    "OA-05": 6
+  },
+  "capability_evidence": "docs/maturity-capability-plan-20261018.md",
+  "execution_route": "Existing qualified M365 CLI; scoped native fallback only where needed",
+  "dispatch_order": 999,
+  "readiness_scope": "First local/read-only preparation; native mutation requires current exact-target check and existing writer availability",
+  "fallback_next_action": "Use local CSV with fictional validation; no Forms, Power BI or participant dependency for the instrumentation slice.",
+  "slice_acceptance": "Reusable kit with sample/denominator/missingness definitions and fictional checks; real benefits remain unmeasured.",
+  "instrumentation": {
+    "implementation_status": "completed",
+    "route": "Existing local CSV and process-reporting CLI; standard library only",
+    "tests_passed": 22,
+    "real_benefits": "Not measured",
+    "ordinary_user_access": "unverified",
+    "forms": "deferred; no unmet capture need",
+    "power_bi": "conditional OA-04; not required",
+    "guide": "docs/operator-usability-observation.md",
+    "review": "conductor/archive/ppg_operational_adoption_20261018/reviews/20261018-observation-kit-review.md",
+    "review_20261027": {
+      "review": "conductor/archive/ppg_operator_usability_20261017/review-operator-observation-20261027.md",
+      "technicalKitComplete": true,
+      "focusedTests": 28,
+      "localSchemaGuardFixed": true,
+      "participantDependentTasksStillUnperformed": [
+        "OA-02",
+        "OA-06",
+        "OA-07"
+      ],
+      "actualParticipantSampleInThisReview": 0,
+      "realBenefits": "Not measured",
+      "nativeWrites": 0
+    }
+  },
+  "ordinary_user_acceptance": {
+    "inventory_evidence": ".local/access-inventory/20261018/summary.json",
+    "reviewer_availability": "No other-person availability required by current scope",
+    "observed_execution": "Unverified; deferred by user, not acceptance",
+    "recording_access": "No additional run-only grant observed in twelve inspected permission collections; effective execution unverified",
+    "guide": "docs/guided-workspace.md",
+    "permissions_changed": false,
+    "navigation_fix": {
+      "status": "native_saved_and_rendered",
+      "landing_version": "32.0",
+      "secondary_version": "1.0",
+      "main_task_links": 5,
+      "prior_content_preserved": true,
+      "evidence": ".local/usability/landing-simplification-20261018/"
+    },
+    "status": "removed_from_active_scope_optional_roadmap"
+  },
+  "review_intelligence_extension": {
+    "status": "instrumentation_complete_owner_agent_scope",
+    "tasks": [
+      "OA-06"
+    ],
+    "plan": "conductor/ppg-review-intelligence.md",
+    "native_qualified": true,
+    "qualification_scope": "Manual outcome templates/reports in existing evidence library; blank and fictional qualification only. Actual observations, clinical authority and ordinary-user access unverified.",
+    "outcome_instrumentation_verified": true,
+    "real_benefits": "not_measured",
+    "actual_observations_complete": false,
+    "ordinary_user_access": "unverified_not_required_for_current_scope",
+    "review": "conductor/review-intelligence-extensions-review-20261021.md"
+  },
+  "technical_usability_result": {
+    "status": "published_native_readback_and_current_account_rendering_verified",
+    "configured_cycles": 2,
+    "cycle_runs": 72,
+    "cycle_actions": 18600,
+    "real_user_sample": 0,
+    "benefits": "not measured",
+    "third_party_testing": "user_deferred",
+    "guide": "docs/recovery-qualification-20261021.md"
+  },
+  "updated_at": "2026-10-27",
+  "third_party_scope_consolidated_20261023": {
+    "userDeferred": true,
+    "sequence": "last",
+    "includes": [
+      "SP-07d ordinary-user exercise",
+      "OA-02 ordinary-user functional access",
+      "OA-06 actual reviewer usefulness/benefit",
+      "SP-07b actual third-party substantive decisions",
+      "Repo-wide participant/expert/adoption reviews"
+    ],
+    "runtimeAcceptanceUnverified": true,
+    "technicalAgentReviewsDeferred": false
+  },
+  "archived_at": "2026-10-23",
+  "archive_disposition": "completed_owner_agent_technical_scope_other_person_requirements_removed_to_roadmap",
+  "closeout_20261023": {
+    "reviewedTasks": 7,
+    "deliveredTasks": [
+      "OA-01",
+      "OA-03",
+      "OA-04",
+      "OA-05"
+    ],
+    "unperformedTasks": [
+      "OA-02",
+      "OA-06",
+      "OA-07"
+    ],
+    "actualParticipantSample": 0,
+    "benefits": "Not measured",
+    "nativeWrites": 0,
+    "reportingRoute": "existing Lists/CSV; Power BI not required",
+    "report": "docs/adoption-closeout-20261023.md"
+  },
+  "eligibility_continuation_20261023": {
+    "handoff": "docs/ce-sv-dv-oa-handoff-20261023.md",
+    "full_acceptance": false,
+    "native_business_writes": 0,
+    "ordinary_user_sessions": 0,
+    "benefits": "Not measured",
+    "substantive_decisions": 0,
+    "user_deferral_preserved": true
+  },
+  "scope_update_20261028": {
+    "requiredHumanParticipants": [
+      "this user"
+    ],
+    "otherPersonRequirementRemoved": true,
+    "removedTasks": [
+      "OA-02 other-person testing",
+      "OA-06 participant studies",
+      "OA-07 external panels"
+    ],
+    "agentTechnicalReviewSubstituted": true,
+    "ownerAgentScopeDispositionComplete": true,
+    "otherAccountAccessVerified": false,
+    "actualBenefitsMeasured": false,
+    "historicalFullAcceptance": false,
+    "roadmap": "docs/roadmap-owner-agent-review-20261028.md"
+  },
+  "required_human_participants": [
+    "this user"
+  ],
+  "third_party_review_required": false,
+  "ordinary_user_acceptance_required": false,
+  "weekly_digest_suppression_required": false,
+  "full_track_acceptance_scope": "Original pre-28-October participant/adoption/benefit acceptance; historical false does not gate current completed owner/agent technical scope"
+}

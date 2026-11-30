@@ -1,0 +1,105 @@
+{
+  "contractVersion": 1,
+  "fixtureOnly": true,
+  "nativeWrites": false,
+  "observations": [
+    {
+      "ObservationKey": "obs1",
+      "EvidenceVersionKey": "ev3",
+      "Method": "Fictional direct record observation",
+      "ObservedAt": "2026-03-31",
+      "SampleSize": 5,
+      "Limitations": ["Fictional convenience sample; no real service activity is represented."],
+      "AccessClass": "fictional"
+    }
+  ],
+  "findings": [
+    {
+      "FindingKey": "find1",
+      "AssessmentKey": "a1",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "scope1",
+      "ReviewContextKey": "ctx1",
+      "ObservationKey": "obs1",
+      "EvidenceLocators": [
+        {"EvidenceVersionKey": "ev3", "Locator": "fictional audit sample, rows 1-5"}
+      ],
+      "FindingText": "Fictional observation identifies an improvement opportunity.",
+      "State": "human-recorded"
+    }
+  ],
+  "actionReferences": [
+    {
+      "ActionReferenceKey": "actref1",
+      "FindingKey": "find1",
+      "SourceSystem": "fake-hub",
+      "RecordType": "Action",
+      "RecordKey": "action-17",
+      "RecordVersion": "1",
+      "OwnerRoleRef": "owner1",
+      "DueDate": "2026-03-20",
+      "State": "completed",
+      "Overdue": false,
+      "CompletedAt": "2026-03-18",
+      "CompletionEvidenceVersionKey": "ev3"
+    }
+  ],
+  "measurements": [
+    {
+      "MeasurementKey": "m1",
+      "FindingKey": "find1",
+      "ActionReferenceKey": "actref1",
+      "IndicatorVersionKey": "ind1",
+      "EvidenceVersionKey": "ev1",
+      "Phase": "baseline",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-01-31",
+      "Numerator": 2,
+      "Denominator": 5,
+      "Limitations": ["Fictional baseline sample only."]
+    },
+    {
+      "MeasurementKey": "m2",
+      "FindingKey": "find1",
+      "ActionReferenceKey": "actref1",
+      "IndicatorVersionKey": "ind1",
+      "EvidenceVersionKey": "ev3",
+      "Phase": "follow-up",
+      "PeriodStart": "2026-03-01",
+      "PeriodEnd": "2026-03-31",
+      "Numerator": 3,
+      "Denominator": 5,
+      "Limitations": ["Fictional follow-up sample; no causal inference is supported."]
+    }
+  ],
+  "effectivenessJudgements": [
+    {
+      "JudgementKey": "judge1",
+      "FindingKey": "find1",
+      "ActionReferenceKey": "actref1",
+      "BaselineMeasurementKey": "m1",
+      "FollowUpMeasurementKey": "m2",
+      "Outcome": "inconclusive",
+      "ActorIdentityRef": "reviewer1",
+      "JudgedAt": "2026-04-02",
+      "Rationale": "Fictional samples are too small and limited to conclude effectiveness."
+    }
+  ],
+  "scopeReuse": [
+    {
+      "SourceScopeKey": "scope1",
+      "TargetScopeKey": "scope2",
+      "SourceMappingKey": "map3",
+      "TargetMappingKey": "map-scope2",
+      "RequirementKey": "fixture-action",
+      "EvidenceVersionKey": "ev3",
+      "Decision": "unknown",
+      "AutoInherited": false,
+      "Rationale": "Fictional target scope requires its own applicability review."
+    }
+  ],
+  "principalEvidenceAccess": {
+    "reviewer1": ["ev1", "ev3"],
+    "restricted1": []
+  }
+}

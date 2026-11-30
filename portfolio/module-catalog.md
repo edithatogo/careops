@@ -1,3 +1,5 @@
+> **Current selection/ownership:** [Capability contract](module-capabilities.json) and [standard suite](../docs/standard-suite.md). Every module is optional. Clinical Hub is a logical Decisions child that also stands alone; PPG owns policy management with optional standards/accreditation; Catalogue is the dataset/resource catalogue including clinical registries. Physical source paths below remain unchanged.
+
 # CareOps module catalog
 
 ## Current source map — 6 November 2026
@@ -9,6 +11,7 @@ There are three distinct states: **integrated source** included in the parent ch
 | Module | Current or intended path | Role | Current state |
 | --- | --- | --- | --- |
 | `careops-approve` | `careops-approve/` | Intake, validation, routing and human approval capture | Integrated source; CareOps is canonical |
+| [`careops-improvement`](../modules/careops-improvement/README.md) | `modules/careops-improvement/` | Federated improvement initiatives and reporting | Integrated source; stopped-flow and native qualification remain open |
 | `careops-decisions` | `modules/careops-decisions/` | Committee and formal decision governance | Integrated source; CareOps is canonical |
 | `careops-process` | `modules/careops-process/` | Minimised process events, process intelligence and conformance | Integrated source; CareOps is canonical |
 | `careops-incidents` | `modules/careops-incidents/` | Governed safety analytics and controlled signal boundaries | Integrated source; predecessor history retained separately |
@@ -16,12 +19,12 @@ There are three distinct states: **integrated source** included in the parent ch
 | `careops-finance` | `modules/careops-finance/` | Finance reporting, semantic models and reusable ALM patterns | Integrated source; CareOps is canonical |
 | `clinical-hub-core` | `modules/clinical-hub-core/` | Meeting and DDMS source; private native evidence stays external | Integrated source; CareOps is canonical |
 | `careops-ppg` | `modules/careops-ppg/` | Policy/procedure/guideline lifecycle tools | Integrated source; CareOps is canonical |
-| `careops-rims` | `modules/careops-rims/` | Publication ingestion, attribution and reporting | Optional pinned submodule |
+| `careops-rims` | `modules/careops-rims/` | Publication ingestion, attribution and reporting | Integrated source; CareOps is canonical |
 | `careops-sim` | `modules/careops-sim/` | Independent Rust/Kairos simulation and scenario/result contracts | Optional pinned submodule; native/runtime acceptance remains separate |
 | `careops-workforce` | `modules/careops-workforce/` | Power BI workforce analytics, forecasts and planning | Integrated source |
 | `careops-registration-assurance` | `modules/careops-registration-assurance/` | Synthetic-only evidence qualification, human review, engagement coverage and bounded job/replay reference models | Integrated source — partial; no approved PIE, native deployment or authority writes |
 | `careops-medical-job-planning` | `modules/careops-medical-job-planning/` | Synthetic-only strict planning domain and reference arithmetic; separate from Workforce BI | Integrated source — partial synthetic domain only; no native app, approved industrial rule or live records |
-| `careops-catalogue` | `modules/careops-catalogue/` (planned) | Native SharePoint data-product discovery; two-List/one-Library core before optional layers | Catalogued in-tree proposal; not an implemented module or deployed site |
+| `careops-catalogue` | `modules/careops-catalogue/` (planned) | CKAN-inspired catalogue, implemented natively in SharePoint; two-List/one-Library core before optional layers | Catalogued in-tree proposal; not an implemented module or deployed site |
 | `careops-legacy-migration` | `modules/careops-legacy-migration/` (intended) | Legacy-system discovery, migration, reconciliation and decommissioning | Catalogued under historical repository slug; existing rename/cutover decisions remain separate |
 
 The Conductor source at `.agents/plugins/conductor` is a development submodule, not a CareOps operational capability. It is separate from the selected module rows above. See [checkout instructions](../README.md#repository-topology) rather than using historical submodule examples for integrated source.
@@ -57,9 +60,11 @@ This catalog does not authorise deleting predecessor repositories, changing thei
 
 ## Catalogue integration boundary — proposed 6 November 2026
 
-The planned `careops-catalogue` is an optional reference/discovery layer. Its first usable release is native SharePoint Lists/Libraries, forms and views, without a bespoke SPFx React app, CKAN runtime or premium/Copilot dependency.
+The planned `careops-catalogue` is an optional reference/discovery layer **based on CKAN's catalogue model and core user journeys**, implemented natively in SharePoint Lists/Libraries, forms and views. It does not depend on a bespoke SPFx React app, CKAN runtime or premium/Copilot capability. The [CKAN reference mapping](../docs/clinical-data-catalogue/architecture.md#ckan-reference-model-and-functional-baseline) separates retained concepts, SharePoint adaptations, CareOps additions and deliberate omissions.
 
-Later approved read-only references may surface Approve requests, Decisions evidence, PPG documents, RIMS publications, Clinical Hub packs, approved Process/Incidents aggregates, Costing/Finance data products, Sim synthetic scenarios and migration inventories. Each source module retains its authoritative records and workflow. The [catalogue ownership map](../docs/clinical-data-catalogue/architecture.md#careops-capability-integration-map) and [ordered milestones](../conductor/tracks/ckan_catalogue_20261106/plan.md) define the boundaries.
+The catalogue follows the existing [suite integration plan](../conductor/suite-delivery.md), its [source-composition process](../conductor/suite-delivery.md#source-composition-execution-plan--25-october-2026), and the [parent module profile](../.careops/module.json). The [catalogue plan's integration section](../conductor/tracks/ckan_catalogue_20261106/plan.md#relationship-to-the-careops-integration-plan) and [machine-readable references](../conductor/tracks/ckan_catalogue_20261106/metadata.json) record its intended in-tree location and admission sequence. This is a planning registration: do not add it to the actual integrated-source registry until source/configuration has been implemented and qualified. No standalone catalogue repository or CKAN source import is required.
+
+Later approved read-only references may surface Approve requests, Decisions evidence, PPG documents, RIMS publications, Clinical Hub packs, approved Process/Incidents aggregates, Costing/Finance data products, Sim synthetic scenarios and migration inventories. Each source module retains its authoritative records and workflow. The [catalogue ownership map](../docs/clinical-data-catalogue/architecture.md#careops-capability-integration-map) and [ordered milestones](../conductor/tracks/ckan_catalogue_20261106/plan.md) define the boundaries. M0/M1 deliver the usable core before M2-M4 add quality, optional capability integration and enhanced discovery; those additions must not become new core prerequisites.
 
 ## Topology decision
 

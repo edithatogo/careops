@@ -1,0 +1,173 @@
+{
+  "contractVersion": 2,
+  "fixtureOnly": true,
+  "nativeWrites": false,
+  "expectations": [
+    {
+      "ExpectationKey": "fixture:expectation:guidance:action",
+      "ExpectationVersionKey": "fixture:expectation:guidance:action:v1",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "scope-org",
+      "Provenance": "official-guidance",
+      "Title": "Optional evidence examples from fictional guidance",
+      "Rationale": "Examples inform discussion but are not mandatory requirements.",
+      "PublisherObligation": false,
+      "EffectiveFrom": "2026-01-01",
+      "EffectiveTo": null,
+      "Source": {
+        "PublicationKey": "fixture:publication:guidance",
+        "EditionKey": "fixture:edition:guidance:2026",
+        "CaptureKey": "fixture:capture:guidance",
+        "SHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "SourceURL": "https://example.invalid/fictional-guidance.pdf",
+        "Locator": "fictional page 3",
+        "AppliesToFrameworkKey": "fixture-edition-1"
+      }
+    },
+    {
+      "ExpectationKey": "fixture:expectation:local:action",
+      "ExpectationVersionKey": "fixture:expectation:local:action:v1",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "service-a",
+      "Provenance": "local-expectation",
+      "Title": "Fictional local review prompt",
+      "Rationale": "A service-specific prompt; not publisher text.",
+      "PublisherObligation": false,
+      "AuthorIdentityRef": "fixture:role:local-expectation-owner",
+      "EffectiveFrom": "2026-01-01",
+      "EffectiveTo": null
+    }
+  ],
+  "responsibilities": [
+    {
+      "ResponsibilityKey": "fixture:responsibility:owner",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "service-a",
+      "ResponsibilityType": "accountable-owner",
+      "Disposition": "assigned",
+      "IdentityRef": "fixture:role:accountable-owner",
+      "IdentityKind": "fictional-role",
+      "IdentityVerified": false,
+      "EffectiveFrom": "2026-01-01",
+      "EffectiveTo": null
+    },
+    {
+      "ResponsibilityKey": "fixture:responsibility:custodian",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "service-a",
+      "ResponsibilityType": "evidence-custodian",
+      "Disposition": "assigned",
+      "IdentityRef": "fixture:role:evidence-custodian",
+      "IdentityKind": "fictional-role",
+      "IdentityVerified": false,
+      "EffectiveFrom": "2026-01-01",
+      "EffectiveTo": null
+    },
+    {
+      "ResponsibilityKey": "fixture:responsibility:delegate",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "service-a",
+      "ResponsibilityType": "delegate",
+      "Disposition": "assigned",
+      "IdentityRef": "fixture:role:delegate",
+      "IdentityKind": "fictional-role",
+      "IdentityVerified": false,
+      "EffectiveFrom": "2026-01-01",
+      "EffectiveTo": "2026-12-31"
+    },
+    {
+      "ResponsibilityKey": "fixture:responsibility:unknown-owner",
+      "RequirementKey": "fixture-clause",
+      "ScopeKey": "service-b",
+      "ResponsibilityType": "accountable-owner",
+      "Disposition": "unknown",
+      "UnknownReason": "No authorized service owner identity was selected for this fictional scope.",
+      "EffectiveFrom": "2026-01-01",
+      "EffectiveTo": null
+    }
+  ],
+  "evidenceReviews": [
+    {
+      "EvidenceReviewKey": "fixture:evidence-review:stale",
+      "EvidenceVersionKey": "ev1",
+      "ScopeKey": "service-a",
+      "ObservationStart": "2026-03-01",
+      "ObservationEnd": "2026-03-31",
+      "ReviewBy": "2026-04-30",
+      "Limitations": [
+        "Fictional policy text does not prove implementation or sufficiency."
+      ],
+      "Sufficiency": "not-assessed"
+    },
+    {
+      "EvidenceReviewKey": "fixture:evidence-review:human",
+      "EvidenceVersionKey": "ev3",
+      "ScopeKey": "service-b",
+      "ObservationStart": "2026-05-01",
+      "ObservationEnd": "2026-05-02",
+      "ReviewBy": "2027-05-02",
+      "Limitations": [
+        "Fictional sample; no service performance is represented."
+      ],
+      "Sufficiency": "more-evidence-requested",
+      "ActorIdentityRef": "fixture:role:reviewer",
+      "ActorVerified": false,
+      "DecisionRef": "fixture:decision:request-more-evidence",
+      "JudgedAt": "2026-05-03",
+      "Rationale": "Fictional human review requires a separate evidence item."
+    }
+  ],
+  "scopeReuse": [
+    {
+      "ReuseDecisionKey": "fixture:reuse:applicable",
+      "SourceScopeKey": "scope-org",
+      "TargetScopeKey": "service-a",
+      "RequirementKey": "fixture-action",
+      "EvidenceVersionKey": "ev1",
+      "MappingKey": "map-service-a",
+      "Decision": "applicable",
+      "Rationale": "Fictional explicit target-scope review.",
+      "AutoInherited": false,
+      "DecisionRef": "fixture:decision:reuse-a",
+      "ActorIdentityRef": "fixture:role:reviewer",
+      "ActorVerified": false,
+      "DecidedAt": "2026-05-03"
+    },
+    {
+      "ReuseDecisionKey": "fixture:reuse:supplementary",
+      "SourceScopeKey": "scope-org",
+      "TargetScopeKey": "service-b",
+      "RequirementKey": "fixture-action",
+      "EvidenceVersionKey": "ev1",
+      "MappingKey": "map-service-b",
+      "Decision": "supplementary-evidence-needed",
+      "Rationale": "Fictional source evidence does not cover a local process difference.",
+      "AutoInherited": false,
+      "SupplementaryEvidenceKeys": [
+        "fixture:evidence:local-process"
+      ],
+      "DecisionRef": "fixture:decision:reuse-b",
+      "ActorIdentityRef": "fixture:role:reviewer",
+      "ActorVerified": false,
+      "DecidedAt": "2026-05-03"
+    },
+    {
+      "ReuseDecisionKey": "fixture:reuse:unknown",
+      "SourceScopeKey": "scope-org",
+      "TargetScopeKey": "service-b",
+      "RequirementKey": "fixture-clause",
+      "EvidenceVersionKey": "ev3",
+      "MappingKey": "map-service-b-clause",
+      "Decision": "unknown",
+      "Rationale": "Fictional source does not establish whether this subclause applies.",
+      "AutoInherited": false
+    }
+  ],
+  "migration": {
+    "mode": "additive-conditional-only",
+    "preserveExistingKeys": true,
+    "preserveHumanEdits": true,
+    "preserveNativeVersionHistory": true,
+    "rewriteExistingRecords": false
+  }
+}

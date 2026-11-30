@@ -1,0 +1,41 @@
+{
+  "dataset_id": "jsa_osl_unit_group",
+  "flow_name": "bronze_jsa_osl_unit_group_intake",
+  "landing_url": "https://www.jobsandskills.gov.au/data/occupation-shortage",
+  "download_host": "www.jobsandskills.gov.au",
+  "data_sheet": "{year} Unit group Shortage List",
+  "context_sheet": "Contents",
+  "dimension_headers": [
+    "Unit group Code",
+    "Unit group title",
+    "NS - No Shortage\nS - Shortage\nR - Regional Shortage\nM - Metropolitan Shortage",
+    "Shortage Driver",
+    "Skill Level",
+    "Major Occupation Group"
+  ],
+  "selection": "Every publisher occupation row and all six source columns, plus exact original and complete context; national ratings only, without state inference or row cap",
+  "schema_version": 1,
+  "acquisition_max_bytes": 30000000,
+  "licence_reference": "https://www.jobsandskills.gov.au/copyright-and-disclaimer",
+  "licence_statement": "CC BY 4.0 general JSA terms, subject to stated exclusions and attribution",
+  "attribution": "Jobs and Skills Australia, Unit Group Shortage List (ANZSCO 2022)",
+  "workbook_sheets": [
+    "Contents",
+    "{year} Unit group Shortage List"
+  ],
+  "layout": "rows",
+  "header_row": 8,
+  "required_dimension_indexes": [
+    0,
+    1,
+    2,
+    4,
+    5
+  ],
+  "release_precision": "year",
+  "annual_filename_suffix": "_unit_group_shortage_list_-_4_digit_anzsco",
+  "required_title_cells": {
+    "A5": "{year} Unit group Shortage List (ANZSCO 2022)",
+    "C7": "{year} National Rating"
+  }
+}

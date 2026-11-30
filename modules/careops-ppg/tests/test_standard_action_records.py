@@ -1,4 +1,3 @@
-from portable_standard_fixtures import frameworks, supplement
 import copy
 import hashlib
 import json
@@ -9,8 +8,8 @@ from scripts.ppg_standard_action_records import records
 
 class ActionRecords(unittest.TestCase):
     def setUp(self):
-        self.frameworks = frameworks()
-        self.supplement = supplement(6)
+        self.frameworks = json.loads(Path('config/review-intelligence/frameworks-v1.json').read_text())
+        self.supplement = json.loads(Path('config/review-intelligence/nsqhs2-standard6-actions-v1.json').read_text())
         self.raw = b'fictional source for offline contract test'
         self.supplement['sourceSha256'] = hashlib.sha256(self.raw).hexdigest()
 
@@ -18,7 +17,7 @@ class ActionRecords(unittest.TestCase):
         r = records(self.frameworks, self.supplement, self.raw)
         self.assertEqual(len(r), 11)
         self.assertEqual(r[-1]['record']['RequirementCode'], '6.11')
-        self.assertTrue(all(x['record']['ParentRequirementKey']=='fictional-framework-v1-6' for x in r))
+        self.assertTrue(all(x['record']['ParentRequirementKey']=='nsqhs-2-2021-6' for x in r))
         self.assertTrue(all('Non-normative' in x['record']['RequirementText'] for x in r))
 
     def test_refuses_changed_source_duplicate_and_other_edition_parent(self):
@@ -26,16 +25,16 @@ class ActionRecords(unittest.TestCase):
         for change in ['duplicate', 'parent']:
             s=copy.deepcopy(self.supplement)
             if change=='duplicate': s['requirements'].append(s['requirements'][0])
-            else: s['requirements'][0]['parentRequirementId']='fictional-draft-1'
+            else: s['requirements'][0]['parentRequirementId']='nsqhs-3-draft-1'
             with self.assertRaises(ValueError): records(self.frameworks,s,self.raw)
 
     def test_clinical_governance_index_is_complete_and_separate_from_standard_six(self):
-        s=supplement(1)
+        s=json.loads(Path('config/review-intelligence/nsqhs2-standard1-actions-v1.json').read_text())
         s['sourceSha256']=hashlib.sha256(self.raw).hexdigest()
         rows=records(self.frameworks,s,self.raw)
         self.assertEqual([r['record']['RequirementCode'] for r in rows],
                          [f'1.{n:02d}' for n in range(1,34)])
-        self.assertTrue(all(r['record']['ParentRequirementKey']=='fictional-framework-v1-1' for r in rows))
+        self.assertTrue(all(r['record']['ParentRequirementKey']=='nsqhs-2-2021-1' for r in rows))
         self.assertTrue(all(10<=r['pdfPage']<=16 and r['printedPage']==r['pdfPage']-4
                             for r in s['requirements']))
         six=records(self.frameworks,self.supplement,self.raw)
@@ -45,7 +44,7 @@ class ActionRecords(unittest.TestCase):
     def test_available_indexes_are_complete_with_no_cross_supplement_key_collision(self):
         keys=set()
         for standard,count in [(1,33),(2,14),(3,19),(4,15),(5,36),(6,11),(7,10),(8,13)]:
-            s=supplement(standard)
+            s=json.loads(Path(f'config/review-intelligence/nsqhs2-standard{standard}-actions-v1.json').read_text())
             s['sourceSha256']=hashlib.sha256(self.raw).hexdigest()
             rows=records(self.frameworks,s,self.raw)
             self.assertEqual([r['record']['RequirementCode'] for r in rows],

@@ -9,7 +9,8 @@ from test_prepared_closure_check import Expressions
 from build_prepared_revision_check import build_actions as prepared_reader
 from build_prepared_readiness_check import build_actions as readiness_reader
 from build_multisource_case_context import (with_eligible_sources, with_readonly_preparation_source,
-    with_ownership_projection_source, digest, _check_context_shape, _projection_source_uri)
+    with_ownership_projection_source, with_additional_context_sources, with_additional_ownership_projection_sources,
+    digest, _check_context_shape, _projection_source_uri)
 from build_operator_entry import _flatten
 from build_selected_event_routes import audit_actions
 
@@ -27,6 +28,50 @@ def fixture(required_roles=None):
 
 
 class ReadonlyPreparationSourceTests(unittest.TestCase):
+    def test_preparation_extension_retains_appended_projection_scopes(self):
+        flow,profiles=fixture()
+        extra={**profiles[1],'UniqueId':'00000000-0000-4000-8000-000000000003',
+               'DocumentUID':'FICTIONAL-POLICY-3','DocumentReference':'https://example.invalid/site/source3.txt'}
+        flow=with_additional_context_sources(flow,[extra],digest(flow['properties']['definition']))
+        flow=with_ownership_projection_source(flow,profiles[1]['UniqueId'],digest(flow['properties']['definition']))
+        flow=with_additional_ownership_projection_sources(flow,[extra['UniqueId']],digest(flow['properties']['definition']))
+        out=with_readonly_preparation_source(flow,profiles[1]['UniqueId'],digest(flow['properties']['definition']))
+        self.assertEqual(_check_context_shape(out['properties']['definition']),profiles+[extra])
+        expression=_flatten(out['properties']['definition']['actions'])['SourceProfiles_operation']['expression'].replace("triggerBody()?['text']","outputs('Test_operation')")
+        for operation in ('Project ownership','Check preparation','Check readiness','Close review'):
+            actual=Expressions(outputs={'Test_operation':operation,'SourceProfiles_selected':extra}).evaluate(expression)
+            self.assertEqual(actual,operation=='Project ownership')
+
+    def test_context_append_preserves_qualified_bounded_coverage_reader(self):
+        flow,profiles=fixture()
+        out=with_readonly_preparation_source(flow,profiles[1]['UniqueId'],digest(flow['properties']['definition']),
+            required_fictional_roles=['FICTIONAL content-review role'])
+        reader=_flatten(out['properties']['definition']['actions'])['Readiness_consultation_before']
+        reader['inputs']['parameters']['parameters/uri']+='?$top=5000'
+        original=copy.deepcopy(out)
+        addition={**profiles[1],'UniqueId':'00000000-0000-4000-8000-000000000003',
+                  'DocumentReference':'https://example.invalid/site/source3.txt'}
+        candidate=with_additional_context_sources(out,[addition],digest(out['properties']['definition']))
+        self.assertEqual(out,original)
+        self.assertEqual(_check_context_shape(candidate['properties']['definition']),profiles+[addition])
+        self.assertEqual(_flatten(candidate['properties']['definition']['actions'])['Readiness_consultation_before'],reader)
+        # Pagination refusal and all role/coverage logic stay exact.
+        self.assertEqual(_flatten(candidate['properties']['definition']['actions'])['Ready_consultation_Runtime_guard'],
+                         _flatten(out['properties']['definition']['actions'])['Ready_consultation_Runtime_guard'])
+
+    def test_bounded_coverage_rejects_other_queries_and_guard_drift(self):
+        flow,profiles=fixture()
+        out=with_readonly_preparation_source(flow,profiles[1]['UniqueId'],digest(flow['properties']['definition']),
+            required_fictional_roles=['FICTIONAL content-review role'])
+        for query in ('?$top=1','?$top=5000&$filter=Id gt 3','?$skiptoken=hidden'):
+            changed=copy.deepcopy(out)
+            _flatten(changed['properties']['definition']['actions'])['Readiness_consultation_before']['inputs']['parameters']['parameters/uri']+=query
+            with self.assertRaises(ValueError):_check_context_shape(changed['properties']['definition'])
+        changed=copy.deepcopy(out);nodes=_flatten(changed['properties']['definition']['actions'])
+        nodes['Readiness_consultation_before']['inputs']['parameters']['parameters/uri']+='?$top=5000'
+        nodes['Ready_consultation_Receipt']['inputs']['coverageHistoryComplete']='@true'
+        with self.assertRaises(ValueError):_check_context_shape(changed['properties']['definition'])
+
     def test_projection_can_follow_preparation_without_replacing_its_profile(self):
         original,profiles=fixture()
         source=profiles[1]['UniqueId']

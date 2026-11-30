@@ -54,7 +54,7 @@ def inspect(snapshot: dict, source: str, ledger: dict, allowed: set[str]) -> dic
                     and ack.get('sourceSha256') == plan['sourceSha256']
                     and ack.get('effect') == 'retain_unchanged'
                     and all(isinstance(ack.get(k), str) and ack[k].strip()
-                            for k in ('actor', 'evidenceReference', 'decisionEvidence'))]
+                            for k in ('actor', 'evidenceReference', 'decisionEvidence', 'baseContractHash'))]
     # Duplicate acknowledgements cannot make an ambiguous contract look settled.
     acknowledged = sorted(set(acknowledged)) if len(set(acknowledged)) == len(acknowledged) else []
     by_row = {r['sourceRow']: r for r in snapshot['records']}

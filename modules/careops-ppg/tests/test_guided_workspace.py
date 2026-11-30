@@ -19,6 +19,24 @@ class GuidedWorkspaceTests(unittest.TestCase):
         self.assertFalse(any(c in encoded for c in "&<>"))
         self.assertEqual(value,json.loads(encoded))
 
+    def test_form_binding_rejects_unsafe_or_ambiguous_paths(self):
+        for path in [None, 123, '', '/', '//other.example/sites/demo',
+                     '/sites/demo\\other', '/sites/demo\n', '/sites/demo\t',
+                     '/sites/demo/../other', '/sites/demo/./other',
+                     '/sites/demo%2fother', '/sites/demo%5cother',
+                     '/sites/demo?x=1', '/sites/demo#fragment',
+                     "/sites/demo' + [$Other] + '", '/sites/demo/', '/sites//demo']:
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                bind_form({'href': '{{workspacePath}}/Lists/Cases'}, path)
+
+    def test_valid_nested_form_binding_preserves_all_other_content(self):
+        template = {'href': "='{{workspacePath}}/Lists/Review'", 'label': 'Keep & <text>',
+                    'nested': [False, None, {'value': '{{workspacePath}}'}]}
+        result = bind_form(template, '/teams/Fictional-Team/sub_web')
+        self.assertEqual(result['nested'], [False, None, {'value': '/teams/Fictional-Team/sub_web'}])
+        self.assertEqual(result['label'], template['label'])
+        self.assertEqual(template['nested'][2]['value'], '{{workspacePath}}')
+
     def test_pending_is_not_overdue(self):
         for value in ['pending','To be agreed','2026-1-01','2026-10',' 2026-10-01','２０２６-10-01']:
             self.assertIn('not classified overdue',target_state(value,date(2026,10,17)))

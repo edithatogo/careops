@@ -1,112 +1,152 @@
-# Guided portable CLI
+# Guided CLI operation
 
-Use repo-local Python 3.15.1 and a supported Node runtime. All commands require
-explicit inputs; retain private plans, outputs, journals and bindings under
-ignored `.local/`. Run `.venv/bin/python scripts/ppg_workbench.py --help` for the
-fixed supported stages and plan format. It composes existing source preparation,
-evidence lookup/excerpt/validation, case selection, package assembly/publication
-and assurance commands. Plans cannot supply arbitrary executables or shell code.
-
-For a guided operation, supply `--plan PLAN.json --state NEW_PRIVATE_JOURNAL.jsonl`.
-Resume with the same plan and `--resume` only at a verified completed-stage
-boundary. Changed outputs, incomplete writes, changed scope and failed reads
-remain holds. Inspect native receipts separately from local completion.
-
-Every native adapter requires an explicitly selected existing target, qualified
-current account/client and source pins. Offline checks do not supply native
-permission, premium entitlement, authority to send email or clinical approval.
-Review the adapter's `--help` and source contract before any live operation.
-
-## First run: an offline fictional reference
-
-Start in the repository root. Create `.venv` and verify Python 3.15.1 using the
-[setup instructions](../README.md#run-locally). This example uses only the standard
-library: no Microsoft login, Node, .NET, optional parser or premium connector is
-needed. It prepares a fictional text reference and reports its preparation status;
-it does not generate a Word package or qualify retrieval.
+Use the existing qualified Python and Node installations. No installation, premium
+connector, new client, consent, schedule or background process is introduced.
+Run from the repository root. To run a complete prepared sequence with one
+command, create a private JSON plan containing the existing stage arguments:
 
 ```sh
-mkdir -p .local/cli-walkthrough
-.venv/bin/python scripts/ppg_workbench.py --plan templates/operator-usability/cli-walkthrough/plan.json --state .local/cli-walkthrough/run.jsonl
-.venv/bin/python scripts/ppg_workbench.py assurance-report --input .local/cli-walkthrough/run.jsonl --output .local/cli-walkthrough/run-status.md
+.venv/bin/python scripts/ppg_workbench.py --plan .local/my-run/plan.json --state .local/my-run/run.jsonl
 ```
 
-Expected results:
+Create `.local/my-run` first and keep the plan and receipt in the repository's
+ignored private area. Paths in the plan are relative to the current working
+directory. The runner invokes existing commands directly, without a shell, and
+does not change their validation, identity, publication or approval rules. It
+prints each stage, declared output locations and next action. Existing single-step
+commands remain available. Nothing selects records, creates a Word body, infers
+authority or advances a clinical state for you.
 
-| File | Meaning |
-|---|---|
-| `.local/cli-walkthrough/prepared/manifest.json` | Source edition, original hash and preparation provenance |
-| `.local/cli-walkthrough/prepared/sources/fictional-cli-r1-reference-one.txt` | Byte-exact copy; the original training text stays unchanged |
-| `.local/cli-walkthrough/source-status.md` | Preparation succeeded; conversational retrieval remains unqualified |
-| `.local/cli-walkthrough/run.jsonl` | Two completed stages and their output fingerprints |
-| `.local/cli-walkthrough/run-status.md` | The plan's recorded completion; human acceptance remains unassessed |
-
-Progress is written to stderr; the child report is printed to stdout as well as
-saved. Exit 0 means the selected command completed. Read the report's qualification
-flags before deciding what that result establishes.
-
-To check an already completed run without regenerating its outputs:
-
-```sh
-.venv/bin/python scripts/ppg_workbench.py --plan templates/operator-usability/cli-walkthrough/plan.json --state .local/cli-walkthrough/run.jsonl --resume
-```
-
-This verifies fingerprints and reports that all stages are already complete. It
-adds no journal events. Keep the original plan bytes and working directory.
-For another fresh example, copy the plan privately and change every output path,
-child output argument and journal path to a new revision. Do not delete prior
-outputs simply to make an exclusive-create check pass.
-
-## Plans and recovery
-
-The [example plan](../templates/operator-usability/cli-walkthrough/plan.json) shows
-`schemaVersion`, ordered `steps`, an allowlisted `step`, literal `arguments` and
-nonempty `outputs`. An optional `stdoutArtifact` must also appear in `outputs`.
-Plan/output paths are relative to the working directory, not the plan's folder.
-Create parent directories first. Keep live plans and journals private; only this
-fictional example belongs in source control. Do not store a new journal inside a
-fingerprinted output tree: appending to it would change that tree's fingerprint.
-
-| Observed condition | Required next action |
-|---|---|
-| Stopped after a recorded completed stage | Resume the identical plan from the same working directory; completed output fingerprints must still match |
-| Last stage is started, failed or refused | Inspect its child receipts and any native result; preserve partial output; use a fresh bounded plan/journal after reconciliation |
-| Output changed or disappeared | Preserve edits/history and investigate; do not replace fingerprints to force resume |
-| Output/report/journal already exists | Use resume only for a clean completed boundary; otherwise select a new revision after checking existing evidence |
-| Missing runtime, input or parent directory | Correct the specific prerequisite; if an attempt was started, retain it and start a new reconciled attempt |
-| Native read/write is denied or times out | Reconcile through the existing qualified route and exact operation identity; no automatic retries, new consent or permission changes |
-
-Use `--receipt NEW.jsonl` before a single stage to retain its attempt and exit
-code. This receipt is not a replacement for the child's output/native receipt.
-Use `STEP --help` to inspect required inputs before selecting a live stage.
-
-## Selecting the next route
-
-| Route | Execution boundary |
-|---|---|
-| `prepare-sources` | Local input copies and extraction; optional parsers only for the selected formats |
-| `publish-sources`, `lookup` | Native SharePoint operations; explicit existing bindings and separately qualified access |
-| `excerpt` | Reads a retained local bundle using its supplied scope contract |
-| `validate`, `evaluate-sources` | Use `--offline` for retained evidence only; default modes perform native reads |
-| `select-case`, `prepare-package`, `assemble-package` | Existing case selection and draft package tools; inspect each child's contract and Node requirements |
-| `publish-package` | Native publication; explicit target, preimages and native readback required |
-| `assurance-report` | Reads only named local receipts and creates a new report |
-
-SharePoint maintained templates remain the preferred structured-document route.
-The parallel native qualification owns proof for that route. A successful offline
-walkthrough does not replace output, edit, access or recovery qualification.
+Use `guide` for a compact route map and `STEP --help` for Python-step arguments.
+Use the source/package guides below for required input contracts. A plan contains
+only the stages needed for one task; do not combine unrelated cases or revisions.
 
 ## Create an editable review draft
 
-Supply a private JSON object containing every placeholder in
-`templates/review-package.md`, with string values. Use `Not recorded` for pending
-business responses and explicit case, source-baseline and candidate references.
+Use the existing template and a private JSON object with its exact placeholder
+fields, as described in the [review-package workflow](../conductor/archive/qw2_checked_review_20261013/workflow.md).
+From the repository root:
 
 ```sh
-.venv/bin/python scripts/ppg_workbench.py draft-package --template templates/review-package.md --inputs .local/review-inputs.json --output .local/new-draft.md
+.venv/bin/python scripts/ppg_workbench.py draft-package \
+  --template templates/review-package.md \
+  --inputs .local/review-package/inputs.json \
+  --output .local/review-package/new-draft.md
 ```
 
-The offline generator creates editable Markdown marked DRAFT / AWAITING REVIEW.
-It refuses existing output files, preserving human edits, and leaves inputs
-unchanged. No upload, notification or clinical approval occurs. For guided plans,
-declare the new draft path in the step outputs.
+This reuses the qualified offline generator. Output is editable Markdown marked
+DRAFT / AWAITING REVIEW; existing files and human edits cannot be overwritten.
+It does not render Word, publish, send or advance case status. The separate
+package-assembly steps below assemble existing artifacts. This step also works
+in a guided plan with the new draft path declared under `outputs`.
+
+## Plan format
+
+Each stage declares an allowlisted `step`, the exact argument array passed to its
+existing command, and one or more expected output paths. For a publisher whose
+stdout is itself a required JSON input to a later step, set `stdoutArtifact` and
+also list that path under `outputs`:
+
+```json
+{
+  "schemaVersion": 1,
+  "steps": [
+    {
+      "step": "prepare-sources",
+      "arguments": ["--job", "templates/cited-evidence/source-preparation-job.json", "--input", "templates/cited-evidence", "--output", ".local/my-run/preparation"],
+      "outputs": [".local/my-run/preparation"]
+    },
+    {
+      "step": "publish-sources",
+      "arguments": ["PRIVATE_CONFIG.json", ".local/my-run/preparation", ".local/my-run/native-journal.jsonl", ".local/my-run/selected.json"],
+      "stdoutArtifact": ".local/my-run/publication.json",
+      "outputs": [".local/my-run/native-journal.jsonl", ".local/my-run/selected.json", ".local/my-run/publication.json"]
+    }
+  ]
+}
+```
+
+This sample demonstrates the shape only. Continue the plan with `lookup`, `excerpt`,
+`validate` or `evaluate-sources` as required, declaring every new output. For
+package work use `select-case`, `prepare-package`, `assemble-package` and optionally
+`publish-package`. Keep the same arguments and output paths for one run; the plan's
+byte hash is bound into its receipt. Outputs must be new when a stage starts. A
+successful stage is complete only when every declared output exists. The runner
+records a SHA-256 fingerprint for each output file/tree and verifies it before
+skipping that stage on resume. Resume also requires the original working directory,
+exact declared output paths and plan bytes.
+
+| Step | Arguments after the step | Existing guide |
+|---|---|---|
+| `prepare-sources` | `--job JOB --input INPUT --output NEW_PREPARATION` (optional `--pdf-tool PATH`) | [Source preparation](cli-source-preparation.md) |
+| `publish-sources` | `CONFIG PREPARATION NEW_JOURNAL NEW_SELECTED` | Source preparation |
+| `lookup` | `--config CONFIG --query 'literal phrase' --selected SELECTED --output NEW_BUNDLE` | [Evidence lookup](cli-evidence-lookup.md) |
+| `excerpt` | `--bundle BUNDLE --config CONFIG --needle 'literal text' --output NEW_ANSWER` | Evidence lookup |
+| `validate` | `--bundle BUNDLE --config CONFIG --answer ANSWER --output NEW_REPORT` | Evidence lookup |
+| `evaluate-sources` | `--preparation PREPARATION --bundle BUNDLE --config CONFIG --publication PUBLICATION --output NEW_REPORT` | Source preparation |
+| `select-case` | `--deployment DEPLOYMENT --case-id ITEM_ID --case-uid EXPECTED_UUID --output NEW_SELECTION` | [Package preparation](cli-package-preparation.md) |
+| `prepare-package` | `SELECTION/selection.json METADATA NEW_JOB JOB_ID` | Package preparation |
+| `assemble-package` | `JOB INPUT EXISTING_OUTPUT_DIRECTORY` | Package preparation |
+| `publish-package` | `CONFIG PACKAGE_DIRECTORY NEW_JOURNAL` | Package preparation |
+| `assurance-report` | repeat `--input RECEIPT`; `--output NEW_REPORT.md` | [CLI assurance report](cli-assurance-report.md) |
+
+The stage allowlist and fixed runtimes live in `scripts/ppg_workbench.py`; plans
+cannot choose a shell, executable or additional tool. The runner does not infer
+data dependencies between stages, so arguments and declared outputs must follow
+the contracts in the existing guides.
+
+## Receipts and progress
+
+For a single-stage invocation, retain stdout as the publication JSON used by later
+steps. A shell redirect creates its file before execution: file existence is not
+success. Check exit status and the child journal/report. For example:
+
+```sh
+.venv/bin/python scripts/ppg_workbench.py \
+  --receipt .local/NEW_ATTEMPT.jsonl publish-sources \
+  PRIVATE_CONFIG.json PRIVATE_PREPARATION NEW_JOURNAL.jsonl NEW_SELECTED.json \
+  > NEW_PUBLICATION.json
+```
+
+`--receipt` must precede the step. A single-stage private receipt uses exclusive
+creation and mode 0600, records started/exit status, and excludes command arguments
+and source content. The multi-stage `--state` receipt is also exclusive and mode
+0600, append-only, and fsynced after each event. It excludes argument values and
+source content, and records the plan hash, stage names, output paths/hashes and
+exit codes. Keep it alongside the plan in private storage. Child native receipts
+and validation reports remain authoritative; exit zero alone is not native
+qualification or semantic acceptance. `--offline` forwarded to the existing
+validator/evaluator retains its weaker documented evidence scope.
+
+## Failure and restart
+
+For a clean interruption between stages, rerun the same plan and receipt with
+`--resume`:
+
+```sh
+.venv/bin/python scripts/ppg_workbench.py --plan .local/my-run/plan.json --state .local/my-run/run.jsonl --resume
+```
+
+Resume verifies the plan hash and each previously completed output before skipping
+those stages. It refuses changed/missing outputs, different plans or working
+directories, mismatched declared outputs, pre-existing outputs, and failed or
+unknown last stages. A receipt ending in `started` means
+the child outcome is unknown, never success. A failed stage may have partial effects.
+In either case, preserve evidence, inspect the child journal, and reconcile native
+state using the existing guide. Then create a fresh plan beginning at the first
+incomplete stage and a fresh state receipt; use new output paths where the child
+contract requires them. Do not edit a receipt to claim completion. The runner
+never deletes outputs, retries authentication or restarts publication automatically.
+The assembler/publishers retain their existing immutable revision and replay guards.
+Changed inputs or human-edited outputs require an explicitly new revision. Search
+misses remain indexing-unconfirmed.
+
+## Qualification — 23 October 2026
+
+Dispatch tests cover literal argument passing without a shell, failure propagation,
+one-step execution, exclusive private receipts and argument redaction. Plan-runner
+checks cover multi-stage execution, output fingerprinting, safe boundary resume,
+and refusal of uncertain/changed state. A real local fictional source preparation
+through this command verifies usable dispatch/output. Native route qualification
+remains the separately recorded source/evidence/package proof; this increment does
+not claim a new cloud run or ordinary-user acceptance.

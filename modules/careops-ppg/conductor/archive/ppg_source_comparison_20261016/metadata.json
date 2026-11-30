@@ -1,0 +1,30 @@
+{
+  "track_id": "ppg_source_comparison_20261016",
+  "type": "feature",
+  "status": "completed",
+  "created_at": "2026-10-16",
+  "description": "Source-change comparison and affected cases",
+  "capability_key": "source-comparison",
+  "next_action": "Use the frozen report through Start Here → Guides and tools; prepare any new comparison locally from exact qualified inputs. Current source-refresh holds remain with the importer owner.",
+  "implementation_started": true,
+  "readiness": "native_verified_teams_web_manual_refresh",
+  "phase": "follow_on",
+  "execution_eligibility": "ready",
+  "dependencies": [
+    "qw3_safe_source_sync_20261013"
+  ],
+  "evidence_directory": ".local/source-comparison/",
+  "updated_at": "2026-10-27",
+  "archived_at": "2026-10-27",
+  "review_20261027": {
+    "review": "conductor/archive/ppg_source_comparison_20261016/review-20261027.md",
+    "python": "3.15.1",
+    "pythonTests": 20,
+    "nodeTests": 2,
+    "nativeGETs": 15,
+    "nativeFilesVerified": 4,
+    "nativeWrites": 0,
+    "nativeRuns": 0,
+    "hostedToolIncludesNewFix": false
+  }
+}

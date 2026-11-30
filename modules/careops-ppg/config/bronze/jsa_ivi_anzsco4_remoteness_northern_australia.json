@@ -1,0 +1,28 @@
+{
+  "dataset_id": "jsa_ivi_anzsco4_remoteness_northern_australia",
+  "flow_name": "bronze_jsa_ivi_anzsco4_remoteness_northern_australia_intake",
+  "landing_url": "https://www.jobsandskills.gov.au/data/internet-vacancy-index",
+  "download_host": "www.jobsandskills.gov.au",
+  "filename_prefix": "internet_vacancies_anzsco4_occupations_jsa_remoteness_and_northern_australia_classification_-_",
+  "data_sheet": "JSA Northern Australia",
+  "context_sheet": "Notes",
+  "dimension_headers": [
+    "Level",
+    "ANZSCO_CODE",
+    "ANZSCO_TITLE",
+    "Northern Australia"
+  ],
+  "selection": "Every published row/cell in JSA Northern Australia, with complete four-sheet original and all other worksheet context retained; no cross-table joins or recomputation",
+  "schema_version": 1,
+  "acquisition_max_bytes": 30000000,
+  "licence_reference": "https://www.jobsandskills.gov.au/copyright-and-disclaimer",
+  "licence_statement": "CC BY 4.0 general JSA terms, subject to stated exclusions and attribution",
+  "attribution": "Jobs and Skills Australia, Internet Vacancy Index, JSA Northern Australia publisher table",
+  "workbook_sheets": [
+    "Notes",
+    "JSA Remoteness",
+    "JSA Northern Australia",
+    "Concordance"
+  ],
+  "layout": "wide_months"
+}

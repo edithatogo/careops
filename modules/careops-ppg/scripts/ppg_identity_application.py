@@ -6,11 +6,6 @@ this module never mints them. Installation and serial application belong to QW3.
 """
 from __future__ import annotations
 
-if __package__:
-    from .ppg_registry_only import checkpoint_registry_only
-else:
-    from ppg_registry_only import checkpoint_registry_only
-
 import copy
 from uuid import UUID
 from ppg_identity_triage import inspect, validate, normalise_inputs
@@ -150,21 +145,25 @@ def inspect_outcome(package: dict, receipt: dict, checkpoint: dict) -> dict:
     def matches(evidence):
         try:
             _, ledger = normalise_inputs({'records': []}, evidence)
+            from scripts.ppg_registry_only import checkpoint_registry_only
             extra = checkpoint_registry_only(evidence, set(package['expectedUIDs']))
             return (evidence.get('status') == 'completed'
+                    and ledger['sourceSystemId'] == package['source']
                     and evidence.get('sourceSha256') == package['sourceSha256']
                     and evidence.get('lastIdentityApplicationHash') == claimed
                     and evidence.get('identityContractHash') == package['resultContractHash']
                     and digest(ledger['aliases']) == package['resultContractHash']
+                    and type(evidence.get('readbackCount')) is int
                     and evidence.get('readbackCount') == package['inputCount']
                     and (package['schemaVersion'] == 1 or (
                         evidence.get('retainedAbsentUIDs') == package['retainedAbsentUIDs']
+                        and type(evidence.get('retainedAbsentReadbackCount')) is int
                         and evidence.get('retainedAbsentReadbackCount') == len(package['retainedAbsentUIDs'])
                         and evidence.get('retainedAbsentUnchanged') is True
                         and type(evidence.get('catalogueReadbackCount')) is int
                         and evidence.get('catalogueReadbackCount') == len(package['expectedUIDs']) + len(extra)
                         and ledger.get('sourceAbsenceAcknowledgements') == package['absenceAcknowledgements']))
-                    and bool(evidence.get('runId')))
+                    and isinstance(evidence.get('runId'), str) and bool(evidence['runId'].strip()))
         except (KeyError, TypeError, ValueError):
             return False
     if not matches(receipt):

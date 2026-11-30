@@ -1,0 +1,33 @@
+{
+  "track_id": "ppg_evidence_navigation_20261015",
+  "type": "feature",
+  "status": "completed",
+  "created_at": "2026-10-15T05:39:55.050951Z",
+  "updated_at": "2026-10-27",
+  "description": "Evidence finder and archive navigation",
+  "capability_key": "evidence-navigation",
+  "phase": "follow_on",
+  "execution_eligibility": "ready",
+  "dependencies": [
+    "qw1_actionable_queue_20261013"
+  ],
+  "owner_role": "Workbench integration lane; archive originals immutable",
+  "plan_source": "User-directed incorporation of panel recommendations, 15 October 2026; docs/roadmap-assessment-20261015.md",
+  "next_action": "Use Start Here → Guides and tools and the maintained canonical resources. Legacy index scope is533 documents; use existing capture views for later captures. Ordinary-user adoption and current authority remain separate.",
+  "evidence_directory": ".local/evidence-navigation/",
+  "implementation_started": true,
+  "readiness": "native_navigation_verified_existing_user_workspace_acceptance_recorded",
+  "last_revalidation": "27 October: Start Here32.0 and Guides1.0 stable, four canonical tasks exactly once, example/template/legacy-index hashes match, selected views unique and library versioning/inheritance preserved. Eleven GETs, zero writes; automated desktop and search not retested.",
+  "archived_at": "2026-10-27",
+  "full_track_acceptance_achieved": true,
+  "archive_disposition": "completed_technical_navigation_scope_reviewed_and_archived",
+  "review_20261027": {
+    "report": "conductor/archive/ppg_evidence_navigation_20261015/review-20261027.md",
+    "testsPassed": 2,
+    "nativeGets": 11,
+    "nativeWrites": 0,
+    "workspaceUserAcceptanceRecordedOn": "2026-10-17",
+    "automatedDesktopRetested": false,
+    "legacyIndexRows": 533
+  }
+}

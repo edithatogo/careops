@@ -49,7 +49,7 @@ def build(source, stopped_target, binding):
             or '?' in binding['siteUrl'] or '#' in binding['siteUrl']):
         raise ValueError('Exact fictional inputs, control pin and observed stopped SharePoint-only target required')
     site_parts = urlsplit(binding['siteUrl'])
-    if not site_parts.netloc or site_parts.username or bool(site_parts.password):
+    if not site_parts.netloc or site_parts.username or site_parts.password:
         raise ValueError('Exact qualified site required')
     schema = trigger.get('inputs', {}).get('schema', {})
     if not set(schema.get('required', [])) <= set(expected):

@@ -1,0 +1,37 @@
+{
+  "dataset_id": "jsa_ivi_anzsco2_regions_indexed",
+  "flow_name": "bronze_jsa_ivi_anzsco2_regions_indexed_intake",
+  "landing_url": "https://www.jobsandskills.gov.au/data/internet-vacancy-index",
+  "download_host": "www.jobsandskills.gov.au",
+  "filename_prefix": "internet_vacancies_anzsco2_occupations_ivi_regions_-_",
+  "data_sheet": "Indexed",
+  "context_sheet": "Notes",
+  "dimension_headers": [
+    "Level",
+    "State",
+    "region",
+    "ANZSCO_CODE",
+    "ANZSCO_TITLE"
+  ],
+  "states": [
+    "ACT",
+    "NSW",
+    "NT",
+    "QLD",
+    "SA",
+    "TAS",
+    "VIC",
+    "WA"
+  ],
+  "selection": "All publisher rows/months in Indexed; retain complete original and all other worksheet cells/context without union or recomputation",
+  "schema_version": 1,
+  "acquisition_max_bytes": 30000000,
+  "licence_reference": "https://www.jobsandskills.gov.au/copyright-and-disclaimer",
+  "licence_statement": "CC BY 4.0 general JSA terms, subject to stated exclusions and attribution",
+  "attribution": "Jobs and Skills Australia, Internet Vacancy Index, IVI regions Indexed series",
+  "workbook_sheets": [
+    "Notes",
+    "Averaged",
+    "Indexed"
+  ]
+}

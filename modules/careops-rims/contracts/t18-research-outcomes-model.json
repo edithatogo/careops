@@ -1,0 +1,145 @@
+{
+  "schema": "careops-rims.research-outcomes-scorecard/1",
+  "model": "CHHHS Research Outcomes",
+  "connector": "Goals",
+  "headingCount": 4,
+  "indicatorCount": 23,
+  "connectedIndicatorCount": 4,
+  "groups": [
+    {
+      "heading": "Knowledge and reach",
+      "indicators": [
+        {
+          "indicator": "K01",
+          "state": "connected",
+          "sourceMeasure": {
+            "table": "Publication",
+            "measure": "Selected Month Publications"
+          }
+        },
+        {
+          "indicator": "K02.rate",
+          "state": "connected",
+          "sourceMeasure": {
+            "table": "Publication",
+            "measure": "Open Access Rate"
+          }
+        },
+        {
+          "indicator": "K02.coverage",
+          "state": "connected",
+          "sourceMeasure": {
+            "table": "Publication",
+            "measure": "K02 OA assessment coverage"
+          }
+        },
+        {
+          "indicator": "K03",
+          "state": "unavailable"
+        }
+      ]
+    },
+    {
+      "heading": "Capacity and partnerships",
+      "indicators": [
+        {
+          "indicator": "C01.study",
+          "state": "connected",
+          "sourceMeasure": {
+            "table": "Study register",
+            "measure": "Registered study records"
+          }
+        },
+        {
+          "indicator": "C01.projects",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "C02",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "P01.links",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "P01.partnership",
+          "state": "unavailable"
+        }
+      ]
+    },
+    {
+      "heading": "Translation and community benefit",
+      "indicators": [
+        {
+          "indicator": "T01",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "H01",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "E01",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "S01",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "Q01.priority",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "Q01.equity",
+          "state": "unavailable"
+        }
+      ]
+    },
+    {
+      "heading": "Stewardship and reliability",
+      "indicators": [
+        {
+          "indicator": "F01.opportunities",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "F01.deadlines",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "F01.history",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "F01.amount",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "F02",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "D01.sources",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "D01.freshness",
+          "state": "unavailable"
+        },
+        {
+          "indicator": "D01.delivery",
+          "state": "unavailable"
+        }
+      ]
+    }
+  ],
+  "publication_analysis": {
+    "contract": "publication-analysis.json",
+    "table": "PublicationAnalysis",
+    "grain": "One row per edition, section, scope, metric and optional publication year",
+    "relationships": [],
+    "period": "Whole retained cohort and the displayed publication year where applicable"
+  }
+}

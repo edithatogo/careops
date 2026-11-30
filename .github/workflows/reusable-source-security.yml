@@ -11,7 +11,17 @@ permissions:
 jobs:
   baseline:
     name: Shared source security
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ github.repository == 'edithatogo/careops' &&
+          (
+            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+              github.ref_protected && 'careops-private-main') ||
+            (github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
+              format('careops-private-pr-{0}', github.event.number))
+          ) || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -59,11 +69,24 @@ jobs:
       - name: Check caller full history for secrets
         env:
           GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+          GITLEAKS_ARM64_SHA256: e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
         run: |
-          curl --fail --silent --show-error --location https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/gitleaks.tar.gz"
+          case "$RUNNER_ARCH" in
+            X64) asset_arch=x64 ;;
+            ARM64) asset_arch=arm64; GITLEAKS_SHA256="$GITLEAKS_ARM64_SHA256" ;;
+            *) echo 'Unsupported Gitleaks runner architecture.' >&2; exit 1 ;;
+          esac
+          curl --fail --silent --show-error --location "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_${asset_arch}.tar.gz" -o "$RUNNER_TEMP/gitleaks.tar.gz"
           echo "$GITLEAKS_SHA256  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
-          "$RUNNER_TEMP/gitleaks" git . --log-opts=--all --redact --no-banner
+          args=(git . --log-opts=--all --redact --no-banner)
+          if [[ "$GITHUB_REPOSITORY" == 'edithatogo/careops' ]]; then
+            review=.careops-security/gitleaks-reviewed.ignore
+            test -f "$review"
+            test ! -L "$review"
+            args+=(--gitleaks-ignore-path "$review" --ignore-gitleaks-allow)
+          fi
+          "$RUNNER_TEMP/gitleaks" "${args[@]}"
       - name: Check out only the qualified shared tooling
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -82,8 +105,14 @@ jobs:
       - name: Validate workflow syntax and security
         env:
           ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+          ACTIONLINT_ARM64_SHA256: 325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6
         run: |
-          curl --fail --silent --show-error --location https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tar.gz"
+          case "$RUNNER_ARCH" in
+            X64) asset_arch=amd64 ;;
+            ARM64) asset_arch=arm64; ACTIONLINT_SHA256="$ACTIONLINT_ARM64_SHA256" ;;
+            *) echo 'Unsupported Actionlint runner architecture.' >&2; exit 1 ;;
+          esac
+          curl --fail --silent --show-error --location "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_${asset_arch}.tar.gz" -o "$RUNNER_TEMP/actionlint.tar.gz"
           echo "$ACTIONLINT_SHA256  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
           "$RUNNER_TEMP/actionlint"

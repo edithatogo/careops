@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "status": "qualified-native-readback",
+  "purpose": "Native SharePoint lookup relationships that resolve local stable keys across the existing qualified context/assessment/requirement/mapping/evidence lists and new AC-11/12/13 lists.",
+  "preconditions": [
+    "source and target list exact-title reads succeed",
+    "target showField exists, is Text, unique and indexed",
+    "source list lacks an exact field name",
+    "no ACL changes",
+    "source list has zero items before migration"
+  ],
+  "fieldPolicy": {
+    "type": "Lookup",
+    "required": false,
+    "indexed": "per-field: retain index on lookups where the SharePoint list index ceiling allows; preserve the existing indexed stable-key text fields when a list reaches its 20-index ceiling",
+    "multiValue": false,
+    "relationshipDeleteBehavior": "None",
+    "displayTargetStableKey": true
+  },
+  "lookups": [
+    {
+      "sourceList": "PPG Accreditation Requests",
+      "field": "ReviewContextLink",
+      "targetList": "PPG Review Contexts",
+      "showField": "ReviewContextKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Requests",
+      "field": "AssessmentLink",
+      "targetList": "PPG Requirement Assessments",
+      "showField": "AssessmentKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Requests",
+      "field": "RequirementLink",
+      "targetList": "PPG Standard Requirements",
+      "showField": "RequirementKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Request Events",
+      "field": "RequestLink",
+      "targetList": "PPG Accreditation Requests",
+      "showField": "RequestKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Request Events",
+      "field": "MappingLink",
+      "targetList": "PPG Standards Mappings",
+      "showField": "MappingKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Request Events",
+      "field": "EvidenceVersionLink",
+      "targetList": "PPG Evidence Versions",
+      "showField": "EvidenceVersionKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Assessment Narratives",
+      "field": "ReviewContextLink",
+      "targetList": "PPG Review Contexts",
+      "showField": "ReviewContextKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Assessment Narratives",
+      "field": "AssessmentLink",
+      "targetList": "PPG Requirement Assessments",
+      "showField": "AssessmentKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Assessment Narratives",
+      "field": "RequirementLink",
+      "targetList": "PPG Standard Requirements",
+      "showField": "RequirementKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Improvement Cases",
+      "field": "ReviewContextLink",
+      "targetList": "PPG Review Contexts",
+      "showField": "ReviewContextKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Improvement Cases",
+      "field": "AssessmentLink",
+      "targetList": "PPG Requirement Assessments",
+      "showField": "AssessmentKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Improvement Cases",
+      "field": "RequirementLink",
+      "targetList": "PPG Standard Requirements",
+      "showField": "RequirementKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Improvement Cases",
+      "field": "ObservationEvidenceLink",
+      "targetList": "PPG Evidence Versions",
+      "showField": "EvidenceVersionKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Improvement Cases",
+      "field": "BaselineEvidenceLink",
+      "targetList": "PPG Evidence Versions",
+      "showField": "EvidenceVersionKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Improvement Cases",
+      "field": "FollowUpEvidenceLink",
+      "targetList": "PPG Evidence Versions",
+      "showField": "EvidenceVersionKey",
+      "required": false,
+      "indexed": false,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Improvement Cases",
+      "field": "TargetScopeMappingLink",
+      "targetList": "PPG Standards Mappings",
+      "showField": "MappingKey",
+      "required": false,
+      "indexed": false,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation External Decisions",
+      "field": "ReviewContextLink",
+      "targetList": "PPG Review Contexts",
+      "showField": "ReviewContextKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation External Decisions",
+      "field": "SourceEvidenceVersionLink",
+      "targetList": "PPG Evidence Versions",
+      "showField": "EvidenceVersionKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    },
+    {
+      "sourceList": "PPG Accreditation Decision Events",
+      "field": "DecisionLink",
+      "targetList": "PPG Accreditation External Decisions",
+      "showField": "DecisionKey",
+      "required": false,
+      "indexed": true,
+      "multiValue": false
+    }
+  ],
+  "indexCeilingPerList": 20,
+  "readback": {
+    "lookupCount": 19,
+    "sourceListCount": 6,
+    "allSourceListsEmpty": true,
+    "targetKeyCondition": "each showField is a unique indexed Text key on the exact target list",
+    "indexCeilingPerList": 20,
+    "indexCounts": {
+      "PPG Accreditation Requests": 12,
+      "PPG Accreditation Request Events": 12,
+      "PPG Accreditation Assessment Narratives": 10,
+      "PPG Accreditation Improvement Cases": 20,
+      "PPG Accreditation External Decisions": 7,
+      "PPG Accreditation Decision Events": 8
+    },
+    "unindexedLookups": [
+      "PPG Accreditation Improvement Cases/FollowUpEvidenceLink",
+      "PPG Accreditation Improvement Cases/TargetScopeMappingLink"
+    ],
+    "itemNavigation": "partial-native-roundtrip-qualified: 13 populated configured lookup values resolved forward across Requests, Request Events, Assessment Narratives, and Improvement Cases; reverse stable-key queries verified for populated request/event references and requirement references on narratives and improvement cases.",
+    "itemNavigationEvidence": [
+      ".local/accreditation-ac13-native-20261027/live-lookup-roundtrip-20261027.json",
+      ".local/accreditation-ac13-native-20261027/populated-link-records-readback-20261027.json"
+    ],
+    "unexercisedPopulatedLookupValues": [
+      "PPG Accreditation Improvement Cases/BaselineEvidenceLink",
+      "PPG Accreditation Improvement Cases/FollowUpEvidenceLink",
+      "PPG Accreditation Improvement Cases/TargetScopeMappingLink",
+      "PPG Accreditation External Decisions/ReviewContextLink",
+      "PPG Accreditation External Decisions/SourceEvidenceVersionLink",
+      "PPG Accreditation Decision Events/DecisionLink"
+    ],
+    "itemNavigationLimit": "At the 27 October read, external decision and decision-event lists were empty; later fictional decision records have been qualified. At that checkpoint, optional baseline/follow-up/mapping relationships have no selected synthetic values. No record was created to fabricate an external decision or substantive measurement."
+  }
+}

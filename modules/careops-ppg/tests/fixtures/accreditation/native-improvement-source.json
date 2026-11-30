@@ -1,0 +1,45 @@
+{
+  "fixtureOnly": true,
+  "testRepresentationVersion": 2,
+  "realServiceActivity": false,
+  "humanReviewClaimed": false,
+  "purpose": "Fictional field-completeness example for native improvement workflow verification only.",
+  "indicator": {
+    "key": "indicator:synthetic-field-completeness:version:1",
+    "definition": "Numerator: fictional rows with fieldPresent=true. Denominator: every fictional row in the named period.",
+    "unit": "proportion",
+    "publisherObligation": false
+  },
+  "baseline": {
+    "start": "2026-10-01", "end": "2026-10-07",
+    "records": [
+      {"key": "b1", "fieldPresent": true},
+      {"key": "b2", "fieldPresent": true},
+      {"key": "b3", "fieldPresent": false},
+      {"key": "b4", "fieldPresent": false},
+      {"key": "b5", "fieldPresent": false}
+    ]
+  },
+  "followUp": {
+    "start": "2026-10-15", "end": "2026-10-21",
+    "records": [
+      {"key": "f1", "fieldPresent": true},
+      {"key": "f2", "fieldPresent": true},
+      {"key": "f3", "fieldPresent": true},
+      {"key": "f4", "fieldPresent": false},
+      {"key": "f5", "fieldPresent": false}
+    ]
+  },
+  "action": {
+    "recordKey": "fixture:technical-field-check-action:1",
+    "recordVersion": "1",
+    "recordType": "FictionalAction",
+    "ownerRoleRef": "role:synthetic-improvement-owner",
+    "state": "completed", "dueDate": "2026-10-14", "completedAt": "2026-10-14",
+    "description": "Fictional adjustment of a record-check checklist. This is test data, not performed service work."
+  },
+  "limitations": [
+    "All records, dates, actions and counts are constructed test data; no real service or patient activity is represented.",
+    "The two small fictional samples do not establish causality, clinical effectiveness, readiness or accreditation compliance."
+  ]
+}

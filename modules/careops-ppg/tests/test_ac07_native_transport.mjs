@@ -1,0 +1,8 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createAc07NativeTransport} from '../tools/accreditation/ac07-native-transport.mjs';
+
+function fixture(stage='record'){const calls=[],body=Buffer.from(stage==='file'?'synthetic':'{}'),options={siteUrl:'https://example.test/sites/test',listId:'11111111-1111-4111-8111-111111111111',folder:'/sites/test/recovery',stage,expectedSHA256:createHash('sha256').update(body).digest('hex'),headers:{Authorization:'Bearer synthetic'},request:{req:{request:async x=>{calls.push(x);return{status:201};}}}};return{calls,options};}
+test('sends only the exact bound record route and bytes with redirects disabled',async()=>{const x=fixture(),t=createAc07NativeTransport(x.options),body=Buffer.from('{}');await t.send({method:'POST',url:t.url,body,maxRedirects:0});assert.equal(x.calls.length,1);assert.equal(x.calls[0].maxRedirects,0);assert.match(x.calls[0].url,/\/items$/);await assert.rejects(t.send({method:'POST',url:t.url+'x',body,maxRedirects:0}),/EXACT_TRANSPORT/);await assert.rejects(t.send({method:'POST',url:t.url,body:Buffer.from('changed'),maxRedirects:0}),/EXACT_TRANSPORT/);});
+test('file route is fixed create-only and rejects unsafe folders',async()=>{const x=fixture('file'),t=createAc07NativeTransport(x.options);assert.match(t.url,/overwrite=false/);await t.send({method:'POST',url:t.url,body:Buffer.from('synthetic'),maxRedirects:0});assert.equal(x.calls[0].headers['Content-Type'],'application/octet-stream');for(const folder of ['/other','/sites/test/../other','/sites/test/%2e%2e/other',"/sites/test/a'b"]){assert.throws(()=>createAc07NativeTransport({...x.options,folder}),/FOLDER/);}});

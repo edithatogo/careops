@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:careops:research-observatory:source-observation:1.0.0",
+  "title": "source-observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provider",
+    "source_record_id",
+    "observed_at",
+    "request_url",
+    "payload_sha256",
+    "kind",
+    "identifiers",
+    "title",
+    "work_type",
+    "dates",
+    "authorships",
+    "references",
+    "metrics",
+    "topics",
+    "relations",
+    "rights",
+    "attribution"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "request_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "kind": {
+      "enum": [
+        "work",
+        "person",
+        "organisation",
+        "trial",
+        "grant"
+      ]
+    },
+    "identifiers": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "doi",
+          "pmid",
+          "pmcid",
+          "openalex",
+          "orcid",
+          "ror",
+          "nct",
+          "s2"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "work_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "enum": [
+              "publication",
+              "online",
+              "print",
+              "index",
+              "deposit",
+              "modified",
+              "created"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}){0,2}$"
+          },
+          "precision": {
+            "enum": [
+              "year",
+              "month",
+              "day"
+            ]
+          }
+        },
+        "required": [
+          "role",
+          "value",
+          "precision"
+        ]
+      }
+    },
+    "authorships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "orcid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_author_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "affiliations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "raw": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ror": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "country_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "raw",
+                "ror",
+                "country_code"
+              ]
+            }
+          }
+        },
+        "required": [
+          "orcid",
+          "source_author_id",
+          "position",
+          "affiliations"
+        ]
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "scheme": {
+            "enum": [
+              "doi",
+              "pmid",
+              "pmcid",
+              "openalex",
+              "s2"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "scheme",
+          "id"
+        ]
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "definition"
+        ]
+      }
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "taxonomy": {
+            "type": "string",
+            "minLength": 1
+          },
+          "taxonomy_version": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "taxonomy",
+          "taxonomy_version"
+        ]
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "relation",
+          "target_scheme",
+          "target_id"
+        ],
+        "properties": {
+          "relation": {
+            "type": "string"
+          },
+          "target_scheme": {
+            "type": "string"
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "funder_doi": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "agency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "metadata_redistribution": {
+          "enum": [
+            "unreviewed",
+            "allowed",
+            "restricted"
+          ]
+        },
+        "full_text": {
+          "const": "not_retrieved"
+        }
+      },
+      "required": [
+        "metadata_redistribution",
+        "full_text"
+      ]
+    },
+    "attribution": {
+      "const": {
+        "status": "candidate",
+        "basis": "provider_assertion_not_adjudication"
+      }
+    }
+  }
+}

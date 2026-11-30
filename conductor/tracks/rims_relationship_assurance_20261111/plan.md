@@ -1,6 +1,29 @@
 # RIMS relationship assurance — executable task plan
 
-**Current status:** planning/contracts only in parent CareOps. Writing branch in `edithatogo/careops-rims` was denied (GitHub 403); RIMS module implementation not changed. No live or new source collection, native List/flow, reporting update or external share. This track defines granular tasks for Conductor implement → review → fix → evidence-qualified merge.
+## Publication relationship status — 21 November 2026
+
+The working CareOps model has 23,699 typed publication and relationship
+evidence rows across eight source labels. It preserves source-supported and
+unresolved identity states. All rows in that evidence table are marked
+Not reviewed. Use the existing typed producers, review ledger and
+model/report projections for the publication scope.
+
+Crossref update assertions and OpenCitations incoming observations retain
+separate source semantics. Three rows in Funding Relationship Context belong
+to its own typed admission path. DataCite references now use the current
+canonical DOI bindings backed by their retained source files. The
+[publication assurance code](../../../modules/careops-rims/scripts/publication_relationship_assurance.py)
+tracks the original claim, exact relationship direction and dependent source
+revisions. It reopens a changed review and preserves the earlier disposition
+when evidence becomes unavailable. Confirmed relationship counts require
+applicable evidence and review authority.
+
+The two-cycle production follow-up in T14 belongs to
+[source operations](../../../modules/careops-rims/conductor/tracks/source_operations_20261121/plan.md).
+The [publication closeout](../../../modules/careops-rims/docs/PUBLICATION_WIDER_TECHNICAL.md#conductor-contract-closeout)
+records the controlled correction and withdrawal replay through the existing
+portfolio reporting candidate. Wider cross-domain relationships retain their
+own task criteria below.
 
 | Task | MoSCoW / dependency | Implementation, executable evidence and exit |
 | --- | --- | --- |

@@ -5,10 +5,10 @@ const vm = require('node:vm');
 const {webcrypto, createHash} = require('node:crypto');
 const source = fs.readFileSync('tools/archive-capture/apply-metadata.js', 'utf8');
 
-async function trial({alreadySet = false, changedBytes = false, conflictingValue = false} = {}) {
+async function trial({alreadySet = false, changedBytes = false, conflictingValue = false, fieldsOverride = {}, invalidTail = false} = {}) {
   const original = Buffer.from('original');
   const sha = createHash('sha256').update(original).digest('hex');
-  const fields = {PPGCaptureSHA256:sha, PPGCaptureKind:'Document'};
+  const fields = {PPGCaptureSHA256:sha, PPGCaptureKind:'Document', ...fieldsOverride};
   const item = {Id:1, PPGCurrency:'Unconfirmed', PPGCaptureSHA256:alreadySet?sha:conflictingValue?'human value':null, PPGCaptureKind:alreadySet?'Document':null};
   const writes=[];
   const context = vm.createContext({crypto:webcrypto, fetch:async(url, options={})=>{
@@ -24,7 +24,9 @@ async function trial({alreadySet = false, changedBytes = false, conflictingValue
   }});
   vm.runInContext(source,context);
   const state={};
-  await context.applyCaptureMetadata('/site','library',[{path:'/site/archive/a.pdf',uniqueId:'native-id',bytes:8,sha256:sha,fields}],state);
+  const rows=[{path:'/site/archive/a.pdf',uniqueId:'native-id',bytes:8,sha256:sha,fields}];
+  if(invalidTail)rows.push({...rows[0],fields:{PPGAuthorityLink:'https://example.invalid/authority'}});
+  await context.applyCaptureMetadata('/site','library',rows,state);
   return {state,writes,item};
 }
 
@@ -48,7 +50,7 @@ test('new metadata uses exact ETag and preserves business status', async()=>{
 
 async function editionTrial({catalogueDrift=false,manualEdit=false,alreadyLinked=false}={}) {
   const bytes=Buffer.from('original'),sha=createHash('sha256').update(bytes).digest('hex');
-  const row={path:'/site/archive/a.pdf',sha256:sha,bytes:8,sourceAlias:'EXAMPLE-Proc-1-V2-01/26',sourceEdition:'2.0',existingDocumentUID:'11111111-1111-4111-8111-111111111111',catalogueItemId:7,headerTextSHA256:'header-proof'};
+  const row={path:'/site/archive/a.pdf',sha256:sha,bytes:8,sourceAlias:'CHHHS-Proc-1-V2-01/26',sourceEdition:'2.0',existingDocumentUID:'11111111-1111-4111-8111-111111111111',catalogueItemId:7,headerTextSHA256:'header-proof'};
   const evidence=JSON.stringify({sourceAlias:row.sourceAlias,sourceEdition:row.sourceEdition,existingDocumentUID:row.existingDocumentUID,catalogueItemId:7,headerTextSHA256:row.headerTextSHA256,sourceSHA256:sha,method:'Fresh first-page Document Number and printed Version; exact unique native catalogue alias; not currency verification'});
   const item={Id:1,PPGCaptureSHA256:sha,PPGCurrency:'Unconfirmed',PPGDocumentUID:manualEdit?'human identity':alreadyLinked?row.existingDocumentUID:null,PPGPolicyEdition:alreadyLinked?'2.0':null,PPGCaptureEditionEvidence:alreadyLinked?evidence:null};
   const writes=[];
@@ -72,4 +74,20 @@ test('edition link writes only evidenced identity/edition and separate evidence'
 });
 test('exact edition link reapplication makes no native mutation',async()=>{
   const {state,writes}=await editionTrial({alreadyLinked:true});assert.equal(state.state,'completed');assert.equal(writes.length,0);
+});
+
+for (const [label, fieldsOverride] of [
+  ['business authority field', {PPGAuthorityLink:'https://example.invalid/authority'}],
+  ['unknown field', {CustomFinding:'asserted'}],
+  ['hash metadata inconsistent with verified bytes', {PPGCaptureSHA256:'0'.repeat(64)}]
+]) test('capture metadata refuses '+label+' before writing', async()=>{
+  const {state,writes}=await trial({fieldsOverride});
+  assert.equal(state.state,'failed');
+  assert.equal(writes.length,0);
+});
+
+test('invalid later row holds the complete batch before earlier metadata writes',async()=>{
+  const {state,writes}=await trial({invalidTail:true});
+  assert.equal(state.state,'failed');
+  assert.equal(writes.length,0);
 });

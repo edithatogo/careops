@@ -58,7 +58,7 @@
             "parameters": {
               "dataset": "__PPG_INSTALL_00262__",
               "parameters/method": "GET",
-              "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='/teams/PSQUTeam/Shared Documents/Clinical Governance/Registers/MASTER Procedure Register SEP 2026.xlsb')?$select=UniqueId,ETag,Length,TimeLastModified",
+              "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='__PPG_INSTALL_00267__')?$select=UniqueId,ETag,Length,TimeLastModified",
               "parameters/headers": {
                 "Accept": "application/json;odata=nometadata"
               }
@@ -859,7 +859,7 @@
                     "parameters": {
                       "dataset": "__PPG_INSTALL_00262__",
                       "parameters/method": "GET",
-                      "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='/teams/PSQUTeam/Shared Documents/Clinical Governance/Registers/MASTER Procedure Register SEP 2026.xlsb')?$select=UniqueId,ETag,Length,TimeLastModified",
+                      "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='__PPG_INSTALL_00267__')?$select=UniqueId,ETag,Length,TimeLastModified",
                       "parameters/headers": {
                         "Accept": "application/json;odata=nometadata"
                       }
@@ -883,7 +883,7 @@
                     "parameters": {
                       "dataset": "__PPG_INSTALL_00262__",
                       "parameters/method": "GET",
-                      "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='/teams/PSQUTeam/Shared Documents/Clinical Governance/Registers/MASTER Procedure Register SEP 2026.xlsb')?$select=UniqueId,ETag,Length,TimeLastModified",
+                      "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='__PPG_INSTALL_00267__')?$select=UniqueId,ETag,Length,TimeLastModified",
                       "parameters/headers": {
                         "Accept": "application/json;odata=nometadata"
                       }
@@ -1365,7 +1365,7 @@
                     "parameters": {
                       "dataset": "__PPG_INSTALL_00262__",
                       "parameters/method": "GET",
-                      "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='/teams/PSQUTeam/Shared Documents/Clinical Governance/Registers/MASTER Procedure Register SEP 2026.xlsb')?$select=UniqueId,ETag,Length,TimeLastModified",
+                      "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='__PPG_INSTALL_00267__')?$select=UniqueId,ETag,Length,TimeLastModified",
                       "parameters/headers": {
                         "Accept": "application/json;odata=nometadata"
                       }
@@ -1410,7 +1410,7 @@
                     "parameters": {
                       "dataset": "__PPG_INSTALL_00262__",
                       "parameters/method": "GET",
-                      "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='/teams/PSQUTeam/Shared Documents/Clinical Governance/Registers/MASTER Procedure Register SEP 2026.xlsb')/$value"
+                      "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='__PPG_INSTALL_00267__')/$value"
                     },
                     "authentication": "@parameters('$authentication')"
                   }
@@ -1431,7 +1431,7 @@
                     "parameters": {
                       "dataset": "__PPG_INSTALL_00262__",
                       "parameters/method": "GET",
-                      "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='/teams/PSQUTeam/Shared Documents/Clinical Governance/Registers/MASTER Procedure Register SEP 2026.xlsb')?$select=UniqueId,ETag,Length,TimeLastModified",
+                      "parameters/uri": "_api/web/GetFileByServerRelativePath(decodedurl='__PPG_INSTALL_00267__')?$select=UniqueId,ETag,Length,TimeLastModified",
                       "parameters/headers": {
                         "Accept": "application/json;odata=nometadata"
                       }

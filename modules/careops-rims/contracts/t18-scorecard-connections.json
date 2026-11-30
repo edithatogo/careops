@@ -1,0 +1,374 @@
+{
+  "version": "T18-scorecard-20261121.1",
+  "delivery_state": "Four of the 23 indicators read current values from the same research model as the dashboard and paginated report. Power BI Goals stores scorecard history.",
+  "native_controls": "Power BI Goals; leave unsupported style tokens to native controls",
+  "groups": [
+    {
+      "name": "Knowledge and reach",
+      "children": [
+        {
+          "indicator_id": "K01",
+          "name": "Canonical publication outputs",
+          "report_visual": {
+            "page_id": "ReportSection2",
+            "visual_id": "monthly-papers",
+            "table": "Publication",
+            "measure": "Selected Month Publications"
+          },
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "native-connected-value-qualified",
+          "reason": "Default October and explicit September/full key parity verified against the accepted generation",
+          "acceptance_receipt": "private/ops/t18-delivery-20261103/scorecard-connected-acceptance.json"
+        },
+        {
+          "indicator_id": "K02.rate",
+          "name": "Open access among assessed publications",
+          "report_visual": {
+            "page_id": "ReportSection4",
+            "visual_id": "oa-rate",
+            "table": "Publication",
+            "measure": "Open Access Rate",
+            "canonical_measure": "K02 OA rate among assessed"
+          },
+          "period": "Whole retained publication register; all publication dates; accepted model revision",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "native-connected-value-qualified",
+          "reason": "Rate is blank when no works are assessed; this is not policy compliance",
+          "connection_gate": "Connect the unfiltered Clinical Analytics visual and verify full-register numerator, denominator and unknown count; this is not a monthly OA value",
+          "acceptance_receipt": "private/ops/t18-delivery-20261103/scorecard-connected-acceptance.json"
+        },
+        {
+          "indicator_id": "K02.coverage",
+          "name": "OA assessment coverage",
+          "report_visual": {
+            "page_id": "ReportSection4",
+            "visual_id": "oa-coverage",
+            "table": "Publication",
+            "measure": "K02 OA assessment coverage"
+          },
+          "period": "Whole retained publication register; all publication dates; accepted model revision",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "native-connected-value-qualified",
+          "reason": "Coverage is blank when no works are included",
+          "connection_gate": "Connect the unfiltered Clinical Analytics visual and verify full-register numerator, denominator and unknown count; this is not a monthly OA value",
+          "acceptance_receipt": "private/ops/t18-delivery-20261103/scorecard-connected-acceptance.json"
+        },
+        {
+          "indicator_id": "K03",
+          "name": "Comparable citation reach (see paired comparisons)",
+          "report_visual": null,
+          "report_page": "CrossrefObservations",
+          "description": "See Citation source observations for the three same-day provider comparisons and the separate OpenAlex benchmark.",
+          "period": "Shared UTC day with the most paired works for each provider pair in the selection",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "reported-as-paired-comparisons",
+          "reason": "Provider-specific medians, agreement and coverage use different eligible pairs. The report carries the comparisons alongside the separate OpenAlex field-weighted benchmark."
+        }
+      ]
+    },
+    {
+      "name": "Capacity and partnerships",
+      "children": [
+        {
+          "indicator_id": "C01.study",
+          "name": "Source-qualified study records",
+          "report_visual": {
+            "table": "Study register",
+            "measure": "Registered study records"
+          },
+          "period": "Current study-register snapshot across structured source dates",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "native-connected-current-value-verified",
+          "reason": "Unfiltered source-qualified study records; structured dates do not imply ongoing status"
+        },
+        {
+          "indicator_id": "C01.projects",
+          "name": "Active and led projects",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Repeated project identities, missing end-date semantics and unqualified leadership"
+        },
+        {
+          "indicator_id": "C02",
+          "name": "Participation and protected research time",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Authoritative person-project roles, workforce denominator and training records unavailable"
+        },
+        {
+          "indicator_id": "P01.links",
+          "name": "Reviewed project output relationships",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "No reviewed bridge rows does not establish no partnerships"
+        },
+        {
+          "indicator_id": "P01.partnership",
+          "name": "Assessed external partnership coverage",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Assessed project denominator and effective-dated organisation roles unavailable"
+        }
+      ]
+    },
+    {
+      "name": "Translation and community benefit",
+      "children": [
+        {
+          "indicator_id": "T01",
+          "name": "Verified adoption and follow-up coverage",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Real governed adoption evidence and eligible follow-up population not established"
+        },
+        {
+          "indicator_id": "H01",
+          "name": "Aggregate health/service outcomes",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Existing technical intake is not accepted real aggregate evaluation evidence"
+        },
+        {
+          "indicator_id": "E01",
+          "name": "Qualified economic evaluation",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "No accepted qualified economic evaluations or comparator costing available"
+        },
+        {
+          "indicator_id": "S01",
+          "name": "Community co-design and benefit",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Governed evidence, assessed coverage and eligible populations unavailable"
+        },
+        {
+          "indicator_id": "Q01.priority",
+          "name": "Sourced priority mapping",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Authoritative versioned priority crosswalk not qualified"
+        },
+        {
+          "indicator_id": "Q01.equity",
+          "name": "Governed leadership and equity benefit",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Governed community/identity/population evidence and disclosure rules unavailable"
+        }
+      ]
+    },
+    {
+      "name": "Stewardship and reliability",
+      "children": [
+        {
+          "indicator_id": "F01.opportunities",
+          "name": "Funding opportunities and confirmed closings",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Current opportunity-cohort measure and source semantics need exact qualification"
+        },
+        {
+          "indicator_id": "F01.deadlines",
+          "name": "Internal deadlines and held cases",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Authority-bound policy application and as-of coverage must be explicit"
+        },
+        {
+          "indicator_id": "F01.history",
+          "name": "Historical grant coverage",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Import terminal receipt and final three-list reconciliation pending"
+        },
+        {
+          "indicator_id": "F01.amount",
+          "name": "Award amount and CHHHS share",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Currency, amount meaning, start-date precision and institutional share qualification incomplete"
+        },
+        {
+          "indicator_id": "F02",
+          "name": "Application success",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Complete source-qualified final-decision cohort unavailable"
+        },
+        {
+          "indicator_id": "D01.sources",
+          "name": "Three-provider evidence dispositions",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Native source/key/coverage queries and current capture receipts required"
+        },
+        {
+          "indicator_id": "D01.freshness",
+          "name": "Table-specific freshness and identity exceptions",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Expected cadence and per-table runtime receipts required; unknown cadence stays unavailable"
+        },
+        {
+          "indicator_id": "D01.delivery",
+          "name": "Expected monthly occurrence delivery",
+          "report_visual": null,
+          "period": "previous complete Brisbane publication month; snapshot metrics retain their own period",
+          "target": null,
+          "owner": null,
+          "status_rules": null,
+          "state": "unavailable-until-qualified-visual-and-data",
+          "reason": "Natural monthly acceptance pending; retain observed observer failure and specific next eligible occurrence"
+        }
+      ]
+    }
+  ],
+  "audience": "Viewer assignments are managed separately in Power BI.",
+  "qualification": [
+    "When a connection changes, compare its saved source model, measure, filters and value.",
+    "Keep unavailable measures and unspecified targets blank. Connection changes do not grant access or send notifications."
+  ],
+  "capability_receipt": "private/ops/t18-delivery-20261103/scorecards-capability-read.json",
+  "public_documentation": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-goals-create",
+  "publication_analysis": {
+    "contract": "publication-analysis.json",
+    "state": "native-connected-value-verified",
+    "group": "Publication analysis supporting measures",
+    "period": "Whole retained RIMS publication cohort, by analysis edition",
+    "purpose": "Diagnostic measures for interpreting publication evidence and its coverage. Existing outcome indicators keep their definitions.",
+    "metrics": [
+      {
+        "id": "reference-list-coverage",
+        "name": "Works with a usable reference list",
+        "report_visual": {
+          "page_id": "PublicationNetworksThemes",
+          "visual_id": "reference-list-coverage",
+          "table": "PublicationAnalysis",
+          "measure": "RIMS reference list coverage"
+        },
+        "target": null,
+        "owner": null,
+        "status_rules": null
+      },
+      {
+        "id": "observed-citation-links",
+        "name": "Observed links between register publications",
+        "report_visual": {
+          "page_id": "PublicationNetworksThemes",
+          "visual_id": "observed-citation-links",
+          "table": "PublicationAnalysis",
+          "measure": "RIMS observed citation links"
+        },
+        "target": null,
+        "owner": null,
+        "status_rules": null
+      },
+      {
+        "id": "repeated-co-citation",
+        "name": "Repeated co-citation pairs",
+        "report_visual": {
+          "page_id": "PublicationNetworksThemes",
+          "visual_id": "repeated-co-citation",
+          "table": "PublicationAnalysis",
+          "measure": "RIMS repeated co-citation pairs"
+        },
+        "target": null,
+        "owner": null,
+        "status_rules": null
+      },
+      {
+        "id": "title-theme-coverage",
+        "name": "Works with a title theme",
+        "report_visual": {
+          "page_id": "PublicationNetworksThemes",
+          "visual_id": "title-theme-coverage",
+          "table": "PublicationAnalysis",
+          "measure": "RIMS title theme coverage"
+        },
+        "target": null,
+        "owner": null,
+        "status_rules": null
+      }
+    ]
+  }
+}

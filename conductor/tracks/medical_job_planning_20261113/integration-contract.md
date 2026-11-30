@@ -1,10 +1,10 @@
 # CareOps Medical Job Planning Integration Contract
 
-**Contract ID:** `careops.medical-job-planning.integration`  
-**Candidate edition:** `1.0.0-draft` (13 November 2026)  
-**Status:** proposed public, synthetic, source-level interface specification; **not implemented, deployed, authorised or accepted by any service owner.**  
-**Owner of core records:** Medical Job Planning module. **Interface owners:** each sending and receiving module retains authority over its native source and consumer.  
-**Companion normative schema:** [contracts/envelope.schema.json](contracts/envelope.schema.json); typed payload constraints are inside this schema; synthetic [positive messages](contracts/fixtures/valid-messages.json), [negative conformance cases](contracts/fixtures/negative-cases.json), [strict session schema](contracts/session.schema.json), [activity taxonomy](contracts/activity-taxonomy.json), [metric dictionary](contracts/metric-dictionary.json), and [semantic validator](contracts/semantic_validation.py) are in [contracts/fixtures/](contracts/fixtures/).  
+**Contract ID:** `careops.medical-job-planning.integration`<br>
+**Candidate edition:** `1.0.0-draft` (13 November 2026)<br>
+**Status:** proposed public, synthetic, source-level interface specification; **not implemented, deployed, authorised or accepted by any service owner.**<br>
+**Owner of core records:** Medical Job Planning module. **Interface owners:** each sending and receiving module retains authority over its native source and consumer.<br>
+**Companion normative schema:** [contracts/envelope.schema.json](contracts/envelope.schema.json); typed payload constraints are inside this schema; synthetic [positive messages](contracts/fixtures/valid-messages.json), [negative conformance cases](contracts/fixtures/negative-cases.json), [strict session schema](contracts/session.schema.json), [activity taxonomy](contracts/activity-taxonomy.json), [metric dictionary](contracts/metric-dictionary.json), and [semantic validator](contracts/semantic_validation.py) are in [contracts/fixtures/](contracts/fixtures/).<br>
 **Normative vocabulary:** MUST, MUST NOT, SHOULD and MAY express requirements for future implementation. They do not represent deployment entitlement.
 
 ## 1. Purpose, applicability and invariants

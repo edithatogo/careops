@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / 'scripts/qualify_public_module_runtime.py'
@@ -74,12 +75,25 @@ class Provenance(unittest.TestCase):
             git('add', 'source.txt')
             git('-c', 'user.name=Synthetic CI', '-c', 'user.email=synthetic@example.invalid', 'commit', '-m', 'fixture')
             commit = git('rev-parse', 'HEAD')
-            module.verify_source(root, commit)
+            original = module.subprocess.run
+            with patch.object(module.subprocess, 'run', wraps=original) as calls:
+                module.verify_source(root, commit)
+            self.assertEqual(len(calls.call_args_list), 2)
+            self.assertTrue(all(Path(call.args[0][0]).is_absolute() for call in calls.call_args_list))
             with self.assertRaises(ValueError):
                 module.verify_source(root, '0' * 40)
             (root / 'source.txt').write_text('changed source\n')
             with self.assertRaises(subprocess.CalledProcessError):
                 module.verify_source(root, commit)
+
+    def test_source_verification_refuses_missing_git_without_launching(self):
+        with (
+            patch.object(module.shutil, 'which', return_value=None),
+            patch.object(module.subprocess, 'run') as launch,
+            self.assertRaisesRegex(FileNotFoundError, 'Git executable is unavailable'),
+        ):
+            module.verify_source(Path('.'), '0' * 40)
+        launch.assert_not_called()
 
     def test_actual_terminal_receipt_handles_bootstrap_failure_and_preserves_scope(self):
         workflow = yaml.safe_load((ROOT / '.github/workflows/credentialing-cross-module.yml').read_text())

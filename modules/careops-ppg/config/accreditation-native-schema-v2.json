@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "purpose": "Additive NSQHS requirement ledger and bounded review/evidence/assessment schema",
+  "workbenchSiteBinding": "existing standards-register site binding; do not discover or substitute another site",
+  "versioning": true,
+  "permissionPolicy": "inherit existing workbench site permissions; do not grant, break inheritance, or broaden access",
+  "sourceTextPolicy": "Do not copy normative source prose into SharePoint. RequirementText remains the existing summary field; bind exact source/capture and locator instead.",
+  "stableKeyPolicy": {
+    "requirementKey": "Reuse existing unique RequirementKey as the stable local node key for standards, criteria, action groups, actions, subclauses, qualifiers, notes and quality statements. Preserve existing values; new values are deterministic within FrameworkKey and source order.",
+    "publisherCode": "PublisherCode is optional and contains only a code printed by the publisher. Never synthesize a publisher code for an unnumbered node.",
+    "legacyRequirementCode": "Preserve all existing RequirementCode values; relax only its required constraint so unnumbered source nodes can be represented without fabricating a code."
+  },
+  "changes": [
+    {
+      "targetList": "PPG Standard Requirements",
+      "targetListIdBinding": "bindings-v2.json:registers.requirements",
+      "changeType": "add-fields",
+      "fields": [
+        {"name":"PublisherCode","type":"Text","required":false,"indexed":false,"unique":false},
+        {"name":"RequirementNodeKind","type":"Choice","required":false,"indexed":false,"unique":false,"choices":["Standard","Criterion","Action group","Action","Subclause","Qualifier","Note","Quality statement"]},
+        {"name":"PublicationKey","type":"Text","required":false,"indexed":false,"unique":false},
+        {"name":"EditionKey","type":"Text","required":false,"indexed":false,"unique":false},
+        {"name":"CaptureKey","type":"Text","required":false,"indexed":false,"unique":false},
+        {"name":"SourceSHA256","type":"Text","required":false,"indexed":false,"unique":false},
+        {"name":"SourceURL","type":"Note","required":false,"indexed":false,"unique":false}
+      ],
+      "reuseFields": ["RequirementKey", "FrameworkKey", "ParentRequirementKey", "SourceLocator", "RequirementText"],
+      "conditionalFieldUpdate": {"name":"RequirementCode","property":"Required","expectedBefore":true,"setTo":false,"preserveExistingValues":true}
+    },
+    {
+      "targetList": "PPG Standards Mappings",
+      "targetListIdBinding": "bindings-v2.json:registers.mappings",
+      "changeType": "add-fields",
+      "fields": [
+        {"name":"ReviewContextKey","type":"Text","required":false,"indexed":true,"unique":false},
+        {"name":"EvidenceVersionKey","type":"Text","required":false,"indexed":true,"unique":false}
+      ],
+      "reuseFields": ["MappingKey", "DocumentUID", "DocumentVersion", "RequirementKey", "MappingState", "Rationale", "EvidenceRef"],
+      "preserveExistingMappings": true
+    },
+    {
+      "targetList": "PPG Review Contexts",
+      "changeType": "create-versioned-inheriting-list",
+      "fields": [
+        {"name":"ReviewContextKey","type":"Text","required":true,"indexed":true,"unique":true},
+        {"name":"ScopeKey","type":"Text","required":true,"indexed":true,"unique":false},
+        {"name":"ScopeDescription","type":"Note","required":true,"indexed":false,"unique":false},
+        {"name":"Purpose","type":"Note","required":true,"indexed":false,"unique":false},
+        {"name":"PeriodStart","type":"DateTime","required":false,"indexed":false,"unique":false},
+        {"name":"PeriodEnd","type":"DateTime","required":false,"indexed":false,"unique":false},
+        {"name":"ContextState","type":"Choice","required":true,"indexed":false,"unique":false,"choices":["Draft","Open","Closed"],"default":"Draft"}
+      ]
+    },
+    {
+      "targetList": "PPG Evidence Versions",
+      "changeType": "create-versioned-inheriting-list",
+      "fields": [
+        {"name":"EvidenceVersionKey","type":"Text","required":true,"indexed":true,"unique":true},
+        {"name":"EvidenceKey","type":"Text","required":true,"indexed":true,"unique":false},
+        {"name":"SourceSystem","type":"Text","required":true,"indexed":false,"unique":false},
+        {"name":"SourceItemKey","type":"Text","required":true,"indexed":false,"unique":false},
+        {"name":"ExactVersion","type":"Text","required":true,"indexed":false,"unique":false},
+        {"name":"SourceURI","type":"Note","required":false,"indexed":false,"unique":false},
+        {"name":"SHA256","internalName":"_x0053_HA256","type":"Text","required":false,"indexed":false,"unique":false},
+        {"name":"ObservedAt","type":"DateTime","required":true,"indexed":false,"unique":false}
+      ]
+    },
+    {
+      "targetList": "PPG Requirement Assessments",
+      "changeType": "create-versioned-inheriting-list",
+      "fields": [
+        {"name":"AssessmentKey","type":"Text","required":true,"indexed":true,"unique":true},
+        {"name":"ReviewContextKey","type":"Text","required":true,"indexed":true,"unique":false},
+        {"name":"RequirementKey","type":"Text","required":true,"indexed":true,"unique":false},
+        {"name":"Applicability","type":"Choice","required":true,"indexed":false,"unique":false,"choices":["Unknown","Applicable","Not applicable"],"default":"Unknown"},
+        {"name":"Outcome","type":"Choice","required":true,"indexed":false,"unique":false,"choices":["Unknown","Meets","Partially meets","Does not meet","Insufficient evidence"],"default":"Unknown"},
+        {"name":"AssessmentRationale","type":"Note","required":false,"indexed":false,"unique":false},
+        {"name":"AssessedAt","type":"DateTime","required":false,"indexed":false,"unique":false}
+      ]
+    }
+  ],
+  "nonGoals": ["no new access grants or permission inheritance changes","no normative prose copied","no row population or human assessment","no premium connector, Copilot, generic graph service, or external service"]
+}

@@ -1,0 +1,65 @@
+{
+  "dataset_id": "jsa_employment_projections_table_2_major_occupation",
+  "flow_name": "bronze_jsa_employment_projections_table_2_major_occupation_intake",
+  "landing_url": "https://www.jobsandskills.gov.au/data/employment-projections",
+  "download_host": "www.jobsandskills.gov.au",
+  "filename_prefix": "employment_projections_-_",
+  "data_sheet": "Table_2 Major Occupation",
+  "context_sheet": "Contents",
+  "dimension_headers": [
+    null,
+    null,
+    null,
+    "{month} {start_year} ('000)",
+    "{month} {mid_year} ('000)",
+    "{month} {end_year} ('000)",
+    "{start_serial}",
+    "{mid_serial}",
+    "{end_serial}",
+    "Level \n('000)",
+    "%",
+    "Level \n('000)",
+    "%"
+  ],
+  "selection": "Every published row and value in Table_2 Major Occupation including totals and hierarchical/NFD records; full workbook and all headers/footnotes/context retained without forecast recomputation",
+  "schema_version": 1,
+  "acquisition_max_bytes": 30000000,
+  "licence_reference": "https://www.jobsandskills.gov.au/copyright-and-disclaimer",
+  "licence_statement": "CC BY 4.0 general JSA terms, subject to stated exclusions and attribution",
+  "attribution": "Victoria University for Jobs and Skills Australia, Employment Projections, Table_2 Major Occupation",
+  "workbook_sheets": [
+    "Contents",
+    "Data_Dictionary",
+    "Table_1 Industry Division",
+    "Table_2 Major Occupation",
+    "Table_3 Skill Level",
+    "Table_4 State & Territory",
+    "Table_5 Industry Group",
+    "Table_6 Occupation Unit Group"
+  ],
+  "layout": "projection_rows",
+  "header_row": 9,
+  "required_dimension_indexes": [
+    2
+  ],
+  "release_precision": "projection_window",
+  "required_title_cells": {
+    "A6": "Table 2 - Employment Projections by Major Occupation Group (ANZSCO 1-digit level), Persons, Australia",
+    "A8": "Occupation Level",
+    "B8": "Occupation Code",
+    "C8": "Occupation",
+    "D8": "Baseline",
+    "E8": "Projected",
+    "F8": "Projected",
+    "G8": "Share of Total Employment",
+    "J8": "5-Year Change",
+    "L8": "10-Year Change"
+  },
+  "label_column": 3,
+  "measure_start_column": 4,
+  "footer_prefixes": [
+    "1. Skill level ",
+    "1. Skill levels ",
+    "2. Skill levels "
+  ]
+}

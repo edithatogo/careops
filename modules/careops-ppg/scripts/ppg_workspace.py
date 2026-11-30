@@ -107,7 +107,7 @@ def project_status(source, checkpoint, attempt, now=None):
             return result
         if attempt.get('status') not in ('completed', 'running', 'failed_partial_or_unverified') or not attempt.get('asOfUtc'):
             return result
-        if not isinstance(checkpoint.get('readbackCount'), int) or checkpoint['readbackCount'] < 1:
+        if type(checkpoint.get('readbackCount')) is not int or checkpoint['readbackCount'] < 1:
             return result
         checked = parse_time(source['checkedUtc'])
         committed = parse_time(checkpoint['asOfUtc'])
@@ -147,7 +147,8 @@ def display_status(status, now=None):
             return 'stale'
     except (KeyError, ValueError, TypeError):
         return 'unknown'
-    return status['status']
+    health = status.get('status')
+    return health if health in ('healthy', 'held', 'failed', 'unknown', 'stale') else 'unknown'
 
 
 if __name__ == '__main__':

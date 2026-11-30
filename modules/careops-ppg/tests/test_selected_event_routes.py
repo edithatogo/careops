@@ -48,6 +48,16 @@ def success(flow):
 
 
 class SelectedEventRoutesTests(unittest.TestCase):
+    def test_response_accepts_both_observed_selected_row_schema_envelopes(self):
+        context, target, binding = fixtures()
+        expected = build('response', context, target, binding)
+        schema = context['properties']['definition']['triggers']['manual']['inputs']['schema']
+        context['properties']['definition']['triggers']['manual']['inputs']['schema'] = {
+            'type': 'object', 'properties': copy.deepcopy(schema)}
+        binding['approvedContextDefinitionSHA256'] = hashlib.sha256(json.dumps(
+            context['properties']['definition'], sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        self.assertEqual(build('response', context, target, binding), expected)
+
     def test_both_routes_preserve_retained_payload_and_shared_context(self):
         for kind, delegate in [('request', original_offer), ('response', original_response)]:
             with self.subTest(kind=kind):

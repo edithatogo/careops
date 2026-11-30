@@ -23,7 +23,7 @@ def presentation(row, now):
            projected<=now and check<=now and baseline<=now and check<=projected and baseline<=projected)
     overdue=check is not None and check<=now and (now-check).total_seconds()>5400
     if not valid:effective='unknown'
-    if effective=='healthy' and (overdue or not row.get('ObservedVersion') or row.get('ObservedVersion')!=row.get('CommittedVersion') or type(row.get('CommittedCount')) not in [int,float] or row['CommittedCount']<1):effective='unknown'
+    if effective=='healthy' and (overdue or not row.get('ObservedVersion') or row.get('ObservedVersion')!=row.get('CommittedVersion') or type(row.get('CommittedCount')) is not int or row['CommittedCount']<1):effective='unknown'
     def clock(v):
         d=parse_utc(v)
         return d.astimezone(timezone(timedelta(hours=10))).strftime('%Y-%m-%d %H:%M:%S AEST (UTC+10)') if d else 'Unavailable — timestamp not recorded'
@@ -75,7 +75,7 @@ def view_formatter(identity_guide,evidence_view,site_root=None):
     fields={x:'[$'+x+']' for x in ['ProjectedAt','LatestCheck','LastSuccessfulReconciliation']}
     valid=' && '.join('('+valid_time(f)+')' for f in fields.values())+' && Number(Date([$LatestCheck])) <= Number(Date([$ProjectedAt])) && Number(Date([$LastSuccessfulReconciliation])) <= Number(Date([$ProjectedAt]))'
     fresh="if("+valid_time(fields['ProjectedAt'])+",if(Number(@now) - Number(Date([$ProjectedAt])) > 1800000,'Status display is stale—last known state shown','Status display recently updated'),'Status display freshness cannot be confirmed')"
-    badhealthy="Number(@now) - Number(Date([$LatestCheck])) > 5400000 || [$ObservedVersion] == '' || [$CommittedVersion] == '' || [$ObservedVersion] != [$CommittedVersion] || [$CommittedCount] < 1"
+    badhealthy="Number(@now) - Number(Date([$LatestCheck])) > 5400000 || [$ObservedVersion] == '' || [$CommittedVersion] == '' || [$ObservedVersion] != [$CommittedVersion] || [$CommittedCount] < 1 || Number([$CommittedCount]) % 1 != 0"
     labels="if([$Health] == 'held','"+LABELS['held']+"',if([$Health] == 'failed','"+LABELS['failed']+"',if([$Health] == 'healthy',if("+badhealthy+",'"+UNKNOWN+"','"+LABELS['healthy']+"'),'"+UNKNOWN+"')))"
     effective="=if("+valid+','+labels+",'"+UNKNOWN+"')"
     def line(label,value):return {'elmType':'div','style':{'margin-bottom':'8px','white-space':'normal'},'children':[{'elmType':'span','style':{'font-weight':'600'},'txtContent':label+' '},{'elmType':'span','txtContent':value}]}

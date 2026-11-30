@@ -3,11 +3,6 @@
 	url = https://github.com/gemini-cli-extensions/conductor.git
 	branch = main
 	update = none
-[submodule "modules/careops-rims"]
-	path = modules/careops-rims
-	url = https://github.com/edithatogo/careops-rims.git
-	branch = main
-	update = none
 [submodule "modules/careops-sim"]
 	path = modules/careops-sim
 	url = https://github.com/edithatogo/careops-sim.git

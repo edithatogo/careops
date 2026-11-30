@@ -1,0 +1,48 @@
+{
+  "schema": "careops.rims.publication-analysis-contract/1",
+  "version": "T18-publication-analysis-1",
+  "population": "Every distinct nonblank canonical publication in one accepted RIMS model snapshot, across all publication years. Initial edition has 1355 works.",
+  "source_coverage": "Per source, reconcile exact linked works, usable outgoing reference lists, explicit empty lists, lists without a resolvable identifier, unavailable lists on linked works and works without linked evidence. Use the full register denominator. Track provider count, flag or incoming evidence separately when outgoing lists are unavailable.",
+  "network": {
+    "direction": "Citing publication to cited work. Keep unresolved references in coverage and exact external identifiers in private edge outputs.",
+    "identity": "Exact provider ID, DOI or PMID. Hold collisions, conflicting aliases and self-edges. Use cross-source deduplication only for edges whose endpoints both resolve to unique canonical keys.",
+    "co_citation": "For each source, count distinct in-cohort citing publications listing both exact in-cohort target publications in the same retained list. Keep the sources separate.",
+    "bibliographic_coupling": "For each source, count shared exact references between in-cohort citing works, including exact external targets retained by that source.",
+    "incoming_scope": "Use unique DOI bindings from OpenCitations for observed incoming edges. Such edges may corroborate the directed network but do not establish a complete citing reference list.",
+    "projection_operation_limit": 2000000
+  },
+  "themes": {
+    "method": "Versioned, overlapping title-based tags. Review triggers and exact title-bound decisions are retained privately. Show unclassified and missing-title works separately. Period counts use all works in each publication year.",
+    "rules": {
+      "Tropical medicine and envenomation": "\\b(?:melioidosis|leptospir\\w*|dengue|malaria|snake\\s?bites?|antivenoms?|envenom\\w*|rickettsi\\w*|q fever|mosquito\\w*|buruli|tuberculosis|orientia|scrub typhus|strongyloid\\w*|tropical (?:disease|medicine)|jellyfish|irukandji|chironex|nematocysts?)\\b",
+      "Infection, sepsis and antimicrobial care": "\\b(?:infectio\\w*|infectious|bactera?emia|sepsis|septic shock|antimicrobia\\w*|antibiotic\\w*|pathogen\\w*|staphylococc\\w*|streptococc\\w*|mycobacter\\w*|candidemia|hepatitis|hiv|syphilis|gonorrh\\w*|chlamydi\\w*|covid(?:-19)?|sars-cov-2|infective|endocarditis|acinetobacter|polyomavirus|nocardi\\w*)\\b",
+      "First Nations health and equity": "\\b(?:aboriginal|torres strait islanders?|indigenous|first nations|health (?:equity|inequalit\\w*)|cultural safety)\\b",
+      "Emergency, critical care and anaesthesia": "\\b(?:intensive care|critical(?:ly ill| care)|resuscitat\\w*|emergency (?:medicine|department|care)|major trauma|trauma (?:care|patients?)|anaesthe\\w*|anesthe\\w*|mechanical ventilation|ventilated|cardiac arrest|ecmo|critical illness|laryngeal mask|laryngeal tube|airway management|intubat\\w*|emergency management)\\b",
+      "Cancer and haematology": "\\b(?:cancers?|(?:adeno)?carcinom\\w*|lymphom\\w*|leuka?emi\\w*|tumou?rs?|oncolog\\w*|melanom\\w*|myelom\\w*|chemotherap\\w*|neoplasm\\w*|thrombocytopenia|malignanc\\w*|malignant|radiotherap\\w*)\\b",
+      "Surgery and procedural care": "\\b(?:surgery|surgeries|surgical|perioperative|postoperative|intraoperative|laparoscop\\w*|endoscop\\w*|cholecystectom\\w*|arthroplast\\w*|orthopaed\\w*|orthoped\\w*|resection\\w*|anastomo\\w*|append(?:ic)?ectom\\w*|prostatectom\\w*|caesarean|cesarean|arthrodesis|open abdomen)\\b",
+      "Ageing and dementia": "\\b(?:dementia|alzheimer\\w*|geriatri\\w*|older (?:adults?|persons?|patients?|people)|elderly|frailty|ageing population|aging population|older australians?|cognitive impairment)\\b",
+      "Maternal, child and reproductive health": "\\b(?:pregnan\\w*|neonat\\w*|paediatr\\w*|pediatr\\w*|maternal|obstetric\\w*|stillbirth\\w*|preterm birth|contracept\\w*|fertility|breastfeed\\w*|cerebral palsy|adolescen\\w*|childhood|infants?|perinatal|prenatal|postpartum|post[- ]?caesarean)\\b",
+      "Health services and implementation": "\\b(?:health services?|implementation science|implementation of (?:a|an|the) |hospital flow|quality improvement|cost[- ]effectiveness|budget impact|service deliver\\w*|models? of care|workforce|telehealth|health econom\\w*|care pathway\\w*|hospital admission\\w*|clinical audit|care coordinat\\w*|advance care plans?|primary care|practice patterns|implementation in health care|implementation of artificial intelligence)\\b",
+      "Cardiometabolic and kidney health": "\\b(?:diabet\\w*|obesity|cardiovascular|hypertension|heart failure|myocardial infarct\\w*|atrial fibrillation|chronic kidney|kidney disease|renal failure|dialysis|nephropath\\w*|ha?emodialysis|kidney transplant\\w*|renal transplant\\w*|nephrolog\\w*|endocarditis|rheumatic heart disease)\\b",
+      "Mental health and substance use": "\\b(?:mental health|psychiatr\\w*|depressi\\w*|suicid\\w*|psychosis|schizophren\\w*|substance use|alcohol use|eating disorder\\w*|addiction|anxiety|opioid prescribing)\\b",
+      "Respiratory and sleep health": "\\b(?:asthma|copd|obstructive pulmonary|bronchiectas\\w*|respiratory (?:health|disease|failure)|pneumonia|sleep apnoe?a|pulmonary hypertension|lung transplant\\w*|pleural effusion|sleep disorders?|asthmaticus|pulmonary disease)\\b",
+      "Neurology and rehabilitation": "\\b(?:parkinson\\w*|stroke|epilep\\w*|brain injur\\w*|neurorehabilit\\w*|susac syndrome|rehabilitation|neuropath\\w*)\\b"
+    },
+    "context_exclusions": {
+      "Infection, sepsis and antimicrobial care": "\\b(?:(?:during|since|before|after) the covid(?:-19)? pandemic|autoimmune hepatitis)\\b"
+    }
+  },
+  "consumers": {
+    "model_table": "PublicationAnalysis",
+    "report_page": "PublicationNetworksThemes",
+    "report_label": "Publication Networks & Themes",
+    "scorecard_period": "Whole retained RIMS publication cohort, by analysis edition",
+    "paginated_section": "PublicationNetworkAndThemes",
+    "deployment_state": "Source integration and retained-generation verification"
+  },
+  "acceptance": {
+    "evidence": "Private manifest pins cohort, per-source inputs and review decisions. Reproduce the complete outputs on identical inputs and use one aggregate generation in all four BI definitions.",
+    "review": "Check assigned titles and review samples by disposition, preserve exact edits and unresolved labels. Report thematic results as descriptive title tags.",
+    "native": "Existing model, report, Goals and paginated item owners verify same-generation readback, measure parity and rendering before claiming native acceptance."
+  }
+}
