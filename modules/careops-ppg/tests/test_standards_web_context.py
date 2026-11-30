@@ -54,6 +54,22 @@ class StandardsWeb(unittest.TestCase):
         y=fixture();y['native']['relationships']['value'][0].update(ReviewState='Proposed',ToDocumentUID='unknown',EvidenceRef=None)
         a,b=run_cases([x,y]);self.assertTrue(a['ok']);self.assertTrue(b['ok']);self.assertEqual(len(b['value']['unresolved']),1)
 
+    def test_changed_edition_preserves_proposals_and_both_directions(self):
+        x=fixture();r=x['native']['relationships']['value'][0]
+        r.update(RelationshipType='depends_on',ReviewState='Proposed',EvidenceRef='{}')
+        x['native']['relationships']['value'].append(dict(r,RelationshipKey='reverse',FromDocumentUID='b',ToDocumentUID='a'))
+        before=copy.deepcopy(x);changed=copy.deepcopy(x);changed['documentVersion']='2'
+        a,b=run_cases([x,changed]);self.assertTrue(a['ok']);self.assertTrue(b['ok'])
+        self.assertEqual(len(a['value']['outgoingDependencies']),1)
+        self.assertEqual(len(a['value']['incomingDependencies']),1)
+        self.assertEqual(b['value']['directProposed'],[])
+        self.assertEqual(b['value']['directAccepted'],[])
+        self.assertEqual(len(b['value']['otherEditionLinks']),2)
+        self.assertEqual(len(b['value']['recheckLeads']),2)
+        self.assertTrue(b['value']['recheckRequired'])
+        self.assertFalse(b['value']['requestedEditionAuthorityVerified'])
+        self.assertEqual(x,before)
+
     def test_flow_is_manual_read_only_and_holds_changed_inputs(self):
         from scripts.ppg_standards_web_flow import build,SLOTS
         bindings=dict(site='https://example.test/site',registers={s:'fictional-'+s for s in SLOTS},connectionReferences={s:{'source':'Embedded'} for s in ['shared_sharepointonline','shared_excelonlinebusiness']},scriptParameters={s:'fictional' for s in ['source','drive','file','scriptSource','scriptDrive','scriptId']},scriptSHA256='a'*64,contractSHA256='b'*64)

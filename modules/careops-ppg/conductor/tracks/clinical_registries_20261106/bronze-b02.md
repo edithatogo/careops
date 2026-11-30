@@ -1,0 +1,13 @@
+# B02 — existing storage bound
+
+Completed 7 November 2026 for the one Monash supporting-guidance original selected in B01. Current same-client CLI/API reads bind PPG External Publications and PPG Review Evidence. No new list, field, folder, permission, flow or native content record was created or changed.
+
+Both targets retain native versioning and inherited access. Selected-account read/add permission metadata is present; this is not actual upload qualification or wider-audience acceptance. Required catalogue fields and required/indexed/unique RecordKey are present. Existing RecordJSON supports acquisition provenance, publisher version/year, rights/access and explicit unknown exact date/receipt time. Capture fields support original filename and source SHA. PPGDocumentUID may carry only an actual compatible identity; no invented PPG document or assurance context is required. No missing schema field was identified for this selected source.
+
+Current Rules/Quick Steps, subscriptions and legacy workflow associations are empty. The library’s six receivers are Microsoft-signed taxonomy, OneNote and content-following handlers without remote URLs. All settings/effects remain unchanged; B03 must revalidate its selected operation before mutation. Internal working-evidence storage does not qualify broader redistribution: retain Monash’s notices and image/third-party exclusions. Confidential operational documents are outside this selected binding.
+
+[Private binding](../../../.local/clinical-registries-20261106/bronze-b02/binding.json) records exact targets and metadata destinations. [Verification](../../../.local/clinical-registries-20261106/bronze-b02/verification.json) binds current native receipts and the unchanged B01 original SHA.
+
+Review fixed two verification assumptions: signed Microsoft Office content-following receivers are legitimate built-ins alongside SharePoint receivers; failed filename-filter queries are not absence evidence. Two list-item filename queries returned HTTP500, so complete RootFolder/Files enumeration was used successfully. No selected DOI/title catalogue match or filename candidate was found. Content-hash aliases are not proven absent; B03 must reconcile them before deciding reuse/create. No mutation retry occurred.
+
+B02 storage/metadata binding is complete. Exact catalogue payload qualification, guarded capture, remote-byte proof, source-record persistence and replay remain B03–B05. Required checks and the PR302 assurance write gate remain intact; no requirement/expectation/responsibility/context writes occurred. Current reads do not claim perpetual operation qualification.

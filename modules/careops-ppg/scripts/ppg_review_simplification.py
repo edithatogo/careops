@@ -95,7 +95,7 @@ def render(prepared, kind, links):
     from urllib.parse import urlsplit
     for target in links.values():
         uri = urlsplit(target)
-        if uri.scheme != 'https' or not uri.netloc or uri.username or bool(uri.password):
+        if uri.scheme != 'https' or not uri.netloc or uri.username or uri.password:
             raise ValueError('Unsafe evidence link')
     title = 'Simplified procedure proposal' if kind == 'procedure' else 'Doctor guide draft 2'
     out = ['<h2>'+title+'</h2>', '<p><strong>UNAPPROVED REVIEW DRAFT. Historical V6 and unverified template candidate; not issued clinical instructions.</strong></p>',

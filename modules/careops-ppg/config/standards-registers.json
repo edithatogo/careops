@@ -265,7 +265,7 @@
           "type": "Choice",
           "required": true,
           "unique": false,
-          "schemaXml": "<Field Type=\"Choice\" Name=\"RelationshipType\" StaticName=\"RelationshipType\" DisplayName=\"RelationshipType\" Required=\"TRUE\"><CHOICES><CHOICE>implements</CHOICE><CHOICE>governed_by</CHOICE><CHOICE>local_variation_of</CHOICE><CHOICE>supplements</CHOICE><CHOICE>references</CHOICE><CHOICE>supersedes</CHOICE><CHOICE>proposed_consolidation_with</CHOICE></CHOICES><Default>implements</Default></Field>"
+          "schemaXml": "<Field Type=\"Choice\" Name=\"RelationshipType\" StaticName=\"RelationshipType\" DisplayName=\"RelationshipType\" Required=\"TRUE\"><CHOICES><CHOICE>implements</CHOICE><CHOICE>governed_by</CHOICE><CHOICE>local_variation_of</CHOICE><CHOICE>supplements</CHOICE><CHOICE>references</CHOICE><CHOICE>supersedes</CHOICE><CHOICE>proposed_consolidation_with</CHOICE><CHOICE>depends_on</CHOICE></CHOICES><Default>implements</Default></Field>"
         },
         {
           "name": "ReviewState",

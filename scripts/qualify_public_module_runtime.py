@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import importlib
 import json
+import shutil
 import subprocess
 import sys
 import unittest
@@ -19,15 +20,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _git_executable() -> str:
+    executable = shutil.which("git")
+    if executable is None:
+        raise FileNotFoundError("Git executable is unavailable")
+    return str(Path(executable).resolve(strict=True))
+
+
 def verify_source(path: Path, expected: str) -> None:
     """Require the exact clean tracked revision, including a genuine checkout."""
+    git = _git_executable()
     head = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=path, check=True,
+        [git, "rev-parse", "HEAD"], cwd=path, check=True,
         capture_output=True, text=True,
     ).stdout.strip()
     if head != expected:
         raise ValueError(f"Unexpected source revision: {path.name}")
-    subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], cwd=path, check=True)
+    subprocess.run([git, "diff", "--quiet", "HEAD", "--"], cwd=path, check=True)
 
 
 def payload() -> dict:
@@ -164,7 +173,7 @@ def main() -> int:
             current = (approve / name).read_bytes()
             if not integrated:
                 historical = subprocess.run(
-                    ["git", "show", baseline + ":" + name], cwd=approve,
+                    [_git_executable(), "show", baseline + ":" + name], cwd=approve,
                     check=True, capture_output=True,
                 ).stdout
                 if historical != current:

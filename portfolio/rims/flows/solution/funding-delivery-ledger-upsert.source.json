@@ -1,0 +1,1380 @@
+{
+  "schema": "careops-rims.private-binding-source/1",
+  "sourceOnly": true,
+  "deployable": false,
+  "emailDelivery": "Off",
+  "properties": {
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "{{private.value-0074}}"
+              ],
+              "properties": {
+                "RequestJSON": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 12000
+                }
+              }
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          }
+        }
+      },
+      "actions": {
+        "Validate_request": {
+          "type": "ParseJson",
+          "runAfter": {},
+          "inputs": {
+            "content": "{{private.value-0056}}",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "{{private.value-0071}}",
+                "{{private.value-0072}}",
+                "{{private.value-0067}}",
+                "{{private.value-0068}}",
+                "{{private.value-0075}}",
+                "{{private.value-0066}}"
+              ],
+              "properties": {
+                "EventKey": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "OpportunityKey": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "DeadlineKey": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "EventType": {
+                  "type": "string",
+                  "enum": [
+                    "{{private.value-0093}}",
+                    "{{private.value-0086}}",
+                    "{{private.value-0085}}",
+                    "{{private.value-0097}}"
+                  ]
+                },
+                "Revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "Channel": {
+                  "type": "string",
+                  "enum": [
+                    "{{private.value-0087}}",
+                    "{{private.value-0084}}"
+                  ]
+                },
+                "Operation": {
+                  "type": "string",
+                  "enum": [
+                    "{{private.value-0096}}",
+                    "{{private.value-0083}}",
+                    "{{private.value-0088}}",
+                    "{{private.value-0102}}",
+                    "{{private.value-0101}}",
+                    "{{private.value-0098}}"
+                  ]
+                },
+                "OffsetDays": {
+                  "type": [
+                    "integer",
+                    "{{private.value-0092}}"
+                  ],
+                  "minimum": 0,
+                  "maximum": 3660
+                },
+                "ExpectedVersion": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "ErrorMessage": {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "Attempt": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "ProviderID": {
+                  "type": "string",
+                  "maxLength": 255
+                }
+              }
+            }
+          }
+        },
+        "Guard_request": {
+          "type": "Compose",
+          "runAfter": {
+            "Validate_request": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "{{private.value-0033}}"
+        },
+        "Caller_identity": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Guard_request": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "{{private.value-0100}}",
+              "operationId": "HttpRequest"
+            },
+            "authentication": {
+              "value": "{{private.value-0055}}",
+              "type": "Raw"
+            },
+            "parameters": {
+              "dataset": "{{private.value-0089}}",
+              "parameters/method": "{{private.value-0069}}",
+              "parameters/uri": "{{private.value-0077}}",
+              "parameters/headers": {
+                "Accept": "{{private.value-0081}}"
+              }
+            },
+            "retryPolicy": {
+              "type": "{{private.value-0091}}"
+            }
+          }
+        },
+        "Guard_caller": {
+          "type": "Compose",
+          "runAfter": {
+            "Caller_identity": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "{{private.value-0038}}"
+        },
+        "Read_ledger_boundary": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Guard_caller": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "{{private.value-0100}}",
+              "operationId": "HttpRequest"
+            },
+            "authentication": {
+              "value": "{{private.value-0055}}",
+              "type": "Raw"
+            },
+            "parameters": {
+              "dataset": "{{private.value-0089}}",
+              "parameters/method": "{{private.value-0069}}",
+              "parameters/uri": "{{private.value-0079}}",
+              "parameters/headers": {
+                "Accept": "{{private.value-0081}}"
+              }
+            },
+            "retryPolicy": {
+              "type": "{{private.value-0091}}"
+            }
+          }
+        },
+        "Guard_ledger_boundary": {
+          "type": "Compose",
+          "runAfter": {
+            "Read_ledger_boundary": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "{{private.value-0030}}"
+        },
+        "Read_watchlist_boundary": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Guard_ledger_boundary": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "{{private.value-0100}}",
+              "operationId": "HttpRequest"
+            },
+            "authentication": {
+              "value": "{{private.value-0055}}",
+              "type": "Raw"
+            },
+            "parameters": {
+              "dataset": "{{private.value-0089}}",
+              "parameters/method": "{{private.value-0069}}",
+              "parameters/uri": "{{private.value-0080}}",
+              "parameters/headers": {
+                "Accept": "{{private.value-0081}}"
+              }
+            },
+            "retryPolicy": {
+              "type": "{{private.value-0091}}"
+            }
+          }
+        },
+        "Guard_watchlist_boundary": {
+          "type": "Compose",
+          "runAfter": {
+            "Read_watchlist_boundary": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "{{private.value-0031}}"
+        },
+        "Event_identity": {
+          "type": "Compose",
+          "runAfter": {
+            "Guard_watchlist_boundary": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "{{private.value-0063}}"
+        },
+        "Canonical_event_key": {
+          "type": "Compose",
+          "runAfter": {
+            "Event_identity": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "{{private.value-0018}}"
+        },
+        "Guard_event_key": {
+          "type": "Compose",
+          "runAfter": {
+            "Canonical_event_key": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "{{private.value-0043}}"
+        },
+        "Read_event": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Guard_event_key": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "{{private.value-0100}}",
+              "operationId": "HttpRequest"
+            },
+            "authentication": {
+              "value": "{{private.value-0055}}",
+              "type": "Raw"
+            },
+            "parameters": {
+              "dataset": "{{private.value-0089}}",
+              "parameters/method": "{{private.value-0069}}",
+              "parameters/uri": "{{private.value-0021}}",
+              "parameters/headers": {
+                "Accept": "{{private.value-0081}}"
+              }
+            },
+            "retryPolicy": {
+              "type": "{{private.value-0091}}"
+            }
+          }
+        },
+        "Guard_unique": {
+          "type": "Compose",
+          "runAfter": {
+            "Read_event": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "{{private.value-0049}}"
+        },
+        "Apply_event": {
+          "type": "If",
+          "runAfter": {
+            "Guard_unique": [
+              "Succeeded"
+            ]
+          },
+          "expression": "{{private.value-0025}}",
+          "actions": {
+            "Plan_Read_current_deadline": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "{{private.value-0100}}",
+                  "operationId": "HttpRequest"
+                },
+                "authentication": {
+                  "value": "{{private.value-0055}}",
+                  "type": "Raw"
+                },
+                "parameters": {
+                  "dataset": "{{private.value-0089}}",
+                  "parameters/method": "{{private.value-0069}}",
+                  "parameters/uri": "{{private.value-0019}}",
+                  "parameters/headers": {
+                    "Accept": "{{private.value-0081}}"
+                  }
+                },
+                "retryPolicy": {
+                  "type": "{{private.value-0091}}"
+                }
+              }
+            },
+            "Plan_Guard_current_deadline": {
+              "type": "Compose",
+              "runAfter": {
+                "Plan_Read_current_deadline": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "{{private.value-0035}}"
+            },
+            "Plan_Read_category_keys": {
+              "type": "ParseJson",
+              "runAfter": {
+                "Plan_Guard_current_deadline": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "content": "{{private.value-0053}}",
+                "schema": {
+                  "type": "array",
+                  "maxItems": 100,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  }
+                }
+              }
+            },
+            "Plan_Invalid_category_keys": {
+              "type": "Query",
+              "runAfter": {
+                "Plan_Read_category_keys": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "{{private.value-0006}}",
+                "where": "{{private.value-0057}}"
+              }
+            },
+            "Plan_Guard_classification": {
+              "type": "Compose",
+              "runAfter": {
+                "Plan_Invalid_category_keys": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "{{private.value-0029}}"
+            },
+            "Plan_Read_preferences": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Plan_Guard_classification": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "{{private.value-0100}}",
+                  "operationId": "HttpRequest"
+                },
+                "authentication": {
+                  "value": "{{private.value-0055}}",
+                  "type": "Raw"
+                },
+                "parameters": {
+                  "dataset": "{{private.value-0089}}",
+                  "parameters/method": "{{private.value-0069}}",
+                  "parameters/uri": "{{private.value-0022}}",
+                  "parameters/headers": {
+                    "Accept": "{{private.value-0081}}"
+                  }
+                },
+                "retryPolicy": {
+                  "type": "{{private.value-0091}}"
+                }
+              }
+            },
+            "Plan_Guard_preferences_complete": {
+              "type": "Compose",
+              "runAfter": {
+                "Plan_Read_preferences": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "{{private.value-0039}}"
+            },
+            "Plan_Match_preferences": {
+              "type": "Query",
+              "runAfter": {
+                "Plan_Guard_preferences_complete": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "{{private.value-0007}}",
+                "where": "{{private.value-0002}}"
+              }
+            },
+            "Plan_Matched_preference_keys": {
+              "type": "Select",
+              "runAfter": {
+                "Plan_Match_preferences": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "{{private.value-0005}}",
+                "select": {
+                  "scope": "{{private.value-0051}}",
+                  "target": "{{private.value-0052}}"
+                }
+              }
+            },
+            "Plan_Guard_active_preference": {
+              "type": "Compose",
+              "runAfter": {
+                "Plan_Matched_preference_keys": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "{{private.value-0042}}"
+            },
+            "Create_event": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Plan_Guard_active_preference": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "{{private.value-0100}}",
+                  "operationId": "HttpRequest"
+                },
+                "authentication": {
+                  "value": "{{private.value-0055}}",
+                  "type": "Raw"
+                },
+                "parameters": {
+                  "dataset": "{{private.value-0089}}",
+                  "parameters/method": "{{private.value-0073}}",
+                  "parameters/uri": "{{private.value-0078}}",
+                  "parameters/headers": {
+                    "Accept": "{{private.value-0081}}",
+                    "Content-Type": "{{private.value-0082}}"
+                  },
+                  "parameters/body": {
+                    "Title": "{{private.value-0058}}",
+                    "UserKey": "{{private.value-0062}}",
+                    "OpportunityKey": "{{private.value-0014}}",
+                    "EventType": "{{private.value-0011}}",
+                    "Revision": "{{private.value-0015}}",
+                    "OffsetDays": "{{private.value-0013}}",
+                    "Channel": "{{private.value-0010}}",
+                    "EventIdentity": "{{private.value-0059}}",
+                    "DryRun": true,
+                    "Status": "{{private.value-0094}}",
+                    "Attempt": 0,
+                    "AttemptHistory": "{{private.value-0076}}"
+                  }
+                },
+                "retryPolicy": {
+                  "type": "{{private.value-0091}}"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Guard_event_owner": {
+                "type": "Compose",
+                "runAfter": {},
+                "inputs": "{{private.value-0034}}"
+              },
+              "Read_current_event": {
+                "type": "OpenApiConnection",
+                "runAfter": {
+                  "Guard_event_owner": [
+                    "Succeeded"
+                  ]
+                },
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "{{private.value-0100}}",
+                    "operationId": "HttpRequest"
+                  },
+                  "authentication": {
+                    "value": "{{private.value-0055}}",
+                    "type": "Raw"
+                  },
+                  "parameters": {
+                    "dataset": "{{private.value-0089}}",
+                    "parameters/method": "{{private.value-0069}}",
+                    "parameters/uri": "{{private.value-0020}}",
+                    "parameters/headers": {
+                      "Accept": "{{private.value-0081}}"
+                    }
+                  },
+                  "retryPolicy": {
+                    "type": "{{private.value-0091}}"
+                  }
+                }
+              },
+              "Guard_current_version": {
+                "type": "Compose",
+                "runAfter": {
+                  "Read_current_event": [
+                    "Succeeded"
+                  ]
+                },
+                "inputs": "{{private.value-0050}}"
+              },
+              "Apply_operation": {
+                "type": "If",
+                "runAfter": {
+                  "Guard_current_version": [
+                    "Succeeded"
+                  ]
+                },
+                "expression": "{{private.value-0024}}",
+                "actions": {
+                  "Reuse_planned_event": {
+                    "type": "Compose",
+                    "runAfter": {},
+                    "inputs": true
+                  }
+                },
+                "else": {
+                  "actions": {
+                    "Apply_attempt_operation": {
+                      "type": "If",
+                      "runAfter": {},
+                      "expression": "{{private.value-0023}}",
+                      "actions": {
+                        "Read_current_deadline": {
+                          "type": "OpenApiConnection",
+                          "runAfter": {},
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                              "connectionName": "{{private.value-0100}}",
+                              "operationId": "HttpRequest"
+                            },
+                            "authentication": {
+                              "value": "{{private.value-0055}}",
+                              "type": "Raw"
+                            },
+                            "parameters": {
+                              "dataset": "{{private.value-0089}}",
+                              "parameters/method": "{{private.value-0069}}",
+                              "parameters/uri": "{{private.value-0019}}",
+                              "parameters/headers": {
+                                "Accept": "{{private.value-0081}}"
+                              }
+                            },
+                            "retryPolicy": {
+                              "type": "{{private.value-0091}}"
+                            }
+                          }
+                        },
+                        "Guard_current_deadline": {
+                          "type": "Compose",
+                          "runAfter": {
+                            "Read_current_deadline": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": "{{private.value-0036}}"
+                        },
+                        "Read_category_keys": {
+                          "type": "ParseJson",
+                          "runAfter": {
+                            "Guard_current_deadline": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": {
+                            "content": "{{private.value-0054}}",
+                            "schema": {
+                              "type": "array",
+                              "maxItems": 100,
+                              "uniqueItems": true,
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100
+                              }
+                            }
+                          }
+                        },
+                        "Invalid_category_keys": {
+                          "type": "Query",
+                          "runAfter": {
+                            "Read_category_keys": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": {
+                            "from": "{{private.value-0008}}",
+                            "where": "{{private.value-0057}}"
+                          }
+                        },
+                        "Guard_classification": {
+                          "type": "Compose",
+                          "runAfter": {
+                            "Invalid_category_keys": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": "{{private.value-0028}}"
+                        },
+                        "Read_preferences": {
+                          "type": "OpenApiConnection",
+                          "runAfter": {
+                            "Guard_classification": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                              "connectionName": "{{private.value-0100}}",
+                              "operationId": "HttpRequest"
+                            },
+                            "authentication": {
+                              "value": "{{private.value-0055}}",
+                              "type": "Raw"
+                            },
+                            "parameters": {
+                              "dataset": "{{private.value-0089}}",
+                              "parameters/method": "{{private.value-0069}}",
+                              "parameters/uri": "{{private.value-0022}}",
+                              "parameters/headers": {
+                                "Accept": "{{private.value-0081}}"
+                              }
+                            },
+                            "retryPolicy": {
+                              "type": "{{private.value-0091}}"
+                            }
+                          }
+                        },
+                        "Guard_preferences_complete": {
+                          "type": "Compose",
+                          "runAfter": {
+                            "Read_preferences": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": "{{private.value-0040}}"
+                        },
+                        "Match_preferences": {
+                          "type": "Query",
+                          "runAfter": {
+                            "Guard_preferences_complete": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": {
+                            "from": "{{private.value-0009}}",
+                            "where": "{{private.value-0003}}"
+                          }
+                        },
+                        "Matched_preference_keys": {
+                          "type": "Select",
+                          "runAfter": {
+                            "Match_preferences": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": {
+                            "from": "{{private.value-0004}}",
+                            "select": {
+                              "scope": "{{private.value-0051}}",
+                              "target": "{{private.value-0052}}"
+                            }
+                          }
+                        },
+                        "Guard_active_preference": {
+                          "type": "Compose",
+                          "runAfter": {
+                            "Matched_preference_keys": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": "{{private.value-0041}}"
+                        },
+                        "Guard_retry_state": {
+                          "type": "Compose",
+                          "runAfter": {
+                            "Guard_active_preference": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": "{{private.value-0045}}"
+                        },
+                        "Next_attempt": {
+                          "type": "Compose",
+                          "runAfter": {
+                            "Guard_retry_state": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": "{{private.value-0001}}"
+                        },
+                        "Reserve_attempt": {
+                          "type": "OpenApiConnection",
+                          "runAfter": {
+                            "Next_attempt": [
+                              "Succeeded"
+                            ]
+                          },
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                              "connectionName": "{{private.value-0100}}",
+                              "operationId": "HttpRequest"
+                            },
+                            "authentication": {
+                              "value": "{{private.value-0055}}",
+                              "type": "Raw"
+                            },
+                            "parameters": {
+                              "dataset": "{{private.value-0089}}",
+                              "parameters/method": "{{private.value-0073}}",
+                              "parameters/uri": "{{private.value-0020}}",
+                              "parameters/headers": {
+                                "Accept": "{{private.value-0081}}",
+                                "Content-Type": "{{private.value-0082}}",
+                                "X-HTTP-Method": "{{private.value-0070}}",
+                                "IF-MATCH": "{{private.value-0012}}"
+                              },
+                              "parameters/body": {
+                                "Status": "{{private.value-0095}}",
+                                "Attempt": "{{private.value-0060}}",
+                                "ProviderID": null,
+                                "AttemptHistory": "{{private.value-0064}}"
+                              }
+                            },
+                            "retryPolicy": {
+                              "type": "{{private.value-0091}}"
+                            }
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "Guard_attempt": {
+                            "type": "Compose",
+                            "runAfter": {},
+                            "inputs": "{{private.value-0032}}"
+                          },
+                          "Guard_provider": {
+                            "type": "Compose",
+                            "runAfter": {
+                              "Guard_attempt": [
+                                "Succeeded"
+                              ]
+                            },
+                            "inputs": "{{private.value-0048}}"
+                          },
+                          "Guard_outcome_reason": {
+                            "type": "Compose",
+                            "runAfter": {
+                              "Guard_provider": [
+                                "Succeeded"
+                              ]
+                            },
+                            "inputs": "{{private.value-0047}}"
+                          },
+                          "Outcome_status": {
+                            "type": "Compose",
+                            "runAfter": {
+                              "Guard_outcome_reason": [
+                                "Succeeded"
+                              ]
+                            },
+                            "inputs": "{{private.value-0046}}"
+                          },
+                          "Record_outcome": {
+                            "type": "OpenApiConnection",
+                            "runAfter": {
+                              "Outcome_status": [
+                                "Succeeded"
+                              ]
+                            },
+                            "inputs": {
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                                "connectionName": "{{private.value-0100}}",
+                                "operationId": "HttpRequest"
+                              },
+                              "authentication": {
+                                "value": "{{private.value-0055}}",
+                                "type": "Raw"
+                              },
+                              "parameters": {
+                                "dataset": "{{private.value-0089}}",
+                                "parameters/method": "{{private.value-0073}}",
+                                "parameters/uri": "{{private.value-0020}}",
+                                "parameters/headers": {
+                                  "Accept": "{{private.value-0081}}",
+                                  "Content-Type": "{{private.value-0082}}",
+                                  "X-HTTP-Method": "{{private.value-0070}}",
+                                  "IF-MATCH": "{{private.value-0012}}"
+                                },
+                                "parameters/body": {
+                                  "Status": "{{private.value-0061}}",
+                                  "ErrorMessage": "{{private.value-0044}}",
+                                  "ProviderID": "{{private.value-0016}}",
+                                  "AttemptHistory": "{{private.value-0065}}"
+                                }
+                              },
+                              "retryPolicy": {
+                                "type": "{{private.value-0091}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Read_saved_event": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Apply_event": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "{{private.value-0100}}",
+              "operationId": "HttpRequest"
+            },
+            "authentication": {
+              "value": "{{private.value-0055}}",
+              "type": "Raw"
+            },
+            "parameters": {
+              "dataset": "{{private.value-0089}}",
+              "parameters/method": "{{private.value-0069}}",
+              "parameters/uri": "{{private.value-0021}}",
+              "parameters/headers": {
+                "Accept": "{{private.value-0081}}"
+              }
+            },
+            "retryPolicy": {
+              "type": "{{private.value-0091}}"
+            }
+          }
+        },
+        "Guard_saved_event": {
+          "type": "Compose",
+          "runAfter": {
+            "Read_saved_event": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "{{private.value-0037}}"
+        },
+        "Result": {
+          "type": "Compose",
+          "runAfter": {
+            "Guard_saved_event": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "DryRun": true,
+            "DeliveryEnabled": false,
+            "EventKey": "{{private.value-0058}}",
+            "Status": "{{private.value-0027}}",
+            "Attempt": "{{private.value-0026}}",
+            "Version": "{{private.value-0017}}"
+          }
+        }
+      }
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "{{private.value-0090}}",
+        "connection": {
+          "connectionReferenceLogicalName": "{{private.value-0099}}"
+        },
+        "api": {
+          "name": "{{private.value-0100}}"
+        }
+      }
+    },
+    "state": "Stopped"
+  },
+  "bindings": [
+    {
+      "key": "value-0001",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0002",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0003",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0004",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0005",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0006",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0007",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0008",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0009",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0010",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0011",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0012",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0013",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0014",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0015",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0016",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0017",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0018",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0019",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0020",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0021",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0022",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0023",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0024",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0025",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0026",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0027",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0028",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0029",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0030",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0031",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0032",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0033",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0034",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0035",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0036",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0037",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0038",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0039",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0040",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0041",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0042",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0043",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0044",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0045",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0046",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0047",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0048",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0049",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0050",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0051",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0052",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0053",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0054",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0055",
+      "occurrences": 13
+    },
+    {
+      "key": "value-0056",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0057",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0058",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0059",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0060",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0061",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0062",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0063",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0064",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0065",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0066",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0067",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0068",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0069",
+      "occurrences": 10
+    },
+    {
+      "key": "value-0070",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0071",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0072",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0073",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0074",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0075",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0076",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0077",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0078",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0079",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0080",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0081",
+      "occurrences": 13
+    },
+    {
+      "key": "value-0082",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0083",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0084",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0085",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0086",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0087",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0088",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0089",
+      "occurrences": 13
+    },
+    {
+      "key": "value-0090",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0091",
+      "occurrences": 13
+    },
+    {
+      "key": "value-0092",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0093",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0094",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0095",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0096",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0097",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0098",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0099",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0100",
+      "occurrences": 14
+    },
+    {
+      "key": "value-0101",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0102",
+      "occurrences": 1
+    }
+  ]
+}

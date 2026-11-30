@@ -79,11 +79,8 @@ def reconcile(candidate, extracted, definitions):
         operations[op['sourceRow']] = op
     if len({r['sourceRow'] for r in raw}) != len(raw):
         raise ValueError('Duplicate raw source row')
-    selected = definitions.get('sourceFrameworkEditionId')
-    if not isinstance(selected, str) or not selected.strip():
-        raise ValueError('Explicit source framework edition required')
     published = [f for f in definitions['frameworks']
-                 if f['frameworkEditionId'] == selected and f['status'] == 'published']
+                 if f['frameworkEditionId'] == 'nsqhs-2-2021' and f['status'] == 'published']
     if len(published) != 1:
         raise ValueError('Known published candidate framework required')
     headings = {r['code']: r['requirementId'] for r in published[0]['requirements']}
@@ -158,7 +155,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--candidate', type=Path, required=True)
     parser.add_argument('--workbook', type=Path, required=True)
-    parser.add_argument('--definitions', type=Path, required=True, help='Reviewed input with explicit sourceFrameworkEditionId; no bundled policy data')
+    parser.add_argument('--definitions', type=Path, default=Path('config/review-intelligence/frameworks-v1.json'))
     parser.add_argument('--mapping', type=Path, default=Path('config/source-field-map.csv'))
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()

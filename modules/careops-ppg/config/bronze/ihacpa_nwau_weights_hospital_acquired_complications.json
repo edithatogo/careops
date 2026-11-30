@@ -1,0 +1,53 @@
+{
+  "dataset_id": "ihacpa_nwau_weights_hospital_acquired_complications",
+  "flow_name": "bronze_ihacpa_nwau_weights_hospital_acquired_complications_intake",
+  "schema_version": 1,
+  "download_url": "https://www.ihacpa.gov.au/sites/default/files/2026-03/National_Efficient_Price_Determination_2026-27_Price_Weight_Tables.XLSX",
+  "landing_url": "https://www.ihacpa.gov.au/resources/national-efficient-price-determination-2026-27",
+  "financial_year": "2026-27",
+  "classification": "HAC Version 3.2",
+  "data_sheet": "Hospital Acquired Complications",
+  "workbook_sheets": [
+    "Admitted Acute",
+    "Admitted Subacute",
+    "Admitted Mental Health",
+    "Community Mental Health",
+    "Non-Admitted",
+    "Emergency - AECC",
+    "Emergency - UDG",
+    "Hospital Acquired Complications",
+    "Avoidable Hospital Readmissions"
+  ],
+  "data_start_row": 8,
+  "required_header_cells": {
+    "B2": "Appendix O \u2013 Funding adjustments for hospital acquired complications",
+    "B4": "Table 18. Funding adjustments for HACs (Version 3.2)",
+    "B6": "Complication",
+    "C6": "Complexity Group",
+    "C7": "Low ",
+    "D7": "Moderate",
+    "E7": "High"
+  },
+  "record_columns": {
+    "B": "CategoryText",
+    "C": "LowAdjustmentText",
+    "D": "ModerateAdjustmentText",
+    "E": "HighAdjustmentText"
+  },
+  "code_pattern": "[0-9]{1,2}\\..+",
+  "qualified_footer_texts": [
+    "10 No funding adjustment for 'Unplanned intensive care unit admission' (5), 'Third degree perineal laceration during delivery'",
+    "(15.1) or 'Neonatal birth trauma' (16) will be applied in 2025\u201326 due to small patient cohorts or other issues which have",
+    "prevented development of a robust risk adjustment approach at this time."
+  ],
+  "acquisition_max_bytes": 32000000,
+  "licence": {
+    "title": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "IHACPA publication terms, subject to third-party exclusions and attribution; no redistribution rights inferred beyond those terms"
+  },
+  "licence_reference": "https://www.ihacpa.gov.au/sites/default/files/2026-03/national_efficient_price_determination_2026-27_2.pdf",
+  "attribution": "Independent Health and Aged Care Pricing Authority, National Efficient Price Determination 2026\u201327, Hospital Acquired Complications",
+  "source_value_policy": "Exact decoded source lexemes, including numeric classification cells and footnote text. No code cleanup, float rounding, formula execution, blank-to-zero conversion or interpretation of Nil/N/A. Styles, raw cell XML and all workbook context remain available.",
+  "list_title": "Bronze IHACPA Hospital Acquired Complications Weights"
+}

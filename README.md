@@ -4,6 +4,14 @@ CareOps is an organisation-neutral, modular suite for administrative and clinica
 
 **Source integration is not operational deployment.** Each capability retains its business authority, native service owner, deployment boundaries and acceptance requirements. Operational exports, patient or practitioner records, credentials, tenant bindings, private evidence and authoritative business records do not belong in this repository.
 
+## Default installation
+
+Select a capability using the [standard suite guide](docs/standard-suite.md) and
+[optional capability contract](portfolio/module-capabilities.json). The default
+requires no premium connector or Copilot; every module and child capability is
+optional. Existing premium implementations remain available as explicit extensions.
+For remaining repositories use the [executable migration plan](docs/source-migration-plan.md).
+
 ## Start here
 
 | Task | Read first |
@@ -12,7 +20,9 @@ CareOps is an organisation-neutral, modular suite for administrative and clinica
 | Select the next bounded implementation task | [Suite delivery queue](conductor/suite-delivery.md), [track registry](conductor/tracks.md) and [module profile](.careops/module.json) |
 | Work as a coding agent | [Agent instructions](AGENTS.md), [development and delivery standards](docs/development-and-delivery.md) and the selected module's instructions |
 | Run the smallest relevant tests | [Targeted testing](docs/targeted-testing.md); retain the full release gates |
-| Build the new native SharePoint catalogue | [Catalogue track](conductor/tracks/ckan_catalogue_20261106/index.md) and [core build plan](docs/clinical-data-catalogue/sharepoint-native-build-plan.md) |
+| Generate a SharePoint setup package or plan read-only archives | [Setup guide](docs/sharepoint-bootstrap.md) |
+| Evaluate CI portability and GitLab | [Security and syndication](docs/portable-ci-and-syndication.md) |
+| Build the CKAN-inspired native SharePoint catalogue | [CKAN reference model](docs/clinical-data-catalogue/architecture.md#ckan-reference-model-and-functional-baseline), [catalogue track](conductor/tracks/ckan_catalogue_20261106/index.md) and [core build plan](docs/clinical-data-catalogue/sharepoint-native-build-plan.md) |
 | Understand source, privacy and release checks | [CI delivery contract](docs/ci-delivery-contract.md), [hosting boundary](portfolio/host-capabilities.md) and [reviewed source inventory](PUBLIC_SOURCE_FILES.json) |
 
 Use `portfolio/repos.json` for the intended source form, `.gitmodules` and the selected commit's Git tree for the actual checkout, and the module's own track for qualification evidence. A dated historical receipt is not a replacement for current source readback.
@@ -31,8 +41,8 @@ Each module keeps its supported build, licence/provenance, tests and deployment 
 | --- | --- | --- |
 | `careops-approve` | Intake, checks, routing and human approval capture | Reviewed request/result handoffs with governance providers |
 | `careops-decisions` | Governance bodies, recommendations, decisions and actions | Formal governance evidence for other capabilities |
-| `clinical-hub-core` | Meeting preparation, papers, minutes and follow-up | Meeting evidence and actions; reconcile overlap with Decisions |
-| `careops-ppg` | Policy/procedure/guideline preparation and lifecycle | Exact-version controlled-document references |
+| `clinical-hub-core` | Optional Decisions workspace for meetings, papers, minutes and follow-up; also standalone | One authoritative meeting/decision/action owner; optional provider links |
+| `careops-ppg` | Policy/procedure/guideline management and lifecycle | Optional standards/accreditation and exact-version document references |
 | `careops-rims` | Publication ingestion, attribution and reporting | Source-qualified publication references and approved outputs |
 | `careops-process` | Minimised event/file ingestion and process analysis | Conformance, delay and rework analysis |
 | `careops-incidents` | Governed safety analytics | Minimum-necessary aggregate signal references |
@@ -40,9 +50,17 @@ Each module keeps its supported build, licence/provenance, tests and deployment 
 | `careops-finance` | Governed finance reporting and semantic models | Aggregate reporting and reusable ALM patterns |
 | `careops-sim` | Independent Rust/Kairos simulation | Synthetic scenario/result interfaces; its own runtime |
 | `careops-workforce` | Workforce analytics and planning dashboard | Source-only report and model with separately supplied feeds |
-| `careops-catalogue` (planned) | Native SharePoint dataset/resource discovery | Optional references to approved products; no new central runtime |
+| `careops-registration-assurance` | Synthetic-only registration source qualification, review, watch-coverage and job reference logic | Optional credentialing/Workforce references after separately qualified permissions; no live AHPRA, employee master or SoCP writes |
+| `careops-medical-job-planning` | Synthetic medical job-plan session validation and reference calculations | **Partial source only**; no native app, policy adoption or live interfaces |
+| `careops-catalogue` (offline setup available) | CKAN-inspired dataset/resource catalogue for clinical registries and CareOps datasets, implemented natively in SharePoint | Native commissioning pending; optional lineage/release references |
 
 This is a capability map, not a statement that every module is deployed or interoperating in production. Clinical Hub and Decisions must retain one authoritative record for each meeting/decision concern. Analytics, simulation and AI are optional consumers, not prerequisites to ordinary administrative work.
+
+### CKAN design basis of the catalogue
+
+**CareOps Catalogue is based on CKAN's catalogue model and core user journeys, implemented using native SharePoint Lists and Document Libraries.** CKAN is the explicit product/design reference, not merely a historical track name. The intended experience is dataset-centred discovery, organisation/publisher ownership, datasets (packages) with related resources, descriptive metadata, thematic grouping/tags, and controlled resource access and publication.
+
+This statement applies to the **catalogue module**, not to the whole CareOps family. The [CKAN-to-SharePoint mapping](docs/clinical-data-catalogue/architecture.md#ckan-reference-model-and-functional-baseline) distinguishes retained concepts, platform adaptations, later layers and deliberate omissions. It does not claim that CKAN source is included, that its runtime or Action API is implemented, or that feature/API parity has been achieved. The two-List/one-Library core remains first; governance integrations and the medallion model are CareOps additions, not reasons to install CKAN.
 
 ## Carryover approach and priority
 
@@ -54,7 +72,7 @@ Further source admission must preserve attribution, history/recovery references,
 
 ## Structured documents
 
-Evaluate the existing structured-document route for agendas, meeting packs, policies, memos and reports before introducing another generator. Preserve source/template versions, included record identities, human edits, unresolved concerns and issued history. Verify actual output and recovery before replacing a working route.
+Use the maintained non-premium Word/library-column/manual route for agendas, meeting packs, policies, memos and reports. Keep Copilot structured generation and premium Word automation as explicitly selected extensions. Preserve source/template versions, included record identities, human edits, unresolved concerns and issued history. Verify actual output and recovery before replacing a working route.
 
 Generation does not approve, issue or circulate a document. Product availability, licensing and tenant admission remain separate. Capability-specific exclusions still apply: the catalogue core has no premium or Copilot dependency.
 
@@ -92,9 +110,11 @@ The following source forms are reconciled against `portfolio/repos.json` and `.g
 | `careops-finance` | `modules/careops-finance/` | Integrated source |
 | `careops-costing` | `modules/careops-costing/` | Integrated source |
 | `careops-decisions` | `modules/careops-decisions/` | Integrated source |
-| `careops-rims` | `modules/careops-rims/` | Optional pinned submodule |
+| `careops-rims` | `modules/careops-rims/` | Integrated source |
 | `careops-sim` | `modules/careops-sim/` | Optional pinned submodule |
 | `careops-workforce` | `modules/careops-workforce/` | Integrated source |
+| `careops-medical-job-planning` | `modules/careops-medical-job-planning/` | Integrated source — partial synthetic domain only |
+| `careops-registration-assurance` | `modules/careops-registration-assurance/` | Integrated source — partial synthetic assurance only; no live AHPRA or native tenant |
 
 A normal parent checkout includes the integrated source. Do not use submodule commands for an integrated row. The catalogue remains a planned module; its design documents do not establish an implemented `modules/careops-catalogue/` directory.
 
@@ -102,7 +122,6 @@ Initialise only a selected, reviewed optional dependency; do not fetch the entir
 
 ```sh
 # Choose only the module needed for the task.
-git submodule update --init --checkout -- modules/careops-rims
 git submodule update --init --checkout -- modules/careops-sim
 
 # Development skills, only when required by the chosen agent.

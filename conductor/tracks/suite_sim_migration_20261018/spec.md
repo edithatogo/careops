@@ -51,3 +51,29 @@ migration; tenant writes, authentication/consent/licence changes, circulation,
 real-content processing and business decisions. Source setup does not depend on
 real operational participation or business adjudication. Keep those later
 acceptance states distinct rather than claiming them complete.
+
+## Composition interface refinement — 20 October 2026
+
+The simulation module's pending CC-01–CC-08 contracts govern identity, transfers,
+resource bundles, independent progression, effective capacity, policy clocks,
+reproducibility and observation/evaluation. Preserve its independently runnable
+Rust baseline and exact-qualified Kairos pin. These are downstream planning
+requirements, not promoted portfolio capabilities or new tenant dependencies.
+
+Qualify versioned synthetic scenario/result envelopes with source-qualified
+identities, schema and policy versions, units, observation period, seed/stream
+manifest, source/input hashes, exclusions and uncertainty. Keep simulation truth
+and recorded observations distinct. Delayed/duplicate results must not create
+new authoritative operational records or imply approval of a real decision.
+
+For optional NHRA/finance/costing exchange, begin with offline policy inputs and
+aggregated operational summaries. Separate economic costs, funding/payment flows,
+activity, outcomes and equity; declare currency/price year, perspective, period,
+implementation lag and non-overlapping accounting boundaries. Test mismatched
+units/periods, provider absence and duplicate delivery before coupled execution.
+Reuse the existing calculation owner; NwauCore is a wrapper, not a formula engine.
+Do not transplant its calculator or impose Julia/Python on the Rust runtime.
+
+Preserve the existing portfolio order and source/native ownership. Simulation
+qualification does not depend on tenant flows or the completion of other modules.
+No source pin, optional gitlink, publication or deployment changes occur here.

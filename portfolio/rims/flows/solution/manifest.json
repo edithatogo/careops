@@ -1,0 +1,99 @@
+{
+  "schema": "careops-rims.solution-source-reconciliation/1",
+  "readDate": "2026-11-19",
+  "captureMethod": "PAC Dataverse CLI",
+  "templatesDeployable": false,
+  "deploymentCandidateProfile": {
+    "packageFormat": "Dataverse unmanaged solution",
+    "selection": "seven saved solution workflows",
+    "candidateState": "Draft",
+    "emailDelivery": "Off",
+    "definitionAndReferencePackReadback": "pass"
+  },
+  "flows": [
+    {
+      "key": "dora-activity-registry-upsert",
+      "source": "portfolio/rims/flows/solution/dora-activity-registry-upsert.source.json",
+      "sha256": "72cf5461181ca2de5055206de2f1c880ad6d4cfae7229324a7f9042c31604433",
+      "observedState": "Draft",
+      "releaseCandidate": "modules/careops-rims/config/flows/dora-activity-registry-upsert.definition.json",
+      "releaseCandidateSha256": "e077b874220461270d696c407cf1cd3881d005ca12bc6444cd71130fbd3a5b00",
+      "releaseCandidateDefinitionMatchesLive": false,
+      "definitionAndReferencesInverseComparison": "pass",
+      "topLevelActions": 10,
+      "privateBindingCount": 188
+    },
+    {
+      "key": "funding-calendar-changes-upsert",
+      "source": "portfolio/rims/flows/solution/funding-calendar-changes-upsert.source.json",
+      "sha256": "7598bc49b2da369344a53a3f217243f9eeba11624e5985aae25c8f7727a560bb",
+      "observedState": "Draft",
+      "releaseCandidate": "modules/careops-rims/config/flows/funding-calendar-changes-upsert.definition.json",
+      "releaseCandidateSha256": "abc2a85e3fbedc9260bd9e28f5643b022fe1e67ce3f2b6234337255bceb19889",
+      "releaseCandidateDefinitionMatchesLive": false,
+      "definitionAndReferencesInverseComparison": "pass",
+      "topLevelActions": 2,
+      "privateBindingCount": 23
+    },
+    {
+      "key": "funding-calendar-upsert",
+      "source": "portfolio/rims/flows/solution/funding-calendar-upsert.source.json",
+      "sha256": "92dbcce524ea8900cc9ec06c78a7496b574f1a976822263fe82080104b20dafc",
+      "observedState": "Activated",
+      "releaseCandidate": "modules/careops-rims/config/flows/funding-calendar-upsert.definition.json",
+      "releaseCandidateSha256": "26dedb151d173df9fda8e0a682f197a518b51c628b43b97c5925c3d71e16298f",
+      "releaseCandidateDefinitionMatchesLive": false,
+      "definitionAndReferencesInverseComparison": "pass",
+      "topLevelActions": 5,
+      "privateBindingCount": 117
+    },
+    {
+      "key": "funding-delivery-ledger-upsert",
+      "source": "portfolio/rims/flows/solution/funding-delivery-ledger-upsert.source.json",
+      "sha256": "6d7b8e50ae52050cb374611286700272f4ad46138e83b21b2bdee8db8aeca519",
+      "observedState": "Draft",
+      "releaseCandidate": "modules/careops-rims/config/flows/funding-delivery-ledger-upsert.definition.json",
+      "releaseCandidateSha256": "31d010839684146073f1a741767841318981b57471b72da74bbeebb36f336c38",
+      "releaseCandidateDefinitionMatchesLive": false,
+      "definitionAndReferencesInverseComparison": "pass",
+      "topLevelActions": 17,
+      "privateBindingCount": 102
+    },
+    {
+      "key": "funding-watchlist-upsert",
+      "source": "portfolio/rims/flows/solution/funding-watchlist-upsert.source.json",
+      "sha256": "0651b753e49ed1e52f83182ffd36ba9cf083ad8c9238c0467623fffad0b8f7cc",
+      "observedState": "Activated",
+      "releaseCandidate": "modules/careops-rims/config/flows/funding-watchlist-upsert.definition.json",
+      "releaseCandidateSha256": "b84e815130dad0d8f50e187589bd61d900c470d444ad558e998c545d47044379",
+      "releaseCandidateDefinitionMatchesLive": false,
+      "definitionAndReferencesInverseComparison": "pass",
+      "topLevelActions": 16,
+      "privateBindingCount": 673
+    },
+    {
+      "key": "grants-registry-reviewed-import",
+      "source": "portfolio/rims/flows/solution/grants-registry-reviewed-import.source.json",
+      "sha256": "7e032f64360bb2ad05fec31d3315c891ebcdefc818599009fcc06e674e490491",
+      "observedState": "Draft",
+      "releaseCandidate": "modules/careops-rims/config/flows/grants-registry-reviewed-import.definition.json",
+      "releaseCandidateSha256": "7c79f631c277dddbb71be123e77338016fe8010978c24651eadc551ef53e7039",
+      "releaseCandidateDefinitionMatchesLive": false,
+      "definitionAndReferencesInverseComparison": "pass",
+      "topLevelActions": 8,
+      "privateBindingCount": 74
+    },
+    {
+      "key": "publication-registry-upsert",
+      "source": "portfolio/rims/flows/solution/publication-registry-upsert.source.json",
+      "sha256": "4f1fb7095abbc0e0facf0e543e726e1d6de31a179e262ccfe8a2c1c42dec5c29",
+      "observedState": "Draft",
+      "releaseCandidate": "modules/careops-rims/config/flows/publication-registry-upsert.definition.json",
+      "releaseCandidateSha256": "09174468b5a0971fdbab6cbb9caf8a574121cea40e931842c1f3e06927eba0a3",
+      "releaseCandidateDefinitionMatchesLive": false,
+      "definitionAndReferencesInverseComparison": "pass",
+      "topLevelActions": 24,
+      "privateBindingCount": 190
+    }
+  ]
+}

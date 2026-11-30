@@ -1,0 +1,194 @@
+{
+  "contractVersion": 1,
+  "fixtureOnly": true,
+  "nativeWrites": false,
+  "delivery": {
+    "mode": "manual",
+    "enabled": false,
+    "emailEnabled": false,
+    "directAlertPaths": [],
+    "indirectAlertPaths": []
+  },
+  "expectations": [
+    {
+      "ExpectationVersionKey": "expect-v1",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "scope1"
+    },
+    {
+      "ExpectationVersionKey": "expect-v2",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "scope1"
+    }
+  ],
+  "requests": [
+    {
+      "RequestKey": "request-complete",
+      "RequestDedupeKey": "ctx1|a1|expect-v1|scope1|2026-10-20",
+      "ReviewContextKey": "ctx1",
+      "AssessmentKey": "a1",
+      "ExpectationVersionKey": "expect-v1",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "scope1",
+      "ResponsibleRoleRef": "fixture-role-evidence-owner",
+      "DelegateRoleRefs": [
+        "fixture-role-cover"
+      ],
+      "RequestedAt": "2026-10-01",
+      "DueDate": "2026-10-20",
+      "RequestState": "completed",
+      "CompletedAt": "2026-10-21",
+      "CompletedByIdentityRef": "reviewer-id",
+      "CompletionDecisionRef": "fixture-decision-response-accepted",
+      "CompletionRationale": "Fictional technical closure after human review; no assessment outcome was made.",
+      "HumanNote": "Retain this human-entered note during unchanged replay.",
+      "RequestFingerprint": "40c314d2dab3841edb0229a086f9ce7a0c4b32ffadb13ff6355f2c774e1c9a5a"
+    },
+    {
+      "RequestKey": "request-overdue",
+      "RequestDedupeKey": "ctx1|a1|expect-v2|scope1|2026-10-10",
+      "ReviewContextKey": "ctx1",
+      "AssessmentKey": "a1",
+      "ExpectationVersionKey": "expect-v2",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "scope1",
+      "ResponsibleRoleRef": "fixture-role-evidence-owner",
+      "DelegateRoleRefs": [],
+      "RequestedAt": "2026-10-01",
+      "DueDate": "2026-10-10",
+      "RequestState": "open",
+      "NextAction": "Fictional follow-up remains pending.",
+      "RequestFingerprint": "e9073bd0cb2e4b4292d3de9f1f5a53aa438d0c001ce3e43b64446937a111a3d7"
+    }
+  ],
+  "assignmentEvents": [
+    {
+      "AssignmentEventKey": "assign-complete-1",
+      "RequestKey": "request-complete",
+      "OwnerIdentityRef": "fixture-role-initial-owner",
+      "DelegateRoleRefs": [],
+      "EffectiveAt": "2026-10-01",
+      "PreviousAssignmentEventKey": null,
+      "Reason": "Initial fictional assignment."
+    },
+    {
+      "AssignmentEventKey": "assign-complete-2",
+      "RequestKey": "request-complete",
+      "OwnerIdentityRef": "fixture-role-evidence-owner",
+      "DelegateRoleRefs": [
+        "fixture-role-cover"
+      ],
+      "EffectiveAt": "2026-10-05",
+      "PreviousAssignmentEventKey": "assign-complete-1",
+      "Reason": "Fictional recorded reassignment; prior event retained."
+    },
+    {
+      "AssignmentEventKey": "assign-overdue-1",
+      "RequestKey": "request-overdue",
+      "OwnerIdentityRef": "fixture-role-evidence-owner",
+      "DelegateRoleRefs": [],
+      "EffectiveAt": "2026-10-01",
+      "PreviousAssignmentEventKey": null,
+      "Reason": "Initial fictional assignment."
+    }
+  ],
+  "responseEvents": [
+    {
+      "ResponseEventKey": "response-1-received",
+      "RequestKey": "request-complete",
+      "EvidenceVersionKey": "ev3",
+      "MappingKey": "map3",
+      "State": "received",
+      "OccurredAt": "2026-10-18",
+      "ActorIdentityRef": "fixture-identity-submitter",
+      "PreviousResponseEventKey": null
+    },
+    {
+      "ResponseEventKey": "response-2-reviewed",
+      "RequestKey": "request-complete",
+      "EvidenceVersionKey": "ev3",
+      "MappingKey": "map3",
+      "State": "reviewed",
+      "OccurredAt": "2026-10-19",
+      "ActorIdentityRef": "reviewer-id",
+      "PreviousResponseEventKey": "response-1-received",
+      "DecisionRef": "fixture-review-decision",
+      "Rationale": "Fictional response metadata and locator reviewed; sufficiency is not assessed."
+    },
+    {
+      "ResponseEventKey": "response-3-accepted",
+      "RequestKey": "request-complete",
+      "EvidenceVersionKey": "ev3",
+      "MappingKey": "map3",
+      "State": "accepted",
+      "OccurredAt": "2026-10-20",
+      "ActorIdentityRef": "reviewer-id",
+      "PreviousResponseEventKey": "response-2-reviewed",
+      "DecisionRef": "fixture-acceptance-decision",
+      "Rationale": "Fictional evidence version accepted as a response to this request only; no standards assessment is inferred."
+    }
+  ],
+  "narratives": [
+    {
+      "NarrativeKey": "narrative-action-a1",
+      "NarrativeVersionKey": "narrative-action-a1-v1",
+      "VersionNumber": 1,
+      "SupersedesVersionKey": null,
+      "AssessmentKey": "a1",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "scope1",
+      "ReviewContextKey": "ctx1",
+      "Body": "Fictional narrative: a policy mapping exists, while routine practice remains unverified.",
+      "Citations": [
+        {
+          "MappingKey": "map1",
+          "EvidenceVersionKey": "ev1",
+          "Locator": "fictional section 1"
+        }
+      ],
+      "GapRefs": [
+        "fixture-gap-practice-observation"
+      ],
+      "ImprovementRefs": [
+        "fixture-improvement-observation-plan"
+      ],
+      "HumanEdited": true,
+      "HumanEditNote": "Reviewed and edited by the fictional reviewer.",
+      "EditedByIdentityRef": "reviewer-id",
+      "EditedAt": "2026-10-20"
+    },
+    {
+      "NarrativeKey": "narrative-action-a1",
+      "NarrativeVersionKey": "narrative-action-a1-v2",
+      "VersionNumber": 2,
+      "SupersedesVersionKey": "narrative-action-a1-v1",
+      "AssessmentKey": "a1",
+      "RequirementKey": "fixture-action",
+      "ScopeKey": "scope1",
+      "ReviewContextKey": "ctx1",
+      "Body": "Fictional edited narrative: the policy mapping remains, and the practice observation is still pending.",
+      "Citations": [
+        {
+          "MappingKey": "map1",
+          "EvidenceVersionKey": "ev1",
+          "Locator": "fictional section 1"
+        },
+        {
+          "MappingKey": "map3",
+          "EvidenceVersionKey": "ev3",
+          "Locator": "fictional audit sample"
+        }
+      ],
+      "GapRefs": [
+        "fixture-gap-practice-observation"
+      ],
+      "ImprovementRefs": [
+        "fixture-improvement-observation-plan"
+      ],
+      "HumanEdited": true,
+      "HumanEditNote": "Second fictional version retains the edit and adds a new exact citation.",
+      "EditedByIdentityRef": "reviewer-id",
+      "EditedAt": "2026-10-21"
+    }
+  ]
+}

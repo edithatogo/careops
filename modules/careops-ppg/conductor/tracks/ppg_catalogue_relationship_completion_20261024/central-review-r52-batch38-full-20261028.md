@@ -1,0 +1,5 @@
+# Full-text R52 review batch 38 — 28 October 2026
+
+Items 375–379 have additive R52-bound packets. Exact catalogue, assessment, and relationship snapshot hashes match the retained R52 files. For all five, central receipts pin the current assessment/source preimages, native capture bytes to source manifests, retained text hashes, physical-page coverage, four review dimensions, generated-lead dispositions, target catalogue preimages, and incident-relationship history. The prior full-text reviews are retained as R42 source reviews; the wrappers bind those reviewed passages to R52 and do not assert a new authority or clinical review.
+
+All five remain incomplete `Needs relationship review`. Candidate relationships remain held for edition or endpoint identity/applicability; no assessment transition or relationship publication occurred. The unique centrally validated substantive packet count advances from 773 to **778**. Private receipts are under `.local/relationship-assessment-central-case{375..379}-r52-20261028-r1/`. No clinical acceptance is claimed.

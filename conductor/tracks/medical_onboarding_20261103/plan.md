@@ -1,5 +1,15 @@
 # Implementation plan
 
+## JMO selection sheet pilot
+
+Start with one workforce unit and recruitment round. Excel supplies the application reference and workbook status. The restricted Microsoft List holds the officer assignment, due date and confirmed receipt. Apply creates new cases and reports changed or missing rows for manual review. Use a version check for automatic source updates only after the permitted connector action passes a fictional concurrency test.
+
+- [ ] Admit the project source and fictional fixtures as a standalone Workforce recruitment module. Review the exact transfer with the existing privacy and source inventory checks. Keep operational workbooks, tenant bindings and run evidence in their authorised locations.
+- [ ] Rehearse Preview with no List writes, Apply with 257 fictional cases and replay with no duplicate cases. Verify that a saved receipt and received date survive a workbook refresh.
+- [ ] Before admitting real rows, review the unit and round, assign one persistent reference per application, and confirm workbook marker meanings. Preview the selected workbook and reconcile held rows before any operational run.
+
+## Existing onboarding packets
+
 Complete packets in order through the first fictional approval slice (01–04). Each packet names its owner, output and completion evidence. Monitoring can proceed independently once the event contract is stable.
 
 - [ ] **01 · Workforce evidence map.** In the authorised work mailbox, scope searches to junior medical recruitment and commencement. Review matched conversations and privately record request class, actor role, requested evidence, decision, exception and hand-off. With the user's DocuSign sign-in in the internal browser, compare the matching template roles and routing order with envelope history where needed. Keep recruitment enquiries, application updates and observership separate from commencement. Mark each rule observed, proposed or unresolved. Deliver a de-identified routing matrix with evidence coverage and outstanding policy questions. An observed signature sequence alone cannot establish delegation authority.

@@ -5,7 +5,7 @@ import unittest
 spec = importlib.util.spec_from_file_location('history', Path(__file__).resolve().parents[1] / 'scripts/ppg_edition_history.py')
 history = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(history)
-UID = '00000000-0000-4000-8000-000000000103'
+UID = '614a476d-bbf0-4e05-8312-de66d9661b9a'
 
 
 def row(edition, sha):

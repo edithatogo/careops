@@ -78,3 +78,15 @@ Only sanitized source-derived headings and SHA identities may enter public CI. T
 
 ### Recorded verification
 Ten equivalent synthetic audit tests passed in an isolated local Python 3.13.5 workspace; the committed repository selector is `python -m unittest discover -s portfolio-scripts/checks -p 'test_rims_flow_admission.py' -v`. This does **not** satisfy CareOps' Python 3.15.1 canonical qualification, complete parent suite, native solution checker or hosted CI. Release gates are still open.
+
+
+## Source/native reconciliation — 19 November 2026
+
+The [bounded comparison](../../../docs/rims/source-platform-reconciliation-20261119.md)
+accounts for all 36 selected solution components and ten additional visible Flow
+API resources, with exact private inverse comparison for ten source templates.
+RFQ-01's definition/component comparison slice is complete; native object-owner,
+permissions and runtime acceptance remain with existing owners. Do not close the
+parent RFQ-01 or other native tasks on this source-only evidence. PR319 and 111
+archived Power BI assets are integrated into the source candidate; actual privacy,
+security and exact-head CI results remain required before synchronisation.

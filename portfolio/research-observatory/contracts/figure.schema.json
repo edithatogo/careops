@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:careops:research-observatory:annotated-figure:1.0.0",
+  "title": "annotated-figure",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "figure_id",
+    "type",
+    "title",
+    "cohort_id",
+    "source_snapshots",
+    "numerator_definition",
+    "denominator_definition",
+    "unit",
+    "interpretation",
+    "limitations",
+    "status",
+    "data",
+    "missing_count",
+    "provisional_periods"
+  ],
+  "properties": {
+    "figure_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "timeseries",
+        "impact_distribution",
+        "network",
+        "coverage",
+        "theme_evolution",
+        "needs_alignment",
+        "translation",
+        "forecast_fan"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cohort_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_snapshots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "numerator_definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "denominator_definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "status": {
+      "enum": [
+        "observed",
+        "exploratory_model",
+        "synthetic_demonstration",
+        "planned"
+      ]
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "missing_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Null when missingness was not assessed; never display null as zero."
+    },
+    "provisional_periods": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    }
+  }
+}

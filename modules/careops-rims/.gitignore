@@ -1,0 +1,29 @@
+**/.pbi/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.venv-ci/
+.venv-tool-canary/
+.venv-runtime-canary/
+.venv-fabric-mcp/
+node_modules/
+.env
+*.pbix
+*.pbit
+*.abf
+private/
+# Generated audit output and retained operational evidence stay outside source.
+audit/
+# Retained nested checkout configuration is not part of the integrated source.
+/.gitmodules
+.playwright-cli/
+data/bronze/
+data/registry/
+data/papers/
+/.flowagent/
+
+# Local privacy tooling and restricted receipts
+/.local/
+/.venv-privacy-hooks/
+/.venv-privacy-presidio/

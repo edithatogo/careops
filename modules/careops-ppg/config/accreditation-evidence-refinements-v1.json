@@ -1,0 +1,65 @@
+{
+  "contractVersion": 1,
+  "status": "local-fixture-contract-native-binding-unqualified",
+  "purpose": "AC-10 scoped expectation provenance, evidence currency, responsibility and explicit reuse",
+  "entities": {
+    "expectation": {
+      "key": "ExpectationKey",
+      "versionKey": "ExpectationVersionKey",
+      "logicalFields": ["RequirementKey", "ScopeKey", "Provenance", "Source", "PublisherObligation", "EffectiveFrom", "EffectiveTo", "SupersedesVersionKey", "AuthorIdentityRef", "Title", "Rationale"],
+      "requirementRef": "RequirementKey",
+      "scopeRef": "ScopeKey",
+      "provenance": ["official-guidance", "local-expectation"],
+      "effectiveInterval": ["EffectiveFrom", "EffectiveTo"],
+      "publisherObligation": false,
+      "sourceBoundary": "official guidance retains PublicationKey, EditionKey, CaptureKey, source hash and locator; local expectations retain rationale and accountable author identity"
+    },
+    "responsibility": {
+      "key": "ResponsibilityKey",
+      "logicalFields": ["RequirementKey", "ScopeKey", "ResponsibilityType", "Disposition", "IdentityRef", "IdentityKind", "UnknownReason", "EffectiveFrom", "EffectiveTo"],
+      "requirementRef": "RequirementKey",
+      "scopeRef": "ScopeKey",
+      "roleTypes": ["accountable-owner", "evidence-custodian", "delegate"],
+      "effectiveInterval": ["EffectiveFrom", "EffectiveTo"],
+      "unknownOwner": "explicit unknown disposition and reason; never fabricate a person or role"
+    },
+    "currencyAndSufficiency": {
+      "key": "EvidenceReviewKey",
+      "logicalFields": ["EvidenceVersionKey", "ScopeKey", "ObservationStart", "ObservationEnd", "ReviewBy", "Limitations", "Sufficiency", "ActorIdentityRef", "DecisionRef", "JudgedAt", "Rationale"],
+      "evidenceVersionRef": "EvidenceVersionKey",
+      "scopeRef": "ScopeKey",
+      "observationPeriod": ["ObservationStart", "ObservationEnd"],
+      "reviewBy": "ReviewBy",
+      "limitations": "Limitations",
+      "sufficiencyStates": ["unknown", "not-assessed", "human-judged-sufficient", "human-judged-insufficient", "more-evidence-requested"],
+      "expiryEffect": "review cue only; no automatic failure, rejection or outcome change"
+    },
+    "scopeReuse": {
+      "key": "ReuseDecisionKey",
+      "logicalFields": ["SourceScopeKey", "TargetScopeKey", "RequirementKey", "EvidenceVersionKey", "MappingKey", "Decision", "SupplementaryEvidenceKeys", "AutoInherited", "ActorIdentityRef", "DecisionRef", "DecidedAt", "Rationale"],
+      "sourceScopeRef": "SourceScopeKey",
+      "targetScopeRef": "TargetScopeKey",
+      "mappingRef": "MappingKey",
+      "decisions": ["applicable", "supplementary-evidence-needed", "unknown"],
+      "automaticInheritance": false
+    }
+  },
+  "migration": {
+    "mode": "additive-conditional-only",
+    "preserveExistingKeys": true,
+    "preserveHumanEdits": true,
+    "preserveNativeVersionHistory": true,
+    "existingRecordsRewritten": false,
+    "nativeApplyQualified": false,
+    "nativeWriter": "assigned workbench owner after exact schema read and conditional diff"
+  },
+  "invariants": {
+    "sourceCaptureDateIsNotEvidenceObservationDate": true,
+    "sourceCaptureDateIsNotReviewByDate": true,
+    "scopeMembershipDoesNotProveApplicability": true,
+    "evidencePresenceDoesNotProveSufficiency": true,
+    "expiryDoesNotChangeAssessmentOutcome": true,
+    "officialGuidanceExamplesAreNotMandatoryEvidence": true,
+    "humanDecisionsRequireActorDateRationale": true
+  }
+}

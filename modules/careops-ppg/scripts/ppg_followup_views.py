@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def validate_paths(site, paths):
     """Require safe expression bindings and server-relative in-site paths."""
     parsed = urlsplit(site)
-    if parsed.scheme != 'https' or not parsed.hostname or parsed.query or parsed.fragment or parsed.username or bool(parsed.password):
+    if parsed.scheme != 'https' or not parsed.hostname or parsed.query or parsed.fragment or parsed.username or parsed.password:
         raise ValueError('Expected an HTTPS site without credentials, query or fragment')
     for value in [site, *paths]:
         if any(c in value for c in "'\"\\") or any(ord(c) < 32 for c in value) or '..' in value:

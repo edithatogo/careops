@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "title": "PPG Relationship Assessments",
+  "description": "Version-bound relationship assessment coverage and evidence gaps; no policy authority or clinical acceptance.",
+  "fields": [
+    {"name":"AssessmentKey","type":"Text","unique":true,"required":true},
+    {"name":"DocumentUID","type":"Text","indexed":true,"required":true},
+    {"name":"SourceDocumentId","type":"Note","required":true},
+    {"name":"AssessmentState","type":"Choice","required":true,"choices":["Needs evidence","Needs relationship review","Source or extraction hold","Assessed with candidates","Assessed with no finding"],"default":"Needs evidence"},
+    {"name":"SourceMembership","type":"Choice","required":true,"choices":["Active source snapshot","Retained outside source snapshot"],"default":"Retained outside source snapshot"},
+    {"name":"SourceCount","type":"Number","required":true},
+    {"name":"ExistingOutgoingCount","type":"Number","required":true},
+    {"name":"ExistingIncomingCount","type":"Number","required":true},
+    {"name":"EvidenceManifest","type":"Note","required":true},
+    {"name":"AssessmentComplete","type":"Boolean","required":true},
+    {"name":"CurrentAuthorityVerified","type":"Boolean","required":true}
+  ],
+  "sourceFieldsReadOnly": true,
+  "notificationsEnabled": false,
+  "preserveExistingAnnotationsAndRelationships": true,
+  "reasonForCompanion": "General annotations use suggestion/decision states and have existing notification receivers; coverage/gap rows must remain separately queryable without changing those records or handlers."
+}

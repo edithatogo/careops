@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      base_commit:
+        description: Explicit existing base commit for a manual changed-text scan
+        required: true
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -12,8 +17,23 @@ concurrency:
 jobs:
   privacy:
     name: Privacy and secrets
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: >-
+      ${{ github.repository == 'edithatogo/careops' &&
+          (
+            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+              github.ref_protected && 'careops-private-main') ||
+            (github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
+              format('careops-private-pr-{0}', github.event.number))
+          ) || 'ubuntu-latest' }}
+    timeout-minutes: >-
+      ${{ github.repository == 'edithatogo/careops' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.base.ref == 'main' &&
+          vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) && 75 || 25 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,14 +64,55 @@ jobs:
           else
             .venv-careops-privacy/bin/python -I .careops-security/check.py --all
           fi
+      - name: Install hash-locked local Presidio and packaged model
+        run: |
+          .venv-careops-privacy/bin/python -I -m venv .venv-careops-presidio
+          .venv-careops-presidio/bin/python -m pip install --require-hashes --only-binary=:all: --no-binary=PyYAML -r .careops-security/requirements-presidio.lock > "$RUNNER_TEMP/presidio-install.log" 2>&1 || { echo "Presidio setup failed; diagnostics withheld."; exit 1; }
+      - name: Test Git ranges and qualify offline model
+        run: |
+          .venv-careops-privacy/bin/python -I -m unittest discover -s .careops-security -p test_presidio.py -v
+          .venv-careops-presidio/bin/python -I .careops-security/qualify_presidio.py
+      - name: Verify private destination and scan changed intermediate text
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_REVISION: ${{ github.event.inputs.base_commit || github.event.pull_request.base.sha || github.event.before }}
+          PR_HEAD_REVISION: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$BASE_REVISION" =~ ^[a-f0-9]{40}$ ]] && [[ "$BASE_REVISION" != 0000000000000000000000000000000000000000 ]]; then
+            base=$(git merge-base HEAD "$BASE_REVISION")
+          else
+            echo "Explicit commit base required for the Presidio scan."
+            exit 1
+          fi
+          TIP_REVISION="$(git rev-parse HEAD)"
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            [[ "$PR_HEAD_REVISION" =~ ^[a-f0-9]{40}$ ]]
+            test "$(git show -s --format=%P "$TIP_REVISION")" = "$BASE_REVISION $PR_HEAD_REVISION"
+            test "$(git rev-parse "$TIP_REVISION^{tree}")" = "$(git rev-parse "$PR_HEAD_REVISION^{tree}")"
+            # The reviewed source range contains the actual PR commits.
+            TIP_REVISION="$PR_HEAD_REVISION"
+          fi
+          git merge-base --is-ancestor "$base" "$TIP_REVISION"
+          .venv-careops-privacy/bin/python -I .careops-security/pre_push.py --ci-base "$base" --ci-tip "$TIP_REVISION"
+      - name: Test redacted Gitleaks diagnostics
+        run: .venv-careops-privacy/bin/python -I -m unittest discover -s portfolio-scripts/checks -p test_gitleaks_diagnostics.py -v
       - name: Scan complete history with verified Gitleaks
         env:
           GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+          GITLEAKS_ARM64_SHA256: e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
         run: |
-          curl --fail --silent --show-error --location https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/gitleaks.tar.gz"
+          case "$RUNNER_ARCH" in
+            X64) asset_arch=x64 ;;
+            ARM64) asset_arch=arm64; GITLEAKS_SHA256="$GITLEAKS_ARM64_SHA256" ;;
+            *) echo 'Unsupported Gitleaks runner architecture.' >&2; exit 1 ;;
+          esac
+          curl --fail --silent --show-error --location "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_${asset_arch}.tar.gz" -o "$RUNNER_TEMP/gitleaks.tar.gz"
           echo "$GITLEAKS_SHA256  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
-          if ! "$RUNNER_TEMP/gitleaks" git . --log-opts=--all --gitleaks-ignore-path .careops-security/gitleaks-reviewed.ignore --ignore-gitleaks-allow --redact --no-banner > "$RUNNER_TEMP/privacy-gitleaks.log" 2>&1; then
-            echo 'Secret scan failed. Inspect locally with redaction; matched content is withheld from CI logs.' >&2
+          if ! "$RUNNER_TEMP/gitleaks" git . --log-opts=--all --gitleaks-ignore-path .careops-security/gitleaks-reviewed.ignore --ignore-gitleaks-allow --redact --no-banner --report-format json --report-path "$RUNNER_TEMP/privacy-gitleaks.json" > "$RUNNER_TEMP/privacy-gitleaks.log" 2>&1; then
+            # Print ONLY commit/path/line/rule metadata. Never print matched text,
+            # report JSON, scanner stdout, or a secret-containing source excerpt.
+            .venv-careops-privacy/bin/python -I .careops-security/gitleaks_diagnostics.py "$RUNNER_TEMP/privacy-gitleaks.json" || echo 'Redacted diagnostics unavailable.' >&2
+            echo 'Full-history secret scan failed. The gate remains fail-closed.' >&2
             exit 1
           fi

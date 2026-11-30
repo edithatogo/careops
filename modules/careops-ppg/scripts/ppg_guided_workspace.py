@@ -7,7 +7,9 @@ import json
 
 def bind_form(template, workspace_path):
     """Resolve only the private workspace path; retain the versioned template."""
-    if not workspace_path.startswith("/") or any(c in workspace_path for c in "\"'?#") or ".." in workspace_path:
+    if not isinstance(workspace_path, str) or not re.fullmatch(
+            r"/(?:sites|teams)/[A-Za-z0-9][A-Za-z0-9_-]*(?:/[A-Za-z0-9][A-Za-z0-9_-]*)*",
+            workspace_path):
         raise ValueError("Expected a qualified server-relative workspace path")
     return json.loads(json.dumps(template).replace("{{workspacePath}}", workspace_path))
 

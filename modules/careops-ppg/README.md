@@ -99,15 +99,17 @@ See the [CLI audit](docs/cli-operability-audit.md) for source status, fixes and 
 
 ## Document generation
 
-Evaluate [SharePoint structured document generation](https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-structured-document-generation)
-first for maintained document structures. Reuse authoritative records and Word
+PPG is the policy management capability; standards/accreditation are optional
+extensions. Use the existing maintained Word/library-column/manual route by
+default. [SharePoint structured document generation](https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-structured-document-generation)
+is a retained optional Copilot profile, not a prerequisite to policy work. Reuse authoritative records and Word
 templates; preserve human edits, source/template versions and output revisions.
 Verify the template creator's Copilot entitlement, target-library edit access and
 DOCX template before qualification. Each submission creates a new output with its
 own reference, so link revision references to a stable case/occurrence identity
 and retain prior files and human edits. Confirm repeating/optional content, links,
 editing, access and retry/recovery through output readback before migration. The
-included local/manual assembler is a fallback; it does not establish native-route
+included local/manual assembler remains a standard route; it does not establish optional native-route
 availability or approve content. No licence, consent or settings changes are
 included.
 
@@ -146,7 +148,9 @@ in [the Security workflow](.github/workflows/security.yml), with read-only
 permissions and no inherited secrets. Full-history Gitleaks, immutable action references, actionlint
 and zizmor supplement this repository's portable-content check and PPG tests.
 Tests exercise Python 3.15.1 across the supported Node lanes and a separate
-current-tooling candidate. A green source check does not establish native M365
+current-tooling candidate. Image-evidence validation and its tests require Poppler
+`pdftoppm` on PATH and the exact renderer version recorded in each witness.
+A green source check does not establish native M365
 operation or policy approval.
 
 Dependabot proposes weekly GitHub Actions updates. Shared-workflow changes must

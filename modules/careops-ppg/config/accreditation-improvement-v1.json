@@ -1,0 +1,23 @@
+{
+  "contractVersion": 1,
+  "status": "local-fictional-chain-native-binding-unqualified",
+  "purpose": "AC-12 practice-to-improvement traceability without inferred effectiveness",
+  "entities": {
+    "observation": ["EvidenceVersionKey", "Method", "ObservedAt", "SampleSize", "Limitations", "AccessClass"],
+    "finding": ["AssessmentKey", "RequirementKey", "ScopeKey", "ObservationKey", "EvidenceLocators"],
+    "actionReference": ["SourceSystem", "RecordType", "RecordKey", "RecordVersion", "OwnerRoleRef", "DueDate", "State"],
+    "measurement": ["IndicatorVersionKey", "Phase", "EvidenceVersionKey", "PeriodStart", "PeriodEnd", "Numerator", "Denominator", "Limitations"],
+    "effectivenessJudgement": ["BaselineMeasurementKey", "FollowUpMeasurementKey", "ActorIdentityRef", "JudgedAt", "Outcome", "Rationale"]
+  },
+  "invariants": {
+    "actionRecordsRemainOwnedByTheirSourceSystem": true,
+    "actionCompletionIsNotEffectiveness": true,
+    "baselineAndFollowUpUseSameIndicatorVersion": true,
+    "scopeReuseNeedsExplicitTargetMapping": true,
+    "assessmentOutcomeIsNotInferred": true,
+    "readinessScoreComputed": false,
+    "restrictedViewsExposeNoTitleOrSnippet": true,
+    "fixtureOnly": true,
+    "nativeWrites": false
+  }
+}

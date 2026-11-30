@@ -1,0 +1,38 @@
+{
+  "dataset_id": "jsa_tnv_data_2",
+  "flow_name": "bronze_jsa_tnv_data_2_intake",
+  "landing_url": "https://www.jobsandskills.gov.au/data/total-new-vacancies",
+  "download_host": "www.jobsandskills.gov.au",
+  "filename_prefix": "total_new_vacancies_",
+  "data_sheet": "Data_2",
+  "context_sheet": "Contents",
+  "dimension_headers": [
+    "date",
+    "occupation_code",
+    "occupation_level",
+    "occupation_title",
+    "tnv"
+  ],
+  "selection": "Complete publisher Data_2 long-format table; all six-sheet original and all context retained; no pivot, join or recomputation",
+  "schema_version": 1,
+  "acquisition_max_bytes": 30000000,
+  "licence_reference": "https://www.jobsandskills.gov.au/copyright-and-disclaimer",
+  "licence_statement": "CC BY 4.0 general JSA terms, subject to stated exclusions and attribution",
+  "attribution": "Jobs and Skills Australia, Total New Vacancies, Data_2",
+  "workbook_sheets": [
+    "Contents",
+    "Table_1",
+    "Data_1",
+    "Table_2",
+    "Data_2",
+    "Concordance"
+  ],
+  "layout": "rows",
+  "header_row": 7,
+  "required_dimension_indexes": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

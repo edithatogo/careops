@@ -488,13 +488,14 @@
         "__PPG_INSTALL_00263__",
         "__PPG_INSTALL_00264__",
         "__PPG_INSTALL_00265__",
-        "__PPG_INSTALL_00266__"
+        "__PPG_INSTALL_00266__",
+        "__PPG_INSTALL_00267__"
       ],
       "connectors": [
         "shared_sharepointonline",
         "shared_excelonlinebusiness"
       ],
-      "sha256": "fab27609feb455f5e692f39543a64991e3c353b6e39d079af0b5d59f3abed47b"
+      "sha256": "cabb8f01001a386b8efd30359727b412a39b07b329af25b8dc6438daf321484b"
     }
   ],
   "bindings": {
@@ -9938,6 +9939,36 @@
         {
           "flow": "on-demandstandardsandrelationshipcheck",
           "path": "/properties/definition/actions/Run_standards_check/inputs/parameters/scriptId"
+        }
+      ]
+    },
+    "__PPG_INSTALL_00267__": {
+      "kind": "external:qualified-workbook-server-relative-path",
+      "private": true,
+      "locations": [
+        {
+          "flow": "qw3source-onlyreconciliation",
+          "path": "/properties/definition/actions/Poll_source/inputs/parameters/parameters~1uri"
+        },
+        {
+          "flow": "qw3source-onlyreconciliation",
+          "path": "/properties/definition/actions/Daily_due/actions/Reconcile/actions/Read_source_metadata/inputs/parameters/parameters~1uri"
+        },
+        {
+          "flow": "qw3source-onlyreconciliation",
+          "path": "/properties/definition/actions/Daily_due/actions/Reconcile/actions/Read_source_metadata_after/inputs/parameters/parameters~1uri"
+        },
+        {
+          "flow": "qw3source-onlyreconciliation",
+          "path": "/properties/definition/actions/Daily_due/actions/Acquire_fresh/actions/Read_source_before/inputs/parameters/parameters~1uri"
+        },
+        {
+          "flow": "qw3source-onlyreconciliation",
+          "path": "/properties/definition/actions/Daily_due/actions/Acquire_fresh/actions/Acquire_source/inputs/parameters/parameters~1uri"
+        },
+        {
+          "flow": "qw3source-onlyreconciliation",
+          "path": "/properties/definition/actions/Daily_due/actions/Acquire_fresh/actions/Read_source_after/inputs/parameters/parameters~1uri"
         }
       ]
     }

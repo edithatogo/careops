@@ -1,0 +1,18 @@
+{
+  "track_id": "chhhs_research_observatory_20261119",
+  "status": "in_progress",
+  "created": "2026-11-19",
+  "tiers": 6,
+  "source_implementation": "expanded_with_142_compatibility_tests",
+  "rims_required": false,
+  "earlier_programme": "chhhs_public_bibliometrics_20261112",
+  "upstream_applied": true,
+  "native_execution": false,
+  "archive_eligible": false,
+  "parent_runtime": "3.15.1",
+  "local_runtime": "3.13.5",
+  "upstream_draft_pr": 354,
+  "first_source_commit": "c366aacc81a9147bfe35e49697e608f85c650e59",
+  "hosted_ci": "failed_before_steps_on_first_commit",
+  "last_local_test_count": 150
+}

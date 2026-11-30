@@ -1,0 +1,9 @@
+# Retrieval-lead denominator reconciliation at R54 — 29 October 2026
+
+The original 2,160 pending count is the 25 October overlay (2,164 frozen IDs minus four earlier dispositions). The later frozen source cohort contains **2,164** IDs; retain it as the denominator rather than carrying forward 2,160 as a current count.
+
+The final local occurrence review accounts for all 2,164 IDs: 18 prior consistent dispositions were preserved, and 2,146 new exact-passage reviews cover the 2,145 previously pending leads plus one historical/native conflict. No frozen IDs remain unreviewed. Outcomes across the 2,146 reviews are 690 not-a-relationship occurrences, 43 identity/reference-kind holds, 1,273 reviewed reference candidates, one link to an existing Proposed finding, three explicit cited-edition holds, and 136 identity/edition holds. Two conflicts were adjudicated locally; one existing-assessment correction proposal is prepared but not apply-ready.
+
+This completes local occurrence accounting only. The retained review summary says full finding/publication acceptance remains incomplete; it records zero new assessment completions, native operations, and writes. The separately derived native pending count remains **2,134** in R53-derived metadata. Fresh R54 exact-list readback found zero changed rows from R53, so that derived count carries forward unchanged but was not independently regenerated from native rows in this reconciliation. Do not conflate the 2,134 current native-pending derivation, the 2,164 frozen cohort, and the historical 2,160 overlay.
+
+Sources: `retrieval-lead-reconciliation-20261027.md`, `retrieval-occurrence-review-20261028.md`, private `.local/retrieval-substantive-review-20261028/qualification-summary-final.json`, and `.local/relationship-current-native-reconciliation-20261029-r54/summary.json`. No native writes or clinical acceptance are claimed.

@@ -1,0 +1,91 @@
+{
+  "schema": "careops-rims.private-binding-source/1",
+  "sourceOnly": true,
+  "deployable": false,
+  "emailDelivery": "Off",
+  "properties": {
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            }
+          }
+        }
+      },
+      "actions": {
+        "Read_GrantConnect_RSS": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_rss",
+              "connectionName": "shared_rss",
+              "operationId": "ListFeedItems"
+            },
+            "parameters": {
+              "feedUrl": "https://www.grants.gov.au/public_data/rss/rss.xml"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Capture_complete_feed": {
+          "runAfter": {
+            "Read_GrantConnect_RSS": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "kind": "grantconnect_rss_connector_capture_v1",
+            "source_url": "https://www.grants.gov.au/public_data/rss/rss.xml",
+            "observed_utc": "@utcNow()",
+            "coverage": "returned_current_feed_only",
+            "publisher_xml_retained": false,
+            "items": "@body('Read_GrantConnect_RSS')"
+          }
+        }
+      }
+    },
+    "connectionReferences": {
+      "shared_rss": {
+        "connectionName": "{{private.binding001}}",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_rss",
+        "displayName": "RSS",
+        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4925/rss/icon.png",
+        "brandColor": "#ff9900",
+        "tier": "Standard",
+        "apiName": "rss",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      }
+    },
+    "state": "Stopped"
+  },
+  "bindings": [
+    {
+      "key": "binding001",
+      "occurrences": 1
+    }
+  ]
+}

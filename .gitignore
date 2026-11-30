@@ -117,6 +117,9 @@ modules/clinical-hub-core/tests/*
 
 # Reviewed implemented-service planning continuation.
 !conductor/implemented-service-gap-plan-20261102.md
+# Checkout-local environments required by the retained privacy hook chain.
+.venv-careops-privacy-hooks/
+.venv-careops-presidio/
 
 !conductor/tracks/medical_onboarding_20261103/
 conductor/tracks/medical_onboarding_20261103/*
@@ -125,6 +128,27 @@ conductor/tracks/medical_onboarding_20261103/*
 !conductor/tracks/medical_onboarding_20261103/plan.md
 !conductor/tracks/medical_onboarding_20261103/metadata.json
 
-# Checkout-local environments required by the retained privacy hook chain.
-.venv-careops-privacy-hooks/
-.venv-careops-presidio/
+# Agent plugins and local configs
+.agents/
+
+!conductor/tracks/suite_ci_delivery_20261018/privacy-rollout-20261103.md
+!conductor/tracks/suite_ci_delivery_20261018/privacy-original-adoption-20261103.md
+!conductor/tracks/suite_ci_delivery_20261018/publication-readiness-20261103.md
+
+# Reviewed standard-suite source track and repo-local helper environment.
+.venv-careops/
+!conductor/tracks/standard_suite_20261108/
+!conductor/tracks/standard_suite_20261108/**
+
+# Organisation-specific and CHHHS exclusions: keep all CHHHS-related material excluded from git
+modules/careops-rims/*CHHHS*
+modules/careops-rims/*chhhs*
+modules/careops-rims/powerbi/
+modules/careops-rims/reports/
+modules/careops-rims/conductor/tracks/chhhs_*
+modules/careops-ppg/solutions/CHHHSPPGWorkbench/
+modules/careops-ppg/*CHHHS*
+modules/careops-ppg/*chhhs*
+powerbi/CHHHS*
+reports/CHHHS*
+solutions/CHHHSPPGWorkbench/

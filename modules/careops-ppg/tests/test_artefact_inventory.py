@@ -28,7 +28,7 @@ class InventoryTests(unittest.TestCase):
         self.manifest={'schemaVersion':1,'principles':['explicit-authority'],
           'capabilities':[dict(key='fixture',purpose='Fictional',lifecycle='pilot',executionMode='local-manual',responsibleRole='Existing owner',resources=['fixture-artifact'],dependencies=[],acceptanceCriteria=['No original changes'])],
           'artefacts':[dict(key='fixture-artifact',capabilityKey='fixture',type='file',resourceRef='fixtureRef',location='local-only',provenanceRef='fictional',contentStatus='fictional')],
-          'surfaces':[], 'statusPolicy':copy.deepcopy(json.loads((ROOT/'config/workspace.example.json').read_text())['statusPolicy']),
+          'surfaces':[], 'statusPolicy':copy.deepcopy(json.loads((ROOT/'config/workspace-manifest.json').read_text())['statusPolicy']),
           'management':[dict(capabilityKey='fixture',maintainerLane='Existing writer',environmentAlias='local',sourcePaths=['source.txt'],deploymentMethod='Local copy',recoverySection='local-tools',receiptRoots=['.local/receipts'],runtimeState='unknown',connectionDependencies=[])]}
         self.save()
 

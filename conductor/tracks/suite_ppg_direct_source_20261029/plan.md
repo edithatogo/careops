@@ -57,3 +57,7 @@ CareOps owns the module and its release workflow. [PR #238](https://github.com/e
 Before archival, the child still pointed at 3394f864 with no open PRs or pending runs. All advertised refs matched the restored recovery mirror. The child homepage now points to the maintained CareOps module. Repository Actions were disabled and verified before archival. GitHub then reported the child archived with its existing public visibility. A fresh ref listing from the archived remote matched the backup, including its main commit. The historical proposal for a visibility change was superseded by archival in the existing visibility.
 
 The first genuine non-owner production upload remains open. After staff submit, verify the edition opens on its Registry record, its Review Queue case is distinct, and its predecessor edition is preserved.
+
+## Direct-source reconciliation and archival, 8 November 2026
+
+Reconciled generic workbench tools, scripts, tests, docs, and conductor tracks from `chhhs-ppg-workbench` (main through `c18913bb1dc30a8df201ed8fa25fdff40c2af620`) into `modules/careops-ppg`. All CHHHS-specific Power Platform solution XMLs, operational files, and screenshot binary images were excluded. Sensitive Australian health emails and local machine filesystem paths were sanitized. Public predecessor repositories (`PPGWorkbench` / `ppg-workbench`) privately archived.

@@ -72,5 +72,21 @@ class ComparisonTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare(self.baseline, bad, self.cases)
 
+    def test_exception_rows_cannot_hide_unaccounted_raw_rows(self):
+        candidate = copy.deepcopy(self.baseline)
+        candidate['rawRecords'].append({'sourceRow': 2, 'fields': {'sourceDocumentId': 'unknown'}})
+        candidate['inputCount'] = 2
+        for row in (1, 99):
+            candidate['exceptions'] = [{'code': 'unknown_alias', 'row': row}]
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                compare(self.baseline, candidate, self.cases)
+
+    def test_boolean_and_fractional_counts_refused(self):
+        for count in (True, 1.0):
+            candidate = copy.deepcopy(self.baseline)
+            candidate['inputCount'] = count
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                compare(self.baseline, candidate, self.cases)
+
 if __name__ == '__main__':
     unittest.main()

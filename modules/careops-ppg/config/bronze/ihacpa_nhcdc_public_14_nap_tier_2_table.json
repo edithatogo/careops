@@ -1,0 +1,59 @@
+{
+  "dataset_id": "ihacpa_nhcdc_public_14_nap_tier_2_table",
+  "flow_name": "bronze_ihacpa_nhcdc_public_14_nap_tier_2_table_intake",
+  "schema_version": 1,
+  "download_url": "https://www.ihacpa.gov.au/sites/default/files/2026-05/nhcdc_public_appendix_tables_2023-24.xlsm",
+  "landing_url": "https://www.ihacpa.gov.au/resources/national-hospital-cost-data-collection-public-sector-2023-24",
+  "publication_edition": "2023-24",
+  "data_sheet": "14 NAP Tier 2 Table",
+  "sheets": [
+    "Table List",
+    "1 Overview",
+    "2 NHCDC Out of Scope Reporting",
+    "3 Direct Indirect",
+    "4 Acute Cost Wghts",
+    "5 Acute Overview",
+    "6 Acute Product",
+    "7 Subacute ANSNAP Ep",
+    "8 Subacute ANSNAP Ph",
+    "9 Subacute Overview",
+    "10 Subacute Product",
+    "11 ED AECC Table",
+    "12 ED Overview",
+    "13 ED by End Status",
+    "14 NAP Tier 2 Table",
+    "15 NAP Overview",
+    "16 MH Admitted Table - Episode",
+    "17 MH Admitted Table - Phase",
+    "18 MH Community Table - Episode",
+    "19 MH Community Table - Phase",
+    "20 MH Overview",
+    "21 MH Cost Bucket",
+    "22 MH Line Item",
+    "23 Other Stream Product",
+    "24 Contracted Care"
+  ],
+  "required_title_cells": {
+    "A2": "Appendix 14. NHCDC 2023-24 Non-admitted Tier 2 Version 8.0 summary"
+  },
+  "acquisition_max_bytes": 134217728,
+  "expected_macro_parts": [
+    "xl/vbaProject.bin"
+  ],
+  "licence": {
+    "title": "CC BY 4.0 publication terms with stated exclusions retained",
+    "reference": "https://www.ihacpa.gov.au/sites/default/files/2026-05/nhcdc_public_sector_report_2023-24.pdf"
+  },
+  "attribution": "Independent Health and Aged Care Pricing Authority, NHCDC public sector appendix publication 2023\u201324, 14 NAP Tier 2 Table",
+  "source_key_policy": {
+    "kind": "revision_scoped_source_cell",
+    "parts": [
+      "dataset_id",
+      "source_release_sha256",
+      "source_sheet",
+      "source_cell_address"
+    ],
+    "cross_release_business_identity_claimed": false,
+    "rule": "Coordinates identify explicit cells within an immutable source workbook only. They are not persistent clinical or classification business keys. All original styles/headers/periods/notes and cached values remain available; do not infer data period from publication edition."
+  }
+}

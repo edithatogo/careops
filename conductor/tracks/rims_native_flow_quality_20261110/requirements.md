@@ -24,9 +24,9 @@ All requirements need the testable evidence below. Statuses mean **source verifi
 | RQ-18 | Won't now | Bulk rewrite all 36 flows, move approved native resources or replace existing source archive merely to simplify action counts. | excluded |
 
 ## Per-flow MoSCoW
-**Must:** classify actions/connectors and connection identities; protect source snapshots, typed fields, review decisions, completeness and recovery.  
-**Should:** reduce duplicated loops by extracting solution-aware child flows with parity tests; surface meaningful codes and diagnostics.  
-**Could:** use optional Parquet or advanced analytic adapters after benchmark and permission checks.  
+**Must:** classify actions/connectors and connection identities; protect source snapshots, typed fields, review decisions, completeness and recovery.<br>
+**Should:** reduce duplicated loops by extracting solution-aware child flows with parity tests; surface meaningful codes and diagnostics.<br>
+**Could:** use optional Parquet or advanced analytic adapters after benchmark and permission checks.<br>
 **Won't now:** native writes, new source acquisition, premium dependency in the core, unapproved delivery.
 
 ## Exit checklist for an agent

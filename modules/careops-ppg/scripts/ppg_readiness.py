@@ -5,7 +5,7 @@ import argparse
 import hashlib
 import json
 import re
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 FINDINGS = {'Not assessed', 'Needs changes', 'Ready for decision', 'Not applicable'}
@@ -28,7 +28,15 @@ def validate(event: dict) -> list[str]:
             if not isinstance(event.get(field), str) or not event[field].strip():
                 errors.append('required:' + field)
         try:
-            date.fromisoformat(str(event.get('AssessedOn', ''))[:10])
+            value = event.get('AssessedOn', '')
+            if not isinstance(value, str):
+                raise ValueError('assessment date must be text')
+            if re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+                date.fromisoformat(value)
+            else:
+                moment = datetime.fromisoformat(value.replace('Z', '+00:00'))
+                if moment.tzinfo is None:
+                    raise ValueError('assessment timestamp needs a timezone')
         except ValueError:
             errors.append('invalid:AssessedOn')
     if event.get('ConditionsState') == 'Open' and not str(event.get('ConditionsNotes') or '').strip():

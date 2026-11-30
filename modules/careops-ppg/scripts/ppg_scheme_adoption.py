@@ -1,5 +1,3 @@
-# Copyright 2026 PPG Workbench contributors
-# SPDX-License-Identifier: Apache-2.0
 """Versioned scheme configuration for existing framework records; no native writes."""
 from copy import deepcopy
 from scripts.ppg_accreditation_contract import validate_shared_configuration

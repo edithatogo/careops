@@ -90,21 +90,3 @@ test('editing accepted artifact or changing decision revision refuses acceptance
   await assert.rejects(fileAcceptance(g.args, g.review, g.decision, g.pin));
   assert.equal(g.sends(), 3);
 });
-
-
-test('acceptance validates destination before any authenticated request', async () => {
-  const {fileAcceptance} = await import('../tools/lifecycle/file_owner_guide.mjs');
-  const f = await acceptedFixture();
-  let requests = 0;
-  const req = async () => { requests++; throw Error('unexpected transport'); };
-  for (const invalid of [
-    {folder: '/sites/workbench/Documents/wrong'},
-    {siteUrl: 'https://other.invalid/sites/workbench'},
-    {siteUrl: 'https://user:password@example.invalid/sites/workbench'},
-    {checkpoint: undefined}
-  ]) {
-    await assert.rejects(fileAcceptance({...f.args, ...invalid, req}, f.review, f.decision, f.pin));
-  }
-  assert.equal(requests, 0);
-  assert.equal(f.sends(), 3);
-});

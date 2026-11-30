@@ -35,7 +35,6 @@ class GuidedCLI(unittest.TestCase):
             self.assertEqual(template.read_bytes(), original)
             self.assertEqual(json.loads(inputs.read_text()), data)
 
-
     def test_no_shell_and_literal_arguments(self):
         with patch.object(w.subprocess,'run',return_value=subprocess.CompletedProcess([],0)) as run:
             self.assertEqual(w.main(['lookup','--query','$(touch SHOULD_NOT_EXIST); literal']),0)

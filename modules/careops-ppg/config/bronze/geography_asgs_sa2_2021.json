@@ -1,0 +1,132 @@
+{
+  "dataset_id": "geography_asgs_sa2_2021",
+  "flow_name": "bronze_geography_asgs_sa2_2021_intake",
+  "schema_version": 1,
+  "download_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA2_2021_AUST_SHP_GDA2020.zip",
+  "metadata_url": null,
+  "layers": [
+    {
+      "name": "SA2_2021_AUST_GDA2020.dbf",
+      "fields": [
+        {
+          "name": "SA2_CODE21",
+          "type": "C",
+          "length": 9,
+          "decimals": 0
+        },
+        {
+          "name": "SA2_NAME21",
+          "type": "C",
+          "length": 50,
+          "decimals": 0
+        },
+        {
+          "name": "CHG_FLAG21",
+          "type": "C",
+          "length": 1,
+          "decimals": 0
+        },
+        {
+          "name": "CHG_LBL21",
+          "type": "C",
+          "length": 11,
+          "decimals": 0
+        },
+        {
+          "name": "SA3_CODE21",
+          "type": "C",
+          "length": 5,
+          "decimals": 0
+        },
+        {
+          "name": "SA3_NAME21",
+          "type": "C",
+          "length": 50,
+          "decimals": 0
+        },
+        {
+          "name": "SA4_CODE21",
+          "type": "C",
+          "length": 3,
+          "decimals": 0
+        },
+        {
+          "name": "SA4_NAME21",
+          "type": "C",
+          "length": 50,
+          "decimals": 0
+        },
+        {
+          "name": "GCC_CODE21",
+          "type": "C",
+          "length": 5,
+          "decimals": 0
+        },
+        {
+          "name": "GCC_NAME21",
+          "type": "C",
+          "length": 50,
+          "decimals": 0
+        },
+        {
+          "name": "STE_CODE21",
+          "type": "C",
+          "length": 1,
+          "decimals": 0
+        },
+        {
+          "name": "STE_NAME21",
+          "type": "C",
+          "length": 50,
+          "decimals": 0
+        },
+        {
+          "name": "AUS_CODE21",
+          "type": "C",
+          "length": 3,
+          "decimals": 0
+        },
+        {
+          "name": "AUS_NAME21",
+          "type": "C",
+          "length": 50,
+          "decimals": 0
+        },
+        {
+          "name": "AREASQKM21",
+          "type": "F",
+          "length": 31,
+          "decimals": 15
+        },
+        {
+          "name": "LOCI_URI21",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        }
+      ],
+      "crs_wkt": "GEOGCS[\"GDA2020\",DATUM[\"GDA2020\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433],AUTHORITY[\"EPSG\",7844]]"
+    }
+  ],
+  "key_fields": [
+    "SA2_CODE21"
+  ],
+  "licence": {
+    "title": "ABS Creative Commons Attribution 4.0, source exceptions retained",
+    "reference": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer#copyright-and-creative-commons",
+    "verification": "Publisher terms page checked separately; do not relabel source content Apache-2.0"
+  },
+  "attribution": "SA2_2021_AUST_SHP_GDA2020; Australian Bureau of Statistics",
+  "acquisition_max_bytes": 134217728,
+  "archive_max_decoded_bytes": 536870912,
+  "archive_max_members": 100,
+  "minimum_free_bytes": 536870912,
+  "shape_types": [
+    0,
+    5
+  ],
+  "source_value_policy": "All features, fixed-width DBF source values/raw records, source CRS and exact original archives. No reprojection, ring reorientation, repair, simplification, eligibility computation or HHS joins.",
+  "dbf_encoding": "cp1252",
+  "dbf_encoding_basis": "DBF language driver 0x03 (Windows ANSI)",
+  "key_policy": "publisher_feature_identity"
+}

@@ -61,7 +61,7 @@ def capture_browser_receipt(config, bundle, output):
         else:
             if set(result) - {'sourceKey','canonicalUrl','capturedAtUtc','status','error'}:
                 raise ValueError('failed browser receipt must be body-free')
-            observed['status'] = 'denied' if status in (401,403) else 'missing' if status == 404 else 'error'
+            observed['status'] = 'denied' if status in (401,403) else 'missing' if status in (404,410) else 'error'
             receipts.append({k:result[k] for k in FAILURE_FIELDS})
         observations.append(observed)
     receipt_bytes = (json.dumps(receipts,indent=2)+'\n').encode('utf-8')

@@ -11,20 +11,22 @@ MEMBERS = [
     'scripts/ppg_source_sync.py', 'scripts/ppg_workspace.py',
     'config/identity-proposal.schema.json', 'config/identity-application-fields.json',
     'docs/identity-triage.md',
+    'LICENSE', 'NOTICE.md',
 ]
 
 
 def build(output: Path) -> dict:
     members = MEMBERS + [str(p.relative_to(ROOT)) for p in
                          sorted((ROOT/'templates/identity-resolution').iterdir()) if p.is_file()]
-    hashes = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in members}
+    contents = {name: (ROOT/name).read_bytes() for name in members}
+    hashes = {name: hashlib.sha256(content).hexdigest() for name, content in contents.items()}
     output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output, 'x', zipfile.ZIP_DEFLATED) as archive:
         for name in members:
             info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o600 << 16
-            archive.writestr(info, (ROOT/name).read_bytes())
+            archive.writestr(info, contents[name])
         info = zipfile.ZipInfo('tool-members.json', (1980, 1, 1, 0, 0, 0))
         info.compress_type = zipfile.ZIP_DEFLATED
         info.external_attr = 0o600 << 16

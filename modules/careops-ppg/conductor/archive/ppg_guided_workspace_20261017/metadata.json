@@ -1,0 +1,40 @@
+{
+  "track_id": "ppg_guided_workspace_20261017",
+  "type": "feature",
+  "status": "completed",
+  "phase": "follow_on",
+  "execution_eligibility": "ready",
+  "created_at": "2026-10-17",
+  "updated_at": "2026-10-27",
+  "description": "Guided workspace and case navigation",
+  "dependencies": [
+    "qw1_actionable_queue_20261013",
+    "ppg_consultation_handoff_20261016",
+    "ppg_evidence_navigation_20261015"
+  ],
+  "owner_role": "Workbench and integration",
+  "next_action": "Use existing Start Here and current connected-case form; ordinary-user adoption is deferred. Preserve the maintained successor instead of reapplying the historical form template.",
+  "evidence_directory": ".local/usability/uw/",
+  "implementation_started": true,
+  "permission_policy": "Existing rights only; verify exact operations; no access or entitlement changes",
+  "readiness": "native_verified_sharepoint_web",
+  "native_evidence": ".local/usability/uw/completion-audit.json",
+  "archived_at": "2026-10-27",
+  "capability_key": "guided-workspace",
+  "technical_acceptance_achieved": true,
+  "archive_disposition": "completed_guided_navigation_and_case_presentation",
+  "review": "conductor/archive/ppg_guided_workspace_20261017/review-20261027.md",
+  "review_evidence_directory": ".local/guided-workspace-review-20261027/",
+  "review_20261027": {
+    "source_commit": "9921553",
+    "targeted_tests_passed": 17,
+    "original_evidence_hashes_verified": 12,
+    "current_account_get_requests": 11,
+    "native_writes": 0,
+    "current_landing_version": "32.0",
+    "managed_views_read": 4,
+    "current_form_matches_maintained_successor": true,
+    "original_fields_and_history_links_preserved": true,
+    "ordinary_user_retested": false
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "cohort_id": "CHHHS-external-candidates",
+  "label": "CHHHS-associated public discovery candidates",
+  "required_decision_state": "human_verified",
+  "candidate_views_allowed": true,
+  "rims_required": false,
+  "complete_through_year": 2025,
+  "identity_policy": "DOI/PMID/PMCID/provider IDs; transitive conflicts quarantined; no title-only automatic merges",
+  "publication_date_policy": "preserve online/print/index separately; do not prefer earliest arbitrarily",
+  "institutions": [
+    {
+      "id": "cairns_hospital",
+      "aliases": [
+        "Cairns Hospital",
+        "Cairns Base Hospital"
+      ],
+      "ror": "029s9j634",
+      "openalex": "I2800926667",
+      "country_code": "AU",
+      "region_terms": [
+        "queensland",
+        "qld",
+        "cairns"
+      ],
+      "excluded_terms": []
+    },
+    {
+      "id": "chhhs",
+      "aliases": [
+        "Cairns and Hinterland Hospital and Health Service",
+        "Cairns and Hinterland HHS",
+        "CHHHS"
+      ],
+      "country_code": "AU",
+      "region_terms": [
+        "queensland",
+        "qld",
+        "cairns"
+      ],
+      "excluded_terms": []
+    },
+    {
+      "id": "district_hospitals",
+      "aliases": [
+        "Atherton Hospital",
+        "Innisfail Hospital",
+        "Mareeba Hospital",
+        "Tully Hospital",
+        "Mossman Hospital",
+        "Gordonvale Hospital",
+        "Herberton Hospital",
+        "Babinda Hospital",
+        "Yarrabah Hospital"
+      ],
+      "country_code": "AU",
+      "region_terms": [
+        "queensland",
+        "qld"
+      ],
+      "excluded_terms": [
+        "mareeba babies",
+        "adelaide"
+      ]
+    }
+  ],
+  "historical_effective_dates": "require source evidence; do not infer employment from names",
+  "community_controlled_services": "separate organisations; geographic proximity never establishes CHHHS membership"
+}

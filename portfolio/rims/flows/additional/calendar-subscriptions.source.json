@@ -1,0 +1,1262 @@
+{
+  "schema": "careops-rims.private-binding-source/1",
+  "sourceOnly": true,
+  "deployable": false,
+  "emailDelivery": "Off",
+  "properties": {
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Changed": {
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 5
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Minute",
+            "interval": 5
+          },
+          "splitOn": "@triggerOutputs()?['body/value']",
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetOnUpdatedFileItems"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "table": "{{private.binding009}}",
+              "folderPath": "/Documents/CHHHS Research System - DEV/03 Reporting"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "conditions": [
+            {
+              "expression": "@equals(triggerBody()?['{FilenameWithExtension}'],'rims-calendar-sync.json')"
+            }
+          ],
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          }
+        }
+      },
+      "actions": {
+        "User": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/currentuser?$select=Id,Email",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Guard_user": {
+          "runAfter": {
+            "User": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(greater(body('User')?['Id'],0),equals(toLower(body('User')?['Email']),'{{private.binding012}}')),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+        },
+        "Target_calendar": {
+          "runAfter": {
+            "Guard_user": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "connectionName": "shared_office365",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "Uri": "https://graph.microsoft.com/v1.{{private.binding001}}%3D?$select=id,owner,canEdit",
+              "Method": "GET",
+              "ContentType": "application/json",
+              "CustomHeader1": "Prefer: outlook.timezone=\"E. Australia Standard Time\", outlook.body-content-type=\"text\""
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Guard_calendar": {
+          "runAfter": {
+            "Target_calendar": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(toLower(body('Target_calendar')?['owner']?['address']),'{{private.binding012}}'),equals(body('Target_calendar')?['canEdit'],true)),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+        },
+        "Preference_boundary": {
+          "runAfter": {
+            "Guard_calendar": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/lists(guid'{{private.binding010}}')?$select=ReadSecurity,WriteSecurity,EnableVersioning",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Guard_Preference_boundary": {
+          "runAfter": {
+            "Preference_boundary": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(body('Preference_boundary')?['ReadSecurity'],2),equals(body('Preference_boundary')?['WriteSecurity'],2),equals(body('Preference_boundary')?['EnableVersioning'],true)),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+        },
+        "Ledger_boundary": {
+          "runAfter": {
+            "Guard_Preference_boundary": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/lists(guid'{{private.binding007}}')?$select=ReadSecurity,WriteSecurity,EnableVersioning",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Guard_Ledger_boundary": {
+          "runAfter": {
+            "Ledger_boundary": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(body('Ledger_boundary')?['ReadSecurity'],2),equals(body('Ledger_boundary')?['WriteSecurity'],2),equals(body('Ledger_boundary')?['EnableVersioning'],true)),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+        },
+        "Preferences": {
+          "runAfter": {
+            "Guard_Ledger_boundary": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/lists(guid'{{private.binding010}}')/items?$select=Id,AuthorId,PreferenceKey,UserKey,Scope,TargetKey,Active,SubscriptionState,Channel&$top=5000&$orderby=Id",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Complete_Preferences": {
+          "runAfter": {
+            "Preferences": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(empty(body('Preferences')?['odata.nextLink']),empty(body('Preferences')?['@odata.nextLink'])),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+        },
+        "Dates": {
+          "runAfter": {
+            "Complete_Preferences": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/lists(guid'{{private.binding005}}')/items?$select=Id,Title,Calendar_x0020_day,RevisionApplied,DeadlineKey,OpportunityKey,Revision,SourceURL,Cancelled,ReviewStatus,DeadlinePrecision&$top=5000&$orderby=Id",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Complete_Dates": {
+          "runAfter": {
+            "Dates": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(empty(body('Dates')?['odata.nextLink']),empty(body('Dates')?['@odata.nextLink'])),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+        },
+        "Sources": {
+          "runAfter": {
+            "Complete_Dates": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/lists(guid'{{private.binding006}}')/items?$select=Id,OpportunityKey,URL,Source,EvidenceHash,ReviewStatus,FunderKey,CategoryKeysJSON,ClassificationEvidenceJSON&$top=5000&$orderby=Id",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Complete_Sources": {
+          "runAfter": {
+            "Sources": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(empty(body('Sources')?['odata.nextLink']),empty(body('Sources')?['@odata.nextLink'])),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+        },
+        "Ledger": {
+          "runAfter": {
+            "Complete_Sources": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding003}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/lists(guid'{{private.binding007}}')/items?$select=Id,Title,UserKey,OpportunityKey,EventType,Revision,Channel,Status,Attempt,ProviderID,EventIdentity,AttemptHistory,DryRun&$top=5000&$orderby=Id",
+              "parameters/headers": {
+                "Accept": "application/json;odata=minimalmetadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Complete_Ledger": {
+          "runAfter": {
+            "Ledger": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(empty(body('Ledger')?['odata.nextLink']),empty(body('Ledger')?['@odata.nextLink'])),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+        },
+        "Own_preferences": {
+          "runAfter": {
+            "Complete_Ledger": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Preferences')?['value']",
+            "where": "@and(equals(item()?['UserKey'],string(body('User')?['Id'])),equals(item()?['AuthorId'],body('User')?['Id']),equals(item()?['Active'],true),equals(item()?['SubscriptionState'],'active'),equals(item()?['Channel'],'calendar'))"
+          }
+        },
+        "Confirmed_rows": {
+          "runAfter": {
+            "Own_preferences": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Dates')?['value']",
+            "where": "@startsWith(coalesce(item()?['DeadlineKey'],''),'GC-CLOSE:')"
+          }
+        },
+        "Each_deadline": {
+          "foreach": "@body('Confirmed_rows')",
+          "actions": {
+            "Canonical": {
+              "runAfter": {},
+              "type": "Compose",
+              "inputs": "@if(and(startsWith(coalesce(items('Each_deadline')?['DeadlineKey'],''),'GC-CLOSE:'),equals(length(coalesce(items('Each_deadline')?['DeadlineKey'],'')),41),empty(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(substring(concat(coalesce(items('Each_deadline')?['DeadlineKey'],''),'-----------------------------------------'),9,32),'0',''),'1',''),'2',''),'3',''),'4',''),'5',''),'6',''),'7',''),'8',''),'9',''),'a',''),'b',''),'c',''),'d',''),'e',''),'f',''))),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+            },
+            "Key": {
+              "runAfter": {
+                "Canonical": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@concat('RIMSCAL:',string(body('User')?['Id']),':',toLower(items('Each_deadline')?['DeadlineKey']))"
+            },
+            "Source_matches": {
+              "runAfter": {
+                "Key": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@body('Sources')?['value']",
+                "where": "@equals(item()?['OpportunityKey'],items('Each_deadline')?['OpportunityKey'])"
+              }
+            },
+            "Ledger_matches": {
+              "runAfter": {
+                "Source_matches": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@body('Ledger')?['value']",
+                "where": "@equals(item()?['Title'],outputs('Key'))"
+              }
+            },
+            "Unique_rows": {
+              "runAfter": {
+                "Ledger_matches": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(and(lessOrEquals(length(body('Source_matches')),1),lessOrEquals(length(body('Ledger_matches')),1)),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+            },
+            "Source": {
+              "runAfter": {
+                "Unique_rows": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(empty(body('Source_matches')),json('{}'),first(body('Source_matches')))"
+            },
+            "Previous": {
+              "runAfter": {
+                "Source": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(empty(body('Ledger_matches')),json('{}'),first(body('Ledger_matches')))"
+            },
+            "Identity": {
+              "runAfter": {
+                "Previous": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": {
+                "User": "@string(body('User')?['Id'])",
+                "Calendar": "{{private.binding002}}",
+                "Deadline": "@items('Each_deadline')?['DeadlineKey']"
+              }
+            },
+            "Identity_guard": {
+              "runAfter": {
+                "Identity": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(or(empty(outputs('Previous')),and(equals(outputs('Previous')?['UserKey'],string(body('User')?['Id'])),equals(outputs('Previous')?['Channel'],'calendar'),equals(outputs('Previous')?['EventIdentity'],string(outputs('Identity'))))),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+            },
+            "Classification": {
+              "runAfter": {
+                "Identity_guard": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@json(if(empty(outputs('Source')?['ClassificationEvidenceJSON']),'{}',outputs('Source')?['ClassificationEvidenceJSON']))"
+            },
+            "Categories": {
+              "runAfter": {
+                "Classification": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@json(if(empty(outputs('Source')?['CategoryKeysJSON']),'[]',outputs('Source')?['CategoryKeysJSON']))"
+            },
+            "Classified": {
+              "runAfter": {
+                "Categories": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@and(equals(outputs('Source')?['ReviewStatus'],'Reviewed'),not(empty(outputs('Source')?['EvidenceHash'])),equals(outputs('Classification')?['source_evidence_hash'],outputs('Source')?['EvidenceHash']),equals(outputs('Classification')?['FunderKey'],outputs('Source')?['FunderKey']),equals(outputs('Classification')?['CategoryKeys'],outputs('Categories')))"
+            },
+            "Matched": {
+              "runAfter": {
+                "Classified": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@body('Own_preferences')",
+                "where": "@or(and(equals(item()?['Scope'],'opportunity'),equals(item()?['TargetKey'],items('Each_deadline')?['OpportunityKey'])),and(outputs('Classified'),or(and(equals(item()?['Scope'],'funder'),equals(item()?['TargetKey'],outputs('Source')?['FunderKey'])),and(equals(item()?['Scope'],'category'),contains(outputs('Categories'),item()?['TargetKey'])))))"
+              }
+            },
+            "Broad": {
+              "runAfter": {
+                "Matched": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@body('Own_preferences')",
+                "where": "@or(equals(item()?['Scope'],'funder'),equals(item()?['Scope'],'category'))"
+              }
+            },
+            "Decision": {
+              "runAfter": {
+                "Broad": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(empty(body('Own_preferences')),'remove',if(empty(body('Matched')),if(and(not(outputs('Classified')),not(empty(body('Broad')))),'hold','remove'),if(not(and(equals(outputs('Source')?['Source'],'GrantConnectRSS'),equals(items('Each_deadline')?['SourceURL']?['Url'],outputs('Source')?['URL']?['Url']),startsWith(coalesce(outputs('Source')?['URL']?['Url'],''),'https://www.grants.gov.au/'),equals(items('Each_deadline')?['RevisionApplied'],true),contains(createArray('Reviewed','Source confirmed'),items('Each_deadline')?['ReviewStatus']))),'hold',if(or(equals(items('Each_deadline')?['Cancelled'],true),not(equals(items('Each_deadline')?['DeadlinePrecision'],'day'))),'remove',if(empty(items('Each_deadline')?['Calendar_x0020_day']),'hold','upsert')))))"
+            },
+            "Act_on_known_decision": {
+              "actions": {
+                "Find": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                      "connectionName": "shared_office365",
+                      "operationId": "HttpRequest"
+                    },
+                    "parameters": {
+                      "Uri": "@concat('https://graph.microsoft.com/v1.{{private.binding001}}%253D/events?$filter=singleValueExtendedProperties/Any(p:p/id%20eq%20''String%20%7B{{private.binding008}}%7D%20Name%20RIMSCalendarKey''%20and%20p/value%20eq%20''',uriComponent(outputs('Key')),''')&$expand=singleValueExtendedProperties($filter=id%20eq%20''String%20%7B{{private.binding008}}%7D%20Name%20RIMSCalendarKey'')&$top=2')",
+                      "Method": "GET",
+                      "ContentType": "application/json",
+                      "CustomHeader1": "Prefer: outlook.timezone=\"E. Australia Standard Time\", outlook.body-content-type=\"text\""
+                    },
+                    "retryPolicy": {
+                      "type": "none"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Unique_event": {
+                  "runAfter": {
+                    "Find": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(and(empty(body('Find')?['@odata.nextLink']),lessOrEquals(length(body('Find')?['value']),1)),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                },
+                "Live": {
+                  "runAfter": {
+                    "Unique_event": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(empty(body('Find')?['value']),json('{}'),first(body('Find')?['value']))"
+                },
+                "History": {
+                  "runAfter": {
+                    "Live": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@json(if(empty(outputs('Previous')?['AttemptHistory']),'[]',outputs('Previous')?['AttemptHistory']))"
+                },
+                "Last": {
+                  "runAfter": {
+                    "History": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(empty(outputs('History')),json('{}'),last(outputs('History')))"
+                },
+                "Owned_event": {
+                  "runAfter": {
+                    "Last": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(or(empty(outputs('Live')),and(empty(outputs('Live')?['attendees']),not(empty(outputs('Live')?['@odata.etag'])),equals(length(outputs('Live')?['singleValueExtendedProperties']),1),equals(first(outputs('Live')?['singleValueExtendedProperties'])?['id'],'String {{{private.binding008}}} Name RIMSCalendarKey'),equals(first(outputs('Live')?['singleValueExtendedProperties'])?['value'],outputs('Key')),or(empty(outputs('Previous')?['ProviderID']),equals(outputs('Previous')?['ProviderID'],outputs('Live')?['id'])))),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                },
+                "Wanted": {
+                  "actions": {
+                    "Desired": {
+                      "runAfter": {},
+                      "type": "Compose",
+                      "inputs": {
+                        "subject": "@concat('RIMS grant: ',take(string(items('Each_deadline')?['Title']),200))",
+                        "body": {
+                          "contentType": "text",
+                          "content": "@concat('Confirmed source closing day. Check the official page for the precise closing time: ',items('Each_deadline')?['SourceURL']?['Url'],' | ',items('Each_deadline')?['DeadlineKey'])"
+                        },
+                        "start": {
+                          "dateTime": "@concat(items('Each_deadline')?['Calendar_x0020_day'],'T00:00:00')",
+                          "timeZone": "E. Australia Standard Time"
+                        },
+                        "end": {
+                          "dateTime": "@addDays(concat(items('Each_deadline')?['Calendar_x0020_day'],'T00:00:00'),1,'yyyy-MM-ddTHH:mm:ss')",
+                          "timeZone": "E. Australia Standard Time"
+                        },
+                        "isAllDay": true,
+                        "showAs": "free",
+                        "sensitivity": "private",
+                        "isReminderOn": false
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Owned_event": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "expression": "@equals(outputs('Decision'),'upsert')",
+                  "type": "If"
+                },
+                "Desired_value": {
+                  "runAfter": {
+                    "Wanted": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(equals(outputs('Decision'),'upsert'),outputs('Desired'),json('{}'))"
+                },
+                "Source_day_valid": {
+                  "runAfter": {
+                    "Desired_value": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(if(not(equals(outputs('Decision'),'upsert')),true,and(equals(length(coalesce(items('Each_deadline')?['Calendar_x0020_day'],'')),10),equals(formatDateTime(concat(coalesce(items('Each_deadline')?['Calendar_x0020_day'],'2000-01-01'),'T00:00:00'),'yyyy-MM-dd'),items('Each_deadline')?['Calendar_x0020_day']))),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                },
+                "Operation": {
+                  "runAfter": {
+                    "Source_day_valid": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(equals(outputs('Decision'),'remove'),if(empty(outputs('Live')),'none','delete'),if(empty(outputs('Live')),'create',if(and(equals(outputs('Previous')?['Status'],'succeeded'),equals(outputs('Last')?['Desired'],outputs('Desired_value'))),'none','update')))"
+                },
+                "Provider_version": {
+                  "runAfter": {
+                    "Operation": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(or(empty(outputs('Live')),and(equals(outputs('Previous')?['Status'],'succeeded'),equals(outputs('Last')?['ChangeKey'],outputs('Live')?['changeKey']))),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                },
+                "No_ambiguous_retry": {
+                  "runAfter": {
+                    "Provider_version": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(and(not(equals(outputs('Previous')?['Status'],'pending_attempt')),or(not(equals(outputs('Operation'),'create')),empty(outputs('Previous')?['ProviderID']))),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                },
+                "Apply_change": {
+                  "actions": {
+                    "Current_preferences": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "HttpRequest"
+                        },
+                        "parameters": {
+                          "dataset": "{{private.binding003}}",
+                          "parameters/method": "GET",
+                          "parameters/uri": "_api/web/lists(guid'{{private.binding010}}')/items?$select=Id,AuthorId,PreferenceKey,UserKey,Scope,TargetKey,Active,SubscriptionState,Channel&$top=5000&$orderby=Id",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata"
+                          }
+                        },
+                        "retryPolicy": {
+                          "type": "none"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Preferences_unchanged": {
+                      "runAfter": {
+                        "Current_preferences": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(and(empty(body('Current_preferences')?['odata.nextLink']),empty(body('Current_preferences')?['@odata.nextLink']),equals(body('Current_preferences')?['value'],body('Preferences')?['value'])),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                    },
+                    "Current_day": {
+                      "runAfter": {
+                        "Preferences_unchanged": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "HttpRequest"
+                        },
+                        "parameters": {
+                          "dataset": "{{private.binding003}}",
+                          "parameters/method": "GET",
+                          "parameters/uri": "@concat('_api/web/lists(guid''{{private.binding005}}'')/items(',string(items('Each_deadline')?['Id']),')?$select=Id,Title,Calendar_x0020_day,RevisionApplied,DeadlineKey,OpportunityKey,Revision,SourceURL,Cancelled,ReviewStatus,DeadlinePrecision')",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata"
+                          }
+                        },
+                        "retryPolicy": {
+                          "type": "none"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Day_unchanged": {
+                      "runAfter": {
+                        "Current_day": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(and(equals(body('Current_day')?['odata.etag'],items('Each_deadline')?['odata.etag']),equals(body('Current_day')?['Revision'],items('Each_deadline')?['Revision'])),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                    },
+                    "Source_still_present": {
+                      "actions": {
+                        "Current_source": {
+                          "runAfter": {},
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                              "connectionName": "shared_sharepointonline",
+                              "operationId": "HttpRequest"
+                            },
+                            "parameters": {
+                              "dataset": "{{private.binding003}}",
+                              "parameters/method": "GET",
+                              "parameters/uri": "@concat('_api/web/lists(guid''{{private.binding006}}'')/items(',string(outputs('Source')?['Id']),')?$select=Id,OpportunityKey,URL,Source,EvidenceHash,ReviewStatus,FunderKey,CategoryKeysJSON,ClassificationEvidenceJSON')",
+                              "parameters/headers": {
+                                "Accept": "application/json;odata=minimalmetadata"
+                              }
+                            },
+                            "retryPolicy": {
+                              "type": "none"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "Source_unchanged": {
+                          "runAfter": {
+                            "Current_source": [
+                              "Succeeded"
+                            ]
+                          },
+                          "type": "Compose",
+                          "inputs": "@if(equals(body('Current_source')?['odata.etag'],outputs('Source')?['odata.etag']),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                        }
+                      },
+                      "runAfter": {
+                        "Day_unchanged": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {}
+                      },
+                      "expression": "@not(empty(outputs('Source')))",
+                      "type": "If"
+                    },
+                    "Attempt": {
+                      "runAfter": {
+                        "Source_still_present": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@add(int(coalesce(outputs('Previous')?['Attempt'],0)),1)"
+                    },
+                    "Pending": {
+                      "runAfter": {
+                        "Attempt": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": {
+                        "Run": "@workflow()?['run']?['name']",
+                        "State": "pending",
+                        "Operation": "@outputs('Operation')",
+                        "Desired": "@outputs('Desired_value')",
+                        "At": "@utcNow()"
+                      }
+                    },
+                    "Pending_history": {
+                      "runAfter": {
+                        "Pending": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@union(outputs('History'),createArray(outputs('Pending')))"
+                    },
+                    "History_capacity": {
+                      "runAfter": {
+                        "Pending_history": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(less(length(string(outputs('Pending_history'))),58000),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                    },
+                    "Claim": {
+                      "runAfter": {
+                        "History_capacity": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": {
+                        "Title": "@outputs('Key')",
+                        "UserKey": "@string(body('User')?['Id'])",
+                        "OpportunityKey": "@items('Each_deadline')?['OpportunityKey']",
+                        "EventType": "calendar_sync",
+                        "Revision": "@items('Each_deadline')?['Revision']",
+                        "Channel": "calendar",
+                        "Status": "pending_attempt",
+                        "Attempt": "@outputs('Attempt')",
+                        "EventIdentity": "@string(outputs('Identity'))",
+                        "AttemptHistory": "@string(outputs('Pending_history'))",
+                        "DryRun": false
+                      }
+                    },
+                    "Claim_existing": {
+                      "actions": {
+                        "Claim_update": {
+                          "runAfter": {},
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                              "connectionName": "shared_sharepointonline",
+                              "operationId": "HttpRequest"
+                            },
+                            "parameters": {
+                              "dataset": "{{private.binding003}}",
+                              "parameters/method": "POST",
+                              "parameters/uri": "@concat('_api/web/lists(guid''{{private.binding007}}'')/items(',string(outputs('Previous')?['Id']),')')",
+                              "parameters/headers": {
+                                "Accept": "application/json;odata=minimalmetadata",
+                                "Content-Type": "application/json;odata=nometadata",
+                                "X-HTTP-Method": "MERGE",
+                                "IF-MATCH": "@outputs('Previous')?['odata.etag']"
+                              },
+                              "parameters/body": "@string(outputs('Claim'))"
+                            },
+                            "retryPolicy": {
+                              "type": "none"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Claim": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {
+                          "Claim_create": {
+                            "runAfter": {},
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                                "connectionName": "shared_sharepointonline",
+                                "operationId": "HttpRequest"
+                              },
+                              "parameters": {
+                                "dataset": "{{private.binding003}}",
+                                "parameters/method": "POST",
+                                "parameters/uri": "_api/web/lists(guid'{{private.binding007}}')/items",
+                                "parameters/headers": {
+                                  "Accept": "application/json;odata=minimalmetadata",
+                                  "Content-Type": "application/json;odata=nometadata"
+                                },
+                                "parameters/body": "@string(outputs('Claim'))"
+                              },
+                              "retryPolicy": {
+                                "type": "none"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": "@not(empty(outputs('Previous')))",
+                      "type": "If"
+                    },
+                    "Claim_id": {
+                      "runAfter": {
+                        "Claim_existing": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(empty(outputs('Previous')),body('Claim_create')?['Id'],outputs('Previous')?['Id'])"
+                    },
+                    "Claim_read": {
+                      "runAfter": {
+                        "Claim_id": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "HttpRequest"
+                        },
+                        "parameters": {
+                          "dataset": "{{private.binding003}}",
+                          "parameters/method": "GET",
+                          "parameters/uri": "@concat('_api/web/lists(guid''{{private.binding007}}'')/items(',string(outputs('Claim_id')),')')",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata"
+                          }
+                        },
+                        "retryPolicy": {
+                          "type": "none"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Claim_owned": {
+                      "runAfter": {
+                        "Claim_read": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(and(equals(body('Claim_read')?['Title'],outputs('Key')),equals(body('Claim_read')?['AttemptHistory'],string(outputs('Pending_history'))),equals(body('Claim_read')?['Status'],'pending_attempt')),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                    },
+                    "Create_or_change": {
+                      "actions": {
+                        "Create_event": {
+                          "runAfter": {},
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                              "connectionName": "shared_office365",
+                              "operationId": "HttpRequest"
+                            },
+                            "parameters": {
+                              "Uri": "https://graph.microsoft.com/v1.{{private.binding001}}%3D/events",
+                              "Method": "POST",
+                              "ContentType": "application/json",
+                              "CustomHeader1": "Prefer: outlook.timezone=\"E. Australia Standard Time\", outlook.body-content-type=\"text\"",
+                              "Body": "@string(setProperty(setProperty(outputs('Desired_value'),'transactionId',concat(outputs('Key'),':',string(outputs('Attempt')))),'singleValueExtendedProperties',createArray(setProperty(setProperty(json('{}'),'id','String {{{private.binding008}}} Name RIMSCalendarKey'),'value',outputs('Key')))))"
+                            },
+                            "retryPolicy": {
+                              "type": "none"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Claim_owned": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {
+                          "Update_or_remove": {
+                            "actions": {
+                              "Update_event": {
+                                "runAfter": {},
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                                    "connectionName": "shared_office365",
+                                    "operationId": "HttpRequest"
+                                  },
+                                  "parameters": {
+                                    "Uri": "@concat('https://graph.microsoft.com/v1.{{private.binding001}}%3D/events/',uriComponent(outputs('Live')?['id']))",
+                                    "Method": "PATCH",
+                                    "ContentType": "application/json",
+                                    "CustomHeader1": "Prefer: outlook.timezone=\"E. Australia Standard Time\", outlook.body-content-type=\"text\"",
+                                    "Body": "@string(outputs('Desired_value'))",
+                                    "CustomHeader2": "@concat('If-Match: ',outputs('Live')?['@odata.etag'])"
+                                  },
+                                  "retryPolicy": {
+                                    "type": "none"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {},
+                            "else": {
+                              "actions": {
+                                "Remove_event": {
+                                  "runAfter": {},
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                                      "connectionName": "shared_office365",
+                                      "operationId": "HttpRequest"
+                                    },
+                                    "parameters": {
+                                      "Uri": "@concat('https://graph.microsoft.com/v1.{{private.binding001}}%3D/events/',uriComponent(outputs('Live')?['id']))",
+                                      "Method": "DELETE",
+                                      "ContentType": "application/json",
+                                      "CustomHeader1": "Prefer: outlook.timezone=\"E. Australia Standard Time\", outlook.body-content-type=\"text\"",
+                                      "CustomHeader2": "@concat('If-Match: ',outputs('Live')?['@odata.etag'])"
+                                    },
+                                    "retryPolicy": {
+                                      "type": "none"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                }
+                              }
+                            },
+                            "expression": "@equals(outputs('Operation'),'update')",
+                            "type": "If"
+                          }
+                        }
+                      },
+                      "expression": "@equals(outputs('Operation'),'create')",
+                      "type": "If"
+                    },
+                    "Read_result": {
+                      "runAfter": {
+                        "Create_or_change": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                          "connectionName": "shared_office365",
+                          "operationId": "HttpRequest"
+                        },
+                        "parameters": {
+                          "Uri": "@concat('https://graph.microsoft.com/v1.{{private.binding001}}%253D/events?$filter=singleValueExtendedProperties/Any(p:p/id%20eq%20''String%20%7B{{private.binding008}}%7D%20Name%20RIMSCalendarKey''%20and%20p/value%20eq%20''',uriComponent(outputs('Key')),''')&$expand=singleValueExtendedProperties($filter=id%20eq%20''String%20%7B{{private.binding008}}%7D%20Name%20RIMSCalendarKey'')&$top=2')",
+                          "Method": "GET",
+                          "ContentType": "application/json",
+                          "CustomHeader1": "Prefer: outlook.timezone=\"E. Australia Standard Time\", outlook.body-content-type=\"text\""
+                        },
+                        "retryPolicy": {
+                          "type": "none"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Result_complete": {
+                      "runAfter": {
+                        "Read_result": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(and(empty(body('Read_result')?['@odata.nextLink']),if(equals(outputs('Operation'),'delete'),empty(body('Read_result')?['value']),equals(length(body('Read_result')?['value']),1))),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                    },
+                    "Result_event": {
+                      "runAfter": {
+                        "Result_complete": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(empty(body('Read_result')?['value']),json('{}'),first(body('Read_result')?['value']))"
+                    },
+                    "Provider_result_matches": {
+                      "runAfter": {
+                        "Result_event": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(if(equals(outputs('Operation'),'delete'),true,and(empty(outputs('Result_event')?['attendees']),equals(outputs('Result_event')?['subject'],outputs('Desired_value')?['subject']),equals(outputs('Result_event')?['body']?['content'],outputs('Desired_value')?['body']?['content']),equals(formatDateTime(outputs('Result_event')?['start']?['dateTime'],'yyyy-MM-dd'),items('Each_deadline')?['Calendar_x0020_day']),equals(outputs('Result_event')?['isAllDay'],true),equals(outputs('Result_event')?['sensitivity'],'private'),equals(outputs('Result_event')?['showAs'],'free'),equals(outputs('Result_event')?['isReminderOn'],false),not(empty(outputs('Result_event')?['changeKey'])),or(equals(outputs('Operation'),'create'),equals(outputs('Result_event')?['id'],outputs('Live')?['id'])))),true,json('RIMS_CALENDAR_GUARD_FAILED'))"
+                    },
+                    "Outcome": {
+                      "runAfter": {
+                        "Provider_result_matches": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": {
+                        "Run": "@workflow()?['run']?['name']",
+                        "State": "succeeded",
+                        "Desired": "@outputs('Desired_value')",
+                        "Operation": "@outputs('Operation')",
+                        "ChangeKey": "@outputs('Result_event')?['changeKey']",
+                        "At": "@utcNow()"
+                      }
+                    },
+                    "Save_outcome": {
+                      "runAfter": {
+                        "Outcome": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "HttpRequest"
+                        },
+                        "parameters": {
+                          "dataset": "{{private.binding003}}",
+                          "parameters/method": "POST",
+                          "parameters/uri": "@concat('_api/web/lists(guid''{{private.binding007}}'')/items(',string(outputs('Claim_id')),')')",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata",
+                            "Content-Type": "application/json;odata=nometadata",
+                            "X-HTTP-Method": "MERGE",
+                            "IF-MATCH": "@body('Claim_read')?['odata.etag']"
+                          },
+                          "parameters/body": "@string(setProperty(setProperty(setProperty(json('{}'),'Status','succeeded'),'ProviderID',coalesce(outputs('Result_event')?['id'],'')),'AttemptHistory',string(union(outputs('Pending_history'),createArray(outputs('Outcome'))))))"
+                        },
+                        "retryPolicy": {
+                          "type": "none"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "No_ambiguous_retry": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "expression": "@not(equals(outputs('Operation'),'none'))",
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Decision": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {}
+              },
+              "expression": "@and(not(equals(outputs('Decision'),'hold')),or(equals(outputs('Decision'),'upsert'),not(empty(outputs('Previous')))))",
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Confirmed_rows": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach",
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 1
+            }
+          }
+        }
+      }
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "connectionName": "{{private.binding013}}",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "displayName": "SharePoint",
+        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+        "brandColor": "",
+        "tier": "Standard",
+        "apiName": "sharepointonline",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      },
+      "shared_office365": {
+        "connectionName": "{{private.binding011}}",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+        "displayName": "Office 365 Outlook",
+        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+        "brandColor": "#0078D4",
+        "tier": "Standard",
+        "apiName": "office365",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      }
+    },
+    "state": "Stopped"
+  },
+  "bindings": [
+    {
+      "key": "binding001",
+      "occurrences": 6
+    },
+    {
+      "key": "binding002",
+      "occurrences": 1
+    },
+    {
+      "key": "binding003",
+      "occurrences": 15
+    },
+    {
+      "key": "binding005",
+      "occurrences": 2
+    },
+    {
+      "key": "binding006",
+      "occurrences": 2
+    },
+    {
+      "key": "binding007",
+      "occurrences": 6
+    },
+    {
+      "key": "binding008",
+      "occurrences": 6
+    },
+    {
+      "key": "binding009",
+      "occurrences": 1
+    },
+    {
+      "key": "binding010",
+      "occurrences": 3
+    },
+    {
+      "key": "binding011",
+      "occurrences": 1
+    },
+    {
+      "key": "binding012",
+      "occurrences": 2
+    },
+    {
+      "key": "binding013",
+      "occurrences": 1
+    }
+  ]
+}

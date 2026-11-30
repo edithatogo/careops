@@ -1,0 +1,2350 @@
+{
+  "schema": "careops-rims.private-binding-source/1",
+  "sourceOnly": true,
+  "deployable": false,
+  "emailDelivery": "Off",
+  "properties": {
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "{{private.value-0012}}"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "ActivityRowsJson": {
+                  "type": "string",
+                  "description": "JSON array emitted by the source-preserving DoRA activity exporter."
+                },
+                "ExpectedResourceID": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ExpectedRowCount": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "ActivityRowsJson",
+                "{{private.value-0140}}",
+                "{{private.value-0141}}"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Parse_Activity_Rows": {
+          "runAfter": {
+            "Initialise_Duplicate_Target_Found": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "{{private.value-0175}}"
+          },
+          "type": "Compose",
+          "inputs": "@json(triggerBody()?['ActivityRowsJson'])",
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "{{private.value-0180}}"
+              ]
+            }
+          }
+        },
+        "Validate_Activity_Rows": {
+          "runAfter": {
+            "Parse_Activity_Rows": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "{{private.value-0013}}"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "{{private.value-0037}}",
+            "schema": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "{{private.value-0128}}",
+                  "{{private.value-0130}}",
+                  "{{private.value-0131}}",
+                  "{{private.value-0133}}",
+                  "{{private.value-0132}}",
+                  "{{private.value-0129}}",
+                  "{{private.value-0134}}",
+                  "{{private.value-0153}}",
+                  "{{private.value-0154}}",
+                  "{{private.value-0145}}",
+                  "{{private.value-0143}}",
+                  "{{private.value-0160}}",
+                  "{{private.value-0152}}",
+                  "{{private.value-0122}}",
+                  "{{private.value-0149}}",
+                  "{{private.value-0148}}",
+                  "{{private.value-0124}}",
+                  "{{private.value-0123}}",
+                  "{{private.value-0161}}",
+                  "{{private.value-0163}}",
+                  "{{private.value-0164}}",
+                  "{{private.value-0142}}",
+                  "{{private.value-0137}}",
+                  "{{private.value-0147}}",
+                  "{{private.value-0126}}",
+                  "{{private.value-0127}}"
+                ],
+                "properties": {
+                  "DORAActivityKey": {
+                    "type": [
+                      "string"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "DORARecordID": {
+                    "type": [
+                      "integer"
+                    ],
+                    "minimum": 1
+                  },
+                  "DORAResourceID": {
+                    "type": [
+                      "string"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "DORAResourceName": {
+                    "type": [
+                      "string"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "DORAResourceLastModified": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "DORAObservedUTC": {
+                    "type": [
+                      "string"
+                    ],
+                    "minLength": 1
+                  },
+                  "DORASourceURL": {
+                    "type": [
+                      "string"
+                    ],
+                    "minLength": 1
+                  },
+                  "Project ID": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "Review Reference": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "HREC (Ethics) Reference Number": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "Full Project Title": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ]
+                  },
+                  "Short Project Title": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ]
+                  },
+                  "Project Description": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ]
+                  },
+                  "Clinical Trial (Yes/No)": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "PI Name": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "PI Email": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "Contact Person Name": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "Contact Person Email": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "Site Name": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ]
+                  },
+                  "Sponsor Name": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ]
+                  },
+                  "Start Date": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "Finish Date": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "Disease Category": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "Multi/Single site": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "DORA Authority (Yes/No)": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  },
+                  "DORA Consent (Yes/No)": {
+                    "type": [
+                      "string",
+                      "number",
+                      "{{private.value-0182}}"
+                    ],
+                    "maxLength": 255
+                  }
+                }
+              }
+            }
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "{{private.value-0180}}"
+              ]
+            }
+          }
+        },
+        "Select_Activity_Keys": {
+          "runAfter": {
+            "Validate_Activity_Rows": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "{{private.value-0001}}"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "{{private.value-0023}}",
+            "select": {
+              "Key": "{{private.value-0031}}"
+            }
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "{{private.value-0180}}",
+                "{{private.value-0183}}"
+              ]
+            }
+          }
+        },
+        "Filter_Invalid_Resource_Or_Key": {
+          "runAfter": {
+            "Select_Activity_Keys": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "{{private.value-0003}}"
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "{{private.value-0023}}",
+            "where": "{{private.value-0036}}"
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "{{private.value-0180}}",
+                "{{private.value-0183}}"
+              ]
+            }
+          }
+        },
+        "Condition_Complete_Activity_Batch": {
+          "actions": {
+            "Apply_to_each_DORA_Activity": {
+              "foreach": "{{private.value-0023}}",
+              "actions": {
+                "SharePoint_Get_items": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "{{private.value-0177}}"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "{{private.value-0186}}",
+                      "operationId": "GetItems",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                    },
+                    "parameters": {
+                      "dataset": "{{private.value-0179}}",
+                      "table": "{{private.value-0172}}",
+                      "$filter": "DORAActivityKey eq '@{replace(string(item()?['DORAActivityKey']),'''','''''')}'",
+                      "$top": 2
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "{{private.value-0032}}"
+                    }
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "{{private.value-0180}}",
+                        "{{private.value-0183}}"
+                      ]
+                    }
+                  }
+                },
+                "Condition_Duplicate_DORAActivityKey": {
+                  "actions": {
+                    "Flag_Duplicate_Target": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "{{private.value-0168}}"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "{{private.value-0139}}",
+                        "value": true
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "SharePoint_Get_items": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": {
+                    "greater": [
+                      "@length(body('SharePoint_Get_items')?['value'])",
+                      1
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "{{private.value-0014}}"
+                  },
+                  "type": "If"
+                },
+                "Condition_Is_New_DORA_Activity": {
+                  "actions": {
+                    "SharePoint_Create_item": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "{{private.value-0005}}"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "{{private.value-0186}}",
+                          "operationId": "PostItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                        },
+                        "parameters": {
+                          "dataset": "{{private.value-0179}}",
+                          "table": "{{private.value-0172}}",
+                          "item/DORAActivityKey": "@{item()?['DORAActivityKey']}",
+                          "item/DORARecordID": "@{item()?['DORARecordID']}",
+                          "item/DORAResourceID": "@{item()?['DORAResourceID']}",
+                          "item/DORAResourceName": "@{item()?['DORAResourceName']}",
+                          "item/DORAObservedUTC": "@{item()?['DORAObservedUTC']}",
+                          "item/DORASourceURL": "@{item()?['DORASourceURL']}",
+                          "item/Title": "@{item()?['DORAActivityKey']}",
+                          "item/DORAResourceLastModified": "@{item()?['DORAResourceLastModified']}",
+                          "item/Project_x0020_ID": "@{item()?['Project ID']}",
+                          "item/Review_x0020_Reference": "@{item()?['Review Reference']}",
+                          "item/HREC_x0020__x0028_Ethics_x0029__": "@{item()?['HREC (Ethics) Reference Number']}",
+                          "item/Full_x0020_Project_x0020_Title": "@{item()?['Full Project Title']}",
+                          "item/Short_x0020_Project_x0020_Title": "@{item()?['Short Project Title']}",
+                          "item/Project_x0020_Description": "@{item()?['Project Description']}",
+                          "item/Clinical_x0020_Trial_x0020__x002": "@{item()?['Clinical Trial (Yes/No)']}",
+                          "item/PI_x0020_Name": "@{item()?['PI Name']}",
+                          "item/PI_x0020_Email": "@{item()?['PI Email']}",
+                          "item/Contact_x0020_Person_x0020_Name": "@{item()?['Contact Person Name']}",
+                          "item/Contact_x0020_Person_x0020_Email": "@{item()?['Contact Person Email']}",
+                          "item/Site_x0020_Name": "@{item()?['Site Name']}",
+                          "item/Sponsor_x0020_Name": "@{item()?['Sponsor Name']}",
+                          "item/Start_x0020_Date": "@{item()?['Start Date']}",
+                          "item/Finish_x0020_Date": "@{item()?['Finish Date']}",
+                          "item/Disease_x0020_Category": "@{item()?['Disease Category']}",
+                          "item/Multi_x002f_Single_x0020_site": "@{item()?['Multi/Single site']}",
+                          "item/DORA_x0020_Authority_x0020__x002": "@{item()?['DORA Authority (Yes/No)']}",
+                          "item/DORA_x0020_Consent_x0020__x0028_": "@{item()?['DORA Consent (Yes/No)']}"
+                        },
+                        "authentication": {
+                          "type": "Raw",
+                          "value": "{{private.value-0032}}"
+                        }
+                      },
+                      "runtimeConfiguration": {
+                        "secureData": {
+                          "properties": [
+                            "{{private.value-0180}}",
+                            "{{private.value-0183}}"
+                          ]
+                        }
+                      }
+                    },
+                    "Archive_Created_Observation": {
+                      "runAfter": {
+                        "Persist_Raw_Created_Timestamps": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "{{private.value-0002}}"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "{{private.value-0186}}",
+                          "operationId": "{{private.value-0125}}",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                        },
+                        "parameters": {
+                          "dataset": "{{private.value-0179}}",
+                          "table": "{{private.value-0172}}",
+                          "itemId": "{{private.value-0022}}",
+                          "displayName": "{{private.value-0025}}",
+                          "body": "{{private.value-0019}}"
+                        },
+                        "authentication": {
+                          "type": "Raw",
+                          "value": "{{private.value-0032}}"
+                        }
+                      },
+                      "runtimeConfiguration": {
+                        "secureData": {
+                          "properties": [
+                            "{{private.value-0180}}",
+                            "{{private.value-0183}}"
+                          ]
+                        }
+                      }
+                    },
+                    "Persist_Raw_Created_Timestamps": {
+                      "actions": {
+                        "SPN10_Created_Timestamps_Conditional": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "{{private.value-0186}}",
+                              "operationId": "HttpRequest",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                            },
+                            "parameters": {
+                              "dataset": "{{private.value-0179}}",
+                              "parameters/method": "{{private.value-0150}}",
+                              "parameters/uri": "{{private.value-0024}}",
+                              "parameters/headers": {
+                                "Accept": "{{private.value-0169}}",
+                                "Content-Type": "{{private.value-0169}}",
+                                "IF-MATCH": "{{private.value-0021}}",
+                                "X-HTTP-Method": "{{private.value-0146}}"
+                              },
+                              "parameters/body": "{{private.value-0038}}"
+                            },
+                            "authentication": {
+                              "type": "Raw",
+                              "value": "{{private.value-0032}}"
+                            },
+                            "retryPolicy": {
+                              "type": "{{private.value-0181}}"
+                            }
+                          },
+                          "runtimeConfiguration": {
+                            "secureData": {
+                              "properties": [
+                                "{{private.value-0180}}",
+                                "{{private.value-0183}}"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "SharePoint_Create_item": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {
+                          "SPN10_CREATED_VERSION_MISSING_Diagnostic": {
+                            "type": "Compose",
+                            "inputs": "{{private.value-0157}}"
+                          },
+                          "SPN10_CREATED_VERSION_MISSING_Flag": {
+                            "runAfter": {
+                              "SPN10_CREATED_VERSION_MISSING_Diagnostic": [
+                                "Succeeded"
+                              ]
+                            },
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "{{private.value-0155}}",
+                              "value": true
+                            }
+                          }
+                        }
+                      },
+                      "expression": "{{private.value-0018}}",
+                      "metadata": {
+                        "operationMetadataId": "{{private.value-0015}}"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {
+                    "Condition_Duplicate_DORAActivityKey": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "Condition_Exactly_One_DORA_Activity": {
+                        "actions": {
+                          "SharePoint_Update_item": {
+                            "actions": {
+                              "SPN10_Conditional_Merge": {
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "{{private.value-0186}}",
+                                    "operationId": "HttpRequest",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                  },
+                                  "parameters": {
+                                    "dataset": "{{private.value-0179}}",
+                                    "parameters/method": "{{private.value-0150}}",
+                                    "parameters/uri": "{{private.value-0165}}",
+                                    "parameters/headers": {
+                                      "Accept": "{{private.value-0169}}",
+                                      "Content-Type": "{{private.value-0169}}",
+                                      "IF-MATCH": "{{private.value-0020}}",
+                                      "X-HTTP-Method": "{{private.value-0146}}"
+                                    },
+                                    "parameters/body": "{{private.value-0116}}"
+                                  },
+                                  "authentication": {
+                                    "type": "Raw",
+                                    "value": "{{private.value-0032}}"
+                                  },
+                                  "retryPolicy": {
+                                    "type": "{{private.value-0181}}"
+                                  }
+                                },
+                                "runtimeConfiguration": {
+                                  "secureData": {
+                                    "properties": [
+                                      "{{private.value-0180}}",
+                                      "{{private.value-0183}}"
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            "runAfter": {
+                              "Compose_SPN10_Selected_Patch": [
+                                "Succeeded"
+                              ],
+                              "SPN10_Selection_Still_Current": [
+                                "Succeeded"
+                              ]
+                            },
+                            "else": {
+                              "actions": {}
+                            },
+                            "expression": {
+                              "and": [
+                                {
+                                  "and": [
+                                    {
+                                      "equals": [
+                                        "{{private.value-0017}}",
+                                        true
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0065}}",
+                                        "{{private.value-0039}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0066}}",
+                                        "{{private.value-0040}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0067}}",
+                                        "{{private.value-0041}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0068}}",
+                                        "{{private.value-0042}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0069}}",
+                                        "{{private.value-0043}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0028}}",
+                                        "{{private.value-0027}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0070}}",
+                                        "{{private.value-0044}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0071}}",
+                                        "{{private.value-0045}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0072}}",
+                                        "{{private.value-0046}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0073}}",
+                                        "{{private.value-0047}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0074}}",
+                                        "{{private.value-0048}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0075}}",
+                                        "{{private.value-0049}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0076}}",
+                                        "{{private.value-0050}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0077}}",
+                                        "{{private.value-0051}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0078}}",
+                                        "{{private.value-0052}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0079}}",
+                                        "{{private.value-0053}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0080}}",
+                                        "{{private.value-0054}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0081}}",
+                                        "{{private.value-0055}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0082}}",
+                                        "{{private.value-0056}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0083}}",
+                                        "{{private.value-0057}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0084}}",
+                                        "{{private.value-0058}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0085}}",
+                                        "{{private.value-0059}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0086}}",
+                                        "{{private.value-0060}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0087}}",
+                                        "{{private.value-0061}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0088}}",
+                                        "{{private.value-0062}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0089}}",
+                                        "{{private.value-0063}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0090}}",
+                                        "{{private.value-0064}}"
+                                      ]
+                                    },
+                                    {
+                                      "equals": [
+                                        "{{private.value-0031}}",
+                                        "{{private.value-0042}}"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "not": {
+                                    "and": [
+                                      {
+                                        "equals": [
+                                          "{{private.value-0027}}",
+                                          "{{private.value-0029}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0044}}",
+                                          "{{private.value-0098}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0046}}",
+                                          "{{private.value-0100}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0043}}",
+                                          "{{private.value-0097}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0047}}",
+                                          "{{private.value-0101}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0064}}",
+                                          "{{private.value-0096}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0045}}",
+                                          "{{private.value-0099}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0058}}",
+                                          "{{private.value-0110}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0059}}",
+                                          "{{private.value-0111}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0053}}",
+                                          "{{private.value-0105}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0052}}",
+                                          "{{private.value-0104}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0060}}",
+                                          "{{private.value-0112}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0057}}",
+                                          "{{private.value-0109}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0039}}",
+                                          "{{private.value-0091}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0056}}",
+                                          "{{private.value-0108}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0055}}",
+                                          "{{private.value-0107}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0041}}",
+                                          "{{private.value-0093}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0040}}",
+                                          "{{private.value-0092}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0061}}",
+                                          "{{private.value-0113}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0062}}",
+                                          "{{private.value-0114}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0063}}",
+                                          "{{private.value-0115}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0051}}",
+                                          "{{private.value-0103}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0050}}",
+                                          "{{private.value-0102}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0054}}",
+                                          "{{private.value-0106}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0048}}",
+                                          "{{private.value-0094}}"
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "{{private.value-0049}}",
+                                          "{{private.value-0095}}"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "{{private.value-0173}}"
+                            },
+                            "type": "If"
+                          },
+                          "Archive_Incoming_Observation": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "{{private.value-0171}}"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "{{private.value-0186}}",
+                                "operationId": "{{private.value-0125}}",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                              },
+                              "parameters": {
+                                "dataset": "{{private.value-0179}}",
+                                "table": "{{private.value-0172}}",
+                                "itemId": "{{private.value-0026}}",
+                                "displayName": "{{private.value-0025}}",
+                                "body": "{{private.value-0019}}"
+                              },
+                              "authentication": {
+                                "type": "Raw",
+                                "value": "{{private.value-0032}}"
+                              }
+                            },
+                            "runtimeConfiguration": {
+                              "secureData": {
+                                "properties": [
+                                  "{{private.value-0180}}",
+                                  "{{private.value-0183}}"
+                                ]
+                              }
+                            }
+                          },
+                          "Persist_Raw_Updated_Timestamps": {
+                            "runAfter": {
+                              "SharePoint_Update_item": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "{{private.value-0010}}"
+                            },
+                            "type": "Compose",
+                            "inputs": "{{private.value-0158}}"
+                          },
+                          "Read_SPN10_Current_Row": {
+                            "runAfter": {
+                              "Archive_Incoming_Observation": [
+                                "Succeeded"
+                              ]
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "{{private.value-0186}}",
+                                "operationId": "HttpRequest",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                              },
+                              "parameters": {
+                                "dataset": "{{private.value-0179}}",
+                                "parameters/method": "{{private.value-0144}}",
+                                "parameters/uri": "{{private.value-0166}}",
+                                "parameters/headers": {
+                                  "Accept": "{{private.value-0170}}"
+                                }
+                              },
+                              "authentication": {
+                                "type": "Raw",
+                                "value": "{{private.value-0032}}"
+                              },
+                              "retryPolicy": {
+                                "type": "{{private.value-0181}}"
+                              }
+                            },
+                            "runtimeConfiguration": {
+                              "secureData": {
+                                "properties": [
+                                  "{{private.value-0180}}",
+                                  "{{private.value-0183}}"
+                                ]
+                              }
+                            }
+                          },
+                          "Compose_SPN10_Selected_Patch": {
+                            "runAfter": {
+                              "Read_SPN10_Current_Row": [
+                                "Succeeded"
+                              ]
+                            },
+                            "type": "Compose",
+                            "inputs": {
+                              "DORARecordID": "{{private.value-0029}}",
+                              "DORAResourceID": "{{private.value-0098}}",
+                              "DORAResourceName": "{{private.value-0100}}",
+                              "DORAObservedUTC": "{{private.value-0097}}",
+                              "DORASourceURL": "{{private.value-0030}}",
+                              "Title": "{{private.value-0096}}",
+                              "DORAResourceLastModified": "{{private.value-0099}}",
+                              "Project_x0020_ID": "{{private.value-0110}}",
+                              "Review_x0020_Reference": "{{private.value-0111}}",
+                              "HREC_x0020__x0028_Ethics_x0029__": "{{private.value-0105}}",
+                              "Full_x0020_Project_x0020_Title": "{{private.value-0104}}",
+                              "Short_x0020_Project_x0020_Title": "{{private.value-0112}}",
+                              "Project_x0020_Description": "{{private.value-0109}}",
+                              "Clinical_x0020_Trial_x0020__x002": "{{private.value-0091}}",
+                              "PI_x0020_Name": "{{private.value-0108}}",
+                              "PI_x0020_Email": "{{private.value-0107}}",
+                              "Contact_x0020_Person_x0020_Name": "{{private.value-0093}}",
+                              "Contact_x0020_Person_x0020_Email": "{{private.value-0092}}",
+                              "Site_x0020_Name": "{{private.value-0113}}",
+                              "Sponsor_x0020_Name": "{{private.value-0114}}",
+                              "Start_x0020_Date": "{{private.value-0115}}",
+                              "Finish_x0020_Date": "{{private.value-0103}}",
+                              "Disease_x0020_Category": "{{private.value-0102}}",
+                              "Multi_x002f_Single_x0020_site": "{{private.value-0106}}",
+                              "DORA_x0020_Authority_x0020__x002": "{{private.value-0094}}",
+                              "DORA_x0020_Consent_x0020__x0028_": "{{private.value-0095}}"
+                            }
+                          },
+                          "SPN10_Selection_Still_Current": {
+                            "actions": {},
+                            "runAfter": {
+                              "Read_SPN10_Current_Row": [
+                                "Succeeded"
+                              ]
+                            },
+                            "else": {
+                              "actions": {
+                                "SPN10_SOURCE_OR_VERSION_CONFLICT_Diagnostic": {
+                                  "type": "Compose",
+                                  "inputs": "{{private.value-0159}}"
+                                },
+                                "SPN10_SOURCE_OR_VERSION_CONFLICT_Flag": {
+                                  "runAfter": {
+                                    "SPN10_SOURCE_OR_VERSION_CONFLICT_Diagnostic": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "{{private.value-0155}}",
+                                    "value": true
+                                  }
+                                }
+                              }
+                            },
+                            "expression": {
+                              "and": [
+                                {
+                                  "equals": [
+                                    "{{private.value-0017}}",
+                                    true
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0065}}",
+                                    "{{private.value-0039}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0066}}",
+                                    "{{private.value-0040}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0067}}",
+                                    "{{private.value-0041}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0068}}",
+                                    "{{private.value-0042}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0069}}",
+                                    "{{private.value-0043}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0028}}",
+                                    "{{private.value-0027}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0070}}",
+                                    "{{private.value-0044}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0071}}",
+                                    "{{private.value-0045}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0072}}",
+                                    "{{private.value-0046}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0073}}",
+                                    "{{private.value-0047}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0074}}",
+                                    "{{private.value-0048}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0075}}",
+                                    "{{private.value-0049}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0076}}",
+                                    "{{private.value-0050}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0077}}",
+                                    "{{private.value-0051}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0078}}",
+                                    "{{private.value-0052}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0079}}",
+                                    "{{private.value-0053}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0080}}",
+                                    "{{private.value-0054}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0081}}",
+                                    "{{private.value-0055}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0082}}",
+                                    "{{private.value-0056}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0083}}",
+                                    "{{private.value-0057}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0084}}",
+                                    "{{private.value-0058}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0085}}",
+                                    "{{private.value-0059}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0086}}",
+                                    "{{private.value-0060}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0087}}",
+                                    "{{private.value-0061}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0088}}",
+                                    "{{private.value-0062}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0089}}",
+                                    "{{private.value-0063}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0090}}",
+                                    "{{private.value-0064}}"
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "{{private.value-0031}}",
+                                    "{{private.value-0042}}"
+                                  ]
+                                }
+                              ]
+                            },
+                            "type": "If"
+                          }
+                        },
+                        "runAfter": {},
+                        "expression": {
+                          "equals": [
+                            "@length(body('SharePoint_Get_items')?['value'])",
+                            1
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "{{private.value-0009}}"
+                        },
+                        "type": "If"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@length(body('SharePoint_Get_items')?['value'])",
+                      0
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "{{private.value-0178}}"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "{{private.value-0008}}"
+              },
+              "type": "Foreach",
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 2
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Filter_Invalid_Resource_Or_Key": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Reject_Activity_Batch": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "{{private.value-0006}}"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "code": "{{private.value-0135}}",
+                    "message": "{{private.value-0120}}"
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "{{private.value-0034}}",
+                  "{{private.value-0117}}"
+                ]
+              },
+              {
+                "equals": [
+                  "{{private.value-0033}}",
+                  0
+                ]
+              },
+              {
+                "equals": [
+                  "{{private.value-0035}}",
+                  "{{private.value-0034}}"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "{{private.value-0167}}"
+          },
+          "type": "If"
+        },
+        "Initialise_Duplicate_Target_Found": {
+          "runAfter": {
+            "Initialize_SPN10_Conflict_Found": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "{{private.value-0007}}"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "{{private.value-0139}}",
+                "type": "boolean",
+                "value": false
+              }
+            ]
+          }
+        },
+        "Condition_No_Duplicate_Targets": {
+          "actions": {
+            "Activity_Batch_Writes_Completed": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "{{private.value-0016}}"
+              },
+              "type": "Compose",
+              "inputs": "{{private.value-0121}}",
+              "runtimeConfiguration": {
+                "secureData": {
+                  "properties": [
+                    "{{private.value-0180}}"
+                  ]
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Condition_Complete_Activity_Batch": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Reject_Duplicate_Targets": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "{{private.value-0004}}"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "code": "{{private.value-0136}}",
+                    "message": "{{private.value-0138}}"
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "{{private.value-0118}}",
+              false
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "{{private.value-0174}}"
+          },
+          "type": "If"
+        },
+        "Respond_Intake_Completion": {
+          "runAfter": {
+            "Check_SPN10_Conflicts": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "{{private.value-0011}}"
+          },
+          "type": "Response",
+          "kind": "{{private.value-0151}}",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "status": "{{private.value-0188}}",
+              "processed_rows": "{{private.value-0117}}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "title": "{{private.value-0187}}",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "processed_rows": {
+                  "title": "{{private.value-0184}}",
+                  "x-ms-dynamically-added": true,
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "Initialize_SPN10_Conflict_Found": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "{{private.value-0155}}",
+                "type": "boolean",
+                "value": false
+              }
+            ]
+          }
+        },
+        "Check_SPN10_Conflicts": {
+          "actions": {},
+          "runAfter": {
+            "Condition_No_Duplicate_Targets": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Reject_SPN10_Conflict": {
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "code": "{{private.value-0156}}",
+                    "message": "{{private.value-0162}}"
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "{{private.value-0119}}",
+              false
+            ]
+          },
+          "type": "If"
+        }
+      }
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "{{private.value-0176}}",
+        "connection": {
+          "connectionReferenceLogicalName": "{{private.value-0185}}"
+        },
+        "api": {
+          "name": "{{private.value-0186}}"
+        }
+      }
+    },
+    "state": "Stopped"
+  },
+  "bindings": [
+    {
+      "key": "value-0001",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0002",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0003",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0004",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0005",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0006",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0007",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0008",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0009",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0010",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0011",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0012",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0013",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0014",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0015",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0016",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0017",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0018",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0019",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0020",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0021",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0022",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0023",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0024",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0025",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0026",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0027",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0028",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0029",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0030",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0031",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0032",
+      "occurrences": 7
+    },
+    {
+      "key": "value-0033",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0034",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0035",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0036",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0037",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0038",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0039",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0040",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0041",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0042",
+      "occurrences": 4
+    },
+    {
+      "key": "value-0043",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0044",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0045",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0046",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0047",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0048",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0049",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0050",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0051",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0052",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0053",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0054",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0055",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0056",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0057",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0058",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0059",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0060",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0061",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0062",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0063",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0064",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0065",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0066",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0067",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0068",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0069",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0070",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0071",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0072",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0073",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0074",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0075",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0076",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0077",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0078",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0079",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0080",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0081",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0082",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0083",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0084",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0085",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0086",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0087",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0088",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0089",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0090",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0091",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0092",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0093",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0094",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0095",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0096",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0097",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0098",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0099",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0100",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0101",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0102",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0103",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0104",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0105",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0106",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0107",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0108",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0109",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0110",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0111",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0112",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0113",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0114",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0115",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0116",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0117",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0118",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0119",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0120",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0121",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0122",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0123",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0124",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0125",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0126",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0127",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0128",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0129",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0130",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0131",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0132",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0133",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0134",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0135",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0136",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0137",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0138",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0139",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0140",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0141",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0142",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0143",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0144",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0145",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0146",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0147",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0148",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0149",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0150",
+      "occurrences": 2
+    },
+    {
+      "key": "value-0151",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0152",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0153",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0154",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0155",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0156",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0157",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0158",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0159",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0160",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0161",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0162",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0163",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0164",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0165",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0166",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0167",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0168",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0169",
+      "occurrences": 4
+    },
+    {
+      "key": "value-0170",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0171",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0172",
+      "occurrences": 4
+    },
+    {
+      "key": "value-0173",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0174",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0175",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0176",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0177",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0178",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0179",
+      "occurrences": 7
+    },
+    {
+      "key": "value-0180",
+      "occurrences": 12
+    },
+    {
+      "key": "value-0181",
+      "occurrences": 3
+    },
+    {
+      "key": "value-0182",
+      "occurrences": 20
+    },
+    {
+      "key": "value-0183",
+      "occurrences": 9
+    },
+    {
+      "key": "value-0184",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0185",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0186",
+      "occurrences": 8
+    },
+    {
+      "key": "value-0187",
+      "occurrences": 1
+    },
+    {
+      "key": "value-0188",
+      "occurrences": 1
+    }
+  ]
+}

@@ -51,3 +51,7 @@ references and supplied provenance separately from writable destination fields.
 Source version provenance is not a claim that native version history was restored.
 Actual destination authentication, copy execution and readback are still required;
 no destination has been selected merely by identifying another available account.
+
+Historical decision: on 30 October 2026 the destination selection was deferred.
+The subsequent request permits simple portable improvements; no destination has
+been designated. Same-tenant recovery remains separate and delivered.

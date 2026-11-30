@@ -1,5 +1,3 @@
-# Copyright 2026 PPG Workbench contributors
-# SPDX-License-Identifier: Apache-2.0
 """Reconcile all declared workflow fields, references and file versions without writes."""
 import json
 import re

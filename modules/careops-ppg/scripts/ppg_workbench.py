@@ -14,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 # Fixed allowlist: plans cannot provide executables, shell fragments or new tools.
 STEPS = {
-    'draft-package': ('python', 'scripts/generate_review_package.py', [], 'Edit the separate DRAFT candidate; source and business decisions remain unchanged'),
+    'draft-package': ('python', 'conductor/archive/qw2_checked_review_20261013/generate_package.py', [], 'Edit the separate DRAFT candidate; source and business decisions remain unchanged'),
     'prepare-sources': ('python', 'scripts/ppg_source_preparation.py', ['prepare'], 'publish-sources'),
     'publish-sources': ('node', 'tools/cited-evidence/publish-sources.mjs', [], 'lookup'),
     'lookup': ('python', 'scripts/ppg_evidence_cli.py', ['lookup'], 'excerpt or evaluate-sources'),
@@ -93,7 +93,7 @@ def _open_state(path, plan, plan_hash, resume):
     if not resume:
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, 'wb') as receipt:
-            receipt.write(_json_line({'schemaVersion': 1, 'planSHA256': plan_hash, 'totalSteps': len(plan['steps']), 'cwd': str(Path.cwd()), 'event': 'created', 'utc': datetime.now(timezone.utc).isoformat()}))
+            receipt.write(_json_line({'schemaVersion': 1, 'planSHA256': plan_hash, 'cwd': str(Path.cwd()), 'event': 'created', 'utc': datetime.now(timezone.utc).isoformat()}))
             receipt.flush()
             os.fsync(receipt.fileno())
         return path, 0
@@ -132,8 +132,7 @@ def run_plan(plan_path, state_path, resume=False):
     plan, plan_hash = _load_plan(plan_path)
     state_path, start = _open_state(state_path, plan, plan_hash, resume)
     total = len(plan['steps'])
-    position = f'stage {start + 1} of {total}' if start < total else f'all {total} stages already complete; outputs verified'
-    print(f'Plan: {plan_path}\nRun receipt: {state_path}\nResume point: {position}', file=sys.stderr)
+    print(f'Plan: {plan_path}\nRun receipt: {state_path}\nResume point: stage {start + 1} of {total}', file=sys.stderr)
     for index in range(start, total):
         item = plan['steps'][index]
         outputs = [Path(p) for p in item['outputs']]

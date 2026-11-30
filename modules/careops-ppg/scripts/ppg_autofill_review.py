@@ -48,6 +48,9 @@ def plan(snapshot, current, values, actor, operation_id, config):
     item = current['item']
     if current['target'] != snapshot['target']:
         raise ValueError('target_changed')
+    for key in ('source', 'rawSuggestions', 'processing'):
+        if current[key] != snapshot[key]:
+            raise ValueError('stale_' + key)
     if item.get('ReviewOperationId') == operation_id:
         try:
             prior = json.loads(item.get('ReviewProvenance') or '{}')
@@ -59,9 +62,6 @@ def plan(snapshot, current, values, actor, operation_id, config):
         return None
     if current['itemETag'] != snapshot['itemETag']:
         raise ValueError('stale_item')
-    for key in ('source', 'rawSuggestions', 'processing'):
-        if current[key] != snapshot[key]:
-            raise ValueError('stale_' + key)
     if current['processing']['status'] != 'Finished':
         raise ValueError('processing_not_finished')
     provenance = {'contractVersion': config['reviewContractVersion'], **request,
@@ -87,20 +87,9 @@ class Pilot:
             raise ValueError('exact_versioned_fictional_pilot_required')
 
     def request(self, url, *, payload=None, etag=None, download=None):
-        args = ['m365', 'request', '--url', url, '--method', 'get' if payload is None else 'post']
-        if payload is not None:
-            if not etag or etag == '*':
-                raise ValueError('exact_etag_required')
-            args += ['--content-type', 'application/json;odata=nometadata',
-                     '--x-http-method', 'MERGE', '--if-match', etag, '--body', canonical(payload)]
-        if download:
-            args += ['--filePath', str(download)]
-        else:
-            args += ['--output', 'json']
-        r = subprocess.run(args, capture_output=True, text=True)
-        if r.returncode:
-            raise RuntimeError('native_request_failed:' + r.stderr.strip())
-        return json.loads(r.stdout) if r.stdout.strip() else None
+        if payload is not None and (not etag or etag == '*'):
+            raise ValueError('exact_etag_required')
+        raise RuntimeError('qualified_workload_required; use local review plans until the pilot binding is qualified')
 
     def ownership(self, config):
         fields = self.request(self.base + '/fields?$select=InternalName,TypeAsString,AutofillInfo')['value']

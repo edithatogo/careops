@@ -1,0 +1,17 @@
+{
+  "dataset_id": "jsa_ivi_anzsco4_state",
+  "flow_name": "bronze_jsa_ivi_anzsco4_state_intake",
+  "landing_url": "https://www.jobsandskills.gov.au/data/internet-vacancy-index",
+  "download_host": "www.jobsandskills.gov.au",
+  "filename_prefix": "internet_vacancies_anzsco4_occupations_states_and_territories_-_",
+  "data_sheet": "4 digit 3 month average",
+  "context_sheet": "Notes",
+  "dimension_headers": ["ANZSCO_CODE", "ANZSCO_TITLE", "state"],
+  "states": ["ACT", "AUST", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"],
+  "selection": "All published occupation records, states/territories and monthly columns, including publisher totals/placeholders; retain all notes and workbook context",
+  "schema_version": 1,
+  "acquisition_max_bytes": 30000000,
+  "licence_reference": "https://www.jobsandskills.gov.au/copyright-and-disclaimer",
+  "licence_statement": "CC BY 4.0 general JSA terms, subject to stated exclusions and attribution",
+  "attribution": "Jobs and Skills Australia, Internet Vacancy Index, ANZSCO four-digit state/territory workbook"
+}

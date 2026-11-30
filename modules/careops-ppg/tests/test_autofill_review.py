@@ -22,7 +22,7 @@ class ReviewTest(unittest.TestCase):
             processing={'status':'Finished','classifiedAt':'2026-10-17T00:00:00Z'},
             item={k:None for k in (*m.REVIEWED,'ReviewOperationId','ReviewProvenance')})
         self.values=dict(zip(m.REVIEWED,['Human correction','Corrected fictional purpose','Procedure']))
-        self.operation='00000000-0000-4000-8000-000000000101'
+        self.operation='25e0513c-7819-4d60-bdc5-53f6ebf48e60'
 
     def plan(self, current=None, values=None):
         return m.plan(self.snapshot, current or self.snapshot, values or self.values,
@@ -60,6 +60,16 @@ class ReviewTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'operation_conflict'):
             self.plan(current,dict(self.values,ReviewedTopic='different'))
 
+    def test_committed_replay_refuses_changed_source_or_processing_context(self):
+        written=self.plan()
+        for key,value in [('source',{'sha256':'b'*64}),('rawSuggestions',{}),('processing',{'status':'Running'})]:
+            current=copy.deepcopy(self.snapshot)
+            current['item'].update(written)
+            current['itemETag']='"6"'
+            current[key]=value
+            with self.subTest(key=key),self.assertRaisesRegex(ValueError,'stale_'):
+                self.plan(current)
+
     def test_racing_change_reaches_native_exact_if_match_and_does_not_retry(self):
         client=object.__new__(m.Pilot);client.base='https://example.invalid/items'
         calls=[]
@@ -95,14 +105,12 @@ class ReviewTest(unittest.TestCase):
         fields[-1]['AutofillInfo']=None;fields[0]['AutofillInfo']='{"LLM":{"Prompt":"drift"}}'
         with self.assertRaisesRegex(ValueError,'raw_prompt_contract_changed'):client.ownership(self.config)
 
-    def test_native_request_transmits_if_match_and_merge(self):
+    def test_native_request_refuses_unqualified_workload_before_any_cli_call(self):
         client=object.__new__(m.Pilot)
-        with patch.object(m.subprocess,'run') as run:
-            run.return_value.returncode=0;run.return_value.stdout='';run.return_value.stderr=''
-            client.request('https://example.invalid',payload={'ReviewedTopic':'x'},etag='"5"')
-            args=run.call_args.args[0]
-            self.assertEqual(args[args.index('--if-match')+1],'"5"')
-            self.assertEqual(args[args.index('--x-http-method')+1],'MERGE')
+        with patch.object(m.subprocess,'run', side_effect=AssertionError('No native call allowed')):
+            for payload, etag in [(None, None), ({'ReviewedTopic':'x'}, '"5"')]:
+                with self.subTest(payload=payload), self.assertRaisesRegex(RuntimeError, 'qualified_workload_required'):
+                    client.request('https://example.invalid', payload=payload, etag=etag)
 
 
 if __name__ == '__main__': unittest.main()

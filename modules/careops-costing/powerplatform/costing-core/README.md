@@ -19,7 +19,7 @@ the sensitivity-adjusted activity total. The output is deterministic and has
 no clock, network, storage, ledger or native-system side effects.
 
 Run its checks with `npm test` from this directory. CI uses the repository's
-existing exact Node 26.12.0 setup. The project-owned code is covered by the
+existing exact Node 26.13.0 setup. The project-owned code is covered by the
 repository's Apache-2.0 licence. This package contains no Figma UI components,
 images, private workbook formulas, operational records or copied third-party
 source. Its fixture is synthetic and proves no business parity, finance-ledger

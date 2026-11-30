@@ -1,0 +1,46 @@
+{
+  "id": "cli_roadmap_delivery_20261031",
+  "type": "feature",
+  "status": "in_progress",
+  "created_on": "2026-10-31",
+  "updated_on": "2026-10-31",
+  "planning_status": "integrated_PR96",
+  "execution_authorized": true,
+  "depends_on": [],
+  "scope": "Execute isolated retained-archive consumer adoption, then identifier-backed relationship evidence; remaining slices deferred",
+  "authorized_slices": [
+    1,
+    2
+  ],
+  "deferred_slices": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "promotion_depends_on": [],
+  "selected_isolated_outputs": {
+    "slice_1": "accepted_cli_consumer_and_cloud_output",
+    "slice_2": "accepted_identifier_reference_and_cloud_output"
+  },
+  "native_powerbi_reader_adoption": false,
+  "native_typed_relationship_model_adoption": false,
+  "grant_reference_connection_preparation": "prepared_not_deployable",
+  "retained_reader_code_wiring": "implemented",
+  "selected_operation": "execute_existing_169_edge_grant_reference_model_report_integration",
+  "working_path_promotion_before_november_observation": false,
+  "shared_integrator_native_scope": false,
+  "grant_reference_report_source": "offline_additive_bundle_prepared",
+  "grant_reference_native_feature_complete": false,
+  "current_native_status": "authentication_resolved_current_preimages_captured_no_native_write",
+  "grants_intake_priority": "GrantConnect",
+  "grantconnect_route_qualification": "required_not_established_by_plan",
+  "nih_grants_priority": "long_term_only_no_near_term_expansion_admission_or_chain_work",
+  "current_native_parts": {
+    "model": 70,
+    "report": 90,
+    "rebased_model_candidate": 71,
+    "rebased_report_candidate": 95
+  },
+  "dependency_note": "Scheduled verification moved to final track; no calendar wait gates preceding implementation."
+}

@@ -1,0 +1,996 @@
+{
+  "schemaVersion": 1,
+  "scope": "Selected case/history contracts; original source configs plus preserved qualified schema. No native IDs or record data.",
+  "contracts": {
+    "readiness": {
+      "fields": {
+        "EventUID": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": true,
+          "EnforceUniqueValues": true,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "CaseUID": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": true,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "DocumentReference": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ReviewedVersionRef": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "DocumentSHA256": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "=LEN([DocumentSHA256])=64",
+          "ValidationMessage": "Paste the exact 64-character SHA-256 of the reviewed document."
+        },
+        "Finding": {
+          "TypeAsString": "Choice",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [
+            "Not assessed",
+            "Needs changes",
+            "Ready for decision",
+            "Not applicable"
+          ],
+          "DefaultValue": "Not assessed",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "AssessorName": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "AssessedOn": {
+          "TypeAsString": "DateTime",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "FindingSummary": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "EvidenceReference": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ConditionsState": {
+          "TypeAsString": "Choice",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [
+            "Unknown",
+            "None recorded",
+            "Open",
+            "Resolved"
+          ],
+          "DefaultValue": "Unknown",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ConditionsNotes": {
+          "TypeAsString": "Note",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "NextAction": {
+          "TypeAsString": "Note",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "SupersedesEventUID": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "FictionalTest": {
+          "TypeAsString": "Boolean",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        }
+      },
+      "list": {
+        "Title": "PPG Readiness Events",
+        "EnableVersioning": true,
+        "ValidationFormula": "=OR([Finding]=\"Not assessed\",AND(NOT(ISBLANK([AssessorName])),NOT(ISBLANK([AssessedOn])),NOT(ISBLANK([FindingSummary])),NOT(ISBLANK([EvidenceReference]))))",
+        "ValidationMessage": "A human finding needs assessor, date, summary and evidence. Not assessed remains valid pending work."
+      },
+      "views": {
+        "All readiness events": {
+          "ViewQuery": "<OrderBy><FieldRef Name=\"Created\" Ascending=\"FALSE\" /></OrderBy>",
+          "RowLimit": 50,
+          "Paged": false,
+          "DefaultView": true,
+          "PersonalView": false,
+          "ViewFields": [
+            "LinkTitle",
+            "EventUID",
+            "CaseUID",
+            "DocumentReference",
+            "ReviewedVersionRef",
+            "Finding",
+            "AssessorName",
+            "AssessedOn",
+            "ConditionsState",
+            "EvidenceReference"
+          ]
+        },
+        "Connected case history": {
+          "ViewQuery": "<OrderBy><FieldRef Name=\"Created\" Ascending=\"FALSE\" /><FieldRef Name=\"ID\" Ascending=\"FALSE\" /></OrderBy>",
+          "RowLimit": 50,
+          "Paged": true,
+          "DefaultView": false,
+          "PersonalView": false,
+          "ViewFields": [
+            "ID",
+            "LinkTitle",
+            "EventUID",
+            "CaseUID",
+            "DocumentReference",
+            "ReviewedVersionRef",
+            "Finding",
+            "AssessorName",
+            "AssessedOn",
+            "ConditionsState",
+            "EvidenceReference"
+          ]
+        }
+      }
+    },
+    "assurance": {
+      "fields": {
+        "EventUID": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": true,
+          "EnforceUniqueValues": true,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "CaseUID": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": true,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "DocumentReference": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ReviewedVersionRef": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "DocumentSHA256": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "=LEN([DocumentSHA256])=64",
+          "ValidationMessage": "Record the 64-character hash of the exact document version."
+        },
+        "Stage": {
+          "TypeAsString": "Choice",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [
+            "Decision",
+            "Publication",
+            "Implementation",
+            "Verification"
+          ],
+          "DefaultValue": "Decision",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "RecordState": {
+          "TypeAsString": "Choice",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [
+            "Unknown",
+            "Pending evidence",
+            "Recorded",
+            "Not applicable"
+          ],
+          "DefaultValue": "Pending evidence",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ConditionsState": {
+          "TypeAsString": "Choice",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [
+            "Unknown",
+            "None recorded",
+            "Open",
+            "Resolved"
+          ],
+          "DefaultValue": "Unknown",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "DecisionOutcome": {
+          "TypeAsString": "Choice",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [
+            "Unknown",
+            "Approved (recorded)",
+            "Endorsed (recorded)",
+            "Rejected",
+            "Deferred",
+            "Not applicable"
+          ],
+          "DefaultValue": "Unknown",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "VerificationResult": {
+          "TypeAsString": "Choice",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [
+            "Not verified",
+            "Verified (recorded)",
+            "Failed",
+            "Inconclusive",
+            "Not applicable"
+          ],
+          "DefaultValue": "Not verified",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ActorName": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "Summary": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "EvidenceReference": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ConditionsNotes": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ParentEventUID": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ReadinessEventUID": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "DecisionReference": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "PublicationURL": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "PublishedVersionRef": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ImplementationActions": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "VerificationMethod": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "SupersedesEventUID": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "PackageEvidenceReference": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "OccurredOn": {
+          "TypeAsString": "DateTime",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "NextAction": {
+          "TypeAsString": "Note",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "FictionalTest": {
+          "TypeAsString": "Boolean",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        }
+      },
+      "list": {
+        "Title": "PPG Assurance Events",
+        "EnableVersioning": true,
+        "ValidationFormula": "=AND(AND(OR([RecordState]=\"Unknown\",[RecordState]=\"Pending evidence\",AND(AND(NOT(ISBLANK([ActorName])),NOT(ISBLANK([OccurredOn])),NOT(ISBLANK([Summary])),NOT(ISBLANK([EvidenceReference]))),OR([RecordState]=\"Not applicable\",IF([Stage]=\"Decision\",AND(NOT(ISBLANK([DecisionReference])),[DecisionOutcome]<>\"Unknown\"),IF([Stage]=\"Publication\",AND(NOT(ISBLANK([PublicationURL])),NOT(ISBLANK([PublishedVersionRef])),NOT(ISBLANK([ParentEventUID]))),IF([Stage]=\"Implementation\",AND(NOT(ISBLANK([ImplementationActions])),NOT(ISBLANK([ParentEventUID]))),AND(NOT(ISBLANK([VerificationMethod])),NOT(ISBLANK([ParentEventUID])),[VerificationResult]<>\"Not verified\"))))))),OR([ConditionsState]<>\"Open\",NOT(ISBLANK([ConditionsNotes])))),OR([Stage]=\"Decision\",[DecisionOutcome]=\"Unknown\"),OR([Stage]=\"Verification\",[VerificationResult]=\"Not verified\"))",
+        "ValidationMessage": "A recorded event needs actor, date, rationale and evidence plus its stage fields. Open conditions need notes. Pending evidence remains valid."
+      },
+      "views": {
+        "All assurance events": {
+          "ViewQuery": "<OrderBy><FieldRef Name=\"Created\" Ascending=\"FALSE\" /></OrderBy>",
+          "RowLimit": 50,
+          "Paged": false,
+          "DefaultView": true,
+          "PersonalView": false,
+          "ViewFields": [
+            "LinkTitle",
+            "EventUID",
+            "CaseUID",
+            "DocumentReference",
+            "ReviewedVersionRef",
+            "DocumentSHA256",
+            "Stage",
+            "RecordState",
+            "ConditionsState",
+            "DecisionOutcome",
+            "VerificationResult",
+            "ParentEventUID",
+            "EvidenceReference",
+            "NextAction"
+          ]
+        },
+        "Connected case history": {
+          "ViewQuery": "<OrderBy><FieldRef Name=\"Created\" Ascending=\"FALSE\" /><FieldRef Name=\"ID\" Ascending=\"FALSE\" /></OrderBy>",
+          "RowLimit": 50,
+          "Paged": true,
+          "DefaultView": false,
+          "PersonalView": false,
+          "ViewFields": [
+            "ID",
+            "LinkTitle",
+            "EventUID",
+            "CaseUID",
+            "DocumentReference",
+            "ReviewedVersionRef",
+            "DocumentSHA256",
+            "Stage",
+            "RecordState",
+            "ConditionsState",
+            "DecisionOutcome",
+            "VerificationResult",
+            "ParentEventUID",
+            "EvidenceReference",
+            "NextAction"
+          ]
+        }
+      }
+    },
+    "consultation": {
+      "fields": {
+        "EventUID": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": true,
+          "EnforceUniqueValues": true,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "CaseUID": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": true,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "DocumentReference": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ReviewedVersionRef": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "DocumentSHA256": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "=LEN([DocumentSHA256])=64",
+          "ValidationMessage": "Record the 64-character hash of the exact document version."
+        },
+        "SubjectRole": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "EventKind": {
+          "TypeAsString": "Choice",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [
+            "Consultation",
+            "Ownership handoff"
+          ],
+          "DefaultValue": "Consultation",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "RecordState": {
+          "TypeAsString": "Choice",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [
+            "Unknown",
+            "Pending response",
+            "Responded",
+            "Proposed",
+            "Accepted",
+            "Declined",
+            "Withdrawn",
+            "Not required"
+          ],
+          "DefaultValue": "Unknown",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ConditionsState": {
+          "TypeAsString": "Choice",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [
+            "Unknown",
+            "None recorded",
+            "Open",
+            "Resolved"
+          ],
+          "DefaultValue": "Unknown",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "FromRole": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ActorName": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "EvidenceReference": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ParentEventUID": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "SupersedesEventUID": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "OccurredOn": {
+          "TypeAsString": "DateTime",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "Summary": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ResponseSummary": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "ConditionsNotes": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "NextAction": {
+          "TypeAsString": "Note",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "FictionalTest": {
+          "TypeAsString": "Boolean",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        }
+      },
+      "list": {
+        "Title": "PPG Consultation and Handoff Events",
+        "EnableVersioning": true,
+        "ValidationFormula": "=AND(OR(AND([EventKind]=\"Consultation\",OR([RecordState]=\"Unknown\",[RecordState]=\"Pending response\",[RecordState]=\"Responded\",[RecordState]=\"Declined\",[RecordState]=\"Not required\")),AND([EventKind]=\"Ownership handoff\",OR([RecordState]=\"Unknown\",[RecordState]=\"Proposed\",[RecordState]=\"Accepted\",[RecordState]=\"Declined\",[RecordState]=\"Withdrawn\"))),OR(NOT(OR([RecordState]=\"Responded\",[RecordState]=\"Accepted\",[RecordState]=\"Declined\",[RecordState]=\"Withdrawn\",[RecordState]=\"Not required\")),AND(NOT(ISBLANK([ActorName])),NOT(ISBLANK([OccurredOn])),NOT(ISBLANK([Summary])),NOT(ISBLANK([EvidenceReference])))),OR([EventKind]<>\"Ownership handoff\",NOT(ISBLANK([FromRole]))),OR([RecordState]<>\"Responded\",NOT(ISBLANK([ResponseSummary]))),OR([EventKind]<>\"Ownership handoff\",[RecordState]<>\"Accepted\",NOT(ISBLANK([ParentEventUID]))),OR([ConditionsState]<>\"Open\",NOT(ISBLANK([ConditionsNotes]))),OR([ConditionsState]<>\"Resolved\",NOT(ISBLANK([EvidenceReference]))))",
+        "ValidationMessage": "Use the state for this event kind. Recorded responses/decisions need actor, date, rationale and evidence; handoffs need FromRole and accepted handoffs need a proposal reference; open conditions need notes."
+      },
+      "views": {
+        "All consultation and handoff events": {
+          "ViewQuery": "<OrderBy><FieldRef Name=\"Created\" Ascending=\"FALSE\" /></OrderBy>",
+          "RowLimit": 50,
+          "Paged": false,
+          "DefaultView": true,
+          "PersonalView": false,
+          "ViewFields": [
+            "LinkTitle",
+            "EventUID",
+            "CaseUID",
+            "DocumentReference",
+            "ReviewedVersionRef",
+            "SubjectRole",
+            "FromRole",
+            "EventKind",
+            "RecordState",
+            "ConditionsState",
+            "ActorName",
+            "OccurredOn",
+            "EvidenceReference",
+            "ParentEventUID",
+            "NextAction"
+          ]
+        },
+        "Connected case history": {
+          "ViewQuery": "<OrderBy><FieldRef Name=\"Created\" Ascending=\"FALSE\" /><FieldRef Name=\"ID\" Ascending=\"FALSE\" /></OrderBy>",
+          "RowLimit": 50,
+          "Paged": true,
+          "DefaultView": false,
+          "PersonalView": false,
+          "ViewFields": [
+            "ID",
+            "LinkTitle",
+            "EventUID",
+            "CaseUID",
+            "DocumentReference",
+            "ReviewedVersionRef",
+            "SubjectRole",
+            "FromRole",
+            "EventKind",
+            "RecordState",
+            "ConditionsState",
+            "ActorName",
+            "OccurredOn",
+            "EvidenceReference",
+            "ParentEventUID",
+            "NextAction"
+          ]
+        }
+      }
+    },
+    "cases": {
+      "list": {
+        "Title": "PPG Review Queue",
+        "EnableVersioning": true,
+        "ValidationFormula": "",
+        "ValidationMessage": ""
+      },
+      "fields": {
+        "ID": {
+          "TypeAsString": "Counter",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "Title": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "CaseUID": {
+          "TypeAsString": "Text",
+          "Required": true,
+          "Indexed": true,
+          "EnforceUniqueValues": true,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "caseStatus": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "nextAction": {
+          "TypeAsString": "Note",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "accountableRole": {
+          "TypeAsString": "Note",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "targetDate": {
+          "TypeAsString": "Text",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "linkedDocumentUIDs": {
+          "TypeAsString": "Note",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "sourceBaselineRef": {
+          "TypeAsString": "Note",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "evidenceDraftLink": {
+          "TypeAsString": "Note",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        },
+        "Created": {
+          "TypeAsString": "DateTime",
+          "Required": false,
+          "Indexed": false,
+          "EnforceUniqueValues": false,
+          "Choices": [],
+          "DefaultValue": "",
+          "ValidationFormula": "",
+          "ValidationMessage": ""
+        }
+      },
+      "views": {
+        "Case workspace": {
+          "ViewQuery": "<OrderBy><FieldRef Name=\"Created\" Ascending=\"TRUE\" /></OrderBy>",
+          "RowLimit": 30,
+          "Paged": true,
+          "DefaultView": false,
+          "PersonalView": false,
+          "ViewFields": [
+            "ID",
+            "Title",
+            "CaseUID",
+            "caseStatus",
+            "nextAction",
+            "accountableRole",
+            "targetDate",
+            "linkedDocumentUIDs",
+            "sourceBaselineRef",
+            "evidenceDraftLink",
+            "Created"
+          ]
+        },
+        "Connected case selector": {
+          "ViewQuery": "<OrderBy><FieldRef Name=\"ID\" Ascending=\"TRUE\" /></OrderBy>",
+          "RowLimit": 10,
+          "Paged": true,
+          "DefaultView": false,
+          "PersonalView": false,
+          "ViewFields": [
+            "LinkTitle",
+            "CaseUID",
+            "caseStatus"
+          ]
+        }
+      }
+    }
+  }
+}

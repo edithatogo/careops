@@ -70,11 +70,23 @@
     },
     {
       "module": "careops-rims",
-      "repository": "https://github.com/edithatogo/careops-rims",
-      "sourceKind": "reusable-source",
+      "repository": "https://github.com/edithatogo/careops",
+      "sourceKind": "integrated-source",
       "purpose": "Portable publications source snapshot; native implementation ownership remains in the private working deployment.",
       "profile": ".careops/module.json",
-      "nativeQualification": "not-established-by-catalog"
+      "nativeQualification": "not-established-by-catalog",
+      "path": "modules/careops-rims",
+      "legacyRepository": "https://github.com/edithatogo/careops-rims"
+    },
+    {
+      "module": "careops-workforce",
+      "repository": "https://github.com/edithatogo/careops",
+      "sourceKind": "integrated-source",
+      "purpose": "Integrated Workforce Power BI report, model and ALM binder; private feeds, source bindings and native reporting qualification remain separate.",
+      "profile": ".careops/module.json",
+      "nativeQualification": "not-established-by-catalog",
+      "path": "modules/careops-workforce",
+      "sourcePath": "modules/careops-workforce"
     },
     {
       "module": "nsw-health-mscg-powerplatform",
@@ -135,13 +147,31 @@
       "nativeQualification": "not-established-by-catalog"
     },
     {
-      "module": "careops-workforce",
+      "module": "careops-medical-job-planning",
       "repository": "https://github.com/edithatogo/careops",
-      "sourcePath": "modules/careops-workforce",
       "sourceKind": "integrated-source",
-      "purpose": "Reviewed workforce analytical source and dashboard; private feeds, source bindings and native reporting qualification remain separate.",
+      "purpose": "Partial synthetic job-planning domain validation; no live HR, approved industrial rule or native Power Platform service. Source rights and full v0.4.2 admission remain open.",
       "profile": ".careops/module.json",
-      "nativeQualification": "not-established-by-catalog"
+      "nativeQualification": "not-established-by-catalog",
+      "path": "modules/careops-medical-job-planning"
+    },
+    {
+      "module": "careops-registration-assurance",
+      "repository": "https://github.com/edithatogo/careops",
+      "sourceKind": "integrated-source",
+      "purpose": "Synthetic-only registration source qualification, review, monitor coverage and resumable-job reference; no regulator API, tenant deployment or credentialing/SoCP write authority.",
+      "profile": "modules/careops-registration-assurance/.careops/module.json",
+      "nativeQualification": "not-established-by-catalog",
+      "path": "modules/careops-registration-assurance"
+    },
+    {
+      "module": "careops-improvement",
+      "repository": "https://github.com/edithatogo/careops",
+      "sourceKind": "integrated-source",
+      "purpose": "Improvement initiatives, federation, and portfolio reporting. The shared register and stopped flows retain their native qualification requirements.",
+      "profile": ".careops/module.json",
+      "nativeQualification": "not-established-by-catalog",
+      "path": "modules/careops-improvement"
     }
   ]
 }

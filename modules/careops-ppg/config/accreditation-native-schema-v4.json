@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 4,
+  "status": "contract-reconciled-conditional-additive-migration-prepared",
+  "purpose": "Typed native storage for bounded accreditation requests, evidence narratives, practice improvement, and external decision lifecycles",
+  "target": {
+    "scope": "existing authorized standards-register SharePoint site only",
+    "listCreation": "create only these exact-title lists after a fresh absence check; do not alter any existing PPG list",
+    "versioning": true,
+    "versionPolicy": {
+      "mode": "Manual",
+      "majorVersionLimit": 50000,
+      "expirationDays": null
+    },
+    "attachments": false,
+    "notifications": {
+      "assignmentEmail": false,
+      "emailAlias": null,
+      "requestSignOffCapability": "default-on; no request was issued; disabling this setting is not yet qualified"
+    },
+    "premiumDependencies": false,
+    "copilotRequired": false,
+    "content": "fictional synthetic pilot only"
+  },
+  "migration": {
+    "precondition": "fresh exact-target inventory and assigned-owner check; every native field must reconcile to its local AC-11/12/13 contract mapping before writes",
+    "preChange": "retain exact private site inventory and target absence; existing list data and schema are not modified",
+    "rollback": "stop on any conflict or partial result; retain any created empty lists and receipts for forward reconciliation; never delete or overwrite as rollback",
+    "replay": "stable unique keys; exact match is a no-op; existing-key payload drift is a conflict",
+    "permissionPolicy": "no ACL changes; all new lists inherit current site permissions"
+  },
+  "dataPolicy": {
+    "payloadFields": "Typed keys and relationship/state fields are indexed where needed. Contract JSON Note fields preserve the exact AC-11/12/13 local field names and event histories. No patient data, restricted source prose, or derived readiness is stored.",
+    "humanEdits": "Narrative versions are append-only; later human edits are never overwritten.",
+    "assessment": "No evidence presence, mapping, internal action completion, indicator value, or decision record automatically changes assessment outcome or readiness."
+  },
+  "lists": [
+    {
+      "title": "PPG Accreditation Requests",
+      "entity": "EvidenceRequest",
+      "fields": [
+        {
+          "name": "RequestKey",
+          "type": "Text",
+          "required": true,
+          "unique": true,
+          "indexed": true
+        },
+        {
+          "name": "ReviewContextKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "AssessmentKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "ExpectationVersionKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "RequirementKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "ScopeKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "DueDate",
+          "type": "DateTime",
+          "dateOnly": true,
+          "indexed": true
+        },
+        {
+          "name": "RequestState",
+          "type": "Choice",
+          "choices": [
+            "open",
+            "completed",
+            "cancelled"
+          ],
+          "indexed": true
+        },
+        {
+          "name": "RequestDedupeKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "name": "ResponsibleRoleRef",
+          "type": "Text",
+          "required": true
+        },
+        {
+          "name": "RequestedAt",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "name": "RequestFingerprint",
+          "type": "Text",
+          "required": true
+        },
+        {
+          "name": "DelegateRoleRefsJSON",
+          "type": "Note"
+        },
+        {
+          "name": "ClosureDetailsJSON",
+          "type": "Note"
+        }
+      ]
+    },
+    {
+      "title": "PPG Accreditation Request Events",
+      "entity": "RequestAssignmentOrResponseEvent",
+      "appendOnly": true,
+      "fields": [
+        {
+          "name": "EventKey",
+          "type": "Text",
+          "required": true,
+          "unique": true,
+          "indexed": true
+        },
+        {
+          "name": "RequestKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "name": "EventKind",
+          "type": "Choice",
+          "choices": [
+            "Assignment",
+            "Response"
+          ],
+          "indexed": true
+        },
+        {
+          "name": "ResponseState",
+          "type": "Choice",
+          "choices": [
+            "received",
+            "reviewed",
+            "accepted",
+            "rejected"
+          ],
+          "indexed": true
+        },
+        {
+          "name": "MappingKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "EvidenceVersionKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "SourceLocator",
+          "type": "Text"
+        },
+        {
+          "name": "ActorRoleRef",
+          "type": "Text"
+        },
+        {
+          "name": "OccurredAt",
+          "type": "DateTime"
+        },
+        {
+          "name": "PreviousEventKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "EventPayloadJSON",
+          "type": "Note"
+        },
+        {
+          "name": "AssignmentEventKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "ResponseEventKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "OwnerIdentityRef",
+          "type": "Text"
+        },
+        {
+          "name": "DelegateRoleRefsJSON",
+          "type": "Note"
+        },
+        {
+          "name": "EffectiveAt",
+          "type": "DateTime"
+        },
+        {
+          "name": "Reason",
+          "type": "Note"
+        },
+        {
+          "name": "ActorIdentityRef",
+          "type": "Text"
+        },
+        {
+          "name": "DecisionRef",
+          "type": "Text"
+        },
+        {
+          "name": "Rationale",
+          "type": "Note"
+        },
+        {
+          "name": "ContractEventJSON",
+          "type": "Note"
+        }
+      ]
+    },
+    {
+      "title": "PPG Accreditation Assessment Narratives",
+      "entity": "AppendOnlyAssessmentNarrativeVersion",
+      "appendOnly": true,
+      "fields": [
+        {
+          "name": "NarrativeVersionKey",
+          "type": "Text",
+          "required": true,
+          "unique": true,
+          "indexed": true
+        },
+        {
+          "name": "NarrativeKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "name": "ReviewContextKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "AssessmentKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "RequirementKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "ScopeKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "NarrativeBody",
+          "type": "Note"
+        },
+        {
+          "name": "CitationsJSON",
+          "type": "Note"
+        },
+        {
+          "name": "GapRefsJSON",
+          "type": "Note"
+        },
+        {
+          "name": "ImprovementRefsJSON",
+          "type": "Note"
+        },
+        {
+          "name": "HumanEdited",
+          "type": "Boolean"
+        },
+        {
+          "name": "EditedByIdentityRef",
+          "type": "Text"
+        },
+        {
+          "name": "EditedAt",
+          "type": "DateTime"
+        },
+        {
+          "name": "SupersedesVersionKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "ContractNarrativeJSON",
+          "type": "Note"
+        }
+      ]
+    },
+    {
+      "title": "PPG Accreditation Improvement Cases",
+      "entity": "PracticeImprovementEvidenceChain",
+      "fields": [
+        {
+          "name": "ImprovementCaseKey",
+          "type": "Text",
+          "required": true,
+          "unique": true,
+          "indexed": true
+        },
+        {
+          "name": "ReviewContextKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "AssessmentKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "RequirementKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "ScopeKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "ObsEvidenceVersionKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "IndicatorVersionKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "BaseEvidenceVersionKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "FollowUpEvidenceVersionKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "EffectivenessOutcome",
+          "type": "Choice",
+          "choices": [
+            "effective",
+            "not-effective",
+            "inconclusive",
+            "unknown"
+          ],
+          "indexed": true
+        },
+        {
+          "name": "TargetScopeMappingKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "CaseDetailsJSON",
+          "type": "Note"
+        },
+        {
+          "name": "ObservationKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "FindingKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "ActionReferenceKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "MeasurementKeysJSON",
+          "type": "Note"
+        },
+        {
+          "name": "JudgementKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "ActorIdentityRef",
+          "type": "Text"
+        },
+        {
+          "name": "JudgedAt",
+          "type": "DateTime"
+        },
+        {
+          "name": "Rationale",
+          "type": "Note"
+        },
+        {
+          "name": "ContractCaseJSON",
+          "type": "Note"
+        }
+      ]
+    },
+    {
+      "title": "PPG Accreditation External Decisions",
+      "entity": "ExternalDecision",
+      "appendOnly": true,
+      "fields": [
+        {
+          "name": "DecisionKey",
+          "type": "Text",
+          "required": true,
+          "unique": true,
+          "indexed": true
+        },
+        {
+          "name": "IssuerRef",
+          "type": "Text"
+        },
+        {
+          "name": "AuthorityRef",
+          "type": "Text"
+        },
+        {
+          "name": "FrameworkKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "ScopeKeysJSON",
+          "type": "Note"
+        },
+        {
+          "name": "DecisionOutcome",
+          "type": "Text"
+        },
+        {
+          "name": "SourceEvidenceVersionKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "SourceLocator",
+          "type": "Text"
+        },
+        {
+          "name": "SupersedesDecisionKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "DecisionDetailsJSON",
+          "type": "Note"
+        },
+        {
+          "name": "ReviewContextKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "IssuedAt",
+          "type": "DateTime"
+        },
+        {
+          "name": "EffectiveFrom",
+          "type": "DateTime"
+        },
+        {
+          "name": "EffectiveTo",
+          "type": "DateTime"
+        },
+        {
+          "name": "ContractDecisionJSON",
+          "type": "Note"
+        }
+      ]
+    },
+    {
+      "title": "PPG Accreditation Decision Events",
+      "entity": "ExternalDecisionConditionOrChangeEvent",
+      "appendOnly": true,
+      "fields": [
+        {
+          "name": "DecisionEventKey",
+          "type": "Text",
+          "required": true,
+          "unique": true,
+          "indexed": true
+        },
+        {
+          "name": "DecisionKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "name": "EventKind",
+          "type": "Choice",
+          "choices": [
+            "condition",
+            "change",
+            "response"
+          ],
+          "indexed": true
+        },
+        {
+          "name": "ConditionKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "ChangeKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "DueDate",
+          "type": "DateTime",
+          "dateOnly": true,
+          "indexed": true
+        },
+        {
+          "name": "EffectiveAt",
+          "type": "DateTime"
+        },
+        {
+          "name": "EventState",
+          "type": "Text"
+        },
+        {
+          "name": "PreviousEventKey",
+          "type": "Text",
+          "indexed": true
+        },
+        {
+          "name": "EventDetailsJSON",
+          "type": "Note"
+        },
+        {
+          "name": "ChangeType",
+          "type": "Text"
+        },
+        {
+          "name": "DescriptionRef",
+          "type": "Text"
+        },
+        {
+          "name": "InternalActionRefJSON",
+          "type": "Note"
+        },
+        {
+          "name": "ResponseHistoryJSON",
+          "type": "Note"
+        },
+        {
+          "name": "ContractEventJSON",
+          "type": "Note"
+        }
+      ]
+    }
+  ],
+  "contractBindings": {
+    "AC-11": {
+      "request": "RequestKey, RequestDedupeKey, ReviewContextKey, AssessmentKey, ExpectationVersionKey, RequirementKey, ScopeKey, DueDate, ResponsibleRoleRef, RequestedAt, RequestFingerprint, DelegateRoleRefs, completion fields",
+      "assignment": "AssignmentEventKey, RequestKey, OwnerIdentityRef, DelegateRoleRefs, EffectiveAt, Reason, PreviousAssignmentEventKey",
+      "response": "ResponseEventKey, RequestKey, EvidenceVersionKey, MappingKey, State, OccurredAt, ActorIdentityRef, DecisionRef, Rationale, PreviousResponseEventKey",
+      "narrative": "NarrativeKey, NarrativeVersionKey, ReviewContextKey, AssessmentKey, RequirementKey, ScopeKey, Body, Citations, GapRefs, ImprovementRefs, HumanEdited, EditedByIdentityRef, EditedAt, SupersedesVersionKey"
+    },
+    "AC-12": {
+      "improvementCase": "ObservationKey, FindingKey, ActionReferenceKey, MeasurementKey, JudgementKey, exact evidence and indicator versions, period, numerator, denominator, limitations, access class, human outcome and rationale"
+    },
+    "AC-13": {
+      "decision": "DecisionKey, IssuerRef, AuthorityRef, FrameworkKey, ReviewContextKey, ScopeKeys, DecisionOutcome, SourceEvidenceVersionKey, SourceLocator, IssuedAt, EffectiveFrom, EffectiveTo, SupersedesDecisionKey",
+      "conditionAndChange": "ConditionKey, ChangeKey, DecisionKey, exact internal action references, response event chains, due/effective dates, impact, notification determination, submission and response states"
+    }
+  }
+}

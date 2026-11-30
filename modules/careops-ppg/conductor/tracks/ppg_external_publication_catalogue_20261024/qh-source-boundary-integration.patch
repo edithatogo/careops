@@ -1,0 +1,46 @@
+--- a/scripts/ppg_external_catalogue.py
++++ b/scripts/ppg_external_catalogue.py
+@@ -13,6 +13,10 @@
+ from bs4 import BeautifulSoup
+ from jsonschema import Draft202012Validator, FormatChecker
+ from referencing import Registry
++if __package__:
++    from .ppg_external_source_urls import official_source_url
++else:
++    from ppg_external_source_urls import official_source_url
+
+ ROOT = Path(__file__).resolve().parents[1]
+ MAX_BYTES = 8 * 1024 * 1024
+@@ -28,12 +32,7 @@
+
+
+ def official_url(value):
+-    parsed = urlsplit(value)
+-    if (parsed.scheme != 'https' or parsed.hostname != HOST or parsed.username
+-            or parsed.password or parsed.port not in (None, 443) or parsed.fragment
+-            or any(ord(c) < 32 for c in value)):
+-        raise ValueError('Official HTTPS source URL required')
+-    return value
++    return official_source_url(value)
+
+
+ def native_url(value, *, related=False, publication=None, document_uid=None):
+--- a/tools/external-catalogue/records.mjs
++++ b/tools/external-catalogue/records.mjs
+@@ -1,5 +1,6 @@
+ /* External-publication rows: inject a qualified, exactly-once native transport. */
+ import {createHash} from 'node:crypto';
++import {officialSourceURL} from './source-urls.mjs';
+ export const fields = ['Title','RecordKey','RecordKind','PublicationKey','EditionKey','Issuer',
+  'ReferringDocumentUID','SourceStatus','SourceRole','TrancheKey','RecordJSON','PayloadSHA256','ReviewState','OfficialURL','EvidenceURL','RelatedRecordsURL'];
+ export function checkRows(rows,site) {
+@@ -27,8 +28,7 @@
+    if(record.data.level==='action'&&(row.EditionKey!==null||row.PublicationKey!==null||record.data.targetType!=='Action'||
+       !/^[a-z0-9][a-z0-9:._-]{0,199}$/.test(record.data.targetKey||'')||record.data.publicationCandidateKey!==null||record.data.editionCandidateKey!==null))throw Error('ACTION_RESOLUTION_IDENTITY_MISMATCH');
+   } else {
+-   const official=new URL(row.OfficialURL);
+-   if(official.protocol!=='https:'||official.hostname!=='www.safetyandquality.gov.au'||official.username||official.password)throw Error('OFFICIAL_SOURCE_URL_REQUIRED');
++   officialSourceURL(row.OfficialURL);
+    if(row.ReferringDocumentUID!==null)throw Error('UNEXPECTED_LOCAL_DOCUMENT_LINK');
+   }
+   for(const key of ['EvidenceURL','RelatedRecordsURL']){

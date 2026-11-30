@@ -1,7 +1,7 @@
 # RIMS existing-data exploitation — full JSON and typed consumer track
 
-**Date:** 11 November 2026  
-**Owner:** Existing `rims_full_data_utilisation_20261110` Conductor workstream.  
+**Date:** 11 November 2026<br>
+**Owner:** Existing `rims_full_data_utilisation_20261110` Conductor workstream.<br>
 **State:** Source implementation partial; actual retained-data, native Gold/Platinum and Power BI acceptance remain open.
 
 This is not a new source collector, separate authoritative register, additional schedule or replacement for the 1,344-record/23-indicator previously accepted RIMS model. Six available mapping recipes are deliberately **candidates**. All 17 existing source routes appear in the [source-map manifest](../../../portfolio/rims/maps/existing-source-map-manifest.json); the remaining eleven must be qualified against actual retained source shapes before mapping.
@@ -62,9 +62,9 @@ For every one of the **17** registered sources, resume its existing `MX-Sxx-01..
 
 ## MoSCoW reconciled
 
-**Must:** retain every permitted original field/byte and array ordinal; identify missing/null/empty accurately; validate source and human decision authority independently; retain prior accepted 23 indicators and publication review history; prevent uncontrolled source changes, new collectors, premium core requirements and personal data leakage.  
-**Should:** high-information nested provider consumers, 17-source field lineage report, source-specific quality dashboards, offline typed export and native report parity tests.  
-**Could:** optional Parquet/SQLite, NLP and network/impact intelligence after validation against existing source evidence.  
+**Must:** retain every permitted original field/byte and array ordinal; identify missing/null/empty accurately; validate source and human decision authority independently; retain prior accepted 23 indicators and publication review history; prevent uncontrolled source changes, new collectors, premium core requirements and personal data leakage.<br>
+**Should:** high-information nested provider consumers, 17-source field lineage report, source-specific quality dashboards, offline typed export and native report parity tests.<br>
+**Could:** optional Parquet/SQLite, NLP and network/impact intelligence after validation against existing source evidence.<br>
 **Won't now:** Trove, new source calls, autonomous data release or author/award/employee adjudication, tenant writes without exact authority, new Power BI model or replacement dashboard.
 
 ## Qualification and known limitations

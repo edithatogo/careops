@@ -104,6 +104,15 @@ class AbsenceApplicationTests(unittest.TestCase):
                 compile_application(self.snapshot, self.ledger, self.allowed, [self.p], [self.auth], [ack])
         with self.assertRaisesRegex(ValueError, 'invalid_absence_identity'):
             compile_application(self.snapshot, self.ledger, self.allowed, [self.p], [self.auth], [self.ack, self.ack])
+    def test_triage_does_not_settle_absence_without_base_contract_evidence(self):
+        ledger = copy.deepcopy(self.ledger)
+        ledger['sourceAbsenceAcknowledgements'] = [dict(self.ack)]
+        self.assertEqual(inspect(self.snapshot, 'fictional', ledger, self.allowed)['acknowledgedMissingUIDs'], [self.a])
+        for value in [None, '', '   ']:
+            ledger['sourceAbsenceAcknowledgements'][0]['baseContractHash'] = value
+            result = inspect(self.snapshot, 'fictional', ledger, self.allowed)
+            self.assertEqual(result['acknowledgedMissingUIDs'], [])
+            self.assertEqual(result['unacknowledgedMissingUIDs'], [self.a])
     def test_outcome_requires_retained_readback_not_just_active_count(self):
         from ppg_identity_application import inspect_outcome
         pkg = compile_application(self.snapshot, self.ledger, self.allowed, [self.p], [self.auth], [self.ack])
@@ -116,6 +125,17 @@ class AbsenceApplicationTests(unittest.TestCase):
         self.assertEqual(inspect_outcome(pkg, proof, proof)['status'], 'verified')
         proof['retainedAbsentUnchanged'] = False
         self.assertEqual(inspect_outcome(pkg, proof, proof)['status'], 'accepted')
+    def test_boolean_retained_counts_never_verify(self):
+        from ppg_identity_application import inspect_outcome
+        pkg = compile_application(self.snapshot, self.ledger, self.allowed, [self.p], [self.auth], [self.ack])
+        proof = {'status': 'completed', 'sourceSha256': pkg['sourceSha256'],
+                 'lastIdentityApplicationHash': pkg['packageHash'], 'identityContractHash': pkg['resultContractHash'],
+                 'identityLedger': pkg['resultLedger'], 'readbackCount': 1, 'runId': 'fictional-run',
+                 'retainedAbsentUIDs': pkg['retainedAbsentUIDs'], 'retainedAbsentReadbackCount': 1,
+                 'retainedAbsentUnchanged': True, 'catalogueReadbackCount': 2}
+        for key in ['readbackCount', 'retainedAbsentReadbackCount']:
+            bad = dict(proof, **{key: True})
+            self.assertEqual(inspect_outcome(pkg, bad, bad)['status'], 'accepted')
 class NativeBuilderContractTests(unittest.TestCase):
     def test_python_package_is_consumed_and_rechecked_by_native_builder(self):
         import base64
@@ -142,7 +162,7 @@ console.log(vm.runInContext('JSON.stringify({headers:expectedHeaders,fields:fiel
             # projection is performed by the existing builder after amendment.
             projected={k:None for k in shape['allowed']};projected['sourceDocumentId']=row[1]
             snapshot['records'].append({'sourceRow':i+2,'fields':fields,'projectedFields':projected})
-        ledger={'sourceSystemId':'example-ppg-register','aliases':[{'source':'example-ppg-register','alias':'A','DocumentUID':uid1}]}
+        ledger={'sourceSystemId':'chhhs-ppg-psqu','aliases':[{'source':'chhhs-ppg-psqu','alias':'A','DocumentUID':uid1}]}
         report=inspect(snapshot,ledger['sourceSystemId'],ledger,set(shape['allowed']))
         p=proposal(report,report['exceptions'][0]['exceptionKey']);p.update(resolution='request_new_uid',rationale='Fictional distinct identity',evidenceReferences=['fictional://proof'])
         p=transition(p,'accepted','fictional://decision','Fictional operator')
@@ -252,5 +272,14 @@ class OutcomeTests(unittest.TestCase):
             self.assertEqual(inspect_outcome(pkg,bad,proof)['status'],'accepted')
         pkg['newUIDs']=[]
         with self.assertRaisesRegex(ValueError,'package_changed'):inspect_outcome(pkg,proof,proof)
+    def test_foreign_namespace_and_malformed_run_identity_never_verify(self):
+        from ppg_identity_application import inspect_outcome
+        pkg = self.compile(); proof = self.proof(pkg)
+        wrong = copy.deepcopy(proof)
+        wrong['identityLedger']['sourceSystemId'] = 'other-source'
+        self.assertEqual(inspect_outcome(pkg, wrong, wrong)['status'], 'accepted')
+        for value in [True, 123, '', '   ']:
+            bad = dict(proof, runId=value)
+            self.assertEqual(inspect_outcome(pkg, bad, bad)['status'], 'accepted')
 
 if __name__=='__main__':unittest.main()

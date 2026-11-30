@@ -39,4 +39,24 @@ class StatusClarityTests(unittest.TestCase):
     else:self.assertIn('Unavailable',text)
   self.assertIn('Status display is stale',rendered[4]);self.assertIn('freshness cannot be confirmed',rendered[5])
 
+ def test_healthy_requires_positive_integer_baseline_count(self):
+  for count in [True,1.5,float('nan'),float('inf'),0,-1,None]:
+   with self.subTest(count=count):
+    self.assertEqual('unknown',presentation({**self.row,'CommittedCount':count},self.now)['effective'])
+
+ def test_native_expression_rejects_fractional_count(self):
+  row={**self.row,'CommittedCount':1.5}
+  case={'row':row,'now':self.now.isoformat(),'formatter':view_formatter('/identity','/evidence')}
+  result=subprocess.run(['node',str(ROOT/'tests/status_formatter_probe.cjs')],input=json.dumps([case]),text=True,capture_output=True,check=True)
+  self.assertIn('Reconciliation state cannot be confirmed',json.loads(result.stdout)[0])
+
+ def test_attempt_link_is_shown_only_for_bound_site(self):
+  fmt=view_formatter('/identity','/evidence','https://example.invalid/site')
+  rows=[{**self.row,'EvidenceLink':url} for url in ['https://example.invalid/site/receipt.json','https://other.invalid/receipt.json']]
+  cases=[{'row':r,'now':self.now.isoformat(),'formatter':fmt} for r in rows]
+  result=subprocess.run(['node',str(ROOT/'tests/status_formatter_probe.cjs')],input=json.dumps(cases),text=True,capture_output=True,check=True)
+  shown,hidden=json.loads(result.stdout)
+  self.assertIn('View recorded attempt receipt',shown)
+  self.assertNotIn('View recorded attempt receipt',hidden)
+
 if __name__=='__main__':unittest.main()

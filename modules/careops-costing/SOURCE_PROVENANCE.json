@@ -830,9 +830,6 @@
     }
   },
   "maintainedFiles": {
-    ".careops/module.json": {
-      "sha256": "22626fab92d90c877d48e36945b8f288653b76f8096c11eebb9736caca3d0e45"
-    },
     ".careops-security/.gitattributes": {
       "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
     },
@@ -905,6 +902,9 @@
     ".careops-security/upstream/5cf006bce6c37c0c15db5d35055e302701a500ad/requirements-ci.txt": {
       "sha256": "7806741dc780161e4e9c8a1abd786033fd0b8c9bf64f12de2ec62125879c2090"
     },
+    ".careops/module.json": {
+      "sha256": "22626fab92d90c877d48e36945b8f288653b76f8096c11eebb9736caca3d0e45"
+    },
     ".gitattributes": {
       "sha256": "eb70500d7ba03a5ed4e923830ccc5d4df723eb76e1b7f4192c3d1429d8a5b75c"
     },
@@ -933,7 +933,7 @@
       "sha256": "33e5281bd59d02d6f5bc3379cba14eb40e179bd8cf5a12bc3dca255d7f7d3cd2"
     },
     "README.md": {
-      "sha256": "6819b8e893f747f0f1c19e4536d343c6ac0fa0735eaccb97f907c97872b150ce"
+      "sha256": "c779099a135b39a231c0f941e4b46c7221ae4f961bcb2fbc51af240bf1066b3b"
     },
     "conductor/index.md": {
       "sha256": "05a678bd46ab6a698a2ada231a0648cc402ca72830f6e3e5725301b573f845dc"
@@ -943,6 +943,9 @@
     },
     "conductor/tech-stack.md": {
       "sha256": "a95e3bf71556640723ff6ae7431889719e95445b1fb90fa922e9cc310f317b0a"
+    },
+    "conductor/tracks.md": {
+      "sha256": "06504e1545ecd675e4ef37ed3e5c4037927bc99ffd37b1ed3c6302c5f9f8f6a4"
     },
     "conductor/tracks/python315_qualification_20261023/index.md": {
       "sha256": "9dcbff5ca1c6f3098faf995f07d29fd1e0051dd2bdebe10f75b577c669bdee85"
@@ -956,11 +959,29 @@
     "conductor/tracks/python315_qualification_20261023/spec.md": {
       "sha256": "05bbb55007cf306b4bc4ae64cfeb41bc102eea17925094b078c2e3449a78f485"
     },
-    "conductor/tracks.md": {
-      "sha256": "06504e1545ecd675e4ef37ed3e5c4037927bc99ffd37b1ed3c6302c5f9f8f6a4"
-    },
     "conductor/workflow.md": {
       "sha256": "9fadf82d63d2deaeae6819e8eccac9a8675f77f385fbb2504aadb10cadf23aa1"
+    },
+    "contracts/sharepoint-project-scenario.mapping.json": {
+      "sha256": "a687aad747d9ff9d3980d6cef5a6df170b1a79ded5e06bb0e055777702fbfc8e"
+    },
+    "credentialing/__init__.py": {
+      "sha256": "0c80242ecf72856e250611d0757d7ff0239340d0df8fca6aff18afcd636d328d"
+    },
+    "credentialing/credentialing_capacity_model.py": {
+      "sha256": "7b13502134d28759f501092cbc79eea6899d74b4287082e4b826ac12a1cc9e92"
+    },
+    "credentialing/fixtures/routine-renewal-base.synthetic.json": {
+      "sha256": "3e40a4cb34f6948ea5220c2478c9b0b820a69f07edfac07542c34ee40b46b1cf"
+    },
+    "docs/credentialing-benefits-model-spec.md": {
+      "sha256": "4a24a158fea003f5597f143f0cebb9f895cd2722c7e39364dd942f67e9e59433"
+    },
+    "docs/credentialing-benefits-model.md": {
+      "sha256": "5da83dd4b8e3853d8cca9546ef06e3c7110e367660f55a492affb1d749707712"
+    },
+    "docs/sharepoint-project-scenario.md": {
+      "sha256": "3dca86cb011008064aa4b9a2cc12fb20ff8af79d9cfa877eb8e0ce4dce4e9b89"
     },
     "powerplatform/costing-core/LICENSE": {
       "sha256": "3a8ff30bf23702a7eb3fb9601f4b33aa419eeec88209f3bd644552ed2470f1e0"
@@ -969,7 +990,7 @@
       "sha256": "d953a330494410a0b1e376006a5da985c3f119e9b9e418079b5b7f9c46498b37"
     },
     "powerplatform/costing-core/README.md": {
-      "sha256": "375a5bfbccbd218debc2f0561d944bf675aac8e81e2cfea0d0354fac0434ed57"
+      "sha256": "09c494a72fed58f86f678fc861f661414d675c0298441137d472189fc95f5e3c"
     },
     "powerplatform/costing-core/fixtures/activity-cost-scenario.synthetic.json": {
       "sha256": "de96ab6ee8687a79769128341c69f1e15e9cdd28e21a07e584ef0fffa0b5a67a"
@@ -980,8 +1001,14 @@
     "powerplatform/costing-core/src/index.mjs": {
       "sha256": "b4b02843241323fbfb8e749945b02ad4712c3e7163eb2a5871299f630db234aa"
     },
+    "powerplatform/costing-core/src/sharepoint-adapter.mjs": {
+      "sha256": "0bd2e87559480265aa92871294a6ef8d33899f5714bb32575d7d38602ddb472a"
+    },
     "powerplatform/costing-core/test/index.test.mjs": {
       "sha256": "a95664968d352ec33d57b3809ac75faeeb4a74832cd6920900c3805102cc4339"
+    },
+    "powerplatform/costing-core/test/sharepoint-adapter.test.mjs": {
+      "sha256": "e326f462d02fd8f88d1763d17175456702a6468e2f3855496dba819388e28ca0"
     },
     "powerplatform/figma-exports/hospital-costing-form/ATTRIBUTIONS.md": {
       "sha256": "7eef0ed2b6fb8a4d85c6217fbcbebfdedc8e4ac286d55920ea8de35167baa89f"
@@ -996,10 +1023,10 @@
       "sha256": "acdd8d94e561d5e624c1d0f0e44c8faa3a485cfd993b76f24f259a9373ba66a0"
     },
     "powerplatform/figma-exports/hospital-costing-form/package-lock.json": {
-      "sha256": "ebf617af6f66da8aad586cbf14d99fb78f149854e75d423d63eb8f85781a6fec"
+      "sha256": "bf08e7faf11cbc9f74b1e02ca9bcf1f1563cde947632a439942dcf81b37b6719"
     },
     "powerplatform/figma-exports/hospital-costing-form/package.json": {
-      "sha256": "4d9870d1451571f656e407ded17d8fc1d36876d66ad311ee6f864d2cc194cae3"
+      "sha256": "a604b190045df7cb2bf5b817aa8cd00d61ff67bb8cff46943592192f9bb47091"
     },
     "powerplatform/figma-exports/hospital-costing-form/postcss.config.mjs": {
       "sha256": "3bd292996c6442cf7bb3a766e7d512d0aef81d9db108933d68d17c9cd715632c"
@@ -1209,10 +1236,10 @@
       "sha256": "acdd8d94e561d5e624c1d0f0e44c8faa3a485cfd993b76f24f259a9373ba66a0"
     },
     "powerplatform/figma-exports/wireframes/package-lock.json": {
-      "sha256": "ebf617af6f66da8aad586cbf14d99fb78f149854e75d423d63eb8f85781a6fec"
+      "sha256": "bf08e7faf11cbc9f74b1e02ca9bcf1f1563cde947632a439942dcf81b37b6719"
     },
     "powerplatform/figma-exports/wireframes/package.json": {
-      "sha256": "4d9870d1451571f656e407ded17d8fc1d36876d66ad311ee6f864d2cc194cae3"
+      "sha256": "a604b190045df7cb2bf5b817aa8cd00d61ff67bb8cff46943592192f9bb47091"
     },
     "powerplatform/figma-exports/wireframes/postcss.config.mjs": {
       "sha256": "3bd292996c6442cf7bb3a766e7d512d0aef81d9db108933d68d17c9cd715632c"
@@ -1613,6 +1640,9 @@
     "powerplatform/solution_bootstrap/src/Other/Customizations.xml": {
       "sha256": "f9eadc63306f0a3ac70eb28d4a7cddbc966e2539456a13db28aae78f495e29ef"
     },
+    "powerplatform/solution_bootstrap/src/Other/Relationships.xml": {
+      "sha256": "cc705bbd104bd2107fc82768a3b4a906c6066d0f07ca63ad7998a063a11f1e0f"
+    },
     "powerplatform/solution_bootstrap/src/Other/Relationships/BusinessUnit.xml": {
       "sha256": "1477335888d0b52a33193f6248c6bb4b03b74710251d80be7c48044587ca400e"
     },
@@ -1637,32 +1667,11 @@
     "powerplatform/solution_bootstrap/src/Other/Relationships/nsw_Project.xml": {
       "sha256": "d238aabb4fc0584956a3866fc3504720aefd4649f6d83d9a21cf327730ce8bb6"
     },
-    "powerplatform/solution_bootstrap/src/Other/Relationships.xml": {
-      "sha256": "cc705bbd104bd2107fc82768a3b4a906c6066d0f07ca63ad7998a063a11f1e0f"
-    },
     "powerplatform/solution_bootstrap/src/Other/Solution.xml": {
       "sha256": "8a98bfe39b7b4f4df1bea3a47c32cac934dff6f4f73daed7a25cd9c918c4fd28"
     },
     "renovate.json": {
       "sha256": "8537c8e19752e2e3c278d7b6f8bcfb8ada79753f8b7834266a2fd90296d4ec5c"
-    },
-    "tests/ci/test_canary_receipts.py": {
-      "sha256": "75467361d7b621e6340b8b453d6666abbf7611aeb1f6ca1f4ab5aeb7c050a2ee"
-    },
-    "tests/ci/test_environment_check.py": {
-      "sha256": "3d3b5c8adcb39ac71229a811699a697c11371930fac2184059e98a20b2265ae7"
-    },
-    "tests/ci/test_solution_packages.py": {
-      "sha256": "5918bb7ed94e32f651d5d591993f825cf6f2fb50691b9addc979f73a7351cfc3"
-    },
-    "credentialing/__init__.py": {
-      "sha256": "0c80242ecf72856e250611d0757d7ff0239340d0df8fca6aff18afcd636d328d"
-    },
-    "credentialing/credentialing_capacity_model.py": {
-      "sha256": "7b13502134d28759f501092cbc79eea6899d74b4287082e4b826ac12a1cc9e92"
-    },
-    "credentialing/fixtures/routine-renewal-base.synthetic.json": {
-      "sha256": "3e40a4cb34f6948ea5220c2478c9b0b820a69f07edfac07542c34ee40b46b1cf"
     },
     "scripts/credentialing_capacity_cli.py": {
       "sha256": "112c5a06aa97e5eca3972b91dc667fc2104c5ddd83cc0956eb047aacee8919a6"
@@ -1673,14 +1682,17 @@
     "scripts/sitecustomize.py": {
       "sha256": "c6551b2de419adc91905d40c97fd451cc2dae304b6d05d3154632c86ca3194c8"
     },
+    "tests/ci/test_canary_receipts.py": {
+      "sha256": "75467361d7b621e6340b8b453d6666abbf7611aeb1f6ca1f4ab5aeb7c050a2ee"
+    },
+    "tests/ci/test_environment_check.py": {
+      "sha256": "3d3b5c8adcb39ac71229a811699a697c11371930fac2184059e98a20b2265ae7"
+    },
+    "tests/ci/test_solution_packages.py": {
+      "sha256": "5918bb7ed94e32f651d5d591993f825cf6f2fb50691b9addc979f73a7351cfc3"
+    },
     "tests/test_credentialing_capacity_model.py": {
       "sha256": "886e4355af299f9e96787fac17b03bdce526d8a533e5516509becb5f3bd94572"
-    },
-    "docs/credentialing-benefits-model.md": {
-      "sha256": "5da83dd4b8e3853d8cca9546ef06e3c7110e367660f55a492affb1d749707712"
-    },
-    "docs/credentialing-benefits-model-spec.md": {
-      "sha256": "4a24a158fea003f5597f143f0cebb9f895cd2722c7e39364dd942f67e9e59433"
     }
   },
   "residualSource": [

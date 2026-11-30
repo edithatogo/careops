@@ -4,6 +4,7 @@
 - [Maximal use of retained source data](../rims_full_data_utilisation_20261110/index.md)
 - [36 exported workflow tracks and 360 atomic tasks](flow-register.json)
 - [Six vertical contracts and 72 atomic tasks](vertical-products.json)
+- [Publication technical closeout for the 12 contract tasks](../../../modules/careops-rims/docs/PUBLICATION_WIDER_TECHNICAL.md#conductor-contract-closeout)
 - [Retained source and native Power BI reconciliation](../../../docs/rims/retained-source-and-native-consumer-reconciliation-20261110.md)
 - [Source-level retained PubMed adapter](../../../portfolio-scripts/rims_retained_pubmed_adapter.py)
 - [Track metadata](metadata.json)

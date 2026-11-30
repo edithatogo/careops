@@ -1,5 +1,3 @@
-# Copyright 2026 PPG Workbench contributors
-# SPDX-License-Identifier: Apache-2.0
 import copy
 import unittest
 from scripts.ppg_scheme_adoption import adoption_action, project_scheme

@@ -1,0 +1,6 @@
+# Workbook evidence reader and DOCX report generator; XML protection is explicit.
+# Workbook entrypoints select the defusedxml parser before importing openpyxl;
+# an explicitly unsafe setting or an unsafe prior import is refused.
+openpyxl==3.1.5
+defusedxml==0.8.0rc2
+python-docx==1.2.0

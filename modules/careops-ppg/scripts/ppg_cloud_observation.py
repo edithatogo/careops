@@ -12,6 +12,7 @@ import re
 from urllib.parse import urlsplit
 from uuid import UUID
 
+from scripts.ppg_cloud_association import append_association
 from scripts.ppg_integrated_acquisition import build as build_integrated, _native_projection
 
 API = '/providers/Microsoft.PowerApps/apis/shared_sharepointonline'
@@ -112,9 +113,9 @@ def _binding(value):
     _text(meta['Id']); _text(meta['ETag'])
     sf = b['sourceFile']
     if (not isinstance(sf, dict) or set(sf) != {'uniqueId','nativeVersion','etag','url','bytes'}
-            or sf['etag'] != meta['ETag'] or type(sf['bytes']) is not int
+            or type(sf['bytes']) is not int
             or sf['bytes'] != meta['Size'] or b['originalPin']['Length'] != str(meta['Size'])):
-        raise ValueError('Qualified source occurrence pin differs')
+        raise ValueError('Qualified staged bytes or source occurrence pin differs')
     _uuid(sf['uniqueId']); _text(sf['nativeVersion']); _text(sf['url'])
     source = urlsplit(sf['url'])
     if (source.scheme != 'https' or not source.hostname or not source.hostname.endswith('.sharepoint.com')
@@ -222,9 +223,8 @@ def build(profile, runtime, persistence):
             'host':{'apiId':'/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness','connectionName':'shared_onedriveforbusiness','operationId':'GetFileMetadataByPath'},
             'parameters':{'path':stage},'retryPolicy':{'type':'none'}}};prev=name
         for k in OD_FIELDS:
-            value=b['sourceMetadata'][k]
-            literal=lit(value) if isinstance(value,str) else json.dumps(value)
-            conditions.append("equals(body('"+name+"')?['"+k+"'],"+literal+")")
+            expected="outputs('Report_integrated_candidate')?['metadataAfterHash']?['"+k+"']"
+            conditions.append("equals(body('"+name+"')?['"+k+"'],"+expected+")")
         name='Read_engine_'+label
         operation,tests=engine(name,prev);actions[name]=operation;prev=name;conditions+=tests
         name='Require_context_'+label;actions[name]=check('and('+','.join(conditions)+')',prev,'Context_'+label)
@@ -297,6 +297,9 @@ def build(profile, runtime, persistence):
         'resumed':"@not(empty(outputs('Observation_resume_input')))",'producerObservationPersisted':True,
         'catalogueRowsChanged':0,'originalCapturesCreated':0,'checkpointAdvanced':False,
         'associationCommitVerified':False,'fullAcquisitionQualified':False,'clinicalApplicabilityAccepted':False},'Require_saved_observation')
+    append_association(actions=actions, persistence=b, profile=profile, runtime=runtime,
+        compose=compose, http=http, content=content, check=check, after=after, literal=lit,
+        folder_relative=relative, pins=PINS, context=context)
     return flow
 
 
