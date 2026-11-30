@@ -46,13 +46,95 @@ jobs:
           fi
       - name: Test redacted Gitleaks diagnostics
         run: .venv-careops-privacy/bin/python -I -m unittest discover -s portfolio-scripts/checks -p test_gitleaks_diagnostics.py -v
-      - name: Scan complete history with verified Gitleaks
+      - name: Install verified Gitleaks
         env:
           GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
         run: |
           curl --fail --silent --show-error --location https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/gitleaks.tar.gz"
           echo "$GITLEAKS_SHA256  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+      - name: Qualify exact Process historical reviews and new-commit rejection
+        run: |
+          set -euo pipefail
+          audit_dir=$(mktemp -d "$RUNNER_TEMP/careops-process-review.XXXXXX")
+          trap 'rm -rf -- "$audit_dir"' EXIT
+          export REVIEW_DIR="$audit_dir"
+          source_path=modules/careops-process/tests/test_email_observation.py
+          git show 29891f392f8f60f7b391c2372a2fa8e4cd2482c4 > "$audit_dir/unreviewed.toml"
+          cp .gitleaks.toml "$audit_dir/reviewed.toml"
+          : > "$audit_dir/empty.ignore"
+          for pair in \
+            ca20fbb7c08b9f2c4d235b2ea959b8a2a8bd54a1:b15f22b4ed265bd35976c95c9ad89407f7c958e3 \
+            6cf02b316262f3029aad9f05e112bd2cf40554ae:a89f46bf7aa16ac472bb777f500b287ea4e2be6d; do
+            revision=${pair%%:*}
+            expected_blob=${pair#*:}
+            test "$(git rev-parse "$revision:$source_path")" = "$expected_blob"
+            for profile in unreviewed reviewed; do
+              status=0
+              "$RUNNER_TEMP/gitleaks" git . --config "$audit_dir/$profile.toml" \
+                --log-opts="$revision^..$revision -- $source_path" \
+                --gitleaks-ignore-path "$audit_dir/empty.ignore" --ignore-gitleaks-allow \
+                --redact --no-banner --report-format json \
+                --report-path "$audit_dir/$revision-$profile.json" \
+                > "$audit_dir/$revision-$profile.log" 2>&1 || status=$?
+              case "$status" in 0|1) ;; *) echo 'Historical scanner execution failed; raw output withheld.' >&2; exit 1;; esac
+              printf '%s' "$status" > "$audit_dir/$revision-$profile.status"
+            done
+            replay="$audit_dir/replay-$revision"
+            mkdir -p "$replay/$(dirname "$source_path")"
+            git show "$revision:$source_path" > "$replay/$source_path"
+            test "$(git hash-object "$replay/$source_path")" = "$expected_blob"
+            git -C "$replay" init -q -b main
+            git -C "$replay" add -- "$source_path"
+            git -C "$replay" -c core.hooksPath=/dev/null -c commit.gpgsign=false \
+              -c user.name='Synthetic scanner check' -c user.email='test@example.invalid' \
+              commit -q -m 'Replay reviewed fixture for rejection test'
+            status=0
+            "$RUNNER_TEMP/gitleaks" git "$replay" --config "$audit_dir/reviewed.toml" \
+              --log-opts=--all --gitleaks-ignore-path "$audit_dir/empty.ignore" \
+              --ignore-gitleaks-allow --redact --no-banner --report-format json \
+              --report-path "$audit_dir/$revision-replay.json" \
+              > "$audit_dir/$revision-replay.log" 2>&1 || status=$?
+            case "$status" in 0|1) ;; *) echo 'Replay scanner execution failed; raw output withheld.' >&2; exit 1;; esac
+            printf '%s' "$status" > "$audit_dir/$revision-replay.status"
+          done
+          .venv-careops-privacy/bin/python -I - <<'PYCODE'
+          import json, os, pathlib, sys
+          if sys.version_info[:3] != (3, 15, 1):
+              raise SystemExit('Required Python 3.15.1 unavailable.')
+          root = pathlib.Path(os.environ['REVIEW_DIR'])
+          source_path = 'modules/careops-process/tests/test_email_observation.py'
+          expected = {
+              'ca20fbb7c08b9f2c4d235b2ea959b8a2a8bd54a1': {17, 68, 119},
+              '6cf02b316262f3029aad9f05e112bd2cf40554ae': {17, 70},
+          }
+          def findings(revision, profile):
+              name = revision + '-' + profile
+              rows = json.loads((root / (name + '.json')).read_text())
+              status = int((root / (name + '.status')).read_text())
+              if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+                  raise SystemExit('Invalid scanner report; raw output withheld.')
+              if status != (1 if rows else 0):
+                  raise SystemExit('Scanner status/report mismatch.')
+              return {(row.get('Commit'), row.get('File'), row.get('RuleID'), row.get('StartLine')) for row in rows}
+          failures = []
+          for revision, lines in expected.items():
+              raw = findings(revision, 'unreviewed')
+              if raw != {(revision, source_path, 'generic-api-key', line) for line in lines}:
+                  failures.append('unreviewed finding set changed: ' + revision)
+              reviewed = findings(revision, 'reviewed')
+              if reviewed:
+                  failures.append('reviewed historical findings not cleared: ' + revision)
+              replay = findings(revision, 'replay')
+              if not any(commit not in expected and path == source_path and rule == 'generic-api-key' and line == 17 for commit, path, rule, line in replay):
+                  failures.append('new commit was incorrectly exempt: ' + revision)
+              print(revision, 'unreviewed=' + str(len(raw)), 'reviewed=' + str(len(reviewed)), 'new_commit_findings=' + str(len(replay)))
+          if failures:
+              raise SystemExit('\n'.join(failures))
+          print('Five exact historical findings reviewed; both identical-source new commits still rejected.')
+          PYCODE
+      - name: Scan complete history with verified Gitleaks
+        run: |
           if ! "$RUNNER_TEMP/gitleaks" git . --log-opts=--all --gitleaks-ignore-path .careops-security/gitleaks-reviewed.ignore --ignore-gitleaks-allow --redact --no-banner --report-format json --report-path "$RUNNER_TEMP/privacy-gitleaks.json" > "$RUNNER_TEMP/privacy-gitleaks.log" 2>&1; then
             # Print ONLY commit/path/line/rule metadata. Never print matched text,
             # report JSON, scanner stdout, or a secret-containing source excerpt.

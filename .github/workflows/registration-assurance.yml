@@ -3,16 +3,24 @@ on:
   pull_request:
     paths:
       - 'modules/careops-registration-assurance/**'
+      - 'modules/careops-medical-job-planning/**'
+      - 'tests/cross_module_qualification/**'
       - 'conductor/tracks/registration_assurance_20261113/**'
       - 'docs/credentialing/registration-assurance-integration-contract.md'
       - '.github/workflows/registration-assurance.yml'
+      - '.python-version'
+      - 'requirements-ci.lock'
   push:
     branches: [main]
     paths:
       - 'modules/careops-registration-assurance/**'
+      - 'modules/careops-medical-job-planning/**'
+      - 'tests/cross_module_qualification/**'
       - 'conductor/tracks/registration_assurance_20261113/**'
       - 'docs/credentialing/registration-assurance-integration-contract.md'
       - '.github/workflows/registration-assurance.yml'
+      - '.python-version'
+      - 'requirements-ci.lock'
 
 permissions:
   contents: read
@@ -52,7 +60,9 @@ jobs:
           expected = pathlib.Path(os.environ['GITHUB_WORKSPACE']) / '.venv-careops-ci'
           if sys.version_info[:2] != (3, 15) or platform.python_version() != os.environ['EXPECTED_PYTHON'] or pathlib.Path(sys.prefix).resolve() != expected.resolve() or sys.prefix == sys.base_prefix:
               raise SystemExit('Expected selected repository-local Python 3.15 environment.')
-          print('Verified repository-local helper environment.')
+          if pathlib.Path('.python-version').read_text().strip() != platform.python_version():
+              raise SystemExit('Selected Python does not match the repository pin.')
+          print('Verified repository-local helper environment:', platform.python_version())
           PYCODE
           echo "$GITHUB_WORKSPACE/.venv-careops-ci/bin" >> "$GITHUB_PATH"
       - name: Install exact CI contract-validation dependencies
@@ -61,5 +71,55 @@ jobs:
         run: python -m compileall -q modules/careops-registration-assurance/src modules/careops-registration-assurance/tests
       - name: Run source-only deterministic and adversarial tests
         run: python -m unittest discover -s modules/careops-registration-assurance/tests -p 'test_*.py' -v
+      - name: Run independent cross-module qualification
+        run: |
+          git rev-parse HEAD
+          git ls-files --stage -- tests/cross_module_qualification
+          python -m unittest discover -s tests/cross_module_qualification -p 'test_*.py' -v
       - name: Check contract JSON is valid
         run: python -m json.tool conductor/tracks/registration_assurance_20261113/registration-observation.schema.json > /dev/null
+      # Review-only public snapshots; never imported into the integration tree.
+      # These steps qualify only the named owner revisions, not their PR checks.
+      - name: Refuse an existing owner-review workspace
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 334
+        run: |
+          test ! -e .careops-owner-review
+          test ! -L .careops-owner-review
+      - name: Check out the exact public Catalogue owner revision for review
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 334
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/careops
+          ref: 3eb762e567162a7b9d005ef941d9bb6149d0674f
+          path: .careops-owner-review/catalogue
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+      - name: Replay pinned Catalogue bootstrap tests only (not DatasetKind mapping)
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 334
+        run: |
+          test "$(git -C .careops-owner-review/catalogue rev-parse HEAD)" = 3eb762e567162a7b9d005ef941d9bb6149d0674f
+          test "$(cat .careops-owner-review/catalogue/.python-version)" = 3.15.1
+          git -C .careops-owner-review/catalogue ls-files --stage -- portfolio-scripts/standard_bootstrap.py portfolio-scripts/checks/test_standard_bootstrap.py portfolio/careops-catalogue-contract.v1.json portfolio/careops-catalogue-sharepoint.v1.json
+          test -f .careops-owner-review/catalogue/portfolio-scripts/checks/test_standard_bootstrap.py
+          python portfolio-scripts/run_tests.py --runner unittest --mode focused --tests-root .careops-owner-review/catalogue/portfolio-scripts/checks test_standard_bootstrap.py
+      - name: Check out the exact public Decisions owner revision for review
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 334
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/careops
+          ref: 37382f8a4ed9258d879c2c245cc82f3616483a03
+          path: .careops-owner-review/decisions
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+      - name: Execute pinned Decisions packet tests (not integrated or native authority)
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 334
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.careops-owner-review/decisions/modules/careops-decisions
+        run: |
+          test "$(git -C .careops-owner-review/decisions rev-parse HEAD)" = 37382f8a4ed9258d879c2c245cc82f3616483a03
+          test "$(cat .careops-owner-review/decisions/.python-version)" = 3.15.1
+          git -C .careops-owner-review/decisions ls-files --stage -- modules/careops-decisions/reference/governance_packet.py modules/careops-decisions/reference/packet_qualification.py modules/careops-decisions/tests/reference/test_packet_qualification.py modules/careops-decisions/reference/packet-qualification.md
+          test -f .careops-owner-review/decisions/modules/careops-decisions/tests/reference/test_packet_qualification.py
+          python portfolio-scripts/run_tests.py --runner unittest --mode focused --tests-root .careops-owner-review/decisions/modules/careops-decisions/tests/reference test_packet_qualification.py

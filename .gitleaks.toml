@@ -27,3 +27,41 @@ condition = "AND"
 paths = ['''^modules/careops-decisions/powerplatform/src/seed/(medication-safety-sample-data|sample-governance-data)\.json$''']
 regexTarget = "line"
 regexes = ['''^\s*"(?:key|meetingKey|decisionKey|targetRecordKey)": "(?:decision\-msc\-2026\-05\-001|meeting\-medication\-safety\-2026\-05\-20|mfo\-msc\-2026\-05\-20\-ai\-minutes|minutes\-medication\-safety\-2026\-05\-20\-v1|minutes\-medication\-safety\-2026\-05\-20\-v2|tor\-medication\-safety\-v1|tor\-medication\-safety\-v2)",?\s*$''']
+
+# PR334 source review, 2026-11-15: only the five historical Process test findings.
+# Both full test blobs and their local HMAC consumers were inspected. The values
+# below are deliberately fictional test inputs, not endpoint authentication;
+# SECRET and OTHER_TEST_KEY at the call sites are Python variable references.
+# All conditions are required: exact commit, rule, path and complete source line.
+# No whole commit/path/rule is exempt. New commits and staged/non-Git inputs do
+# not satisfy these commit conditions, even when their bytes are identical.
+# privacy.yml reproduces the original findings with the pre-review config and
+# proves identical-source fresh commits remain detected by real Gitleaks 8.30.1.
+# Missing historical source objects or drifted blob IDs fail that qualification.
+
+# Reviewed test blob b15f22b4ed265bd35976c95c9ad89407f7c958e3; lines 17, 68, 119.
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "Reviewed historical Process synthetic HMAC inputs ca20fbb7"
+condition = "AND"
+commits = ["ca20fbb7c08b9f2c4d235b2ea959b8a2a8bd54a1"]
+paths = ['''^modules/careops-process/tests/test_email_observation\.py$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*SECRET = "synthetic-test-secret-with-at-least-32-bytes"\s*$''',
+  '''^\s*raw, pseudonym_secret="another synthetic secret of 32 bytes", observed_at=OBSERVED_AT\s*$''',
+  '''^\s*"From: somebody", pseudonym_secret=SECRET, observed_at=OBSERVED_AT\s*$''',
+]
+
+# Reviewed test blob a89f46bf7aa16ac472bb777f500b287ea4e2be6d; lines 17, 70.
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "Reviewed historical Process synthetic HMAC input and symbol 6cf02b31"
+condition = "AND"
+commits = ["6cf02b316262f3029aad9f05e112bd2cf40554ae"]
+paths = ['''^modules/careops-process/tests/test_email_observation\.py$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*TEST_KEY = "synthetic-test-secret-with-at-least-32-bytes"\s*$''',
+  '''^\s*raw, pseudonym_secret=OTHER_TEST_KEY, observed_at=OBSERVED_AT\s*$''',
+]
