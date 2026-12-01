@@ -4,7 +4,7 @@
 
 ## 1. Create the pilot List
 
-1. Verify the signed-in work account and destination; confirm this is an approved, empty test scope. Inspect existing Lists first; do not duplicate or overwrite an existing register.
+1. Verify the signed-in work account and destination. Inspect existing registry and participation Lists by purpose, fields and views, including Lists with different titles. If the site already records participation episodes, map the registry, facility, service and episode keys with the existing steward. An ended episode and a later rejoin can share one registry–facility–service key. Preserve both episodes and their evidence when building a current summary. Continue with creation only in an approved empty test scope.
 2. In Microsoft Lists select New list, then From Excel. Upload the supplied fictional workbook `Clinical_Registry_Import_Fictional.xlsx`. Select only the named `RegistryImport` table. Do not import instructions or the dictionary. Microsoft may save the upload in Site Assets; check access and retain only fictional material.
 3. At the mapping screen, preserve Title and exact stable column names where supported. Use the checklist below. Verify the count and text IDs (including 001 and 002); do not convert identifiers to numbers. Do not substitute a guessed field type if the needed type is not available. Record unresolved fields for manual creation and migration.
 4. Name the new List `CareOps Clinical Registry Register - PILOT` (display name); save to the nominated test location only. Confirm the location and distinct List identity. The manually created List need not have the generated internal name or native field GUIDs.
@@ -67,11 +67,11 @@ Target settings come from the physical manifest. Excel inference is not a schema
 | Active participation | ParticipationStatus = active |
 | Evidence unconfirmed | ParticipationStatus = unconfirmed; show evidence reference and observation date |
 | Joining pipeline | JoiningDecision = investigate or defer; show priority, decision and owner |
-| Review due | NextReviewDate on or before [Today] AND not empty; verify native filter behaviour |
-| Assurance exceptions | AssuranceStatus = amber or red; show evidence and next review |
+| Review due | Include a populated NextReviewDate on or before [Today]. Also include active participation with a blank NextReviewDate. |
+| Assurance exceptions | Include amber or red AssuranceStatus. Also include active participation with AssuranceStatus = not-assessed. Show the evidence and next review. |
 | Material variation | VariationStatus = under-review or unwarranted; show improvement reference |
 
-Configure native views using actual internal fields. Preserve textual status labels even if coloured. Do not treat filters as permissions.
+Configure native views using the actual internal fields. Use a fictional active record with a blank review date and unassessed assurance to verify that both exception views display it. Preserve textual status labels even if coloured. Verify permissions separately.
 
 ## 4. Qualification and rollback
 
@@ -80,6 +80,8 @@ Test unique ID/key conflicts, default choices, date/time interpretation, fixture
 If a create or configuration step fails, record the exact object and observed state. No destructive schema repair; do not delete/recreate or apply an incompatible Site Script to the Excel-created List. Withdraw an isolated pilot using the approved records route, only after owner decision.
 
 ## 5. Next release after acceptance
+
+When preparing the membership baseline, retain the source, observation date, facility, service and contribution route. Leave participation unconfirmed when a published list omits the site. An indirect contribution through a state registry supports only the relationship documented by the source.
 
 Catalogue Datasets/Resources/Assets and the registry remain separately selectable. Add views and grouped forms first, then optional Teams/Planner/standard flows only with owner consent and measurable benefit. Email delivery stays off. Source qualification and managed pre-push requirements remain separate.
 
