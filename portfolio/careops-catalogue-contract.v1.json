@@ -206,6 +206,13 @@
       "requiredByCore": false
     },
     {
+      "module": "clinical-services-planning-registry",
+      "owns": "Service and site identities, planning records, evidence and their approved release editions",
+      "catalogueProjection": "Read-only dataset and approved release resource references, with source identity, edition and access class",
+      "stage": "M3",
+      "requiredByCore": false
+    },
+    {
       "module": "careops-sim",
       "owns": "Independent Rust simulation engine and scenario results",
       "catalogueProjection": "synthetic input/scenario/result references only",
