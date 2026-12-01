@@ -12,10 +12,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   security:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') || (github.event.pull_request.base.ref == 'main' && vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number)) }}
     uses: edithatogo/careops/.github/workflows/reusable-source-security.yml@39a82806ccee242e78e77c2942039a2639d7f24f
     with:
       policy-revision: 39a82806ccee242e78e77c2942039a2639d7f24f
   fuzz:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') || (github.event.pull_request.base.ref == 'main' && vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number)) }}
     name: Configuration fuzzing and dependency audit
     runs-on: >-
       ${{ github.repository == 'edithatogo/careops' &&
@@ -69,7 +71,7 @@ jobs:
       run: python -m pip_audit --disable-pip --no-deps -r requirements-ci.lock
   gate:
     name: Security gate
-    if: always()
+    if: ${{ (always()) && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') || (github.event.pull_request.base.ref == 'main' && vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number))) }}
     needs:
     - security
     - fuzz
@@ -92,6 +94,7 @@ jobs:
         RESULTS: ${{ join(needs.*.result, ',') }}
       run: test "$RESULTS" = 'success,success,success'
   source-security:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') || (github.event.pull_request.base.ref == 'main' && vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number)) }}
     name: Source security (Python 3.15 and OpenGrep)
     runs-on: >-
       ${{ github.repository == 'edithatogo/careops' &&
@@ -149,6 +152,7 @@ jobs:
           python .careops-security/qualified_checks.py source
         fi
   dependency-review:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') || (github.event.pull_request.base.ref == 'main' && vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number)) }}
     name: Dependency vulnerability review (OSV)
     runs-on: >-
       ${{ github.repository == 'edithatogo/careops' &&

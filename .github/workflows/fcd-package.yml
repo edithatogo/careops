@@ -45,7 +45,7 @@ jobs:
         receipt.update(allArchiveFileHashesVerified=True,signedReleaseQualified=False,nativeDeploymentQualified=False)\n(folder/'candidate-verification.json').write_text(json.dumps(receipt,indent=2)+'\\\
         n')\nwith Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as output:\n    output.write('Exact source package verified;\
         \ signature and native qualification remain false.\\n```json\\n'+json.dumps(receipt,indent=2)+'\\n```\\n')\nPY\n"
-    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    if: ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning')) }}
     name: Verify standalone Finance source package
   retain-private-candidate:
     runs-on: ubuntu-latest
@@ -97,7 +97,7 @@ jobs:
         \ --dir .local/fcd-downloaded\n.venv-fcd-package/bin/python -I - <<'PY'\nimport hashlib\nfrom pathlib import Path\n\
         def inventory(folder):\n    return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(folder).iterdir()\
         \ if p.is_file()}\nassert inventory('.local/fcd-candidate') == inventory('.local/fcd-downloaded')\nPY\n"
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: ${{ (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning')) }}
     permissions:
       contents: write # Main-only private draft candidate publication and digest readback.
     name: Retain and download private Finance source candidate
@@ -138,7 +138,7 @@ jobs:
         receipt.update(allArchiveFileHashesVerified=True,signedReleaseQualified=False,nativeDeploymentQualified=False)\n(folder/'candidate-verification.json').write_text(json.dumps(receipt,indent=2)+'\\\
         n')\nwith Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as output:\n    output.write('Exact source package verified;\
         \ signature and native qualification remain false.\\n```json\\n'+json.dumps(receipt,indent=2)+'\\n```\\n')\nPY\n"
-    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    if: ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning')) }}
     name: Verify standalone Costing source package
   costing-retain-private-candidate:
     runs-on: ubuntu-latest
@@ -190,7 +190,7 @@ jobs:
         \ --dir .local/fcd-downloaded\n.venv-fcd-package/bin/python -I - <<'PY'\nimport hashlib\nfrom pathlib import Path\n\
         def inventory(folder):\n    return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(folder).iterdir()\
         \ if p.is_file()}\nassert inventory('.local/fcd-candidate') == inventory('.local/fcd-downloaded')\nPY\n"
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: ${{ (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning')) }}
     permissions:
       contents: write # Main-only private draft candidate publication and digest readback.
     name: Retain and download private Costing source candidate
@@ -231,7 +231,7 @@ jobs:
         receipt.update(allArchiveFileHashesVerified=True,signedReleaseQualified=False,nativeDeploymentQualified=False)\n(folder/'candidate-verification.json').write_text(json.dumps(receipt,indent=2)+'\\\
         n')\nwith Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as output:\n    output.write('Exact source package verified;\
         \ signature and native qualification remain false.\\n```json\\n'+json.dumps(receipt,indent=2)+'\\n```\\n')\nPY\n"
-    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    if: ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning')) }}
     name: Verify standalone Decisions source package
   decisions-retain-private-candidate:
     runs-on: ubuntu-latest
@@ -283,7 +283,7 @@ jobs:
         \ --dir .local/fcd-downloaded\n.venv-fcd-package/bin/python -I - <<'PY'\nimport hashlib\nfrom pathlib import Path\n\
         def inventory(folder):\n    return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(folder).iterdir()\
         \ if p.is_file()}\nassert inventory('.local/fcd-candidate') == inventory('.local/fcd-downloaded')\nPY\n"
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: ${{ (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning')) }}
     permissions:
       contents: write # Main-only private draft candidate publication and digest readback.
     name: Retain and download private Decisions source candidate

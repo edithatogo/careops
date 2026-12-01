@@ -14,8 +14,8 @@ concurrency:
 jobs:
   portfolio:
     name: Portfolio publication
-    if: ${{ github.server_url == 'https://github.com' }}
-    runs-on: ubuntu-latest
+    if: ${{ (github.server_url == 'https://github.com') && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') || (github.event.pull_request.base.ref == 'main' && vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number))) }}
+    runs-on: ${{ (github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') && format('careops-private-pr-{0}', github.event.number) || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
