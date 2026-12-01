@@ -689,6 +689,7 @@
     "conductor/tracks/medical_job_planning_20261113/pre-implementation-decisions.md",
     "conductor/tracks/medical_job_planning_20261113/requirements.md",
     "conductor/tracks/medical_job_planning_20261113/source-implementation-20261113.md",
+    "conductor/tracks/medical_job_planning_20261113/storage-preflight-receipt-20261201.md",
     "conductor/tracks/medical_onboarding_20261103/index.md",
     "conductor/tracks/medical_onboarding_20261103/metadata.json",
     "conductor/tracks/medical_onboarding_20261103/plan.md",
@@ -2669,6 +2670,7 @@
     "modules/careops-medical-job-planning/plan_records.py",
     "modules/careops-medical-job-planning/policy_rules.py",
     "modules/careops-medical-job-planning/storage-contract.json",
+    "modules/careops-medical-job-planning/storage_preflight.py",
     "modules/careops-ppg/.agents/skills/ppg-cited-evidence/SKILL.md",
     "modules/careops-ppg/.agents/skills/ppg-deliver/SKILL.md",
     "modules/careops-ppg/.careops-security/.gitattributes",
@@ -9778,7 +9780,8 @@
     "tests/test_mjp_negotiation.py",
     "tests/test_mjp_plan_records.py",
     "tests/test_mjp_policy_rules.py",
-    "tests/test_mjp_storage_contract.py"
+    "tests/test_mjp_storage_contract.py",
+    "tests/test_mjp_storage_preflight.py"
   ],
   "gitlinks": {
     ".agents/plugins/conductor": "6e8f9a860bcdd6a2c423473c12e745200688c633",
