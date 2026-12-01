@@ -1,0 +1,18 @@
+%% CareOps source release and workflow documentation assurance
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Reconcile current source, Conductor and owner] --> B[Prepare versioned JSON and Mermaid documents]
+    B --> C[Review exact changes and source inventory]
+    C --> D[Run focused tests on exact pinned local runtime]
+    D --> E[Verify diagram manifest, references and source consistency]
+    E --> F{Applicable full source and security checks pass?}
+    F -->|No| G[Resolve failures or retain blocker]
+    G --> B
+    F -->|Yes| H{Managed local pre-push privacy gate passes?}
+    H -->|No| G
+    H -->|Yes| I[Publish reviewed feature branch through normal Git path]
+    I --> J[Read-only CI on exact PR head]
+    J --> K{Required checks and review pass?}
+    K -->|No| G
+    K -->|Yes| L[Protected merge and readback]
+    L --> M[Source-qualified only; native and business gates remain separate]

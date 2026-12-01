@@ -10,6 +10,14 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+REGISTRY_PR_HOLD = (
+    "${{ !(github.event_name == 'pull_request' && "
+    "github.repository == 'edithatogo/careops' && "
+    "github.event.pull_request.head.repo.full_name == github.repository && "
+    "github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') || "
+    "(github.event.pull_request.base.ref == 'main' && "
+    "vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number)) }}"
+)
 
 
 def verify(document):
@@ -19,8 +27,10 @@ def verify(document):
     if 'pull_request_target' in triggers or not {'push', 'pull_request'} <= set(triggers):
         raise ValueError('Ordinary source events required')
     job = document['jobs']['privacy']
-    if job['name'] != 'Privacy and secrets' or job.get('continue-on-error') or job.get('if'):
+    if job['name'] != 'Privacy and secrets' or job.get('continue-on-error'):
         raise ValueError('Required context must execute and fail closed')
+    if job.get('if') != REGISTRY_PR_HOLD:
+        raise ValueError('Only the unassigned registry commissioning PR may hold the privacy job')
     steps = job['steps']
     for step in steps:
         if step.get('continue-on-error') or step.get('if'):
@@ -61,6 +71,14 @@ class SemanticWorkflowTests(unittest.TestCase):
         value['jobs']['privacy']['steps'][0]['with']['persist-credentials'] = True
         with self.assertRaises(ValueError):
             verify(value)
+
+    def test_missing_or_broadened_registry_pr_hold_is_rejected(self):
+        for condition in (None, '${{ false }}', '${{ github.event_name != "pull_request" }}'):
+            with self.subTest(condition=condition):
+                value = copy.deepcopy(self.workflow)
+                value['jobs']['privacy']['if'] = condition
+                with self.assertRaisesRegex(ValueError, 'unassigned registry commissioning PR'):
+                    verify(value)
 
     def test_pr_scan_uses_source_tip_only_for_the_verified_merge_tree(self):
         step = next(

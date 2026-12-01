@@ -123,3 +123,9 @@ See [short-, medium- and long-horizon assessment](platform-dependency-radar.md).
 * Microsoft Lists form configuration: https://learn.microsoft.com/en-us/sharepoint/dev/declarative-customization/list-form-configuration
 * PnP Modern Search documentation: https://microsoft-search.github.io/pnp-modern-search/
 * CareOps module catalog: ../../portfolio/module-catalog.md
+
+## Dataset admission boundary (proposed)
+
+Apply the [dataset admission and authority policy](dataset-admission.md) and [machine-readable policy](../../portfolio/catalogue-admission-policy.v1.json). Preserve source ownership and optional producers. Catalogue independently useful governed datasets and resources, not every row, file or pipeline intermediate; catalogue visibility does not grant underlying data access. Registry participation and external registry descriptions have distinct identities. This policy does not alter M1 scope or imply native enforcement.
+
+See [typed-definition companions](typed-definitions.md) for source definitions, independent of catalogue admission.

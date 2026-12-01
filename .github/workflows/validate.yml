@@ -14,8 +14,11 @@ concurrency:
 jobs:
   portfolio:
     name: Portfolio publication
-    if: ${{ github.server_url == 'https://github.com' }}
-    runs-on: ubuntu-latest
+    if: ${{ (github.server_url == 'https://github.com') && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') || (github.event.pull_request.base.ref == 'main' && vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number))) }}
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') ||
+          (github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') && format('careops-private-pr-{0}', github.event.number) || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,3 +28,51 @@ jobs:
       - name: Validate publication boundary
         shell: pwsh
         run: ./portfolio-scripts/Test-Portfolio.ps1
+  sharepoint-bootstrap:
+    if: ${{ github.repository == 'edithatogo/careops' && ((github.event_name == 'push' && github.ref == 'refs/heads/main' && github.ref_protected) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main' && vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number))) }}
+    name: SharePoint declarative contracts (3.15.1)
+    runs-on: ${{ github.event_name == 'push' && 'careops-private-main' || format('careops-private-pr-{0}', github.event.number) }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: python_runtime
+        with:
+          python-version: '3.15.1'
+      - name: Select verified repository-local Python
+        env:
+          SELECTED_PYTHON: ${{ steps.python_runtime.outputs.python-path }}
+          EXPECTED_PYTHON: '3.15.1'
+        run: |
+          if [ -e "$GITHUB_WORKSPACE/.venv-careops-ci" ] || [ -L "$GITHUB_WORKSPACE/.venv-careops-ci" ]; then
+            echo 'Refusing a pre-existing helper environment.' >&2
+            exit 1
+          fi
+          "$SELECTED_PYTHON" -I -m venv "$GITHUB_WORKSPACE/.venv-careops-ci"
+          "$GITHUB_WORKSPACE/.venv-careops-ci/bin/python" -I - <<'PYCODE'
+          import os, pathlib, platform, sys
+          expected = pathlib.Path(os.environ['GITHUB_WORKSPACE']) / '.venv-careops-ci'
+          if platform.python_version() != os.environ['EXPECTED_PYTHON'] or pathlib.Path(sys.prefix).resolve() != expected.resolve() or sys.prefix == sys.base_prefix or pathlib.Path('.python-version').read_text().strip() != os.environ['EXPECTED_PYTHON']:
+              raise SystemExit('Expected the selected repository-local Python 3.15.1 environment.')
+          PYCODE
+          echo "$GITHUB_WORKSPACE/.venv-careops-ci/bin" >> "$GITHUB_PATH"
+      - name: Registry and catalogue regression checks
+        run: |
+          python -I -m pip install --require-hashes -r requirements-ci.lock
+          python -m unittest discover -s portfolio-scripts/checks -p test_standard_bootstrap.py -v
+          python -m unittest discover -s portfolio-scripts/checks -p test_registry_import.py -v
+          python -m unittest discover -s portfolio-scripts/checks -p test_registry_episodes.py -v
+          python -m unittest discover -s portfolio-scripts/checks -p test_typed_definitions.py -v
+          python portfolio-scripts/typed_definitions.py
+          python -m unittest discover -s portfolio-scripts/checks -p test_workflow_documents.py -v
+          python portfolio-scripts/check_workflow_documents.py
+          python -m unittest discover -s portfolio-scripts/checks -p test_wireframe_documents.py -v
+          python portfolio-scripts/check_wireframe_documents.py
+      - name: Generate fictional commissioning outputs (local runner only)
+        run: |
+          python portfolio-scripts/standard_bootstrap.py --module careops-registry-participation --output "$RUNNER_TEMP/registry-schema"
+          python portfolio-scripts/registry_import.py --output "$RUNNER_TEMP/registry-import"
+          python portfolio-scripts/typed_definitions.py --output "$RUNNER_TEMP/typed-dictionaries"

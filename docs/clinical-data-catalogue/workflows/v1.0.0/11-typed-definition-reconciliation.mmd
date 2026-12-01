@@ -1,0 +1,19 @@
+%% CSV inventory and typed definition reconciliation
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Enumerate tracked CSV definitions and exact source identities] --> B{Definition, fixture, configuration or dated output?}
+    B -->|Dated output| C[Retain original; assess producer-level schema separately]
+    B -->|Definition or fixture or configuration| D[Identify existing source-owner contract]
+    D --> E{Authoritative declared type available?}
+    E -->|Yes| F[Derive types and constraints from source contract]
+    E -->|No| G[Propose logical types; unknown native settings remain null]
+    F --> H[Versioned companion JSON descriptor]
+    G --> H
+    H --> I[Validate structure and compare headings, order and source hashes]
+    I --> J{Compatible with current source?}
+    J -->|No| K[Refuse and obtain owner reconciliation]
+    K --> D
+    J -->|Yes| L[Generate human-readable dictionaries]
+    L --> M[Owner reviews provisional fields and semantics]
+    M --> N[Preserve all original CSV consumers and fixture hashes]
+    N --> O[Separate catalogue admission and native deployment decisions]

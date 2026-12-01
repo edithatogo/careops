@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "definitionId": "improvement-initiatives-feed",
+  "version": "1.0.0-proposed",
+  "ownerModule": "careops-improvement",
+  "category": "synthetic-feed",
+  "sourceRevision": "82b8ec04ae32d36153d770a11d93c9794895dab3",
+  "sourceFiles": [
+    {
+      "path": "modules/careops-improvement/examples/feeds/initiatives.csv",
+      "blobSHA": "360bbb8d8f972a90d6831ad47f71c8fa31e3cc96"
+    }
+  ],
+  "authority": null,
+  "typeStatus": "proposed-review-required",
+  "sensitivity": null,
+  "recordGrain": "Example feed row, not native List authority.",
+  "deploymentAuthorized": false,
+  "catalogueAdmission": "source-only-until-reviewed",
+  "fields": [
+    {
+      "name": "RowKey",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "InitiativeId",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "Title",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "Revision",
+      "logicalType": "integer",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    }
+  ]
+}

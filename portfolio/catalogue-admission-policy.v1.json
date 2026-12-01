@@ -1,0 +1,55 @@
+{
+  "policyId": "careops.catalogue.admission",
+  "version": "1.0.0-proposed",
+  "status": "source-candidate-not-adopted",
+  "owner": "careops-catalogue",
+  "scope": "Organisation-neutral dataset and reusable information product discovery; not operational records or a data warehouse",
+  "architecture": "docs/clinical-data-catalogue/dataset-admission.md",
+  "baseContract": "portfolio/careops-catalogue-contract.v1.json",
+  "authority": {
+    "catalogue": "Discoverable metadata, dataset/resource identities and reviewed references",
+    "source": "Operational rows, business decisions, access, processing and retention",
+    "softwareInventory": "Module and deployment inventories; not evidence of live datasets"
+  },
+  "admission": {
+    "decisionValues": ["discoverable", "restricted-discovery", "source-only", "prohibited"],
+    "default": "source-only",
+    "requiredForAdmission": ["independent-discovery-value", "durable-or-reproducible", "defined-purpose-and-grain", "accountable-owner", "canonical-source-and-stable-id", "lifecycle-and-verification", "approved-metadata-audience", "classification-and-permitted-access-route"],
+    "metadataAccessIndependentOfDataAccess": true,
+    "sourceOwnerReviewRequired": true,
+    "sourceAvailabilityStates": ["proposed", "external-reference", "synthetic", "configured", "deployed", "verified-operational"],
+    "defaultResourceMode": "source-qualified-reference",
+    "copyRequiresSeparateAuthority": true,
+    "automaticallyAdmitAllProducerOutputs": false,
+    "unknownOrUnsafeMetadata": "source-only",
+    "noSourceWriteBack": true
+  },
+  "grain": {
+    "dataset": "Coherent product with independent discovery value, purpose, ownership, access boundary or lifecycle",
+    "resource": "Representation, documentation, distribution, semantic model or approved link associated with a dataset",
+    "lineage": "Versioned source/derivative relationship; not automatic copying or publication",
+    "operationalRecord": "Never separately catalogued merely because a source row exists",
+    "intermediateArtifact": "Source-only unless deliberately qualified as durable reusable product"
+  },
+  "registryBoundary": {
+    "externalRegistry": "Catalogue dataset/reference if admitted; does not imply local participation or access",
+    "localParticipation": "Catalogue_RegistryParticipation owns the registry/facility/service relationship; optional DatasetID points to matching external registry description",
+    "localExtractOrDerivedProduct": "Separate DatasetID only after independent admission; source and permissions preserved",
+    "participationRegisterDataset": "Optional single catalogue entry describing the register as a whole; no row mirroring"
+  },
+  "prohibitedContent": ["credentials-or-tokens", "bearer-or-signed-sharing-links", "unapproved-identifiable-records", "private-operational-exports-in-git"],
+  "medallion": {
+    "stagesAreLogical": true,
+    "stageDoesNotGrantAccess": true,
+    "catalogueEveryIntermediateStage": false,
+    "publishedReleaseRequiresVerifiedAuthority": true
+  },
+  "commissioning": {
+    "manualStewardReviewFirst": true,
+    "optionalReadOnlyAdaptersAfterCore": true,
+    "preserveExistingCatalogueM1": true,
+    "preserveIndependentRegistryRA1": true,
+    "nativeEnforcementImplemented": false,
+    "testsToQualify": ["duplicate-source-id", "restricted-metadata-denial", "underlying-resource-denial", "stale-link-and-withdrawal", "source-unavailable", "no-source-row-replication", "no-implicit-publication"]
+  }
+}

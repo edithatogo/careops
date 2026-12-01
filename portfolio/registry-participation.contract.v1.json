@@ -1,0 +1,93 @@
+{
+  "contractId": "careops.catalogue.registry-participation",
+  "version": "1.0.0-proposed",
+  "status": "source-candidate-not-deployed",
+  "owner": "careops-catalogue",
+  "organisationNeutral": true,
+  "physicalManifest": "portfolio/registry-participation.sharepoint.v1.json",
+  "adapter": "careops-registry-participation",
+  "domain": {
+    "grain": "one registry, facility and service relationship in one deployment scope",
+    "identity": "ParticipationID UUID allocated once, independent of SharePoint ID",
+    "businessKey": "RegistrySourceID|FacilityCode|ServiceCode; canonical lowercase ASCII codes, nonempty; no pipes within codes; unique; maximum 255 characters",
+    "optionalCatalogueReference": "DatasetID UUID: optional verified reference to matching external registry description if already admitted; neither local cohort/extract identity nor prerequisite for participation",
+    "authority": "In a standalone deployment the participation List owns current relationships. An existing episode register owns its episode keys, dates and predecessor links. Use the read-only episode index and map reviewed episode editions to relationship keys. Registry reports, decisions and approvals stay with their original sources."
+  },
+  "rules": [
+    {
+      "id": "REG-01",
+      "rule": "Unconfirmed is not negative evidence. Active requires positive-confirmed; not-participating requires negative-confirmed; inactive/ceased require affirmative documented evidence; not-applicable requires confirmed applicability assessment."
+    },
+    {
+      "id": "REG-02",
+      "rule": "Confirmed, conflicting or no-evidence-found status requires an evidence reference or URL and observation date; no-evidence-found records searched scope/date, not nonparticipation."
+    },
+    {
+      "id": "REG-03",
+      "rule": "Approved or declined joining decision requires a source-qualified human decision reference. List status grants no permission or authority."
+    },
+    {
+      "id": "REG-04",
+      "rule": "Eligible and submitted counts are nonnegative whole numbers measured over the same explicit half-open interval [start, end). Submitted cannot exceed eligible; zero eligible means capture proportion undefined. Null is unknown. Do not average ratios without denominators."
+    },
+    {
+      "id": "REG-05",
+      "rule": "Dates supplied as UTC ISO instants. Excel date serials are UTC wall time without embedded timezone; confirm SharePoint regional interpretation during import."
+    },
+    {
+      "id": "REG-06",
+      "rule": "Green/amber/red requires active participation and accountable steward review reference and date; unknown is not green. No automatic clinical or practitioner performance determination."
+    },
+    {
+      "id": "REG-07",
+      "rule": "Warranted/unwarranted or closed-remeasured variation requires an improvement or clinical review reference. Urgent concerns follow existing safety escalation without waiting for register review."
+    },
+    {
+      "id": "REG-08",
+      "rule": "No identifiable patient or practitioner records, real tenant bindings, private report URLs or operational exports in Git. Do not aggregate small sensitive cells without authority."
+    },
+    {
+      "id": "REG-09",
+      "rule": "No duplication of CareOps Decisions, Approve, PPG, Incidents, Planner or Catalogue metadata authority. Use source-qualified references."
+    },
+    {
+      "id": "REG-10",
+      "rule": "Manual Excel import is a separate provisioning route; reconcile actual field IDs, constraints, indexes, dates, choice vocabularies and permissions. Do not apply generated Site Script over inferred IDs without an explicit adapter/migration."
+    },
+    {
+      "id": "REG-11",
+      "rule": "Apply catalogue admission policy to external registry descriptions, the participation register as a whole and separately governed derived products. Do not mirror individual participation records or infer CHHHS access/participation from catalogue admission."
+    }
+  ],
+  "formatPolicy": {
+    "authority": "versioned JSON manifest and supported Microsoft site-script actions",
+    "manualIntake": "typed XLSX with named Excel table, one row per participation",
+    "interchange": "CSV/JSON (CSV not typed schema)",
+    "derived": "site scripts, columns dictionary, desired inventory, workbook, native views/forms formatting; never treat formatting as access control",
+    "private": "generated binaries, bindings, operational data and native receipts outside Git"
+  },
+  "accreditation": {
+    "direct": [
+      "NSQHS 1.08",
+      "NSQHS 1.09",
+      "NSQHS 1.28"
+    ],
+    "scope": "CQR framework mapping; supporting governance and consumer partnership assessed by local governance owner; no accreditation claim"
+  },
+  "release": {
+    "sourceOnly": true,
+    "nativeWrites": false,
+    "email": false,
+    "automation": false,
+    "standardM365Only": true,
+    "requiredChecks": [
+      "source contract and compiler regression",
+      "typed fixture and XLSX structural tests",
+      "managed pre-push privacy gate",
+      "native exact schema readback",
+      "denied access and recovery",
+      "owner acceptance"
+    ]
+  },
+  "catalogueAdmissionPolicy": "portfolio/catalogue-admission-policy.v1.json"
+}

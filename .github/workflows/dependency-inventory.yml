@@ -16,7 +16,9 @@ jobs:
   inventory:
     name: Submit and verify installed CI packages
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: write # Only this trusted main job submits dependency metadata.

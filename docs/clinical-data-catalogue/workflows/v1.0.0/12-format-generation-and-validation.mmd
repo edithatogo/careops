@@ -1,0 +1,20 @@
+%% JSON, XLSX and CSV companion generation
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Approved or explicitly provisional typed JSON descriptor] --> B[Validate schema, identity and source provenance]
+    B --> C{Valid current descriptor?}
+    C -->|No| D[Fail closed; no silent type inference]
+    C -->|Yes| E[Generate JSON companion]
+    C -->|Yes| F[Generate XLSX field dictionary]
+    C -->|Yes| G[Generate CSV compatibility dictionary]
+    C -->|Yes| H{Selected native physical manifest exists?}
+    H -->|Yes| I[Generate Site Script and desired inventory]
+    H -->|No| J[No deployment configuration inferred]
+    E --> K[Compare field order, types and constraints]
+    F --> K
+    G --> K
+    K --> L[Verify unknowns, literal text, date precision and no formulas]
+    L --> M{Reconciliation passes?}
+    M -->|No| D
+    M -->|Yes| N[Private generated artifacts for human review]
+    I --> O[Separate authorised native qualification]

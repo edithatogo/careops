@@ -1,0 +1,20 @@
+%% Registry, catalogue and typed-definition delivery gates
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[RA0 source contract and candidate] --> B{Exact-runtime and managed source gates accepted?}
+    B -->|No| C[Record source blocker; no native writes]
+    B -->|Yes| D[RA1 approved test List and native acceptance, indicative weeks 1-2]
+    D --> E{Native owner accepts schema, permissions and recovery?}
+    E -->|No| F[Reconcile or stop]
+    F --> D
+    E -->|Yes| G[RA2 approved participation baseline and assurance, weeks 2-4]
+    G --> H[RA3 optional workflows and integrations if justified, weeks 5-8]
+    H --> I[RA4 six-month and annual maturity review]
+    G --> I
+    J[TD0-TD3 definition inventory and source validation] --> K[TD4 source-owner review]
+    K --> L[TD5 selected native qualification if needed]
+    M[Catalogue M0-M1 two Lists and one Library] --> N[Separate Catalogue core acceptance]
+    N --> O[Optional M2-M4 enhancements]
+    N -->|Optional admitted references| G
+    I --> P[Record actual evidence; archive only accepted work]
+    L --> P
