@@ -1,0 +1,20 @@
+%% Schema drift, partial application and recovery
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Approved resource scope and desired inventory] --> B[Read actual native schema and resource identities]
+    B --> C{Readback complete and authorised?}
+    C -->|No| D[Refuse native write and retain private blocker]
+    C -->|Yes| E{Existing identities and types compatible?}
+    E -->|No| F[Review explicit mapping or migration]
+    F -->|Not approved| D
+    F -->|Approved and qualified| B
+    E -->|Yes| G[Plan additive changes only]
+    G --> H[Apply within approved scope]
+    H --> I[Read back actual state even after failed response]
+    I --> J{Expected state verified?}
+    J -->|No| K[Preserve records and reconcile remaining operations]
+    K --> B
+    J -->|Yes| L[Test no-op rerun and version recovery]
+    L --> M{Tests pass?}
+    M -->|No| D
+    M -->|Yes| N[Retain private receipt and owner sign-off]

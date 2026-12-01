@@ -1,0 +1,23 @@
+%% Clinical variation, safety escalation and remeasurement
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Registry report or outlier notification] --> B{Potential urgent safety concern?}
+    B -->|Yes| C[Use existing clinical safety and incident escalation now]
+    B -->|No| D[Clinical owner validates data and cohort]
+    C --> D
+    D --> E{Reliable comparison?}
+    E -->|No| F[Correct data or seek clarification]
+    F --> D
+    E -->|Yes| G[Accountable multidisciplinary clinical review]
+    G --> H{Variation warranted?}
+    H -->|Yes| I[Document clinical rationale and evidence]
+    H -->|Uncertain| J[Investigate system factors and evidence gaps]
+    J --> G
+    H -->|No| K[Agree improvement intervention with owner and due date]
+    K --> L[Link existing quality, risk or action record]
+    L --> M[Re-measure comparable outcome]
+    M --> N{Effect verified and closure accepted?}
+    N -->|No| K
+    N -->|Yes| O[Record closure and improvement evidence]
+    I --> P[Update register variation status and governance report]
+    O --> P

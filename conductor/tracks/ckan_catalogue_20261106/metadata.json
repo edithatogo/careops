@@ -95,5 +95,22 @@
     "standaloneRepositoryRequired": false,
     "upstreamCKANRuntimeImported": false,
     "admissionRule": "Register actual integrated source and reconcile source/delivery inventories only when an implemented and verified module is admitted; planning references alone do not qualify it."
+  },
+  "typedDefinitionExtension": {
+    "workPacket": "conductor/tracks/ckan_catalogue_20261106/typed-definitions.md",
+    "inventory": "portfolio/typed-definition-inventory.v1.json",
+    "status": "source-candidate-pending-qualified-tests",
+    "nativeDeploymentEstablished": false
+  },
+  "registryAssuranceExtension": {
+    "workPacket": "conductor/tracks/ckan_catalogue_20261106/registry-assurance.md",
+    "adapter": "careops-registry-participation",
+    "status": "source-candidate-pending-qualified-tests",
+    "independentlySelectable": true,
+    "parentM1Unchanged": true,
+    "nativeDeploymentEstablished": false,
+    "workflowManifest": "docs/clinical-data-catalogue/workflows/v1.0.0/manifest.json",
+    "wireframeManifest": "docs/clinical-data-catalogue/wireframes/v1.0.0/manifest.json",
+    "admissionPolicy": "portfolio/catalogue-admission-policy.v1.json"
   }
 }

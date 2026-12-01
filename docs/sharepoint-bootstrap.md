@@ -129,3 +129,7 @@ URLs or tenant bindings to GitHub/GitLab. Source control holds schemas, exporter
 fictional fixtures and recovery instructions. Restrict restore writes and preserve
 original domain IDs while mapping any new native IDs. The exporter and restore
 automation are roadmap work; this change supplies the contract and setup generator.
+
+## Registry participation extension
+
+The separately selectable `careops-registry-participation` adapter creates one List; see [registry participation](clinical-data-catalogue/registry-participation.md) and the [declarative provisioning skill](../.github/skills/sharepoint-declarative-provisioning/SKILL.md). JSON remains the reusable deployment format. Prefer a typed XLSX named table for site-owner initial import, CSV/JSON for interchange. Workbook-created field identities/settings must be verified and mapped before applying a generated Site Script to that scope.

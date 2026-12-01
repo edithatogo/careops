@@ -1,0 +1,19 @@
+%% Dataset and resource admission decision
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Source owner proposes information asset] --> B{Prohibited content or unsafe disclosure?}
+    B -->|Yes| C[Prohibit unsafe content; separately assess safe metadata]
+    B -->|No| D{Independent durable discovery value?}
+    D -->|No| E[Source-only default]
+    D -->|Yes| F{Purpose, grain, owner, identity and lifecycle known?}
+    F -->|No| E
+    F -->|Yes| G[Choose dataset, resource or lineage reference]
+    G --> H{Metadata audience and access route approved?}
+    H -->|No| E
+    H -->|Yes| I{Restricted discovery needed?}
+    I -->|Yes| J[Restricted discovery with verified metadata boundary]
+    I -->|No| K[Discoverable to approved audience]
+    J --> L[Register source-qualified identity and permitted links]
+    K --> L
+    L --> M[Verify actual underlying access separately]
+    M --> N[Periodic owner review and withdrawal]

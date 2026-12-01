@@ -14,7 +14,10 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = 'https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json'
-MANIFESTS = {'careops-catalogue': 'portfolio/careops-catalogue-sharepoint.v1.json'}
+MANIFESTS = {
+    'careops-catalogue': 'portfolio/careops-catalogue-sharepoint.v1.json',
+    'careops-registry-participation': 'portfolio/registry-participation.sharepoint.v1.json',
+}
 TYPES = frozenset({'Text', 'Note', 'Number', 'Boolean', 'DateTime', 'Choice', 'URL'})
 NAME = re.compile(r'[A-Za-z][A-Za-z0-9_]{0,31}\Z')
 TITLE_ID = 'fa564e0f-0c70-4ab9-b863-0177e6ddd247'

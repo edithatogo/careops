@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CareOps typed data definition descriptor v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "definitionId",
+    "version",
+    "ownerModule",
+    "category",
+    "sourceRevision",
+    "sourceFiles",
+    "authority",
+    "typeStatus",
+    "sensitivity",
+    "recordGrain",
+    "deploymentAuthorized",
+    "catalogueAdmission",
+    "fields"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "definitionId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9-]*$"
+    },
+    "version": {
+      "type": "string"
+    },
+    "ownerModule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceRevision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sourceFiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "blobSHA"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "blobSHA": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        }
+      }
+    },
+    "authority": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "typeStatus": {
+      "enum": [
+        "declared-native-design",
+        "proposed-review-required"
+      ]
+    },
+    "sensitivity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recordGrain": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "deploymentAuthorized": {
+      "const": false
+    },
+    "catalogueAdmission": {
+      "const": "source-only-until-reviewed"
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "logicalType",
+          "nativeType",
+          "choices",
+          "required",
+          "unique",
+          "indexed",
+          "default",
+          "description",
+          "unit",
+          "format",
+          "constraintStatus"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "logicalType": {
+            "enum": [
+              "string",
+              "integer",
+              "number",
+              "boolean",
+              "date-time"
+            ]
+          },
+          "nativeType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "choices": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "required": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "unique": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "indexed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "default": {},
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "format": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "constraintStatus": {
+            "enum": [
+              "not-declared",
+              "declared",
+              "partially-declared"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

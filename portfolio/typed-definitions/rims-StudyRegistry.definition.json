@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "definitionId": "rims-StudyRegistry",
+  "version": "1.0.0-proposed",
+  "ownerModule": "careops-rims",
+  "category": "sharepoint-list",
+  "sourceRevision": "82b8ec04ae32d36153d770a11d93c9794895dab3",
+  "sourceFiles": [
+    {
+      "path": "portfolio/rims/sharepoint/csv-headings/StudyRegistry.csv",
+      "blobSHA": "8b940e8d27e32b4934a322b755eb1bcdc207c1d6"
+    }
+  ],
+  "authority": {
+    "path": "portfolio/rims/sharepoint/lists.recreation.json",
+    "blobSHA": "680f6f0bb3efb62418b9fafe3f85247c0fe60f5a",
+    "kind": "existing-native-design",
+    "nativeReadback": false
+  },
+  "typeStatus": "declared-native-design",
+  "sensitivity": "ordinary",
+  "recordGrain": "One source-defined StudyRegistry row; preserve existing internal names and versioning.",
+  "deploymentAuthorized": false,
+  "catalogueAdmission": "source-only-until-reviewed",
+  "fields": [
+    {
+      "name": "StudyKey",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Identifier/reference remains literal text; do not infer numeric or URL type.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "RegistryID",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Identifier/reference remains literal text; do not infer numeric or URL type.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "Title",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "SponsorKey",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Identifier/reference remains literal text; do not infer numeric or URL type.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "Status",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "SourceHash",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Identifier/reference remains literal text; do not infer numeric or URL type.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    }
+  ]
+}

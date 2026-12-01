@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "definitionId": "ppg-autofill-fixture",
+  "version": "1.0.0-proposed",
+  "ownerModule": "careops-ppg",
+  "category": "hash-bound-fixture",
+  "sourceRevision": "82b8ec04ae32d36153d770a11d93c9794895dab3",
+  "sourceFiles": [
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF01.csv",
+      "blobSHA": "2fe5ca566d2679273497513638a43ed28bc4aee0"
+    },
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF02.csv",
+      "blobSHA": "e9755ce05e51eaba539206056194f3b2f4d6664d"
+    },
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF03.csv",
+      "blobSHA": "c4a96bf95ca0cd94a45403012e60d572475112d7"
+    },
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF04.csv",
+      "blobSHA": "4758d5822e1e43a5a23885115a52cb97a9f10c75"
+    },
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF05.csv",
+      "blobSHA": "e3221e1fb5f85f18fe2980b9438944945e2245a8"
+    },
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF06.csv",
+      "blobSHA": "0d88c9b3da6bf67b71bda7efa5855ee4a0367341"
+    }
+  ],
+  "authority": null,
+  "typeStatus": "proposed-review-required",
+  "sensitivity": null,
+  "recordGrain": "Six original hash-bound CSV inputs share a shape; do not rewrite, replace or requalify the original native tests.",
+  "deploymentAuthorized": false,
+  "catalogueAdmission": "source-only-until-reviewed",
+  "fields": [
+    {
+      "name": "DocumentKind",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "Title",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "Body",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Fictional source content including negative/instruction cases. Treat as data, not commands.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    }
+  ]
+}
