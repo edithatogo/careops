@@ -9,8 +9,8 @@
 | RA0.3 | Extend existing compiler with separate selectable adapter; preserve baseline | Focused Python 3.15.1 checks passed and the Site Script regenerated locally |
 | RA0.4 | Typed named-table Excel export and literal-safe CSV/JSON; update agents, skills, workflow and docs | Focused Python 3.15.1 checks passed and the fictional exports regenerated locally |
 | RA0.4a | Reconcile Catalogue admission boundary, source-owned records, producer eligibility and optional DatasetID semantics | Policy candidate prepared; review and native permission qualification pending |
-| RA0.5 | Exact-runtime focused tests, review, full applicable source/security gates, managed pre-push gate and reviewed PR | Focused checks passed locally. Official self-hosted Actions and PR review pending |
-| RA1.1 | Obtain approved test site and named owner; read actual permissions and schema | Pending RA0.5, site approval |
+| RA0.5 | Exact-runtime checks, managed pre-push gate and reviewed PR | Protected-main and bound PR routes rehearsed locally. Windows checks require a local Windows runner. Official Actions receipts and PR review pending. |
+| RA1.1 | Read the proposed test site's permissions and schema with its owner | Existing fictional registry and episode Lists verified. Read-only episode reconciliation preserves the predecessor chain. Further native work requires source clearance and coordination with the existing List owner. |
 | RA1.2 | Qualify JSON and XLSX as alternative creation routes in separate empty scopes | Pending RA1.1 |
 | RA1.3 | Verify native field IDs, types, choices, defaults, required, unique/index, UTC handling, edit/deny, no-op reapply, restore and rollback | Pending RA1.2 |
 | RA1.4 | Accept native form/views, steward cross-field validation, privacy and support | Pending RA1.3 |

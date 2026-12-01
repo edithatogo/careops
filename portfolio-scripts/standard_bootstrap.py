@@ -146,6 +146,11 @@ def validate_existing(desired: dict, observed: dict | None) -> None:
             fields[column_key] = column
         actual[key] = (resource, fields)
     for resource in desired['resources']:
+        if resource.get('module') == 'careops-registry-participation' and any(
+            {'registrykey', 'participationkey', 'scopekey', 'predecessorparticipationkey'} <= columns.keys()
+            for _, columns in actual.values()
+        ):
+            raise ValueError('Existing episode register requires reconciliation with registry_episodes.py')
         current = actual.get(resource['name'].casefold())
         if current is None:
             continue
@@ -251,17 +256,32 @@ def compile_plan(modules: list[str], *, root: Path = ROOT, existing: dict | None
     }
 
 
+def write_literal_csv(stream, header, rows):
+    """Write every string, including column names, as a spreadsheet literal."""
+    formula = re.compile(r'^[\s\ufeff]*[=+@-]')
+    writer = csv.writer(stream)
+    def write(row):
+        writer.writerow([
+            "'" + value if isinstance(value, str) and (
+                value.startswith(('\t', '\n', '\r')) or formula.match(value)
+            ) else value for value in row
+        ])
+    write(header)
+    for row in rows:
+        write(row)
+
+
 def csv_dictionary(inventory: dict) -> str:
     output = io.StringIO(newline='')
-    writer = csv.writer(output)
-    writer.writerow(['Resource', 'InternalName', 'Type', 'Required', 'Unique', 'Indexed', 'Choices', 'Default', 'FieldID'])
+    header = ['Resource', 'InternalName', 'Type', 'Required', 'Unique', 'Indexed', 'Choices', 'Default', 'FieldID']
+    rows = []
     for resource in inventory['resources']:
         for column in resource['fields']:
             cells = [resource['name'], column['name'], column['type'], column['required'],
                      column['unique'], column['indexed'], '|'.join(column.get('options', [])),
                      column.get('default', ''), column['id']]
-            # Dictionary exports may be opened in Excel; do not emit active formulas.
-            writer.writerow(["'" + v if isinstance(v, str) and v.lstrip().startswith(('=', '+', '-', '@')) else v for v in cells])
+            rows.append(cells)
+    write_literal_csv(output, header, rows)
     return output.getvalue()
 
 

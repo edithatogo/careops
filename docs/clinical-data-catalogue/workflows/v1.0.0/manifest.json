@@ -38,10 +38,11 @@
       "authorityReferences": [
         "docs/sharepoint-bootstrap.md",
         "portfolio/registry-participation.sharepoint.v1.json",
-        "docs/clinical-data-catalogue/registry-participation.md"
+        "docs/clinical-data-catalogue/registry-participation.md",
+        "portfolio-scripts/registry_episodes.py"
       ],
       "status": "design-only",
-      "sha256": "ab2056671fde256a62c21c415b88f801ed473a09758796f989bfa83c08214296"
+      "sha256": "c2861098c78658f4630ddeb1598bdb4a074035a89386994eac4e5ebac97967a0"
     },
     {
       "id": "04-participation-verification",

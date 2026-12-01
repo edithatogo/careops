@@ -56,12 +56,12 @@
         },
         {
           "path": ".github/workflows/clinical-hub.yml",
-          "sha256": "30913c86b0d45a6e5ac8ca3179512536d374e8632c6fde1b11910bada05fee12",
+          "sha256": "811e756bc47a9d157ed398c31b3e8ea04226b70d56b2aa685e8e18608004bc9a",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/credentialing-cross-module.yml",
-          "sha256": "fe6127e36fb84220c1b2275900655a76f7be81f38bf86525daa71d18e51a0091",
+          "sha256": "6fe0bec8623d85fc6b0899df14a05b04b568040c1bc1325aabaea7bcc17f85a9",
           "kind": "workflow"
         },
         {
@@ -71,7 +71,7 @@
         },
         {
           "path": ".github/workflows/credentialing-mvp-contracts.yml",
-          "sha256": "f9c3cc7dcf4d85f79c66117ffc5a70d7edaa42db5815a4ecff88f2a3338ba77c",
+          "sha256": "a07859644b107e85425a1dc0aa0a62159e9744ef9f4f9267bdf47b5fee16f859",
           "kind": "workflow"
         },
         {
@@ -81,12 +81,12 @@
         },
         {
           "path": ".github/workflows/delivery-policy.yml",
-          "sha256": "b963b2555eca5a03c132547d468043dee79ba29c5f14cf44da95c32c7d232e1a",
+          "sha256": "ce93d8a4f0c562692907434f39011ad12af4df9f0597a4def88405e6b879fded",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/dependency-inventory.yml",
-          "sha256": "4b039a9a78ca1b1cc144c8b4e057da19a119a2747cdc6f9945db5071ca58ca4d",
+          "sha256": "2dd58e9934cb97564afd9c5fa5a0019c6dc6f70e403a42686e4809385f488099",
           "kind": "workflow"
         },
         {
@@ -96,12 +96,12 @@
         },
         {
           "path": ".github/workflows/fcd-package.yml",
-          "sha256": "7d7e6352ba3246bded3bafce4c97a2aa9dc4f784aa14942c0cfd6a7b2ef08019",
+          "sha256": "70677aab3c9e4eb2d2ab3ed0f3f2e593887483bab9cea67700cdf3076933671b",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/fcd-source.yml",
-          "sha256": "bca5ce3ed4d32d421f134164afd26aed19467c9c258b078d1007102540b29dc1",
+          "sha256": "7265b952819f821465b7ff0fafe042d3f54ccbe12d77371effc4d982cc43b0bc",
           "kind": "workflow"
         },
         {
@@ -111,12 +111,12 @@
         },
         {
           "path": ".github/workflows/harness.yml",
-          "sha256": "c0872c338d2f7f04b1ece1fd949394dcd11b2c20e2bb923c49f4c4e66676e915",
+          "sha256": "6180e0bf19fc11d2411d6a84471bff6a4c6f8d1949ad8a065f0eaae98b4227cd",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/lock-refresh.yml",
-          "sha256": "9f58b80b257930e727267ab9bc061b9cec61d2a6157c15dfb9ce552f7113ed36",
+          "sha256": "b643ffba8d1ba2c9ecf58556d1dc3fdfbb17b60c14aa5500feaa00b001ddc8b2",
           "kind": "workflow"
         },
         {
@@ -126,12 +126,12 @@
         },
         {
           "path": ".github/workflows/native-m365-roadmap.yml",
-          "sha256": "da18307a8dc5b6f7a1d697e336aa1a6a51263de43d639568682996ddd91c6c22",
+          "sha256": "442808a7f7b8071c8181a28dd68b090323dfdf7c7077a81faad9179b9cb81f07",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/pilot-profiles.yml",
-          "sha256": "0fb06e311e89901e65a28f90c52d369f973c2731d55615762a98ce52d0394479",
+          "sha256": "bd4a23f7fce48eab0675789c13ceb50c6f3f4714c34a997db79f86febd772e6f",
           "kind": "workflow"
         },
         {
@@ -141,7 +141,7 @@
         },
         {
           "path": ".github/workflows/privacy.yml",
-          "sha256": "e08e192ebd235b00df8bb377dad12cea0857546a244d710c3592d6cd89fa4b96",
+          "sha256": "ac5090c0ce92d0b20cb2f6dde3220bc38600e4a892cb9004241900b6f606cbfe",
           "kind": "workflow"
         },
         {
@@ -156,7 +156,7 @@
         },
         {
           "path": ".github/workflows/public-source.yml",
-          "sha256": "6143cd78fc45fb5da266f2637bce96cf4f5145c0bbee1f3ef3615b3be33d392a",
+          "sha256": "856d3d92cfdfb30cea41c392d9c3a46e097e822ea5042a7158fd11e218e9ce43",
           "kind": "workflow"
         },
         {
@@ -165,8 +165,13 @@
           "kind": "workflow"
         },
         {
+          "path": ".github/workflows/research-observatory.yml",
+          "sha256": "0c66c94be6d0784988db0d881f35fac1bdce6ec887a4ec0397dff05d81e6009d",
+          "kind": "workflow"
+        },
+        {
           "path": ".github/workflows/reusable-source-security.yml",
-          "sha256": "8e6bf03b1eb5673e2ff59bd427ae3de2055cb12c5bf3025ba322d11326ca2bcf",
+          "sha256": "b453383324753f3a3351e649120cc6550c33bfed20ecb652e92e46088fd1a296",
           "kind": "workflow"
         },
         {
@@ -176,7 +181,7 @@
         },
         {
           "path": ".github/workflows/security.yml",
-          "sha256": "c0e78c516e0b91eab1d06f9b5e4e6ffa779d6c9ded9e8dc008d4748fac217afd",
+          "sha256": "16c7c78fde9417eba9c7bbeaa597421d5d86df04e3cd6fb3fd5bac2e0f991f85",
           "kind": "workflow"
         },
         {
@@ -186,7 +191,7 @@
         },
         {
           "path": ".github/workflows/validate.yml",
-          "sha256": "be964f4f778e58047eb9ef70390b03d5a159ca53faac3a9c8bc6b011153a4c9d",
+          "sha256": "7e12dfbd3f12156bfb999bcc856d2bc7060d41f285f293f734028a2ce82320ac",
           "kind": "workflow"
         },
         {
@@ -636,12 +641,12 @@
         },
         {
           "path": "requirements-ci.lock",
-          "sha256": "cc4d241fb1dd3e0c1d74a3a5f23721065c69f0c0741b90f36d4d01f07f3fe6d9",
+          "sha256": "a9e12094295eaa3784bada7e1474cd556654d9a842e55372ab7bc46e313a889f",
           "kind": "dependency-declaration"
         },
         {
           "path": "requirements-ci.txt",
-          "sha256": "4d212a5b90b34feef9d49a9e2703f7bd3b5fea0bb2e0ef8ad5eedf6412e9ab40",
+          "sha256": "760e4fb46eba8d6239a45ee891769d8012b8734ff4a3f8b3c465b775acdd18f8",
           "kind": "dependency-declaration"
         },
         {
@@ -9262,6 +9267,12 @@
         },
         {
           "path": "requirements-ci.txt",
+          "package": "defusedxml",
+          "version": "==0.7.1",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "requirements-ci.txt",
           "package": "pip-audit",
           "version": "==2.10.1",
           "ecosystem": "pypi"
@@ -10241,6 +10252,18 @@
           "immutable": true
         },
         {
+          "path": ".github/workflows/research-observatory.yml",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/research-observatory.yml",
+          "action": "actions/setup-python",
+          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "immutable": true
+        },
+        {
           "path": ".github/workflows/reusable-source-security.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
@@ -10273,7 +10296,7 @@
         {
           "path": ".github/workflows/security.yml",
           "action": "edithatogo/careops/.github/workflows/reusable-source-security.yml",
-          "revision": "acee469d12e7d90309d81aefb0f0d36ca15c7abc",
+          "revision": "39a82806ccee242e78e77c2942039a2639d7f24f",
           "immutable": true
         },
         {
@@ -10364,6 +10387,18 @@
           "path": ".github/workflows/validate.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/validate.yml",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/validate.yml",
+          "action": "actions/setup-python",
+          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
           "immutable": true
         }
       ],

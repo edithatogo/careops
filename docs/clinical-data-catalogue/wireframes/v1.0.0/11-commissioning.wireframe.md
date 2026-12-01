@@ -2,11 +2,13 @@
 
 [[ Commissioning guide | Scope | Schema | Acceptance ]]
 
-## Personal-site fictional pilot
+## Site-owner fictional pilot
 
 **No native deployment verified**
 
 ( ) Confirm selected site and approved test scope
+
+( ) Check for an existing episode List and preserve its history in the read-only index
 
 ( ) Choose one empty-scope creation route: Excel or authorised Site Script
 

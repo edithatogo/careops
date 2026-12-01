@@ -13,6 +13,7 @@ import subprocess
 from pathlib import Path, PurePosixPath
 
 from registry_import import write_xlsx
+from standard_bootstrap import write_literal_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = Path('portfolio/typed-definition-inventory.v1.json')
@@ -163,8 +164,7 @@ def write_bundle(definitions, output: Path):
         rows = list(dictionary_rows(d))
         (output / f'{stem}.definition.json').write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
         with (output / f'{stem}.definition.csv').open('w',encoding='utf-8',newline='') as f:
-            w = csv.writer(f); w.writerow(DICT_HEADERS)
-            w.writerows([["'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')) else x for x in row] for row in rows])
+            write_literal_csv(f, DICT_HEADERS, rows)
         write_xlsx(output / f'{stem}.definition.xlsx', fields, [dict(zip(DICT_HEADERS, row)) for row in rows], table_name='FieldDictionary', sheet_name='FieldDictionary')
 
 

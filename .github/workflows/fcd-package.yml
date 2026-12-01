@@ -9,7 +9,10 @@ permissions:
   contents: read
 jobs:
   package:
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') ||
+          'ubuntu-latest' }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
@@ -48,7 +51,10 @@ jobs:
     if: ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning')) }}
     name: Verify standalone Finance source package
   retain-private-candidate:
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') ||
+          'ubuntu-latest' }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
@@ -102,7 +108,10 @@ jobs:
       contents: write # Main-only private draft candidate publication and digest readback.
     name: Retain and download private Finance source candidate
   costing-package:
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') ||
+          'ubuntu-latest' }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
@@ -141,7 +150,10 @@ jobs:
     if: ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning')) }}
     name: Verify standalone Costing source package
   costing-retain-private-candidate:
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') ||
+          'ubuntu-latest' }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
@@ -195,7 +207,10 @@ jobs:
       contents: write # Main-only private draft candidate publication and digest readback.
     name: Retain and download private Costing source candidate
   decisions-package:
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') ||
+          'ubuntu-latest' }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
@@ -234,7 +249,10 @@ jobs:
     if: ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && (!(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning')) }}
     name: Verify standalone Decisions source package
   decisions-retain-private-candidate:
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') ||
+          'ubuntu-latest' }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:

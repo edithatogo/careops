@@ -6,7 +6,6 @@ No tenant calls, production input, operational export, or new dependencies.
 from __future__ import annotations
 
 import argparse
-import csv
 import math
 import re
 from datetime import datetime, timezone
@@ -247,10 +246,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     write_xlsx(args.output / 'registry-fixture.xlsx', fields, rows)
     with (args.output / 'registry-fixture.csv').open('x', encoding='utf-8', newline='') as stream:
-        writer = csv.writer(stream)
-        names = [f['name'] for f in fields]; writer.writerow(names)
-        for row in rows:
-            writer.writerow(["'" + v if isinstance(v, str) and v.lstrip().startswith(('=', '+', '-', '@')) else v for v in (row[n] for n in names)])
+        names = [f['name'] for f in fields]
+        boot.write_literal_csv(stream, names, ([row[name] for name in names] for row in rows))
     (args.output / 'registry-fixture.json').write_text(boot.canonical({'schemaVersion': 1, 'syntheticOnly': True, 'rows': rows}), encoding='utf-8')
     print('Fictional import package generated; verify native schema and date handling separately.')
 

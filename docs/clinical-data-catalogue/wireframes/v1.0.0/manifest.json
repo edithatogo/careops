@@ -234,7 +234,7 @@
       "id": "10-typed-definition-review",
       "file": "10-typed-definition-review.wireframe.md",
       "title": "Typed definition and field dictionary review",
-      "phase": "TD1\u2013TD4",
+      "phase": "TD1–TD4",
       "status": "design-only",
       "sha256": "b9c0f3e9e5fbea02796bdab9b6f941054a32796bbc91e53e37a5ea81204d6e25",
       "workflowReferences": [
@@ -252,9 +252,9 @@
       "id": "11-commissioning",
       "file": "11-commissioning.wireframe.md",
       "title": "SharePoint commissioning checklist",
-      "phase": "RA1.1\u2013RA1.4",
+      "phase": "RA1.1–RA1.4",
       "status": "design-only",
-      "sha256": "ea1190d0847938fee51f48b5003c55c23e095ed4093c461e1a7a3abb04260356",
+      "sha256": "fb6bc7643f3d8f84aad08a8e022371d1426d49b8dad67b8dad86d10741231780",
       "workflowReferences": [
         "docs/clinical-data-catalogue/workflows/v1.0.0/02-json-xlsx-provisioning.mmd",
         "docs/clinical-data-catalogue/workflows/v1.0.0/03-schema-reconciliation-recovery.mmd",

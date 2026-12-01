@@ -11,7 +11,7 @@
     "identity": "ParticipationID UUID allocated once, independent of SharePoint ID",
     "businessKey": "RegistrySourceID|FacilityCode|ServiceCode; canonical lowercase ASCII codes, nonempty; no pipes within codes; unique; maximum 255 characters",
     "optionalCatalogueReference": "DatasetID UUID: optional verified reference to matching external registry description if already admitted; neither local cohort/extract identity nor prerequisite for participation",
-    "authority": "Catalogue_RegistryParticipation List; original registry reports, decisions and approvals remain external authoritative records"
+    "authority": "In a standalone deployment the participation List owns current relationships. An existing episode register owns its episode keys, dates and predecessor links. Use the read-only episode index and map reviewed episode editions to relationship keys. Registry reports, decisions and approvals stay with their original sources."
   },
   "rules": [
     {
