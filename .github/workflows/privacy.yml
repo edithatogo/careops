@@ -81,24 +81,38 @@ jobs:
           .venv-careops-privacy/bin/python -I .careops-security/pre_push.py --ci-base "$base" --ci-tip "$TIP_REVISION"
       - name: Diagnose fixed public policy candidate
         if: ${{ failure() && github.event_name == 'pull_request' && github.event.number == 384 && github.event.pull_request.head.repo.full_name == github.repository }}
+        env:
+          CANDIDATE_TIP: ${{ github.event.pull_request.head.sha }}
         run: |
           .venv-careops-privacy/bin/python -I - <<'PYCODE'
           import importlib.util
           import json
+          import os
+          import re
           from pathlib import Path
           import subprocess
           
           root = Path.cwd()
           source = root / ".careops-security"
           base = "28d03a7a239fbafcd2b129ac7432705858cfeb66"
-          tip = "452b3f54b3327662f0de3dd671884510cbb7403a"
+          initial = "452b3f54b3327662f0de3dd671884510cbb7403a"
+          tip = os.environ["CANDIDATE_TIP"]
           def git(*args):
               return subprocess.check_output(["git", *args], stderr=subprocess.DEVNULL).decode().strip()
           
-          if git("show", "-s", "--format=%P", tip) != base:
+          if (not re.fullmatch(r"[a-f0-9]{40}", tip)
+                  or git("show", "-s", "--format=%P", initial) != base):
               raise SystemExit("Diagnostic scope mismatch.")
-          subprocess.run(["git", "merge-base", "--is-ancestor", tip, "HEAD"],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+          for ancestor, descendant in [(initial, tip), (tip, "HEAD")]:
+              subprocess.run(["git", "merge-base", "--is-ancestor", ancestor, descendant],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+          paths = set(git("diff", "--name-only", base, tip).splitlines())
+          allowed = set(git("diff", "--name-only", base, initial).splitlines()) | {
+              ".careops-security/gitleaks-reviewed.ignore",
+          }
+          commits = git("rev-list", tip, "--not", base).splitlines()
+          if not paths <= allowed or len(commits) > 5:
+              raise SystemExit("Diagnostic source scope changed.")
           spec = importlib.util.spec_from_file_location("reviewed_gate", source / "pre_push.py")
           gate = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(gate)
@@ -114,18 +128,17 @@ jobs:
                   raise gate.Refusal("diagnostic_result_unavailable")
               for group in response["findings"]:
                   item = items[group["identity"]]
+                  spans = []
                   for finding in group["details"]:
                       if gate.review_control_number(item, finding, policy):
                           continue
                       count += 1
-                      if count <= 200:
-                          print(json.dumps({
-                              "identity": item["identity"],
-                              "blob_sha256": item["blob_sha256"],
-                              "entity_index": finding["entity_index"],
-                              "start": finding["start"],
-                              "end": finding["end"],
-                          }, sort_keys=True))
+                      if count <= 1000:
+                          spans.append([finding["entity_index"], finding["start"], finding["end"]])
+                  if spans:
+                      print(json.dumps({"identity": item["identity"],
+                                        "blob_sha256": item["blob_sha256"],
+                                        "spans": spans}, sort_keys=True))
               return raw
           
           def inspect(root, items, policy):
@@ -139,7 +152,9 @@ jobs:
               gate.scan_outgoing(root, [(tip, base)], [base], policy, inspect=inspect)
           except Exception:
               raise SystemExit("Diagnostic could not cover the fixed public candidate.") from None
-          print(f"Fixed public candidate: {count} unresolved findings; metadata only.")
+          print(f"Reviewed public candidate range: {count} unresolved findings; metadata only.")
+          if count > 1000:
+              raise SystemExit("Diagnostic metadata bound exceeded.")
           PYCODE
       - name: Test redacted Gitleaks diagnostics
         if: always()
