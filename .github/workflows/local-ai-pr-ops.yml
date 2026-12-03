@@ -115,3 +115,83 @@ jobs:
           set -euo pipefail
           ruff check --select E9,F63,F7,F82 scripts/local_llm_runner.py scripts/local_ai_common.py scripts/local_ai_pr_ops.py scripts/resolve_conflicts.py scripts/triage_issue.py scripts/repair_ci.py scripts/sync_docs.py scripts/repo_audit.py
           ty check --error all scripts/local_llm_runner.py scripts/local_ai_common.py scripts/local_ai_pr_ops.py scripts/resolve_conflicts.py scripts/triage_issue.py scripts/repair_ci.py scripts/sync_docs.py scripts/repo_audit.py
+
+  qualify-ty-migration:
+    name: Type-checker migration (${{ matrix.scope }})
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [portfolio, approve, decisions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: ./.github/actions/local-ai-setup
+        with:
+          static-tools: 'true'
+      - name: Compare exact existing scopes without replacing working checks
+        env:
+          CHECK_SCOPE: ${{ matrix.scope }}
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE"
+          py="$(command -v python)"
+          ty_bin="$(command -v ty)"
+          test "$("$ty_bin" --version | cut -d ' ' -f 2)" = "1.0.0"
+          case "$CHECK_SCOPE" in
+            portfolio) project="$root" ;;
+            approve) project="$root/careops-approve" ;;
+            decisions) project="$root/modules/careops-decisions" ;;
+            *) exit 1 ;;
+          esac
+          if [ "$project" != "$root" ]; then
+            env_dir="$root/.venv-careops-ty-migration"
+            test ! -e "$env_dir" && test ! -L "$env_dir"
+            "$py" -I -m venv "$env_dir"
+            py="$env_dir/bin/python"
+            "$py" -I -c 'import sys; assert sys.version_info[:3] == (3, 15, 1); assert sys.prefix != sys.base_prefix'
+            "$py" -m pip install --require-hashes -r "$project/requirements-ci.lock"
+          fi
+          cd "$project"
+          failed=0
+          compare() {
+            local config="$1" target="$2" mypy_rc=0 ty_rc=0
+            shift 2
+            echo "Existing scope: $config"
+            /usr/bin/time -f 'mypy elapsed=%e s RSS=%M KiB' "$py" -m mypy --config-file "$config" "$@" || mypy_rc=$?
+            /usr/bin/time -f 'ty elapsed=%e s RSS=%M KiB' "$ty_bin" check --error all --python "$py" --python-version "$target" "$@" || ty_rc=$?
+            printf 'mypy=%s ty=%s\n' "$mypy_rc" "$ty_rc"
+            if [ "$mypy_rc" -ne 0 ] || [ "$ty_rc" -ne 0 ]; then failed=1; fi
+          }
+          case "$CHECK_SCOPE" in
+            portfolio)
+              compare tests/native_roadmap/pyproject.toml 3.13 scripts/validate_native_roadmap.py tests/native_roadmap
+              compare tests/pilot_profiles/pyproject.toml 3.13 scripts/pilot_profiles.py tests/pilot_profiles
+              ;;
+            approve)
+              compare reference/pyproject.toml 3.15 reference tests/reference
+              compare reference/pyproject.toml 3.15 pilot/studio_store.py pilot/studio_server.py tests/studio
+              compare tests/m365_pilot/pyproject.toml 3.15 scripts/build_m365_pilot.py tests/m365_pilot
+              ;;
+            decisions)
+              compare reference/pyproject.toml 3.15 reference tests/reference
+              ;;
+          esac
+          # A clean existing scope alone cannot prove diagnostic parity.
+          # Both checkers must reject a fictional wrong argument and return.
+          control="$(mktemp "$RUNNER_TEMP/ty-control-XXXXXX.py")"
+          trap 'rm -f "$control"' EXIT
+          printf '%s\n' 'def fictional(value: int) -> int:' '    return "not an integer"' 'fictional("wrong")' > "$control"
+          mypy_rc=0
+          ty_rc=0
+          "$py" -m mypy --strict "$control" > "$RUNNER_TEMP/ty-control-mypy.txt" 2>&1 || mypy_rc=$?
+          "$ty_bin" check --error all --python "$py" --python-version 3.15 --output-format concise "$control" > "$RUNNER_TEMP/ty-control-ty.txt" 2>&1 || ty_rc=$?
+          if [ "$mypy_rc" -ne 1 ] || [ "$ty_rc" -ne 1 ]; then failed=1; fi
+          if ! grep -q '\[return-value\]' "$RUNNER_TEMP/ty-control-mypy.txt" || ! grep -q '\[arg-type\]' "$RUNNER_TEMP/ty-control-mypy.txt"; then failed=1; fi
+          if ! grep -q 'invalid-return-type' "$RUNNER_TEMP/ty-control-ty.txt" || ! grep -q 'invalid-argument-type' "$RUNNER_TEMP/ty-control-ty.txt"; then failed=1; fi
+          printf 'Type checker controls: mypy=%s ty=%s scope_status=%s\n' "$mypy_rc" "$ty_rc" "$failed"
+          exit "$failed"

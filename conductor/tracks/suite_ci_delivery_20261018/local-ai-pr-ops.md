@@ -103,3 +103,23 @@ Synthetic controls cover repeated and distinct candidates, scope escape and
 validation failure. Exact Python 3.15.1 and hosted qualification, complete
 independent replay, cross-event budgets, durable metadata-only learning
 receipts and owner-approved promotion are pending.
+
+### LAI-07 migration qualification candidate
+
+Six active source scopes are checked with the exact 3.15.1 runtime and existing
+module-specific hash locks. Preserve the existing 3.13 static target for the
+two root planning scopes during comparison (the executable runtime remains
+3.15.1); use the existing 3.15 static target for Approve and Decisions.
+Use ty 1.0.0 with all rules as errors and explicit interpreter selection.
+The existing local-AI qualification workflow now has a three-group comparison
+matrix covering the two root scopes, three Approve scopes and one Decisions
+scope; each reports both exit status and elapsed/RSS, plus negative controls
+for argument and return-type diagnostics. No change to existing required checks.
+These controls are necessary, not sufficient, for strict mypy replacement:
+reconcile untyped-definition and Any checks with existing Ruff ANN rules and
+other explicit controls; inspect unreachable-code and suppression semantics;
+resolve each actual diagnostic without ignores or reduced scope. Compare
+development canary separately with exact preview locks and repeat timings.
+Then remove active mypy invocations, tool configuration and lock entries,
+regenerate affected exact locks and dependency inventory and preserve pinned
+historical/shared donor trees. Do not remove the comparator before its receipt.
