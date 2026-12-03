@@ -58,7 +58,7 @@ const navigationSections: Section[] = [
     items: [
       "Use this guide as the Help surface for the app shell and home-page contract.",
       "The sections below are expandable so the guide mirrors the collapsible navigation model.",
-      "Real committee records must come from NSW Outlook, SharePoint, Teams, or user-provided exported files."
+      "Real committee records must come from approved Outlook, SharePoint, Teams, or user-provided exported files."
     ]
   }
 ];
@@ -70,7 +70,7 @@ const roleSteps = [
   },
   {
     title: "Secretariat",
-    body: "Maintain meeting records, attendees, agenda, papers, minutes, decisions, and action follow-up. Import transcripts or notes only from approved NSW sources."
+    body: "Maintain meeting records, attendees, agenda, papers, minutes, decisions, and action follow-up. Import transcripts or notes only from approved sources."
   },
   {
     title: "Member",
@@ -107,7 +107,7 @@ export default function DecisionsWorkspaceQuickStart(): JSX.Element {
       </header>
 
       <section style={styles.warning}>
-        <strong>Source rule:</strong> real Medication Safety Committee records must come from NSW Outlook, SharePoint,
+        <strong>Source rule:</strong> real Medication Safety Committee records must come from approved Outlook, SharePoint,
         Teams, or user-provided exported files.
       </section>
 

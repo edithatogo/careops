@@ -146,24 +146,7 @@
       <RootComponent type="9" schemaName="dft_voteresponse" behavior="0" />
       <RootComponent type="9" schemaName="dft_votestatus" behavior="0" />
       <RootComponent type="9" schemaName="dft_votetype" behavior="0" />
+      <RootComponent type="61" schemaName="dft_DecisionsWorkspaceQuickStart.html" behavior="0" />
     </RootComponents>
-    <MissingDependencies>
-      <MissingDependency>
-        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
-          <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
-        </Required>
-        <Dependent type="80" schemaName="decisions_workspace_64f7b61a" displayName="Decisions Workspace" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.16)" id.uniquename="AppChannel">
-          <package appName="PowerAppsAppFramework Package" version="1.0.0.25">PowerAppsAppFramework_Anchor (1.0.0.25)</package>
-        </Required>
-        <Dependent type="AppSetting" displayName="parentappmoduleid.uniquename=decisions_workspace_64f7b61a,settingdefinitionid.uniquename=AppChannel" id.parentappmoduleid.uniquename="decisions_workspace_64f7b61a" id.settingdefinitionid.uniquename="AppChannel" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="uxagentproject" solution="Active" id="{db9d638c-7435-4e3c-8039-fff537edf5e9}" />
-        <Dependent type="62" schemaName="decisions_workspace_64f7b61a" />
-      </MissingDependency>
-    </MissingDependencies>
   </SolutionManifest>
 </ImportExportXml>

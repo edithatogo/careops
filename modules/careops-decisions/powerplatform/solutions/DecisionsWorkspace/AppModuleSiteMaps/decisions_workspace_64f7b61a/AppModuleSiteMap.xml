@@ -32,7 +32,7 @@
             <Title Title="Integration Health" LCID="1033" />
           </Titles>
         </SubArea>
-        <SubArea Id="subarea_419b1ed5" ResourceId="SitemapDesigner.NewSubArea" VectorIcon="/_imgs/TableIconsFluentV9/document_one_page_sparkle.svg" Icon="/_imgs/imagestrips/transparent_spacer.gif" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" GenPageId="db9d638c-7435-4e3c-8039-fff537edf5e9">
+        <SubArea Id="subarea_419b1ed5" VectorIcon="/_imgs/TableIconsFluentV9/document_one_page_sparkle.svg" Icon="/_imgs/imagestrips/transparent_spacer.gif" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" Url="$webresource:dft_DecisionsWorkspaceQuickStart.html">
           <Titles>
             <Title LCID="1033" Title="Quick Start Guide" />
           </Titles>

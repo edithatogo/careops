@@ -6680,6 +6680,14 @@
       "sha256": "725cdf80b1360e332fd167f9f278db4100d832e35c26e02415cd9a54e68bef30",
       "reason": "Reviewed argument-vector launch of the fixed /usr/bin/bwrap executable, with no shell. isolated_argv restricts the repository-local Python executable and permits only the exact runtime probe or focused test runner arguments. It adds fresh mount/network/PID/user isolation, drops capabilities and clears the child environment. Missing bubblewrap, invalid commands and timeouts fail closed; the caller separately verifies a trusted clean checkout. This is scoped trusted-test isolation, not qualification of hostile code or native deployment.",
       "reviewer": "ChatGPT source review 2026-11-12"
+    },
+    {
+      "path": ".github/scripts/evaluate-frontier-score.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 123,
+      "sha256": "8effdeb0f74fee2873dd66b86c740b7d118a25ae5cd036c6c1548c3bca2b5ece",
+      "reason": "Reviewed subprocess.run(args, ...) in run_pac helper: executes explicit argument list for pac solution pack/unpack with shell=False and timeout=180; no untrusted shell interpolation.",
+      "reviewer": "codex"
     }
   ]
 }
