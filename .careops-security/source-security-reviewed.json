@@ -6848,6 +6848,22 @@
       "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
       "reason": "SHA1 with usedforsecurity=False emulates the Git blob object ID for synthetic review metadata. It supplies a fixture object identity rather than a credential or integrity algorithm.",
       "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".github/scripts/evaluate-frontier-score.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 124,
+      "sha256": "61eeb993722e04968f4769d01b924af6eaf68e762b7f738aedcf1a9e03c69d3a",
+      "reason": "Reviewed fixed argv for offline PAC pack, unpack, Canvas extraction and the existing local Improvement generator. The executable is operator-selected or installed by pinned CI tooling; no shell interpolation, network authentication or native mutation; bounded timeout and nonzero refusal. This disposition covers only the observed subprocess audit on these exact bytes.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".github/scripts/evaluate-frontier-score.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 128,
+      "sha256": "2cdda0422bd34a7a01c846e414722829e1ba4a418149639b63a9e9a0ccf60135",
+      "reason": "Reviewed fixed argument vectors for offline PAC packaging, unpacking, settings generation where present, Canvas extraction and the existing Improvement generator. No shell interpolation; operator-selected or pinned CI executable, bounded timeout and nonzero refusal. Exact observed subprocess audit only.",
+      "reviewer": "ChatGPT source review 2026-12-03"
     }
   ]
 }
