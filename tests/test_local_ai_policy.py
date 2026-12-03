@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from local_ai_common import LocalAIError, commit, number, safe_path  # noqa: E402
+from local_ai_pr_ops import reviewbench_scope  # noqa: E402
 
 
 class PolicyTests(unittest.TestCase):
@@ -30,3 +31,22 @@ class PolicyTests(unittest.TestCase):
             self.assertIn("runs-on: ubuntu-latest", text)
             self.assertIn("persist-credentials: false", text)
             self.assertNotIn("contents: write", text)
+
+    def test_reviewbench_scope_is_upper_bound_not_completion(self):
+        fixture = [
+            {"nwo": "example/fictional", "pr_number": 1, "files_changed": 1,
+             "lines_added": 12, "lines_removed": 2},
+            {"nwo": "example/fictional", "pr_number": 2, "files_changed": 51,
+             "lines_added": 12, "lines_removed": 2},
+            {"nwo": "example/fictional", "pr_number": 3, "files_changed": 2,
+             "lines_added": 4000, "lines_removed": 1},
+            {"nwo": "example/fictional", "pr_number": 4, "files_changed": 51,
+             "lines_added": 4000, "lines_removed": 1},
+        ]
+        self.assertEqual(reviewbench_scope(fixture),
+                         {"total": 4, "file_excluded": 2, "line_excluded": 2,
+                          "excluded_either": 3, "eligible_upper_bound": 1})
+        with self.assertRaises(LocalAIError):
+            reviewbench_scope(fixture + [fixture[0]])
+        with self.assertRaises(LocalAIError):
+            reviewbench_scope([dict(fixture[0], files_changed=True)])
