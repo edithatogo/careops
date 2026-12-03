@@ -199,7 +199,7 @@ jobs:
   pac_candidate:
     name: Frontier PAC 2.16.1 offline candidate
     needs: [scope, source]
-    if: needs.scope.outputs.candidate == 'true' && needs.source.outputs.packages-ready == 'true' && env.FRONTIER_RUN_CHECKER == 'false'
+    if: needs.scope.outputs.candidate == 'true' && needs.source.outputs.packages-ready == 'true' && (github.event_name != 'workflow_dispatch' || !inputs.run_checker)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
