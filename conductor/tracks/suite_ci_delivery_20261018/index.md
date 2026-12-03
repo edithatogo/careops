@@ -9,3 +9,5 @@
 - [Original checkout privacy adoption and verified merge closeout](privacy-original-adoption-20261103.md)
 
 - [Private publication-readiness continuation and ZIP remediation](publication-readiness-20261103.md)
+
+- [Microsoft ALM and pinned agent skills (MS-ALM-01–11)](microsoft-alm-20261203.md)
