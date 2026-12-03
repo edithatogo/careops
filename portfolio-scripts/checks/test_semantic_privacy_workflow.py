@@ -110,6 +110,8 @@ class SemanticWorkflowTests(unittest.TestCase):
             git('init', '--quiet', '--initial-branch=main')
             git('config', 'user.name', 'Fictional CI')
             git('config', 'user.email', 'ci@example.invalid')
+            git('commit', '--allow-empty', '-m', 'root fixture')
+            root_commit = git('rev-parse', 'HEAD')
             git('commit', '--allow-empty', '-m', 'base fixture')
             base = git('rev-parse', 'HEAD')
             git('switch', '-c', 'candidate')
@@ -125,8 +127,8 @@ class SemanticWorkflowTests(unittest.TestCase):
             recorder.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
             recorder.chmod(0o700)
 
-            def scan(event='pull_request', head=candidate):
-                env = {**os.environ, 'GITHUB_EVENT_NAME': event, 'BASE_REVISION': base, 'PR_HEAD_REVISION': head}
+            def scan(event='pull_request', head=candidate, base_revision=base):
+                env = {**os.environ, 'GITHUB_EVENT_NAME': event, 'BASE_REVISION': base_revision, 'PR_HEAD_REVISION': head}
                 return subprocess.run(
                     ['bash', '--noprofile', '--norc', '-eo', 'pipefail', '-c', step['run']],
                     env=env, cwd=repo, capture_output=True, text=True,
@@ -139,12 +141,40 @@ class SemanticWorkflowTests(unittest.TestCase):
 
             # A stacked PR can use an equivalent synthetic merge of its base
             # as the first parent, rather than the base commit itself.
-            git('switch', '-c', 'stacked-preview', base)
-            git('commit', '--allow-empty', '-m', 'equivalent parent fixture')
-            git('merge', '--no-ff', 'candidate', '-m', 'stacked merge fixture')
+            git('switch', '-c', 'stacked-preview', root_commit)
+            git('merge', '--no-ff', base, '-m', f'Merge {base} into {root_commit}')
+            synthetic_base = git('rev-parse', 'HEAD')
+            git('merge', '--no-ff', 'candidate', '-m', f'Merge {candidate} into {synthetic_base}')
+            synthetic_tip = git('rev-parse', 'HEAD')
             stacked = scan()
             self.assertEqual(stacked.returncode, 0, stacked.stderr)
             self.assertEqual(stacked.stdout.splitlines()[-4:], ['--ci-base', base, '--ci-tip', candidate])
+
+            # A deeper stack may contain several GitHub-generated merges.
+            git('switch', '-c', 'deeper-candidate', 'candidate')
+            (repo / 'example.txt').write_text('fictional source, next layer\n')
+            git('add', 'example.txt')
+            git('commit', '-m', 'next candidate fixture')
+            next_tip = git('rev-parse', 'HEAD')
+            git('switch', 'stacked-preview')
+            git('merge', '--no-ff', 'deeper-candidate', '-m', f'Merge {next_tip} into {synthetic_tip}')
+            deeper = scan(head=next_tip, base_revision=candidate)
+            self.assertEqual(deeper.returncode, 0, deeper.stderr)
+            self.assertEqual(deeper.stdout.splitlines()[-4:], ['--ci-base', candidate, '--ci-tip', next_tip])
+
+            # Reverting hidden intermediate content must not make an
+            # arbitrary first-parent history look like a synthetic preview.
+            git('switch', '-c', 'hidden-history', base)
+            (repo / 'hidden.txt').write_text('fictional intermediate content\n')
+            git('add', 'hidden.txt')
+            git('commit', '-m', 'hidden intermediate fixture')
+            git('rm', 'hidden.txt')
+            git('commit', '-m', 'restore base tree fixture')
+            git('merge', '--no-ff', 'candidate', '-m', 'misleading history fixture')
+            self.assertEqual(git('rev-parse', 'HEAD^{tree}'), git('rev-parse', f'{candidate}^{{tree}}'))
+            hidden = scan()
+            self.assertNotEqual(hidden.returncode, 0)
+            self.assertEqual(hidden.stdout, '')
 
             # Equal final trees must not hide a changed first-parent tree.
             git('switch', '-c', 'changed-parent', base)

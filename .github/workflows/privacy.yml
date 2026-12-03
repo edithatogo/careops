@@ -79,6 +79,20 @@ jobs:
             # base as the first parent. It must contain the base unchanged.
             git merge-base --is-ancestor "$BASE_REVISION" "${merge_parents[0]}"
             test "$(git rev-parse "${merge_parents[0]}^{tree}")" = "$(git rev-parse "$BASE_REVISION^{tree}")"
+            # Extra ancestry must consist only of GitHub's tree-preserving
+            # preview merges, not unscanned intermediate source or messages.
+            synthetic_commits="$(git rev-list "${merge_parents[0]}" --not "$BASE_REVISION")"
+            synthetic_count=0
+            while IFS= read -r synthetic; do
+              [[ -n "$synthetic" ]] || continue
+              synthetic_count=$((synthetic_count + 1))
+              test "$synthetic_count" -le 256
+              read -r -a synthetic_parents <<< "$(git show -s --format=%P "$synthetic")"
+              test "${#synthetic_parents[@]}" -eq 2
+              git merge-base --is-ancestor "${synthetic_parents[1]}" "$BASE_REVISION"
+              test "$(git rev-parse "$synthetic^{tree}")" = "$(git rev-parse "${synthetic_parents[1]}^{tree}")"
+              test "$(git show -s --format=%B "$synthetic")" = "Merge ${synthetic_parents[1]} into ${synthetic_parents[0]}"
+            done <<< "$synthetic_commits"
             git merge-base --is-ancestor "$BASE_REVISION" "$PR_HEAD_REVISION"
             test "$(git rev-parse "$TIP_REVISION^{tree}")" = "$(git rev-parse "$PR_HEAD_REVISION^{tree}")"
             # The reviewed source range contains the actual PR commits.
