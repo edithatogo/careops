@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 PATH = Path(__file__).with_name("evaluate-frontier-score.py")
@@ -54,6 +56,41 @@ class FrontierScoreTests(unittest.TestCase):
                          ["solution-001", "solution-001_managed"])
         self.assertEqual(frontier.expected_package_ids(1, "2", True), ["solution-001_managed"])
         self.assertEqual(frontier.expected_package_ids(1, "0", True), [])
+
+    def test_invalid_inventory_produces_unavailable_evidence_without_packing(self):
+        profile_path = Path("portfolio/power-platform-alm.json")
+        manifest_path = Path("solution/a/Other/Solution.xml")
+        (self.root / profile_path.parent).mkdir()
+        for index, content in enumerate(("{", "{}", '{"offlineQualification":{}}',
+                                         '{"offlineQualification":{"solution/a":{"mode":[],"scaffold":false}}}')):
+            with self.subTest(case=index):
+                (self.root / profile_path).write_text(content)
+                args = SimpleNamespace(root=self.root, output=self.root / f"evidence-{index}",
+                                       pac="unused", require_managed=False)
+                with (patch.object(frontier, "tracked_files", return_value=[profile_path, manifest_path]),
+                      patch.object(frontier, "pack_solution") as pack,
+                      patch.object(frontier, "github_output") as output):
+                    frontier.source_inspection(args)
+                pack.assert_not_called()
+                evidence = frontier.validated_source(args.output / "source.json")
+                self.assertFalse(evidence["packages"])
+                self.assertEqual(evidence["findings"][0]["rule"], "solution-inventory")
+                output.assert_called_once_with({"packages-ready": "false", "matrix": '{"include":[]}'})
+                report, _, _ = frontier.scorecard_report(
+                    evidence, self.root, "success", "skipped", checker_disabled=True)
+                self.assertFalse(report["passed"])
+                self.assertEqual(report["checks"][0]["status"], "Unavailable")
+
+    def test_missing_comparator_is_reported_as_a_controlled_failure(self):
+        helper = self.root / "modules/careops-costing/powerplatform/scripts/compare_solution_packages.py"
+        helper.parent.mkdir(parents=True)
+        helper.write_text("# Synthetic module with no comparator export.\n")
+        stage, unpack = self.root / "source", self.root / "unpacked"
+        for folder in (stage, unpack):
+            folder.mkdir()
+            (folder / "sample.xml").write_text("<Sample/>")
+        with self.assertRaisesRegex(ValueError, "XML comparator unavailable"):
+            frontier.compare_component_contents(self.root.resolve(), stage, unpack)
 
     def test_round_trip_checks_content_not_just_path_inventory(self):
         stage, unpack = self.root / "source", self.root / "unpacked"

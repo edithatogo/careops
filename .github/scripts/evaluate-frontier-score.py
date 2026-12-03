@@ -186,7 +186,10 @@ def compare_component_contents(root, stage, unpack):
     if left.keys() != right.keys():
         raise ValueError("PAC round trip changed the component file inventory")
     # Reuse Costing's qualified comparison, not a second XML normalizer.
-    xml_shape = runpy.run_path(str(root / "modules/careops-costing/powerplatform/scripts/compare_solution_packages.py"))["xml_shape"]
+    helper = tracked_input(root, Path("modules/careops-costing/powerplatform/scripts/compare_solution_packages.py"))
+    xml_shape = runpy.run_path(str(helper)).get("xml_shape")
+    if not callable(xml_shape):
+        raise ValueError("Qualified XML comparator unavailable")
 
     def payload(name, path):
         if name.endswith(".xml"):
@@ -207,7 +210,7 @@ def validate_solution_roots(roots, profiles):
     if (not isinstance(profiles, dict) or not profiles
             or len(roots) != len(profiles) or set(profiles) != {folder.as_posix() for folder in roots}
             or any(not isinstance(profile, dict) or set(profile) != {"mode", "scaffold"}
-                   or profile["mode"] not in {"0", "1", "2"}
+                   or profile["mode"] not in ("0", "1", "2")
                    or type(profile["scaffold"]) is not bool for profile in profiles.values())):
         raise ValueError("Tracked solution roots differ from reviewed ALM profiles")
 
@@ -473,12 +476,21 @@ def source_inspection(args):
     counts = dict.fromkeys(WEIGHTS, 0)
     tracked = set(paths)
     roots = [p.parent.parent for p in paths if p.parts[-2:] == ("Other", "Solution.xml")]
-    profiles = load_json(tracked_input(root, Path("portfolio/power-platform-alm.json")))["offlineQualification"]
-    validate_solution_roots(roots, profiles)
+    counts[STRUCTURE] = len(roots)
+    profile_path = Path("portfolio/power-platform-alm.json")
+    try:
+        if profile_path not in tracked:
+            raise ValueError("ALM inventory not tracked")
+        profiles = load_json(tracked_input(root, profile_path))["offlineQualification"]
+        validate_solution_roots(roots, profiles)
+    except (OSError, ValueError, KeyError, TypeError):
+        add(findings, STRUCTURE, "High", "solution-inventory", profile_path,
+            "Reviewed ALM inventory missing, invalid or inconsistent with tracked roots.")
+        roots = []
+        profiles = {}
     expected_ids = {}
     unpacked = []
     for number, folder in enumerate(roots, start=1):
-        counts[STRUCTURE] += 1
         profile = profiles[folder.as_posix()]
         expected_ids.update({package: folder.as_posix()
                              for package in expected_package_ids(number, profile["mode"], args.require_managed)})
@@ -486,7 +498,7 @@ def source_inspection(args):
             candidates, unpack = pack_solution(root, folder, paths, output, number, args.pac, args.require_managed, findings, profile)
             packages.extend(candidates)
             unpacked.append((folder, unpack))
-        except (OSError, ValueError, AssertionError, subprocess.SubprocessError, SyntaxError, BadZipFile) as error:
+        except (OSError, ValueError, AssertionError, KeyError, ImportError, subprocess.SubprocessError, SyntaxError, BadZipFile) as error:
             add(findings, STRUCTURE, "High", "solution-round-trip", folder,
                 str(error) if type(error) is ValueError else "Solution could not be parsed, packed or unpacked.")
 
