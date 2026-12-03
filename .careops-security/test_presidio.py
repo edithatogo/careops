@@ -90,7 +90,7 @@ class DestinationTests(unittest.TestCase):
 
     def test_explicit_destination_visibility_and_inconsistent_metadata(self):
         policy = gate.load_destination_policy(POLICY)
-        self.assertEqual("PRIVATE", policy["requiredVisibility"])
+        self.assertEqual("PUBLIC", policy["requiredVisibility"])
         url = "https://github.com/" + policy["repository"] + ".git"
         for visibility in ("PRIVATE", "PUBLIC"):
             candidate = {**policy, "requiredVisibility": visibility}
@@ -652,8 +652,8 @@ installer.main(enable_staged_reviews=True)
             )
             self.assertEqual(0, installed.returncode)
             installed_receipt = json.loads((bundle / "presidio-hook-installation.json").read_text())
-            self.assertEqual("PRIVATE", installed_receipt["requiredDestinationVisibility"])
-            self.assertTrue(installed_receipt["privateDestinationRequired"])
+            self.assertEqual("PUBLIC", installed_receipt["requiredDestinationVisibility"])
+            self.assertFalse(installed_receipt["privateDestinationRequired"])
             self.assertEqual((source / "gitleaks-reviewed.ignore").read_bytes(),
                              (bundle / "gitleaks-reviewed.ignore").read_bytes())
             self.assertEqual(before, (bundle / "pre-push.before-presidio").read_text())

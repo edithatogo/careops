@@ -2,14 +2,14 @@
 
 ## Current owner decision — 3 December 2026
 
-The owner previously selected public visibility and has since confirmed that
-CareOps must remain PRIVATE. The current repository-work instruction uses
+The owner selected public visibility, briefly confirmed private visibility, and
+then selected PUBLIC for CareOps on 3 December. The repository-work instruction uses
 the CLI and the installed pre-transfer guard. The separate
 destination control preserves the byte-bound detector policy and its exact
 finding and rejection records. Private data, history, native permissions and
 email authority remain outside this change.
 
-- [ ] PVR-04a: receive the private destination control, strict visibility tests,
+- [ ] PVR-04a: receive the public destination control, strict visibility tests,
   installer snapshot and hosted privacy runner through the existing protected
   PR checks; verify the receiving main revision.
 - [ ] PVR-04b: update the registered managed checkout through its installer

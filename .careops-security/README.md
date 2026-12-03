@@ -1,8 +1,8 @@
 # Privacy protection
 
-## Approved private destination and guarded CLI route
+## Approved public destination and guarded CLI route
 
-The owner confirmed private CareOps hosting on 3 December 2026. The separate
+The owner confirmed public CareOps hosting on 3 December 2026. The separate
 `destination-policy.json` binds the approved repository, host and visibility.
 The legacy destination fields in `presidio-policy.json` are retained solely
 to preserve the exact detector-policy bytes and existing finding/rejection

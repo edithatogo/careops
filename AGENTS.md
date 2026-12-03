@@ -104,7 +104,7 @@ operation. Keep output/replay/recovery evidence separate from all local checks.
 
 ## Repository destination and privacy — 3 December 2026
 
-The repository owner has confirmed PRIVATE visibility for CareOps.
+The repository owner has confirmed PUBLIC visibility for CareOps.
 The approved identity and visibility are declared in
 `.careops-security/destination-policy.json`; private deployments, operational
 records, personal information, secrets and private recovery history remain
@@ -116,7 +116,7 @@ checks and the exact finding/rejection controls. Update registered checkouts
 through the existing managed installer; never disable or bypass hooks.
 
 Use the CLI for repository work. Before transfer, review the exact outgoing
-bytes, paths, diff, base commit and approved private destination. Review the
+bytes, paths, diff, base commit and approved public destination. Review the
 entire new material, commit message and PR text for private content, secrets,
 operational data and unreviewed third-party material. Record the source base,
 changed paths, content identities, review outcome and limits in the delivery
