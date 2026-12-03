@@ -1,0 +1,2055 @@
+{
+  "schemaVersion": 1,
+  "kind": "careops.recovery.p4.mjp-selection-worksheet",
+  "status": "source-held-unreviewed",
+  "purpose": "Per-path source identity and owner-review queue only; no code or rights admission or semantic destination decisions.",
+  "source": {
+    "releaseCommit": "b356e39f1b7e290d938b6b7c5c2ccb80010d4048",
+    "p1EvidenceBlob": "216304665d03e1f9fed0fca8d936df593ac95bb5",
+    "p1EvidenceSha256": "2c82e01fe45a9d020e0d42e8cc447e4a35ee423f0f",
+    "mainAtP1": "11f5b224fdd0263cc9ec7f27441231eb72674a24"
+  },
+  "maintainedAuthority": {
+    "module": "modules/careops-medical-job-planning/",
+    "sourceProvenanceBlob": "3581450489f885d04c85d52e0894fcfd8de51eb4",
+    "businessOwnerChat": "6af6636c-c060-8322-990b-3382454cc174",
+    "historicalRoutePr": 314,
+    "workforceBISeparate": true,
+    "rightsTasks": [
+      "MJP-002",
+      "MJP-005"
+    ]
+  },
+  "claims": {
+    "sourceImportsAdmitted": false,
+    "semanticEquivalenceEstablished": false,
+    "nativeQualified": false,
+    "operationallyAccepted": false,
+    "merged": false
+  },
+  "records": [
+    {
+      "sourcePath": ".github/workflows/workforce-jobplan-sharepoint.yml",
+      "sourceBlob": "ab230dd8afd27dfc35ac0efc35139b70070c008e",
+      "sourceContentSha256": "76fefb83c131bd910d3d6bbda26ce3cf40b014094500cd7d950b31d4239c3f55",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-ci",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/.gitignore",
+      "sourceBlob": "3a105a396d003297ad9d275cd59e43d1935be176",
+      "sourceContentSha256": "10205d0ecede5eee63d6a3840d74828871eb050aac0667e5a55b804a8a09116f",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "documentation-or-metadata",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/BOUNDARY.md",
+      "sourceBlob": "3d24ab92579e8a010c1660707847a0b886289130",
+      "sourceContentSha256": "0c5b0b3cd63b2ed5a606b390f63bcb1c0366a074404e5cae1d887e6e67b4fd09",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "documentation-or-metadata",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/canvas/ACCESSIBILITY.md",
+      "sourceBlob": "8e17ddc89fb4fca4cd9d37afe2923000ab675246",
+      "sourceContentSha256": "d8b53a049e51d4eba55fe1c122819737f72bb5e1d7e866f3bf9432973b821c68",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "illustrative-ui",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/canvas/Src/App.pa.yaml",
+      "sourceBlob": "5d0834e047b6f1347b5d12ff124d12f1ce9d1d32",
+      "sourceContentSha256": "b96576e1415719bc6d6b02d0d3933009fe632111d7e91884ddbb68db8bf20554",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "illustrative-ui",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/canvas/Src/ApproverDashboard.pa.yaml",
+      "sourceBlob": "05d3616d9bc708bc95561080dc3cc716835f6741",
+      "sourceContentSha256": "982879b64507b71fb3d4405867ddd497147dc5a38a96083d12b9b0a5cc377942",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "illustrative-ui",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/canvas/Src/Home.pa.yaml",
+      "sourceBlob": "6cd544e51155ba891aa16c0196bbaaafd86150ca",
+      "sourceContentSha256": "0d0f5fba06d73f4d63d5240ec91fa2b131763b95fc2d3a91a78d8378ff44e6ea",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "illustrative-ui",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/canvas/Src/OperatorDashboard.pa.yaml",
+      "sourceBlob": "c66f6a9ab2544313178edff6bc84cb7cce58437e",
+      "sourceContentSha256": "3af4265da859bbd330921aa39b1b05572d32167394bd06dfb889d1c74b7400a8",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "illustrative-ui",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/canvas/Src/PlanEditor.pa.yaml",
+      "sourceBlob": "5f167dc4cfe61c33f3d82d64f15ada06ab3298f9",
+      "sourceContentSha256": "5f1c7dc2b579b3f9e33455db4e210fcbde94d5ef9507048048a8a04201696cbe",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "illustrative-ui",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/canvas/Src/PractitionerDashboard.pa.yaml",
+      "sourceBlob": "5ff7c541bca8c3ffe67fc2acba5388ffb285ba98",
+      "sourceContentSha256": "a6b828889933180ea0d5e78337735ed7621ea33a869c434cba8dbac1328aa033",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "illustrative-ui",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/canvas/Src/ReviewCase.pa.yaml",
+      "sourceBlob": "cd1589f6aa2afd658dbdd5fca3ede1c7250f7c75",
+      "sourceContentSha256": "f9e7b83caa2f9cafabee9e063f0ef35fe03696589394d1aa26804fd23350bafd",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "illustrative-ui",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/canvas/Src/SubmitConfirmation.pa.yaml",
+      "sourceBlob": "9482a6daf940d2bf1913f430dc2874cdaa0eae22",
+      "sourceContentSha256": "9a2e639d0397da0cf364fcbe5a92cb902b0862d9ff35cc4f8c5cb4c8e39a5c25",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "illustrative-ui",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/canvas/Src/VersionComparison.pa.yaml",
+      "sourceBlob": "e486a80fff6b61fa5ba894516ad1f241ec3e6d85",
+      "sourceContentSha256": "b72e3a1eb7caf529704ff6914be2c2e11d71b08ac6c9cd68a4c0d69d13fae81b",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "illustrative-ui",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/canvas/Src/VersionHistory.pa.yaml",
+      "sourceBlob": "34525ce04aa885c0ebeb87f25d6a46542cb1fbb6",
+      "sourceContentSha256": "dc4262c4cf2c61ebb8d69932c4363ae63ecb09bd4306086c54f9e04b4f7d64aa",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "illustrative-ui",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/CHANGELOG.md",
+      "sourceBlob": "84b06beea4fb91505f389b9a056a9d481bc89a88",
+      "sourceContentSha256": "6ad1dc4d36dca3945bcaba6947b5dd83d9752540692af3e67b672241359c69ec",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "documentation-or-metadata",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/config/anchoring-policy.json",
+      "sourceBlob": "a5b1115194925922ff82c81ef3e524011ecac886",
+      "sourceContentSha256": "d2ef91292643e5b356ca21254dbb25a477c9e979b3f0f753862ca315dfa208f4",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "legacy-config-contract",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/config/data-model.json",
+      "sourceBlob": "5df0f59324b31406fc02c210ad54d39f4388b8ce",
+      "sourceContentSha256": "b77188db8e3b1a315c455c490287153c94cb02c0852c632fbac86d0d0025959d",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "legacy-config-contract",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/config/pilot-slice.json",
+      "sourceBlob": "5905077e5e5790dc7b11c9324d2462bab41f4e0e",
+      "sourceContentSha256": "16b0adf390801800313bbcfa2b0d5f4fe120ef7ced476b0fbdd26e3e034c558c",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "legacy-config-contract",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/deploy/INSTALL.md",
+      "sourceBlob": "c4c37e0eaf09073ed3a73fb5a563f143c90bf507",
+      "sourceContentSha256": "14dd8895b03f583ce724a378a90a06b4b1ac021660e8b370e9d76fc018edf88f",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "documentation-or-metadata",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/deploy/provision-sharepoint-development.ps1",
+      "sourceBlob": "2f5e6297e370c86811547862eebcd89a4670e20f",
+      "sourceContentSha256": "694517b9246b0a33af1fc8ae3220f1e166a5cee34866448112e391c9ccdad9bc",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "documentation-or-metadata",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/domain.py",
+      "sourceBlob": "05bbf81fe98c87750c1fbabad03d38a4fa465586",
+      "sourceContentSha256": "efc98ac6ec26ee846e02ec89a935c72de93fd8dfa6644cdf7f88573411ff7375",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "domain-or-simulation",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/01-submit-revision.workflow.json",
+      "sourceBlob": "b9fbae27242b333752ef583b335d2c881fe7d20d",
+      "sourceContentSha256": "2fa0f34d9771e2cdc9aa55f756d03eaafc6deb06e0d636b251d3e74ee5369b7f",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/02-review-route.workflow.json",
+      "sourceBlob": "9f11f1460f917ba032181cfa42b734d70a377a82",
+      "sourceContentSha256": "4c30cfe18d438f0ff14b06b4079432f576643a5cea6037ac162415958c420a8e",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/03-review-due-sweep.workflow.json",
+      "sourceBlob": "4fc7c451730b76fad83b8aff4da4d40f04e2cf4a",
+      "sourceContentSha256": "dbc2fa8088fac48327ed053256dc342d64f16646d25c47691029127c3651879d",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/04-notify-digest.workflow.json",
+      "sourceBlob": "cd0b835c3d3a893ed28a88941d9921f85c998b5b",
+      "sourceContentSha256": "bc652e1b7b16085dc6b9c5206ac8ed74f899b3b8ed9263e627766e0a189bc590",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/05-activate-approved.workflow.json",
+      "sourceBlob": "b27c49fe1c2baadeff5a9c6834bd8a54cc3bf302",
+      "sourceContentSha256": "4fcbb558786f3c7a8a685b621967c23c0962f3f650742520405325d56de25164",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/06-reconcile-operations.workflow.json",
+      "sourceBlob": "60676eaff4fdce7951b344327d1a7db14fe081fa",
+      "sourceContentSha256": "7fe4b9692fdc6bd96aceb10f1a7404f08784f717ec1d73ccfa81bb950e47d8de",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/07-no-change-review.workflow.json",
+      "sourceBlob": "d733d3bfdd716755f7f495cece17059ba0452ec7",
+      "sourceContentSha256": "eec33af4ab439e41ada342ec8d2881494c3c1f077f199019dbd8291be7e3f705",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/08-export-version.workflow.json",
+      "sourceBlob": "a062c0af3243209890d2dcdb64d9ab99d5f27df8",
+      "sourceContentSha256": "86d4ec5eb91d9e8a313dbd7258252c94141c37f29260363b8c8fc45a527a7040",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/09-cst-exception.workflow.json",
+      "sourceBlob": "4ed083757564b3e4b8852906363cf2e14a9ed54e",
+      "sourceContentSha256": "0e056f1e4561efc014cee1fbd743b0f3f36412c0fbe6c5342779d284236df470",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/10-assignment-update.workflow.json",
+      "sourceBlob": "6bb1e526ff346aef53d85bde36ffcca2399074f9",
+      "sourceContentSha256": "caa292b9bab12cb720556667c07e8d69d94a5780f061c84d08b900b6c76a50c2",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/blueprints/sharepoint-cas-action-pair.json",
+      "sourceBlob": "1ddfb48944c00e9f7cbaea68f744cf84f50a1d3e",
+      "sourceContentSha256": "8ba239b49046b9cedc4d033bf290cb9e04a18bc242d92fa8f1d574ebbf601a41",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/catalogue.json",
+      "sourceBlob": "3c032d114c3de60fa400baf3782d8ce29cc50c5c",
+      "sourceContentSha256": "e930c70490a0b373f79772541e2bceffe9179eb90e1a85b5c8821bf5f2779fe0",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "workflow-or-blueprint",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/native-candidates/01-operations-monitor.json",
+      "sourceBlob": "66abb7c9e7d3abb05369e355cc7a0ecca6e92242",
+      "sourceContentSha256": "5810f5815d75b246037263b4a766e6abe551ad5df8801524490c7972cdedd97f",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "native-monitor-candidate",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/native-candidates/02-review-due-monitor.json",
+      "sourceBlob": "0aa50833b1f1279dd41d2539d18b466417333451",
+      "sourceContentSha256": "fa91914727526ada49a8950a0a94183cc4fa48e6f6dfb8b9afce92dc1cbf1d8e",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "native-monitor-candidate",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/native-candidates/03-activation-readiness-monitor.json",
+      "sourceBlob": "ac5b54fb90d2ba3fbeead05a21e7e6ea59574c48",
+      "sourceContentSha256": "a93263d0124c79fb42ac877e998aea08701653f70e9c6226a2195ed57ac1d905",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "native-monitor-candidate",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/flows/native-candidates/README.md",
+      "sourceBlob": "4d3eb6d90b94ee626e000d7b38cf55f000d9ec4a",
+      "sourceContentSha256": "a360ad50b719829d41c1892dd4e02491d6f7f2dae5542592a90daac15b392652",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "native-monitor-candidate",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/PILOT-SLICE.md",
+      "sourceBlob": "6e75cf1dfeb679c38af3394e0132602fd46e6aac",
+      "sourceContentSha256": "147183a8481c72d293a05f0f61e960f996c47dfe96a44a78d4693f22fb69a438",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "documentation-or-metadata",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/planning_semantics.py",
+      "sourceBlob": "29b5c12b2af0672b17d9e30aa4589a7fcc25756c",
+      "sourceContentSha256": "2c202d235d93a44a34185e7c184172fbc824beb8b567f1c8b04cc2fee74cf6fd",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "domain-or-simulation",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/README.md",
+      "sourceBlob": "c63bba74bb42533c55bd9cdbc8fff07a837eddb7",
+      "sourceContentSha256": "50931abb0be54670e071f482ac01aef893aea26b334986d7f320864cd822e5c7",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "documentation-or-metadata",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/requirements-ci.txt",
+      "sourceBlob": "118f2a4082d25c3c1f44379acfa9d86e47fc0620",
+      "sourceContentSha256": "6c16d17328fb044dd4b1087fcb2dca86ca0db1d2fc45b1f36be9660ea52a4503",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "documentation-or-metadata",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/sharepoint/flow_state.py",
+      "sourceBlob": "383ad559d98f126fd075c7298ec592268a069264",
+      "sourceContentSha256": "8213a668d9988445caeb95e106bd56d0b28c78985220111e0b7a93ec60be87c9",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "sharepoint-schema-or-adapter",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/sharepoint/FLOW-CONTRACT.md",
+      "sourceBlob": "8bed8c2aefee74a5bf198838165bc2a4c7a79b6c",
+      "sourceContentSha256": "383e826984698fc7a4580821c6f0c97eaba6206af77034783d27483d00ca93d2",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "sharepoint-schema-or-adapter",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/sharepoint/provision-lists.ps1",
+      "sourceBlob": "b5ac7fcbe1bad0659ad555f24d1e5ab9a5bda2d2",
+      "sourceContentSha256": "369efb4b021b6b36ed3e654c0f389b39a46454ea4f5e932c3e2aac02f78b7916",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "sharepoint-schema-or-adapter",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/sharepoint/README.md",
+      "sourceBlob": "2688734b96ec04895397b1807c2fcedd0978a96b",
+      "sourceContentSha256": "42f74068d9db57e1c0c76a72c9c9c0bafb0f52b04780035ff192d343099adbcd",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "sharepoint-schema-or-adapter",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/sharepoint/sharepoint_adapter.py",
+      "sourceBlob": "4a0209c40d8511a6ca1d50c97b8a4c278e1ac86b",
+      "sourceContentSha256": "e9756dcd4defd8e966e37cdeeecd04f1f26115d1aea9a1a969bb2e8813166b80",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "sharepoint-schema-or-adapter",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/sharepoint/sharepoint-schema.json",
+      "sourceBlob": "0bd31c915ae00f685c14467624e30558f92139a5",
+      "sourceContentSha256": "ae269a58e20e348c876d43b79df8efdb3ac0046bb40ea3e3e064adc9982c59b7",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "sharepoint-schema-or-adapter",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/sharepoint/tests/test_adapter.py",
+      "sourceBlob": "dcab0f522925bc32672e58bfa2c72cc904e72acf",
+      "sourceContentSha256": "95f8230e7d29e3ef0cb17a7793778e02dc6f2577bead5a736a98e78d9b3e5fed",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "sharepoint-schema-or-adapter",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/sharepoint/tests/test_flow_state.py",
+      "sourceBlob": "11298a7f194e1839bcbf724be75670b761955c47",
+      "sourceContentSha256": "eb86b023b925d29b22fde9f05a70bfeaac1c69dbab1925ce6717b8f4bccfd889",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "sharepoint-schema-or-adapter",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/sharepoint/tests/test_head_minimal.py",
+      "sourceBlob": "0905b699bfc1c97ded056c8766e3173c95f587b1",
+      "sourceContentSha256": "afd579c25b6cc34196dee7b8a15799420deced20e6aa92ada03d7c6e06e594f0",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "sharepoint-schema-or-adapter",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/sharepoint/tests/test_sharepoint_rest.py",
+      "sourceBlob": "56f3ee09bc849d2815b797aa6d1decf20175655b",
+      "sourceContentSha256": "f7696013e11eb4e9a54e00b17371f9aa140382c4347b5be2af0f3bfdcbd99675",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "sharepoint-schema-or-adapter",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/sharepoint/tests/test_throttling_pagination.py",
+      "sourceBlob": "689bbdae2863c3f9b13dbd44b2b810a2de779e17",
+      "sourceContentSha256": "1c611f44083729883fb5f8848e6abda5d49c173c6351d01f9dcd22d1c41dc322",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "sharepoint-schema-or-adapter",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/state-receipts/latest.json",
+      "sourceBlob": "9b535f2c45c7856cd343089232f63e6b2ced1b8f",
+      "sourceContentSha256": "4365fea21c7b441e0fcd50f1d4ba3669aab81e5314989256910e704406e4d791",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "historical-generated-receipt",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "historical-receipt-not-current-evidence",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/state-receipts/latest.md",
+      "sourceBlob": "f8ac4a0db33a485aecbd485d5fe6d27ba5b1493c",
+      "sourceContentSha256": "72d5560f0f4dfbace6a832ad8f89beddc26bfaeedcd1e1804e79dc2ece6484e8",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "historical-generated-receipt",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "historical-receipt-not-current-evidence",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/synthplans.py",
+      "sourceBlob": "50219764bf300c46ee06f3256c2e46b74abd3a4e",
+      "sourceContentSha256": "e5d7d62daf72e52b37ce6868624267774dd83422c7b81a1d08bd4e94a01b7618",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_agent_skills.py",
+      "sourceBlob": "840cd86b3303244963a913da6210e4d291c4dff1",
+      "sourceContentSha256": "920d3edafb9b39365d7c941b5ed3774f6784524a0ac4a1079009ae7beb2b105b",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_anchoring_modes.py",
+      "sourceBlob": "3e114388384f69c3bb2dbfe1846195db669a6120",
+      "sourceContentSha256": "9f65b2b4cc60acd925ea32e6b302ad9db84aae714b5231338f9a9e0978593e93",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_canvas_role_hints.py",
+      "sourceBlob": "aebeb96885051df50ba943f08613ee5f95c379f3",
+      "sourceContentSha256": "4a5c54a263891fd5da59ef52905ca70d7aff65c82659442cd056c54763118bd5",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_connector_blueprints.py",
+      "sourceBlob": "d7da91d008985d9fd977cb5d6397f0288f1d7b2e",
+      "sourceContentSha256": "7e5b962228eb1098673c002098e601dbffc8402d7c22880c03c476e0d61cd6d2",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_docs_and_receipts.py",
+      "sourceBlob": "fc159cc9529e454b69cf532f66a2a5cb8b578be3",
+      "sourceContentSha256": "b3677bf221cbc80438cb6f02404b8cf7b08b375c750055b86d159514539cd7c8",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_domain.py",
+      "sourceBlob": "3ab7edb43bbbcbdaa320cb535c603c11f831b848",
+      "sourceContentSha256": "a0431e589ddd586afb9e2233aa2b4f797f857f60012d543b8dc5b35e2ca6722e",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_engine_consistency.py",
+      "sourceBlob": "e7dfa952c793ac0e0b2de33defa18946667b7557",
+      "sourceContentSha256": "623526da44e9dc9a92f5d410bf19d47774e739705e52411e7e8661ab7d871ae6",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_generated.py",
+      "sourceBlob": "c8b3514da05f66fd3382d87538071d3d509ab2e2",
+      "sourceContentSha256": "dea9a6ae408cb96f90aa3ba4d067c9e409b6a05c50fcd6d35253f1587b2a455a",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_native_flow_candidates.py",
+      "sourceBlob": "0ec25e78dafe8dadebaaa96bc69d263cdb2a7ad7",
+      "sourceContentSha256": "03d315d02931b819f6735bb0678e6247fadeb9866afc37a58087b531b65dc72e",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_pilot_slice.py",
+      "sourceBlob": "dd24719907ca087fd55ee4a45387e7f6809898af",
+      "sourceContentSha256": "84299d0900837e591335d0c10d5bb6f9d7562ff2d53b5bfa2776c1d49fe76775",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_property_validation.py",
+      "sourceBlob": "5415d7fd724bf7c2110025e16aa4907ac06e4d2e",
+      "sourceContentSha256": "66f464d7d1495c76cfaf6743afb4e0fa6ea2cd1065febf7d82d848fe66109cb2",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_walking_skeleton.py",
+      "sourceBlob": "9d7dcc0d1c27ea93d3ada7f09a8e5feb58c30f41",
+      "sourceContentSha256": "8ca7a55d17d349eeda10546aa2b2408d702dee0683b2fd2fe6ddf72df6a16dbc",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_workflow_runtime_concurrency.py",
+      "sourceBlob": "db01fdf62ce8112c384bed70b4f665126261eb70",
+      "sourceContentSha256": "cf27385aafb36121de12b741b976ce397a0378c9da277fc71d053df0c46a187a",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tests/test_workflow_runtime.py",
+      "sourceBlob": "b49c2635d421844e9ee94a0591fafcc2f2ca86eb",
+      "sourceContentSha256": "62b71c4c6c75ce62d3a93d735e482a7454b21f15cc32d8ff602abaee10007542",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "synthetic-test-source",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/build_connector_blueprints.py",
+      "sourceBlob": "5ca201ae624a2be966663a4f1b91208869264247",
+      "sourceContentSha256": "5e3b6d512b25d87ae0b5b24c35ddbdae5ace3feee36ac04e372e6fecfc2ca4fd",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/build_monitor_candidates.py",
+      "sourceBlob": "912d4b435e93ca5a1cb941ec88b93660b4ea5049",
+      "sourceContentSha256": "0f3fed7e6674e142ca101d699a5c92a7e11679b0e8cfba3c66709f161e7b9c84",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/build_pilot_slice.py",
+      "sourceBlob": "fcdca05d0a2b7e11b0bee64e82786a33eaf685e1",
+      "sourceContentSha256": "75f89c388e93bac4cf3533e9b0f4680e368b9ccdbb1a888492bc466c3e0afc73",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/build_provisioning.py",
+      "sourceBlob": "59bc89a85923c2176461de9b0155c1d46212b815",
+      "sourceContentSha256": "174f6124392cb62517d0dbc963090b57fc4aedb5ca3b4fbb30553220dc09f319",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/build_release.py",
+      "sourceBlob": "bc738c12bd63f1eaa8ff0737eaace9c20f3d3d14",
+      "sourceContentSha256": "96c06c95be7d12ff5856a3e0ba7bc378f14b4ed265ba115162b8c76a11440017",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/check_all.sh",
+      "sourceBlob": "4d5ecacd2d5849a3f93271d8b2cc1b30c1935cf6",
+      "sourceContentSha256": "1101de8d5f52452c296074899caa79d2abd7aaf05f71a56fb5998a11b88d8bc4",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/demo_runtime.py",
+      "sourceBlob": "61247cd4473544021c8894eede0f569d3872806e",
+      "sourceContentSha256": "a67e119b54f7f360e433cbe258a41a8fee9cac2b3062f5419d9ddb6ff87c6f6d",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/demo.py",
+      "sourceBlob": "d5626b3f85e76828012678efff004fd2ab0daf88",
+      "sourceContentSha256": "fcfdccb3efcef6a73f62af38d52677b93a156cf8dbe66a47ec38b4ed5851d5bc",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/generate_receipts.py",
+      "sourceBlob": "aa6a621aac7c076588bb34bb715554b421c0d202",
+      "sourceContentSha256": "e1e2e7c5d04f5755fdfd25fcdf733e6ce62c1dec4b0738edc99b0b3ec81c0d52",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/generate_source.py",
+      "sourceBlob": "5fbdfb699f7ee45197d7ae67a29213e36a5d7374",
+      "sourceContentSha256": "5b15fc0baeef3b96a2ca55c7a5f4e2c29ed52afcab4984f5c769539c47e8166a",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/qualify.py",
+      "sourceBlob": "dab5481b94208b78fca88a5a7bbd5af0816c6524",
+      "sourceContentSha256": "b3c419bba61dd18f38d03dfcbf573d1a7cd48b3c81cbd5859de027fbcf1fc7c4",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/tools/validate_agent_skills.py",
+      "sourceBlob": "70938c4fe65cdb81963052e70385a91647095e53",
+      "sourceContentSha256": "ff252c4df7bb4b4486804a4ff022e291dc5e36e38f6b10c9d0429a9a2c971db4",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "build-or-qualification-tool",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce-app/workflow_runtime.py",
+      "sourceBlob": "38a7c80325eab1b88b612c2804ea57bd759790a0",
+      "sourceContentSha256": "e2c7496d38bf5427faa99b7b5b1cf3b06df619cae932616b1ab98b23d7cffe9a",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R004",
+        "R005"
+      ],
+      "reviewCategory": "domain-or-simulation",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/index.md",
+      "sourceBlob": "3085712170be316631873a7b8f04f2857377a7ce",
+      "sourceContentSha256": "04c21e2a38c9ab143ed330c241a5b79129632bc3dd2286969134541d66c1524a",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/contracts.md",
+      "sourceBlob": "5c1c28fafd2e747aed8f91b6a742d9e578fb7482",
+      "sourceContentSha256": "b90767070d1c43f6391cace4ad6136072b420a77c6521219cef3eceed44f3217",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/design.md",
+      "sourceBlob": "e413dd712df4206676abe3d605f7232ae3ead3bb",
+      "sourceContentSha256": "7f61caf2472d4ab1d087b67271b8ceaa47943acde4f5dc688c5148ef01f4e0ff",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/flow-list-artefact-catalogue.md",
+      "sourceBlob": "8121ba715fb15f7812eef74d075a930a4918712a",
+      "sourceContentSha256": "e52766be3fee58b71d5a08741b5e940b02ac3cab6a69ffb0f3550d58b7a39e71",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/index.md",
+      "sourceBlob": "bb048a62a990f3b7247400b2d95187d659c95deb",
+      "sourceContentSha256": "05e4277d9864c1b618a2ae300eda52baa4c6af123bbe1219a58d5c88deb92b5c",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R003",
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/lifecycle-dashboard-design.md",
+      "sourceBlob": "dc5e5f0b8f75429f940f49aa3dcb40dd58a64a44",
+      "sourceContentSha256": "ee961c0dc12f68c5a0c1194897a606a7f92943b2b22dc844f518e1ecd6c87a72",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/native-flow-candidates-qualification-20261112.md",
+      "sourceBlob": "0cdf3af92a3aa71a5ab6decfe845b3c78036b3fc",
+      "sourceContentSha256": "2b9e3b7faf239f24d1ea06723fbb3543f8a4ebfb3ab5bd243bd51d20df576af3",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/offline-build-qualification-20261111.md",
+      "sourceBlob": "501bcf4cab2f7427eed24b735dca262ae4df23e1",
+      "sourceContentSha256": "71078c17e896a1c4d6897e1ffbd6ffd371176e8f5765a3765f6a0b51a5bfb1fb",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/plan.md",
+      "sourceBlob": "5422a100b00f9605d3d85c577522ddb86ecb921c",
+      "sourceContentSha256": "431eabe0ee3bc85026e82e21e7ba8293b82f037544ea866952c1200b49897f04",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/reference-design-findings.md",
+      "sourceBlob": "85e67de5b67ad16344e203d8f3683441a7df0e01",
+      "sourceContentSha256": "9b78813673c9184f846760ad45dd91e3dcb2637ed72c3f4c488dc76eeeac2de9",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/requirements.md",
+      "sourceBlob": "fc4dc424f367f2b3ef17e548f609926f7daa3eac",
+      "sourceContentSha256": "a5e99e3453cc76cd4c9f2385b82948c9fbf88c7df733a18064de6cfb88105bae",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/review-versioning-qualification-20261111.md",
+      "sourceBlob": "94938de71c93700b71cc4b94ad5983ecbe687893",
+      "sourceContentSha256": "cf0f536621e760b01905a4f5c5aeda91c61d1c1706a3dbf007ace3ac42953845",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/sharepoint-implementation-evidence.md",
+      "sourceBlob": "4cf533561c010ed41dcd7d1baeda6f19ab7b0e0e",
+      "sourceContentSha256": "3e3b14d97dd2bfa75ed42beaf7ec749aeba7eb29bce6732b7d885b2d1155efe1",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    },
+    {
+      "sourcePath": "modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/source-boundary.md",
+      "sourceBlob": "541ee65498f0182c0b57a8b697c3c6d3f2e57dd3",
+      "sourceContentSha256": "6f691ec5f1db5d819c7075dba8aae4253ab3e1a7fed5fa5b28853742b5a64fa1",
+      "sourceMode": "100755",
+      "rightsEvidenceIds": [
+        "R005",
+        "R016"
+      ],
+      "reviewCategory": "historical-design-track",
+      "authoritativeDestination": null,
+      "sourceImportAdmitted": false,
+      "decision": "hold-for-owner-rights-semantic-review",
+      "requiresOwnerReview": true,
+      "missingEvidence": [
+        "original source rights MJP-002/MJP-005",
+        "maintained owner semantic and path-by-path adoption decision",
+        "current synthetic qualification and independent review",
+        "native permissions/deployment evidence if applicable"
+      ]
+    }
+  ],
+  "counts": {
+    "sourceExceptions": 96,
+    "legacyAppSourcePaths": 81,
+    "historicalOtherPaths": 15
+  },
+  "note": "Any category is only a filename-based review queue, not a destination, approval, executable source interpretation or licensed redistribution evidence."
+}

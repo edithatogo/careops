@@ -32,6 +32,10 @@
 - [~] [Standard core, optional modules, SharePoint bootstrap and source migration](tracks/standard_suite_20261108/index.md). Coordinates existing tracks; native qualification and protected merge remain open.
 
 
+## Recovered source integration — 15 November 2026
+
+- [~] [Supporting recovery, source dispositions and owner handoffs](tracks/recovered_source_integration_20261115/index.md) — P1 reconstruction, owner comparison and evidence verifier implemented; source admission and integration acceptance pending. Supports the existing suite coordinator and module owners. No runtime import or native qualification is claimed.
+
 ## Optional local-model qualification (proposed, 8 November 2026)
 
 - [ ] [Local-model optional adapters and clinical-governance gates](tracks/local-model-optional-adapters_20261108/index.md) — source contract only; no tenant activation, confidential processing or delegated authority. Reuse N06/N09 and preserve module native owners.

@@ -17,6 +17,7 @@
 
 - [RIMS implementation and operations](../modules/careops-rims/conductor/IMPLEMENTATION_AND_OPERATIONS.md)
 
+- [Recovered source integration plan and provenance — 15 November 2026](tracks/recovered_source_integration_20261115/index.md)
 - [Suite CI/CD implementation](tracks/suite_ci_delivery_20261018/index.md)
 - [Technical engineering frontier: executable requirements and work packages](tracks/engineering_frontier_20261111/index.md)
 
