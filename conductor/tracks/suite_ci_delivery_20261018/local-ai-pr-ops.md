@@ -123,3 +123,24 @@ development canary separately with exact preview locks and repeat timings.
 Then remove active mypy invocations, tool configuration and lock entries,
 regenerate affected exact locks and dependency inventory and preserve pinned
 historical/shared donor trees. Do not remove the comparator before its receipt.
+
+### First measured type migration result
+
+At the LAI-07 comparison head `4ff8dd77287d822adaad0b7cbb9f0908793af6f4`,
+all six mypy scopes passed; ty passed one (Approve M365 pilot) and rejected five.
+The synthetic argument/return negative controls both rejected as expected.
+The observed cold/single-run mypy/ty elapsed seconds were 0.79/0.02 and
+0.11/0.01 for root planning scopes; 1.52/0.05, 0.53/0.05, 0.23/0.04 for
+Approve scopes; 1.14/0.06 for Decisions. These are non-repeated diagnostic
+runs, not a performance qualification. Do not remove the existing gate yet.
+
+First remediation: explicit override in native-roadmap test; retain the exact
+two deliberately malformed pilot-profile input cases and assertions, type
+their heterogeneous fixture boundary as object before the existing casts.
+No suppression, changed expected result or production behaviour. The parent
+comparison identified additional override, disjoint-cast, redundant-condition,
+unsound assignment, deprecated context-manager and incompatible argument
+diagnostics in Approve and Decisions; review trust boundaries before changing
+them, never remove runtime guards merely because an annotation implies a
+narrower type. Independently owned modules and the development canary remain
+open. Rerun both checkers and negative tests at each receiving revision.

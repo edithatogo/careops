@@ -75,10 +75,13 @@ class ProfileTests(unittest.TestCase):
                     Observations(**{field.name: cast(bool, value)})
 
     def test_invalid_inputs_fail_closed(self) -> None:
-        for mode, value in ((cast(Mode, "m365-lists-rehearsal"), Observations()),
-                            (Mode.LISTS_REHEARSAL, cast(Observations, {}))):
+        invalid: tuple[tuple[object, object], ...] = (
+            ("m365-lists-rehearsal", Observations()),
+            (Mode.LISTS_REHEARSAL, {}),
+        )
+        for mode, value in invalid:
             with self.assertRaises(ValueError):
-                assess(mode, value)
+                assess(cast(Mode, mode), cast(Observations, value))
 
     def test_production_blocker_not_transferred_to_synthetic_pilot(self) -> None:
         value = replace(ready(Mode.LISTS_REHEARSAL), signed_authority_verified=False,
