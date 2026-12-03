@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 """Focused regressions for the Frontier gate's format and fail-closed boundaries."""
 
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import runpy
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -135,6 +137,112 @@ class FrontierScoreTests(unittest.TestCase):
         after.write_text(prefix + second + first + suffix + '<MissingDependencies><MissingDependency/></MissingDependencies>' + end)
         with self.assertRaisesRegex(ValueError, "component content"):
             frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+
+    def release_fixture(self, *, actual_mode="1"):
+        source = self.root / "source-manifest.xml"
+        template = (
+            '<ImportExportXml><SolutionManifest><UniqueName>ExampleSolution</UniqueName>'
+            '<Version>1.2.3.4</Version><Managed>{mode}</Managed><RootComponents>'
+            '<RootComponent type="380" schemaName="example_Setting" behavior="0"/>'
+            '</RootComponents></SolutionManifest></ImportExportXml>'
+        )
+        source.write_text(template.format(mode="2"))
+        package = self.root / "solution-001_managed.zip"
+        with ZipFile(package, "w") as archive:
+            archive.writestr("solution.xml", template.format(mode=actual_mode))
+            archive.writestr("customizations.xml", "<Customizations/>")
+            archive.writestr("environmentvariabledefinitions/example_Setting/environmentvariabledefinition.xml",
+                             "<EnvironmentVariableDefinition/>")
+        settings = {"EnvironmentVariables": [{"SchemaName": "example_Setting", "Value": ""}],
+                    "ConnectionReferences": [], "CopilotAgents": []}
+        return source, package, settings
+
+    def test_release_receipt_binds_actual_zip_manifest_settings_and_spdx(self):
+        source, package, settings = self.release_fixture()
+        output = self.root / "release"
+        output.mkdir()
+        builder = runpy.run_path(str(PATH.parents[2] / "portfolio-scripts/artifact_sbom.py"))["build"]
+
+        def runner(command, log):
+            self.assertEqual(command[1:4], ["solution", "create-settings", "--solution-zip"])
+            self.assertEqual(Path(command[4]), package)
+            Path(command[6]).write_text(json.dumps(settings))
+
+        receipt = frontier.package_release_receipt(
+            package, source, "ExampleSolution", "Managed", "a" * 40, 1700000000,
+            output, "pac", builder, runner=runner)
+        self.assertEqual(receipt["sourceCommit"], "a" * 40)
+        self.assertEqual(receipt["version"], "1.2.3.4")
+        self.assertEqual(receipt["rootComponents"], 1)
+        self.assertFalse(receipt["scaffold"])
+        self.assertFalse(receipt["nativeQualified"])
+        self.assertEqual(receipt["packageSha256"], hashlib.sha256(package.read_bytes()).hexdigest())
+        for suffix, key in (("settings.json", "settingsSha256"), ("spdx.json", "sbomSha256")):
+            path = output / (package.stem + "." + suffix)
+            self.assertEqual(receipt[key], hashlib.sha256(path.read_bytes()).hexdigest())
+        sbom = json.loads((output / (package.stem + ".spdx.json")).read_text())
+        self.assertEqual(sbom["packages"][0]["checksums"][0]["checksumValue"], receipt["packageSha256"])
+        self.assertEqual(len(sbom["files"]), 3)
+
+    def test_release_receipt_refuses_wrong_variant_and_changed_package(self):
+        source, package, settings = self.release_fixture(actual_mode="0")
+        output = self.root / "release"
+        output.mkdir()
+        builder = runpy.run_path(str(PATH.parents[2] / "portfolio-scripts/artifact_sbom.py"))["build"]
+
+        def runner(command, log):
+            self.fail("Wrong package identity must be refused before settings generation")
+
+        with self.assertRaisesRegex(ValueError, "identity"):
+            frontier.package_release_receipt(
+                package, source, "ExampleSolution", "Managed", "a" * 40, 1700000000,
+                output, "pac", builder, runner=runner)
+        source, package, settings = self.release_fixture()
+
+        def mutate(command, log):
+            Path(command[6]).write_text(json.dumps(settings))
+            with package.open("ab") as stream:
+                stream.write(b"synthetic change")
+
+        with self.assertRaisesRegex(ValueError, "bytes changed"):
+            frontier.package_release_receipt(
+                package, source, "ExampleSolution", "Managed", "a" * 40, 1700000000,
+                output, "pac", builder, runner=mutate)
+
+    def test_settings_reject_bindings_unknown_members_duplicate_keys_and_missing_names(self):
+        expected = {"EnvironmentVariables": {"example_setting"}, "ConnectionReferences": set()}
+        valid = {"EnvironmentVariables": [{"SchemaName": "example_Setting", "Value": ""}],
+                 "ConnectionReferences": []}
+        frontier.validate_neutral_settings(json.dumps(valid), expected)
+        invalid = [
+            {"EnvironmentVariables": [{"SchemaName": "example_Setting", "Value": "synthetic"}],
+             "ConnectionReferences": []},
+            {"EnvironmentVariables": [], "ConnectionReferences": []},
+            {"EnvironmentVariables": [{"SchemaName": "unknown_Setting", "Value": ""}],
+             "ConnectionReferences": []},
+            {**valid, "CopilotAgents": [{"Name": "sample"}]},
+            {**valid, "EnvironmentVariables": valid["EnvironmentVariables"] * 2},
+            {**valid, "Unexpected": []},
+        ]
+        for payload in invalid:
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                frontier.validate_neutral_settings(json.dumps(payload), expected)
+        with self.assertRaises(ValueError):
+            frontier.validate_neutral_settings(
+                '{"EnvironmentVariables":[],"EnvironmentVariables":[],"ConnectionReferences":[]}', expected)
+
+    def test_connection_reference_requires_reviewed_name_and_empty_binding(self):
+        expected = {"EnvironmentVariables": set(), "ConnectionReferences": {"example_connection"}}
+        row = {"LogicalName": "example_Connection", "ConnectionId": "",
+               "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_example"}
+        valid = {"EnvironmentVariables": [], "ConnectionReferences": [row]}
+        frontier.validate_neutral_settings(json.dumps(valid), expected)
+        for changed in ({**row, "ConnectionId": "synthetic-binding"},
+                        {**row, "ConnectorId": "https://example.invalid"},
+                        {**row, "LogicalName": "unknown_Connection"}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                frontier.validate_neutral_settings(
+                    json.dumps({**valid, "ConnectionReferences": [changed]}), expected)
 
     def sarif(self, package, findings, *, compressed=False, successful=True):
         path = self.root / ("frontier-checker-" + package)

@@ -12,6 +12,25 @@ Reviewed root/mode/scaffold profiles live in `portfolio/power-platform-alm.json`
 - Canvas checks read tracked YAML or unpack `.msapp` packages with PAC's `SourceCode` layout. They flag more than 500 controls, missing `App.OnError`, more than five collection calls in `App.OnStart`, literal URLs or GUIDs, and likely non-delegation. Confirm delegation in the Maker editor against the actual connector. [Canvas source format](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/power-apps-yaml)
 - The connector linter checks tracked `*.swagger.json` files for Swagger 2.0, HTTPS, local references, unique operation IDs, response definitions and declared authentication. The Microsoft certification process adds functional and submission checks. [Custom connector certification](https://learn.microsoft.com/en-us/connectors/custom-connectors/certification-submission)
 
+## Offline release evidence
+
+The source job captures a clean tracked Git revision before packing. Following
+successful round trips it inventories each already-built ZIP with the existing
+bounded SPDX helper and compares its manifest to reviewed source. PAC
+`solution create-settings --solution-zip` reads that same package offline.
+Missing or additional logical identities, nonempty bindings, unknown schemas
+or a changed package refuse release qualification. The XML settings profile
+covers declared environment variables and connection references, including
+recognized archive members; additional schemas need a reviewed adapter.
+
+The same runner binds package, settings and SPDX bytes to the checked-out
+source revision, without a second pack or any tenant write. Public CI emits an
+aggregate result and does not upload ZIPs, settings, SPDX inventories or PAC
+logs. Only an explicitly authorized private Checker run retains complete
+release evidence. Its Checker job verifies each downloaded ZIP's exact
+SHA256 before cloud analysis. A scaffold is nondeployable; digest and SPDX
+evidence do not establish a signed release or native acceptance.
+
 ## Enable Microsoft Solution Checker
 
 The gate runs offline by default. Checker is a separately authorised private-infrastructure operation: only an explicit main-branch dispatch on a private repository is eligible. Public-repository or other-ref requests fail closed without uploading packages, raw logs or Checker results. Do not enable credentials or provision a new identity under source qualification.

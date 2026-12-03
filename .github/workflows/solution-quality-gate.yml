@@ -59,7 +59,7 @@ jobs:
               ':(glob,icase)**/*.pa.yaml' ':(glob,icase)**/*.fx.yaml' \
               'careops-approve/src/solutions/' ':(glob)modules/**/powerplatform/**' \
               'modules/careops-improvement/platform/' 'modules/careops-improvement/tools/' \
-              'portfolio/power-platform-alm.json' '.github/scripts/' \
+              'portfolio/power-platform-alm.json' '.github/scripts/' 'portfolio-scripts/artifact_sbom.py' \
               '.github/workflows/solution-quality-gate.yml' '.python-version' 'requirements-ci.lock' || status=$?
             case "$status" in
               0) required=false ;;
@@ -142,6 +142,14 @@ jobs:
             fi
             printf 'evidence=%s\n' "$evidence" >> "$GITHUB_OUTPUT"
           fi
+      - name: Retain private release evidence
+        if: env.FRONTIER_RUN_CHECKER == 'true' && steps.inspect.outputs.packages-ready == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frontier-release-evidence
+          path: ${{ runner.temp }}/frontier-source/release-evidence/
+          retention-days: 7
+          if-no-files-found: error
       - name: Retain source findings and PAC logs
         if: always() && env.FRONTIER_RUN_CHECKER == 'true' && steps.inspect.outcome != 'skipped'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -184,6 +192,7 @@ jobs:
         shell: bash
         env:
           PACKAGE_ID: ${{ matrix.package }}
+          EXPECTED_SHA256: ${{ matrix.sha256 }}
           CHECKER_CLIENT_ID: ${{ secrets.CLIENT_ID }}
           CHECKER_TENANT_ID: ${{ secrets.TENANT_ID }}
           CHECKER_URL: ${{ secrets.ENVIRONMENT_URL }}
@@ -193,6 +202,8 @@ jobs:
           set -euo pipefail
           [[ "$PACKAGE_ID" =~ ^solution-[0-9]{3}(_managed)?$ ]]
           test -s "$RUNNER_TEMP/frontier-packs/$PACKAGE_ID.zip"
+          [[ "$EXPECTED_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$RUNNER_TEMP/frontier-packs/$PACKAGE_ID.zip" | sha256sum --check --status
           if [[ -z "$CHECKER_CLIENT_ID" || -z "$CHECKER_TENANT_ID" || -z "$CHECKER_SECRET" ||
                 ! "$CHECKER_URL" =~ ^https://[A-Za-z0-9.-]+/?$ || -z "$CHECKER_GEO" ]]; then
             echo 'Configure the Frontier Checker environment secrets and the checker geography.'
