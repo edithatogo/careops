@@ -50,9 +50,12 @@ another completion), and contradictory email terminal claims are held for review
 source event re-use with different content refuses projection. Normalize UTC
 timestamps to six fractional digits before comparing normalized observations,
 so equivalent timestamp spellings cannot make replay order alter snapshot bytes.
-The original source evidence remains separately retained. Earlier observations
-are retained; unresolved candidates are never
-silently merged. Neither delegation nor filing is inferred. For an actual
+The original source evidence remains separately retained. The batch projection
+selects the earliest trusted observedAt for repeated identical content; the
+result is independent of input order, not an instruction to replace persisted
+observations. The native adapter must attest receipt clocks and prevent
+untrusted backdating or modification of previously accepted evidence.
+Unresolved candidates are never silently merged. Neither delegation nor filing is inferred. For an actual
 production implementation preserve all accepted source events and explicitly
 link unresolved candidates on human-reviewed resolution; do not overwrite
 canonical identity or operator-reviewed governance and records fields on replay.
@@ -104,3 +107,11 @@ Retain the required existing source, privacy, security, package and protected
 review checks. No separate CI workflow is required. Verify the root and module
 runner actually discover the new tests on the receiving branch. No live calls,
 notifications, subscription changes, deployment, or approval decisions.
+
+## Receiving correction
+
+The receiving repair adds strict timezone-aware UTC canonicalization, broader
+synthetic contract and recovery refusal tests, and explicit refusal of undeclared
+module-local library columns. It uses the existing hash-locked defusedxml parser
+for bootstrap XML tests; no scanner, threshold or release requirement is changed.
+Hosted qualification remains open until actual exact-head evidence passes.

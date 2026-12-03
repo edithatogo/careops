@@ -12,7 +12,7 @@ import io
 import json
 from collections import defaultdict
 from collections.abc import Iterable
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import cache
 from pathlib import Path
 from typing import TypedDict, cast
@@ -21,6 +21,7 @@ from jsonschema import Draft202012Validator
 
 CONTRACTS = Path(__file__).resolve().parents[1] / "contracts"
 TERMINAL = frozenset({"completed", "declined", "voided"})
+MAX_SNAPSHOT_BYTES = 64 * 1024 * 1024
 
 
 class Observation(TypedDict):
@@ -56,6 +57,8 @@ def _time(value: str) -> datetime:
 
 
 def _canonical_time(value: datetime) -> str:
+    if value.utcoffset() != timedelta(0):
+        raise ValueError("Canonical timestamps must be timezone-aware UTC")
     return value.isoformat(timespec="microseconds").replace("+00:00", "Z")
 
 
@@ -102,6 +105,7 @@ def _project_group(key: str, rows: list[Observation]) -> dict[str, object]:
 
 
 def _distinct(observations: Iterable[dict[str, object]]) -> list[Observation]:
+    """Choose the earliest trusted observation in a batch, not a persisted update."""
     distinct: dict[tuple[str, str, str], Observation] = {}
     for item in observations:
         _validate("docusign-observation.schema.json", item)
@@ -211,6 +215,14 @@ def _json_bytes(value: object) -> bytes:
                       separators=(",", ":")).encode("utf-8")
 
 
+def _csv_cell(value: object) -> object:
+    if isinstance(value, list):
+        return json.dumps(value)
+    if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
+        return "'" + value
+    return value
+
+
 def snapshot_projection(observations: Iterable[dict[str, object]]) -> dict[str, bytes]:
     """Stage only an offline observation/projection snapshot, not a SharePoint backup."""
     rows = [dict(row) for row in _distinct(observations)]
@@ -221,11 +233,7 @@ def snapshot_projection(observations: Iterable[dict[str, object]]) -> dict[str, 
     writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\r\n")
     writer.writeheader()
     for row in agreements:
-        cells = {name: (json.dumps(row[name]) if isinstance(row[name], list) else row[name])
-                 for name in fields}
-        writer.writerow({name: "'" + value if isinstance(value, str)
-                         and value.lstrip().startswith(("=", "+", "-", "@")) else value
-                         for name, value in cells.items()})
+        writer.writerow({name: _csv_cell(row[name]) for name in fields})
     members = {"observations.json": _json_bytes(rows), "agreements.json": _json_bytes(agreements),
                "agreements.csv": stream.getvalue().encode("utf-8")}
     manifest = {"format": "careops-approve.projection-snapshot/1",
@@ -246,7 +254,7 @@ def restore_projection(members: dict[str, bytes]) -> list[dict[str, object]]:
     if set(members) != names or any(not isinstance(data, bytes) for data in members.values()):
         raise ValueError("Incomplete projection snapshot")
     # ponytail: this is a bounded in-memory reference, not a streaming backup service.
-    if sum(map(len, members.values())) > 64 * 1024 * 1024:
+    if sum(map(len, members.values())) > MAX_SNAPSHOT_BYTES:
         raise ValueError("Projection snapshot exceeds reference size bound")
     rows = json.loads(members["observations.json"])
     if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):

@@ -5,7 +5,9 @@ import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
-from xml.etree.ElementTree import fromstring
+from unittest.mock import patch
+
+from defusedxml.ElementTree import fromstring
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'standard_bootstrap.py'
 SPEC = importlib.util.spec_from_file_location('standard_bootstrap', SCRIPT)
@@ -39,6 +41,13 @@ class BootstrapTests(unittest.TestCase):
         combined = BOOT.compile_plan(['careops-catalogue', 'careops-approve-docusign'])
         self.assertEqual(len(combined['inventory']['resources']), 8)
         self.assertEqual(BOOT.compile_plan([])['inventory']['resources'], [])
+
+    def test_library_must_declare_its_own_module_columns(self):
+        manifest = BOOT.read_json(BOOT.ROOT / BOOT.MANIFESTS['careops-approve-docusign'])
+        manifest['core']['libraries'][0]['columns'].append('CAT_AssetID')
+        with patch.object(BOOT, 'read_json', return_value=manifest):
+            with self.assertRaisesRegex(ValueError, 'module-local site column'):
+                BOOT.compile_plan(['careops-approve-docusign'])
 
     def test_catalogue_is_deterministic_and_complete_for_admitted_columns(self):
         first = BOOT.compile_plan(['careops-catalogue'])

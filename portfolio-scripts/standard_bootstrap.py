@@ -181,6 +181,8 @@ def compile_plan(modules: list[str], *, root: Path = ROOT, existing: dict | None
             site_columns.append(row)
             actions.append({'verb': 'createSiteColumnXml', 'schemaXml': xml, 'pushChanges': False})
         for library in core.get('libraries', []):
+            if any(identifier(column) not in shared for column in library['columns']):
+                raise ValueError('Library requires an explicitly declared module-local site column')
             for label in library.get('contentTypes', []):
                 label = text(label, limit=128)
                 content_types.append({'name': label,

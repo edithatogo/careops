@@ -1,8 +1,13 @@
 """Fictional-only acceptance checks for the optional agreement projection."""
 import unittest
+from datetime import datetime, timedelta, timezone
 from itertools import permutations
+from typing import cast
+from unittest.mock import patch
 
 from reference.docusign_reconciliation import (
+    _canonical_time,
+    _csv_cell,
     project,
     restore_projection,
     snapshot_projection,
@@ -46,6 +51,27 @@ def receipt() -> dict[str, object]:
 
 
 class ReconciliationTests(unittest.TestCase):
+    def test_canonical_timestamp_refuses_naive_and_non_utc_values(self) -> None:
+        for value in (datetime(2026, 1, 2),
+                      datetime(2026, 1, 2, tzinfo=timezone(timedelta(hours=1)))):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                _canonical_time(value)
+
+    def test_nonterminal_and_equal_time_conflicting_states(self) -> None:
+        sent = observation("1", status="sent")
+        self.assertEqual(project([sent])[0]["platformStatus"], "sent")
+        self.assertFalse(project([sent])[0]["completionVerified"])
+        rows = [sent, observation("2", status="delivered")]
+        self.assertEqual(project(rows)[0]["platformStatus"], "conflict")
+        self.assertTrue(project(rows)[0]["reviewRequired"])
+
+    def test_earliest_trusted_observation_is_order_independent_not_a_store_write(self) -> None:
+        first = observation("1")
+        later = {**first, "observedAt": "2026-01-06T00:00:00Z"}
+        expected = snapshot_projection([first])
+        self.assertEqual(snapshot_projection([later, first]), expected)
+        self.assertEqual(snapshot_projection([first, later]), expected)
+
     def test_order_and_duplicate_invariance(self) -> None:
         sent = observation("1", status="sent", day=1)
         complete = observation("2")
@@ -124,6 +150,23 @@ class ReconciliationTests(unittest.TestCase):
 
 
 class CaptureReceiptTests(unittest.TestCase):
+    def test_duplicate_exclusions_with_distinct_reasons_refused(self) -> None:
+        value = receipt()
+        value["excludedPartitions"] = [
+            {"partitionKey": key("e"), "reason": "out-of-scope"},
+            {"partitionKey": key("e"), "reason": "approved-exclusion"},
+        ]
+        with self.assertRaises(ValueError):
+            validate_capture_receipt(value)
+
+    def test_replay_duplicate_count_alone_must_match(self) -> None:
+        value = receipt()
+        replay = cast(dict[str, object], value["replay"])
+        partitions = cast(list[dict[str, object]], replay["partitions"])
+        partitions[0]["duplicates"] = 3
+        with self.assertRaises(ValueError):
+            validate_capture_receipt(value)
+
     def test_closed_scoped_candidate_accounted_for(self) -> None:
         result = validate_capture_receipt(receipt())
         self.assertEqual(result["candidateCount"], 5)
@@ -186,6 +229,26 @@ class CaptureReceiptTests(unittest.TestCase):
 
 
 class ProjectionSnapshotTests(unittest.TestCase):
+    def test_csv_formula_escaping_and_nonstring_values(self) -> None:
+        for value in ("=1+1", "  +1", "-2", "@example"):
+            with self.subTest(value=value):
+                self.assertEqual(_csv_cell(value), "'" + value)
+        self.assertEqual(_csv_cell("ordinary"), "ordinary")
+        self.assertEqual(_csv_cell(["completed"]), '["completed"]')
+        self.assertEqual(_csv_cell(4), 4)
+
+    def test_restore_rejects_bad_types_nonobject_rows_and_oversized_package(self) -> None:
+        snapshot = snapshot_projection([observation("1")])
+        wrong_type = cast(dict[str, bytes], {**snapshot, "manifest.json": "not bytes"})
+        with self.assertRaises(ValueError):
+            restore_projection(wrong_type)
+        for raw in (b"{}", b"[1]"):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                restore_projection({**snapshot, "observations.json": raw})
+        with (patch("reference.docusign_reconciliation.MAX_SNAPSHOT_BYTES", 1),
+              self.assertRaises(ValueError)):
+            restore_projection(snapshot)
+
     def test_snapshot_is_deterministic_and_restore_recomputes_projection(self) -> None:
         rows = [observation("1", status="sent", day=1), observation("2")]
         snapshot = snapshot_projection(rows)
