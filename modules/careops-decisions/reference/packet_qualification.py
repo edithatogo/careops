@@ -75,7 +75,7 @@ def evaluate_authority_boundary(
     if evidence is None:
         return AuthorityStatus.MISSING
     if not isinstance(evidence, AuthorityEvidence):
-        return AuthorityStatus.UNSUPPORTED_STATE
+        return AuthorityStatus.UNSUPPORTED_STATE  # type: ignore[unreachable]
     if not isinstance(evidence.state, str) or evidence.state != "qualified":
         return AuthorityStatus.UNSUPPORTED_STATE
     if evidence.mapping_version != expected_mapping_version:

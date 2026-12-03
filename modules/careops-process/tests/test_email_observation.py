@@ -5,6 +5,7 @@
 
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -122,10 +123,13 @@ def test_rejects_short_secret_and_oversized_source() -> None:
 
 def test_rejects_non_bytes_input() -> None:
     """The parser accepts source bytes only, not already-decoded narrative."""
+    non_bytes_input: Any = "From: somebody"
     with pytest.raises(EmailObservationError, match="parsed"):
         parse_eml_observation(
-            "From: somebody", pseudonym_secret=SYNTHETIC_SALT_A, observed_at=OBSERVED_AT
-        )  # type: ignore[arg-type]
+            non_bytes_input,
+            pseudonym_secret=SYNTHETIC_SALT_A,
+            observed_at=OBSERVED_AT,
+        )
 
 
 def test_rejects_empty_source_and_malformed_headers() -> None:
