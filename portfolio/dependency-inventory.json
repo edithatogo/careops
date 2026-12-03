@@ -46,7 +46,7 @@
         },
         {
           "path": ".github/workflows/clinical-hub-candidate.yml",
-          "sha256": "af58c98b890b3e315f72ab6b1d59aac973d7e8bf155a6a05baecd1e49e862c49",
+          "sha256": "f40249085622ab436cd67a574846c3fb9e7d775b10d408982524455f7ab87b12",
           "kind": "workflow"
         },
         {
@@ -61,7 +61,7 @@
         },
         {
           "path": ".github/workflows/credentialing-cross-module.yml",
-          "sha256": "fe6127e36fb84220c1b2275900655a76f7be81f38bf86525daa71d18e51a0091",
+          "sha256": "a8a54d27ac920788d992c3d89b1f186e500e176ea2388237b7c80d4e4bc3a605",
           "kind": "workflow"
         },
         {
@@ -91,7 +91,7 @@
         },
         {
           "path": ".github/workflows/development-canary.yml",
-          "sha256": "07ab549a702607daddb27e13b160a23dd4c32801a0ab0e4b75edbf4a5f3014c8",
+          "sha256": "1ef243da7368c10e3830e11c7c43524cc375ab1641074060ded7479045c7bbee",
           "kind": "workflow"
         },
         {
@@ -101,7 +101,7 @@
         },
         {
           "path": ".github/workflows/fcd-source.yml",
-          "sha256": "bca5ce3ed4d32d421f134164afd26aed19467c9c258b078d1007102540b29dc1",
+          "sha256": "dd4b6545712305c2e340bd698658df1a60622e909e422d81caf8ec208f962448",
           "kind": "workflow"
         },
         {
@@ -116,7 +116,7 @@
         },
         {
           "path": ".github/workflows/lock-refresh.yml",
-          "sha256": "9f58b80b257930e727267ab9bc061b9cec61d2a6157c15dfb9ce552f7113ed36",
+          "sha256": "b19e7af7d0416ef014e16eadff474db4f34d2398507e85b4424559c2dc2c1127",
           "kind": "workflow"
         },
         {
@@ -126,12 +126,12 @@
         },
         {
           "path": ".github/workflows/native-m365-roadmap.yml",
-          "sha256": "da18307a8dc5b6f7a1d697e336aa1a6a51263de43d639568682996ddd91c6c22",
+          "sha256": "73357b4e850734aed5259b383f2c3408def8078858d377a6293097734bfe617c",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/pilot-profiles.yml",
-          "sha256": "0fb06e311e89901e65a28f90c52d369f973c2731d55615762a98ce52d0394479",
+          "sha256": "aa758a0645233d336247049a62e29be1098a6574ea81f995fed8070d201ddd94",
           "kind": "workflow"
         },
         {
@@ -141,22 +141,22 @@
         },
         {
           "path": ".github/workflows/privacy.yml",
-          "sha256": "e08e192ebd235b00df8bb377dad12cea0857546a244d710c3592d6cd89fa4b96",
+          "sha256": "4c83bcb31c01b1290f5e62bfa4a980e9fe0758bf42815536a027757fb5c9429e",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/process-package.yml",
-          "sha256": "a6febe8e2ec8d531eedf08250c00b69b9361563e4911d1b41d76553a4b04029f",
+          "sha256": "a803b93f6b62e081396a5795d13e8bf049fc0c3c877aa45f915f1df89b5c187e",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/process.yml",
-          "sha256": "e3725f260dd801795c25fac7334065ed1f650ef4656cfcc7d50c0784f978414b",
+          "sha256": "804e54cf76a8efc5519f1ce03cc6819388ce981010462db499458fa75d4cdab0",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/public-source.yml",
-          "sha256": "6143cd78fc45fb5da266f2637bce96cf4f5145c0bbee1f3ef3615b3be33d392a",
+          "sha256": "1bb7c5a0fda91aaa442a49455a0962a53407f7d59159a61da6162d8ab2ed2f3d",
           "kind": "workflow"
         },
         {
@@ -165,8 +165,13 @@
           "kind": "workflow"
         },
         {
+          "path": ".github/workflows/research-observatory.yml",
+          "sha256": "0c66c94be6d0784988db0d881f35fac1bdce6ec887a4ec0397dff05d81e6009d",
+          "kind": "workflow"
+        },
+        {
           "path": ".github/workflows/reusable-source-security.yml",
-          "sha256": "8e6bf03b1eb5673e2ff59bd427ae3de2055cb12c5bf3025ba322d11326ca2bcf",
+          "sha256": "b453383324753f3a3351e649120cc6550c33bfed20ecb652e92e46088fd1a296",
           "kind": "workflow"
         },
         {
@@ -176,7 +181,7 @@
         },
         {
           "path": ".github/workflows/security.yml",
-          "sha256": "c0e78c516e0b91eab1d06f9b5e4e6ffa779d6c9ded9e8dc008d4748fac217afd",
+          "sha256": "3edebe04e8d2d85add508fdff0b65999cc696c55cb70d8412f4a05654ae33f58",
           "kind": "workflow"
         },
         {
@@ -636,12 +641,12 @@
         },
         {
           "path": "requirements-ci.lock",
-          "sha256": "cc4d241fb1dd3e0c1d74a3a5f23721065c69f0c0741b90f36d4d01f07f3fe6d9",
+          "sha256": "d3668646305466cae50dea0c03a489a7d3292b135e413d83ceb3c8ca05612669",
           "kind": "dependency-declaration"
         },
         {
           "path": "requirements-ci.txt",
-          "sha256": "4d212a5b90b34feef9d49a9e2703f7bd3b5fea0bb2e0ef8ad5eedf6412e9ab40",
+          "sha256": "0acbf7e12933be748790814bbd558e294b225a5289a22a373d7f652131c6fb0f",
           "kind": "dependency-declaration"
         },
         {
@@ -9017,7 +9022,7 @@
         {
           "path": "requirements-ci.lock",
           "package": "certifi",
-          "version": "==2026.10.23",
+          "version": "==2026.11.20",
           "ecosystem": "pypi"
         },
         {
@@ -9029,7 +9034,7 @@
         {
           "path": "requirements-ci.lock",
           "package": "coverage",
-          "version": "==7.17.2",
+          "version": "==7.17.5",
           "ecosystem": "pypi"
         },
         {
@@ -9053,7 +9058,7 @@
         {
           "path": "requirements-ci.lock",
           "package": "hypothesis",
-          "version": "==6.170.14",
+          "version": "==6.170.17",
           "ecosystem": "pypi"
         },
         {
@@ -9185,7 +9190,7 @@
         {
           "path": "requirements-ci.lock",
           "package": "pyyaml",
-          "version": "==6.0.3",
+          "version": "==6.0.4",
           "ecosystem": "pypi"
         },
         {
@@ -9215,7 +9220,7 @@
         {
           "path": "requirements-ci.lock",
           "package": "ruff",
-          "version": "==0.17.3",
+          "version": "==0.17.6",
           "ecosystem": "pypi"
         },
         {
@@ -9251,13 +9256,13 @@
         {
           "path": "requirements-ci.lock",
           "package": "zizmor",
-          "version": "==1.32.0",
+          "version": "==1.33.1",
           "ecosystem": "pypi"
         },
         {
           "path": "requirements-ci.txt",
           "package": "hypothesis",
-          "version": "==6.170.14",
+          "version": "==6.170.17",
           "ecosystem": "pypi"
         },
         {
@@ -9269,19 +9274,19 @@
         {
           "path": "requirements-ci.txt",
           "package": "zizmor",
-          "version": "==1.32.0",
+          "version": "==1.33.1",
           "ecosystem": "pypi"
         },
         {
           "path": "requirements-ci.txt",
           "package": "PyYAML",
-          "version": "==6.0.3",
+          "version": "==6.0.4",
           "ecosystem": "pypi"
         },
         {
           "path": "requirements-ci.txt",
           "package": "coverage",
-          "version": "==7.17.2",
+          "version": "==7.17.5",
           "ecosystem": "pypi"
         },
         {
@@ -9293,7 +9298,7 @@
         {
           "path": "requirements-ci.txt",
           "package": "ruff",
-          "version": "==0.17.3",
+          "version": "==0.17.6",
           "ecosystem": "pypi"
         },
         {
@@ -9305,7 +9310,7 @@
         {
           "path": "requirements-ci.txt",
           "package": "certifi",
-          "version": "==2026.10.23",
+          "version": "==2026.11.20",
           "ecosystem": "pypi"
         }
       ],
@@ -9541,7 +9546,7 @@
         {
           "path": ".github/workflows/credentialing-cross-module.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
           "immutable": true
         },
         {
@@ -9649,7 +9654,7 @@
         {
           "path": ".github/workflows/development-canary.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
           "immutable": true
         },
         {
@@ -9745,7 +9750,7 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
           "immutable": true
         },
         {
@@ -9775,7 +9780,7 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
           "immutable": true
         },
         {
@@ -9793,7 +9798,7 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
           "immutable": true
         },
         {
@@ -9931,7 +9936,7 @@
         {
           "path": ".github/workflows/lock-refresh.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
           "immutable": true
         },
         {
@@ -10141,7 +10146,7 @@
         {
           "path": ".github/workflows/process-package.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
           "immutable": true
         },
         {
@@ -10177,7 +10182,7 @@
         {
           "path": ".github/workflows/process-package.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
           "immutable": true
         },
         {
@@ -10201,7 +10206,7 @@
         {
           "path": ".github/workflows/process.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
           "immutable": true
         },
         {
@@ -10213,7 +10218,7 @@
         {
           "path": ".github/workflows/process.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
           "immutable": true
         },
         {
@@ -10236,6 +10241,18 @@
         },
         {
           "path": ".github/workflows/registration-assurance.yml",
+          "action": "actions/setup-python",
+          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/research-observatory.yml",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/research-observatory.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
           "immutable": true
@@ -10273,7 +10290,7 @@
         {
           "path": ".github/workflows/security.yml",
           "action": "edithatogo/careops/.github/workflows/reusable-source-security.yml",
-          "revision": "acee469d12e7d90309d81aefb0f0d36ca15c7abc",
+          "revision": "39a82806ccee242e78e77c2942039a2639d7f24f",
           "immutable": true
         },
         {
