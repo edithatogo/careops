@@ -1,5 +1,36 @@
 # CareOps: standard core and optional capabilities
 
+## Mandatory engineering principles — 3 December 2026
+
+Apply the three portfolio principles in [AGENTS.md](../AGENTS.md). They are
+requirements for selected capabilities, not claims of native implementation.
+
+- SharePoint-first: typed Lists with stable domain IDs, versioned document
+  libraries, indexed unique keys, explicit access and records classification.
+  Use JSON recovery exports, CSV for portable analysis and optional XLSX for
+  review; retain schema, relationships, revisions, tombstones and file manifests.
+  Demonstrate restoration and document consistency, recovery objectives and
+  independent failure-domain limitations. Version history alone is not backup.
+  Optional Dataverse replication is one-way and cannot become a second editable
+  authority. Preserve approved records destinations and existing transactional
+  business/clinical authorities; record any exception, rationale and fallback.
+- Reuse before bespoke: compare maintained third-party libraries and tools with
+  existing project code; prefer the supported option that meets requirements at
+  lowest maintenance cost. Assess licence, security, release health, runtime,
+  transitive cost, exact pin/hash and rollback. Qualify previews in isolation.
+- Harness-driven: specify outcomes and negative cases before implementation;
+  reuse existing source tests, independent oracles and native readback. Prove
+  optional-provider absence, access denial, replay, concurrent updates, partial
+  failure and restore where applicable. Mapped controls, executed results, source
+  readiness, native configuration and operational acceptance remain distinct.
+
+Use one canonical writable owner, versioned configuration with private bindings,
+progressive qualification, coverage/freshness telemetry and explicit degradation.
+Do not add a separate platform or CI lane when an existing owner can qualify it.
+[DocuSign reconciliation](../careops-approve/conductor/tracks/docusign_reconciliation_20261203/index.md)
+is the first worked integration; [#377](https://github.com/edithatogo/careops/issues/377)
+retains the receiving and evidence obligations.
+
 Current direction, 8 November 2026. This decision supersedes the old polyrepo,
 premium-first and Copilot-first setup guidance. It changes source architecture
 and implementation priorities; it does not claim a new native deployment.

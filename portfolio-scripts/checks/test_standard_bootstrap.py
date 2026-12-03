@@ -20,6 +20,26 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(result['inventory']['resources'], [])
         self.assertEqual(result['plan']['nativeExecution'], 'not-executed')
 
+    def test_docusign_is_an_explicit_standard_selection(self):
+        result = BOOT.compile_plan(['careops-approve-docusign'])
+        self.assertEqual(result, BOOT.compile_plan(['careops-approve-docusign']))
+        self.assertEqual(result['plan']['profile'], 'standard-m365')
+        self.assertEqual(result['plan']['nativeExecution'], 'not-executed')
+        resources = {r['name']: r for r in result['inventory']['resources']}
+        self.assertEqual(set(resources), {'Approve_Agreements', 'Approve_Observations',
+                                         'Approve_ReconciliationRuns',
+                                         'Approve_AgreementDocuments', 'Approve_RecoverySnapshots'})
+        for name, key in [('Approve_Agreements', 'AgreementKey'),
+                          ('Approve_Observations', 'ObservationID'),
+                          ('Approve_ReconciliationRuns', 'RunKey')]:
+            field = next(f for f in resources[name]['fields'] if f['name'] == key)
+            self.assertTrue(field['unique'] and field['indexed'] and field['required'])
+        for name in ('Approve_AgreementDocuments', 'Approve_RecoverySnapshots'):
+            self.assertEqual(resources[name]['templateType'], 101)
+        combined = BOOT.compile_plan(['careops-catalogue', 'careops-approve-docusign'])
+        self.assertEqual(len(combined['inventory']['resources']), 8)
+        self.assertEqual(BOOT.compile_plan([])['inventory']['resources'], [])
+
     def test_catalogue_is_deterministic_and_complete_for_admitted_columns(self):
         first = BOOT.compile_plan(['careops-catalogue'])
         self.assertEqual(first, BOOT.compile_plan(['careops-catalogue']))

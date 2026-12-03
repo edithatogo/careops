@@ -1,5 +1,18 @@
 # Portfolio workflow
 
+## Before each bounded change
+
+Apply the [portfolio principles](../AGENTS.md): identify authoritative source,
+owner, exact revision, standard route and premium-absent fallback; compare native
+and maintained third-party alternatives with bespoke code for material dependency
+or implementation choices. Record the selected option and rationale once in the
+existing delivery record. Define executable positive/negative acceptance checks,
+allowed effects, recovery and failure invariants before modifying behavior; run
+focused checks before/after implementation and qualify affected native surfaces
+separately. Report actual executed outcomes against exact revisions, not merely
+mapped checks. Use existing harness and CI owners, never weaken or duplicate
+required gates. Operational data and private bindings stay out of Git.
+
 1. Select one bounded task and its existing module track. Read the current source
    tree, instructions and exact predecessor evidence.
 2. Select a standard capability with all other modules/children absent by default.
