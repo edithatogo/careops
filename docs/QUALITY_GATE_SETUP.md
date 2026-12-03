@@ -22,7 +22,13 @@ PAC generates deployment settings from each actual non-scaffold package with
 `pac solution create-settings --solution-zip ... --settings-file ...`. The
 validator uses the package's declared environment-variable and connection
 reference identities, requires complete unique coverage and exact connector
-identity, and refuses any nonempty binding or unsupported schema. Only
+identity, and refuses any nonempty binding or unsupported schema. For newer
+PAC output, optional declared display-name, description, type and required-status
+metadata must match the archive; source/generated defaults must remain empty.
+Unknown fields still fail closed. The official minimal settings schema and
+extended metadata shape reported in microsoft/powerplatform-build-tools
+issue 1041 inform this candidate; actual tool-version behavior must pass.
+Only
 validated neutral settings are retained in the local release evidence; the
 public workflow carries digest and counts, not the settings file. Scaffolds
 are explicitly not applicable. This applies the existing Process neutral
