@@ -47,8 +47,29 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        id: python_runtime
         with:
           python-version: '3.15.1'
+      - name: Select verified repository-local Python
+        env:
+          SELECTED_PYTHON: ${{ steps.python_runtime.outputs.python-path }}
+          EXPECTED_PYTHON: '3.15.1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -e "$GITHUB_WORKSPACE/.venv-careops-ci" ] || [ -L "$GITHUB_WORKSPACE/.venv-careops-ci" ]; then
+            echo 'Refusing a pre-existing helper environment.'
+            exit 1
+          fi
+          "$SELECTED_PYTHON" -I -m venv "$GITHUB_WORKSPACE/.venv-careops-ci"
+          "$GITHUB_WORKSPACE/.venv-careops-ci/bin/python" -I -c 'import os,pathlib,platform,sys; expected=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/".venv-careops-ci"; assert sys.version_info[:3]==(3,15,1) and platform.python_version()==os.environ["EXPECTED_PYTHON"] and pathlib.Path(sys.prefix).resolve()==expected.resolve()'
+          awk '
+            /^[a-zA-Z0-9][a-zA-Z0-9_.-]*==/ { keep=($0~/^(defusedxml|pyyaml)==/); matched+=keep }
+            keep && !/^ *#/ { print }
+            END { if(matched!=2) exit 3 }
+          ' requirements-ci.lock > "$RUNNER_TEMP/frontier-requirements.lock"
+          "$GITHUB_WORKSPACE/.venv-careops-ci/bin/python" -m pip install --require-hashes -r "$RUNNER_TEMP/frontier-requirements.lock"
+          echo "$GITHUB_WORKSPACE/.venv-careops-ci/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '10.0.x'
@@ -56,22 +77,6 @@ jobs:
         with:
           add-tools-to-path: true
           pac-version-override: '2.13.1'
-      - name: Prepare repository-local Python 3.15.1
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ -e .venv-careops-ci ] || [ -L .venv-careops-ci ]; then
-            echo 'Refusing a pre-existing helper environment.'
-            exit 1
-          fi
-          python -I -m venv .venv-careops-ci
-          .venv-careops-ci/bin/python -I -c 'import pathlib,sys; assert sys.version_info[:3]==(3,15,1) and pathlib.Path(sys.prefix).resolve()==(pathlib.Path.cwd()/".venv-careops-ci").resolve()'
-          awk '
-            /^[a-zA-Z0-9][a-zA-Z0-9_.-]*==/ { keep=($0~/^(defusedxml|pyyaml)==/); matched+=keep }
-            keep && !/^ *#/ { print }
-            END { if(matched!=2) exit 3 }
-          ' requirements-ci.lock > "$RUNNER_TEMP/frontier-requirements.lock"
-          .venv-careops-ci/bin/python -m pip install --require-hashes -r "$RUNNER_TEMP/frontier-requirements.lock"
       - name: Verify the focused scorer tests
         run: .venv-careops-ci/bin/python -B -m unittest discover -s .github/scripts -p test_frontier_score.py
       - name: Unpack solutions and lint Canvas, OpenAPI, flows and roles
@@ -193,8 +198,23 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        id: python_runtime
         with:
           python-version: '3.15.1'
+      - name: Select verified repository-local Python
+        env:
+          SELECTED_PYTHON: ${{ steps.python_runtime.outputs.python-path }}
+          EXPECTED_PYTHON: '3.15.1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -e "$GITHUB_WORKSPACE/.venv-careops-ci" ] || [ -L "$GITHUB_WORKSPACE/.venv-careops-ci" ]; then
+            echo 'Refusing a pre-existing helper environment.'
+            exit 1
+          fi
+          "$SELECTED_PYTHON" -I -m venv "$GITHUB_WORKSPACE/.venv-careops-ci"
+          "$GITHUB_WORKSPACE/.venv-careops-ci/bin/python" -I -c 'import os,pathlib,platform,sys; expected=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/".venv-careops-ci"; assert sys.version_info[:3]==(3,15,1) and platform.python_version()==os.environ["EXPECTED_PYTHON"] and pathlib.Path(sys.prefix).resolve()==expected.resolve()'
+          echo "$GITHUB_WORKSPACE/.venv-careops-ci/bin" >> "$GITHUB_PATH"
       - name: Read local evidence
         # The evaluator marks absent evidence unavailable and fails the gate.
         if: env.FRONTIER_RUN_CHECKER == 'true' && needs.source.outputs.evidence == ''
@@ -227,11 +247,6 @@ jobs:
           CHECKER_RESULT: ${{ needs.checker.result }}
         run: |
           set -euo pipefail
-          if [ -e .venv-careops-ci ] || [ -L .venv-careops-ci ]; then
-            echo 'Refusing a pre-existing helper environment.'
-            exit 1
-          fi
-          python -I -m venv .venv-careops-ci
           options=()
           if [ "$FRONTIER_CHECKER_REQUESTED" = false ]; then
             options+=(--checker-disabled)
