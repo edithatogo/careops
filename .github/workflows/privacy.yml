@@ -79,9 +79,73 @@ jobs:
           fi
           git merge-base --is-ancestor "$base" "$TIP_REVISION"
           .venv-careops-privacy/bin/python -I .careops-security/pre_push.py --ci-base "$base" --ci-tip "$TIP_REVISION"
+      - name: Diagnose fixed public policy candidate
+        if: ${{ failure() && github.event_name == 'pull_request' && github.event.number == 384 && github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          .venv-careops-privacy/bin/python -I - <<'PYCODE'
+          import importlib.util
+          import json
+          from pathlib import Path
+          import subprocess
+          
+          root = Path.cwd()
+          source = root / ".careops-security"
+          base = "28d03a7a239fbafcd2b129ac7432705858cfeb66"
+          tip = "452b3f54b3327662f0de3dd671884510cbb7403a"
+          def git(*args):
+              return subprocess.check_output(["git", *args], stderr=subprocess.DEVNULL).decode().strip()
+          
+          if git("show", "-s", "--format=%P", tip) != base:
+              raise SystemExit("Diagnostic scope mismatch.")
+          subprocess.run(["git", "merge-base", "--is-ancestor", tip, "HEAD"],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+          spec = importlib.util.spec_from_file_location("reviewed_gate", source / "pre_push.py")
+          gate = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(gate)
+          policy = json.loads((source / "presidio-policy.json").read_text())
+          count = 0
+          def command(args, *, data, timeout):
+              global count
+              raw = gate.run(args, data=data, timeout=timeout)
+              payload, response = json.loads(data), json.loads(raw)
+              items = {item["identity"]: item for item in payload["items"]}
+              if (response.get("protocol") != 1 or response.get("error")
+                      or response.get("checked") != len(items)):
+                  raise gate.Refusal("diagnostic_result_unavailable")
+              for group in response["findings"]:
+                  item = items[group["identity"]]
+                  for finding in group["details"]:
+                      if gate.review_control_number(item, finding, policy):
+                          continue
+                      count += 1
+                      if count <= 200:
+                          print(json.dumps({
+                              "identity": item["identity"],
+                              "blob_sha256": item["blob_sha256"],
+                              "entity_index": finding["entity_index"],
+                              "start": finding["start"],
+                              "end": finding["end"],
+                          }, sort_keys=True))
+              return raw
+          
+          def inspect(root, items, policy):
+              try:
+                  gate.scanner(root, items, policy, command=command)
+              except gate.Refusal as error:
+                  if str(error) != "presidio_personal_details_detected":
+                      raise SystemExit("Diagnostic unavailable; refusal retained.") from None
+          
+          try:
+              gate.scan_outgoing(root, [(tip, base)], [base], policy, inspect=inspect)
+          except Exception:
+              raise SystemExit("Diagnostic could not cover the fixed public candidate.") from None
+          print(f"Fixed public candidate: {count} unresolved findings; metadata only.")
+          PYCODE
       - name: Test redacted Gitleaks diagnostics
+        if: always()
         run: .venv-careops-privacy/bin/python -I -m unittest discover -s portfolio-scripts/checks -p test_gitleaks_diagnostics.py -v
       - name: Scan complete history with verified Gitleaks
+        if: always()
         env:
           GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
           GITLEAKS_ARM64_SHA256: e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
