@@ -46,6 +46,11 @@ class PinControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify({'jobs': {}}, CURRENT, '2.13.1')
 
+    def test_discovery_includes_standalone_workflows(self):
+        paths = ['.github/workflows/a.yml', 'modules/fixture/.github/workflows/b.yaml',
+                 'careops-approve/.github/workflows/c.yml', 'docs/example.yml']
+        self.assertEqual(paths[:3], workflow_paths(paths))
+
     def test_ambient_pac_and_new_action_refused(self):
         value = self.workflow()
         value['jobs']['fixture']['steps'][0]['with']['use-preinstalled-pac'] = True
@@ -65,11 +70,19 @@ class RepositoryPinContract(unittest.TestCase):
         for path, pin in ROUTES.items():
             with self.subTest(path=path):
                 self.assertGreater(verify(yaml.safe_load((ROOT / path).read_text()), pin, version), 0)
-        for path in (ROOT / '.github/workflows').glob('*.y*ml'):
+        inventory = json.loads((ROOT / 'PUBLIC_SOURCE_FILES.json').read_text())
+        for relative in workflow_paths(inventory['files']):
+            path = ROOT / relative
             document = yaml.safe_load(path.read_text())
             if any(str(step.get('uses', '')).startswith(PREFIX)
                    for job in document.get('jobs', {}).values() for step in job.get('steps', [])):
                 self.assertIn(path.relative_to(ROOT).as_posix(), ROUTES)
+
+
+def workflow_paths(files):
+    return [name for name in files if Path(name).suffix in {'.yml', '.yaml'}
+            and Path(name).parent.name == 'workflows'
+            and Path(name).parent.parent.name == '.github']
 
 
 def verify(document, revision, pac_version):
