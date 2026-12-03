@@ -841,6 +841,51 @@ def complete_source_packages(evidence):
             and actual == expected and len(set(actual.values())) == roots)
 
 
+def verify_release_bundle(root, bundle, package_id, expected_revision, stage):
+    """Verify an offline handoff against a separately established source revision."""
+    if stage not in ("dev", "test", "prod") or not ID_PATTERN.fullmatch(package_id):
+        raise ValueError("Invalid release package or stage")
+    if not COMMIT_PATTERN.fullmatch(expected_revision):
+        raise ValueError("An independently established source revision is required")
+    evidence = validated_source(tracked_input(bundle, Path("source.json")))
+    if evidence["sourceCommit"] != expected_revision:
+        raise ValueError("Release source revision mismatch")
+    # Refuse incomplete source qualification, including any blocking findings.
+    semantic_release_digest(evidence)
+    matches = [item for item in evidence["packages"] if item["id"] == package_id]
+    if len(matches) != 1:
+        raise ValueError("Release package unavailable or ambiguous")
+    package = matches[0]
+    if package["scaffold"]:
+        raise ValueError("An empty scaffold is not a deployment candidate")
+    if stage != "dev" and package["type"] != "Managed":
+        raise ValueError("Downstream stages require a managed package")
+    receipt = package["release"]
+    settings = receipt["settings"]
+    archive = tracked_input(bundle, Path("packs") / (package_id + ".zip"))
+    sbom = tracked_input(bundle, Path("release") / (package_id + ".spdx.json"))
+    settings_file = tracked_input(bundle, Path("release") / (package_id + ".settings.json"))
+    for file, digest in ((archive, receipt["sha256"]), (sbom, receipt["sbomSha256"]),
+                         (settings_file, settings["sha256"])):
+        verify_release_digest(file, digest)
+    # Reuse the same bounded real-file inventory; compare the stored receipt with
+    # an independent rebuild of its metadata, never with a second PAC package.
+    with tempfile.TemporaryDirectory(prefix="release-preflight-") as temporary:
+        actual = package_release_receipt(root, archive, package, expected_revision,
+                                         receipt["createdEpoch"], Path(temporary) / "artifact.spdx.json")
+    if actual != {key: value for key, value in receipt.items() if key != "settings"}:
+        raise ValueError("Release inventory does not match actual archive")
+    counts = validate_neutral_settings(read_small(settings_file), settings_expectations(archive))
+    if any(counts[key] != settings[key] for key in counts):
+        raise ValueError("Release settings coverage mismatch")
+    return {"status": "offline-package-verified", "nativeStatus": "unverified",
+            "deploymentAuthorized": False, "packageId": package_id,
+            "sourceCommit": expected_revision, "stage": stage, "type": package["type"],
+            "externalGates": ["owner-and-target-approval", "private-binding-validation",
+                              "dependency-and-layer-readback", "backup-and-recovery-test",
+                              "native-smoke-and-flow-state-tests", "delivery-approval"]}
+
+
 def semantic_release_digest(evidence):
     """Compare independently qualified source semantics, not ZIP byte equality."""
     if (not complete_source_packages(evidence)
@@ -994,6 +1039,12 @@ def main():
     inspect.add_argument("--created-epoch", type=int, required=True, help="Commit timestamp")
     inspect.add_argument("--pac", default="pac", help="Qualified PAC CLI executable")
     inspect.add_argument("--require-managed", action="store_true", help="Require a managed release variant for each solution")
+    verify = sub.add_parser("verify-release", help="Verify a private offline release handoff; never deploy")
+    verify.add_argument("--root", type=Path, default=Path("."))
+    verify.add_argument("--bundle", type=Path, required=True)
+    verify.add_argument("--package-id", required=True)
+    verify.add_argument("--expected-source-commit", required=True)
+    verify.add_argument("--stage", choices=("dev", "test", "prod"), required=True)
     parity = sub.add_parser("parity", help="Digest complete offline release semantics")
     parity.add_argument("--source", type=Path, required=True)
     score = sub.add_parser("score", help="Evaluate local findings and Microsoft Checker artifacts")
@@ -1007,6 +1058,10 @@ def main():
     args = parser.parse_args()
     if args.command == "inspect":
         source_inspection(args)
+    elif args.command == "verify-release":
+        print(json.dumps(verify_release_bundle(
+            args.root.resolve(), args.bundle.resolve(), args.package_id,
+            args.expected_source_commit, args.stage), sort_keys=True))
     elif args.command == "parity":
         print(semantic_release_digest(validated_source(args.source)))
     else:

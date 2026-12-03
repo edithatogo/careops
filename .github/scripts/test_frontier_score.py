@@ -141,6 +141,68 @@ class FrontierScoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             frontier.validated_source(path)
 
+    def test_release_preflight_verifies_bytes_and_refuses_unmanaged_promotion(self):
+        bundle = self.root / "bundle"
+        (bundle / "packs").mkdir(parents=True)
+        (bundle / "release").mkdir()
+        archive = bundle / "packs" / "solution-001.zip"
+        with ZipFile(archive, "w") as output:
+            output.writestr("solution.xml",
+                '<ImportExportXml><SolutionManifest><UniqueName>Sample</UniqueName>'
+                '<Version>1.0.0.0</Version><Managed>0</Managed><RootComponents>'
+                '<RootComponent type="1" schemaName="sample"/>'
+                '</RootComponents></SolutionManifest></ImportExportXml>')
+            output.writestr("customizations.xml", "<Sample/>")
+        evidence = self.evidence("solution-001")
+        evidence["sourceCommit"] = "a" * 40
+        package = evidence["packages"][0]
+        package.update(solution="Sample", type="Unmanaged", version="1.0.0.0",
+                       componentCount=1, scaffold=False)
+        sbom = bundle / "release" / "solution-001.spdx.json"
+        settings = bundle / "release" / "solution-001.settings.json"
+        raw = b'{"EnvironmentVariables":[],"ConnectionReferences":[]}'
+        settings.write_bytes(raw)
+        package["release"] = frontier.package_release_receipt(
+            PATH.parents[2], archive, package, evidence["sourceCommit"], 0, sbom)
+        package["release"]["settings"] = {
+            "status": "qualified", "sha256": frontier.hashlib.sha256(raw).hexdigest(),
+            "environmentVariables": 0, "connectionReferences": 0}
+        source = bundle / "source.json"
+        frontier.write_json(source, evidence)
+        def verify(stage="dev", revision="a" * 40):
+            return frontier.verify_release_bundle(
+                PATH.parents[2], bundle, "solution-001", revision, stage)
+        result = verify()
+        self.assertEqual(result["status"], "offline-package-verified")
+        self.assertEqual(result["nativeStatus"], "unverified")
+        self.assertFalse(result["deploymentAuthorized"])
+        with self.assertRaisesRegex(ValueError, "managed"):
+            verify("test")
+        with self.assertRaisesRegex(ValueError, "revision"):
+            verify(revision="b" * 40)
+        for member in (settings, sbom, archive):
+            with self.subTest(member=member.name):
+                original = member.read_bytes()
+                member.write_bytes(original + b"changed")
+                with self.assertRaisesRegex(ValueError, "digest"):
+                    verify()
+                member.write_bytes(original)
+
+    def test_release_preflight_rejects_scaffold_before_native_handoff(self):
+        evidence = self.evidence("solution-001")
+        evidence["sourceCommit"] = "a" * 40
+        evidence["packages"][0].update(
+            solution="Sample", type="Unmanaged", version="1.0.0.0",
+            componentCount=0, scaffold=True,
+            release={"sourceCommit": "a" * 40, "createdEpoch": 0,
+                     "sha256": "b" * 64, "sbomSha256": "c" * 64, "fileCount": 1,
+                     "settings": {"status": "not-applicable-scaffold", "sha256": None,
+                                  "environmentVariables": 0, "connectionReferences": 0}})
+        frontier.write_json(self.root / "source.json", evidence)
+        with self.assertRaisesRegex(ValueError, "scaffold"):
+            frontier.verify_release_bundle(
+                PATH.parents[2], self.root.resolve(), "solution-001", "a" * 40, "dev")
+
     def test_candidate_parity_binds_semantics_not_zip_serialization(self):
         evidence = self.evidence("solution-001")
         evidence["sourceCommit"] = "a" * 40
