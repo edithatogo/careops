@@ -217,6 +217,19 @@ class FrontierScoreTests(unittest.TestCase):
         self.assertFalse(destination.exists())
         self.assertEqual({item.name for item in self.root.iterdir()}, {"sample.zip"})
 
+    def test_settings_diagnostics_do_not_echo_values_or_unknown_keys(self):
+        neutral = {"EnvironmentVariables": [], "ConnectionReferences": []}
+        malformed = {**neutral, "EnvironmentVariables": [
+            {"SchemaName": "sample", "unexpected_sample_key": "sample-content"}]}
+        with self.assertRaisesRegex(ValueError, "EnvironmentVariables setting fields differ") as result:
+            frontier.validate_neutral_settings(json.dumps(malformed).encode(), ({"sample": None}, {}))
+        self.assertNotIn("unexpected_sample_key", str(result.exception))
+        self.assertNotIn("sample-content", str(result.exception))
+        bound = {**neutral, "EnvironmentVariables": [{"SchemaName": "sample", "Value": "sample-content"}]}
+        with self.assertRaisesRegex(ValueError, "EnvironmentVariables binding is not empty") as result:
+            frontier.validate_neutral_settings(json.dumps(bound).encode(), ({"sample": None}, {}))
+        self.assertNotIn("sample-content", str(result.exception))
+
     def test_missing_comparator_is_reported_as_a_controlled_failure(self):
         helper = self.root / "modules/careops-costing/powerplatform/scripts/compare_solution_packages.py"
         helper.parent.mkdir(parents=True)
