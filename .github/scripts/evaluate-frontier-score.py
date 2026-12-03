@@ -835,6 +835,32 @@ def complete_source_packages(evidence):
             and actual == expected and len(set(actual.values())) == roots)
 
 
+def semantic_release_digest(evidence):
+    """Compare independently qualified source semantics, not ZIP byte equality."""
+    if (not complete_source_packages(evidence)
+            or any(row["severity"] in BLOCKING for row in evidence["findings"])):
+        raise ValueError("Candidate comparison requires complete qualified source evidence")
+    packages = []
+    for package in evidence["packages"]:
+        validate_release_receipt(package, evidence["sourceCommit"])
+        receipt = package["release"]
+        settings = receipt["settings"]
+        packages.append({
+            **{key: package[key] for key in (
+                "id", "source", "solution", "version", "type", "componentCount", "scaffold")},
+            "createdEpoch": receipt["createdEpoch"], "fileCount": receipt["fileCount"],
+            "settings": {key: settings[key] for key in (
+                "status", "environmentVariables", "connectionReferences")},
+        })
+    projection = {"sourceCommit": evidence["sourceCommit"], "counts": evidence["counts"],
+                  "expectedPackageSources": evidence["expectedPackageSources"],
+                  "packages": sorted(packages, key=lambda item: item["id"]),
+                  "findings": sorted(evidence["findings"], key=lambda item: (
+                      item["check"], item["file"], item["rule"], item["severity"], item["detail"]))}
+    return hashlib.sha256(json.dumps(projection, sort_keys=True, separators=(",", ":"),
+                                    allow_nan=False).encode()).hexdigest()
+
+
 def scorecard_report(evidence, sarif_root, source_result, checker_result, *, checker_disabled=False):
     findings = [Finding(**item) for item in evidence.get("findings", [])]
     counts = evidence.get("counts", {})
@@ -962,6 +988,8 @@ def main():
     inspect.add_argument("--created-epoch", type=int, required=True, help="Commit timestamp")
     inspect.add_argument("--pac", default="pac", help="Qualified PAC CLI executable")
     inspect.add_argument("--require-managed", action="store_true", help="Require a managed release variant for each solution")
+    parity = sub.add_parser("parity", help="Digest complete offline release semantics")
+    parity.add_argument("--source", type=Path, required=True)
     score = sub.add_parser("score", help="Evaluate local findings and Microsoft Checker artifacts")
     score.add_argument("--source", type=Path, required=True)
     score.add_argument("--sarif-dir", type=Path, required=True)
@@ -973,6 +1001,8 @@ def main():
     args = parser.parse_args()
     if args.command == "inspect":
         source_inspection(args)
+    elif args.command == "parity":
+        print(semantic_release_digest(validated_source(args.source)))
     else:
         evaluate(args)
 

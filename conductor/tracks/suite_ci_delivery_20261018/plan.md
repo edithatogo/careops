@@ -24,8 +24,12 @@ is `portfolio/power-platform-alm.json` (`offlineQualification`).
   refusal. Scaffolds remain non-deployable; unknown schemas require a qualified
   adapter. Actual hosted settings and receiving evidence remain required;
   no deployment or signing claim.
-- [ ] PAC-04 Qualify exact PAC/PACX candidates; authenticated Checker requires
+- [~] PAC-04 Qualify exact PAC/PACX candidates; authenticated Checker requires
   separately approved private infrastructure. No public artifact uploads.
+  Isolated PAC 2.16.1 candidate uses the same source, pinned action and full
+  offline checks against working PAC 2.13.1; no automatic promotion.
+  Qualify actual hosted parity and resolve differences before changing pins.
+  PACX remains an independent Approve fork/Windows toolchain candidate.
 - [ ] PAC-05 Native deployment, smoke tests, drift and recovery stay with N01/N10
   and the existing module owners; no new credentials or tenant actions implied.
 - [ ] PAC-06 Protected merge, receiving-main verification and evidence-based
