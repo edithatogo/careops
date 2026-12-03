@@ -995,5 +995,30 @@ class RejectedSourceTests(unittest.TestCase):
                     gate.load_rejections(POLICY)
 
 
+class InstallerDestinationSnapshotTests(unittest.TestCase):
+    def test_exact_snapshot_validation(self):
+        installer = module("install_managed")
+        detector = {"repository": "example/fixture", "host": "github.com"}
+        destination = {**detector, "schemaVersion": 1, "requiredVisibility": "PUBLIC"}
+        payload = {
+            "presidio-policy.json": json.dumps(detector).encode(),
+            "destination-policy.json": json.dumps(destination).encode(),
+        }
+        self.assertEqual("PUBLIC", installer.destination_visibility(payload))
+        private = json.dumps({**destination, "requiredVisibility": "PRIVATE"}).encode()
+        self.assertEqual("PRIVATE", installer.destination_visibility({**payload, "destination-policy.json": private}))
+        for raw in (
+            b"{}", b"[]", b"null", b"{",
+            json.dumps({**destination, "schemaVersion": True}).encode(),
+            json.dumps({**destination, "requiredVisibility": "UNKNOWN"}).encode(),
+            json.dumps({**destination, "repository": "other/fixture"}).encode(),
+            json.dumps({**destination, "host": "example.invalid"}).encode(),
+            json.dumps({**destination, "unexpected": True}).encode(),
+            json.dumps(destination).encode()[:-1] + b', "requiredVisibility": "PUBLIC"}',
+        ):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                installer.destination_visibility({**payload, "destination-policy.json": raw})
+
+
 if __name__ == "__main__":
     unittest.main()

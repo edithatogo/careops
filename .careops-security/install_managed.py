@@ -153,6 +153,32 @@ def still_matches(path: Path, expected: bytes) -> bool:
         return False
 
 
+def destination_visibility(payload: dict[str, bytes]) -> str:
+    """Validate captured bytes before writing snapshots or hook state."""
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate_destination_member")
+            result[key] = value
+        return result
+
+    detector = json.loads(payload["presidio-policy.json"])
+    policy = json.loads(payload["destination-policy.json"], object_pairs_hook=unique)
+    if (
+        not isinstance(policy, dict)
+        or set(policy) != {"schemaVersion", "repository", "host", "requiredVisibility"}
+        or type(policy["schemaVersion"]) is not int
+        or policy["schemaVersion"] != 1
+        or policy["repository"] != detector["repository"]
+        or policy["host"] != detector["host"]
+        or policy["host"] != "github.com"
+        or policy["requiredVisibility"] not in ("PRIVATE", "PUBLIC")
+    ):
+        raise ValueError("invalid_destination_policy")
+    return policy["requiredVisibility"]
+
+
 def main(enable_staged_reviews=False):
     root = Path(
         subprocess.check_output(
@@ -203,6 +229,7 @@ def main(enable_staged_reviews=False):
         if path.is_symlink():
             raise ValueError("linked_source")
         payload[name] = path.read_bytes()
+    visibility = destination_visibility(payload)
     if enable_staged_reviews:
         for name in ("gitleaks_staged.py", "gitleaks-reviewed-staged.json"):
             staged = subprocess.check_output(["git", "show", ":.careops-security/" + name])
@@ -344,8 +371,8 @@ def main(enable_staged_reviews=False):
                 "installedHookHashes": installed,
                 "installedGitleaksReviewSha256": hashlib.sha256(ignore_after).hexdigest(),
                 "legacyDispatcherPreserved": True,
-                "requiredDestinationVisibility": json.loads(payload["destination-policy.json"])["requiredVisibility"],
-                "privateDestinationRequired": json.loads(payload["destination-policy.json"])["requiredVisibility"] == "PRIVATE",
+                "requiredDestinationVisibility": visibility,
+                "privateDestinationRequired": visibility == "PRIVATE",
                 "missingRuntimeOrModelBlocksPush": True,
             }
             if guards:
