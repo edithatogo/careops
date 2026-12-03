@@ -15,7 +15,12 @@ is `portfolio/power-platform-alm.json` (`offlineQualification`).
   fail-closed evidence, targeted workflow applicability and receiving-main
   replay. Focused and hosted real-PAC tests must pass before closeout.
   Approve remains an offline scaffold, not a native release.
-- [ ] PAC-03 Bind package bytes, settings and SBOM to the exact source revision.
+- [~] PAC-03 Bind package bytes, settings and SBOM to the exact source revision.
+  Stacked release-evidence candidate reuses the existing artifact SPDX builder;
+  actual archive identity, digest and member inventory are checked before
+  Checker input is admitted. Keep packages/SPDX/logs off public artifact storage.
+  Neutral settings generation/validation and hosted receiving evidence remain
+  separate acceptance steps; no deployment or signing claim.
 - [ ] PAC-04 Qualify exact PAC/PACX candidates; authenticated Checker requires
   separately approved private infrastructure. No public artifact uploads.
 - [ ] PAC-05 Native deployment, smoke tests, drift and recovery stay with N01/N10

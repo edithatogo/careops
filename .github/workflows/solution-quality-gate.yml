@@ -2,7 +2,7 @@ name: Frontier Quality Gate
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'codex/pac*']
   push:
     branches: [main]
   workflow_dispatch:
@@ -59,7 +59,7 @@ jobs:
               ':(glob,icase)**/*.pa.yaml' ':(glob,icase)**/*.fx.yaml' \
               'careops-approve/src/solutions/' ':(glob)modules/**/powerplatform/**' \
               'modules/careops-improvement/platform/' 'modules/careops-improvement/tools/' \
-              'portfolio/power-platform-alm.json' '.github/scripts/' \
+              'portfolio/power-platform-alm.json' 'portfolio-scripts/artifact_sbom.py' '.github/scripts/' \
               '.github/workflows/solution-quality-gate.yml' '.python-version' 'requirements-ci.lock' || status=$?
             case "$status" in
               0) required=false ;;
@@ -132,7 +132,11 @@ jobs:
             false|'') ;;
             *) exit 2 ;;
           esac
+          revision=$(git rev-parse HEAD)
+          [[ "$revision" == "$GITHUB_SHA" ]]
+          git diff --quiet HEAD --
           .venv-careops-ci/bin/python -B .github/scripts/evaluate-frontier-score.py inspect \
+            --source-commit "$revision" --created-epoch "$(git show -s --format=%ct HEAD)" \
             --output "$RUNNER_TEMP/frontier-source" "${options[@]}"
           if [ "$FRONTIER_RUN_CHECKER" = false ]; then
             evidence=$(jq -c . "$RUNNER_TEMP/frontier-source/source.json")
@@ -150,6 +154,7 @@ jobs:
           path: |
             ${{ runner.temp }}/frontier-source/source.json
             ${{ runner.temp }}/frontier-source/logs/
+            ${{ runner.temp }}/frontier-source/release/
           retention-days: 7
           if-no-files-found: error
       - name: Stage eligible analysis packages
@@ -184,6 +189,8 @@ jobs:
         shell: bash
         env:
           PACKAGE_ID: ${{ matrix.package }}
+          PACKAGE_DIGEST: ${{ matrix.digest }}
+          PACKAGE_REVISION: ${{ matrix.sourceCommit }}
           CHECKER_CLIENT_ID: ${{ secrets.CLIENT_ID }}
           CHECKER_TENANT_ID: ${{ secrets.TENANT_ID }}
           CHECKER_URL: ${{ secrets.ENVIRONMENT_URL }}
@@ -192,7 +199,11 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$PACKAGE_ID" =~ ^solution-[0-9]{3}(_managed)?$ ]]
-          test -s "$RUNNER_TEMP/frontier-packs/$PACKAGE_ID.zip"
+          [[ "$PACKAGE_DIGEST" =~ ^[a-f0-9]{64}$ && "$PACKAGE_REVISION" == "$GITHUB_SHA" ]]
+          package="$RUNNER_TEMP/frontier-packs/$PACKAGE_ID.zip"
+          [[ -f "$package" && ! -L "$package" && -s "$package" ]]
+          actual=$(sha256sum "$package")
+          [[ "${actual%% *}" == "$PACKAGE_DIGEST" ]]
           if [[ -z "$CHECKER_CLIENT_ID" || -z "$CHECKER_TENANT_ID" || -z "$CHECKER_SECRET" ||
                 ! "$CHECKER_URL" =~ ^https://[A-Za-z0-9.-]+/?$ || -z "$CHECKER_GEO" ]]; then
             echo 'Configure the Frontier Checker environment secrets and the checker geography.'

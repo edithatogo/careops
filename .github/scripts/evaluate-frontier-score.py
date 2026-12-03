@@ -5,6 +5,7 @@
 import argparse
 from collections import Counter
 from dataclasses import asdict, dataclass
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -26,6 +27,9 @@ CONNECTORS = "Custom connectors"
 STRUCTURE = "Structure"
 CHECKER = "Solution Checker"
 ID_PATTERN = re.compile(r"solution-[0-9]{3}(?:_managed)?\Z")
+COMMIT_PATTERN = re.compile(r"[a-f0-9]{40}\Z")
+DIGEST_PATTERN = re.compile(r"[a-f0-9]{64}\Z")
+VERSION_PATTERN = re.compile(r"[0-9]+(?:\.[0-9]+){3}\Z")
 UUID_LITERAL = re.compile(r"\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", re.I)
 URL_LITERAL = re.compile(r'https?://[^"\s]+', re.I)
 COLLECT = re.compile(r"\b(?:ClearCollect|Collect)\s*\(", re.I)
@@ -279,7 +283,62 @@ def pack_solution(root, folder, paths, output, number, pac, require_managed, fin
     for archive, _ in eligible:
         shutil.copyfile(archive, output / "packs" / archive.name)
     return [{"id": archive.stem, "solution": name, "source": folder.as_posix(),
-             "type": "Managed" if expected == "1" else "Unmanaged"} for archive, expected in eligible], unpack
+             "type": "Managed" if expected == "1" else "Unmanaged", "version": version,
+             "componentCount": len(components), "scaffold": profile["scaffold"]}
+            for archive, expected in eligible], unpack
+
+
+def verify_release_digest(archive, expected):
+    if not DIGEST_PATTERN.fullmatch(expected) or archive.is_symlink() or not archive.is_file():
+        raise ValueError("Invalid package digest evidence")
+    with archive.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+            raise ValueError("Package digest mismatch")
+
+
+def package_release_receipt(root, archive, package, source_commit, created_epoch, sbom_path):
+    """Inventory the actual already-built ZIP; no export, repack or publication."""
+    helper = tracked_input(root, Path("portfolio-scripts/artifact_sbom.py"))
+    build = runpy.run_path(str(helper)).get("build")
+    if not callable(build):
+        raise ValueError("Qualified artifact inventory unavailable")
+    document = build(archive, package["id"], source_commit, created_epoch)
+    with ZipFile(archive) as zipped:
+        entry, = (entry for entry in zipped.infolist() if entry.filename.casefold() == "solution.xml")
+        if entry.file_size > MAX_INPUT:
+            raise ValueError("Packed manifest exceeds the inspection limit")
+        name, version, mode, components, missing = solution_metadata(zipped.read(entry))
+    if (archive.stem != package["id"] or name != package["solution"] or version != package["version"]
+            or not VERSION_PATTERN.fullmatch(version)
+            or mode != {"Managed": "1", "Unmanaged": "0"}.get(package["type"])
+            or len(components) != package["componentCount"] or bool(components) == package["scaffold"]
+            or missing):
+        raise ValueError("Package identity or component metadata mismatch")
+    digest = document["packages"][0]["checksums"][0]["checksumValue"]
+    verify_release_digest(archive, digest)
+    write_json(sbom_path, document)
+    with sbom_path.open("rb") as stream:
+        sbom_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    return {"sourceCommit": source_commit, "createdEpoch": created_epoch,
+            "sha256": digest, "sbomSha256": sbom_digest, "fileCount": len(document["files"])}
+
+
+def validate_release_receipt(package, source_commit):
+    receipt = package.get("release")
+    if (not isinstance(receipt, dict)
+            or set(receipt) != {"sourceCommit", "createdEpoch", "sha256", "sbomSha256", "fileCount"}
+            or receipt["sourceCommit"] != source_commit
+            or type(receipt["createdEpoch"]) is not int or receipt["createdEpoch"] < 0
+            or type(receipt["fileCount"]) is not int or receipt["fileCount"] < 1
+            or any(not isinstance(receipt[key], str) or not DIGEST_PATTERN.fullmatch(receipt[key])
+                   for key in ("sha256", "sbomSha256"))
+            or not isinstance(package.get("version"), str) or not VERSION_PATTERN.fullmatch(package["version"])
+            or package.get("type") not in ("Managed", "Unmanaged")
+            or not isinstance(package.get("solution"), str) or not package["solution"]
+            or type(package.get("componentCount")) is not int or package["componentCount"] < 0
+            or type(package.get("scaffold")) is not bool
+            or package["scaffold"] != (package["componentCount"] == 0)):
+        raise ValueError("Incomplete or unbound package release evidence")
 
 
 def flow_definition(document):
@@ -468,7 +527,9 @@ def source_inspection(args):
     root = args.root.resolve()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    for name in ("logs", "packs", "roundtrip-packages"):
+    if not COMMIT_PATTERN.fullmatch(args.source_commit) or args.created_epoch < 0:
+        raise ValueError("An exact source revision and commit timestamp are required")
+    for name in ("logs", "packs", "roundtrip-packages", "release"):
         (output / name).mkdir()
     paths = tracked_files(root)
     findings = []
@@ -496,6 +557,11 @@ def source_inspection(args):
                              for package in expected_package_ids(number, profile["mode"], args.require_managed)})
         try:
             candidates, unpack = pack_solution(root, folder, paths, output, number, args.pac, args.require_managed, findings, profile)
+            for item in candidates:
+                item["release"] = package_release_receipt(
+                    root, output / "packs" / (item["id"] + ".zip"), item,
+                    args.source_commit, args.created_epoch,
+                    output / "release" / (item["id"] + ".spdx.json"))
             packages.extend(candidates)
             unpacked.append((folder, unpack))
         except (OSError, ValueError, AssertionError, KeyError, ImportError, subprocess.SubprocessError, SyntaxError, BadZipFile) as error:
@@ -567,11 +633,12 @@ def source_inspection(args):
         add(findings, STRUCTURE, "High", "too-many-checker-packages", ".", "The selected package set exceeds the GitHub job matrix limit.")
     findings = sorted(set(findings), key=lambda row: (row.check, row.file, row.rule, row.detail))
     evidence = {"counts": counts, "packages": packages, "expectedPackageSources": expected_ids,
-                "findings": [asdict(row) for row in findings]}
+                "sourceCommit": args.source_commit, "findings": [asdict(row) for row in findings]}
     write_json(output / "source.json", evidence)
     allowed = (complete_source_packages(evidence) and len(packages) <= 256
                and not any(row.severity in BLOCKING for row in findings))
-    matrix = {"include": [{"package": item["id"]} for item in packages] if allowed else []}
+    matrix = {"include": [{"package": item["id"], "digest": item["release"]["sha256"],
+                           "sourceCommit": item["release"]["sourceCommit"]} for item in packages] if allowed else []}
     github_output({"packages-ready": json.dumps(allowed), "matrix": json.dumps(matrix, separators=(",", ":"))})
     print(f"Inspected {counts[STRUCTURE]} solution roots and prepared {len(packages)} package variants.")
     print(f"Local findings {len(findings)}; evidence {output / 'source.json'}")
@@ -723,7 +790,10 @@ def markdown(result):
 
 def validated_source(path):
     evidence = load_json(path)
-    if set(evidence) != {"counts", "packages", "expectedPackageSources", "findings"} or set(evidence["counts"]) != set(WEIGHTS):
+    if (set(evidence) != {"counts", "packages", "expectedPackageSources", "sourceCommit", "findings"}
+            or set(evidence["counts"]) != set(WEIGHTS)
+            or not isinstance(evidence["sourceCommit"], str)
+            or not COMMIT_PATTERN.fullmatch(evidence["sourceCommit"])):
         raise ValueError("Invalid local evidence")
     if any(type(number) is not int or number < 0 for number in evidence["counts"].values()):
         raise ValueError("Invalid local check counts")
@@ -734,6 +804,8 @@ def validated_source(path):
             or any(not isinstance(source, str) or not source for source in expected.values())
             or any(not isinstance(item["source"], str) or not item["source"] for item in evidence["packages"])):
         raise ValueError("Invalid analysis package inventory")
+    for package in evidence["packages"]:
+        validate_release_receipt(package, evidence["sourceCommit"])
     for row in evidence["findings"]:
         finding = Finding(**row)
         if finding.severity not in PENALTIES or finding.check not in WEIGHTS or finding.check == CHECKER:
@@ -774,6 +846,8 @@ def main():
     inspect = sub.add_parser("inspect", help="Pack, unpack and inspect tracked source without tenant credentials")
     inspect.add_argument("--root", type=Path, default=Path("."))
     inspect.add_argument("--output", type=Path, required=True)
+    inspect.add_argument("--source-commit", required=True, help="Verified checkout revision")
+    inspect.add_argument("--created-epoch", type=int, required=True, help="Commit timestamp")
     inspect.add_argument("--pac", default="pac", help="Qualified PAC CLI executable")
     inspect.add_argument("--require-managed", action="store_true", help="Require a managed release variant for each solution")
     score = sub.add_parser("score", help="Evaluate local findings and Microsoft Checker artifacts")

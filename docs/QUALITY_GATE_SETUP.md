@@ -4,6 +4,24 @@ The workflow checks applicability on pull requests targeting `main`, main pushes
 
 Reviewed root/mode/scaffold profiles live in `portfolio/power-platform-alm.json`. Missing or unclassified roots and incomplete expected package variants fail closed, even when Checker is disabled. The round trip compares XML using the existing Costing comparator, parsed JSON, and exact other component bytes. The comparison admits XML formatting, the existing entity-collection and root-component ordering rules, and absence versus an exactly empty dependency or relationship declaration. It does not ignore nonempty dependency declarations, component attributes or content. Actual PAC serialization differences require narrow regression-tested qualification. An empty reviewed scaffold is not deployable.
 
+## Exact release evidence
+
+Every eligible package is inventoried once it has passed the existing manifest
+and semantic round-trip checks. The shared artifact inventory helper produces
+an SPDX file inventory for the actual ZIP, and source evidence binds its SHA256,
+inventory digest, version, type, component count, scaffold classification and
+checkout revision. The workflow verifies the checked-out commit and clean
+tracked state before inspecting. The caller of a local run must verify its
+revision and working state; supplied revision labels alone are not attestations.
+The Checker input is checked against the source job's exact ZIP digest before
+analysis. Public CI does not upload release packages, logs or SPDX documents;
+private retention remains restricted to an explicitly authorised Checker run.
+File inventory is not resolved-dependency, licensing or deployment acceptance.
+
+Stacked PAC PRs receive the same offline Frontier tests against their immediate
+base. Retargeting after parent integration must still obtain all receiving-main
+checks; a stacked source result is not permission to merge into its parent.
+
 ## Source coverage
 
 - The workflow discovers solution roots from tracked `Other/Solution.xml` files. The current roots are CareOps Approve, Costing, Decisions Workspace, Improvement and CareOps Process. Costing supplies both managed and unmanaged variants. The gate uses Improvement's existing builder to materialise two flow definitions before packing.
@@ -42,7 +60,7 @@ Only after separate approval and qualification, request Checker on protected mai
 
 ## Run locally
 
-Install PAC 2.13.1 and use the repository's Python 3.15.1 interpreter. The Linux CI jobs provision the .NET 10 SDK required by their PAC install. From the repository root, create the virtual environment if needed and install the locked dependencies. The source inspector uses Git's tracked inventory and reads the working copies of those files. Add new files to the index before inspecting them. [PAC installation](https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction)
+Install PAC 2.13.1 and use the repository's Python 3.15.1 interpreter. The Linux CI jobs provision the .NET 10 SDK required by their PAC install. From the repository root, create the virtual environment if needed and install the locked dependencies. The source inspector uses Git's tracked inventory and reads the working copies of those files. Commit reviewed source first for release evidence; do not label dirty working copies as an exact revision. [PAC installation](https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction)
 
 ```bash
 if [ ! -e .venv-careops-ci ]; then
@@ -51,8 +69,10 @@ fi
 .venv-careops-ci/bin/python --version
 uv pip install --python .venv-careops-ci/bin/python --require-hashes -r requirements-ci.lock
 pac help | sed -n '/^Version:/p'
+git diff --quiet HEAD -- || exit 1
 frontier_dir="$(mktemp -d)"
 .venv-careops-ci/bin/python .github/scripts/evaluate-frontier-score.py inspect \
+  --source-commit "$(git rev-parse HEAD)" --created-epoch "$(git show -s --format=%ct HEAD)" \
   --output "$frontier_dir/source"
 ```
 
