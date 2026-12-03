@@ -20,6 +20,12 @@ on:
     branches: [main]
     paths:
       - "modules/careops-workforce-app/sharepoint/**"
+      - "modules/careops-workforce-app/tools/**"
+      - "modules/careops-workforce-app/tests/**"
+      - "modules/careops-workforce-app/canvas/**"
+      - "modules/careops-workforce-app/flows/**"
+      - "modules/careops-workforce-app/domain.py"
+      - "modules/careops-workforce-app/workflow_runtime.py"
       - ".github/workflows/workforce-jobplan-sharepoint.yml"
   workflow_dispatch:
 
@@ -28,12 +34,8 @@ permissions:
 
 jobs:
   contract-tests:
-    name: Reference tests (Python ${{ matrix.python-version }})
+    name: Reference tests (Python 3.15.1)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.15.1"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -42,11 +44,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         id: python_runtime
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: "3.15.1"
       - name: Select verified repository-local Python
         env:
           SELECTED_PYTHON: ${{ steps.python_runtime.outputs.python-path }}
-          EXPECTED_PYTHON: ${{ matrix.python-version }}
+          EXPECTED_PYTHON: "3.15.1"
         run: |
           if [ -e "$GITHUB_WORKSPACE/.venv-careops-ci" ] || [ -L "$GITHUB_WORKSPACE/.venv-careops-ci" ]; then
             echo 'Refusing a pre-existing helper environment.' >&2
