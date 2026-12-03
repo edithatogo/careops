@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -125,8 +126,8 @@ def run_pac(args, log):
         raise ValueError("PAC returned a nonzero status; see the corresponding PAC log")
 
 
-def tree_components(folder):
-    components = set()
+def component_paths(folder):
+    components = {}
     for file in folder.rglob("*"):
         if not file.is_file() or (file.parent == folder and file.stem.casefold() in SOLUTION_DOCUMENT_NAMES):
             continue
@@ -136,11 +137,52 @@ def tree_components(folder):
             data = xml(read_small(file))
             if data.tag == "EntityRelationships" and not data.attrib and not len(data) and not (data.text or "").strip():
                 continue
-        components.add(relative)
+        if relative in components or file.is_symlink():
+            raise ValueError("Duplicate or symlinked component path")
+        components[relative] = file
     return components
 
 
-def pack_solution(root, folder, paths, output, number, pac, require_managed, findings):
+def tree_components(folder):
+    return set(component_paths(folder))
+
+
+def compare_component_contents(root, stage, unpack):
+    left, right = component_paths(stage), component_paths(unpack)
+    if left.keys() != right.keys():
+        raise ValueError("PAC round trip changed the component file inventory")
+    # Reuse Costing's qualified comparison, not a second XML normalizer.
+    xml_shape = runpy.run_path(str(root / "modules/careops-costing/powerplatform/scripts/compare_solution_packages.py"))["xml_shape"]
+
+    def payload(name, path):
+        if name.endswith(".xml"):
+            return xml_shape(read_small(path))
+        if name.endswith(".json"):
+            return json.dumps(load_json(path), sort_keys=True, allow_nan=False)
+        return read_small(path)
+
+    for name in sorted(left):
+        if payload(name, left[name]) != payload(name, right[name]):
+            raise ValueError("PAC round trip changed component content: " + name)
+
+
+def validate_solution_roots(roots, profiles):
+    if (not isinstance(profiles, dict) or not profiles
+            or len(roots) != len(profiles) or set(profiles) != {folder.as_posix() for folder in roots}
+            or any(not isinstance(profile, dict) or set(profile) != {"mode", "scaffold"}
+                   or profile["mode"] not in {"0", "1", "2"}
+                   or type(profile["scaffold"]) is not bool for profile in profiles.values())):
+        raise ValueError("Tracked solution roots differ from reviewed ALM profiles")
+
+
+def expected_package_ids(number, mode, require_managed):
+    prefix = f"solution-{number:03d}"
+    if mode == "2":
+        return [prefix + "_managed"] if require_managed else [prefix, prefix + "_managed"]
+    return [] if require_managed and mode == "0" else [prefix]
+
+
+def pack_solution(root, folder, paths, output, number, pac, require_managed, findings, profile):
     stage = output / "source" / str(number)
     for path in paths:
         if not path.is_relative_to(folder):
@@ -159,14 +201,19 @@ def pack_solution(root, folder, paths, output, number, pac, require_managed, fin
     original = solution_metadata(read_small(stage / "Other/Solution.xml"))
     xml(read_small(stage / "Other/Customizations.xml"))
     name, version, mode, components, missing = original
+    if mode != profile["mode"] or bool(components) == profile["scaffold"]:
+        raise ValueError("Solution package mode or scaffold classification changed")
+    if len(components) != len(set(components)):
+        raise ValueError("Duplicate solution root components")
     if missing:
         add(findings, STRUCTURE, "High", "solution-dependencies", folder,
             f"Export declares {missing} missing dependencies.")
     if require_managed and mode == "0":
         add(findings, STRUCTURE, "High", "unmanaged-release", folder,
             "A managed release was requested, and only an unmanaged source edition is present.")
-    if not components:
-        add(findings, STRUCTURE, "Informational", "empty-solution", folder, "The manifest declares no root components.")
+    if profile["scaffold"]:
+        add(findings, STRUCTURE, "Informational", "empty-solution", folder,
+            "Reviewed empty scaffold; not a deployable solution.")
 
     package_type = {"0": "Unmanaged", "1": "Managed", "2": "Both"}[mode]
     out_zip = output / "roundtrip-packages" / f"solution-{number:03d}.zip"
@@ -187,8 +234,7 @@ def pack_solution(root, folder, paths, output, number, pac, require_managed, fin
     if solution_metadata(read_small(unpack / "Other/Solution.xml")) != original:
         raise ValueError("Round-trip solution manifest changed")
     xml(read_small(unpack / "Other/Customizations.xml"))
-    if tree_components(stage) != tree_components(unpack):
-        raise ValueError("PAC round trip changed the component file inventory")
+    compare_component_contents(root, stage, unpack)
     eligible = [(archive, expected) for archive, expected in variants if not require_managed or expected == "1"]
     for archive, _ in eligible:
         shutil.copyfile(archive, output / "packs" / archive.name)
@@ -390,18 +436,22 @@ def source_inspection(args):
     counts = dict.fromkeys(WEIGHTS, 0)
     tracked = set(paths)
     roots = [p.parent.parent for p in paths if p.parts[-2:] == ("Other", "Solution.xml")]
+    profiles = load_json(tracked_input(root, Path("portfolio/power-platform-alm.json")))["offlineQualification"]
+    validate_solution_roots(roots, profiles)
+    expected_ids = {}
     unpacked = []
     for number, folder in enumerate(roots, start=1):
         counts[STRUCTURE] += 1
+        profile = profiles[folder.as_posix()]
+        expected_ids.update({package: folder.as_posix()
+                             for package in expected_package_ids(number, profile["mode"], args.require_managed)})
         try:
-            candidates, unpack = pack_solution(root, folder, paths, output, number, args.pac, args.require_managed, findings)
+            candidates, unpack = pack_solution(root, folder, paths, output, number, args.pac, args.require_managed, findings, profile)
             packages.extend(candidates)
             unpacked.append((folder, unpack))
-        except (OSError, ValueError, subprocess.SubprocessError, SyntaxError, BadZipFile) as error:
+        except (OSError, ValueError, AssertionError, subprocess.SubprocessError, SyntaxError, BadZipFile) as error:
             add(findings, STRUCTURE, "High", "solution-round-trip", folder,
                 str(error) if type(error) is ValueError else "Solution could not be parsed, packed or unpacked.")
-    if not roots:
-        add(findings, STRUCTURE, "High", "no-solution-source", ".", "No tracked solution manifest was found.")
 
     # The repository also contains WDL source outside the unpacked solution trees.
     # Keeping relative labels prevents duplicate findings for round-tripped files.
@@ -467,9 +517,11 @@ def source_inspection(args):
     if len(packages) > 256:
         add(findings, STRUCTURE, "High", "too-many-checker-packages", ".", "The selected package set exceeds the GitHub job matrix limit.")
     findings = sorted(set(findings), key=lambda row: (row.check, row.file, row.rule, row.detail))
-    evidence = {"counts": counts, "packages": packages, "findings": [asdict(row) for row in findings]}
+    evidence = {"counts": counts, "packages": packages, "expectedPackageSources": expected_ids,
+                "findings": [asdict(row) for row in findings]}
     write_json(output / "source.json", evidence)
-    allowed = bool(packages) and len(packages) <= 256
+    allowed = (complete_source_packages(evidence) and len(packages) <= 256
+               and not any(row.severity in BLOCKING for row in findings))
     matrix = {"include": [{"package": item["id"]} for item in packages] if allowed else []}
     github_output({"packages-ready": json.dumps(allowed), "matrix": json.dumps(matrix, separators=(",", ":"))})
     print(f"Inspected {counts[STRUCTURE]} solution roots and prepared {len(packages)} package variants.")
@@ -546,6 +598,15 @@ def github_output(values):
                 output.write(f"{key}={value}\n")
 
 
+def complete_source_packages(evidence):
+    packages = evidence.get("packages", [])
+    expected = evidence.get("expectedPackageSources", {})
+    roots = evidence.get("counts", {}).get(STRUCTURE, 0)
+    actual = {item["id"]: item["source"] for item in packages}
+    return (roots > 0 and bool(expected) and len(actual) == len(packages)
+            and actual == expected and len(set(actual.values())) == roots)
+
+
 def scorecard_report(evidence, sarif_root, source_result, checker_result, *, checker_disabled=False):
     findings = [Finding(**item) for item in evidence.get("findings", [])]
     counts = evidence.get("counts", {})
@@ -572,7 +633,8 @@ def scorecard_report(evidence, sarif_root, source_result, checker_result, *, che
         severity = Counter(item.severity for item in findings if item.check == check)
         inspected = scanned if check == CHECKER else counts.get(check, 0)
         unavailable = (check == CHECKER and (not packages or scanned != len(packages) or checker_result == "skipped")
-                       or check != CHECKER and (source_result != "success" or not counts))
+                       or check != CHECKER and (source_result != "success" or not counts)
+                       or check == STRUCTURE and not complete_source_packages(evidence))
         failed = bool(BLOCKING.intersection(severity)) or (check == CHECKER and checker_result in {"failure", "cancelled"})
         if check == CHECKER and checker_off:
             status, earned = "Not applicable", None
@@ -612,12 +674,16 @@ def markdown(result):
 
 def validated_source(path):
     evidence = load_json(path)
-    if set(evidence) != {"counts", "packages", "findings"} or set(evidence["counts"]) != set(WEIGHTS):
+    if set(evidence) != {"counts", "packages", "expectedPackageSources", "findings"} or set(evidence["counts"]) != set(WEIGHTS):
         raise ValueError("Invalid local evidence")
     if any(type(number) is not int or number < 0 for number in evidence["counts"].values()):
         raise ValueError("Invalid local check counts")
     ids = [item["id"] for item in evidence["packages"]]
-    if len(ids) != len(set(ids)) or any(not ID_PATTERN.fullmatch(package) for package in ids):
+    expected = evidence["expectedPackageSources"]
+    if (not isinstance(expected, dict) or len(ids) != len(set(ids))
+            or any(not ID_PATTERN.fullmatch(package) for package in ids + list(expected))
+            or any(not isinstance(source, str) or not source for source in expected.values())
+            or any(not isinstance(item["source"], str) or not item["source"] for item in evidence["packages"])):
         raise ValueError("Invalid analysis package inventory")
     for row in evidence["findings"]:
         finding = Finding(**row)

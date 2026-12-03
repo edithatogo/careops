@@ -23,8 +23,60 @@ class FrontierScoreTests(unittest.TestCase):
         self.root = Path(directory.name)
 
     def evidence(self, *packages):
-        return {"counts": {check: int(check == frontier.STRUCTURE) for check in frontier.WEIGHTS},
-                "packages": [{"id": name, "source": "solution/source"} for name in packages], "findings": []}
+        expected = {name: "solution/" + name.removesuffix("_managed") for name in packages}
+        counts = dict.fromkeys(frontier.WEIGHTS, 0)
+        counts[frontier.STRUCTURE] = len(set(expected.values()))
+        return {"counts": counts,
+                "packages": [{"id": name, "source": source} for name, source in expected.items()],
+                "expectedPackageSources": expected, "findings": []}
+
+    def test_offline_gate_refuses_incomplete_inventory(self):
+        missing = self.evidence("solution-001", "solution-001_managed")
+        missing["packages"].pop()
+        misplaced = self.evidence("solution-001", "solution-002")
+        misplaced["packages"][1]["source"] = misplaced["packages"][0]["source"]
+        duplicate = self.evidence("solution-001")
+        duplicate["packages"].append(dict(duplicate["packages"][0]))
+        for evidence in (self.evidence(), missing, misplaced, duplicate):
+            with self.subTest(evidence=evidence):
+                report, _, _ = frontier.scorecard_report(
+                    evidence, self.root, "success", "skipped", checker_disabled=True)
+                self.assertFalse(report["passed"])
+                self.assertEqual(report["checks"][0]["status"], "Unavailable")
+
+    def test_reviewed_roots_cannot_silently_disappear_or_expand(self):
+        profiles = {"solution/a": {"mode": "2", "scaffold": False}}
+        frontier.validate_solution_roots([Path("solution/a")], profiles)
+        for roots in ([], [Path("solution/a"), Path("solution/b")]):
+            with self.assertRaises(ValueError):
+                frontier.validate_solution_roots(roots, profiles)
+        self.assertEqual(frontier.expected_package_ids(1, "2", False),
+                         ["solution-001", "solution-001_managed"])
+        self.assertEqual(frontier.expected_package_ids(1, "2", True), ["solution-001_managed"])
+        self.assertEqual(frontier.expected_package_ids(1, "0", True), [])
+
+    def test_round_trip_checks_content_not_just_path_inventory(self):
+        stage, unpack = self.root / "source", self.root / "unpacked"
+        stage.mkdir()
+        unpack.mkdir()
+        (stage / "entity.xml").write_text('<Entity a="1" b="2"><Name>Sample</Name></Entity>')
+        (unpack / "entity.xml").write_text('<Entity b="2" a="1">\n<Name>Sample</Name>\n</Entity>')
+        (stage / "flow.json").write_text('{"enabled":false,"name":"Sample"}')
+        (unpack / "flow.json").write_text('{"name":"Sample","enabled":false}')
+        (stage / "asset.bin").write_bytes(b"abc")
+        (unpack / "asset.bin").write_bytes(b"abc")
+        frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+        (unpack / "flow.json").write_text('{"name":"Sample","enabled":true}')
+        with self.assertRaisesRegex(ValueError, "component content"):
+            frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+        (unpack / "flow.json").write_text('{"name":"Sample","enabled":false}')
+        (unpack / "entity.xml").write_text('<Entity b="2" a="1"><Name>Changed</Name></Entity>')
+        with self.assertRaisesRegex(ValueError, "component content"):
+            frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+        (unpack / "entity.xml").write_text('<Entity b="2" a="1"><Name>Sample</Name></Entity>')
+        (unpack / "asset.bin").write_bytes(b"xyz")
+        with self.assertRaisesRegex(ValueError, "component content"):
+            frontier.compare_component_contents(PATH.parents[2], stage, unpack)
 
     def sarif(self, package, findings, *, compressed=False, successful=True):
         path = self.root / ("frontier-checker-" + package)
