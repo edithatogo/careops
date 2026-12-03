@@ -278,3 +278,38 @@ Four synthetic Node 22.16.0 orchestration tests passed after a failing initial
 test run. Run `node --test harness/powerquery/qualify.test.cjs` independently.
 Actual upstream-package controls, all selected M parse results, supported
 runtime lock, source remediation and receiving-main checks remain pending.
+
+## TOM and TMDL round-trip candidate — MS-ALM-04
+
+[Source](../../../harness/tmdl/Program.cs) uses the official Tabular Object
+Model and TMDL serializer, not a custom grammar. The candidate direct package
+is [Microsoft.AnalysisServices 19.118.3](https://www.nuget.org/packages/Microsoft.AnalysisServices/19.118.3).
+Its project is a [template](../../../harness/tmdl/TmdlProbe.csproj.template),
+not an active unlocked project. Copy only these reviewed files to an isolated
+build directory, name the template TmdlProbe.csproj, and select an exact
+reviewed .NET 10 SDK. Generate the NuGet dependency lock as a separate
+candidate operation, review licence, origin, package integrity and OSV
+results, then restore in locked mode and build with no restore. No package
+lock has been fabricated or admitted. Execute the built application in an
+isolated network-disabled process with the absolute reviewed CareOps root.
+
+The candidate builds a fictional model, checks its serialization round trip
+and insists that malformed syntax and an unresolved metadata reference are
+refused. It selects seven complete model folders (including two Finance
+live-export snapshots) from the current reviewed inventory: 159 TMDL
+documents. Six RIMS partial configuration fragments are explicitly reported
+separately; they need their owning context, not a fake standalone database.
+A newly encountered fragment or unexpected source scope is refused. Files
+are copied to isolated temporary inputs; only tracked TMDL files are copied.
+Each complete model is deserialized, serialized, deserialized again and its
+TOM JSON compared, with no data-source connection, model refresh or DAX
+execution. Exact TOM JSON equality is a conservative candidate assertion;
+investigate legitimate serializer normalization if it fails, do not waive it.
+No raw model text or error line is emitted. A per-folder result does not
+establish native or operational readiness.
+
+The .NET runtime and NuGet registry were unavailable during authoring.
+The source and synthetic controls are uncompiled and unexecuted; full
+package lock, build, actual positive/negative controls, receiving models,
+review and hosted source qualification remain open. Coordinate #370 and
+retain Finance's existing export-contract tests.
