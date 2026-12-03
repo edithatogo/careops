@@ -28,6 +28,7 @@ is `portfolio/power-platform-alm.json` (`offlineQualification`).
   separately approved private infrastructure. No public artifact uploads.
   Isolated PAC 2.16.1 candidate uses the same source, pinned action and full
   offline checks against working PAC 2.13.1; no automatic promotion.
+  An enabled candidate must pass the aggregate Frontier gate.
   Qualify actual hosted parity and resolve differences before changing pins.
   PACX remains an independent Approve fork/Windows toolchain candidate.
 - [~] PAC-05 Native deployment, smoke tests, drift and recovery stay with N01/N10
