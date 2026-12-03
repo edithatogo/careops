@@ -12,11 +12,6 @@ Native binding additionally requires QW1 resource/schema/baseline handoff.
 
 from __future__ import annotations
 
-if __package__:
-    from .ppg_registry_only import checkpoint_registry_only
-else:
-    from ppg_registry_only import checkpoint_registry_only
-
 import csv
 import hashlib
 import json
@@ -287,6 +282,7 @@ def retention_contract(plan: dict, checkpoint: dict, catalogue: list[dict] | Non
             or checkpoint.get('retainedAbsentUnchanged') is not True
             or checkpoint.get('retainedAbsentReadbackCount') != len(retained)):
         raise SyncError('complete_native_retention_readback_required')
+    from scripts.ppg_registry_only import checkpoint_registry_only
     registry_only = checkpoint_registry_only(checkpoint, all_ids, catalogue)
     all_ids = all_ids | registry_only
     if checkpoint.get('catalogueReadbackCount', checkpoint['readbackCount']) != len(all_ids):
@@ -295,6 +291,43 @@ def retention_contract(plan: dict, checkpoint: dict, catalogue: list[dict] | Non
         raise SyncError('catalogue_retention_uid_set_mismatch')
     return {'activeUIDs': sorted(active), 'retainedUIDs': sorted(retained),
             'catalogueUIDs': sorted(all_ids), 'registryOnlyUIDs': sorted(registry_only), 'acknowledgements': acknowledgements}
+
+
+def _validate_plan(plan: dict) -> None:
+    """Validate the complete retained plan before accessing any target record."""
+    if not isinstance(plan, dict):
+        raise SyncError("invalid_plan")
+    for key in ("source", "sourceSha256", "contractHash"):
+        if not isinstance(plan.get(key), str) or not plan[key].strip():
+            raise SyncError("invalid_plan_provenance")
+    if type(plan.get("inputCount")) is not int or plan["inputCount"] < 0:
+        raise SyncError("invalid_plan_count")
+    for key in ("allowed", "operations", "exceptions", "missingUIDs"):
+        if not isinstance(plan.get(key), list):
+            raise SyncError("invalid_plan_collection")
+    allowed = plan["allowed"]
+    if (not allowed or any(not isinstance(f, str) or not importer_field(f) for f in allowed)
+            or len(set(allowed)) != len(allowed) or "sourceDocumentId" not in allowed):
+        raise SyncError("unowned_field")
+    if not plan["exceptions"] and len(plan["operations"]) != plan["inputCount"]:
+        raise SyncError("plan_accounting_mismatch")
+    identities, ordinals = set(), set()
+    for operation in plan["operations"]:
+        if (not isinstance(operation, dict) or not isinstance(operation.get("fields"), dict)
+                or set(operation["fields"]) != set(allowed)):
+            raise SyncError("unowned_or_missing_operation_field")
+        uid = operation.get("DocumentUID")
+        try:
+            canonical = str(UUID(uid)) if isinstance(uid, str) else None
+        except ValueError:
+            canonical = None
+        if canonical is None or canonical != uid or uid in identities:
+            raise SyncError("invalid_or_duplicate_operation_identity")
+        ordinal = operation.get("sourceRow")
+        if type(ordinal) is not int or ordinal < 1 or ordinal in ordinals:
+            raise SyncError("invalid_or_duplicate_operation_ordinal")
+        identities.add(uid)
+        ordinals.add(ordinal)
 
 
 def reconcile(plan: dict, target: Target, state: Path) -> dict:
@@ -309,10 +342,11 @@ def reconcile(plan: dict, target: Target, state: Path) -> dict:
     os.close(descriptor)
     receipt_path = state / (str(uuid4()) + ".json")
     receipt = {"status": "running", "startedUtc": datetime.now(timezone.utc).isoformat(),
-               "sourceSha256": plan["sourceSha256"], "contractHash": plan["contractHash"],
-               "inputCount": plan["inputCount"], "readbackCount": 0, "writeCount": 0,
-               "exceptions": plan["exceptions"], "missingUIDs": plan["missingUIDs"]}
+               "readbackCount": 0, "writeCount": 0}
     try:
+        _validate_plan(plan)
+        receipt.update({key: plan[key] for key in (
+            "sourceSha256", "contractHash", "inputCount", "exceptions", "missingUIDs")})
         save(state / (receipt_path.stem + ".plan"), plan)
         save(receipt_path, receipt)
         if plan["exceptions"]:

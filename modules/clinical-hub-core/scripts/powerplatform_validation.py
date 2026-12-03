@@ -15,6 +15,23 @@ PROFILE_PATH = Path(__file__).with_name('schemas') / 'power-automate-profile.jso
 PARAMETER = re.compile(r"(?<![\w])parameters\(\s*'((?:[^']|'')+)'\s*\)", re.I)
 
 
+
+def _safe_xml(raw):
+    """Preflight the same XML bytes without resolving entities or external DTDs."""
+    from xml.parsers import expat
+    parser = expat.ParserCreate()
+    def reject(*_args):
+        raise ValueError('XML entities and external references are unsupported')
+    parser.EntityDeclHandler = reject
+    parser.UnparsedEntityDeclHandler = reject
+    parser.ExternalEntityRefHandler = reject
+    parser.SetParamEntityParsing(expat.XML_PARAM_ENTITY_PARSING_NEVER)
+    try:
+        parser.Parse(raw, True)
+    except (expat.ExpatError, LookupError):
+        raise ET.ParseError('Malformed XML input') from None
+    return ET.fromstring(raw)
+
 def loads(raw):
     """Reject duplicate keys and non-JSON numeric constants before any mutation."""
     def pairs(items):
@@ -223,7 +240,7 @@ sections are unverified, not fabricated requirements for every export format.
         key = lowered.get(name) or lowered.get('other/'+name)
         if key is None:
             raise ValueError('missing_solution_xml')
-        return ET.fromstring(members[key])
+        return _safe_xml(members[key])
     try:
         solution, custom = xml('solution.xml'), xml('customizations.xml')
         roots = [n.get('id','').strip('{}').lower() for n in solution.findall('.//RootComponent') if n.get('type') == '29']
@@ -238,7 +255,7 @@ sections are unverified, not fabricated requirements for every export format.
         declarations = list(custom.findall('.//Workflow'))
         for name, raw in members.items():
             if name.lower().startswith('workflows/') and name.lower().endswith('.xml'):
-                document = ET.fromstring(raw)
+                document = _safe_xml(raw)
                 declarations.extend([document] if document.tag == 'Workflow' else document.findall('.//Workflow'))
         for node in declarations:
             declaration_ids.append((node.get('WorkflowId') or node.get('workflowid') or '').strip('{}').lower())
@@ -317,21 +334,61 @@ def component_map(document):
             'nativeAcceptance': False}
 
 
+MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
+MAX_ARCHIVE_MEMBERS = 10_000
+MAX_MEMBER_BYTES = 16 * 1024 * 1024
+MAX_EXPANDED_BYTES = 64 * 1024 * 1024
+MAX_COMPRESSION_RATIO = 200
+
+
+def read_zip_members(path):
+    """Bound metadata and streaming expansion before parsing untrusted packages.
+
+    Reading each complete member preserves ZipFile's CRC verification. Do not
+    call testzip first: that would decompress before these limits are applied.
+    """
+    import os
+    from zipfile import ZipFile
+
+    with open(path, 'rb') as source:
+        if os.fstat(source.fileno()).st_size > MAX_ARCHIVE_BYTES:
+            raise ValueError('archive_size_limit')
+        with ZipFile(source) as archive:
+            entries = archive.infolist()
+            names = [entry.filename for entry in entries]
+            if len(entries) > MAX_ARCHIVE_MEMBERS or len(names) != len(set(names)):
+                raise ValueError('archive_member_limit_or_duplicate')
+            if sum(entry.file_size for entry in entries) > MAX_EXPANDED_BYTES:
+                raise ValueError('archive_expansion_limit')
+            for entry in entries:
+                if (entry.file_size > MAX_MEMBER_BYTES or
+                        entry.file_size > MAX_COMPRESSION_RATIO * max(1, entry.compress_size) or
+                        entry.flag_bits & 1):
+                    raise ValueError('archive_member_size_ratio_or_encryption')
+            members = {}
+            expanded = 0
+            for entry in entries:
+                limit = min(MAX_MEMBER_BYTES, MAX_EXPANDED_BYTES - expanded)
+                with archive.open(entry) as stream:
+                    raw = stream.read(limit + 1)
+                if len(raw) > limit or len(raw) != entry.file_size:
+                    raise ValueError('archive_actual_expansion_limit')
+                expanded += len(raw)
+                members[entry.filename] = raw
+            return members
+
+
 def inspect_zip(path, settings_path=None):
-    from zipfile import ZipFile, BadZipFile
+    from zipfile import BadZipFile
     try:
-        with ZipFile(path) as archive:
-            names=archive.namelist()
-            if len(names)!=len(set(names)) or archive.testzip() is not None:
-                return report([finding('duplicate_or_corrupt_archive', 'solution')])
-            members = {n:archive.read(n) for n in names}
-            result = validate_members(members)
-            if settings_path is not None:
-                result = report(result['checks'] + deployment_settings_checks(loads(Path(settings_path).read_bytes()), members))
-            else:
-                result['checks'].append(finding('deployment_settings_not_supplied', 'settings', 'unverified'))
-            return result
-    except (OSError, BadZipFile, ValueError):
+        members = read_zip_members(path)
+        result = validate_members(members)
+        if settings_path is not None:
+            result = report(result['checks'] + deployment_settings_checks(loads(Path(settings_path).read_bytes()), members))
+        else:
+            result['checks'].append(finding('deployment_settings_not_supplied', 'settings', 'unverified'))
+        return result
+    except (OSError, BadZipFile, ValueError, RuntimeError, NotImplementedError, EOFError):
         return report([finding('invalid_solution_archive', 'solution')])
 
 
@@ -344,7 +401,7 @@ def deployment_settings_checks(settings, members):
         for name, raw in members.items():
             if not name.lower().endswith('.xml'):
                 continue
-            tree = ET.fromstring(raw)
+            tree = _safe_xml(raw)
             nodes = list(tree.iter())
             refs.update(n.get('connectionreferencelogicalname') for n in nodes if n.tag.lower() == 'connectionreference')
             envs.update(n.get('schemaname') for n in nodes if n.tag.lower() == 'environmentvariabledefinition')

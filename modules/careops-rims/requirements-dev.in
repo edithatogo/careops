@@ -1,0 +1,17 @@
+# Local preparation/quality tools only; deployed runtime stays on Microsoft.
+pytest
+python-docx
+lxml
+openpyxl
+pip
+certifi
+ruff
+# Dependency audits use the existing pinned CI-policy lock in a separate
+# Python 3.15.1 environment. Its serializer currently requires defusedxml<0.8;
+# keep that tool graph separate from the qualified workbook parser below.
+zizmor
+uv
+PyYAML
+
+# Same entity-rejecting workbook parser as the runtime profile.
+defusedxml==0.8.0rc2

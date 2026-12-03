@@ -1,0 +1,3159 @@
+{
+  "schema": "accreditation-stroke-source-ledger-v1",
+  "preparedAt": "2026-10-26",
+  "status": "local source reconciliation; proposed local keys only; no native catalogue or requirement records written",
+  "selection": {
+    "publisher": "Australian Commission on Safety and Quality in Health Care",
+    "title": "Stroke Clinical Care Standard",
+    "edition": "June 2026",
+    "released": "2026-06-11",
+    "officialPage": "https://www.safetyandquality.gov.au/clinical-care-standards/stroke",
+    "resourcePage": "https://www.safetyandquality.gov.au/resources/stroke-clinical-care-standard-2026",
+    "rights": "CC BY-NC-ND 4.0 stated by publisher, subject to third-party material"
+  },
+  "sourceCompletenessClaim": false,
+  "unresolved": [
+    "METEOR’s public FAQ describes superseded-item relationships rather than successive versions. Current set 817660 identifies 2019 set 719072 as superseded (25 current definitions; 17 prior definitions). This proves set-level history only, not an item-level crosswalk or full item revision sequences. A 27 October fetch of the standard HTML pages for all 17 retained 2019 item identifiers returned HTTP 200; none contained a Relational Attributes heading or superseded term. All 17 captured METEOR records report publisher registrationStatus Qualified; this is the registry's status assertion, not a local capture-quality label, evidence of item lineage, or a current/prior crosswalk. The public API is free but requires a natural-person account, registration and approval, then subscription/key generation; its public endpoint inventory lists search and GET-by-ID operations but no revision-history endpoint. No account or request was created."
+  ],
+  "captureAccounting": {
+    "currentOfficialReceipts": 46,
+    "currentSupplementalReceipts": 12,
+    "historicalStandardPDFs": 2,
+    "historical2019SetAndDefinitions": 18,
+    "expectedUniqueStoredFiles": 78,
+    "verifiedUniqueStoredFiles": 78,
+    "allCapturedHashesVerified": true,
+    "uniqueCapturePaths": true
+  },
+  "captureReceipts": [
+    {
+      "label": "campaign-Download",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/Newsletter-copy-stroke-ccs-campaign.docx",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/Newsletter-copy-stroke-ccs-campaign.docx",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/Newsletter-copy-stroke-ccs-campaign.docx",
+      "httpStatus": 200,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "retrievedAtUTC": "2026-10-26T09:33:25Z",
+      "bytes": 103439,
+      "sha256": "4a15bf729d0517731c930500dfa51fc7d9a2acc6c332379883593a646cb01f28",
+      "path": "supplemental-support-captures-attempt-2/campaign-download-newsletter-copy-stroke-ccs-campaign.docx"
+    },
+    {
+      "label": "campaign-Download",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-care-in-australia-infographic.pdf",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-care-in-australia-infographic.pdf",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-care-in-australia-infographic.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2026-10-26T09:33:24Z",
+      "bytes": 139451,
+      "sha256": "69e1155291289bead2ae8eef2622789dca6d3480cf3e1e1b788fc4124095c8b7",
+      "path": "supplemental-support-captures-attempt-2/campaign-download-stroke-care-in-australia-infographic.pdf"
+    },
+    {
+      "label": "campaign-Download",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Infographic-tile-2.png",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Infographic-tile-2.png",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Infographic-tile-2.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "retrievedAtUTC": "2026-10-26T09:33:24Z",
+      "bytes": 525079,
+      "sha256": "bc8ebb113882f403891cf9fe2ba4088f6618a6ae753c9c7ba4a6a9bdd2911520",
+      "path": "supplemental-support-captures-attempt-2/campaign-download-stroke-ccs-campaign-infographic-tile-2.png"
+    },
+    {
+      "label": "campaign-Download",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Infographic-tile-3.PNG",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Infographic-tile-3.PNG",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Infographic-tile-3.PNG",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "retrievedAtUTC": "2026-10-26T09:33:24Z",
+      "bytes": 284088,
+      "sha256": "dbede018e44679b2d02b5d7ccd2bec901f8a78a7ccc23420b295164358f2d4ad",
+      "path": "supplemental-support-captures-attempt-2/campaign-download-stroke-ccs-campaign-infographic-tile-3.png"
+    },
+    {
+      "label": "campaign-Download",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Quality-Statements-Flyer.PDF",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Quality-Statements-Flyer.PDF",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Quality-Statements-Flyer.PDF",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2026-10-26T09:33:25Z",
+      "bytes": 97439,
+      "sha256": "3ff6422875387c2661dd9ebc0edfe3415d6e5fa56a382e55fd6254eb51813b47",
+      "path": "supplemental-support-captures-attempt-2/campaign-download-stroke-ccs-campaign-quality-statements-flyer.pdf"
+    },
+    {
+      "label": "campaign-Download",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Social-tile-1.png",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Social-tile-1.png",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Social-tile-1.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "retrievedAtUTC": "2026-10-26T09:33:23Z",
+      "bytes": 1282875,
+      "sha256": "a703014c845093caada9c2f3046ea9b648272d0d2c017e192a327dc86aeb9103",
+      "path": "supplemental-support-captures-attempt-2/campaign-download-stroke-ccs-campaign-social-tile-1.png"
+    },
+    {
+      "label": "campaign-Download",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Social-tile-4.png",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Social-tile-4.png",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Social-tile-4.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "retrievedAtUTC": "2026-10-26T09:33:23Z",
+      "bytes": 44344,
+      "sha256": "44825ff319867f06a5701b714d8a6c38435d035bb733c8054a2861319248db4f",
+      "path": "supplemental-support-captures-attempt-2/campaign-download-stroke-ccs-campaign-social-tile-4.png"
+    },
+    {
+      "label": "campaign-Download",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Social-tile-6.png",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Social-tile-6.png",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-ccs-campaign-Social-tile-6.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "retrievedAtUTC": "2026-10-26T09:33:23Z",
+      "bytes": 775701,
+      "sha256": "1214d95868df8733a6d48886a0f8a55af63d3ef4285034e6e1a4a262675b3446",
+      "path": "supplemental-support-captures-attempt-2/campaign-download-stroke-ccs-campaign-social-tile-6.png"
+    },
+    {
+      "label": "campaign-Download",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/Stroke-CCS-Infographic-Hospital-and-health-care-for-stroke-1.png",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/Stroke-CCS-Infographic-Hospital-and-health-care-for-stroke-1.png",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/Stroke-CCS-Infographic-Hospital-and-health-care-for-stroke-1.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "retrievedAtUTC": "2026-10-26T09:33:23Z",
+      "bytes": 390638,
+      "sha256": "3a801cf990e2fcca337572677c307fcffe832657e552979a900f225bb15ccda6",
+      "path": "supplemental-support-captures-attempt-2/campaign-download-stroke-ccs-infographic-hospital-and-health-care-for-stroke-1.png"
+    },
+    {
+      "label": "evidence-sources-Download PDF - 164.91 KB",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-07/evidence-sources-stroke-clinical-care-standard-2026.pdf",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-07/evidence-sources-stroke-clinical-care-standard-2026.pdf",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-07/evidence-sources-stroke-clinical-care-standard-2026.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2026-10-26T09:33:25Z",
+      "bytes": 168872,
+      "sha256": "792723dc1da6428c764e5b7c5a6e5216aeff5dfa0228317e289da425d95c6a41",
+      "path": "supplemental-support-captures-attempt-2/evidence-sources-download-pdf-164-91-kb-evidence-sources-stroke-clinical-care-standard-2026.pdf"
+    },
+    {
+      "label": "excellence-story-Download PDF - 255.83 KB",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments//simulation-led-learning-drives-faster-stroke-response-times.pdf",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments//simulation-led-learning-drives-faster-stroke-response-times.pdf",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments//simulation-led-learning-drives-faster-stroke-response-times.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2026-10-26T09:33:26Z",
+      "bytes": 261974,
+      "sha256": "3cb1d7459babd00da505543c72493938ad7e85cd754abd1490e1d14d60291e62",
+      "path": "supplemental-support-captures-attempt-2/excellence-story-download-pdf-255-83-kb-simulation-led-learning-drives-faster-stroke-response-times.pdf"
+    },
+    {
+      "label": "topic-working-group-Download PDF - 165.87 KB",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-topic-working-group.pdf",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-topic-working-group.pdf",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-topic-working-group.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2026-10-26T09:33:25Z",
+      "bytes": 169847,
+      "sha256": "92198596ff56850f1cbfd2251d53b3b7e2c59250e56d9aabf41c9212cc43fdd8",
+      "path": "supplemental-support-captures-attempt-2/topic-working-group-download-pdf-165-87-kb-stroke-clinical-care-standard-topic-working-group.pdf"
+    },
+    {
+      "label": "historical-standard-pdf-2015",
+      "role": "archived-publisher-file",
+      "publisher": "ACSQHC (original publisher; Internet Archive copy)",
+      "identityURL": "https://web.archive.org/web/20220122091410id_/https://www.safetyandquality.gov.au/sites/default/files/migrated/Acute-Stroke-Clinical-Care-Standard.pdf",
+      "requestedURL": "https://web.archive.org/web/20220122091410id_/https://www.safetyandquality.gov.au/sites/default/files/migrated/Acute-Stroke-Clinical-Care-Standard.pdf",
+      "finalURL": "https://web.archive.org/web/20220122091410id_/https://www.safetyandquality.gov.au/sites/default/files/migrated/Acute-Stroke-Clinical-Care-Standard.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2022-01-22T09:14:10Z",
+      "bytes": 1975364,
+      "sha256": "6fcf424595917781cd6fe929d7302ddacc2cbf56d13f1e6bb82f927b37028efe",
+      "path": "history-captures/acute-stroke-clinical-care-standard-june-2015-wayback.pdf"
+    },
+    {
+      "label": "historical-standard-pdf-2019",
+      "role": "archived-publisher-file",
+      "publisher": "ACSQHC (original publisher; Internet Archive copy)",
+      "identityURL": "https://web.archive.org/web/20210317105837id_/https://www.safetyandquality.gov.au/sites/default/files/2019-12/acute_stroke_clinical_care_standard_-_october_2019.pdf",
+      "requestedURL": "https://web.archive.org/web/20210317105837id_/https://www.safetyandquality.gov.au/sites/default/files/2019-12/acute_stroke_clinical_care_standard_-_october_2019.pdf",
+      "finalURL": "https://web.archive.org/web/20210317105837id_/https://www.safetyandquality.gov.au/sites/default/files/2019-12/acute_stroke_clinical_care_standard_-_october_2019.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2021-03-17T10:58:37Z",
+      "bytes": 384309,
+      "sha256": "1d7a5075aeba5e0369693dd1320d8e2a64dca852d3adb12910fabe4f4f51e54e",
+      "path": "history-captures/acute-stroke-clinical-care-standard-october-2019-wayback.pdf"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719046/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719046/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719046/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:31Z",
+      "bytes": 15579,
+      "sha256": "f92eea877805892b463bcd227a03122aa5c38d31d673b00af7e756b64d62ad8b",
+      "path": "history-captures/meteor-2019/meteor-719046.html",
+      "meteorId": "719046"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719048/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719048/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719048/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:31Z",
+      "bytes": 15052,
+      "sha256": "bbcaa398319047f43ca30f3b4de261259577a09d137dfc8c2622079630d4bb02",
+      "path": "history-captures/meteor-2019/meteor-719048.html",
+      "meteorId": "719048"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719050/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719050/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719050/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:32Z",
+      "bytes": 13908,
+      "sha256": "7fc5bf571dae09270c3bde39d326b76fe7f247d7e4bc80550b11bd6ef4907fe1",
+      "path": "history-captures/meteor-2019/meteor-719050.html",
+      "meteorId": "719050"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719052/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719052/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719052/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:32Z",
+      "bytes": 15415,
+      "sha256": "943edceb1386fa884e4e91d84d5a8897d50191c926abdf36d65619ef7c20c468",
+      "path": "history-captures/meteor-2019/meteor-719052.html",
+      "meteorId": "719052"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719054/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719054/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719054/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:32Z",
+      "bytes": 15168,
+      "sha256": "e9648799a10034cf3bf3b3c3552966db2f3b4f46261f41f412d21ef81b5d61a1",
+      "path": "history-captures/meteor-2019/meteor-719054.html",
+      "meteorId": "719054"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719058/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719058/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719058/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:33Z",
+      "bytes": 14894,
+      "sha256": "dcb60a0eccc6d6e6c3148e9b355595142257bdb48ca09ec6dabc8569bb729e4c",
+      "path": "history-captures/meteor-2019/meteor-719058.html",
+      "meteorId": "719058"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719060/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719060/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719060/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:33Z",
+      "bytes": 14825,
+      "sha256": "b7991ce19e0b972ac367fccc1c7d4fb62007d41f9596f01a3b8ef36a680568f3",
+      "path": "history-captures/meteor-2019/meteor-719060.html",
+      "meteorId": "719060"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719062/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719062/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719062/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:33Z",
+      "bytes": 14320,
+      "sha256": "2cf7a7389b07a738873e1d3cdaa5ef6df4bdc25449e59f743b7bcfa648089d87",
+      "path": "history-captures/meteor-2019/meteor-719062.html",
+      "meteorId": "719062"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719066/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719066/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719066/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:34Z",
+      "bytes": 15868,
+      "sha256": "d7f3741c61302edba400eaa37e35c9a27c9557ca527582a18c7d73e1fcd85de0",
+      "path": "history-captures/meteor-2019/meteor-719066.html",
+      "meteorId": "719066"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719068/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719068/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719068/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:34Z",
+      "bytes": 14991,
+      "sha256": "2dcf81a3701a3d5ae21e347b46c22c359a6555cabbdcee4691293846ed45dcbc",
+      "path": "history-captures/meteor-2019/meteor-719068.html",
+      "meteorId": "719068"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719070/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719070/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719070/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:34Z",
+      "bytes": 15933,
+      "sha256": "169782804050009dc1c097c95760e2d9fe9c362e15752cb1796f6ee132f48fb4",
+      "path": "history-captures/meteor-2019/meteor-719070.html",
+      "meteorId": "719070"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719088/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719088/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719088/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:31Z",
+      "bytes": 14806,
+      "sha256": "d5d32c67dd9aff1526b0f5e889cdba7ae749eeccd6bb615514594f8216306952",
+      "path": "history-captures/meteor-2019/meteor-719088.html",
+      "meteorId": "719088"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719091/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719091/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719091/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:32Z",
+      "bytes": 13131,
+      "sha256": "c0eb8e883d7bdebab85eb07a32a97a88fa8b9584b81f048a84228cfbec5685fe",
+      "path": "history-captures/meteor-2019/meteor-719091.html",
+      "meteorId": "719091"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719107/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719107/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719107/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:32Z",
+      "bytes": 14108,
+      "sha256": "413e155558a73cae0e702e99e030bdd1c54cda478914748c1c6dc96fb7ea2a97",
+      "path": "history-captures/meteor-2019/meteor-719107.html",
+      "meteorId": "719107"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719114/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719114/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719114/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:33Z",
+      "bytes": 15230,
+      "sha256": "2ac0b8034339f0bf76c21b8bf9db172465f3f09a2918a330882a9c7a677366ea",
+      "path": "history-captures/meteor-2019/meteor-719114.html",
+      "meteorId": "719114"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719116/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719116/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719116/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:33Z",
+      "bytes": 14487,
+      "sha256": "98701d2bac29e231044b513acbb66bc3c8bb9fa3c0bb388f55b29f7c5f1bf504",
+      "path": "history-captures/meteor-2019/meteor-719116.html",
+      "meteorId": "719116"
+    },
+    {
+      "label": "historical-2019-indicator-definition",
+      "role": "historical-indicator-definition",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719120/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719120/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719120/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:32:34Z",
+      "bytes": 16913,
+      "sha256": "735ce0fb8e2a522549ff807f74760e7c5279c444270676862439243c030c9831",
+      "path": "history-captures/meteor-2019/meteor-719120.html",
+      "meteorId": "719120"
+    },
+    {
+      "label": "historical-2019-indicator-set",
+      "role": "historical-indicator-set",
+      "publisher": "AIHW METEOR / ACSQHC",
+      "identityURL": "https://meteor.aihw.gov.au/content/719072/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/719072/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/719072/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "4cf67af78da0261a408e28a017ff77e1654e34a17bcabbd62264213467e11920",
+      "path": "history-captures/meteor-set-719072.html",
+      "meteorId": "719072"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817898",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817898/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817898/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:10Z",
+      "bytes": 17820,
+      "sha256": "61ab9b62bcf27fa75e2fd0736ffd92c9efcbc5b1303581d11be901cdb7389793",
+      "path": "captures-attempt-2/meteor-817898.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817906",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817906/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817906/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:11Z",
+      "bytes": 16959,
+      "sha256": "f0f59539a1560b3528e4277da1d3ea6b3e0d3429941cefdc66122b2d5e6d221a",
+      "path": "captures-attempt-2/meteor-817906.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817909",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817909/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817909/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:11Z",
+      "bytes": 17441,
+      "sha256": "7951eaaee58ed327275c3176fbe78abc8169b28636a6b4e01ce3ae9a0037f7e8",
+      "path": "captures-attempt-2/meteor-817909.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817911",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817911/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817911/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:11Z",
+      "bytes": 17437,
+      "sha256": "fcbf6c5f9d18743156ca3581853e1ad3f31dbeb9724f52734588bc3a83d398ea",
+      "path": "captures-attempt-2/meteor-817911.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817913",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817913/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817913/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:12Z",
+      "bytes": 17491,
+      "sha256": "6752da574c0d53a130a1f5cfb71f2b988410d677ac2e09bef3b015615b47f2e1",
+      "path": "captures-attempt-2/meteor-817913.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817917",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817917/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817917/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:12Z",
+      "bytes": 18373,
+      "sha256": "b74099d3d5e659dd453f494b87f828bf4e3ba55347dfe51500b140d7e767f539",
+      "path": "captures-attempt-2/meteor-817917.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817921",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817921/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817921/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:12Z",
+      "bytes": 18556,
+      "sha256": "516524ffdc4256044cdd6113b3cbbc6d8222bafced8d495ef46d1d495ffe36b3",
+      "path": "captures-attempt-2/meteor-817921.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817929",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817929/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817929/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:12Z",
+      "bytes": 18798,
+      "sha256": "9348b24a1f6e579c993929d896e35500d30a033d1f1d7e6b2922177b049e219e",
+      "path": "captures-attempt-2/meteor-817929.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817931",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817931/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817931/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:12Z",
+      "bytes": 17069,
+      "sha256": "d5a2ae381f6a2b2b6f5bb9db9d6f59a1ab65a5703c9e8411134f2a826acdc57c",
+      "path": "captures-attempt-2/meteor-817931.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817933",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817933/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817933/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:13Z",
+      "bytes": 18849,
+      "sha256": "391c087c4081f5d7acaa48257fdfa9f4c0ec4e90a5e553dd22d522279299a3a2",
+      "path": "captures-attempt-2/meteor-817933.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817935",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817935/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817935/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:13Z",
+      "bytes": 20500,
+      "sha256": "77ad0cce05fb8719919c7da6db7fbab35d99764b4d7da68cacc05ca071a97f1c",
+      "path": "captures-attempt-2/meteor-817935.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817937",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817937/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817937/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:13Z",
+      "bytes": 17655,
+      "sha256": "ef72298344dd2c3d16845a0dc744931959ff7ca2324b0d4c5d43caeaab45bbea",
+      "path": "captures-attempt-2/meteor-817937.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817939",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817939/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817939/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:13Z",
+      "bytes": 16601,
+      "sha256": "9c1dbd9b1fb8e266f857a564eed7661bbf84cbc0e7e6037eb74eded36bcdd628",
+      "path": "captures-attempt-2/meteor-817939.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817941",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817941/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817941/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:13Z",
+      "bytes": 16767,
+      "sha256": "c686e764d72842a5002e9b64ce0c059dc9a55db13f80b0cc03799e276721082b",
+      "path": "captures-attempt-2/meteor-817941.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817943",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817943/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817943/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:13Z",
+      "bytes": 16819,
+      "sha256": "ac204d6a9f1a1cc633f1f0db226b34ce70a920927611112c8ecb99ab7d1869e9",
+      "path": "captures-attempt-2/meteor-817943.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817945",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817945/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817945/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:14Z",
+      "bytes": 16450,
+      "sha256": "f6a0106ffa8d0cda6b00b5fe74b8239bd750edc1c00a062379080b061767fe75",
+      "path": "captures-attempt-2/meteor-817945.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817947",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817947/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817947/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:14Z",
+      "bytes": 19034,
+      "sha256": "c0b09a871cc1eae3544338ae7e3b7fc88a4d8fb31f51571f1adf04743f212f16",
+      "path": "captures-attempt-2/meteor-817947.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817949",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817949/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817949/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:14Z",
+      "bytes": 17266,
+      "sha256": "ef3f875c56720766547b9a9fa18148374171423780a9a0115c7dbd63b5a152cb",
+      "path": "captures-attempt-2/meteor-817949.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817951",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817951/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817951/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:14Z",
+      "bytes": 17243,
+      "sha256": "b7726c9324abc25afcbf8c59dbc98c3376ce0995a5681966816a02c6d9782172",
+      "path": "captures-attempt-2/meteor-817951.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817953",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817953/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817953/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:14Z",
+      "bytes": 17298,
+      "sha256": "6bb2177f27d9d187269ac2287011c440c1f6dcb8eed6ca82e57318fe240408ea",
+      "path": "captures-attempt-2/meteor-817953.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817955",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817955/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817955/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:15Z",
+      "bytes": 18232,
+      "sha256": "5b382b7e6d2ed8b0a0355cdf670fa06fb1a11432d02ffa4e54efd91e33bf5b45",
+      "path": "captures-attempt-2/meteor-817955.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817957",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817957/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817957/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:15Z",
+      "bytes": 21435,
+      "sha256": "b6984924d2eebab10837c61cd669deef4aa7d2924398f65dee94f5c4a670672c",
+      "path": "captures-attempt-2/meteor-817957.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817959",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817959/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817959/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:15Z",
+      "bytes": 19964,
+      "sha256": "9fdea9cfcdc29f9f9c4ffe417b3d81576a81c3fc4ee709da72b39b46fbba5a40",
+      "path": "captures-attempt-2/meteor-817959.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817961",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817961/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817961/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:15Z",
+      "bytes": 20030,
+      "sha256": "8a3928cf2b8536fc56ab0228f7c9a632cd3fb673a1a8dc9dd28ac51e99cf7b2b",
+      "path": "captures-attempt-2/meteor-817961.html"
+    },
+    {
+      "label": "indicator-definition",
+      "role": "individual-indicator-definition",
+      "publisher": "AIHW METEOR",
+      "identityURL": "https://meteor.aihw.gov.au/content/817964",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817964/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817964/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:11Z",
+      "bytes": 19378,
+      "sha256": "4a57885b7e4d5e1caf5acee2c531be0f322e389cb2052ac80b150de6daca55ab",
+      "path": "captures-attempt-2/meteor-817964.html"
+    },
+    {
+      "label": "applicability",
+      "role": "official-page",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/resources/fact-sheet-11-applicability-clinical-care-standards",
+      "requestedURL": "https://www.safetyandquality.gov.au/resources/fact-sheet-11-applicability-clinical-care-standards",
+      "finalURL": "https://www.safetyandquality.gov.au/resources/fact-sheet-11-applicability-clinical-care-standards",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "retrievedAtUTC": "2026-10-26T09:28:06Z",
+      "bytes": 319665,
+      "sha256": "82718d899d3188a20379c59bd24968c7992acd2ad74b8f46ee5eced250cf6901",
+      "path": "captures-attempt-2/applicability.html"
+    },
+    {
+      "label": "campaign",
+      "role": "official-page",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/news-and-media/campaigns/stroke-ccs",
+      "requestedURL": "https://www.safetyandquality.gov.au/news-and-media/campaigns/stroke-ccs",
+      "finalURL": "https://www.safetyandquality.gov.au/news-and-media/campaigns/stroke-ccs",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "retrievedAtUTC": "2026-10-26T09:28:07Z",
+      "bytes": 361097,
+      "sha256": "1129b70cd90e1d1900c70570e05ccd1eb90256d0c61bd6266cb478d102ddd0a0",
+      "path": "captures-attempt-2/campaign.html"
+    },
+    {
+      "label": "catalogue",
+      "role": "official-page",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/clinical-care-standards",
+      "requestedURL": "https://www.safetyandquality.gov.au/clinical-care-standards",
+      "finalURL": "https://www.safetyandquality.gov.au/clinical-care-standards",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "retrievedAtUTC": "2026-10-26T09:28:03Z",
+      "bytes": 348404,
+      "sha256": "3fbf18a1ed662720f87afbe76c965f62a445ba9d856437a5b3dbc110c9aafe7b",
+      "path": "captures-attempt-2/catalogue.html"
+    },
+    {
+      "label": "clinicians",
+      "role": "official-page",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/resources/information-clinicians-stroke-clinical-care-standard",
+      "requestedURL": "https://www.safetyandquality.gov.au/resources/information-clinicians-stroke-clinical-care-standard",
+      "finalURL": "https://www.safetyandquality.gov.au/resources/information-clinicians-stroke-clinical-care-standard",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "retrievedAtUTC": "2026-10-26T09:28:05Z",
+      "bytes": 321338,
+      "sha256": "a1364bde1d7909c6782b4e90f26aad3a812b8d290fa0e2e5241248bebce2e411",
+      "path": "captures-attempt-2/clinicians.html"
+    },
+    {
+      "label": "consumers",
+      "role": "official-page",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/resources/guide-consumers-stroke-clinical-care-standard",
+      "requestedURL": "https://www.safetyandquality.gov.au/resources/guide-consumers-stroke-clinical-care-standard",
+      "finalURL": "https://www.safetyandquality.gov.au/resources/guide-consumers-stroke-clinical-care-standard",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "retrievedAtUTC": "2026-10-26T09:28:05Z",
+      "bytes": 321275,
+      "sha256": "b821fc8524413806120b25adb78be7cc6fe62a325cb4352c9b16426c704afdd6",
+      "path": "captures-attempt-2/consumers.html"
+    },
+    {
+      "label": "evidence-sources",
+      "role": "official-page",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/resources/evidence-sources-stroke-clinical-care-standard-2026",
+      "requestedURL": "https://www.safetyandquality.gov.au/resources/evidence-sources-stroke-clinical-care-standard-2026",
+      "finalURL": "https://www.safetyandquality.gov.au/resources/evidence-sources-stroke-clinical-care-standard-2026",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "retrievedAtUTC": "2026-10-26T09:28:06Z",
+      "bytes": 319514,
+      "sha256": "45b25773624c8acec4e49d4ab733856f4e42a2673833bf5eb87e7240c14f5805",
+      "path": "captures-attempt-2/evidence-sources.html"
+    },
+    {
+      "label": "excellence-story",
+      "role": "official-page",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/resources/simulation-led-learning-drives-faster-stroke-response-times",
+      "requestedURL": "https://www.safetyandquality.gov.au/resources/simulation-led-learning-drives-faster-stroke-response-times",
+      "finalURL": "https://www.safetyandquality.gov.au/resources/simulation-led-learning-drives-faster-stroke-response-times",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "retrievedAtUTC": "2026-10-26T09:28:07Z",
+      "bytes": 319423,
+      "sha256": "ff356aec7aa143572ab397c30861766280eb1d0e91673875db2f4597e207990c",
+      "path": "captures-attempt-2/excellence-story.html"
+    },
+    {
+      "label": "landing",
+      "role": "official-page",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/clinical-care-standards/stroke",
+      "requestedURL": "https://www.safetyandquality.gov.au/clinical-care-standards/stroke",
+      "finalURL": "https://www.safetyandquality.gov.au/clinical-care-standards/stroke",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "retrievedAtUTC": "2026-10-26T09:28:04Z",
+      "bytes": 612590,
+      "sha256": "316f9850808500f424643d3048259ace61fbe85ef00553a1a060a2a29a49185f",
+      "path": "captures-attempt-2/landing.html"
+    },
+    {
+      "label": "meteor-set",
+      "role": "official-page",
+      "publisher": "AIHW",
+      "identityURL": "https://meteor.aihw.gov.au/content/817660/Print",
+      "requestedURL": "https://meteor.aihw.gov.au/content/817660/Print",
+      "finalURL": "https://meteor.aihw.gov.au/content/817660/Print",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "retrievedAtUTC": "2026-10-26T09:28:07Z",
+      "bytes": 30779,
+      "sha256": "5813fe039b1d8923dad54e7783f5e326cef5336a698cb11d61cf6951e4a865cf",
+      "path": "captures-attempt-2/meteor-set.html"
+    },
+    {
+      "label": "publication",
+      "role": "official-page",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/resources/stroke-clinical-care-standard-2026",
+      "requestedURL": "https://www.safetyandquality.gov.au/resources/stroke-clinical-care-standard-2026",
+      "finalURL": "https://www.safetyandquality.gov.au/resources/stroke-clinical-care-standard-2026",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "retrievedAtUTC": "2026-10-26T09:28:05Z",
+      "bytes": 321169,
+      "sha256": "5ea58962aaf549f71f811a63b3d573d14e0fe01026c3479018349df6fe4fcced",
+      "path": "captures-attempt-2/publication.html"
+    },
+    {
+      "label": "services",
+      "role": "official-page",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/resources/information-healthcare-services-stroke-clinical-care-standard",
+      "requestedURL": "https://www.safetyandquality.gov.au/resources/information-healthcare-services-stroke-clinical-care-standard",
+      "finalURL": "https://www.safetyandquality.gov.au/resources/information-healthcare-services-stroke-clinical-care-standard",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "retrievedAtUTC": "2026-10-26T09:28:05Z",
+      "bytes": 321567,
+      "sha256": "acaf000de28df3b3a2d3e36fdf64ac63f5d42948fe7ef9781b658d42b2626189",
+      "path": "captures-attempt-2/services.html"
+    },
+    {
+      "label": "topic-group",
+      "role": "official-page",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/resources/stroke-clinical-care-standard-topic-working-group",
+      "requestedURL": "https://www.safetyandquality.gov.au/resources/stroke-clinical-care-standard-topic-working-group",
+      "finalURL": "https://www.safetyandquality.gov.au/resources/stroke-clinical-care-standard-topic-working-group",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "retrievedAtUTC": "2026-10-26T09:28:06Z",
+      "bytes": 319578,
+      "sha256": "7e76545c4e26bdd03712c8d0270320dfd5197a584d02399dad2f08f9b48b61ac",
+      "path": "captures-attempt-2/topic-group.html"
+    },
+    {
+      "label": "applicability-asset",
+      "role": "publisher-file",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments//fact_sheet_11_applicability_of_clinical_care_standards.pdf",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments//fact_sheet_11_applicability_of_clinical_care_standards.pdf",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments//fact_sheet_11_applicability_of_clinical_care_standards.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2026-10-26T09:28:10Z",
+      "bytes": 228701,
+      "sha256": "aa3c554c22d6676584446300913aaf5b0bf90a34394929a28e940d5969fca6f9",
+      "path": "captures-attempt-2/applicability-download-pdf-223-34-kb.pdf"
+    },
+    {
+      "label": "clinicians-asset",
+      "role": "publisher-file",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-clinicians-stroke-clinical-care-standard.DOCX",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-clinicians-stroke-clinical-care-standard.DOCX",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-clinicians-stroke-clinical-care-standard.DOCX",
+      "httpStatus": 200,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "retrievedAtUTC": "2026-10-26T09:28:09Z",
+      "bytes": 225739,
+      "sha256": "570bc3bd472ea0fb1962c04a8b42bd3cbae0c63053541441289b930fa1db1cae",
+      "path": "captures-attempt-2/clinicians-download-docx-220-45-kb.docx"
+    },
+    {
+      "label": "clinicians-asset",
+      "role": "publisher-file",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-clinicians-stroke-clinical-care-standard.PDF",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-clinicians-stroke-clinical-care-standard.PDF",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-clinicians-stroke-clinical-care-standard.PDF",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2026-10-26T09:28:09Z",
+      "bytes": 377031,
+      "sha256": "2ba4217ae98c0bf9a9f11eb5b2c7d1020682b4f4b10006bb7f4eb13fb2e94d2b",
+      "path": "captures-attempt-2/clinicians-download-pdf-368-19-kb.pdf"
+    },
+    {
+      "label": "consumers-asset",
+      "role": "publisher-file",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/guide-for-consumers-stroke-clinical-care-standard.DOCX",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/guide-for-consumers-stroke-clinical-care-standard.DOCX",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/guide-for-consumers-stroke-clinical-care-standard.DOCX",
+      "httpStatus": 200,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "retrievedAtUTC": "2026-10-26T09:28:10Z",
+      "bytes": 182080,
+      "sha256": "65016c1b2518259846c824994b8fa4b5084217c33a8aa5d22367eaec99b33033",
+      "path": "captures-attempt-2/consumers-download-docx-177-81-kb.docx"
+    },
+    {
+      "label": "consumers-asset",
+      "role": "publisher-file",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/guide-for-consumers-stroke-clinical-care-standard.PDF",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/guide-for-consumers-stroke-clinical-care-standard.PDF",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/guide-for-consumers-stroke-clinical-care-standard.PDF",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2026-10-26T09:28:10Z",
+      "bytes": 276705,
+      "sha256": "bd98c2d7071aa67fec9e597469d3e4ffb30f0af213f3bb1028fe3ef3fe6d7bd5",
+      "path": "captures-attempt-2/consumers-download-pdf-270-22-kb.pdf"
+    },
+    {
+      "label": "publication-asset",
+      "role": "publisher-file",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-2026.docx",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-2026.docx",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-2026.docx",
+      "httpStatus": 200,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "retrievedAtUTC": "2026-10-26T09:28:08Z",
+      "bytes": 2244947,
+      "sha256": "dd00c3804c3d29a1412f6dd9b439d4ccf8ef0108c906966b224221819054a77b",
+      "path": "captures-attempt-2/publication-download-docx-2-14-mb.docx"
+    },
+    {
+      "label": "publication-asset",
+      "role": "publisher-file",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-2026.PDF",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-2026.PDF",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-2026.PDF",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2026-10-26T09:28:08Z",
+      "bytes": 2195414,
+      "sha256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+      "path": "captures-attempt-2/publication-download-pdf-2-09-mb.pdf"
+    },
+    {
+      "label": "services-asset",
+      "role": "publisher-file",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-healthcare-services-stroke-clinical-care-standard.DOCX",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-healthcare-services-stroke-clinical-care-standard.DOCX",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-healthcare-services-stroke-clinical-care-standard.DOCX",
+      "httpStatus": 200,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "retrievedAtUTC": "2026-10-26T09:28:09Z",
+      "bytes": 221970,
+      "sha256": "8d4d1ae8aff40a94488b9028cf087b959139c233419ee66e0ceba8cfd4b6db7d",
+      "path": "captures-attempt-2/services-download-docx-216-77-kb.docx"
+    },
+    {
+      "label": "services-asset",
+      "role": "publisher-file",
+      "publisher": "ACSQHC",
+      "identityURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-healthcare-services-stroke-clinical-care-standard.PDF",
+      "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-healthcare-services-stroke-clinical-care-standard.PDF",
+      "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/information-for-healthcare-services-stroke-clinical-care-standard.PDF",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "retrievedAtUTC": "2026-10-26T09:28:09Z",
+      "bytes": 300930,
+      "sha256": "b12463b22582700c565849bd99eb1a0c9883161c1f9377b8de9c256d2f5108e1",
+      "path": "captures-attempt-2/services-download-pdf-293-88-kb.pdf"
+    }
+  ],
+  "sourceToPreparedNodeLedger": {
+    "qualityStatements": [
+      {
+        "preparedLocalNodeKey": "acsqhc:stroke-ccs-2026:quality-statement:1",
+        "nodeKind": "QualityStatement",
+        "sourceOrder": 1,
+        "publisherCode": "1",
+        "editionKey": "acsqhc:stroke-ccs-2026",
+        "captureSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+        "capturePath": "captures-attempt-2/publication-download-pdf-2-09-mb.pdf",
+        "pdfPage": 23,
+        "printedPage": 19,
+        "docxParagraphs": [
+          298,
+          299,
+          300
+        ],
+        "exactCalloutMatchVerified": true
+      },
+      {
+        "preparedLocalNodeKey": "acsqhc:stroke-ccs-2026:quality-statement:2",
+        "nodeKind": "QualityStatement",
+        "sourceOrder": 2,
+        "publisherCode": "2",
+        "editionKey": "acsqhc:stroke-ccs-2026",
+        "captureSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+        "capturePath": "captures-attempt-2/publication-download-pdf-2-09-mb.pdf",
+        "pdfPage": 27,
+        "printedPage": 23,
+        "docxParagraphs": [
+          344,
+          345,
+          346
+        ],
+        "exactCalloutMatchVerified": true
+      },
+      {
+        "preparedLocalNodeKey": "acsqhc:stroke-ccs-2026:quality-statement:3",
+        "nodeKind": "QualityStatement",
+        "sourceOrder": 3,
+        "publisherCode": "3",
+        "editionKey": "acsqhc:stroke-ccs-2026",
+        "captureSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+        "capturePath": "captures-attempt-2/publication-download-pdf-2-09-mb.pdf",
+        "pdfPage": 32,
+        "printedPage": 28,
+        "docxParagraphs": [
+          386,
+          387,
+          388
+        ],
+        "exactCalloutMatchVerified": true
+      },
+      {
+        "preparedLocalNodeKey": "acsqhc:stroke-ccs-2026:quality-statement:4",
+        "nodeKind": "QualityStatement",
+        "sourceOrder": 4,
+        "publisherCode": "4",
+        "editionKey": "acsqhc:stroke-ccs-2026",
+        "captureSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+        "capturePath": "captures-attempt-2/publication-download-pdf-2-09-mb.pdf",
+        "pdfPage": 36,
+        "printedPage": 32,
+        "docxParagraphs": [
+          430,
+          431,
+          432
+        ],
+        "exactCalloutMatchVerified": true
+      },
+      {
+        "preparedLocalNodeKey": "acsqhc:stroke-ccs-2026:quality-statement:5",
+        "nodeKind": "QualityStatement",
+        "sourceOrder": 5,
+        "publisherCode": "5",
+        "editionKey": "acsqhc:stroke-ccs-2026",
+        "captureSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+        "capturePath": "captures-attempt-2/publication-download-pdf-2-09-mb.pdf",
+        "pdfPage": 40,
+        "printedPage": 36,
+        "docxParagraphs": [
+          472,
+          473,
+          474
+        ],
+        "exactCalloutMatchVerified": true
+      },
+      {
+        "preparedLocalNodeKey": "acsqhc:stroke-ccs-2026:quality-statement:6",
+        "nodeKind": "QualityStatement",
+        "sourceOrder": 6,
+        "publisherCode": "6",
+        "editionKey": "acsqhc:stroke-ccs-2026",
+        "captureSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+        "capturePath": "captures-attempt-2/publication-download-pdf-2-09-mb.pdf",
+        "pdfPage": 43,
+        "printedPage": 39,
+        "docxParagraphs": [
+          499,
+          500,
+          501
+        ],
+        "exactCalloutMatchVerified": true
+      },
+      {
+        "preparedLocalNodeKey": "acsqhc:stroke-ccs-2026:quality-statement:7",
+        "nodeKind": "QualityStatement",
+        "sourceOrder": 7,
+        "publisherCode": "7",
+        "editionKey": "acsqhc:stroke-ccs-2026",
+        "captureSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+        "capturePath": "captures-attempt-2/publication-download-pdf-2-09-mb.pdf",
+        "pdfPage": 47,
+        "printedPage": 43,
+        "docxParagraphs": [
+          564,
+          565,
+          566
+        ],
+        "exactCalloutMatchVerified": true
+      },
+      {
+        "preparedLocalNodeKey": "acsqhc:stroke-ccs-2026:quality-statement:8",
+        "nodeKind": "QualityStatement",
+        "sourceOrder": 8,
+        "publisherCode": "8",
+        "editionKey": "acsqhc:stroke-ccs-2026",
+        "captureSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+        "capturePath": "captures-attempt-2/publication-download-pdf-2-09-mb.pdf",
+        "pdfPage": 50,
+        "printedPage": 46,
+        "docxParagraphs": [
+          614,
+          615,
+          616
+        ],
+        "exactCalloutMatchVerified": true
+      }
+    ],
+    "currentIndicatorDefinitions": [
+      {
+        "preparedLocalNodeKey": "meteor:817898",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "1a",
+        "sourceOrder": 1,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817898",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817898",
+        "capturePath": "captures-attempt-2/meteor-817898.html",
+        "captureSHA256": "61ab9b62bcf27fa75e2fd0736ffd92c9efcbc5b1303581d11be901cdb7389793",
+        "bytes": 17820,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817964",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "1b",
+        "sourceOrder": 2,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817964",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817964",
+        "capturePath": "captures-attempt-2/meteor-817964.html",
+        "captureSHA256": "4a57885b7e4d5e1caf5acee2c531be0f322e389cb2052ac80b150de6daca55ab",
+        "bytes": 19378,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817906",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "2a",
+        "sourceOrder": 3,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817906",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817906",
+        "capturePath": "captures-attempt-2/meteor-817906.html",
+        "captureSHA256": "f0f59539a1560b3528e4277da1d3ea6b3e0d3429941cefdc66122b2d5e6d221a",
+        "bytes": 16959,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817909",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "2b",
+        "sourceOrder": 4,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817909",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817909",
+        "capturePath": "captures-attempt-2/meteor-817909.html",
+        "captureSHA256": "7951eaaee58ed327275c3176fbe78abc8169b28636a6b4e01ce3ae9a0037f7e8",
+        "bytes": 17441,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817911",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "2c",
+        "sourceOrder": 5,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817911",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817911",
+        "capturePath": "captures-attempt-2/meteor-817911.html",
+        "captureSHA256": "fcbf6c5f9d18743156ca3581853e1ad3f31dbeb9724f52734588bc3a83d398ea",
+        "bytes": 17437,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817913",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "2d",
+        "sourceOrder": 6,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817913",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817913",
+        "capturePath": "captures-attempt-2/meteor-817913.html",
+        "captureSHA256": "6752da574c0d53a130a1f5cfb71f2b988410d677ac2e09bef3b015615b47f2e1",
+        "bytes": 17491,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817917",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "2e",
+        "sourceOrder": 7,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817917",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817917",
+        "capturePath": "captures-attempt-2/meteor-817917.html",
+        "captureSHA256": "b74099d3d5e659dd453f494b87f828bf4e3ba55347dfe51500b140d7e767f539",
+        "bytes": 18373,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817929",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "2f",
+        "sourceOrder": 8,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817929",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817929",
+        "capturePath": "captures-attempt-2/meteor-817929.html",
+        "captureSHA256": "9348b24a1f6e579c993929d896e35500d30a033d1f1d7e6b2922177b049e219e",
+        "bytes": 18798,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817921",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "2g",
+        "sourceOrder": 9,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817921",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817921",
+        "capturePath": "captures-attempt-2/meteor-817921.html",
+        "captureSHA256": "516524ffdc4256044cdd6113b3cbbc6d8222bafced8d495ef46d1d495ffe36b3",
+        "bytes": 18556,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817931",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "2h",
+        "sourceOrder": 10,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817931",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817931",
+        "capturePath": "captures-attempt-2/meteor-817931.html",
+        "captureSHA256": "d5a2ae381f6a2b2b6f5bb9db9d6f59a1ab65a5703c9e8411134f2a826acdc57c",
+        "bytes": 17069,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817933",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "3a",
+        "sourceOrder": 11,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817933",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817933",
+        "capturePath": "captures-attempt-2/meteor-817933.html",
+        "captureSHA256": "391c087c4081f5d7acaa48257fdfa9f4c0ec4e90a5e553dd22d522279299a3a2",
+        "bytes": 18849,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817935",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "3b",
+        "sourceOrder": 12,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817935",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817935",
+        "capturePath": "captures-attempt-2/meteor-817935.html",
+        "captureSHA256": "77ad0cce05fb8719919c7da6db7fbab35d99764b4d7da68cacc05ca071a97f1c",
+        "bytes": 20500,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817937",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "3c",
+        "sourceOrder": 13,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817937",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817937",
+        "capturePath": "captures-attempt-2/meteor-817937.html",
+        "captureSHA256": "ef72298344dd2c3d16845a0dc744931959ff7ca2324b0d4c5d43caeaab45bbea",
+        "bytes": 17655,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817939",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "3d",
+        "sourceOrder": 14,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817939",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817939",
+        "capturePath": "captures-attempt-2/meteor-817939.html",
+        "captureSHA256": "9c1dbd9b1fb8e266f857a564eed7661bbf84cbc0e7e6037eb74eded36bcdd628",
+        "bytes": 16601,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817941",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "4a",
+        "sourceOrder": 15,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817941",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817941",
+        "capturePath": "captures-attempt-2/meteor-817941.html",
+        "captureSHA256": "c686e764d72842a5002e9b64ce0c059dc9a55db13f80b0cc03799e276721082b",
+        "bytes": 16767,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817943",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "4b",
+        "sourceOrder": 16,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817943",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817943",
+        "capturePath": "captures-attempt-2/meteor-817943.html",
+        "captureSHA256": "ac204d6a9f1a1cc633f1f0db226b34ce70a920927611112c8ecb99ab7d1869e9",
+        "bytes": 16819,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817945",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "4c",
+        "sourceOrder": 17,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817945",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817945",
+        "capturePath": "captures-attempt-2/meteor-817945.html",
+        "captureSHA256": "f6a0106ffa8d0cda6b00b5fe74b8239bd750edc1c00a062379080b061767fe75",
+        "bytes": 16450,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817947",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "4d",
+        "sourceOrder": 18,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817947",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817947",
+        "capturePath": "captures-attempt-2/meteor-817947.html",
+        "captureSHA256": "c0b09a871cc1eae3544338ae7e3b7fc88a4d8fb31f51571f1adf04743f212f16",
+        "bytes": 19034,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817949",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "4e",
+        "sourceOrder": 19,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817949",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817949",
+        "capturePath": "captures-attempt-2/meteor-817949.html",
+        "captureSHA256": "ef3f875c56720766547b9a9fa18148374171423780a9a0115c7dbd63b5a152cb",
+        "bytes": 17266,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817951",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "5a",
+        "sourceOrder": 20,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817951",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817951",
+        "capturePath": "captures-attempt-2/meteor-817951.html",
+        "captureSHA256": "b7726c9324abc25afcbf8c59dbc98c3376ce0995a5681966816a02c6d9782172",
+        "bytes": 17243,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817953",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "5b",
+        "sourceOrder": 21,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817953",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817953",
+        "capturePath": "captures-attempt-2/meteor-817953.html",
+        "captureSHA256": "6bb2177f27d9d187269ac2287011c440c1f6dcb8eed6ca82e57318fe240408ea",
+        "bytes": 17298,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817955",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "5c",
+        "sourceOrder": 22,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817955",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817955",
+        "capturePath": "captures-attempt-2/meteor-817955.html",
+        "captureSHA256": "5b382b7e6d2ed8b0a0355cdf670fa06fb1a11432d02ffa4e54efd91e33bf5b45",
+        "bytes": 18232,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817957",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "6a",
+        "sourceOrder": 23,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817957",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817957",
+        "capturePath": "captures-attempt-2/meteor-817957.html",
+        "captureSHA256": "b6984924d2eebab10837c61cd669deef4aa7d2924398f65dee94f5c4a670672c",
+        "bytes": 21435,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817959",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "7a",
+        "sourceOrder": 24,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817959",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817959",
+        "capturePath": "captures-attempt-2/meteor-817959.html",
+        "captureSHA256": "9fdea9cfcdc29f9f9c4ffe417b3d81576a81c3fc4ee709da72b39b46fbba5a40",
+        "bytes": 19964,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      },
+      {
+        "preparedLocalNodeKey": "meteor:817961",
+        "nodeKind": "IndicatorDefinition",
+        "publisherCode": "8a",
+        "sourceOrder": 25,
+        "editionKey": "meteor:stroke-ccs:2026",
+        "meteorId": "817961",
+        "sourceURL": "https://meteor.aihw.gov.au/content/817961",
+        "capturePath": "captures-attempt-2/meteor-817961.html",
+        "captureSHA256": "8a3928cf2b8536fc56ab0228f7c9a632cd3fb673a1a8dc9dd28ac51e99cf7b2b",
+        "bytes": 20030,
+        "releaseDate": "11/06/2026",
+        "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Standard 10/06/2026"
+      }
+    ]
+  },
+  "historicalEditions": {
+    "standardPDFs": [
+      {
+        "edition": "2015",
+        "identityTitle": "Acute Stroke Clinical Care Standard – June 2015",
+        "archiveURL": "https://web.archive.org/web/20220122091410id_/https://www.safetyandquality.gov.au/sites/default/files/migrated/Acute-Stroke-Clinical-Care-Standard.pdf",
+        "archiveTimestampUTC": "2022-01-22T09:14:10Z",
+        "retrievalSource": "Internet Archive capture of the Commission-hosted original URL; live origin currently returns HTTP 404",
+        "bytes": 1975364,
+        "sha256": "6fcf424595917781cd6fe929d7302ddacc2cbf56d13f1e6bb82f927b37028efe",
+        "pdfPages": 20,
+        "path": "history-captures/acute-stroke-clinical-care-standard-june-2015-wayback.pdf"
+      },
+      {
+        "edition": "2019",
+        "identityTitle": null,
+        "archiveURL": "https://web.archive.org/web/20210317105837id_/https://www.safetyandquality.gov.au/sites/default/files/2019-12/acute_stroke_clinical_care_standard_-_october_2019.pdf",
+        "archiveTimestampUTC": "2021-03-17T10:58:37Z",
+        "retrievalSource": "Internet Archive capture of the Commission-hosted original URL; live origin currently returns HTTP 404",
+        "bytes": 384309,
+        "sha256": "1d7a5075aeba5e0369693dd1320d8e2a64dca852d3adb12910fabe4f4f51e54e",
+        "pdfPages": 36,
+        "path": "history-captures/acute-stroke-clinical-care-standard-october-2019-wayback.pdf"
+      }
+    ],
+    "indicatorSet2019": {
+      "sourceSetId": "719072",
+      "sourceSetURL": "https://meteor.aihw.gov.au/content/719072/Print",
+      "status": "Australian Commission on Safety and Quality in Health Care, Standard 03/11/2020",
+      "expected": 17,
+      "resolved": 17,
+      "definitions": [
+        {
+          "meteorId": "719046",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719046/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719046.html",
+          "captureSHA256": "f92eea877805892b463bcd227a03122aa5c38d31d673b00af7e756b64d62ad8b",
+          "bytes": 15579
+        },
+        {
+          "meteorId": "719048",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719048/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719048.html",
+          "captureSHA256": "bbcaa398319047f43ca30f3b4de261259577a09d137dfc8c2622079630d4bb02",
+          "bytes": 15052
+        },
+        {
+          "meteorId": "719088",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719088/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719088.html",
+          "captureSHA256": "d5d32c67dd9aff1526b0f5e889cdba7ae749eeccd6bb615514594f8216306952",
+          "bytes": 14806
+        },
+        {
+          "meteorId": "719050",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719050/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719050.html",
+          "captureSHA256": "7fc5bf571dae09270c3bde39d326b76fe7f247d7e4bc80550b11bd6ef4907fe1",
+          "bytes": 13908
+        },
+        {
+          "meteorId": "719091",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719091/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719091.html",
+          "captureSHA256": "c0eb8e883d7bdebab85eb07a32a97a88fa8b9584b81f048a84228cfbec5685fe",
+          "bytes": 13131
+        },
+        {
+          "meteorId": "719052",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719052/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719052.html",
+          "captureSHA256": "943edceb1386fa884e4e91d84d5a8897d50191c926abdf36d65619ef7c20c468",
+          "bytes": 15415
+        },
+        {
+          "meteorId": "719054",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719054/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719054.html",
+          "captureSHA256": "e9648799a10034cf3bf3b3c3552966db2f3b4f46261f41f412d21ef81b5d61a1",
+          "bytes": 15168
+        },
+        {
+          "meteorId": "719107",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719107/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719107.html",
+          "captureSHA256": "413e155558a73cae0e702e99e030bdd1c54cda478914748c1c6dc96fb7ea2a97",
+          "bytes": 14108
+        },
+        {
+          "meteorId": "719058",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719058/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719058.html",
+          "captureSHA256": "dcb60a0eccc6d6e6c3148e9b355595142257bdb48ca09ec6dabc8569bb729e4c",
+          "bytes": 14894
+        },
+        {
+          "meteorId": "719060",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719060/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719060.html",
+          "captureSHA256": "b7991ce19e0b972ac367fccc1c7d4fb62007d41f9596f01a3b8ef36a680568f3",
+          "bytes": 14825
+        },
+        {
+          "meteorId": "719062",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719062/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719062.html",
+          "captureSHA256": "2cf7a7389b07a738873e1d3cdaa5ef6df4bdc25449e59f743b7bcfa648089d87",
+          "bytes": 14320
+        },
+        {
+          "meteorId": "719114",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719114/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719114.html",
+          "captureSHA256": "2ac0b8034339f0bf76c21b8bf9db172465f3f09a2918a330882a9c7a677366ea",
+          "bytes": 15230
+        },
+        {
+          "meteorId": "719116",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719116/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719116.html",
+          "captureSHA256": "98701d2bac29e231044b513acbb66bc3c8bb9fa3c0bb388f55b29f7c5f1bf504",
+          "bytes": 14487
+        },
+        {
+          "meteorId": "719066",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719066/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719066.html",
+          "captureSHA256": "d7f3741c61302edba400eaa37e35c9a27c9557ca527582a18c7d73e1fcd85de0",
+          "bytes": 15868
+        },
+        {
+          "meteorId": "719068",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719068/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719068.html",
+          "captureSHA256": "2dcf81a3701a3d5ae21e347b46c22c359a6555cabbdcee4691293846ed45dcbc",
+          "bytes": 14991
+        },
+        {
+          "meteorId": "719070",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719070/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719070.html",
+          "captureSHA256": "169782804050009dc1c097c95760e2d9fe9c362e15752cb1796f6ee132f48fb4",
+          "bytes": 15933
+        },
+        {
+          "meteorId": "719120",
+          "sourceURL": "https://meteor.aihw.gov.au/content/719120/Print",
+          "registrationStatus": "Australian Commission on Safety and Quality in Health Care , Qualified 09/09/2019",
+          "capturePath": "history-captures/meteor-2019/meteor-719120.html",
+          "captureSHA256": "735ce0fb8e2a522549ff807f74760e7c5279c444270676862439243c030c9831",
+          "bytes": 16913
+        }
+      ]
+    }
+  },
+  "supportDispositions": [
+    {
+      "class": "normative-primary",
+      "includedInSourceCoverage": true,
+      "items": [
+        "June 2026 full standard PDF",
+        "official standard landing page",
+        "canonical publication resource page",
+        "2026 METEOR indicator set and 25 current definitions"
+      ],
+      "reason": "Primary source identity, structure and referenced definitions for the selected edition."
+    },
+    {
+      "class": "audience-implementation-guidance",
+      "includedInSourceCoverage": true,
+      "items": [
+        "Clinician guide PDF and DOCX",
+        "Service guide PDF and DOCX",
+        "Consumer guide PDF and DOCX",
+        "applicability fact sheet"
+      ],
+      "reason": "Official support for interpretation, audience context and setting applicability; not additional requirement nodes."
+    },
+    {
+      "class": "provenance-and-advisory-context",
+      "includedInSourceCoverage": true,
+      "items": [
+        "Topic working group page and PDF",
+        "Evidence sources page and PDF"
+      ],
+      "reason": "Source provenance and evidence context; not additional requirement nodes."
+    },
+    {
+      "class": "promotional-or-example",
+      "includedInSourceCoverage": false,
+      "items": [
+        "Excellence story",
+        "campaign page and its captured campaign tiles, infographics, flyer and newsletter assets"
+      ],
+      "reason": "Promotional/example material does not define normative requirements or current indicator definitions."
+    },
+    {
+      "class": "historical-edition",
+      "includedInSourceCoverage": true,
+      "items": [
+        "2015 standard publisher-origin archive capture",
+        "2019 standard publisher-origin archive capture",
+        "2019 METEOR indicator set and 17 linked definitions"
+      ],
+      "reason": "Retain distinct historical editions and identities; item version history and legacy source completeness remain unresolved."
+    },
+    {
+      "class": "third-party-reference-dependency",
+      "includedInSourceCoverage": false,
+      "items": [
+        "All 42 third-party bibliography entries (references 6–8 and 11–49), inventoried in source order on printed pages 57–59",
+        "Other external guidelines, frameworks, tools and linked resources cited by the Commission pages"
+      ],
+      "reason": "All 49 bibliography entries are accounted for (7 Commission-issued citations and 42 third-party citations) with exact PDF/printed-page locators and private citation hashes. Third-party works remain reference-only and are not Commission-issued requirement nodes; no third-party publication body is copied or treated as captured. If a later workflow requires a cited work as substantive evidence, acquire and qualify that exact edition separately."
+    }
+  ],
+  "rightsAndHandling": {
+    "publisherLicence": "CC BY-NC-ND 4.0, subject to third-party notices",
+    "handling": "Keep intact source captures with attribution; do not create or redistribute modified source text. This tracked manifest stores locators and hashes, not copied normative text."
+  },
+  "nativeReadback": {
+    "targetListTitle": "PPG External Publications",
+    "readAt": "2026-10-26",
+    "rowCount": 548,
+    "strokeMatchCount": 0,
+    "writePerformed": false,
+    "identityReceipt": "Owner-local external evidence; not distributed with this ledger."
+  },
+  "representationAssessment": {
+    "pdfTokenCount": 22837,
+    "docxTokenCount": 32204,
+    "tokenSequenceSimilarity": 0.9834016178169975,
+    "docxParagraphCount": 694,
+    "exactNormalizedParagraphMatches": 668,
+    "shortParagraphsUnderFourTokens": 107,
+    "nonExactLongParagraphs": 5,
+    "fullParagraphParityClaimed": false,
+    "interpretation": "Token sequence difference is sensitive to extracted reading order and is not itself a count of missing source content.",
+    "longParagraphReconciliation": {
+      "receipt": "Owner-local external evidence; not distributed with this ledger.",
+      "paragraphLocators": [
+        {
+          "docxParagraph": 236,
+          "pdfPages": [
+            17
+          ],
+          "disposition": "hyphenation/line-wrap tokenization",
+          "orderedWordTokenCoverage": "complete after documented normalization",
+          "sourceTextReproduced": true,
+          "characterLevelParity": false
+        },
+        {
+          "docxParagraph": 313,
+          "pdfPages": [
+            23,
+            24
+          ],
+          "disposition": "hyphenation/line-wrap tokenization",
+          "orderedWordTokenCoverage": "complete after documented normalization",
+          "sourceTextReproduced": true,
+          "characterLevelParity": false
+        },
+        {
+          "docxParagraph": 443,
+          "pdfPages": [
+            36
+          ],
+          "disposition": "hyphenation/line-wrap tokenization",
+          "orderedWordTokenCoverage": "complete after documented normalization",
+          "sourceTextReproduced": true,
+          "characterLevelParity": false
+        },
+        {
+          "docxParagraph": 577,
+          "pdfPages": [
+            47
+          ],
+          "disposition": "hyphenation/line-wrap tokenization",
+          "orderedWordTokenCoverage": "complete after documented normalization",
+          "sourceTextReproduced": true,
+          "characterLevelParity": false
+        },
+        {
+          "docxParagraph": 681,
+          "pdfPages": [
+            62
+          ],
+          "disposition": "reference-list word tokens fully matched in source order after layout tokenization",
+          "orderedWordTokenCoverage": "complete after documented normalization",
+          "sourceTextReproduced": true,
+          "characterLevelParity": false
+        }
+      ],
+      "publisherRecheck": {
+        "retrievedAtUTC": "2026-10-26T10:37:00Z",
+        "pdfURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-2026.PDF",
+        "pdfHTTPStatus": 200,
+        "pdfSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+        "docxURL": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/stroke-clinical-care-standard-2026.docx",
+        "docxHTTPStatus": 200,
+        "docxSHA256": "dd00c3804c3d29a1412f6dd9b439d4ccf8ef0108c906966b224221819054a77b",
+        "bothMatchRetainedCaptureHashes": true
+      },
+      "residual": [
+        "PDF page 66 extracted text includes a Colonoscopy Clinical Care Standard title; the rendered page does not visibly show the title.",
+        "PDF page 66 footer year is 2026; the DOCX repeated contact/copyright block uses 2025."
+      ],
+      "fullParityClaimed": false,
+      "normalization": "NFKC/casefold word tokens; split PDF hyphenation forms and underscore-delimited DOCX text fields only for locator comparison; no normative text copied into tracked manifest.",
+      "docxBodyParagraphRenderedVisually": true,
+      "docxRenderCheck": {
+        "renderer": "LibreOffice 26.8.0.3",
+        "output": "private local render only",
+        "pdfPages": 68,
+        "finalPagePrintedNumber": 64,
+        "finalPageVisibleContent": "Stroke-branded back cover; no title is visible; footer year 2025",
+        "matchesPublisherCapture": true
+      },
+      "pdfFinalPageRenderCheck": {
+        "renderer": "Poppler pdftoppm 90 dpi",
+        "pdfPage": 66,
+        "printedPageNumber": 62,
+        "visibleContent": "Stroke-branded back cover; no title is visible; footer year 2026",
+        "extractedTextLayerIncludesUnrelatedTitle": true
+      }
+    },
+    "editionAndRepresentationClassification": {
+      "edition": "June 2026 Stroke Clinical Care Standard as listed on the Commission resource page",
+      "evidence": "The current canonical resource page offers the PDF and DOCX as the 2026 Standard; both exact download URLs return bytes identical to the retained captures.",
+      "pdfCaptureSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+      "docxCaptureSHA256": "dd00c3804c3d29a1412f6dd9b439d4ccf8ef0108c906966b224221819054a77b",
+      "identityDisposition": "one edition; two distinct representation capture identities; no separate edition or supersession is inferred",
+      "equivalence": "not demonstrated; page count, printed pagination, copyright year and PDF extracted text layer differ"
+    },
+    "shortParagraphReconciliation": {
+      "docxParagraphCount": 107,
+      "pdfPageLocatorsAssigned": 107,
+      "uniqueTokenPositionMatches": 96,
+      "renderedPageContextReconciliations": 11,
+      "rows": [
+        {
+          "docxParagraph": 17,
+          "pdfPage": 2,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 25,
+          "pdfPage": 5,
+          "method": "rendered-page/context-reconciliation"
+        },
+        {
+          "docxParagraph": 32,
+          "pdfPage": 5,
+          "method": "rendered-page/context-reconciliation"
+        },
+        {
+          "docxParagraph": 114,
+          "pdfPage": 10,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 119,
+          "pdfPage": 11,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 142,
+          "pdfPage": 12,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 160,
+          "pdfPage": 13,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 165,
+          "pdfPage": 13,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 166,
+          "pdfPage": 13,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 170,
+          "pdfPage": 13,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 175,
+          "pdfPage": 14,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 177,
+          "pdfPage": 14,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 186,
+          "pdfPage": 15,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 194,
+          "pdfPage": 15,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 197,
+          "pdfPage": 15,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 203,
+          "pdfPage": 15,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 208,
+          "pdfPage": 16,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 211,
+          "pdfPage": 16,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 213,
+          "pdfPage": 16,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 214,
+          "pdfPage": 16,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 217,
+          "pdfPage": 16,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 247,
+          "pdfPage": 18,
+          "method": "rendered-page/context-reconciliation"
+        },
+        {
+          "docxParagraph": 265,
+          "pdfPage": 19,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 276,
+          "pdfPage": 20,
+          "method": "rendered-page/context-reconciliation"
+        },
+        {
+          "docxParagraph": 297,
+          "pdfPage": 22,
+          "method": "rendered-page/context-reconciliation"
+        },
+        {
+          "docxParagraph": 298,
+          "pdfPage": 23,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 301,
+          "pdfPage": 23,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 304,
+          "pdfPage": 23,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 311,
+          "pdfPage": 23,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 317,
+          "pdfPage": 24,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 330,
+          "pdfPage": 25,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 344,
+          "pdfPage": 27,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 345,
+          "pdfPage": 27,
+          "method": "rendered-page/context-reconciliation"
+        },
+        {
+          "docxParagraph": 347,
+          "pdfPage": 27,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 350,
+          "pdfPage": 27,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 362,
+          "pdfPage": 28,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 364,
+          "pdfPage": 28,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 368,
+          "pdfPage": 28,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 372,
+          "pdfPage": 29,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 381,
+          "pdfPage": 29,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 386,
+          "pdfPage": 32,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 387,
+          "pdfPage": 32,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 389,
+          "pdfPage": 32,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 392,
+          "pdfPage": 32,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 398,
+          "pdfPage": 33,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 410,
+          "pdfPage": 33,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 422,
+          "pdfPage": 34,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 430,
+          "pdfPage": 36,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 431,
+          "pdfPage": 36,
+          "method": "rendered-page/context-reconciliation"
+        },
+        {
+          "docxParagraph": 433,
+          "pdfPage": 36,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 436,
+          "pdfPage": 36,
+          "method": "rendered-page/context-reconciliation"
+        },
+        {
+          "docxParagraph": 444,
+          "pdfPage": 37,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 453,
+          "pdfPage": 38,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 462,
+          "pdfPage": 38,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 467,
+          "pdfPage": 38,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 472,
+          "pdfPage": 40,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 475,
+          "pdfPage": 40,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 478,
+          "pdfPage": 40,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 483,
+          "pdfPage": 41,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 488,
+          "pdfPage": 41,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 499,
+          "pdfPage": 43,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 502,
+          "pdfPage": 43,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 510,
+          "pdfPage": 43,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 526,
+          "pdfPage": 44,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 530,
+          "pdfPage": 44,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 540,
+          "pdfPage": 45,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 552,
+          "pdfPage": 45,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 564,
+          "pdfPage": 47,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 565,
+          "pdfPage": 47,
+          "method": "rendered-page/context-reconciliation"
+        },
+        {
+          "docxParagraph": 567,
+          "pdfPage": 47,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 570,
+          "pdfPage": 47,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 580,
+          "pdfPage": 48,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 593,
+          "pdfPage": 48,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 602,
+          "pdfPage": 49,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 611,
+          "pdfPage": 49,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 614,
+          "pdfPage": 50,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 617,
+          "pdfPage": 50,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 620,
+          "pdfPage": 50,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 626,
+          "pdfPage": 50,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 636,
+          "pdfPage": 51,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 657,
+          "pdfPage": 57,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 662,
+          "pdfPage": 61,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 714,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 716,
+          "pdfPage": 64,
+          "method": "rendered-page/context-reconciliation"
+        },
+        {
+          "docxParagraph": 718,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 719,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 720,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 721,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 722,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 723,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 724,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 725,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 726,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 727,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 728,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 729,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 730,
+          "pdfPage": 64,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 732,
+          "pdfPage": 65,
+          "method": "rendered-page/context-reconciliation"
+        },
+        {
+          "docxParagraph": 745,
+          "pdfPage": 65,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 747,
+          "pdfPage": 65,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 748,
+          "pdfPage": 65,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 749,
+          "pdfPage": 65,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 750,
+          "pdfPage": 65,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 752,
+          "pdfPage": 65,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 753,
+          "pdfPage": 65,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 754,
+          "pdfPage": 65,
+          "method": "unique-normalized-token-position"
+        },
+        {
+          "docxParagraph": 755,
+          "pdfPage": 65,
+          "method": "unique-normalized-token-position"
+        }
+      ],
+      "privateReceipts": [
+        "Owner-local external evidence; not distributed with this ledger.",
+        "Owner-local external evidence; not distributed with this ledger."
+      ],
+      "limitation": "All 107 short DOCX paragraphs have page locators. This does not establish full paragraph or representation parity."
+    },
+    "exactNormalizedMatchMethod": "NFKC/casefold text with whitespace collapsed, matched as a substring on a PDF page; excludes paragraph 761 format mismatch and paragraph 297 duplicated nested text-box extraction.",
+    "paragraphTextAccounting": {
+      "docxNonemptyParagraphs": 694,
+      "whitespaceNormalizedPageMatches": 668,
+      "orderedTokenOnlyPageMatches": 19,
+      "longHyphenationLayoutNormalized": 5,
+      "nestedTextBoxHeadingResolved": 1,
+      "backCoverContactBlockMismatch": 1,
+      "accountedTotal": 694,
+      "accountingReceipt": "Owner-local external evidence; not distributed with this ledger.",
+      "interpretation": "All DOCX body paragraphs have a match or explicit disposition. This paragraph accounting does not establish representation equivalence; paragraph 761 remains a source mismatch."
+    }
+  },
+  "meteorHistoryModel": {
+    "authority": "public METEOR FAQ and 2026/2019 indicator-set relational attributes",
+    "currentSetId": "817660",
+    "currentDefinitionCount": 25,
+    "supersededSetId": "719072",
+    "priorDefinitionCount": 17,
+    "relationshipScope": "set-level supersession verified; no item-level one-to-one or one-to-many crosswalk asserted",
+    "publicItemRevisionSequences": "not present on the 17 captured 2019 print pages or on 17 rechecked 2019 standard pages; no item-level superseded links exposed for the cohort whose publisher registrationStatus is Qualified",
+    "apiAccess": "API is free. Requires a natural-person METEOR account, API registration and approval, then subscription/key generation. Public endpoint inventory lists search and GET-by-ID for published items but no revision-history endpoint. No account or request was created.",
+    "sourceCompletenessClaim": false,
+    "apiAccessEvidence": [
+      "https://meteor.aihw.gov.au/content/811642",
+      "https://meteor.aihw.gov.au/content/811652",
+      "https://meteor.aihw.gov.au/content/811643",
+      "https://meteor.aihw.gov.au/content/811645"
+    ],
+    "faqClarification20261028": {
+      "source": "https://meteor.aihw.gov.au/content/748428",
+      "pageLastUpdated": "2026-08-25",
+      "publisherModel": "Superseded metadata is retained as historical record and replacement is represented by superseded relationships rather than item versioning.",
+      "relevance": "The FAQ describes the expected public lineage representation for superseded items; it does not establish a relationship for any specific Stroke indicator pair.",
+      "observedCohort": "The captured 2019 cohort consists of 17 Qualified items and the 2026 cohort of 25 Standard items. The retained public item-page and printable-page audits found no item-to-item relational attributes for these cohorts.",
+      "conclusion": "No item-level successor, predecessor, or revision sequence is asserted. The authenticated API links remain unexamined; sourceCompletenessClaim remains false."
+    },
+    "itemPageRecheck20261027": {
+      "sourceSetId": "719072",
+      "itemCount": 17,
+      "http200Count": 17,
+      "relationalHeadingCount": 0,
+      "supersededTermCount": 0,
+      "receipt": "Owner-local external evidence; not distributed with this ledger.",
+      "captureDirectory": "Owner-local external evidence; not distributed with this ledger.",
+      "sourceCompletenessClaim": false,
+      "auditReceipt": "Owner-local external evidence; not distributed with this ledger."
+    },
+    "itemPageRecheckCurrent20261027": {
+      "sourceSetId": "817660",
+      "itemCount": 25,
+      "http200Count": 25,
+      "relationalHeadingCount": 0,
+      "supersededByTextCount": 0,
+      "supersedesTextCount": 0,
+      "receipt": "Owner-local external evidence; not distributed with this ledger.",
+      "captureDirectory": "Owner-local external evidence; not distributed with this ledger.",
+      "auditReceipt": "Owner-local external evidence; not distributed with this ledger.",
+      "interpretation": "All 25 current item pages returned HTTP 200; no relational attributes or predecessor/supersession text was exposed. This does not establish historical revision sequences or crosswalks.",
+      "sourceCompletenessClaim": false
+    },
+    "apiOpenApiInspection20261027": {
+      "url": "https://meteor-api.aihw.gov.au/swagger/v1/swagger.json",
+      "receipt": "Owner-local external evidence; not distributed with this ledger.",
+      "sha256": "510feb79bfb4a6318ca0c41242ec94e58961c40fa2e4c629671493f822823bc5",
+      "httpStatus": 200,
+      "openApiPathCount": 41,
+      "indicatorEndpoints": [
+        "/api/v{apiVersion}/Indicators",
+        "/api/v{apiVersion}/Indicators/{meteorIdentifier}"
+      ],
+      "indicatorSchemaFields": [
+        "meteorIdentifier",
+        "versionId",
+        "links"
+      ],
+      "resourceLinkSchemaFields": [
+        "url",
+        "method",
+        "rel",
+        "entityId"
+      ],
+      "revisionOrHistoryEndpointCount": 0,
+      "interpretation": "The schema documents a current item versionId and relational links in GET responses, but no endpoint to enumerate an item revision sequence. The credential-gated API response has not been queried; links/versionId could resolve some item lineage and must not be treated as absent.",
+      "sourceCompletenessClaim": false
+    }
+  },
+  "publisherRecheck20261027": {
+    "observedAtUTC": "2026-10-27T00:33:49.824386+00:00",
+    "scope": "29 exact current publisher URL receipts: ACSQHC catalogue, Stroke landing/resource records, METEOR current set 817660 and all 25 linked definitions",
+    "http200Count": 29,
+    "byteIdenticalCount": 2,
+    "rawByteDifferentCount": 27,
+    "volatileOnlyCanonicalMatches": 27,
+    "canonicalMismatchCount": 0,
+    "normalization": "Only response-specific CSP nonce attributes and generated accordion DOM identifiers were normalized; all other response bytes compared exactly.",
+    "retainedCaptureDirectory": "Owner-local external evidence; not distributed with this ledger.",
+    "privateReceipt": "Owner-local external evidence; not distributed with this ledger.",
+    "sourceCompletenessClaim": false,
+    "interpretation": "No current source-content change observed. This does not expose METEOR revision sequences, resolve 2015/2019 live-origin retrieval, decide third-party scope, or resolve PDF/DOCX representation differences.",
+    "auditReceipt": "Owner-local external evidence; not distributed with this ledger.",
+    "auditScript": "Owner-local external evidence; not distributed with this ledger."
+  },
+  "historicalPDFLiveOriginRecheck20261027": {
+    "observedAtUTC": "2026-10-27T03:01:01.904Z",
+    "scope": "Two retained historical Commission PDF URLs and two candidate alternate 2019 Commission PDF URLs; checked in BrowserOS neo with cache disabled, credentials omitted, redirects rejected, and a 15-second per-request timeout.",
+    "results": [
+      {
+        "edition": "2015",
+        "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/migrated/Acute-Stroke-Clinical-Care-Standard.pdf",
+        "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/migrated/Acute-Stroke-Clinical-Care-Standard.pdf",
+        "httpStatus": 404,
+        "bodyRetained": false
+      },
+      {
+        "edition": "2019",
+        "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2019-12/acute_stroke_clinical_care_standard_-_october_2019.pdf",
+        "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/2019-12/acute_stroke_clinical_care_standard_-_october_2019.pdf",
+        "httpStatus": 404,
+        "bodyRetained": false
+      },
+      {
+        "edition": "2019 candidate alternate",
+        "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments/Acute-Stroke-Clinical-Care-Standard-2019.pdf",
+        "finalURL": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments/Acute-Stroke-Clinical-Care-Standard-2019.pdf",
+        "httpStatus": 404,
+        "bodyRetained": false
+      },
+      {
+        "edition": "2019 candidate alternate under 2022-05",
+        "requestedURL": "https://www.safetyandquality.gov.au/sites/default/files/2022-05/Acute-Stroke-Clinical-Care-Standard-2019.pdf",
+        "directFetchOutcome": "redirect:error rejected the request; no body read",
+        "navigationFinalURL": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments/Acute-Stroke-Clinical-Care-Standard-2019.pdf",
+        "navigationTitle": "Not Found",
+        "finalURLHTTPStatus": 404,
+        "bodyRetained": false
+      }
+    ],
+    "receipt": "Owner-local external evidence; not distributed with this ledger.",
+    "processedReceipt": "Owner-local external evidence; not distributed with this ledger.",
+    "redirectFollowupReceipt": "Owner-local external evidence; not distributed with this ledger.",
+    "processedReceiptWithRedirect": "Owner-local external evidence; not distributed with this ledger.",
+    "archived2015SHA256Verified": "6fcf424595917781cd6fe929d7302ddacc2cbf56d13f1e6bb82f927b37028efe",
+    "archived2019SHA256Verified": "1d7a5075aeba5e0369693dd1320d8e2a64dca852d3adb12910fabe4f4f51e54e",
+    "sourceCompletenessClaim": false,
+    "interpretation": "Fresh HTTP 404 responses and one candidate URL redirecting to a confirmed 404 endpoint do not close historical live-origin provenance. The existing 2015 and 2019 Wayback captures remain byte-verified and distinct. The current Stroke landing page capture links the 2026 Standard and contains no 2015/2019 PDF links. No source bytes or SharePoint records were written."
+  },
+  "representationDisposition20261027": {
+    "status": "classified_known_representation_difference",
+    "edition": "June 2026 Stroke Clinical Care Standard",
+    "editionIdentityEvidence": "The Commission canonical resource record lists the PDF and DOCX downloads under the 2026 Standard; exact current publisher URLs were re-fetched and matched the retained capture hashes.",
+    "canonicalResourcePage": "https://www.safetyandquality.gov.au/resources/stroke-clinical-care-standard-2026",
+    "retrievedAt": "2026-10-27",
+    "captureIdentities": {
+      "pdfSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+      "docxSHA256": "dd00c3804c3d29a1412f6dd9b439d4ccf8ef0108c906966b224221819054a77b"
+    },
+    "contentAccounting": {
+      "nonemptyDOCXParagraphs": 694,
+      "normalizedPageTextMatches": 668,
+      "orderedTokenOnlyMatches": 19,
+      "hyphenationOrLayoutMatches": 5,
+      "duplicatedTextBoxHeadingDispositioned": 1,
+      "backCoverContactCopyrightDifference": 1,
+      "shortParagraphLocators": 107,
+      "shortParagraphUniqueTokenPositions": 96,
+      "shortParagraphRenderedContextReconciliations": 11,
+      "qualityStatements": 8,
+      "currentIndicatorDefinitions": 25
+    },
+    "knownDifferences": [
+      "PDF and DOCX page counts/printed pagination differ.",
+      "PDF rendered back-cover footer shows 2026; DOCX rendered back-cover footer shows 2025.",
+      "PDF page 66 extracted text contains an unrelated Colonoscopy Clinical Care Standard title that is absent from the rendered page."
+    ],
+    "classification": "One publisher-listed June 2026 edition with separate PDF and DOCX representation identities. The known differences are retained and disclosed; no separate edition or supersession is inferred. The enumerated normative body and indicator content has no unresolved segment in this comparison, but character-level/full representation equivalence is not demonstrated.",
+    "fullRepresentationEquivalenceClaimed": false,
+    "sourceCompletenessClaim": false,
+    "evidenceReceipt": "Owner-local external evidence; not distributed with this ledger.",
+    "publisherRecheckReceipt": "Owner-local external evidence; not distributed with this ledger."
+  },
+  "historicalArchiveDisposition20261027": {
+    "status": "archive-capture-origin-and-bytes-verified-live-origin-unavailable",
+    "scope": "The required 2015 and October 2019 historical standard PDFs are retained as timestamped Internet Archive captures of exact Commission-hosted source URLs.",
+    "captures": [
+      {
+        "edition": "2015",
+        "originalPublisherUrl": "https://www.safetyandquality.gov.au/sites/default/files/migrated/Acute-Stroke-Clinical-Care-Standard.pdf",
+        "archiveCaptureTimestamp": "20220122091410",
+        "archiveHTTPStatus": 200,
+        "mimeType": "application/pdf",
+        "archiveDigest": "QLFKZRFAQVOF6TAZUYRKS6BOWIHCDWQT",
+        "recomputedDigestMatches": true,
+        "bytes": 1975364,
+        "sha256": "6fcf424595917781cd6fe929d7302ddacc2cbf56d13f1e6bb82f927b37028efe",
+        "localPath": "history-captures/acute-stroke-clinical-care-standard-june-2015-wayback.pdf"
+      },
+      {
+        "edition": "October 2019",
+        "originalPublisherUrl": "https://www.safetyandquality.gov.au/sites/default/files/2019-12/acute_stroke_clinical_care_standard_-_october_2019.pdf",
+        "archiveCaptureTimestamp": "20210317105837",
+        "archiveHTTPStatus": 200,
+        "mimeType": "application/pdf",
+        "archiveDigest": "VZDRXEEYRRRDR53FHQO2OYTGW4KOQNSF",
+        "recomputedDigestMatches": true,
+        "bytes": 384309,
+        "sha256": "1d7a5075aeba5e0369693dd1320d8e2a64dca852d3adb12910fabe4f4f51e54e",
+        "localPath": "history-captures/acute-stroke-clinical-care-standard-october-2019-wayback.pdf"
+      }
+    ],
+    "currentOriginObservation": "The original publisher URLs and one candidate alternate returned HTTP 404 on 2026-10-27; response bodies were not retained. This does not invalidate the separately hash-verified archive captures.",
+    "evidenceReceipt": "Owner-local external evidence; not distributed with this ledger.",
+    "scopeLimit": "Confirms archive-origin and transfer-byte identity only. It does not claim live-origin retrieval or publisher-native version history.",
+    "sourceCompletenessImpact": "No required historical PDF bytes remain missing from the local selected-source capture set; live-origin retrieval remains a disclosed limitation."
+  },
+  "meteorSetRelationshipAudit20261027": {
+    "status": "set-level-supersession-confirmed-item-lineage-unavailable",
+    "currentSet": {
+      "meteorId": "817660",
+      "url": "https://meteor.aihw.gov.au/content/817660/Print",
+      "memberCount": 25,
+      "captureSHA256": "5813fe039b1d8923dad54e7783f5e326cef5336a698cb11d61cf6951e4a865cf"
+    },
+    "legacySet": {
+      "meteorId": "719072",
+      "url": "https://meteor.aihw.gov.au/content/719072/Print",
+      "memberCount": 17,
+      "captureSHA256": "4cf67af78da0261a408e28a017ff77e1654e34a17bcabbd62264213467e11920"
+    },
+    "itemLevelComparison": {
+      "legacyItemPagesCaptured": 17,
+      "currentItemPagesCaptured": 25,
+      "legacyItemRelationalAttributePages": 0,
+      "currentItemRelationalAttributePages": 0,
+      "sameCodeTokensOnly": 14,
+      "legacyCodesWithoutCurrentSameCode": [
+        "5d",
+        "5e",
+        "6b"
+      ],
+      "currentOnlyCodes": [
+        "1b",
+        "2e",
+        "2f",
+        "2g",
+        "2h",
+        "3c",
+        "3d",
+        "4c",
+        "4d",
+        "4e",
+        "8a"
+      ],
+      "codeReuseIsNotIdentity": true,
+      "itemLevelSuccessorOrEquivalenceAsserted": false
+    },
+    "interpretation": "The current set explicitly supersedes the 2019 set. Both sets' enumerated item pages are captured. Public item pages do not provide an item-level successor/alias crosswalk in the retained source captures. Repeated indicator-code strings are comparison tokens only; they do not establish item identity or equivalence. Current/prior item revision lineage remains unresolved, and sourceCompletenessClaim remains false.",
+    "receipt": "Owner-local external evidence; not distributed with this ledger."
+  },
+  "bibliographicReferenceAccounting20261027": {
+    "source": "Current June 2026 full-standard PDF",
+    "pdfSHA256": "1c14af6b978d61c259b1708f964a7048e1e51fb9094bbfd9ba899ada046b9945",
+    "referenceCount": 49,
+    "referenceNumberRange": [
+      1,
+      49
+    ],
+    "numberSequenceComplete": true,
+    "duplicates": 0,
+    "commissionIssuedCitationCount": 7,
+    "thirdPartyCitationCount": 42,
+    "pdfPhysicalPages": [
+      61,
+      62,
+      63
+    ],
+    "printedPages": [
+      57,
+      58,
+      59
+    ],
+    "scopeDisposition": "Bibliographic citation identities are accounted. Third-party works are excluded from the Commission-issued normative source and requirement-node corpus; their full text, current edition, rights and availability are not asserted.",
+    "thirdPartyBodiesAcquired": false,
+    "receipt": "Owner-local external evidence; not distributed with this ledger.",
+    "sourceCompletenessClaim": false
+  },
+  "publisherRecheck20261028": {
+    "observedAtUTC": "2026-10-27T23:22:55Z",
+    "method": "Read-only live rendered public page inspection; no byte capture",
+    "sources": [
+      "https://meteor.aihw.gov.au/content/817660",
+      "https://meteor.aihw.gov.au/content/719072",
+      "https://meteor.aihw.gov.au/content/817898"
+    ],
+    "currentSetId": "817660",
+    "currentIndicatorCount": 25,
+    "priorSetId": "719072",
+    "priorIndicatorCount": 17,
+    "currentSetRelation": "Supersedes prior set 719072",
+    "priorSetRelation": "Has been superseded by current set 817660",
+    "sampleCurrentItem": {
+      "meteorId": "817898",
+      "indicatorSetId": "817660",
+      "registrationStatus": "Standard",
+      "registrationDate": "2026-06-10"
+    },
+    "itemToItemCrosswalk": "not established",
+    "itemRevisionSequences": "not established",
+    "nativeChanges": false,
+    "binaryCaptureOrHash": false,
+    "sourceCompletenessClaim": false
+  },
+  "publisherCodeMatchAudit20261028": {
+    "observedAtUTC": "2026-10-27T23:24:44Z",
+    "method": "Parsed short indicator code from retained HTML title in each exact local capture; current code also checked against source ledger publisherCode.",
+    "priorItemCount": 17,
+    "currentItemCount": 25,
+    "priorCodeParseAndIdentityMismatches": 0,
+    "currentCodeLedgerMismatches": 0,
+    "sameCodeCandidateCount": 14,
+    "sameCodeCandidates": [
+      {
+        "publisherCode": "1a",
+        "prior": {
+          "publisherCode": "1a",
+          "meteorId": "719046",
+          "captureSHA256": "f92eea877805892b463bcd227a03122aa5c38d31d673b00af7e756b64d62ad8b"
+        },
+        "current": {
+          "publisherCode": "1a",
+          "meteorId": "817898",
+          "captureSHA256": "61ab9b62bcf27fa75e2fd0736ffd92c9efcbc5b1303581d11be901cdb7389793"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "2a",
+        "prior": {
+          "publisherCode": "2a",
+          "meteorId": "719048",
+          "captureSHA256": "bbcaa398319047f43ca30f3b4de261259577a09d137dfc8c2622079630d4bb02"
+        },
+        "current": {
+          "publisherCode": "2a",
+          "meteorId": "817906",
+          "captureSHA256": "f0f59539a1560b3528e4277da1d3ea6b3e0d3429941cefdc66122b2d5e6d221a"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "2b",
+        "prior": {
+          "publisherCode": "2b",
+          "meteorId": "719088",
+          "captureSHA256": "d5d32c67dd9aff1526b0f5e889cdba7ae749eeccd6bb615514594f8216306952"
+        },
+        "current": {
+          "publisherCode": "2b",
+          "meteorId": "817909",
+          "captureSHA256": "7951eaaee58ed327275c3176fbe78abc8169b28636a6b4e01ce3ae9a0037f7e8"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "2c",
+        "prior": {
+          "publisherCode": "2c",
+          "meteorId": "719050",
+          "captureSHA256": "7fc5bf571dae09270c3bde39d326b76fe7f247d7e4bc80550b11bd6ef4907fe1"
+        },
+        "current": {
+          "publisherCode": "2c",
+          "meteorId": "817911",
+          "captureSHA256": "fcbf6c5f9d18743156ca3581853e1ad3f31dbeb9724f52734588bc3a83d398ea"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "2d",
+        "prior": {
+          "publisherCode": "2d",
+          "meteorId": "719091",
+          "captureSHA256": "c0eb8e883d7bdebab85eb07a32a97a88fa8b9584b81f048a84228cfbec5685fe"
+        },
+        "current": {
+          "publisherCode": "2d",
+          "meteorId": "817913",
+          "captureSHA256": "6752da574c0d53a130a1f5cfb71f2b988410d677ac2e09bef3b015615b47f2e1"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "3a",
+        "prior": {
+          "publisherCode": "3a",
+          "meteorId": "719052",
+          "captureSHA256": "943edceb1386fa884e4e91d84d5a8897d50191c926abdf36d65619ef7c20c468"
+        },
+        "current": {
+          "publisherCode": "3a",
+          "meteorId": "817933",
+          "captureSHA256": "391c087c4081f5d7acaa48257fdfa9f4c0ec4e90a5e553dd22d522279299a3a2"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "3b",
+        "prior": {
+          "publisherCode": "3b",
+          "meteorId": "719054",
+          "captureSHA256": "e9648799a10034cf3bf3b3c3552966db2f3b4f46261f41f412d21ef81b5d61a1"
+        },
+        "current": {
+          "publisherCode": "3b",
+          "meteorId": "817935",
+          "captureSHA256": "77ad0cce05fb8719919c7da6db7fbab35d99764b4d7da68cacc05ca071a97f1c"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "4a",
+        "prior": {
+          "publisherCode": "4a",
+          "meteorId": "719107",
+          "captureSHA256": "413e155558a73cae0e702e99e030bdd1c54cda478914748c1c6dc96fb7ea2a97"
+        },
+        "current": {
+          "publisherCode": "4a",
+          "meteorId": "817941",
+          "captureSHA256": "c686e764d72842a5002e9b64ce0c059dc9a55db13f80b0cc03799e276721082b"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "4b",
+        "prior": {
+          "publisherCode": "4b",
+          "meteorId": "719058",
+          "captureSHA256": "dcb60a0eccc6d6e6c3148e9b355595142257bdb48ca09ec6dabc8569bb729e4c"
+        },
+        "current": {
+          "publisherCode": "4b",
+          "meteorId": "817943",
+          "captureSHA256": "ac204d6a9f1a1cc633f1f0db226b34ce70a920927611112c8ecb99ab7d1869e9"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "5a",
+        "prior": {
+          "publisherCode": "5a",
+          "meteorId": "719060",
+          "captureSHA256": "b7991ce19e0b972ac367fccc1c7d4fb62007d41f9596f01a3b8ef36a680568f3"
+        },
+        "current": {
+          "publisherCode": "5a",
+          "meteorId": "817951",
+          "captureSHA256": "b7726c9324abc25afcbf8c59dbc98c3376ce0995a5681966816a02c6d9782172"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "5b",
+        "prior": {
+          "publisherCode": "5b",
+          "meteorId": "719062",
+          "captureSHA256": "2cf7a7389b07a738873e1d3cdaa5ef6df4bdc25449e59f743b7bcfa648089d87"
+        },
+        "current": {
+          "publisherCode": "5b",
+          "meteorId": "817953",
+          "captureSHA256": "6bb2177f27d9d187269ac2287011c440c1f6dcb8eed6ca82e57318fe240408ea"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "5c",
+        "prior": {
+          "publisherCode": "5c",
+          "meteorId": "719114",
+          "captureSHA256": "2ac0b8034339f0bf76c21b8bf9db172465f3f09a2918a330882a9c7a677366ea"
+        },
+        "current": {
+          "publisherCode": "5c",
+          "meteorId": "817955",
+          "captureSHA256": "5b382b7e6d2ed8b0a0355cdf670fa06fb1a11432d02ffa4e54efd91e33bf5b45"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "6a",
+        "prior": {
+          "publisherCode": "6a",
+          "meteorId": "719068",
+          "captureSHA256": "2dcf81a3701a3d5ae21e347b46c22c359a6555cabbdcee4691293846ed45dcbc"
+        },
+        "current": {
+          "publisherCode": "6a",
+          "meteorId": "817957",
+          "captureSHA256": "b6984924d2eebab10837c61cd669deef4aa7d2924398f65dee94f5c4a670672c"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      },
+      {
+        "publisherCode": "7a",
+        "prior": {
+          "publisherCode": "7a",
+          "meteorId": "719120",
+          "captureSHA256": "735ce0fb8e2a522549ff807f74760e7c5279c444270676862439243c030c9831"
+        },
+        "current": {
+          "publisherCode": "7a",
+          "meteorId": "817959",
+          "captureSHA256": "9fdea9cfcdc29f9f9c4ffe417b3d81576a81c3fc4ee709da72b39b46fbba5a40"
+        },
+        "relationDisposition": "candidate_only_no_publisher_lineage"
+      }
+    ],
+    "currentOnlyCodes": [
+      {
+        "publisherCode": "1b",
+        "meteorId": "817964",
+        "captureSHA256": "4a57885b7e4d5e1caf5acee2c531be0f322e389cb2052ac80b150de6daca55ab"
+      },
+      {
+        "publisherCode": "2e",
+        "meteorId": "817917",
+        "captureSHA256": "b74099d3d5e659dd453f494b87f828bf4e3ba55347dfe51500b140d7e767f539"
+      },
+      {
+        "publisherCode": "2f",
+        "meteorId": "817929",
+        "captureSHA256": "9348b24a1f6e579c993929d896e35500d30a033d1f1d7e6b2922177b049e219e"
+      },
+      {
+        "publisherCode": "2g",
+        "meteorId": "817921",
+        "captureSHA256": "516524ffdc4256044cdd6113b3cbbc6d8222bafced8d495ef46d1d495ffe36b3"
+      },
+      {
+        "publisherCode": "2h",
+        "meteorId": "817931",
+        "captureSHA256": "d5a2ae381f6a2b2b6f5bb9db9d6f59a1ab65a5703c9e8411134f2a826acdc57c"
+      },
+      {
+        "publisherCode": "3c",
+        "meteorId": "817937",
+        "captureSHA256": "ef72298344dd2c3d16845a0dc744931959ff7ca2324b0d4c5d43caeaab45bbea"
+      },
+      {
+        "publisherCode": "3d",
+        "meteorId": "817939",
+        "captureSHA256": "9c1dbd9b1fb8e266f857a564eed7661bbf84cbc0e7e6037eb74eded36bcdd628"
+      },
+      {
+        "publisherCode": "4c",
+        "meteorId": "817945",
+        "captureSHA256": "f6a0106ffa8d0cda6b00b5fe74b8239bd750edc1c00a062379080b061767fe75"
+      },
+      {
+        "publisherCode": "4d",
+        "meteorId": "817947",
+        "captureSHA256": "c0b09a871cc1eae3544338ae7e3b7fc88a4d8fb31f51571f1adf04743f212f16"
+      },
+      {
+        "publisherCode": "4e",
+        "meteorId": "817949",
+        "captureSHA256": "ef3f875c56720766547b9a9fa18148374171423780a9a0115c7dbd63b5a152cb"
+      },
+      {
+        "publisherCode": "8a",
+        "meteorId": "817961",
+        "captureSHA256": "8a3928cf2b8536fc56ab0228f7c9a632cd3fb673a1a8dc9dd28ac51e99cf7b2b"
+      }
+    ],
+    "priorOnlyCodes": [
+      {
+        "publisherCode": "5d",
+        "meteorId": "719116",
+        "captureSHA256": "98701d2bac29e231044b513acbb66bc3c8bb9fa3c0bb388f55b29f7c5f1bf504"
+      },
+      {
+        "publisherCode": "5e",
+        "meteorId": "719066",
+        "captureSHA256": "d7f3741c61302edba400eaa37e35c9a27c9557ca527582a18c7d73e1fcd85de0"
+      },
+      {
+        "publisherCode": "6b",
+        "meteorId": "719070",
+        "captureSHA256": "169782804050009dc1c097c95760e2d9fe9c362e15752cb1796f6ee132f48fb4"
+      }
+    ],
+    "formalCrosswalkClaimed": false,
+    "itemRevisionSequencesResolved": false,
+    "sourceCompletenessClaim": false
+  },
+  "itemPairComparison20261028": {
+    "method": "Public METEOR rendered-page review of current item 817898 and prior item 719046; the current item's Compare items selector was used to resolve the prior Item ID and display its metadata. This is content comparison, not an API history query or publisher lineage assertion.",
+    "observedAtUTC": "2026-10-28",
+    "currentItem": {
+      "id": "817898",
+      "url": "https://meteor.aihw.gov.au/content/817898",
+      "setId": "817660",
+      "registrationStatus": "Standard 10/06/2026",
+      "population": "18 years and older; ambulance services",
+      "definitionSummary": "Suspected stroke patients assessed by ambulance using a validated screening tool; numerator requires documented tool completion and/or result.",
+      "referencesInclude": "Stroke Foundation 2025; 2026 Stroke Clinical Care Standard"
+    },
+    "priorItem": {
+      "id": "719046",
+      "url": "https://meteor.aihw.gov.au/content/719046",
+      "setId": "719072",
+      "registrationStatus": "Qualified 09/09/2019",
+      "population": "Ambulance service or local hospital network, depending on the reporting service; suspected acute stroke transported by ambulance",
+      "definitionSummary": "Suspected acute-stroke patients assessed by ambulance using a validated stroke screening tool; computation description includes F.A.S.T. and MASS examples.",
+      "referencesInclude": "Stroke Foundation 2015; 2017 Clinical Guidelines for Stroke Management"
+    },
+    "classification": "Same-code and subject-matter candidate with material field differences. Content similarity and the METEOR comparison selector do not establish item supersession, one-to-one lineage, or equivalence.",
+    "formalItemCrosswalkClaimed": false,
+    "itemRevisionSequencesResolved": false,
+    "sourceCompletenessClaim": false
+  },
+  "advancedExportAudit20261028": {
+    "observedAtUTC": "2026-10-27T23:30Z/23:31Z",
+    "method": "Public METEOR Advanced options for items 817898 and 719046; Show more and Include timestamps selected; generated Word DOCX text audited for relational and registry-history fields.",
+    "privateReceipt": "Owner-local external evidence; not distributed with this ledger.",
+    "exports": [
+      {
+        "meteorId": "817898",
+        "sha256": "56cd61b5998a581d001de124853baebc8e15dc4ed444db2da47c0b4cafac7de4",
+        "bytes": 88380
+      },
+      {
+        "meteorId": "719046",
+        "sha256": "c91af8cd0170a94813f6b207489b5ac1d7dc145c9729b71487003e74e6b4a995",
+        "bytes": 88312
+      }
+    ],
+    "relationalAttributesLabelPresent": false,
+    "visibleVersionOrTimestampFieldsPresent": false,
+    "formalItemCrosswalkClaimed": false,
+    "sourceCompletenessClaim": false,
+    "limitation": "These generated public Word exports do not establish that the authenticated API or restricted registry lacks item history."
+  },
+  "publisherHistoryResolution20261030": {
+    "report": "config/accreditation-stroke-publisher-history-v1.json",
+    "publisherEditionAmendmentMappings": 13,
+    "newIndicators": 11,
+    "explicitRetirements": 3,
+    "unresolvedCurrentPredecessor": "6a",
+    "unresolvedPriorDisposition": "6b",
+    "retirementCountConflict": true,
+    "fullRegistryRevisionHistoryVerified": false,
+    "sourceCompletenessClaim": false
+  }
+}

@@ -8,7 +8,7 @@ def render(definition, bindings):
     if required-set(bindings): raise ValueError('Missing qualified guide links')
     for key in required:
         uri=urlsplit(bindings[key])
-        if uri.scheme!='https' or not uri.netloc or uri.username or bool(uri.password):
+        if uri.scheme!='https' or not uri.netloc or uri.username or uri.password:
             raise ValueError('Unsafe guide link')
     if definition['clinicalApproval'] is not False or definition['notificationsEnabled'] is not False:
         raise ValueError('Guide must not confer approval or sending')

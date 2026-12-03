@@ -21,7 +21,43 @@ class EmailSafety(unittest.TestCase):
     def test_nonmail_reads_and_definition_prose_do_not_imply_send(self):
         flow={'description':'Do not SendEmailV2','actions':{'read':{'type':'Http','inputs':{'method':'GET','uri':'https://example.invalid/read'}}}}
         self.assertEqual(email_actions(flow),[])
-        self.assertEqual(email_actions({'actions':{'step':{'type':'OpenApiConnection','inputs':{'host':{'apiId':'shared_slack','operationId':'SendMessage'}}}}}),[])
+        self.assertEqual(email_actions({'actions':{'step':{'type':'OpenApiConnection','inputs':{'host':{'apiId':'shared_slack','operationId':'GetMessages'}}}}}),[])
+
+    def test_chat_push_sms_and_cards_are_refused_inside_switch_default(self):
+        for api, operation in [('shared_slack', 'SendMessage'),
+                               ('shared_teams', 'PostMessageToConversation'),
+                               ('shared_teams', 'UpdateMessage'),
+                               ('shared_notifications', 'SendPushNotificationV2'),
+                               ('shared_twilio', 'SendSms'),
+                               ('unknown', 'PostAdaptiveCardAndWaitForResponse')]:
+            with self.subTest(api=api, operation=operation):
+                action = {'type':'OpenApiConnection', 'inputs':{'host':{
+                    'apiId':api, 'operationId':operation}}}
+                flow = {'actions':{'switch':{'type':'Switch', 'default':{
+                    'actions':{'notify':action}}}}}
+                self.assertEqual(len(email_actions(flow)), 1)
+
+    def test_direct_message_and_webhook_writes_are_refused_but_reads_allowed(self):
+        for uri in ['https://graph.microsoft.com/v1.0/chats/test/messages',
+                    'https://graph.microsoft.com/v1.0/teams/test/channels/test/messages',
+                    'https://graph.microsoft.com/v1.0/users/test/sendActivityNotification',
+                    'https://hooks.slack.com/services/fictional',
+                    'https://example.webhook.office.com/webhook/fictional',
+                    'https://discord.com/api/webhooks/fictional',
+                    'https://api.twilio.com/2010-04-01/Accounts/test/Messages.json']:
+            with self.subTest(uri=uri):
+                for method, count in [('POST',1), ('GET',0)]:
+                    action = {'type':'Http', 'inputs':{'method':method, 'uri':uri}}
+                    self.assertEqual(len(email_actions({'actions':{'notify':action}})), count)
+
+    def test_sharepoint_mail_and_uninspected_child_workflow_are_refused(self):
+        action = {'type':'OpenApiConnection', 'inputs':{'parameters':{
+            'parameters/method':'POST',
+            'parameters/uri':'_api/SP.Utilities.Utility.SendEmail'}}}
+        self.assertEqual(len(email_actions({'actions':{'notify':action}})), 1)
+        child = {'type':'Workflow', 'inputs':{'host':{'workflow':{'id':'fictional'}}}}
+        self.assertEqual(email_actions({'actions':{'child':child}})[0]['reason'],
+                         'uninspected-child-workflow')
 
     def test_stopped_flow_with_no_email_actions_can_have_owner_failure_emails(self):
         flow = {'properties': {'state': 'Stopped', 'definition': {'actions': {}},
@@ -57,6 +93,9 @@ class EmailSafety(unittest.TestCase):
                     result = subprocess.run(command, capture_output=True, text=True, check=False)
                     self.assertEqual(result.returncode, expected, result.stderr)
                     report = json.loads(result.stdout)
+                    self.assertFalse(report['automaticEmailAllowed'])
+                    self.assertFalse(report['automaticNotificationsAllowed'])
+                    self.assertTrue(report['explicitUserPermissionRequired'])
                     self.assertEqual(report['strictNativePreflight'], strict)
                     self.assertEqual(report['nativeOwnerAlertsVerifiedOff'],
                                      properties.get('flowFailureAlertSubscribed') is False)

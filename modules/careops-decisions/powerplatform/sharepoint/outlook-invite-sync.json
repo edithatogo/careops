@@ -1,0 +1,300 @@
+{
+  "schema": "decisions.workspace.sharepoint-flow.v1",
+  "flow": {
+    "name": "outlook-invite-sync",
+    "displayName": "Outlook Invite Sync",
+    "solution": "Decisions SharePoint meeting profile",
+    "track": "track-11-invites-attendees_20260502",
+    "status": "source-contract; native-binding-and-parity-pending",
+    "trigger": {
+      "type": "sharepoint.when-item-created-or-modified",
+      "list": "dft_Meeting",
+      "changeScope": "create-or-update",
+      "filters": [
+        {
+          "field": "dft_InviteSyncState",
+          "operator": "not-equals",
+          "value": "Succeeded"
+        }
+      ]
+    },
+    "inputs": {
+      "sourceList": "dft_Meeting",
+      "sourceFields": [
+        "dft_MeetingId",
+        "dft_Subject",
+        "dft_StartDateTime",
+        "dft_EndDateTime",
+        "dft_Location",
+        "dft_TeamsJoinUrl",
+        "dft_RequiredAttendees",
+        "dft_OptionalAttendees",
+        "dft_OutlookEventId",
+        "dft_InviteRequested",
+        "dft_InviteSyncHash",
+        "dft_InviteSyncState"
+      ],
+      "environmentVariables": [
+        "decisions_IntegrationLogRetentionDays"
+      ],
+      "readinessChecks": [
+        "Outlook connector is available before create or update calls run",
+        "dft_InviteRequested is checked before Outlook connector calls run so disabled meetings can still record a skipped integration log",
+        "the source meeting still requests invite sync",
+        "the meeting-level invite switchboard is resolved before Outlook connector calls run",
+        "attendee lists are resolved from SharePoint Lists rows rather than free-text fields where possible"
+      ]
+    },
+    "outputs": {
+      "sharepointWrites": [
+        "dft_Meeting.dft_OutlookEventId",
+        "dft_Meeting.dft_InviteSyncState",
+        "dft_Meeting.dft_InviteSyncedOn",
+        "dft_IntegrationLog"
+      ]
+    },
+    "idempotency": {
+      "strategy": "skip-if-event-id-exists",
+      "keyFields": [
+        "dft_OutlookEventId",
+        "dft_InviteSyncHash"
+      ],
+      "replayGuard": "subject + start + end + location + required attendees + optional attendees + Teams link"
+    },
+    "environmentVariableMapping": [
+      {
+        "variable": "decisions_IntegrationLogRetentionDays",
+        "type": "Number",
+        "purpose": "Retention period for integration log entries",
+        "usedInStep": "all",
+        "sampleValue": "90"
+      }
+    ],
+    "retryPolicy": {
+      "type": "none"
+    },
+    "connectorCalls": [
+      {
+        "connector": "SharePoint",
+        "action": "Get item after exact RecordKey resolution",
+        "list": "dft_Meeting"
+      },
+      {
+        "connector": "SharePoint",
+        "action": "Get items with indexed filter and pagination",
+        "list": "dft_IntegrationLog",
+        "filter": "relatedRecordId eq triggerOutputs()?['body/dft_meetingid'] and targetSystem eq 'Outlook' and status eq 'Succeeded'"
+      },
+      {
+        "connector": "Office 365 Outlook",
+        "action": "Create event"
+      },
+      {
+        "connector": "Office 365 Outlook",
+        "action": "Update event"
+      },
+      {
+        "connector": "SharePoint",
+        "action": "Conditional SharePoint REST MERGE with exact ETag",
+        "list": "dft_Meeting"
+      },
+      {
+        "connector": "SharePoint",
+        "action": "Create item with unique RecordKey",
+        "list": "dft_IntegrationLog"
+      }
+    ],
+    "steps": [
+      {
+        "name": "hold-unapproved-delivery",
+        "kind": "condition",
+        "when": "Delivery enabled by the exact authorized operator for this operation and exact message scope; receipt verified outside caller-supplied input",
+        "else": [
+          {
+            "name": "stop-delivery",
+            "kind": "terminate",
+            "status": "Cancelled"
+          }
+        ]
+      },
+      {
+        "name": "load-meeting",
+        "kind": "sharepoint.getItem",
+        "list": "dft_Meeting",
+        "key": "trigger row id"
+      },
+      {
+        "name": "check-invite-requested",
+        "kind": "condition",
+        "when": {
+          "field": "dft_InviteRequested",
+          "operator": "equals",
+          "value": false
+        },
+        "then": [
+          {
+            "name": "log-not-enabled",
+            "kind": "sharepoint.createItem",
+            "list": "dft_IntegrationLog",
+            "values": {
+              "sourceSystem": "SharePoint Lists",
+              "targetSystem": "Outlook",
+              "recordType": "Meeting",
+              "relatedRecordId": "dft_MeetingId",
+              "correlationId": "@{workflow().run.name}",
+              "status": "Skipped",
+              "message": "Outlook invite sync is disabled for this meeting until the invite request flag is enabled and the Outlook connector is available."
+            }
+          }
+        ]
+      },
+      {
+        "name": "build-invite-hash",
+        "kind": "compose",
+        "expression": "subject|start|end|location|attendees|teamsLink"
+      },
+      {
+        "name": "guard-repeat-send",
+        "kind": "condition",
+        "when": {
+          "any": [
+            {
+              "field": "dft_OutlookEventId",
+              "operator": "not-empty"
+            },
+            {
+              "field": "dft_InviteSyncHash",
+              "operator": "equals",
+              "value": "@{outputs('build-invite-hash')}"
+            }
+          ]
+        },
+        "then": [
+          {
+            "name": "log-skip",
+            "kind": "sharepoint.createItem",
+            "list": "dft_IntegrationLog",
+            "values": {
+              "sourceSystem": "SharePoint Lists",
+              "targetSystem": "Outlook",
+              "recordType": "Meeting",
+              "relatedRecordId": "dft_MeetingId",
+              "correlationId": "@{workflow().run.name}",
+              "status": "Skipped",
+              "message": "Existing invite already synchronized for this meeting."
+            }
+          }
+        ]
+      },
+      {
+        "name": "create-or-update-event",
+        "kind": "switch",
+        "true": "dft_OutlookEventId",
+        "cases": {
+          "empty": [
+            {
+              "kind": "office365outlook.createEvent",
+              "map": {
+                "subject": "dft_Subject",
+                "start": "dft_StartDateTime",
+                "end": "dft_EndDateTime",
+                "location": "dft_Location",
+                "requiredAttendees": "dft_RequiredAttendees",
+                "optionalAttendees": "dft_OptionalAttendees",
+                "body": "dft_TeamsJoinUrl"
+              }
+            },
+            {
+              "kind": "sharepoint.conditionalMerge",
+              "list": "dft_Meeting",
+              "values": {
+                "dft_OutlookEventId": "@{outputs('office365outlook.createEvent').id}",
+                "dft_InviteSyncState": "Succeeded",
+                "dft_InviteSyncedOn": "@{utcNow()}"
+              }
+            }
+          ],
+          "default": [
+            {
+              "kind": "office365outlook.updateEvent",
+              "map": {
+                "eventId": "dft_OutlookEventId",
+                "subject": "dft_Subject",
+                "start": "dft_StartDateTime",
+                "end": "dft_EndDateTime",
+                "location": "dft_Location"
+              }
+            },
+            {
+              "kind": "sharepoint.conditionalMerge",
+              "list": "dft_Meeting",
+              "values": {
+                "dft_InviteSyncState": "Succeeded",
+                "dft_InviteSyncedOn": "@{utcNow()}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "write-success-log",
+        "kind": "sharepoint.createItem",
+        "list": "dft_IntegrationLog",
+        "values": {
+          "sourceSystem": "SharePoint Lists",
+          "targetSystem": "Outlook",
+          "recordType": "Meeting",
+          "relatedRecordId": "dft_MeetingId",
+          "correlationId": "@{workflow().run.name}",
+          "status": "Succeeded",
+          "message": "Outlook invite synchronized."
+        }
+      },
+      {
+        "name": "handle-failure",
+        "kind": "scope",
+        "onError": [
+          {
+            "kind": "sharepoint.createItem",
+            "list": "dft_IntegrationLog",
+            "values": {
+              "sourceSystem": "SharePoint Lists",
+              "targetSystem": "Outlook",
+              "recordType": "Meeting",
+              "relatedRecordId": "dft_MeetingId",
+              "correlationId": "@{workflow().run.name}",
+              "status": "Failed",
+              "message": "@{workflow().error.message}",
+              "retryCount": 0
+            }
+          }
+        ]
+      }
+    ],
+    "storageContract": {
+      "schema": "schema.json",
+      "logicalFields": "Existing dft_ symbols are logical field aliases; resolve through exact private list/column bindings. Do not treat them as confirmed native internal names.",
+      "identity": "Resolve source-qualified RecordKey to one numeric item ID; zero/multiple matches stop. Preserve original source IDs.",
+      "writes": "Read exact target and ETag; conditional MERGE; stop on 412 or uncertain acknowledgement. Never wildcard ETag or blind upsert.",
+      "effects": "Readiness conditions terminate the branch; logging Skipped must not fall through to external effects. No automatic mutation retries.",
+      "relations": "Validate source-qualified reference existence; no inferred authority or permission from list values."
+    },
+    "emailDelivery": {
+      "enabled": false,
+      "requires": "Exact human approval for recipients, content, attachments and send scope; calendar invites can send messages. No send as a test."
+    },
+    "replacesContract": "powerplatform/src/flows/outlook-invite-sync.yaml",
+    "deliveryEnabled": false
+  },
+  "testHooks": [
+    {
+      "name": "outlook-invite-sync-dry-run",
+      "description": "Use a meeting seed row with no event id and confirm the meeting is updated with a stored Outlook event id.",
+      "expected": [
+        "one Outlook calendar event created",
+        "meeting row updated with external event id",
+        "integration log success row written"
+      ]
+    }
+  ]
+}

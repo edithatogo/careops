@@ -43,4 +43,37 @@ class ConsultationTests(unittest.TestCase):
         e=sample();e.update(DocumentSHA256='z'*64,OccurredOn='invalid');self.assertIn('invalid:DocumentSHA256',validate(e));self.assertIn('invalid:OccurredOn',validate(e))
 
 
-if __name__ == '__main__':unittest.main()
+
+
+class ConsultationHistoryGuardTests(unittest.TestCase):
+    def test_invalid_proposal_cannot_support_acceptance(self):
+        proposal = sample()
+        proposal.update(EventKind='Ownership handoff', RecordState='Proposed',
+                        FromRole='Fictional offering role', ConditionsState='Invalid')
+        accepted = dict(proposal, EventUID='fictional-accepted', RecordState='Accepted',
+                        ConditionsState='Unknown', ParentEventUID=proposal['EventUID'],
+                        ActorName='Fictional actor', OccurredOn='2026-10-25',
+                        Summary='Fictional acceptance', EvidenceReference='fictional-evidence')
+        result = for_version(accepted, accepted['CaseUID'], accepted['DocumentReference'],
+                             'v1', 'a' * 64, [proposal])
+        self.assertIn('invalid_linked_record:ParentEventUID', result['issues'])
+        self.assertFalse(result['recordedOwnershipAcceptance'])
+        self.assertEqual(result['recordedState'], 'Unknown')
+
+    def test_malformed_event_and_history_fail_closed(self):
+        for event, history in [(None, None), ([], None), (sample(), {}),
+                               (sample(), [None]), (sample(), [{'EventUID': []}])]:
+            with self.subTest(event=event, history=history):
+                result = for_version(event, 'fictional-case', 'fictional-document',
+                                     'v1', 'a' * 64, history)
+                self.assertFalse(result['validRecord'])
+                self.assertFalse(result['recordedOwnershipAcceptance'])
+
+    def test_duplicate_history_identity_is_ambiguous(self):
+        event = sample()
+        prior = dict(event, EventUID='fictional-prior')
+        self.assertIn('ambiguous:history_identity', validate(event, [prior, dict(prior)]))
+
+
+if __name__ == '__main__':
+    unittest.main()

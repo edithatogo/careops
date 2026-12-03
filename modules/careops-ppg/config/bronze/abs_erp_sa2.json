@@ -1,0 +1,46 @@
+{
+  "dataset_id": "abs_erp_sa2",
+  "flow_name": "bronze_abs_erp_sa2_intake",
+  "schema_version": 1,
+  "agency": "ABS",
+  "dataflow": "ERP_ASGS2021",
+  "version": "1.0.0",
+  "data_url": "https://data.api.abs.gov.au/rest/data/ABS,ERP_ASGS2021,1.0.0/all?format=csv",
+  "structure_url": "https://data.api.abs.gov.au/rest/dataflow/ABS/ERP_ASGS2021/1.0.0?references=all",
+  "dimension_names": [
+    "MEASURE",
+    "SEX",
+    "AGE",
+    "REGION_TYPE",
+    "ASGS_2021",
+    "FREQ",
+    "TIME_PERIOD"
+  ],
+  "csv_columns": [
+    "DATAFLOW",
+    "MEASURE",
+    "SEX",
+    "AGE",
+    "REGION_TYPE",
+    "ASGS_2021",
+    "FREQ",
+    "TIME_PERIOD",
+    "OBS_VALUE",
+    "UNIT_MEASURE",
+    "OBS_STATUS",
+    "OBS_COMMENT"
+  ],
+  "selection": "All published series/dimensions/periods in ERP_ASGS2021,1.0.0; all means every publisher region type, not SA2-only. Preserve region type and geography vintage. Partition mechanically only with full reconciliation.",
+  "licence": {
+    "title": "ABS Creative Commons Attribution 4.0, source exceptions retained",
+    "reference": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer#copyright-and-creative-commons",
+    "verification": "Publisher terms page checked separately; do not relabel source content Apache-2.0"
+  },
+  "attribution": "Australian Bureau of Statistics, ERP_ASGS2021 published dataflow (including SA2)",
+  "source_key_policy": "All publisher dimensions and source period; source codes and observed lexemes unchanged. Full dataflow, without first/last observation or period limits. Revised captures retained; no inferred deletion/delta behavior.",
+  "transport_max_bytes": 268435456,
+  "decoded_max_bytes": 8589934592,
+  "minimum_free_bytes": 134217728,
+  "record_api_full_list_required": true,
+  "delta_policy": "Full selected query; updatedAfter support and deletion semantics are not qualified for these dataflows."
+}

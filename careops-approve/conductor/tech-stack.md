@@ -25,7 +25,7 @@ are separately approved.
 - Environment-specific values represented by connection references and environment
   variables rather than hard-coded tenant identifiers.
 - NSW Health GHE (`enterprise.example.invalid`) as the current authoritative remote using the
-  managed identity `60217257`.
+  managed identity `example-user`.
 - Private GitHub.com repository under `edithatogo` as the continuity mirror and
   intended future authority after a governed organisational transition.
 - Host-specific GitHub CLI authentication and Git credential routing; automation

@@ -176,7 +176,7 @@ function buildCandidate(extraction: Extracted, rawBase64: string,
   const baseContractHash = aliasHash(baseAliases);
   const baseUIDs = Array.from(new Set(baseAliases.map(a => a.DocumentUID))).sort();
   if (identityApplicationJson) ledger = applyIdentityDecisions(extraction, sourceSha256, ledger, identityApplicationJson);
-  if (ledger.sourceSystemId !== "example-ppg-register" || !Array.isArray(ledger.aliases) || !ledger.aliases.length)
+  if (ledger.sourceSystemId !== "chhhs-ppg-psqu" || !Array.isArray(ledger.aliases) || !ledger.aliases.length)
     throw new Error("identity_contract_invalid");
   const aliases: Alias[] = ledger.aliases.map(a => ({ source: ledger.sourceSystemId,
     alias: a.sourceDocumentId, DocumentUID: a.documentUID }));

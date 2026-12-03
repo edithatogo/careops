@@ -26,13 +26,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   planning:
-    name: Planning integrity (${{ matrix.python }})
+    name: Planning integrity (3.15.1)
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ['3.15.1']
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@v2
@@ -45,11 +41,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         id: python_runtime
         with:
-          python-version: ${{ matrix.python }}
+          python-version: '3.15.1'
       - name: Select verified repository-local Python
         env:
           SELECTED_PYTHON: ${{ steps.python_runtime.outputs.python-path }}
-          EXPECTED_PYTHON: ${{ matrix.python }}
+          EXPECTED_PYTHON: '3.15.1'
         run: |
           if [ -e "$GITHUB_WORKSPACE/.venv-careops-ci" ] || [ -L "$GITHUB_WORKSPACE/.venv-careops-ci" ]; then
             echo 'Refusing a pre-existing helper environment.' >&2

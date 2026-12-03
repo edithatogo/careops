@@ -1,0 +1,32 @@
+table ReleaseMetadata
+	description: "One-row source release identity surface. NativeAcceptance remains false until isolated tenant/report readback proves it."
+	lineageTag: 75ef6c59-44d5-59b2-9c31-2c3573b0a52a
+
+	column SoftwareVersion
+		dataType: string
+		lineageTag: cbfc54eb-302c-52b3-bb58-8f75a948d405
+		summarizeBy: none
+		sourceColumn: SoftwareVersion
+
+	column SchemaVersion
+		dataType: string
+		lineageTag: 402e408b-a7fd-5d94-97e7-8302abff269c
+		summarizeBy: none
+		sourceColumn: SchemaVersion
+
+	column AcceptedBatchID
+		dataType: string
+		lineageTag: d93fdad4-ee87-5cda-9ef1-27f1190875d4
+		summarizeBy: none
+		sourceColumn: AcceptedBatchID
+
+	column NativeAcceptance
+		dataType: boolean
+		lineageTag: 0a370b66-d262-573e-a4e1-aa58c1e3af7f
+		summarizeBy: none
+		sourceColumn: NativeAcceptance
+
+	partition ReleaseMetadata = m
+		mode: import
+		source =
+			#table(type table [SoftwareVersion=text, SchemaVersion=text, AcceptedBatchID=text, NativeAcceptance=logical], {{"0.3.0-rc1", "publication-platform-v1", "local-source", false}})

@@ -1,0 +1,43 @@
+{
+  "track_id": "ppg_status_clarity_20261017",
+  "type": "feature",
+  "status": "completed",
+  "phase": "follow_on",
+  "execution_eligibility": "ready",
+  "created_at": "2026-10-17",
+  "updated_at": "2026-10-27",
+  "description": "Freshness and capability status clarity",
+  "dependencies": [
+    "qw1_actionable_queue_20261013",
+    "qw3_safe_source_sync_20261013"
+  ],
+  "owner_role": "Workbench and integration",
+  "next_action": "Use Start Here → Guides and tools → existing native status view; retain the sole status-row/presentation writer. New local count-guard candidate is not deployed; other capability runtimes need their own dated evidence.",
+  "evidence_directory": ".local/usability/us/",
+  "implementation_started": true,
+  "permission_policy": "Existing rights only; verify exact operations; no access or entitlement changes",
+  "preparation_owner": "QW2 status inventory and frozen mapping; Workbench retains native presentation writer",
+  "preparation_evidence": "Five existing GET reads succeeded;11 native field types, four action resource refs and existing projection/freshness semantics verified. Mapping only; no native deployment/write-right claim.",
+  "mapping_version": "1.2.0",
+  "readiness": "native_view_page_verified_with_local_state_fixtures",
+  "native_evidence": ".local/usability/us/native-20261017/completion-audit.json",
+  "archived_at": "2026-10-27",
+  "review_20261027": {
+    "review": "conductor/archive/ppg_status_clarity_20261017/review-20261027.md",
+    "actualPython": "3.15.1",
+    "focusedTests": 16,
+    "nativeGETs": 27,
+    "statusFieldTypesVerified": 11,
+    "statusRows": 1,
+    "retainedEvidenceHashesVerified": 8,
+    "originalHostedFilesVerified": 2,
+    "sourceHealth": "held",
+    "baselineCount": 985,
+    "flowState": "Started",
+    "ownerAlerts": false,
+    "projectionCadenceMinutes": 15,
+    "localCountGuardDeployed": false,
+    "nativeWrites": 0,
+    "nativeRuns": 0
+  }
+}

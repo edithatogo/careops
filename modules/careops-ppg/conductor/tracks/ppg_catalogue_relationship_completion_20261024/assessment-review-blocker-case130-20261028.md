@@ -1,0 +1,7 @@
+# Case 130 assessment review blocker — 28 October 2026
+
+The full pinned 25-page source for **Supporting Children during Basic Clinical Procedures** was rechecked against retained R41. Its literal “Informed Consent Policy” mention resolves to one exact catalogue target with matching retained original/text pins, but R41 has no incident relationship row for item 130. The subject and target were marked overdue in the retained source review; no current-authority or clinical-acceptance claim is made.
+
+The same source separately names “Work Instruction: Use of VR Goggles in the Paediatric unit.” Exact-title and bounded term checks against the retained 987-row catalogue returned no matching identity. The retained evidence does not establish whether that local artifact is absent from the catalogue, represented under another identity, or out of scope. No relationship key was generated for it and no out-of-scope decision is inferred. The unresolved named local artifact prevents an honest full assessment completion. Keep item 130 `Needs relationship review` and preserve its manifest pending an exact identity resolution or explicit evidence-backed scope decision.
+
+Private blocker receipt: `.local/relationship-assessment-delegation-20261025/agent-01/case-130-review/central-completion-blocker-20261028.json`. R41 is retained evidence, not a live native read; no native rows were changed. Do not broaden discovery beyond the authorized retained evidence or search scope.

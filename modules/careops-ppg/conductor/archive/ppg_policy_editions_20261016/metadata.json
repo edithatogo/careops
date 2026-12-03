@@ -1,0 +1,50 @@
+{
+  "track_id": "ppg_policy_editions_20261016",
+  "type": "feature",
+  "status": "completed",
+  "phase": "follow_on",
+  "execution_eligibility": "ready",
+  "created_at": "2026-10-16",
+  "description": "Authority/currency fields and edition views",
+  "capability_key": "policy-editions",
+  "dependencies": [
+    "qw1_actionable_queue_20261013",
+    "ppg_evidence_navigation_20261015"
+  ],
+  "next_action": "Use the existing native edition views and corrected version 3 maintenance package. Actual currency checks, history acquisition, source authority and ordinary-user adoption retain their separate scope.",
+  "evidence_directory": ".local/policy-versions/revalidation-20261016/",
+  "implementation_started": true,
+  "updated_at": "2026-10-25",
+  "readiness": "native_revalidated_teams_web",
+  "native_evidence": ".local/policy-versions/revalidation-20261016/completion-audit.json",
+  "archived_at": "2026-10-25",
+  "technical_acceptance_achieved": true,
+  "archive_disposition": "completed_basic_fields_views_and_read_only_maintenance",
+  "review": "conductor/archive/ppg_policy_editions_20261016/review-20261025.md",
+  "review_evidence_directory": ".local/policy-editions-review-20261025/",
+  "review_20261025": {
+    "targeted_regressions_passed": 5,
+    "current_account_native_api_audits": 3,
+    "adopted_fields": 7,
+    "adopted_views": 4,
+    "read_requests": 33,
+    "helper_item_writes": 0,
+    "permission_changes": 0,
+    "maintenance_package": "PPG-policy-editions-maintenance-v3.zip",
+    "downloaded_package_verified": true,
+    "prior_package_preserved": true,
+    "source_or_case_writes": 0,
+    "browser_or_ordinary_user_retested": false,
+    "licensed_package_files": [
+      "LICENSE",
+      "NOTICE.md"
+    ],
+    "packages_created": 2,
+    "primary_package_members": 6,
+    "prior_packages_preserved": [
+      "v1",
+      "v2"
+    ],
+    "source_commit": "8371d02"
+  }
+}

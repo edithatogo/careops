@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:careops:research-observatory:population-need:1.0.0",
+  "title": "population-need",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset_id",
+    "version",
+    "geography",
+    "population",
+    "period_start",
+    "period_end",
+    "unit",
+    "standardisation",
+    "crosswalk_version",
+    "source_url",
+    "observed_at",
+    "rows",
+    "missing_topics",
+    "counting",
+    "denominator_value"
+  ],
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geography": {
+      "type": "string",
+      "minLength": 1
+    },
+    "population": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period_start": {
+      "type": "integer"
+    },
+    "period_end": {
+      "type": "integer"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "standardisation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "crosswalk_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "topic",
+          "value"
+        ]
+      }
+    },
+    "missing_topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "counting": {
+      "enum": [
+        "exclusive",
+        "fractional"
+      ]
+    },
+    "denominator_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    }
+  }
+}

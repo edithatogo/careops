@@ -1,9 +1,9 @@
 {
   "contractVersion": 1,
   "providerAvailable": true,
-  "observedDate": "2026-10-25",
+  "observedDate": "2026-11-08",
   "maxAgeDays": 14,
-  "engineSourceCommit": "6ffd51392303cb08d249f71fbfdd8025771fcb55",
+  "engineSourceCommit": "e013dcbfff4fa5ac2c0e60d03b06d3a11f75afc1",
   "runDocuments": [
     {
       "manifest": {
@@ -19,11 +19,30 @@
         "verification_scope": "software_verification",
         "validation_scope": "none",
         "provenance_class": "synthetic",
-        "disclaimer": "Fictional software fixture; no clinical validation."
+        "disclaimer": "Software verification of simulation mechanics (queueing, state invariants, determinism) does NOT constitute clinical domain validation for any healthcare site."
       },
       "summary": {
-        "events_processed": 37,
-        "synthetic_metric": 12.5
+        "schema_version": 1,
+        "scenario_id": "fictional-ed-queue-v1",
+        "seed": 41,
+        "time_unit": "tick",
+        "horizon_ticks": 10,
+        "arrivals": 1,
+        "started": 1,
+        "completed": 1,
+        "unfinished": 0,
+        "patients": [
+          {
+            "patient_id": "synthetic-patient-1",
+            "arrival_tick": 1,
+            "start_tick": 1,
+            "completion_tick": 3,
+            "work_ticks": 2,
+            "wait_ticks": 0,
+            "elapsed_ticks": 2,
+            "status": "completed"
+          }
+        ]
       }
     }
   ]

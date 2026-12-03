@@ -1,0 +1,310 @@
+[
+  {
+    "institution_id": "jcu",
+    "name": "James Cook University",
+    "authority_url": "https://www.jcu.edu.au/research-and-innovation-services/grants-and-tenders/assistance-for-grant-applicants/research-grant-application-procedures",
+    "access": "public_html; JCU Pivot-RP access is provided from a JCU network or by JCU single sign-on; CHHHS or other affiliation entitlement and export rights are unverified; JCU Connect submission requires institutional workflow",
+    "format": "html,portal,linked_guidance; Pivot-RP subscription database (JCU entitlement)",
+    "intake": "manual_review",
+    "eligibility_scope": "JCU researcher and institutional endorsement rules; does not establish CHHHS eligibility",
+    "internal_lead_time": {
+      "major_arc_nhmrc": {
+        "value": 4,
+        "unit": "weeks",
+        "qualifier": "generally; verify scheme-specific instructions"
+      },
+      "other_australian": {
+        "value": 1,
+        "unit": "weeks",
+        "qualifier": "unless otherwise advised"
+      },
+      "overseas": {
+        "value": 2,
+        "unit": "weeks",
+        "qualifier": "unless otherwise advised"
+      }
+    },
+    "policy_note": "Rechecked detailed procedures on 2026-10-07: internal closes are generally four weeks before external close for major ARC/NHMRC schemes, one week for other Australian schemes, and two weeks for overseas schemes, unless otherwise advised. The FAQ instead states one week for domestic applications without the major-scheme distinction and still names Research Professional, while the current funding-database page identifies Pivot-RP as its replacement; preserve these discrepancies and confirm the active route with JCU Research and Innovation Services. Complete applications go through JCU Connect; where the applicant must submit electronically, JCU Connect must check and endorse first, with a final hard copy also lodged. Hard copies should be sent two days before the external deadline; assistance requests are due one week before the JCU internal close for Australian funders and two weeks before it for overseas funders. These are JCU-specific requirements and do not establish CHHHS access or export rights.",
+    "source_evidence": [
+      {
+        "claim": "lead_time_and_submission_route",
+        "url": "https://www.jcu.edu.au/research-and-innovation-services/grants-and-tenders/assistance-for-grant-applicants/research-grant-application-procedures",
+        "format": "html",
+        "observed_on": "2026-10-07",
+        "version": null
+      },
+      {
+        "claim": "deadline_summary_conflict",
+        "url": "https://www.jcu.edu.au/research-and-innovation-services/faqs/grants",
+        "format": "html",
+        "observed_on": "2026-10-03",
+        "version": null
+      },
+      {
+        "claim": "funding_search_subscription_and_alert_scope",
+        "url": "https://www.jcu.edu.au/research-and-innovation-services/grants-and-tenders/funding-opportunities-databases",
+        "format": "html",
+        "observed_on": "2026-10-07",
+        "version": null
+      },
+      {
+        "claim": "lead_time_and_submission_route_2026_10_23_recheck",
+        "url": "https://www.jcu.edu.au/research-and-innovation-services/grants-and-tenders/assistance-for-grant-applicants/research-grant-application-procedures",
+        "format": "html",
+        "observed_on": "2026-10-23",
+        "version": null
+      },
+      {
+        "claim": "funding_search_subscription_and_alert_scope_2026_10_23_recheck",
+        "url": "https://www.jcu.edu.au/research-and-innovation-services/grants-and-tenders/funding-opportunities-databases",
+        "format": "html",
+        "observed_on": "2026-10-23",
+        "version": null
+      }
+    ],
+    "policy_provenance": {
+      "status": "public_summary_unversioned",
+      "version": null,
+      "effective_from": null,
+      "timezone": null
+    },
+    "last_verified": "2026-10-23",
+    "organisation_identity": {
+      "scheme": "ROR",
+      "id": "https://ror.org/04gsp2c11",
+      "status": "active",
+      "evidence_url": "https://api.ror.org/v2/organizations/04gsp2c11",
+      "observed_on": "2026-10-24",
+      "evidence_sha256": "7a9d513651156f6c8ce786b80ba710ffd5d954a38cbe5e226bc63953fd77f9cf",
+      "matched_name": "James Cook University",
+      "matched_website_host": "www.jcu.edu.au",
+      "country_code": "AU",
+      "scope": "Organisation identity only; no feed entitlement, applicant eligibility or opportunity relationship inferred."
+    }
+  },
+  {
+    "institution_id": "uq",
+    "name": "The University of Queensland",
+    "authority_url": "https://research-support.uq.edu.au/applying-competitive-research-grants",
+    "access": "public_html; UQ Pivot-RP access is covered by UQ's corporate subscription; CHHHS or other affiliation entitlement and export rights are unverified; Grant Hub/MyResearch workflow may require UQ access",
+    "format": "html_table,portal; scheme-dependent Word/MyResearch certification; Pivot-RP subscription database (UQ entitlement)",
+    "intake": "manual_review",
+    "eligibility_scope": "UQ internal close and scheme-specific Research Office rules; does not establish CHHHS eligibility",
+    "internal_lead_time": {
+      "standard": {
+        "value": 10,
+        "unit": "working_days"
+      },
+      "major_high_volume_or_strategic": {
+        "value": 4,
+        "unit": "weeks",
+        "qualifier": "up to; scheme-specific"
+      }
+    },
+    "policy_note": "The Research Office standard internal close is ten working days before external close; some high-volume, strategic or minimum-data schemes have their own deadline up to four weeks before close. School/Centre/Institute processes can also apply. As rechecked 2026-10-07, the governing Administration of Research Funding policy is current, effective 2025-01-28 and due for review 2028-01-28; the status page shows no version number. Its latest listed administrative change is dated 2026-07-06. Internal certification remains scheme-dependent between Word and MyResearch; only the lead CI certifies and submits the form. Certification does not replace submission to the funder or itself trigger Research Office review; local units may add requirements. Confirm the route for each scheme.",
+    "source_evidence": [
+      {
+        "claim": "lead_time_and_application_route",
+        "url": "https://research-support.uq.edu.au/applying-competitive-research-grants",
+        "format": "html",
+        "observed_on": "2026-10-07",
+        "version": null
+      },
+      {
+        "claim": "governing_policy_status",
+        "url": "https://policies.uq.edu.au/document/status-and-details.php?id=116",
+        "format": "html",
+        "observed_on": "2026-10-07",
+        "version": null
+      },
+      {
+        "claim": "funding_search_subscription_and_alert_scope",
+        "url": "https://research-support.uq.edu.au/node/14967",
+        "format": "html",
+        "observed_on": "2026-10-07",
+        "version": null
+      },
+      {
+        "claim": "scheme_specific_myresearch_certification_transition",
+        "url": "https://research-support.uq.edu.au/resources-and-support/research-office/research-grants/applying-funding/transition-pre-award-certification-myresearch-projects%E2%80%8B",
+        "format": "html",
+        "observed_on": "2026-10-03",
+        "version": null
+      },
+      {
+        "claim": "lead_time_and_application_route_2026_10_23_recheck",
+        "url": "https://research-support.uq.edu.au/applying-competitive-research-grants",
+        "format": "html",
+        "observed_on": "2026-10-23",
+        "version": null
+      },
+      {
+        "claim": "governing_policy_status_2026_10_23_recheck",
+        "url": "https://policies.uq.edu.au/document/status-and-details.php?id=116",
+        "format": "html",
+        "observed_on": "2026-10-23",
+        "version": "3"
+      },
+      {
+        "claim": "funding_search_subscription_and_alert_scope_2026_10_23_recheck",
+        "url": "https://research-support.uq.edu.au/node/14967",
+        "format": "html",
+        "observed_on": "2026-10-23",
+        "version": null
+      }
+    ],
+    "policy_provenance": {
+      "status": "public_summary_unversioned",
+      "version": null,
+      "effective_from": null,
+      "timezone": null
+    },
+    "last_verified": "2026-10-23",
+    "organisation_identity": {
+      "scheme": "ROR",
+      "id": "https://ror.org/00rqy9422",
+      "status": "active",
+      "evidence_url": "https://api.ror.org/v2/organizations/00rqy9422",
+      "observed_on": "2026-10-24",
+      "evidence_sha256": "f72b05c5120fea8a4f6f9fb6fb278297c7050943f1d2df58a56222e03f570a80",
+      "matched_name": "The University of Queensland",
+      "matched_website_host": "www.uq.edu.au",
+      "country_code": "AU",
+      "scope": "Organisation identity only; no feed entitlement, applicant eligibility or opportunity relationship inferred."
+    }
+  },
+  {
+    "institution_id": "qut",
+    "name": "Queensland University of Technology",
+    "authority_url": "https://mopp.qut.edu.au/document/view.php?id=150&version=4",
+    "access": "public policy; institution-specific application support and internal systems may require QUT access",
+    "format": "html_or_portal",
+    "intake": "manual_review",
+    "eligibility_scope": "QUT-led and participant funding activity under QUT policy; does not establish CHHHS eligibility",
+    "internal_lead_time": null,
+    "policy_note": "Current External Research Funding Policy version 4 is effective 2025-11-07. It defines institutional roles, preparation, approval and submission; no universal internal lead time is asserted here.",
+    "source_evidence": [
+      {
+        "claim": "policy_status_and_effective_date",
+        "url": "https://www.mopp.qut.edu.au/document/status-and-details.php?id=150",
+        "format": "html",
+        "observed_on": "2026-10-07",
+        "version": "4"
+      },
+      {
+        "claim": "policy_scope_and_process",
+        "url": "https://mopp.qut.edu.au/document/view.php?id=150&version=4",
+        "format": "html",
+        "observed_on": "2026-10-03",
+        "version": "4"
+      },
+      {
+        "claim": "policy_status_and_effective_date_2026_10_23_recheck",
+        "url": "https://www.mopp.qut.edu.au/document/status-and-details.php?id=150",
+        "format": "html",
+        "observed_on": "2026-10-23",
+        "version": "4"
+      }
+    ],
+    "policy_provenance": {
+      "status": "verified_versioned",
+      "version": "4",
+      "effective_from": "2025-11-07",
+      "timezone": null
+    },
+    "last_verified": "2026-10-23",
+    "organisation_identity": {
+      "scheme": "ROR",
+      "id": "https://ror.org/03pnv4752",
+      "status": "active",
+      "evidence_url": "https://api.ror.org/v2/organizations/03pnv4752",
+      "observed_on": "2026-10-24",
+      "evidence_sha256": "ab4dd36a122f0209774f8d7eb08153308567de9725532e31ecd99f7c1e006135",
+      "matched_name": "Queensland University of Technology",
+      "matched_website_host": "www.qut.edu.au",
+      "country_code": "AU",
+      "scope": "Organisation identity only; no feed entitlement, applicant eligibility or opportunity relationship inferred."
+    }
+  },
+  {
+    "institution_id": "griffith",
+    "name": "Griffith University",
+    "authority_url": "https://www.griffith.edu.au/research/research-services/research-grants",
+    "access": "public overview; Research Funding support is internal access only",
+    "format": "html,internal_portal,calendar_or_database",
+    "intake": "manual_review",
+    "eligibility_scope": "Griffith researcher, coversheet and internal-grant rules; does not establish CHHHS eligibility",
+    "internal_lead_time": null,
+    "policy_note": "The publisher policy-library search links the current external research funding policy, effective 2025-01-01; the document does not declare a formal version. No universal internal lead-time rule was verified. On 2026-10-23, the public grants-support page still directed Griffith researchers to Research Funding support marked internal access only, with no documented RSS/Atom/API or permitted export route. The stale-open discrepancy recorded on 2026-10-07 is resolved: the Griffith WUN page now states the 2026 WUN Research Development Fund call is closed, consistent with the elapsed Griffith internal EOI (2026-08-23) and pitch (2026-09-03) deadlines and the WUN call's stated external close of 2026-10-15 21:00 UK. The same page advertises a separate WUN Knowledge Exchange Program round 1 for Griffith staff (applications open 2026-11-02, close 2026-11-23, up to $10,000 travel assistance); that is a staff development and travel program, not a research funding feed, and no opportunity rows were admitted from it. The page's apply links target a Griffith-authenticated SharePoint site and were not opened. None of this establishes CHHHS eligibility, entitlement or a machine route.",
+    "source_evidence": [
+      {
+        "claim": "scheme_specific_2026_call_and_expired_internal_deadline",
+        "url": "https://www.griffith.edu.au/international/international-partnerships/collaborations-partnerships/griffith-wun",
+        "format": "html",
+        "observed_on": "2026-09-25",
+        "version": "2026 call"
+      },
+      {
+        "claim": "research_grants_support_access_scope",
+        "url": "https://www.griffith.edu.au/research/research-services/research-grants",
+        "format": "html",
+        "observed_on": "2026-10-07",
+        "version": null
+      },
+      {
+        "claim": "griffith_wun_internal_selection_elapsed_while_page_labels_call_open",
+        "url": "https://www.griffith.edu.au/international/international-partnerships/collaborations-partnerships/griffith-wun",
+        "format": "html",
+        "observed_on": "2026-10-07",
+        "version": "2026 call"
+      },
+      {
+        "claim": "research_grants_support_access_scope_2026_10_23_recheck",
+        "url": "https://www.griffith.edu.au/research/research-services/research-grants",
+        "format": "html",
+        "observed_on": "2026-10-23",
+        "version": null
+      },
+      {
+        "claim": "griffith_wun_rdf_2026_call_now_closed",
+        "url": "https://www.griffith.edu.au/international/international-partnerships/collaborations-partnerships/griffith-wun",
+        "format": "html",
+        "observed_on": "2026-10-23",
+        "version": "2026 call"
+      },
+      {
+        "claim": "griffith_staff_wun_knowledge_exchange_round1_2026_dates",
+        "url": "https://www.griffith.edu.au/international/international-partnerships/collaborations-partnerships/griffith-wun",
+        "format": "html",
+        "observed_on": "2026-10-23",
+        "version": null
+      },
+      {
+        "claim": "publisher_current_policy_search",
+        "url": "https://policies.griffith.edu.au/?collection=griff~sp-policy-library&form=custom&profile=_default&query=External+Research+Funding+Management",
+        "format": "html",
+        "observed_on": "2026-11-03",
+        "version": null
+      }
+    ],
+    "policy_provenance": {
+      "status": "verified_current_unversioned",
+      "version": null,
+      "effective_from": "2025-01-01",
+      "timezone": null
+    },
+    "last_verified": "2026-11-03",
+    "organisation_identity": {
+      "scheme": "ROR",
+      "id": "https://ror.org/02sc3r913",
+      "status": "active",
+      "evidence_url": "https://api.ror.org/v2/organizations/02sc3r913",
+      "observed_on": "2026-10-24",
+      "evidence_sha256": "8dd7daac6e102ffc42dd060c092d25633d0f8d81a9035b1c3062149f3aea7cf3",
+      "matched_name": "Griffith University",
+      "matched_website_host": "www.griffith.edu.au",
+      "country_code": "AU",
+      "scope": "Organisation identity only; no feed entitlement, applicant eligibility or opportunity relationship inferred."
+    }
+  }
+]

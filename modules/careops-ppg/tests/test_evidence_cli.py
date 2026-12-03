@@ -130,15 +130,54 @@ class EvidenceCLITests(unittest.TestCase):
         with self.assertRaises(EvidenceError):search(Fake(),config_checked(config()),'" OR Path:*')
         self.run_lookup()
         with self.assertRaisesRegex(EvidenceError,'new_output_directory'):self.run_lookup()
-    def test_cli_transport_is_get_only_and_identity_checked(self):
+    def native_config(self):
+        c=config_checked(config())
+        c['sdkDirectory']='/qualified/cli/dist'
+        c['identity']['objectId']='pinned-object'
+        return c
+
+    def test_cli_transport_uses_only_qualified_adapter_and_private_response(self):
         calls=[]
         def run(args,**kwargs):
-            calls.append(args)
-            if args[1]=='status':return subprocess.CompletedProcess(args,0,json.dumps({'connectionName':'saved','connectedAs':'fictional@example.invalid','appTenant':'tenant','appId':'app'}).encode(),b'')
-            Path(args[args.index('--filePath')+1]).write_text('{"value":[]}');return subprocess.CompletedProcess(args,0,b'',b'')
+            payload=json.loads(kwargs['input']);calls.append((args,payload))
+            raw=b'{"value":[]}'
+            Path(payload['output']).write_bytes(raw)
+            return subprocess.CompletedProcess(args,0,json.dumps({
+                'status':200,'bytes':len(raw),'identityVerified':True}).encode(),b'')
         with patch('ppg_evidence_cli.subprocess.run',side_effect=run):
-            client=Client(config_checked(config()));self.assertEqual(client.get('https://example.sharepoint.com/sites/ppg/_api/web'),{'value':[]})
-        self.assertEqual(calls[1][calls[1].index('--method')+1],'get');self.assertFalse(any('login' in a for call in calls for a in call))
+            client=Client(self.native_config())
+            self.assertEqual(client.get('https://example.sharepoint.com/sites/ppg/_api/web'),{'value':[]})
+        self.assertEqual(len(calls),1)
+        self.assertEqual(calls[0][0][0],'node')
+        self.assertTrue(calls[0][0][1].endswith('tools/cited-evidence/cli-read.mjs'))
+        self.assertFalse(calls[0][1]['binary'])
+        self.assertFalse(any(word in calls[0][0] for word in ('m365','status','login')))
+
+    def test_cli_transport_sanitizes_native_denial_and_missing(self):
+        for status,reason in [(401,'denied'),(403,'denied'),(404,'missing'),(500,'native_read_failed')]:
+            receipt=json.dumps({'status':status,'reason':'qualified_native_read_failed'}).encode()
+            with self.subTest(status=status),patch('ppg_evidence_cli.subprocess.run',return_value=
+                    subprocess.CompletedProcess(['node'],1,receipt,b'Protected title and snippet')):
+                with self.assertRaisesRegex(EvidenceError,'^'+reason+'$'):
+                    Client(self.native_config()).get('https://example.sharepoint.com/sites/ppg/_api/web')
+
+    def test_cli_transport_refuses_missing_identity_and_outside_target_before_execution(self):
+        with patch('ppg_evidence_cli.subprocess.run') as run:
+            with self.assertRaisesRegex(EvidenceError,'qualified_saved_binding_required'):
+                Client(config_checked(config()))
+            client=Client(self.native_config())
+            for url in ('https://outside.example/sites/ppg/_api/web',
+                        'https://example.sharepoint.com/sites/other/_api/web',
+                        'https://example.sharepoint.com/sites/ppg/_api/web#secret'):
+                with self.subTest(url=url),self.assertRaises(EvidenceError):client.get(url)
+            run.assert_not_called()
+
+    def test_cli_transport_refuses_unverified_success_and_invalid_receipts(self):
+        for raw in (b'not-json',b'[]',b'{"status":200,"identityVerified":false}'):
+            with self.subTest(raw=raw),patch('ppg_evidence_cli.subprocess.run',return_value=
+                    subprocess.CompletedProcess(['node'],0,raw,b'')):
+                with self.assertRaises(EvidenceError):
+                    Client(self.native_config()).get('https://example.sharepoint.com/sites/ppg/_api/web')
 
 
 if __name__=='__main__':unittest.main()

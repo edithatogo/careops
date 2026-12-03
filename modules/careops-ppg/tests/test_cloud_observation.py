@@ -91,6 +91,7 @@ def evaluate(expression,bodies,outputs):
                    'sub':lambda a,b:a-b,'div':lambda a,b:a//b,'mul':lambda a,b:a*b,
                    'endsWith':lambda a,b:a.endswith(b),'utcNow':lambda:'2026-10-24T12:00:00Z',
                    'lessOrEquals':lambda a,b:a<=b,'contains':lambda a,b:b in a,
+                   'split':lambda a,b:a.split(b),
                    'substring':lambda s,start,count:s[start:start+count],
                    'item':lambda:outputs['_item']}
         return functions[name](*values)
@@ -98,6 +99,30 @@ def evaluate(expression,bodies,outputs):
 
 
 class CloudObservation(unittest.TestCase):
+    def test_stage_metadata_etag_is_independent_of_sharepoint_source_etag(self):
+        p,r,b=fixture()
+        b['sourceMetadata']['ETag']='"stage-object,2"'
+        flow=build(p,r,b)
+        actions=flow['properties']['definition']['actions']
+        initial=actions['Select_fixed_source']['actions']['Require_ready']['actions']
+        initial=initial['Require_expected_metadata']['actions']['Require_stable_metadata']['actions']
+        initial=initial['Require_integrated_integrity']['actions']
+        expression=initial['Require_context_initial']['expression']
+        self.assertIn("outputs('Report_integrated_candidate')?['metadataAfterHash']?['ETag']",expression)
+        self.assertNotIn(b['sourceMetadata']['ETag'],expression)
+        self.assertEqual(b['sourceFile']['etag'],'"fictional,1"')
+
+    def test_stage_context_reads_back_metadata_produced_by_this_acquisition(self):
+        p,r,b=fixture();flow=build(p,r,b)
+        actions=flow['properties']['definition']['actions']
+        initial=actions['Select_fixed_source']['actions']['Require_ready']['actions']
+        initial=initial['Require_expected_metadata']['actions']['Require_stable_metadata']['actions']
+        initial=initial['Require_integrated_integrity']['actions']
+        expression=initial['Require_context_initial']['expression']
+        for field in ('Id','ETag','Size','IsFolder'):
+            with self.subTest(field=field):
+                self.assertIn("outputs('Report_integrated_candidate')?['metadataAfterHash']?['"+field+"']",expression)
+
     def test_supported_trigger_schema_retains_runtime_resume_path_validation(self):
         p,r,b=fixture();flow=build(p,r,b);a=persistence_actions(flow)
         schema=flow['properties']['definition']['triggers']['manual']['inputs']['schema']
@@ -121,10 +146,12 @@ class CloudObservation(unittest.TestCase):
         for index,row in enumerate(b['records']):
             bodies['Read_record_before_write_'+str(index)]={field:row[key] for field,key in [('RecordKey','key'),('RecordJSON','recordJSON'),('PayloadSHA256','payloadSHA256'),('ReviewState','reviewState')]}
         bodies['Read_original_before_write']=b['originalPin'];bodies['Read_claim_pin_before_write']=b['claimPin'];bodies['Read_stage_before_write']=b['sourceMetadata'];bodies['Read_engine_before_write']=b['scriptMetadata']
-        expr=a['Require_context_before_write']['expression'];self.assertTrue(evaluate(expr,bodies,{}))
+        report={'metadataAfterHash':b['sourceMetadata']}
+        outputs={'Report_integrated_candidate':report}
+        expr=a['Require_context_before_write']['expression'];self.assertTrue(evaluate(expr,bodies,outputs))
         for name,field in [('Read_record_before_write_0','ReviewState'),('Read_record_before_write_1','RecordJSON'),('Read_original_before_write','ETag'),('Read_claim_pin_before_write','UniqueId'),('Read_stage_before_write','Id'),('Read_engine_before_write','ETag')]:
             changed=copy.deepcopy(bodies);changed[name][field]='changed'
-            with self.subTest(name=name,field=field):self.assertFalse(evaluate(expr,changed,{}))
+            with self.subTest(name=name,field=field):self.assertFalse(evaluate(expr,changed,outputs))
 
     def test_emitted_resume_guard_refuses_missing_prior_receipt_and_unknown_read_errors(self):
         p,r,b=fixture();a=persistence_actions(build(p,r,b));expr=a['Require_observation_readable']['expression']
@@ -172,7 +199,7 @@ class CloudObservation(unittest.TestCase):
         self.assertEqual(a['Read_final_observation_after']['runAfter'],{'Read_final_observation_content':['Succeeded']})
         self.assertEqual(a['Report_persisted_observation']['inputs']['receiptPin'],"@body('Read_final_observation_after')")
 
-    def test_existing_transport_hash_and_inputs_preserved_with_one_create_only_endpoint(self):
+    def test_existing_transport_hash_and_inputs_preserved_with_create_only_association_endpoints(self):
         p,r,b=fixture();before=copy.deepcopy((p,r,b));flow=build(p,r,b)
         self.assertEqual((p,r,b),before);self.assertEqual(validate(flow,p,r,b),[])
         original=persistence_actions(build_integrated(p,r))
@@ -183,18 +210,73 @@ class CloudObservation(unittest.TestCase):
             self.assertEqual(node['inputs']['retryPolicy'],{'type':'none'})
             parameters=node['inputs']['parameters']
             if parameters.get('parameters/method')=='POST':mutations.append(node)
-        self.assertEqual(len(mutations),1)
-        self.assertIn('overwrite=false',mutations[0]['inputs']['parameters']['parameters/uri'])
-        self.assertEqual(mutations[0]['inputs']['parameters']['parameters/body'],"@string(outputs('Expected_observation'))")
+        self.assertEqual(len(mutations),3)
+        uris=[node['inputs']['parameters']['parameters/uri'] for node in mutations]
+        self.assertTrue(all('overwrite=false' in uri for uri in uris))
+        bodies=[node['inputs']['parameters']['parameters/body'] for node in mutations]
+        self.assertIn("@string(outputs('Expected_observation'))",bodies)
+        self.assertIn("@string(outputs('Association_occurrence'))",bodies)
+        self.assertIn("@string(outputs('Association_commit'))",bodies)
+        actions=persistence_actions(flow)
+        self.assertIn('Association_require_exact_url',actions)
+        self.assertIn('Read_association_occurrence_before',actions)
+        self.assertIn('Require_association_commit_verified',actions)
+        self.assertIn("if(equals(outputs('Read_association_occurrence_before')?['statusCode'],404),true,",
+                      actions['Association_occurrence_preimage_check']['expression'])
+        self.assertIn("if(equals(outputs('Read_association_commit_before')?['statusCode'],404),true,",
+                      actions['Association_commit_preimage_check']['expression'])
+        self.assertEqual(actions['Association_claim_content']['runAfter'],
+                         {'Require_context_association_initial':['Succeeded']})
+        self.assertEqual(actions['Create_association_occurrence_if_missing']['runAfter'],
+                         {'Require_context_association_before_occurrence':['Succeeded']})
+        self.assertEqual(actions['Create_association_commit_if_missing']['runAfter'],
+                         {'Require_context_association_before_commit':['Succeeded']})
+        self.assertEqual(actions['Association_occurrence']['runAfter'],
+                         {'Association_handoff':['Succeeded']})
+        self.assertIn("lessOrEquals",actions['Association_require_occurrence_size']['expression'])
+        self.assertEqual(actions['Report_association_persisted']['runAfter'],
+                         {'Require_final_association_commit':['Succeeded']})
+        self.assertFalse(actions['Report_association_persisted']['inputs']['checkpointAdvanced'])
+        self.assertFalse(actions['Report_association_persisted']['inputs']['fullAcquisitionQualified'])
+        names=[]
+        def visit(action_map):
+            for name,node in action_map.items():
+                names.append(name)
+                visit(node.get('actions',{}))
+                visit(node.get('else',{}).get('actions',{}))
+                for case in node.get('cases',{}).values():visit(case.get('actions',{}))
+        visit(flow['properties']['definition']['actions'])
+        self.assertEqual(len(names),len(set(names)),[name for name in names if names.count(name)>1])
+
+    def test_association_result_distinguishes_replay_from_partial_resume(self):
+        p,r,b=fixture();a=persistence_actions(build(p,r,b))
+        report=a['Report_association_persisted']['inputs']
+        for occurrence,commit,state in ((404,404,'persisted'),(200,404,'persisted'),(200,200,'replayed')):
+            before={'Read_association_occurrence_before':{'statusCode':occurrence},
+                    'Read_association_commit_before':{'statusCode':commit}}
+            with self.subTest(occurrence=occurrence,commit=commit):
+                self.assertTrue(evaluate(a['Require_association_members_readable']['expression'],{},before))
+                self.assertEqual(evaluate(report['state'],{},before),state)
+        # A commit without its occurrence is corruption, never a zero-write replay.
+        invalid={'Read_association_occurrence_before':{'statusCode':404},
+                 'Read_association_commit_before':{'statusCode':200}}
+        self.assertFalse(evaluate(a['Require_association_members_readable']['expression'],{},invalid))
+
+    def test_association_result_reports_number_of_created_members(self):
+        p,r,b=fixture();report=persistence_actions(build(p,r,b))['Report_association_persisted']['inputs']
+        for occurrence,commit,created in ((404,404,2),(200,404,1),(200,200,0)):
+            before={'Read_association_occurrence_before':{'statusCode':occurrence},
+                    'Read_association_commit_before':{'statusCode':commit}}
+            with self.subTest(occurrence=occurrence,commit=commit):
+                self.assertEqual(evaluate(report['created'],{},before),created)
 
     def test_namespace_claim_endpoint_and_record_preimage_drift_refuse_preparation(self):
-        for change in ('folder','claim','key','record','source','original','connection','resume'):
+        for change in ('folder','claim','key','record','original','connection','resume'):
             p,r,b=fixture()
             if change=='folder':b['folder']='/sites/Other/Evidence'
             elif change=='claim':b['claimJSON']=b['claimJSON']+' '
             elif change=='key':b['replayKey']='0'*64;b['claimName']='source-replay-'+b['replayKey']+'.json'
             elif change=='record':b['records'][0]['recordJSON']='{"edited":true}'
-            elif change=='source':b['sourceMetadata']['ETag']='"changed"'
             elif change=='original':b['originalPin']['ServerRelativeUrl']='/sites/Fictional/other.pdf'
             elif change=='connection':b['connectionReference']['source']='Invoker'
             else:b['resumeRunIdDefault']='../outside'
@@ -209,7 +291,8 @@ class CloudObservation(unittest.TestCase):
                 self.assertIn(row['reviewState'],expression)
                 self.assertIn(str(row['itemId']),a['Read_record_'+label+'_'+str(index)]['inputs']['parameters']['parameters/uri'])
             for k in PINS:self.assertIn(k,expression)
-            self.assertIn(b['sourceMetadata']['Id'],expression)
+            for field in ('Id','ETag','Size','IsFolder'):
+                self.assertIn("outputs('Report_integrated_candidate')?['metadataAfterHash']?['"+field+"']",expression)
 
     def test_changed_native_script_is_held_before_execution_and_before_persistence(self):
         p,r,b=fixture();f=build(p,r,b)

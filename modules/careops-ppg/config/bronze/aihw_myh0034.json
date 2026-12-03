@@ -1,0 +1,24 @@
+{
+  "dataset_id": "aihw_myh0034",
+  "flow_name": "bronze_aihw_myh0034_intake",
+  "title": "AIHW MyHospitals \u2014 Cost per NWAU comparison to peer average",
+  "endpoint": "https://myhospitalsapi.aihw.gov.au/api/v1/measures/MYH0034/data-items",
+  "measure_code": "MYH0034",
+  "schema_version": 1,
+  "coverage": "Every reported measure and all publisher dataset IDs for this measure from the complete source registry; no period, geography or reporting-unit limits.",
+  "pagination": "No synthetic paging. Publisher-supported reported-measure data-item requests cover the full registered measure scope; original JSON envelopes retained per request.",
+  "polling": {
+    "status": "proposed",
+    "frequency": "Day",
+    "interval": 1,
+    "time_zone": "E. Australia Standard Time"
+  },
+  "sharepoint_list_title": "Bronze AIHW MYH0034",
+  "licence_status": "CC-BY 3.0, publisher API page; retain attribution and original publisher wording",
+  "attribution": "Australian Institute of Health and Welfare, MyHospitals API",
+  "discovery_url": "https://myhospitalsapi.aihw.gov.au/api/v1/datasets",
+  "acquisition_mode": "all_reported_measure_partitions",
+  "acquisition_max_bytes": 134217728,
+  "metadata_max_bytes": 16000000,
+  "minimum_free_bytes": 268435456
+}

@@ -1,0 +1,19 @@
+{
+  "dataset_id": "aihw_myh0008",
+  "flow_name": "bronze_aihw_myh0008_intake",
+  "title": "AIHW MyHospitals — Percentage of patients who received their surgery within clinically recommended times",
+  "endpoint": "https://myhospitalsapi.aihw.gov.au/api/v1/measures/MYH0008/data-items",
+  "measure_code": "MYH0008",
+  "schema_version": 1,
+  "coverage": "All data items returned for MYH0008; no geographic or period filtering",
+  "pagination": "none; publisher v1 documentation",
+  "polling": {
+    "status": "proposed",
+    "frequency": "Day",
+    "interval": 1,
+    "time_zone": "E. Australia Standard Time"
+  },
+  "sharepoint_list_title": "Bronze AIHW MYH0008",
+  "licence_status": "CC-BY 3.0, publisher API page; retain attribution and original publisher wording",
+  "attribution": "Australian Institute of Health and Welfare, MyHospitals API"
+}

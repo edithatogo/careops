@@ -7,8 +7,8 @@ function evaluate(text,env){
  if(/^\[\$\w+\]$/.test(text))return env[text.slice(2,-1)]??'';
  if(!text.startsWith('='))return text;
  const expression=text.slice(1).replace(/\[\$(\w+)\]/g,(_,k)=>'get('+JSON.stringify(k)+')').replace(/@now/g,'get("now")').replace(/\bif\(/g,'choose(');
- return Function('get','choose','Number','Date','floor','toString','split','length','return ('+expression+');')(
-  k=>env[k]??'',(a,b,c)=>a?b:c,Number,x=>new Date(x),Math.floor,x=>String(x),(x,s)=>String(x).split(s),x=>Array.isArray(x)?x.length:x?1:0);
+ return Function('get','choose','Number','Date','floor','toString','split','length','indexOf','return ('+expression+');')(
+  k=>env[k]??'',(a,b,c)=>a?b:c,Number,x=>new Date(x),Math.floor,x=>String(x),(x,s)=>String(x).split(s),x=>Array.isArray(x)?x.length:x?1:0,(x,s)=>String(x).indexOf(s));
 }
 function render(n,env){
  if(n.forEach){const i=n.forEach.indexOf(' in '),key=n.forEach.slice(0,i),values=evaluate('='+n.forEach.slice(i+4),env);return values.map(x=>render({...n,forEach:null},{...env,[key]:x})).join('');}

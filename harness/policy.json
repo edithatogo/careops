@@ -1,15 +1,25 @@
 {
   "name": "careops-portfolio",
   "required": [
+    ".gitmodules",
     "README.md",
     "SECURITY.md",
-    ".gitmodules",
-    "portfolio/repos.json",
     "conductor/index.md",
     "conductor/product.md",
     "conductor/tech-stack.md",
+    "conductor/tracks.md",
     "conductor/workflow.md",
-    "conductor/tracks.md"
+    "portfolio-scripts/checks/test_engineering_frontier.py",
+    "portfolio-scripts/checks/test_frontier_ci_collect.py",
+    "portfolio-scripts/checks/test_frontier_ci_evidence.py",
+    "portfolio-scripts/checks/test_frontier_gateway.py",
+    "portfolio-scripts/checks/test_frontier_isolation.py",
+    "portfolio-scripts/engineering_frontier.py",
+    "portfolio-scripts/frontier_ci_collect.py",
+    "portfolio-scripts/frontier_ci_evidence.py",
+    "portfolio-scripts/frontier_gateway.py",
+    "portfolio-scripts/frontier_isolation.py",
+    "portfolio/repos.json"
   ],
   "forbiddenTrackedPrefixes": [
     "_scratch/",
@@ -19,6 +29,133 @@
     "careops-system/",
     "conductor/archive/"
   ],
-  "workflowFiles": [".github/workflows/validate.yml"],
-  "allowContentsWrite": false
+  "workflowFiles": [
+    ".github/workflows/validate.yml"
+  ],
+  "allowContentsWrite": false,
+  "reviewedSecretFindings": {
+    "modules/careops-ppg/scripts/ppg_source_discovery.py": {
+      "contentSha256": "75c7a335dfbf6161ab011680cd13c123baac842218999d18c13f10cfa8521969",
+      "spans": [
+        "password-assignment:16233:16",
+        "password-assignment:17218:15"
+      ],
+      "reason": "Boolean command-line switches."
+    },
+    "modules/careops-ppg/tests/test_cited_evidence_cli_read.mjs": {
+      "contentSha256": "d481b1012e7160b8f011ebeb93d9eaadf953bf66bc83cd7d74b559a4e81ba173",
+      "spans": [
+        "credential-assignment:588:755"
+      ],
+      "reason": "Synthetic authentication fixture."
+    },
+    "modules/careops-ppg/tests/test_publication_checks.py": {
+      "contentSha256": "1602b6c9ddd96c8dab903d9487ec70d206423cbc663c525d7ff4fc65a127dfbc",
+      "spans": [
+        "credential-assignment:2214:37",
+        "credential-assignment:2523:37",
+        "credential-assignment:3573:59",
+        "credential-assignment:9500:37",
+        "credential-assignment:9900:37",
+        "credential-assignment:16739:37"
+      ],
+      "reason": "Synthetic secret detection fixtures."
+    },
+    "modules/careops-ppg/tests/test_renewal_identity.mjs": {
+      "contentSha256": "a48206596e62e4bc76c859550bd5707d274dd98263d47cae9722bd0c5dbc2cf5",
+      "spans": [
+        "credential-assignment:2469:83"
+      ],
+      "reason": "Synthetic identity test fixture."
+    },
+    "modules/careops-rims/scripts/m365-qualified.mjs": {
+      "contentSha256": "8f07565446855c27180b3146a4558dd856ba2371c7e3f4af059b65d8530d7cff",
+      "spans": [
+        "credential-assignment:16287:45"
+      ],
+      "reason": "Authentication callback declaration."
+    },
+    "modules/careops-rims/tests/monthly_document_upload.test.mjs": {
+      "contentSha256": "472405ebdc93e7189c10c76571c984ffca287c3ae7f014b1c363efd683255fee",
+      "spans": [
+        "credential-assignment:2314:258"
+      ],
+      "reason": "Synthetic authentication callback."
+    },
+    "modules/careops-rims/tests/test_ardc_archive_create_only.py": {
+      "contentSha256": "f0d98ce14cc711d2d87915d6c6bba106e7304ce6c15d2821705451af2910dfe4",
+      "spans": [
+        "credential-assignment:1224:56"
+      ],
+      "reason": "Synthetic authentication callback."
+    },
+    "modules/careops-rims/tests/test_ardc_bulk_archive_read.mjs": {
+      "contentSha256": "c54b63a1041595de4abc3b54cb8dcfb18d791083c3beda610ae59020d9d6e213",
+      "spans": [
+        "credential-assignment:3029:49",
+        "credential-assignment:4533:68",
+        "credential-assignment:5730:95"
+      ],
+      "reason": "Synthetic authentication callbacks."
+    },
+    "modules/careops-rims/tests/test_ardc_derived_create_only.py": {
+      "contentSha256": "b14c720ba504a475156115f3de83b8e2ddf54dab933d54dbed926bd74a7c4eda",
+      "spans": [
+        "credential-assignment:1224:56"
+      ],
+      "reason": "Synthetic authentication callback."
+    },
+    "modules/careops-rims/tests/test_grantconnect_register.mjs": {
+      "contentSha256": "169ad5eb889dfc13bc587032055deb28a58046adf599c13d76751c26fa9f1eb1",
+      "spans": [
+        "credential-assignment:1232:55"
+      ],
+      "reason": "Synthetic authentication callback."
+    },
+    "modules/careops-rims/tests/test_m365_qualified.mjs": {
+      "contentSha256": "d1ec90ca8ddd3cb2a0da19e81d4bf8a3a931aed804601e9b5f86115741d930a0",
+      "spans": [
+        "credential-assignment:2038:82",
+        "credential-assignment:3456:189"
+      ],
+      "reason": "Synthetic token fixture and callback."
+    },
+    "modules/careops-rims/tests/test_record_relevance_schema.mjs": {
+      "contentSha256": "61a1c3c44e064015f3b8413a7cd1c217ce46e259802656a92ddfa9c7ab8c76a3",
+      "spans": [
+        "credential-assignment:2342:46"
+      ],
+      "reason": "Synthetic authentication callback."
+    },
+    "modules/careops-rims/tests/test_sharepoint_change_log_read.mjs": {
+      "contentSha256": "149be3fd11044ec2f828ac58709620e812f5b7e9df9c7102cf6648fe40adca61",
+      "spans": [
+        "credential-assignment:2554:419",
+        "credential-assignment:3931:126"
+      ],
+      "reason": "Synthetic authentication callbacks."
+    },
+    "portfolio-scripts/research_observatory/model.py": {
+      "contentSha256": "0b0938ee9571dfc9452a2e01bd6677cb02c7fe3faad317e716e28859bcdc02b7",
+      "spans": [
+        "password-assignment:5284:48"
+      ],
+      "reason": "Guard against credentials in URLs."
+    },
+    "portfolio-scripts/research_observatory/translation.py": {
+      "contentSha256": "76e04354ddd5fcbde20a9d4867743d688ee49aabe74fd0f7f3f453ecbbe92ec3",
+      "spans": [
+        "password-assignment:1098:64",
+        "password-assignment:3327:56"
+      ],
+      "reason": "Guards against credentials in URLs."
+    },
+    "portfolio-scripts/research_observatory/transport.py": {
+      "contentSha256": "bf430e82dde0466db80affb4a474606a3f385446b9c82a1d3900d57348e69d6c",
+      "spans": [
+        "password-assignment:1168:68"
+      ],
+      "reason": "Guard against credentials in URLs."
+    }
+  }
 }

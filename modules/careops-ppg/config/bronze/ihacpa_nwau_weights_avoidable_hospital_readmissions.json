@@ -1,0 +1,49 @@
+{
+  "dataset_id": "ihacpa_nwau_weights_avoidable_hospital_readmissions",
+  "flow_name": "bronze_ihacpa_nwau_weights_avoidable_hospital_readmissions_intake",
+  "schema_version": 1,
+  "download_url": "https://www.ihacpa.gov.au/sites/default/files/2026-03/National_Efficient_Price_Determination_2026-27_Price_Weight_Tables.XLSX",
+  "landing_url": "https://www.ihacpa.gov.au/resources/national-efficient-price-determination-2026-27",
+  "financial_year": "2026-27",
+  "classification": "AHR Version 3.0",
+  "data_sheet": "Avoidable Hospital Readmissions",
+  "workbook_sheets": [
+    "Admitted Acute",
+    "Admitted Subacute",
+    "Admitted Mental Health",
+    "Community Mental Health",
+    "Non-Admitted",
+    "Emergency - AECC",
+    "Emergency - UDG",
+    "Hospital Acquired Complications",
+    "Avoidable Hospital Readmissions"
+  ],
+  "data_start_row": 8,
+  "required_header_cells": {
+    "B2": "Appendix P \u2013 Risk adjustment factors for avoidable hospital readmissions",
+    "B4": "Table 19. Risk adjustment factors for avoidable hospital readmissions (Version 3.0) within the same jurisdiction",
+    "B6": "Readmission category",
+    "C6": "Complexity group",
+    "C7": "Low",
+    "D7": "Moderate",
+    "E7": "High"
+  },
+  "record_columns": {
+    "B": "CategoryText",
+    "C": "LowAdjustmentText",
+    "D": "ModerateAdjustmentText",
+    "E": "HighAdjustmentText"
+  },
+  "code_pattern": "[0-9]{1,2}\\..+",
+  "qualified_footer_texts": [],
+  "acquisition_max_bytes": 32000000,
+  "licence": {
+    "title": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "IHACPA publication terms, subject to third-party exclusions and attribution; no redistribution rights inferred beyond those terms"
+  },
+  "licence_reference": "https://www.ihacpa.gov.au/sites/default/files/2026-03/national_efficient_price_determination_2026-27_2.pdf",
+  "attribution": "Independent Health and Aged Care Pricing Authority, National Efficient Price Determination 2026\u201327, Avoidable Hospital Readmissions",
+  "source_value_policy": "Exact decoded source lexemes, including numeric classification cells and footnote text. No code cleanup, float rounding, formula execution, blank-to-zero conversion or interpretation of Nil/N/A. Styles, raw cell XML and all workbook context remain available.",
+  "list_title": "Bronze IHACPA Avoidable Hospital Readmissions Weights"
+}

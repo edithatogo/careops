@@ -1,0 +1,2409 @@
+{
+  "schema": "careops-rims.private-binding-source/1",
+  "sourceOnly": true,
+  "deployable": false,
+  "emailDelivery": "Off",
+  "properties": {
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "E. Australia Standard Time",
+            "schedule": {
+              "hours": [
+                3
+              ],
+              "minutes": [
+                30
+              ]
+            },
+            "startTime": "2026-10-28T03:30:00"
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "E. Australia Standard Time",
+            "schedule": {
+              "hours": [
+                3
+              ],
+              "minutes": [
+                30
+              ]
+            },
+            "startTime": "2026-10-28T03:30:00"
+          },
+          "type": "Recurrence",
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          }
+        }
+      },
+      "actions": {
+        "Scope": {
+          "runAfter": {},
+          "type": "Compose",
+          "inputs": {
+            "source": "crossref",
+            "format": "rims-crossref-incremental-scope-v1",
+            "discovery_enabled": false,
+            "max_batch_dois": 25,
+            "selection": "missing_or_explicitly_expired",
+            "refresh_policy": "retain_dated_verified_records_until_explicit_expiry",
+            "baseline_run": "{{private.binding007}}",
+            "baseline_doi_count": 1285,
+            "first_delta_doi": "10.1111/ans.71037",
+            "canonical_checkpoint_promotion_authorized": false,
+            "scope_sha256": "{{private.binding003}}"
+          }
+        },
+        "Cutoff": {
+          "runAfter": {
+            "Scope": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@formatDateTime(addMinutes(utcNow(),-10),'yyyy-MM-ddTHH:mm:ssZ')"
+        },
+        "Run_folder": {
+          "runAfter": {
+            "Initialize_paging_AttemptSummaries": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@concat('/Documents/CHHHS Research System - DEV/01 Source archive/crossref-incremental-',workflow()?['run']?['name'])"
+        },
+        "Create_exclusive_folder": {
+          "runAfter": {
+            "Run_folder": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "parameters/method": "POST",
+              "parameters/uri": "_api/web/folders",
+              "parameters/headers": {
+                "Accept": "application/json;odata=nometadata",
+                "Content-Type": "application/json;odata=nometadata"
+              },
+              "parameters/body": {
+                "ServerRelativeUrl": "@concat('{{private.binding005}}',outputs('Run_folder'))"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Save_scope": {
+          "runAfter": {
+            "Create_exclusive_folder": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "folderPath": "@outputs('Run_folder')",
+              "name": "scope.json",
+              "body": "@string(outputs('Scope'))"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Read_scope": {
+          "runAfter": {
+            "Save_scope": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat(outputs('Run_folder'),'/','scope.json')",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Verify_scope": {
+          "runAfter": {
+            "Read_scope": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(base64(string(outputs('Scope'))),body('Read_scope')?['$content']),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+        },
+        "Seed_DOIs": {
+          "runAfter": {
+            "Verify_scope": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": [
+            "10.1080/13696998.2026.2622856",
+            "10.1016/j.ccrj.2026.100215",
+            "10.1142/s2424835526500505",
+            "10.1071/ah26046",
+            "10.33321/cdi.2026.50.058",
+            "10.1111/ans.70989",
+            "10.1007/s12016-026-09203-0",
+            "10.1111/bjh.70850",
+            "10.1111/ans.70958",
+            "10.1177/0310057x261486046"
+          ]
+        },
+        "Get_publication_dois": {
+          "runAfter": {
+            "Seed_DOIs": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItems"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "table": "{{private.binding006}}"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "paginationPolicy": {
+              "minimumItemCount": 5000
+            }
+          }
+        },
+        "Read_publication_count": {
+          "runAfter": {
+            "Get_publication_dois": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/lists(guid'{{private.binding006}}')?$select=ItemCount",
+              "parameters/headers": {
+                "Accept": "application/json;odata=nometadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Guard_publication_paging": {
+          "runAfter": {
+            "Read_publication_count": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(less(length(body('Get_publication_dois')?['value']),5000),equals(length(body('Get_publication_dois')?['value']),body('Read_publication_count')?['ItemCount'])),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+        },
+        "Publication_DOI_fields": {
+          "runAfter": {
+            "Guard_publication_paging": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Get_publication_dois')?['value']",
+            "select": {
+              "Id": "@item()?['ID']",
+              "raw_doi": "@item()?['field_11']"
+            }
+          }
+        },
+        "Raw_publication_doi_source": {
+          "runAfter": {
+            "Publication_DOI_fields": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "list": "{{private.binding006}}",
+            "field": "field_11",
+            "records": "@body('Publication_DOI_fields')",
+            "count": "@body('Read_publication_count')"
+          }
+        },
+        "Save_doi_source": {
+          "runAfter": {
+            "Raw_publication_doi_source": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "folderPath": "@outputs('Run_folder')",
+              "name": "publication-doi-source.json",
+              "body": "@string(outputs('Raw_publication_doi_source'))"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Read_doi_source": {
+          "runAfter": {
+            "Save_doi_source": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat(outputs('Run_folder'),'/','publication-doi-source.json')",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Verify_doi_source": {
+          "runAfter": {
+            "Read_doi_source": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(base64(string(outputs('Raw_publication_doi_source'))),body('Read_doi_source')?['$content']),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+        },
+        "Publication_DOIs": {
+          "runAfter": {
+            "Verify_doi_source": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Get_publication_dois')?['value']",
+            "select": "@toLower(trim(coalesce(item()?['field_11'],'')))"
+          }
+        },
+        "Valid_DOIs": {
+          "runAfter": {
+            "Publication_DOIs": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Publication_DOIs')",
+            "where": "@and(startsWith(item(),'10.'),contains(item(),'/'),not(contains(item(),' ')))"
+          }
+        },
+        "Invalid_DOI_values": {
+          "runAfter": {
+            "Valid_DOIs": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Publication_DOIs')",
+            "where": "@and(not(empty(item())),not(and(startsWith(item(),'10.'),contains(item(),'/'),not(contains(item(),' ')))))"
+          }
+        },
+        "Save_doi_exceptions": {
+          "runAfter": {
+            "Invalid_DOI_values": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "folderPath": "@outputs('Run_folder')",
+              "name": "doi-input-exceptions.json",
+              "body": "@string(body('Invalid_DOI_values'))"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Read_doi_exceptions": {
+          "runAfter": {
+            "Save_doi_exceptions": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat(outputs('Run_folder'),'/','doi-input-exceptions.json')",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Verify_doi_exceptions": {
+          "runAfter": {
+            "Read_doi_exceptions": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(base64(string(body('Invalid_DOI_values'))),body('Read_doi_exceptions')?['$content']),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+        },
+        "All_DOIs": {
+          "runAfter": {
+            "Invalid_raw_publication_dois": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@union(union(outputs('Seed_DOIs'),body('Valid_DOIs')),body('Valid_raw_publication_dois'))"
+        },
+        "For_each_doi": {
+          "foreach": "@outputs('Batch_DOIs')",
+          "actions": {
+            "Doi_may_run": {
+              "actions": {
+                "Get_doi": {
+                  "runAfter": {},
+                  "type": "Http",
+                  "inputs": {
+                    "method": "GET",
+                    "uri": "@concat('https://api.crossref.org/works/',uriComponent(items('For_each_doi')))",
+                    "headers": {
+                      "Accept": "application/json",
+                      "User-Agent": "RIMS-source-retention/1.0"
+                    },
+                    "retryPolicy": {
+                      "type": "exponential",
+                      "count": 3,
+                      "interval": "PT10S"
+                    }
+                  }
+                },
+                "Raw_initial_doi": {
+                  "runAfter": {
+                    "Get_doi": [
+                      "Succeeded",
+                      "Failed"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": {
+                    "requested_doi": "@items('For_each_doi')",
+                    "status_code": "@outputs('Get_doi')?['statusCode']",
+                    "headers": "@outputs('Get_doi')?['headers']",
+                    "body": "@body('Get_doi')"
+                  }
+                },
+                "Save_initial_doi": {
+                  "runAfter": {
+                    "Raw_initial_doi": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "CreateFile"
+                    },
+                    "parameters": {
+                      "dataset": "{{private.binding002}}",
+                      "folderPath": "@outputs('Run_folder')",
+                      "name": "@concat('doi-',string(variables('DoiIndex')),'-initial.json')",
+                      "body": "@string(outputs('Raw_initial_doi'))"
+                    },
+                    "retryPolicy": {
+                      "type": "none"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Read_initial_doi": {
+                  "runAfter": {
+                    "Save_initial_doi": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "GetFileContentByPath"
+                    },
+                    "parameters": {
+                      "dataset": "{{private.binding002}}",
+                      "path": "@concat(outputs('Run_folder'),'/',concat('doi-',string(variables('DoiIndex')),'-initial.json'))",
+                      "inferContentType": false
+                    },
+                    "retryPolicy": {
+                      "type": "none"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Verify_initial_doi": {
+                  "runAfter": {
+                    "Read_initial_doi": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(equals(base64(string(outputs('Raw_initial_doi'))),body('Read_initial_doi')?['$content']),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+                },
+                "Guard_doi_status": {
+                  "runAfter": {
+                    "Verify_initial_doi": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(contains(createArray(200,301,404),outputs('Get_doi')?['statusCode']),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+                },
+                "Redirect_location": {
+                  "runAfter": {
+                    "Guard_doi_status": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@coalesce(outputs('Get_doi')?['headers']?['Location'],outputs('Get_doi')?['headers']?['location'],'')"
+                },
+                "Redirect_uri": {
+                  "runAfter": {
+                    "Redirect_location": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(startsWith(outputs('Redirect_location'),'/'),concat('https://api.crossref.org',outputs('Redirect_location')),outputs('Redirect_location'))"
+                },
+                "Resolve_redirect": {
+                  "actions": {
+                    "Guard_redirect_target": {
+                      "runAfter": {},
+                      "type": "Compose",
+                      "inputs": "@if(and(startsWith(outputs('Redirect_uri'),'https://api.crossref.org/works/'),equals(uriScheme(outputs('Redirect_uri')),'https'),equals(uriHost(outputs('Redirect_uri')),'api.crossref.org'),startsWith(toLower(decodeUriComponent(substring(uriPath(outputs('Redirect_uri')),7))),'10.'),contains(decodeUriComponent(substring(uriPath(outputs('Redirect_uri')),7)),'/'),empty(uriQuery(outputs('Redirect_uri'))),not(contains(outputs('Redirect_uri'),'#'))),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+                    },
+                    "Get_redirect": {
+                      "runAfter": {
+                        "Guard_redirect_target": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Http",
+                      "inputs": {
+                        "method": "GET",
+                        "uri": "@outputs('Redirect_uri')",
+                        "headers": {
+                          "Accept": "application/json",
+                          "User-Agent": "RIMS-source-retention/1.0"
+                        },
+                        "retryPolicy": {
+                          "type": "exponential",
+                          "count": 3,
+                          "interval": "PT10S"
+                        }
+                      }
+                    },
+                    "Raw_redirect": {
+                      "runAfter": {
+                        "Get_redirect": [
+                          "Succeeded",
+                          "Failed"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": {
+                        "original_doi": "@items('For_each_doi')",
+                        "uri": "@outputs('Redirect_uri')",
+                        "status_code": "@outputs('Get_redirect')?['statusCode']",
+                        "headers": "@outputs('Get_redirect')?['headers']",
+                        "body": "@body('Get_redirect')"
+                      }
+                    },
+                    "Save_redirect_doi": {
+                      "runAfter": {
+                        "Raw_redirect": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "CreateFile"
+                        },
+                        "parameters": {
+                          "dataset": "{{private.binding002}}",
+                          "folderPath": "@outputs('Run_folder')",
+                          "name": "@concat('doi-',string(variables('DoiIndex')),'-redirect.json')",
+                          "body": "@string(outputs('Raw_redirect'))"
+                        },
+                        "retryPolicy": {
+                          "type": "none"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Read_redirect_doi": {
+                      "runAfter": {
+                        "Save_redirect_doi": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "GetFileContentByPath"
+                        },
+                        "parameters": {
+                          "dataset": "{{private.binding002}}",
+                          "path": "@concat(outputs('Run_folder'),'/',concat('doi-',string(variables('DoiIndex')),'-redirect.json'))",
+                          "inferContentType": false
+                        },
+                        "retryPolicy": {
+                          "type": "none"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Verify_redirect_doi": {
+                      "runAfter": {
+                        "Read_redirect_doi": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(equals(base64(string(outputs('Raw_redirect'))),body('Read_redirect_doi')?['$content']),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+                    },
+                    "Guard_redirect_status": {
+                      "runAfter": {
+                        "Verify_redirect_doi": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(contains(createArray(200,404),outputs('Get_redirect')?['statusCode']),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+                    }
+                  },
+                  "runAfter": {
+                    "Redirect_uri": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "expression": "@equals(outputs('Get_doi')?['statusCode'],301)",
+                  "type": "If"
+                },
+                "Effective_doi_status": {
+                  "runAfter": {
+                    "Resolve_redirect": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(equals(outputs('Get_doi')?['statusCode'],301),outputs('Get_redirect')?['statusCode'],outputs('Get_doi')?['statusCode'])"
+                },
+                "Effective_doi_body": {
+                  "runAfter": {
+                    "Effective_doi_status": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(equals(outputs('Get_doi')?['statusCode'],301),body('Get_redirect'),body('Get_doi'))"
+                },
+                "Canonical_requested_doi": {
+                  "runAfter": {
+                    "Effective_doi_body": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(equals(outputs('Get_doi')?['statusCode'],301),toLower(decodeUriComponent(substring(uriPath(outputs('Redirect_uri')),7))),items('For_each_doi'))"
+                },
+                "Guard_doi_identity": {
+                  "runAfter": {
+                    "Canonical_requested_doi": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(if(equals(outputs('Effective_doi_status'),404),true,and(equals(outputs('Effective_doi_body')?['status'],'ok'),equals(toLower(coalesce(outputs('Effective_doi_body')?['message']?['DOI'],'')),outputs('Canonical_requested_doi')))),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+                },
+                "Raw_doi": {
+                  "runAfter": {
+                    "Guard_doi_identity": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": {
+                    "requested_doi": "@items('For_each_doi')",
+                    "canonical_requested_doi": "@outputs('Canonical_requested_doi')",
+                    "initial_status_code": "@outputs('Get_doi')?['statusCode']",
+                    "redirect_uri": "@if(equals(outputs('Get_doi')?['statusCode'],301),outputs('Redirect_uri'),null)",
+                    "status_code": "@outputs('Effective_doi_status')",
+                    "headers": "@if(equals(outputs('Get_doi')?['statusCode'],301),outputs('Get_redirect')?['headers'],outputs('Get_doi')?['headers'])",
+                    "body": "@outputs('Effective_doi_body')"
+                  }
+                },
+                "Save_doi": {
+                  "runAfter": {
+                    "Raw_doi": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "CreateFile"
+                    },
+                    "parameters": {
+                      "dataset": "{{private.binding002}}",
+                      "folderPath": "@outputs('Run_folder')",
+                      "name": "@concat('doi-',string(variables('DoiIndex')),'.json')",
+                      "body": "@string(outputs('Raw_doi'))"
+                    },
+                    "retryPolicy": {
+                      "type": "none"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Read_doi": {
+                  "runAfter": {
+                    "Save_doi": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "GetFileContentByPath"
+                    },
+                    "parameters": {
+                      "dataset": "{{private.binding002}}",
+                      "path": "@concat(outputs('Run_folder'),'/',concat('doi-',string(variables('DoiIndex')),'.json'))",
+                      "inferContentType": false
+                    },
+                    "retryPolicy": {
+                      "type": "none"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Verify_doi": {
+                  "runAfter": {
+                    "Read_doi": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(equals(base64(string(outputs('Raw_doi'))),body('Read_doi')?['$content']),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+                },
+                "Append_doi_entry": {
+                  "runAfter": {
+                    "Verify_doi": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "DoiEntries",
+                    "value": {
+                      "doi": "@items('For_each_doi')",
+                      "file": "@concat('doi-',string(variables('DoiIndex')),'.json')",
+                      "http_status": "@outputs('Effective_doi_status')",
+                      "canonical_doi": "@outputs('Canonical_requested_doi')",
+                      "initial_response_file": "@concat('doi-',string(variables('DoiIndex')),'-initial.json')",
+                      "redirect_response_file": "@if(equals(outputs('Get_doi')?['statusCode'],301),concat('doi-',string(variables('DoiIndex')),'-redirect.json'),null)",
+                      "saved_readback_equal": true,
+                      "archive_folder": "@outputs('Run_folder')",
+                      "capture_run": "@workflow()?['run']?['name']",
+                      "capture_until": "@outputs('Generation_cutoff')"
+                    }
+                  }
+                },
+                "Increment_doi_index": {
+                  "runAfter": {
+                    "Append_doi_entry": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "IncrementVariable",
+                  "inputs": {
+                    "name": "DoiIndex",
+                    "value": 1
+                  }
+                },
+                "Polite_doi_delay": {
+                  "runAfter": {
+                    "Increment_doi_index": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Wait",
+                  "inputs": {
+                    "interval": {
+                      "count": 5,
+                      "unit": "Second"
+                    }
+                  }
+                },
+                "Mark_doi_failed": {
+                  "runAfter": {
+                    "Polite_doi_delay": [
+                      "Failed",
+                      "TimedOut",
+                      "Skipped"
+                    ]
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "AcquisitionFailed",
+                    "value": true
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {}
+              },
+              "expression": "@not(variables('AcquisitionFailed'))",
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Batch_DOIs": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach",
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 1
+            }
+          }
+        },
+        "Guard_doi_completion": {
+          "runAfter": {
+            "For_each_doi": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(not(variables('AcquisitionFailed')),equals(length(variables('DoiEntries')),length(outputs('Batch_DOIs')))),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+        },
+        "Manifest": {
+          "runAfter": {
+            "Guard_doi_completion": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "source": "crossref",
+            "format": "rims-crossref-incremental-batch-v1",
+            "complete": true,
+            "scope_sha256": "{{private.binding003}}",
+            "until": "@outputs('Generation_cutoff')",
+            "discovery_enabled": false,
+            "discovery_coverage": "Retained historical partial discovery is separate; unexecuted broad windows retired by user",
+            "queries": [],
+            "query_window_count": 0,
+            "doi_lookup_count": "@length(outputs('Batch_DOIs'))",
+            "doi_lookups": "@variables('DoiEntries')",
+            "archive_folder": "@outputs('Run_folder')",
+            "capture_run": "@workflow()?['run']?['name']",
+            "raw_publication_producer_inputs": {
+              "pubmed": {
+                "checkpoint_file": "@first(body('Find_raw_pubmed')?['value'])?['Name']",
+                "checkpoint": "@body('Parse_raw_pubmed')"
+              },
+              "dora_publications": {
+                "checkpoint_file": "@first(body('Find_raw_dora_publications')?['value'])?['Name']",
+                "checkpoint": "@body('Parse_raw_dora_publications')"
+              }
+            },
+            "invalid_raw_publication_doi_values": "@body('Invalid_raw_publication_dois')",
+            "related_doi_input_strategy": "verified_raw_producer_union_with_preserved_legacy_input",
+            "recovery_only": true,
+            "canonical_checkpoint_promotion_authorized": false,
+            "source_doi_count": "@length(outputs('All_DOIs'))",
+            "source_dois": "@outputs('All_DOIs')",
+            "prior_state_file": "@outputs('State_file')",
+            "full_refresh": false
+          }
+        },
+        "Save_manifest": {
+          "runAfter": {
+            "Manifest": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "folderPath": "@outputs('Run_folder')",
+              "name": "manifest.json",
+              "body": "@string(outputs('Manifest'))"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Read_manifest": {
+          "runAfter": {
+            "Save_manifest": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat(outputs('Run_folder'),'/','manifest.json')",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Verify_manifest": {
+          "runAfter": {
+            "Read_manifest": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(base64(string(outputs('Manifest'))),body('Read_manifest')?['$content']),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+        },
+        "Save_completion": {
+          "runAfter": {
+            "Verify_manifest": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "folderPath": "/Documents/CHHHS Research System - DEV/01 Source archive",
+              "name": "@concat('crossref-incremental-batch-complete-',workflow()?['run']?['name'],'.json')",
+              "body": "@string(outputs('Manifest'))"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Read_completion": {
+          "runAfter": {
+            "Save_completion": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat('/Documents/CHHHS Research System - DEV/01 Source archive/crossref-incremental-batch-complete-',workflow()?['run']?['name'],'.json')",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Verify_completion": {
+          "runAfter": {
+            "Read_completion": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(base64(string(outputs('Manifest'))),body('Read_completion')?['$content']),true,json('CROSSREF_ACQUISITION_REJECTED'))"
+        },
+        "Find_raw_pubmed": {
+          "runAfter": {
+            "Verify_doi_exceptions": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/GetFolderByServerRelativeUrl('{{private.binding005}}/Documents/CHHHS Research System - DEV/01 Source archive')/Files?$filter=startswith(Name,'pubmed-acquisition-complete-')&$orderby=TimeCreated desc&$top=1&$select=Name,Length,TimeCreated",
+              "parameters/headers": {
+                "Accept": "application/json;odata=nometadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Require_raw_pubmed": {
+          "runAfter": {
+            "Find_raw_pubmed": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(length(body('Find_raw_pubmed')?['value']),1),true,json('RAW_PUBLICATION_CHECKPOINT_REJECTED'))"
+        },
+        "Read_raw_pubmed": {
+          "runAfter": {
+            "Require_raw_pubmed": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat('/Documents/CHHHS Research System - DEV/01 Source archive/',first(body('Find_raw_pubmed')?['value'])?['Name'])",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Parse_raw_pubmed": {
+          "runAfter": {
+            "Read_raw_pubmed": [
+              "Succeeded"
+            ]
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@json(base64ToString(body('Read_raw_pubmed')?['$content']))",
+            "schema": {
+              "type": "object",
+              "required": [
+                "format",
+                "source",
+                "complete",
+                "run",
+                "archive_folder",
+                "count",
+                "publication_doi_values",
+                "pmids",
+                "doi_provenance"
+              ],
+              "properties": {
+                "format": {
+                  "enum": [
+                    "rims-pubmed-full-hedge-commit-v1"
+                  ]
+                },
+                "source": {
+                  "enum": [
+                    "pubmed"
+                  ]
+                },
+                "complete": {
+                  "enum": [
+                    true
+                  ]
+                },
+                "run": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "archive_folder": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "publication_doi_values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "pmids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "doi_provenance": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "Guard_raw_pubmed": {
+          "runAfter": {
+            "Parse_raw_pubmed": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(first(body('Find_raw_pubmed')?['value'])?['Name'],concat('pubmed-acquisition-complete-',body('Parse_raw_pubmed')?['run'],'.json')),equals(body('Parse_raw_pubmed')?['archive_folder'],concat('/Documents/CHHHS Research System - DEV/01 Source archive/pubmed-acquisition-',body('Parse_raw_pubmed')?['run'])),equals(body('Parse_raw_pubmed')?['count'],length(body('Parse_raw_pubmed')?['pmids'])),equals(length(union(body('Parse_raw_pubmed')?['pmids'],body('Parse_raw_pubmed')?['pmids'])),body('Parse_raw_pubmed')?['count']),not(empty(body('Parse_raw_pubmed')?['doi_provenance']))),true,json('RAW_PUBLICATION_CHECKPOINT_REJECTED'))"
+        },
+        "Find_raw_dora_publications": {
+          "runAfter": {
+            "Guard_raw_pubmed": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/GetFolderByServerRelativeUrl('{{private.binding005}}/Documents/CHHHS Research System - DEV/01 Source archive')/Files?$filter=startswith(Name,'dora-publications-complete-')&$orderby=TimeCreated desc&$top=1&$select=Name,Length,TimeCreated",
+              "parameters/headers": {
+                "Accept": "application/json;odata=nometadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Require_raw_dora_publications": {
+          "runAfter": {
+            "Find_raw_dora_publications": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(length(body('Find_raw_dora_publications')?['value']),1),true,json('RAW_PUBLICATION_CHECKPOINT_REJECTED'))"
+        },
+        "Read_raw_dora_publications": {
+          "runAfter": {
+            "Require_raw_dora_publications": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat('/Documents/CHHHS Research System - DEV/01 Source archive/',first(body('Find_raw_dora_publications')?['value'])?['Name'])",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Parse_raw_dora_publications": {
+          "runAfter": {
+            "Read_raw_dora_publications": [
+              "Succeeded"
+            ]
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@json(base64ToString(body('Read_raw_dora_publications')?['$content']))",
+            "schema": {
+              "type": "object",
+              "required": [
+                "format",
+                "source",
+                "complete",
+                "run",
+                "archive_folder",
+                "count",
+                "publication_doi_values",
+                "keys",
+                "doi_provenance"
+              ],
+              "properties": {
+                "format": {
+                  "enum": [
+                    "rims-dora-publication-raw-commit-v1"
+                  ]
+                },
+                "source": {
+                  "enum": [
+                    "dora"
+                  ]
+                },
+                "complete": {
+                  "enum": [
+                    true
+                  ]
+                },
+                "run": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "archive_folder": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "publication_doi_values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "keys": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "doi_provenance": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "Guard_raw_dora_publications": {
+          "runAfter": {
+            "Parse_raw_dora_publications": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(first(body('Find_raw_dora_publications')?['value'])?['Name'],concat('dora-publications-complete-',body('Parse_raw_dora_publications')?['run'],'.json')),equals(body('Parse_raw_dora_publications')?['archive_folder'],concat('/Documents/CHHHS Research System - DEV/01 Source archive/dora-publications-',body('Parse_raw_dora_publications')?['run'])),equals(body('Parse_raw_dora_publications')?['count'],length(body('Parse_raw_dora_publications')?['keys'])),equals(length(union(body('Parse_raw_dora_publications')?['keys'],body('Parse_raw_dora_publications')?['keys'])),body('Parse_raw_dora_publications')?['count']),not(empty(body('Parse_raw_dora_publications')?['doi_provenance']))),true,json('RAW_PUBLICATION_CHECKPOINT_REJECTED'))"
+        },
+        "Normalize_raw_publication_dois": {
+          "runAfter": {
+            "Guard_raw_dora_publications": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@union(body('Parse_raw_pubmed')?['publication_doi_values'],body('Parse_raw_dora_publications')?['publication_doi_values'])",
+            "select": "@toLower(trim(item()))"
+          }
+        },
+        "Canonical_raw_publication_dois": {
+          "runAfter": {
+            "Normalize_raw_publication_dois": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Normalize_raw_publication_dois')",
+            "select": "@if(startsWith(item(),'https://dx.doi.org/'),trim(substring(item(),19)),if(startsWith(item(),'http://dx.doi.org/'),trim(substring(item(),18)),if(startsWith(item(),'https://doi.org/'),trim(substring(item(),16)),if(startsWith(item(),'http://doi.org/'),trim(substring(item(),15)),if(startsWith(item(),'doi:'),trim(substring(item(),4)),item())))))"
+          }
+        },
+        "Valid_raw_publication_dois": {
+          "runAfter": {
+            "Canonical_raw_publication_dois": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Canonical_raw_publication_dois')",
+            "where": "@and(startsWith(item(),'10.'),contains(item(),'/'),not(contains(item(),' ')))"
+          }
+        },
+        "Invalid_raw_publication_dois": {
+          "runAfter": {
+            "Valid_raw_publication_dois": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Canonical_raw_publication_dois')",
+            "where": "@and(not(empty(item())),not(and(startsWith(item(),'10.'),contains(item(),'/'),not(contains(item(),' ')))))"
+          }
+        },
+        "Observe_failed_generation": {
+          "actions": {
+            "Failure_receipt": {
+              "runAfter": {},
+              "type": "Compose",
+              "inputs": {
+                "format": "rims-crossref-targeted-doi-failure-v1",
+                "source": "crossref",
+                "complete": false,
+                "accepted": false,
+                "status": "failed-or-timed-out",
+                "capture_run": "@workflow()?['run']?['name']",
+                "observed_at_utc": "@utcNow()",
+                "scope_sha256": "@outputs('Scope')?['scope_sha256']",
+                "until": "@outputs('Generation_cutoff')",
+                "archive_folder": "@outputs('Run_folder')",
+                "query_stage": "retired-user-direction",
+                "query_guard": "not-applicable-doi-only",
+                "doi_stage": "@actions('For_each_doi')?['status']",
+                "doi_guard": "@actions('Guard_doi_completion')?['status']",
+                "completion_readback": "@actions('Verify_completion')?['status']",
+                "completion_write": "@actions('Save_completion')?['status']",
+                "checkpoint_disposition": "unverified-inspect-completion-write-and-readback",
+                "query_attempts": "@variables('AttemptSummaries')"
+              }
+            },
+            "Save_failure_receipt": {
+              "runAfter": {
+                "Failure_receipt": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "CreateFile"
+                },
+                "parameters": {
+                  "dataset": "{{private.binding002}}",
+                  "folderPath": "/Documents/CHHHS Research System - DEV/01 Source archive",
+                  "name": "@concat('crossref-targeted-doi-failed-20261027-',workflow()?['run']?['name'],'.json')",
+                  "body": "@base64ToBinary(base64(string(outputs('Failure_receipt'))))"
+                },
+                "retryPolicy": {
+                  "type": "none"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Read_failure_receipt": {
+              "runAfter": {
+                "Save_failure_receipt": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetFileContentByPath"
+                },
+                "parameters": {
+                  "dataset": "{{private.binding002}}",
+                  "path": "@concat('/Documents/CHHHS Research System - DEV/01 Source archive/crossref-targeted-doi-failed-20261027-',workflow()?['run']?['name'],'.json')",
+                  "inferContentType": false
+                },
+                "retryPolicy": {
+                  "type": "none"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Verify_failure_receipt": {
+              "runAfter": {
+                "Read_failure_receipt": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(equals(base64(string(outputs('Failure_receipt'))),body('Read_failure_receipt')?['$content']),true,json('CROSSREF_FAILURE_RECEIPT_MISMATCH'))"
+            },
+            "Terminate_failed_generation": {
+              "runAfter": {
+                "Verify_failure_receipt": [
+                  "Succeeded",
+                  "Failed",
+                  "TimedOut",
+                  "Skipped"
+                ]
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "CrossrefGenerationRejected",
+                  "message": "Acquisition or completion readback failed; inspect retained raw archive and failure receipt. Successful checkpoint acceptance is unproved; reconcile any completed marker write before recovery."
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Verify_completion": [
+              "Failed",
+              "TimedOut",
+              "Skipped"
+            ]
+          },
+          "type": "Scope"
+        },
+        "Initialize_paging_AcquisitionFailed": {
+          "runAfter": {
+            "Generation_cutoff": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "AcquisitionFailed",
+                "type": "boolean",
+                "value": false
+              }
+            ]
+          }
+        },
+        "Initialize_paging_DoiIndex": {
+          "runAfter": {
+            "Initialize_paging_AcquisitionFailed": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "DoiIndex",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "Initialize_paging_DoiEntries": {
+          "runAfter": {
+            "Initialize_paging_DoiIndex": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "DoiEntries",
+                "type": "array",
+                "value": []
+              }
+            ]
+          }
+        },
+        "Initialize_paging_AttemptSummaries": {
+          "runAfter": {
+            "Initialize_paging_DoiEntries": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "AttemptSummaries",
+                "type": "array",
+                "value": []
+              }
+            ]
+          }
+        },
+        "Generation_cutoff": {
+          "runAfter": {
+            "Cutoff": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@outputs('Cutoff')"
+        },
+        "Find_incremental_checkpoint": {
+          "runAfter": {
+            "All_DOIs": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/GetFolderByServerRelativeUrl('{{private.binding005}}/Documents/CHHHS Research System - DEV/01 Source archive')/Files?$filter=startswith(Name,'crossref-incremental-coverage-complete-v1-')&$orderby=TimeCreated desc&$top=1&$select=Name,Length,TimeCreated",
+              "parameters/headers": {
+                "Accept": "application/json;odata=nometadata"
+              }
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "State_file": {
+          "runAfter": {
+            "Find_incremental_checkpoint": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(empty(body('Find_incremental_checkpoint')?['value']),'/Documents/CHHHS Research System - DEV/01 Source {{private.binding001}}.json',concat('/Documents/CHHHS Research System - DEV/01 Source archive/',first(body('Find_incremental_checkpoint')?['value'])?['Name']))"
+        },
+        "Read_incremental_state": {
+          "runAfter": {
+            "State_file": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@outputs('State_file')",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Incremental_state": {
+          "runAfter": {
+            "Read_incremental_state": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@json(base64ToString(body('Read_incremental_state')?['$content']))"
+        },
+        "Guard_incremental_state": {
+          "runAfter": {
+            "Incremental_state": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(outputs('Incremental_state')?['source'],'crossref'),equals(outputs('Incremental_state')?['complete'],true),equals(outputs('Incremental_state')?['discovery_enabled'],false),equals(outputs('Incremental_state')?['doi_lookup_count'],length(outputs('Incremental_state')?['doi_lookups'])),or(and(equals(outputs('Incremental_state')?['format'],'rims-crossref-targeted-doi-v1'),equals(outputs('Incremental_state')?['capture_run'],'{{private.binding007}}'),equals(outputs('Incremental_state')?['doi_lookup_count'],1285),equals(outputs('Incremental_state')?['scope_sha256'],'{{private.binding004}}')),and(equals(outputs('Incremental_state')?['format'],'rims-crossref-incremental-coverage-v1'),equals(outputs('Incremental_state')?['scope_sha256'],'{{private.binding003}}')))),true,json('INCREMENTAL_STATE_REJECTED'))"
+        },
+        "Read_state_manifest": {
+          "runAfter": {
+            "Guard_incremental_state": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat(outputs('Incremental_state')?['archive_folder'],'/',if(equals(outputs('Incremental_state')?['format'],'rims-crossref-incremental-coverage-v1'),'coverage.json','manifest.json'))",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Verify_state_manifest": {
+          "runAfter": {
+            "Read_state_manifest": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(body('Read_incremental_state')?['$content'],body('Read_state_manifest')?['$content']),true,json('INCREMENTAL_STATE_REJECTED'))"
+        },
+        "State_entries": {
+          "runAfter": {
+            "Verify_state_manifest": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Incremental_state')?['doi_lookups']",
+            "select": "@setProperty(setProperty(setProperty(item(),'archive_folder',coalesce(item()?['archive_folder'],outputs('Incremental_state')?['archive_folder'])),'capture_run',coalesce(item()?['capture_run'],outputs('Incremental_state')?['capture_run'])),'capture_until',coalesce(item()?['capture_until'],outputs('Incremental_state')?['until']))"
+          }
+        },
+        "State_keys": {
+          "runAfter": {
+            "State_entries": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@body('State_entries')",
+            "select": "@toLower(item()?['doi'])"
+          }
+        },
+        "Guard_state_keys": {
+          "runAfter": {
+            "State_keys": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(length(union(body('State_keys'),body('State_keys'))),length(body('State_keys'))),true,json('INCREMENTAL_STATE_REJECTED'))"
+        },
+        "Pending_DOIs": {
+          "runAfter": {
+            "Guard_state_keys": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('All_DOIs')",
+            "where": "@or(not(contains(body('State_keys'),toLower(item()))),contains(coalesce(outputs('Incremental_state')?['expired_dois'],json('[]')),toLower(item())))"
+          }
+        },
+        "Guard_first_delta": {
+          "runAfter": {
+            "Pending_DOIs": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(or(equals(outputs('Incremental_state')?['format'],'rims-crossref-incremental-coverage-v1'),and(equals(length(body('Pending_DOIs')),1),equals(first(body('Pending_DOIs')),'10.1111/ans.71037'))),true,json('FIRST_DELTA_SCOPE_REJECTED'))"
+        },
+        "Batch_DOIs": {
+          "runAfter": {
+            "Guard_first_delta": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@take(body('Pending_DOIs'),25)"
+        },
+        "Retained_entries": {
+          "runAfter": {
+            "Verify_completion": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('State_entries')",
+            "where": "@and(contains(outputs('All_DOIs'),toLower(item()?['doi'])),not(contains(outputs('Batch_DOIs'),toLower(item()?['doi']))))"
+          }
+        },
+        "Combined_entries": {
+          "runAfter": {
+            "Retained_entries": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@union(body('Retained_entries'),variables('DoiEntries'))"
+        },
+        "Combined_keys": {
+          "runAfter": {
+            "Combined_entries": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Combined_entries')",
+            "select": "@toLower(item()?['doi'])"
+          }
+        },
+        "Guard_combined_keys": {
+          "runAfter": {
+            "Combined_keys": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(equals(length(union(body('Combined_keys'),body('Combined_keys'))),length(body('Combined_keys'))),lessOrEquals(length(body('Combined_keys')),length(outputs('All_DOIs')))),true,json('COMBINED_COVERAGE_REJECTED'))"
+        },
+        "Remaining_expired": {
+          "runAfter": {
+            "Guard_combined_keys": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@coalesce(outputs('Incremental_state')?['expired_dois'],json('[]'))",
+            "where": "@and(contains(outputs('All_DOIs'),item()),not(contains(outputs('Batch_DOIs'),item())))"
+          }
+        },
+        "Coverage": {
+          "runAfter": {
+            "Remaining_expired": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "source": "crossref",
+            "format": "rims-crossref-incremental-coverage-v1",
+            "complete": true,
+            "scope_sha256": "{{private.binding003}}",
+            "discovery_enabled": false,
+            "canonical_checkpoint_promotion_authorized": false,
+            "full_refresh": false,
+            "until": "@outputs('Generation_cutoff')",
+            "capture_run": "@workflow()?['run']?['name']",
+            "archive_folder": "@outputs('Run_folder')",
+            "doi_lookup_count": "@length(outputs('Combined_entries'))",
+            "doi_lookups": "@outputs('Combined_entries')",
+            "source_doi_count": "@length(outputs('All_DOIs'))",
+            "source_dois": "@outputs('All_DOIs')",
+            "source_coverage_complete": "@equals(length(body('Combined_keys')),length(outputs('All_DOIs')))",
+            "remaining_work_count": "@sub(length(body('Pending_DOIs')),length(outputs('Batch_DOIs')))",
+            "expired_dois": "@body('Remaining_expired')",
+            "prior_state_file": "@outputs('State_file')",
+            "batch_manifest": "@concat(outputs('Run_folder'),'/manifest.json')",
+            "batch_doi_count": "@length(outputs('Batch_DOIs'))",
+            "baseline_run": "{{private.binding007}}",
+            "refresh_policy": "retain_dated_verified_records_until_explicit_expiry"
+          }
+        },
+        "Save_coverage": {
+          "runAfter": {
+            "Coverage": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "folderPath": "@outputs('Run_folder')",
+              "name": "coverage.json",
+              "body": "@string(outputs('Coverage'))"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Read_coverage": {
+          "runAfter": {
+            "Save_coverage": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat(outputs('Run_folder'),'/coverage.json')",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Verify_coverage": {
+          "runAfter": {
+            "Read_coverage": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(base64(string(outputs('Coverage'))),body('Read_coverage')?['$content']),true,json('COMBINED_COVERAGE_REJECTED'))"
+        },
+        "Save_incremental_checkpoint": {
+          "runAfter": {
+            "Verify_coverage": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "folderPath": "/Documents/CHHHS Research System - DEV/01 Source archive",
+              "name": "@concat('crossref-incremental-coverage-complete-v1-',workflow()?['run']?['name'],'.json')",
+              "body": "@string(outputs('Coverage'))"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Read_incremental_checkpoint": {
+          "runAfter": {
+            "Save_incremental_checkpoint": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat('/Documents/CHHHS Research System - DEV/01 Source archive/',concat('crossref-incremental-coverage-complete-v1-',workflow()?['run']?['name'],'.json'))",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Verify_incremental_checkpoint": {
+          "runAfter": {
+            "Read_incremental_checkpoint": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(base64(string(outputs('Coverage'))),body('Read_incremental_checkpoint')?['$content']),true,json('COMBINED_COVERAGE_REJECTED'))"
+        },
+        "Crossref_Register_Before": {
+          "runAfter": {
+            "Verify_incremental_checkpoint": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItems"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "table": "{{private.binding006}}",
+              "$top": 5000,
+              "$orderby": "ID asc"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "paginationPolicy": {
+              "minimumItemCount": 5000
+            }
+          }
+        },
+        "Crossref_Register_Complete": {
+          "runAfter": {
+            "Crossref_Register_Before": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(less(length(body('Crossref_Register_Before')?['value']),5000),empty(body('Crossref_Register_Before')?['@odata.nextLink'])),true,json('QGIP_SOURCE_GUARD_FAILED'))"
+        },
+        "Crossref_Successful_Entries": {
+          "runAfter": {
+            "Crossref_Register_Complete": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('Coverage')?['doi_lookups']",
+            "where": "@equals(item()?['http_status'],200)"
+          }
+        },
+        "Crossref_Successful_DOIs": {
+          "runAfter": {
+            "Crossref_Successful_Entries": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Crossref_Successful_Entries')",
+            "select": "@toLower(item()?['doi'])"
+          }
+        },
+        "Crossref_Target_Rows": {
+          "runAfter": {
+            "Crossref_Successful_DOIs": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Crossref_Register_Before')?['value']",
+            "where": "@and(contains(body('Crossref_Successful_DOIs'),toLower(trim(string(item()?['field_11'])))),or(equals(item()?['CitationCount_Crossref'],null),contains(outputs('Batch_DOIs'),toLower(trim(string(item()?['field_11']))))))"
+          }
+        },
+        "Crossref_Initialize_Updates": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "CrossrefUpdates",
+                "type": "array",
+                "value": []
+              }
+            ]
+          }
+        },
+        "Crossref_Project_Updates": {
+          "foreach": "@body('Crossref_Target_Rows')",
+          "actions": {
+            "Crossref_Find_Entry": {
+              "runAfter": {},
+              "type": "Query",
+              "inputs": {
+                "from": "@body('Crossref_Successful_Entries')",
+                "where": "@equals(toLower(item()?['doi']),toLower(trim(string(items('Crossref_Project_Updates')?['field_11']))))"
+              }
+            },
+            "Crossref_Require_Entry": {
+              "runAfter": {
+                "Crossref_Find_Entry": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(equals(length(body('Crossref_Find_Entry')),1),true,json('QGIP_SOURCE_GUARD_FAILED'))"
+            },
+            "Crossref_Read_Raw": {
+              "runAfter": {
+                "Crossref_Require_Entry": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetFileContentByPath"
+                },
+                "parameters": {
+                  "dataset": "{{private.binding002}}",
+                  "path": "@concat(first(body('Crossref_Find_Entry'))?['archive_folder'],'/',first(body('Crossref_Find_Entry'))?['file'])",
+                  "inferContentType": false
+                },
+                "retryPolicy": {
+                  "type": "none"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Crossref_Raw": {
+              "runAfter": {
+                "Crossref_Read_Raw": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@json(base64ToString(body('Crossref_Read_Raw')?['$content']))"
+            },
+            "Crossref_Verify_Raw": {
+              "runAfter": {
+                "Crossref_Raw": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(and(equals(outputs('Crossref_Raw')?['status_code'],200),equals(toLower(outputs('Crossref_Raw')?['requested_doi']),toLower(first(body('Crossref_Find_Entry'))?['doi'])),equals(toLower(outputs('Crossref_Raw')?['body']?['message']?['DOI']),toLower(first(body('Crossref_Find_Entry'))?['doi'])),isInt(string(outputs('Crossref_Raw')?['body']?['message']?['is-referenced-by-count']))),true,json('QGIP_SOURCE_GUARD_FAILED'))"
+            },
+            "Crossref_Count": {
+              "runAfter": {
+                "Crossref_Verify_Raw": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@int(outputs('Crossref_Raw')?['body']?['message']?['is-referenced-by-count'])"
+            },
+            "Crossref_Verify_Count": {
+              "runAfter": {
+                "Crossref_Count": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(greaterOrEquals(outputs('Crossref_Count'),0),true,json('QGIP_SOURCE_GUARD_FAILED'))"
+            },
+            "Crossref_Append_Update": {
+              "runAfter": {
+                "Crossref_Verify_Count": [
+                  "Succeeded"
+                ]
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "CrossrefUpdates",
+                "value": {
+                  "ID": "@items('Crossref_Project_Updates')?['ID']",
+                  "doi": "@toLower(trim(string(items('Crossref_Project_Updates')?['field_11'])))",
+                  "before": "@items('Crossref_Project_Updates')?['CitationCount_Crossref']",
+                  "count": "@outputs('Crossref_Count')",
+                  "source_file": "@concat(first(body('Crossref_Find_Entry'))?['archive_folder'],'/',first(body('Crossref_Find_Entry'))?['file'])",
+                  "source_run": "@first(body('Crossref_Find_Entry'))?['capture_run']"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Crossref_Target_Rows": [
+              "Succeeded"
+            ],
+            "Crossref_Initialize_Updates": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach",
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 1
+            }
+          }
+        },
+        "Crossref_Apply_Updates": {
+          "foreach": "@variables('CrossrefUpdates')",
+          "actions": {
+            "Crossref_Read_Target": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "HttpRequest"
+                },
+                "parameters": {
+                  "dataset": "{{private.binding002}}",
+                  "parameters/method": "GET",
+                  "parameters/uri": "_api/web/lists(guid'{{private.binding006}}')/items(@{items('Crossref_Apply_Updates')?['ID']})?$select=Id,field_11,CitationCount_Crossref",
+                  "parameters/headers": {
+                    "Accept": "application/json;odata=verbose"
+                  }
+                },
+                "retryPolicy": {
+                  "type": "none"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Crossref_Verify_Target": {
+              "runAfter": {
+                "Crossref_Read_Target": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(and(equals(body('Crossref_Read_Target')?['d']?['Id'],items('Crossref_Apply_Updates')?['ID']),equals(toLower(trim(string(body('Crossref_Read_Target')?['d']?['field_11']))),items('Crossref_Apply_Updates')?['doi']),equals(body('Crossref_Read_Target')?['d']?['CitationCount_Crossref'],items('Crossref_Apply_Updates')?['before']),not(empty(body('Crossref_Read_Target')?['d']?['__metadata']?['etag']))),true,json('QGIP_SOURCE_GUARD_FAILED'))"
+            },
+            "Crossref_If_Changed": {
+              "actions": {
+                "Crossref_Update_Count": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "HttpRequest"
+                    },
+                    "parameters": {
+                      "dataset": "{{private.binding002}}",
+                      "parameters/method": "POST",
+                      "parameters/uri": "_api/web/lists(guid'{{private.binding006}}')/items(@{items('Crossref_Apply_Updates')?['ID']})",
+                      "parameters/headers": {
+                        "Accept": "application/json;odata=verbose",
+                        "Content-Type": "application/json;odata=verbose",
+                        "IF-MATCH": "@body('Crossref_Read_Target')?['d']?['__metadata']?['etag']",
+                        "X-HTTP-Method": "MERGE"
+                      },
+                      "parameters/body": "@string(setProperty(setProperty(json('{}'),'__metadata',setProperty(json('{}'),'type',body('Crossref_Read_Target')?['d']?['__metadata']?['type'])),'CitationCount_Crossref',items('Crossref_Apply_Updates')?['count']))"
+                    },
+                    "retryPolicy": {
+                      "type": "none"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Crossref_Verify_Target": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {}
+              },
+              "expression": "@not(equals(items('Crossref_Apply_Updates')?['before'],items('Crossref_Apply_Updates')?['count']))",
+              "type": "If"
+            },
+            "Crossref_Read_After": {
+              "runAfter": {
+                "Crossref_If_Changed": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "HttpRequest"
+                },
+                "parameters": {
+                  "dataset": "{{private.binding002}}",
+                  "parameters/method": "GET",
+                  "parameters/uri": "_api/web/lists(guid'{{private.binding006}}')/items(@{items('Crossref_Apply_Updates')?['ID']})?$select=Id,field_11,CitationCount_Crossref",
+                  "parameters/headers": {
+                    "Accept": "application/json;odata=verbose"
+                  }
+                },
+                "retryPolicy": {
+                  "type": "none"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Crossref_Verify_After": {
+              "runAfter": {
+                "Crossref_Read_After": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(and(equals(body('Crossref_Read_After')?['d']?['Id'],items('Crossref_Apply_Updates')?['ID']),equals(toLower(trim(string(body('Crossref_Read_After')?['d']?['field_11']))),items('Crossref_Apply_Updates')?['doi']),equals(body('Crossref_Read_After')?['d']?['CitationCount_Crossref'],items('Crossref_Apply_Updates')?['count'])),true,json('QGIP_SOURCE_GUARD_FAILED'))"
+            }
+          },
+          "runAfter": {
+            "Crossref_Project_Updates": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach",
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 1
+            }
+          }
+        },
+        "Crossref_List_Receipt": {
+          "runAfter": {
+            "Crossref_Apply_Updates": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "source": "crossref",
+            "source_run": "@outputs('Coverage')?['capture_run']",
+            "list_update_run": "@workflow()?['run']?['name']",
+            "source_doi_count": "@outputs('Coverage')?['source_doi_count']",
+            "updates": "@variables('CrossrefUpdates')",
+            "update_count": "@length(variables('CrossrefUpdates'))",
+            "verified": true,
+            "field_scope": [
+              "CitationCount_Crossref"
+            ]
+          }
+        },
+        "Crossref_Save_List_Receipt": {
+          "runAfter": {
+            "Crossref_List_Receipt": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "folderPath": "@outputs('Run_folder')",
+              "name": "@concat('register-update-',workflow()?['run']?['name'],'.json')",
+              "body": "@string(outputs('Crossref_List_Receipt'))"
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Crossref_Read_List_Receipt": {
+          "runAfter": {
+            "Crossref_Save_List_Receipt": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "{{private.binding002}}",
+              "path": "@concat(outputs('Run_folder'),'/register-update-',workflow()?['run']?['name'],'.json')",
+              "inferContentType": false
+            },
+            "retryPolicy": {
+              "type": "none"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Crossref_Verify_List_Receipt": {
+          "runAfter": {
+            "Crossref_Read_List_Receipt": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(base64(string(outputs('Crossref_List_Receipt'))),body('Crossref_Read_List_Receipt')?['$content']),true,json('QGIP_SOURCE_GUARD_FAILED'))"
+        }
+      }
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "connectionName": "{{private.binding008}}",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "displayName": "SharePoint",
+        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+        "brandColor": "",
+        "tier": "Standard",
+        "apiName": "sharepointonline",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      }
+    },
+    "state": "Stopped"
+  },
+  "bindings": [
+    {
+      "key": "binding001",
+      "occurrences": 1
+    },
+    {
+      "key": "binding002",
+      "occurrences": 39
+    },
+    {
+      "key": "binding003",
+      "occurrences": 4
+    },
+    {
+      "key": "binding004",
+      "occurrences": 1
+    },
+    {
+      "key": "binding005",
+      "occurrences": 4
+    },
+    {
+      "key": "binding006",
+      "occurrences": 7
+    },
+    {
+      "key": "binding007",
+      "occurrences": 3
+    },
+    {
+      "key": "binding008",
+      "occurrences": 1
+    }
+  ]
+}

@@ -7,7 +7,7 @@ This document describes the four deployment profiles maintained in `powerplatfor
 | Profile | Environment | Managed | Allow Live Writes | Purpose |
 | --- | --- | --- | --- | --- |
 | `local` | None (repo-only) | No | No | Repo validation without live Power Platform writes |
-| `development` | Dylan (dev) | No | Yes | Unmanaged development in the Dylan environment |
+| `development` | Queensland Health development, configured privately | No | No | Validate the unmanaged solution before authorised deployment |
 | `test` | Placeholder | No | No (gated) | Shared test import after development validation |
 | `enterprise` | Placeholder | Yes | No (gated) | Future managed deployment with Azure/Entra |
 
@@ -29,14 +29,11 @@ The local profile does not require environment authentication. All checks operat
 
 ### Development Profile
 
-Targets the Dylan Power Platform development environment. This is the primary active live-write profile.
+Set the environment URL and account in the private Queensland Health development profile. The checked-in profile disables live writes.
 
-**Prerequisites:**
-- Authenticated PAC session (`pac auth list` shows the Dylan environment)
-- Generated local settings file (`powerplatform/settings/deployment-settings.local.json`)
-- No placeholder values in local settings
+Use the saved Queensland Health PAC profile and verify its exact environment. Generate local settings in the private profile and resolve any placeholders before deployment.
 
-**Workflow:**
+Check readiness and generate settings before any authorised deployment.
 ```powershell
 # 1. Confirm environment readiness
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\Get-EnvironmentReadiness.ps1
@@ -44,15 +41,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\Get-EnvironmentReadi
 # 2. Generate local settings
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\New-LocalDeploymentSettings.ps1
 
-# 3. Import solution
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\Import-Solution.ps1 `
-  -TargetProfileName development `
-  -SettingsFile powerplatform/settings/deployment-settings.local.json `
-  -PublishChanges
-
-# 4. Capture deployment evidence
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\New-DylanDeploymentEvidence.ps1
 ```
+
+After an authorised deployment, use the deployment verifier with the exact environment and app ID. Set `CAREOPS_DECISIONS_ACCOUNT` in the private profile to the expected Queensland Health account.
 
 ### Test Profile
 

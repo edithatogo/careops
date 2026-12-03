@@ -42,6 +42,48 @@ conductor/tracks/*
 !conductor/tracks/portfolio_maximal_governance_20260711/
 !conductor/tracks/fix-flow-corruption/
 !conductor/tracks/fix-flow-corruption/**
+
+# Reviewed recovery evidence and tools only; other material in this track stays ignored.
+!conductor/tracks/recovered_source_integration_20261115/
+conductor/tracks/recovered_source_integration_20261115/*
+!conductor/tracks/recovered_source_integration_20261115/index.md
+!conductor/tracks/recovered_source_integration_20261115/spec.md
+!conductor/tracks/recovered_source_integration_20261115/plan.md
+!conductor/tracks/recovered_source_integration_20261115/evidence.md
+!conductor/tracks/recovered_source_integration_20261115/metadata.json
+!conductor/tracks/recovered_source_integration_20261115/source-manifest.json
+!conductor/tracks/recovered_source_integration_20261115/source-dispositions.json
+!conductor/tracks/recovered_source_integration_20261115/p1-handoff.md
+!conductor/tracks/recovered_source_integration_20261115/p6-handoff.md
+!conductor/tracks/recovered_source_integration_20261115/p6-observed-reconciliation.json
+!conductor/tracks/recovered_source_integration_20261115/p2-qualification.md
+!conductor/tracks/recovered_source_integration_20261115/p5-qualification.md
+!conductor/tracks/recovered_source_integration_20261115/p5-source-metadata.json
+!conductor/tracks/recovered_source_integration_20261115/p4-mjp-selection-ledger.json
+!conductor/tracks/recovered_source_integration_20261115/p4-owner-handoff.md
+!conductor/tracks/recovered_source_integration_20261115/p3-metrics-handoff.md
+!conductor/tracks/recovered_source_integration_20261115/p2-mapping-candidate.md
+!conductor/tracks/recovered_source_integration_20261115/p1-reconciliation.json
+!conductor/tracks/recovered_source_integration_20261115/tools/
+conductor/tracks/recovered_source_integration_20261115/tools/*
+!conductor/tracks/recovered_source_integration_20261115/tools/verify_p1.py
+!conductor/tracks/recovered_source_integration_20261115/tools/p6_reconciliation.py
+!conductor/tracks/recovered_source_integration_20261115/tools/catalogue_p2_oracle.py
+!conductor/tracks/recovered_source_integration_20261115/tools/p5_gold_assurance.py
+!conductor/tracks/recovered_source_integration_20261115/tools/p5_assurance.py
+!conductor/tracks/recovered_source_integration_20261115/tools/fatigue_p4_candidate.py
+!conductor/tracks/recovered_source_integration_20261115/tools/metrics_p3_candidate.py
+!conductor/tracks/recovered_source_integration_20261115/tools/catalogue_mapping_candidate.py
+!conductor/tracks/recovered_source_integration_20261115/tests/
+conductor/tracks/recovered_source_integration_20261115/tests/*
+!conductor/tracks/recovered_source_integration_20261115/tests/test_verify_p1.py
+!conductor/tracks/recovered_source_integration_20261115/tests/test_p6_reconciliation.py
+!conductor/tracks/recovered_source_integration_20261115/tests/test_catalogue_p2_oracle.py
+!conductor/tracks/recovered_source_integration_20261115/tests/test_p5_gold_assurance.py
+!conductor/tracks/recovered_source_integration_20261115/tests/test_p5_assurance.py
+!conductor/tracks/recovered_source_integration_20261115/tests/test_fatigue_p4_candidate.py
+!conductor/tracks/recovered_source_integration_20261115/tests/test_metrics_p3_candidate.py
+!conductor/tracks/recovered_source_integration_20261115/tests/test_catalogue_mapping_candidate.py
 conductor/*.md
 !conductor/index.md
 !conductor/product.md
@@ -117,7 +159,38 @@ modules/clinical-hub-core/tests/*
 
 # Reviewed implemented-service planning continuation.
 !conductor/implemented-service-gap-plan-20261102.md
-
 # Checkout-local environments required by the retained privacy hook chain.
 .venv-careops-privacy-hooks/
 .venv-careops-presidio/
+
+!conductor/tracks/medical_onboarding_20261103/
+conductor/tracks/medical_onboarding_20261103/*
+!conductor/tracks/medical_onboarding_20261103/index.md
+!conductor/tracks/medical_onboarding_20261103/spec.md
+!conductor/tracks/medical_onboarding_20261103/plan.md
+!conductor/tracks/medical_onboarding_20261103/metadata.json
+
+# Agent plugins and local configs
+.agents/
+
+!conductor/tracks/suite_ci_delivery_20261018/privacy-rollout-20261103.md
+!conductor/tracks/suite_ci_delivery_20261018/privacy-original-adoption-20261103.md
+!conductor/tracks/suite_ci_delivery_20261018/publication-readiness-20261103.md
+
+# Reviewed standard-suite source track and repo-local helper environment.
+.venv-careops/
+!conductor/tracks/standard_suite_20261108/
+!conductor/tracks/standard_suite_20261108/**
+
+# Organisation-specific and CHHHS exclusions: keep all CHHHS-related material excluded from git
+modules/careops-rims/*CHHHS*
+modules/careops-rims/*chhhs*
+modules/careops-rims/powerbi/
+modules/careops-rims/reports/
+modules/careops-rims/conductor/tracks/chhhs_*
+modules/careops-ppg/solutions/CHHHSPPGWorkbench/
+modules/careops-ppg/*CHHHS*
+modules/careops-ppg/*chhhs*
+powerbi/CHHHS*
+reports/CHHHS*
+solutions/CHHHSPPGWorkbench/

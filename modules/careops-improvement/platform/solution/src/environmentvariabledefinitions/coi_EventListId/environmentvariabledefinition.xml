@@ -1,0 +1,9 @@
+<environmentvariabledefinition schemaname="coi_EventListId">
+  <displayname default="EventListId">
+    <label description="EventListId" languagecode="1033" />
+  </displayname>
+  <introducedversion>0.1.0.2</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <type>100000000</type>
+</environmentvariabledefinition>

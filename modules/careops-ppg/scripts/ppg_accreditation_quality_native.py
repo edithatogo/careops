@@ -1,5 +1,3 @@
-# Copyright 2026 PPG Workbench contributors
-# SPDX-License-Identifier: Apache-2.0
 """Pure native-row projection for a bounded fictional quality example."""
 from copy import deepcopy
 from hashlib import sha256

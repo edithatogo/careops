@@ -92,12 +92,13 @@
     {
       "name": "careops-rims",
       "path": "modules/careops-rims",
-      "github": "https://github.com/edithatogo/careops-rims.git",
+      "github": "https://github.com/edithatogo/careops.git",
       "primaryBranch": "main",
-      "materialization": "submodule",
+      "materialization": "integrated-source",
       "promotionGate": "optional exact reviewed public source; private publication records, report/model/flow bindings and native owners remain separate",
-      "publicSourceRepository": "https://github.com/edithatogo/careops-rims",
-      "publicSourceCommit": "8fdc68f09a2bdbb9dc1ab0bc39743e810fef6714"
+      "sourceBaseline": "8fdc68f09a2bdbb9dc1ab0bc39743e810fef6714",
+      "sourceProvenance": "modules/careops-rims/SOURCE_PROVENANCE.json",
+      "legacyRepository": "https://github.com/edithatogo/careops-rims"
     },
     {
       "name": "careops-ppg",
@@ -117,7 +118,7 @@
       "sourceQualification": "independent-rust-source",
       "promotionGate": "optional exact reviewed public Rust source; Kairos/runtime and operational evidence remain independently owned",
       "publicSourceRepository": "https://github.com/edithatogo/careops-sim",
-      "publicSourceCommit": "6ffd51392303cb08d249f71fbfdd8025771fcb55"
+      "publicSourceCommit": "e013dcbfff4fa5ac2c0e60d03b06d3a11f75afc1"
     },
     {
       "name": "careops-workforce",

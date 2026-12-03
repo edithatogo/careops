@@ -1,3 +1,5 @@
+# Portfolio tracks
+
 ## AHPRA registration assurance integration — 13 November 2026
 
 - [~] [Registration assurance integration contract, reference source and Conductor plan](tracks/registration_assurance_20261113/index.md): optional registration evidence service, 1.0/1.1 machine contract, synthetic qualification/review/job/coverage source and RA-T01–RA-T26 track. **Partial source only**; no AHPRA verification rights, native deployment, alerts, SoCP writes or live PIE connection. Elaborates N09.04 without replacing Decisions-owned registration/SoCP authority.
@@ -8,6 +10,9 @@
 
 - [ ] [Independent Medical Job Planning module, Power Platform native implementation and optional CareOps integrations](tracks/medical_job_planning_20261113/index.md): source ZIP v0.4.2 assessed; 72 granular tasks (10 W-1 pre-implementation decisions and 62 W0–W6 implementation work packages), MoSCoW business requirements, [normative integration contract](tracks/medical_job_planning_20261113/integration-contract.md), v1 JSON Schema, typed session input, metric dictionary, semantic validation, and positive/negative synthetic fixtures. **Planning only.** No source admission, native deployment, policy adoption, module activation or operational acceptance is claimed. Existing Workforce BI is an independent read-only consumer with its original feed/model authority.
 
+## Virtual clinical registry design and Conductor setup — 13 November 2026
+
+- [~] [Federated clinical registries, registry-as-code and governed Fabric consumption](tracks/virtual_clinical_registry_20261113/index.md) — source-only specification/design and workspace setup; existing Conductor gitlink preserved, native Gemini activation and clinical connectivity unverified. Keep existing clinical-data-catalogue, Rhapsody–Databricks–MSSQL and custodianship authorities unchanged.
 ## RIMS maximal utilisation of existing data — 10 November 2026
 
 - [~] [Full retained-field use and consumer coverage track](tracks/rims_full_data_utilisation_20261110/index.md): 17 existing source integrations, 136 granular source-specific tasks, source-only nested field/quality profiler, explicit mapped/retained/excluded/unassessed classifications and a cross-source analytical coverage scorecard. This is not native accepted reporting or complete provider acquisition. No new Trove/API collectors or premium/Copilot core dependencies.
@@ -22,7 +27,14 @@
 - Four medallion JSON Schemas, six vertical contracts, flow documentation generator, non-premium SharePoint import templates and Power BI coded-field source audit are committed for source qualification. Generated 36-flow BPMN/diagram package remains a local artifact, not repository source.
 - Preserve original exported SharePoint internal columns; do not assert live Power BI model, scorecard or paginated-report remediation, permission changes or approval. Trove and other new sources remain roadmap-only until existing raw-field utilisation gaps are closed. Existing RIM-01–21 and RMD-05 owners retain their native boundaries.
 
-# Portfolio tracks
+## Current standard-suite integration — 8 November 2026
+
+- [~] [Standard core, optional modules, SharePoint bootstrap and source migration](tracks/standard_suite_20261108/index.md). Coordinates existing tracks; native qualification and protected merge remain open.
+
+
+## Recovered source integration — 15 November 2026
+
+- [~] [Supporting recovery, source dispositions and owner handoffs](tracks/recovered_source_integration_20261115/index.md) — P1 reconstruction, owner comparison and evidence verifier implemented; source admission and integration acceptance pending. Supports the existing suite coordinator and module owners. No runtime import or native qualification is claimed.
 
 ## Optional local-model qualification (proposed, 8 November 2026)
 
@@ -51,6 +63,14 @@
   *Link: [./tracks/credentialing_release_20260910/](./tracks/credentialing_release_20260910/)*
 
 ---
+
+- [ ] **Track: Junior medical onboarding with manager and delegate approvals**
+  *Link: [Specification and implementation packets](tracks/medical_onboarding_20261103/index.md)*
+
+## Innovation and improvement
+
+- [~] **Track: Innovation and Improvement Register**
+  *Link: [Module tracks and current delivery scope](../modules/careops-improvement/conductor/tracks.md)*
 
 ## Native Microsoft production lifecycle
 
@@ -127,6 +147,10 @@ separate. Existing Approve is maintenance, not a duplicate import.
 
 - [~] **Track: Suite CI/CD qualification and implementation**
   *Link: [./tracks/suite_ci_delivery_20261018/index.md](./tracks/suite_ci_delivery_20261018/index.md)*
+
+  Current continuation: [PVR-00–10 private protection and exposure rollout](tracks/suite_ci_delivery_20261018/privacy-rollout-20261103.md).
+  Installed parent hooks active; PR240 unmerged with required blockers. Assessment,
+  candidate triage and template/other-repository/channel adoption are not complete.
 
 - [~] **Track: Python 3.15 migration and qualification**
   *Link: [./tracks/python315_qualification_20261023/index.md](./tracks/python315_qualification_20261023/index.md)*
@@ -380,6 +404,18 @@ the exact API Hub preauthorisation hold remains. Keep H2 incomplete and unarchiv
 
 The existing track ID is retained solely for provenance. **M0** source/auth/permissions readiness → **M1** two Lists/one Library with native forms/views → **M2** quality and logical medallion → **M3** optional CareOps references → **M4** advanced discovery/features. No bespoke SPFx React or CKAN runtime, no premium/Copilot baseline. Organisation-neutral; no deployment claim.
 
+## CareOps Workforce: CHHHS medical job planning — Power Apps bootstrap (11 November 2026)
+
+- [ ] [Medical job planning Canvas App: reusable PnP timesheet vs fresh SharePoint-generated app, standard connector design and qualified solution packaging](../modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/index.md). This is a proposed source and native commissioning track, not an approved CHHHS PPG or production deployment.
+
+---
+
+## Technical engineering frontier — 11 November 2026
+
+- [ ] **Track: executable agent harness, context engineering, privacy, quality, security, automation and reproducibility**
+  *Link: [./tracks/engineering_frontier_20261111/](./tracks/engineering_frontier_20261111/)*
+
+This coordinates missing cross-cutting engineering acceptance, not a new mandatory runtime or governance layer. Existing suite CI, native N01–N12, module-specific tracks and PR owners retain their work. Start with hosted CI restoration (#301), technical baseline and deterministic task/context/tool contracts. The full requirements, design, acceptance contracts and granular implementation plan are in the linked track. Nothing in this planning entry establishes implementation, hosted CI success, native qualification or a production deployment.
 ## Decisions × Clinical Hub reporting — 11 November 2026
 
 - [~] [Versioned analytics/semantic model, interactive dashboard and paginated governance report programme](tracks/decisions_clinical_hub_reporting_20261111/index.md)
@@ -404,3 +440,38 @@ This is **parent Conductor planning only**. It reconciles the existing RIMS auth
   *Link: [../modules/careops-ppg/conductor/tracks/policy_accreditation_20261111/index.md](../modules/careops-ppg/conductor/tracks/policy_accreditation_20261111/index.md)*
 
 Parent scope is source/workflow coordination only. The PPG module owns the implementation and its existing graph, policy editions, source surveillance and native adapters. Source-only projection does not qualify native deployment or an accreditor's judgement.
+
+## Robustness extensions — 13 November 2026
+
+- [~] [18 Diversity uncertainty and classification coverage](tracks/chhhs_public_bibliometrics_20261112/18_diversity_uncertainty/index.md) — tested paper/year-block resampling, independent taxonomy validation pending.
+- [~] [19 Historical forecast interval audit](tracks/chhhs_public_bibliometrics_20261112/19_forecast_calibration/index.md) — one-step prequential errors, CI and independent calibration pending.
+
+## CHHHS frontier science-of-science source additions — 13 November 2026
+
+- [~] [16 Source-only fractional thematic diversity](tracks/chhhs_public_bibliometrics_20261112/16_portfolio_diversity/index.md): implemented, six local tests green, independent CI/review pending.
+- [~] [17 CHHHS branded frontier symposium deck](tracks/chhhs_public_bibliometrics_20261112/17_frontier_symposium_deck/index.md): PPTX/PDF produced and locally rendered, scientific/controlled-template review pending.
+
+## Frontier science-of-science implementation — 13 November 2026
+
+- [~] [09 Field-normalised influence](tracks/chhhs_public_bibliometrics_20261112/09_normalised_impact/index.md)
+- [~] [10 Thematic evolution and co-occurrence](tracks/chhhs_public_bibliometrics_20261112/10_thematic_evolution/index.md)
+- [~] [11 Multilayer citation/coauthorship networks](tracks/chhhs_public_bibliometrics_20261112/11_multilayer_networks/index.md)
+- [~] [12 Forecast validation and prospective models](tracks/chhhs_public_bibliometrics_20261112/12_forecasting_validation/index.md)
+- [ ] [13 Population-health research priority alignment](tracks/chhhs_public_bibliometrics_20261112/13_need_alignment/index.md)
+- [ ] [14 Research translation and health-economic impact](tracks/chhhs_public_bibliometrics_20261112/14_translation_value/index.md)
+- [ ] [15 Scientometric reproducibility and external validation](tracks/chhhs_public_bibliometrics_20261112/15_reproducibility/index.md)
+
+Only well-defined source-only components currently have an implementation; no entire frontier track is archived before independent acceptance.
+
+## Rapid CHHHS research symposium evidence pathway — 12 November 2026
+
+- [~] [Track 00: recover labelled RIMS records or produce clearly provisional public-only cohort](tracks/chhhs_public_bibliometrics_20261112/00_rapid-symposium-intelligence/index.md). Source-level requirements, executable plan and data-availability audit added; original accepted 1,344-record row-level dataset not present in inspected Git trees. No analytical dataset or presentation falsely claimed.
+
+## CHHHS public publications and bibliometrics — 12 November 2026
+
+- [~] [Eight public-data bibliometric Conductor tracks](tracks/chhhs_public_bibliometrics_20261112/index.md): RIMS source boundary, historical affiliation, public metadata harvest, CSL-JSON record linkage, annual bibliometrics, citation/collaboration graphs, versioned analytics and independent verification. **Planning only; Gemini CLI activation, new data collection and hosted validation pending.** Existing RIMS source owners and historical 1,344-publication baseline remain unchanged.
+
+<!-- external-research-observatory-20261119 -->
+## External research intelligence observatory — 19 November 2026
+
+- [~] [Six-tier CHHHS external research observatory](tracks/chhhs_research_observatory_20261119/index.md): source consolidation, scientometric enrichment, annotated figures, funding/trial translation, population-health comparison and validation. Separate from private RIMS adjudication; source components implemented but independent acceptance and native credentials remain pending.

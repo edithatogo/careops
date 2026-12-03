@@ -15,6 +15,8 @@ def index(plan):
     """Use prepared exact identities and raw values, never fuzzy title matching."""
     if not plan.get('source') or not re.fullmatch('[0-9a-f]{64}', plan.get('sourceSha256', '')):
         raise ValueError('source provenance required')
+    if type(plan['inputCount']) is not int or plan['inputCount'] < 0:
+        raise ValueError('inputCount must be a non-negative integer')
     raw = {r['sourceRow']: r['fields'] for r in plan['rawRecords']}
     if len(raw) != len(plan['rawRecords']) or len(raw) != plan['inputCount']:
         raise ValueError('raw row accounting mismatch')
@@ -28,7 +30,11 @@ def index(plan):
         if any(not k.startswith('source') for k in fields):
             raise ValueError('non-source field in raw record')
         result[uid] = fields
-    if len(result) + len(plan['exceptions']) != plan['inputCount']:
+    exception_rows = [exception.get('row') for exception in plan['exceptions']]
+    if (len(result) + len(exception_rows) != plan['inputCount'] or
+            len(set(exception_rows)) != len(exception_rows) or
+            used_rows & set(exception_rows) or
+            used_rows | set(exception_rows) != set(raw)):
         raise ValueError('identity accounting mismatch')
     return result
 

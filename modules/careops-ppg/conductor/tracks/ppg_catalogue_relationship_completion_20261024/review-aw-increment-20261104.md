@@ -1,0 +1,11 @@
+# Retained relationship review increment AW
+
+The retained documentary review produced 18 Proposed relationship records: 16 from the AV review and two from the prior AR review. Eight records express a bounded device/software dependency and ten record documentary references. The records preserve retained source and target edition hashes; they do not establish current authority, exact cited-edition equivalence, clinical acceptance, applicability or compliance.
+
+The frozen plan was checked against fresh native source UID, capture and original-byte readbacks. All source and target passages, including 24 AV source quotations, were checked against pinned extracted text. For two sources, fresh extraction from the retained PDF reproduced the frozen text hash after the mutable local extraction had drifted. The native batch returned and read back all 18 records exactly, with unchanged prior relationships and zero replay creates.
+
+The existing completed assessments for items 57 and 255 were revalidated against the resulting complete relationship snapshot, with 33 and 35 exact-edition findings respectively. Each append retained its original completion, all prior addenda and human fields. Inventory keys and counts were reconciled and read back for the 11 affected assessments. The nine newly linked source assessments remain incomplete.
+
+The endpoint review used case-specific retained-body evidence, including exact native UID, capture, original and text hashes and the applicable retained review; it did not alter source identity or clear a source hold. The source 160 native evidence manifest was unchanged. Printed identifiers, editions and unresolved chronology or governance assertions remain distinct from catalogue and current-authority claims. Negative checks on the private adapters rejected altered UID, original or text hash, version token and relationship membership.
+
+Terminal native readback: 998 catalogue identities, 998 assessments and 1,523 relationship records. Private evidence, immutable review packets, exact-target readbacks, send journals and replay receipts are retained outside the repository. The increment does not complete source reviews or authorise clinical use, publication or activation.

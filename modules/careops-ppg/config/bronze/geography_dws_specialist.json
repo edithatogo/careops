@@ -1,0 +1,105 @@
+{
+  "dataset_id": "geography_dws_specialist",
+  "flow_name": "bronze_geography_dws_specialist_intake",
+  "schema_version": 1,
+  "download_url": "https://data.gov.au/data/dataset/126a92c5-988b-4912-a358-b625c1232ef6/resource/4837bd3e-aaf9-4bed-99a9-e728505caa80/download/dws_2023b-1.zip",
+  "metadata_url": "https://data.gov.au/data/api/3/action/package_show?id=district-of-workforce-shortage-specialist-layers",
+  "layers": [
+    {
+      "name": "DWS_2023b.dbf",
+      "fields": [
+        {
+          "name": "SA3",
+          "type": "N",
+          "length": 10,
+          "decimals": 0
+        },
+        {
+          "name": "SA3_Name",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        },
+        {
+          "name": "Diagnostic",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        },
+        {
+          "name": "Anaestheti",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        },
+        {
+          "name": "Cardiology",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        },
+        {
+          "name": "Psychiatry",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        },
+        {
+          "name": "Obstetrics",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        },
+        {
+          "name": "Ophthalmol",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        },
+        {
+          "name": "General",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        },
+        {
+          "name": "Oncology",
+          "type": "C",
+          "length": 254,
+          "decimals": 0
+        },
+        {
+          "name": "SHAPE_Leng",
+          "type": "F",
+          "length": 19,
+          "decimals": 11
+        },
+        {
+          "name": "SHAPE_Area",
+          "type": "F",
+          "length": 19,
+          "decimals": 11
+        }
+      ],
+      "crs_wkt": "GEOGCS[\"GCS_GDA_1994\",DATUM[\"D_GDA_1994\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]"
+    }
+  ],
+  "key_fields": [],
+  "licence": {
+    "title": "Creative Commons Attribution 2.5 Australia",
+    "url": "http://creativecommons.org/licenses/by/2.5/au/"
+  },
+  "attribution": "District of Workforce Shortage specialist; Australian Government Department of Health, Disability and Ageing",
+  "acquisition_max_bytes": 134217728,
+  "archive_max_decoded_bytes": 536870912,
+  "archive_max_members": 100,
+  "minimum_free_bytes": 536870912,
+  "shape_types": [
+    0,
+    5
+  ],
+  "source_value_policy": "All features, fixed-width DBF source values/raw records, source CRS and exact original archives. No reprojection, ring reorientation, repair, simplification, eligibility computation or HHS joins.",
+  "dbf_encoding": "utf-8",
+  "dbf_encoding_basis": "Publisher CPG UTF-8",
+  "key_policy": "complete_source_attributes_and_shape_content"
+}

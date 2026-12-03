@@ -16,6 +16,7 @@
         "DataCite",
         "Europe PMC",
         "OpenAlex",
+        "Semantic Scholar",
         "OpenCitations"
       ],
       "identity": [
@@ -51,92 +52,98 @@
         "research impact with uncertainty"
       ],
       "contract": "portfolio/rims/contracts/domains/publications.schema.json",
+      "analysis_contract": "modules/careops-rims/contracts/publication-analysis.json",
       "tasks": [
         {
           "id": "RIM-V-PUBLICATIONS-B01",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Inventory source file/path/revision and provider licence, whether source can legally be retained",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         },
         {
           "id": "RIM-V-PUBLICATIONS-B02",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Capture full original payload and arrays with provenance/checksum/pagination/partial status",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         },
         {
           "id": "RIM-V-PUBLICATIONS-B03",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Write Bronze dictionary, sample fixtures and measured raw-field completeness receipt",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         },
         {
           "id": "RIM-V-PUBLICATIONS-S01",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Define canonical stable IDs, type/cardinality, null and date/time semantics",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         },
         {
           "id": "RIM-V-PUBLICATIONS-S02",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Implement deterministic transforms retaining unmapped licensed fields and mapping lineage",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         },
         {
           "id": "RIM-V-PUBLICATIONS-S03",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Test duplicate, conflicting, missing and versioned assertions; preserve all source evidence",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         },
         {
           "id": "RIM-V-PUBLICATIONS-G01",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Define Gold grain/population, review authority, RLS and denominator contracts",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         },
         {
           "id": "RIM-V-PUBLICATIONS-G02",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Implement non-premium CSV/HTML/Lists business view and sourced KPI definitions",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         },
         {
           "id": "RIM-V-PUBLICATIONS-G03",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Map each Gold dimension to actual semantic model, dashboard, scorecard and RDL consumption",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         },
         {
           "id": "RIM-V-PUBLICATIONS-P01",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Specify decision question, uncertainty metric and permitted intelligence action",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         },
         {
           "id": "RIM-V-PUBLICATIONS-P02",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Compute evidence-backed intelligence using Gold sources with source snapshot identity",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         },
         {
           "id": "RIM-V-PUBLICATIONS-P03",
-          "status": "pending",
+          "status": "completed",
           "instruction": "Enforce human sign-off, audit and reversal for issuance/action; test failures",
           "done_when": "source-qualified input/output SHA, tests and explicit source/native/business evidence",
-          "acceptance": "not operationally qualified"
+          "acceptance": "selected technical scope"
         }
-      ]
+      ],
+      "technical_closeout": {
+        "scope": "Selected eight-source baseline and controlled correction and withdrawal reporting",
+        "evidence": "../../../modules/careops-rims/docs/PUBLICATION_WIDER_TECHNICAL.md#conductor-contract-closeout",
+        "operations": "../../../modules/careops-rims/conductor/IMPLEMENTATION_AND_OPERATIONS.md"
+      }
     },
     "people": {
       "sources": [

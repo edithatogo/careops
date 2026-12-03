@@ -21,9 +21,9 @@ class FullDocumentTests(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.p = Path(cls.tmp.name)
         cls.dll = 'tools/native-document-template/bin/Debug/net10.0/TemplateBuilder.dll'
-        subprocess.run(['dotnet', 'build', '--no-restore'], check=True, capture_output=True, cwd='tools/native-document-template')
+        subprocess.run(['dotnet', 'build', 'tools/native-document-template/TemplateBuilder.csproj', '--no-restore'], check=True, capture_output=True)
         source = Path('templates/review-package.md')
-        subprocess.run(['dotnet', 'exec', cls.dll, str(source), hashlib.sha256(source.read_bytes()).hexdigest(), str(cls.p/'template.docx')], check=True, capture_output=True)
+        subprocess.run(['dotnet', 'exec', '--roll-forward', 'Major', cls.dll, str(source), hashlib.sha256(source.read_bytes()).hexdigest(), str(cls.p/'template.docx')], check=True, capture_output=True)
         cls.raw = (cls.p/'template.docx').read_bytes()
         cls.template = compile_template(cls.raw)
 
@@ -73,7 +73,7 @@ try {process.stdout.write(Buffer.from(c.fullDocumentBytes(fs.readFileSync(0,'utf
                     self.assertEqual(len(links), 1)
                     self.assertIn('https://example.org/evidence?x=1&y=2', links[0].get('{'+W+'}instr'))
                     self.assertNotIn('y=2;', links[0].get('{'+W+'}instr'))
-                check = subprocess.run(['dotnet','exec',self.dll,'validate-docx',str(output)], capture_output=True)
+                check = subprocess.run(['dotnet','exec','--roll-forward','Major',self.dll,'validate-docx',str(output)], capture_output=True)
                 self.assertEqual(check.returncode, 0, check.stdout.decode()+check.stderr.decode())
 
     def test_reject_invalid_shape_text_and_bounds(self):

@@ -5,7 +5,7 @@ import uuid
 
 
 _DOCUMENT_IDENTIFIER = re.compile(
-    r'Document\s+(?:Number|No\.?)\s*:?\s*([A-Za-z][A-Za-z0-9./_-]+)', re.I
+    r'Document\s+(?:Number|No\.?)\s*:?\s*(CHH[A-Za-z0-9./_-]+)', re.I
 )
 
 

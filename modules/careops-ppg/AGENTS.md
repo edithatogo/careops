@@ -5,7 +5,9 @@ contracts and fictional fixtures only. Keep operational records, real policy
 content, personal details, tenant/resource bindings and receipts outside Git.
 Do not import another project's Git history or delivery records.
 
-Prefer SharePoint structured document generation for maintained structured outputs.
+Default to the maintained non-premium Word/library-column/manual document route.
+Retain SharePoint structured document generation as an explicitly selected optional
+Copilot profile. PPG owns policy management; standards/accreditation are optional.
 Qualify the exact route and actual output before replacing a working fallback.
 Preserve edits, source/template identity, output revisions and issued history.
 Technical generation never supplies review, approval or permission to circulate.
@@ -21,6 +23,20 @@ secret detection or suppress content findings to publish operational material.
 For modular source delivery, read `conductor/suite-delivery.md` and the ordered
 queue in `.careops/module.json`. Preserve the portable boundaries above, qualified
 CI and current native/file owners. Source guidance does not authorise deployment.
+
+## Browser access — user direction, 5 November 2026
+
+Use only the Codex internal browser unless the user explicitly states otherwise.
+This covers opening/loading pages, browsing, web interactions, sign-in,
+reauthentication and browser QA. A generic CLI-first preference is not an
+exception for those operations. Local build, test and file operations are separate.
+A task-specific CLI/API instruction applies only to the operations it explicitly
+covers; it does not authorise external-browser use or CLI-based sign-in.
+If the internal browser is unavailable or cannot complete a required step, report
+the specific limitation instead of silently substituting another browser.
+Preserve authentication ownership, credentials, consent and access boundaries.
+This supersedes older Neo/external-browser references.
+
 
 ## Required runtime — latest supplied user instructions
 

@@ -5,6 +5,13 @@ async function applyCaptureMetadata(base, libraryId, rows, state) {
   const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');
   state.state='running';state.receipts=[];
   try {
+    const allowedFields=new Set(['PPGCaptureSHA256','PPGCaptureSourceURL','PPGCaptureDate','PPGOriginalFilename','PPGCaptureOrigins','PPGSourceURLKey','PPGCaptureKind','PPGCaptureEditionEvidence']);
+    // Validate the whole batch before any native operation, including metadata writes.
+    for(const row of rows){
+      if(!row.fields||typeof row.fields!=='object'||Array.isArray(row.fields))throw Error('Capture metadata object required');
+      for(const key of Object.keys(row.fields))if(!allowedFields.has(key))throw Error('Field outside capture metadata scope '+key);
+      if(Object.hasOwn(row.fields,'PPGCaptureSHA256')&&row.fields.PPGCaptureSHA256!==row.sha256)throw Error('Capture hash metadata differs from byte pin');
+    }
     for(const row of rows){
       const file=base+"/_api/web/GetFileByServerRelativePath(decodedurl='"+row.path.replaceAll("'","''")+"')";
       const before=await get(file+'?$select=UniqueId,Length');

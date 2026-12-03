@@ -30,6 +30,29 @@ class QualifiedChecks(unittest.TestCase):
         with patch.object(checks,'tracked',return_value=[]):
             with self.assertRaises(ValueError):checks.check_dependencies()
 
+    def test_dependency_selection_includes_hash_locked_text_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            files = {
+                'module/requirements-dev.txt': 'fictional==1 --hash=sha256:abcd\n',
+                'module/requirements-runtime.txt': 'fictional==1\n',
+                'module/requirements-other.txt': 'fictional==1 --hash  sha256:abcd\n',
+                'module/requirements-ci.lock': 'fictional==1\n',
+                'module/uv.lock': 'version = 1\n',
+                'module/.careops-security/upstream/old/requirements-old.txt':
+                    'fictional==1 --hash=sha256:abcd\n',
+            }
+            for name, data in files.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(data)
+            self.assertEqual(checks.select_dependency_locks(list(files), root), [
+                ('requirements.txt:', 'module/requirements-dev.txt'),
+                ('requirements.txt:', 'module/requirements-other.txt'),
+                ('requirements.txt:', 'module/requirements-ci.lock'),
+                ('', 'module/uv.lock'),
+            ])
+
     def test_source_manifest_selects_each_migrated_module(self):
         paths=checks.tracked(ROOT)
         self.assertTrue(any(p.startswith('careops-approve/') and p.endswith('.py') for p in paths))

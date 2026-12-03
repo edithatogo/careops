@@ -9,7 +9,7 @@ spec.loader.exec_module(e)
 
 class EditionTests(unittest.TestCase):
     def setUp(self):
-        self.alias = 'EXAMPLE-Clin-Proc-PSQ-815-V4-06/26'
+        self.alias = 'CHHHS-Clin-Proc-PSQ-815-V4-06/26'
         self.row = {'sourceDocumentId':self.alias, 'DocumentUID':'11111111-1111-4111-8111-111111111111', 'Id':7}
         self.header = f'Document Number {self.alias}\nVersion No. 4.0\n'
 
@@ -25,7 +25,7 @@ class EditionTests(unittest.TestCase):
                 self.assertEqual(e.propose(self.header, rows)['state'], 'unresolved')
 
     def test_reference_only_conflicting_header_or_version_cannot_link(self):
-        for text in (f'References: {self.alias}\nVersion 4.0', self.header+'Document Number EXAMPLE-Other-V1-01/26', self.header.replace('4.0','3.0'), self.header.replace('4.0','4.0.1'), self.header+'Version 5.0'):
+        for text in (f'References: {self.alias}\nVersion 4.0', self.header+'Document Number CHHHS-Other-V1-01/26', self.header.replace('4.0','3.0'), self.header.replace('4.0','4.0.1'), self.header+'Version 5.0'):
             with self.subTest(text=text):
                 self.assertEqual(e.propose(text,[self.row])['state'],'unresolved')
 
@@ -43,7 +43,8 @@ class EditionTests(unittest.TestCase):
 
 
     def test_later_first_page_identifier_conflict_cannot_select_header_identity(self):
-        page = self.header + ('x' * 1600) + '\nDocument Number EXAMPLE-Other-V4-06/26'
+        other = self.alias.replace('815', '999')
+        page = self.header + ('x' * 1600) + f'\nDocument Number {other}'
         out = e.propose(page, [self.row])
         self.assertEqual(out['state'], 'unresolved')
         self.assertEqual(out['reason'], 'document_identifiers_conflict_on_first_page')

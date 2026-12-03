@@ -68,26 +68,26 @@ No new authentication client or permission is introduced. It accepts:
 node tools/external-catalogue/native.mjs MODE PRIVATE_CONFIG INPUT NEW_OUTPUT NEW_JOURNAL
 ```
 
+**Current hold:** The CLI permits only `plan` and `export`; all mutation modes
+are disabled before configuration, authentication or journal access. The saved-session
+transport also rejects non-GET requests. Independently injected clients are not
+covered by that transport guard and are not qualified for native writes. Exact-target
+notification effects and conditional formatter/view update safeguards remain open.
+The mutation descriptions below describe a future qualified route, not currently
+available operations.
+
 | Mode | Effect |
 |---|---|
-| `bootstrap` | Provision/read back only the named external catalogue or its isolated recovery List; verify versioning and the unique indexed record key |
+| `bootstrap` (disabled) | Provision/read back only the named external catalogue or its isolated recovery List; verify versioning and the unique indexed record key |
 | `plan` | Read the complete native population and produce the difference; changes to existing managed records refuse the plan |
-| `persist` | Recompute the difference, create serially, read back by indexed key and journal each verified item |
+| `persist` (disabled) | Recompute the difference, create serially, read back by indexed key and journal each verified item |
 | `export` | Export all current rows through complete pagination |
-| `views` | Create or verify the five owned views, including queries, fields, paging and row limits |
-| `configure` | Verify source/evidence/navigation link formatters and the related-record default view; preserve unknown human presentation changes |
+| `views` (disabled) | Create or verify the six owned views, including queries, fields, paging and row limits |
+| `configure` (disabled) | Verify source/evidence/navigation formatters; pin publication links to the external All Items view and PPG links to the existing Relationship assessment context view; preserve unknown human presentation changes |
+| `review-presentation` (disabled) | Expose source-version conflicts, unconfirmed/ambiguous screening candidates and originals not located in scope through the existing RecordJSON column; preserve its stored value and human-modified views |
+| `local-links` (disabled) | Preserve the PPG DocumentUID formatter's existing children and pin its external-reference link to the verified external All Items view |
 
-The CLI currently permits only `plan` and `export`. Every mutation mode refuses
-with `NATIVE_WRITE_QUALIFICATION_REQUIRED` before loading configuration, restoring
-authentication or creating a journal. The saved-session transport independently
-rejects every non-GET request, including requests from exported helpers. The
-mutation rows above describe retained implementation contracts and fixture
-behavior, not qualified native operations. Do not substitute the canonical
-adapter for a guarded private adapter to bypass this hold. Qualify the selected
-operation's exact target, notification effects, duplicate/preimage handling and
-one-send recovery/readback before admitting a bounded native write route.
-
-Prepare a full dry run first. Persistence repeats the read to detect intervening
+Once the write hold is resolved and an operation is separately authorized, prepare a full dry run first. The proposed persistence path repeats the read to detect intervening
 changes. Record JSON and its hash bind the prepared business content. Existing
 rows are preserved; this initial implementation refuses corrections rather than
 silently applying them. Metadata-change promotion and conditional human correction
@@ -109,16 +109,24 @@ or replacement of older source editions is involved.
 ## Web operator route
 
 Open **PPG External Publications**, then choose **Publication catalogue**,
-**Exact editions**, **Retained source captures**, **Reference occurrences**, or
-**Source inventory and gaps**. Use the native search, filter, group and sort
+**Exact editions**, **Retained source captures**, **Reference occurrences**,
+**Reference resolutions**, or **Source inventory and gaps**. Use the native search, filter, group and sort
 controls. **Official source** opens the publisher evidence. **Related records**
 opens the linked publication's editions and captures; **Retained original** opens
 that row's saved file. A publication without a direct file uses **Related evidence**.
 Unknown publisher status and Proposed review state do not mean approved/current.
 
-The initial catalogue does not yet expose every requested topic/jurisdiction/
-profession/acquisition filter or integrate local PPG reverse navigation. Those
-remain explicit EC work. Source inventory gaps remain open rather than vanishing
+PPG destinations use **Relationship assessment context**, whose DocumentUID cell
+exposes the return link. The normal PPG All Items view is a source summary and
+does not expose that cell. Navigation pins exact verified view IDs: a view filename
+alone can inherit the previously selected view and hide other record kinds.
+Newly configured column definitions may remain cached in an already-open list;
+verify actual rendered links in a refreshed independent context before acceptance.
+Screening candidates remain unconfirmed citations, with unknown page/edition or
+conflict fields explicit when the retained ledger did not record them.
+
+The source includes a local PPG reverse-navigation implementation; its current native deployment and rendered behavior require separate verification. The initial catalogue does not yet expose every requested topic/jurisdiction/
+profession/acquisition filter. Those remain explicit EC work. Source inventory gaps remain open rather than vanishing
 from denominators. Access proof is limited to the actual tested operator account;
 other-principal acceptance is not inferred.
 
@@ -150,7 +158,7 @@ Focused tests use the selected catalogue profile:
 
 ```sh
 .local/external-catalogue-profile/bin/python -m unittest -q tests.test_external_catalogue
-node --test tests/test_external_catalogue.mjs
+node --test tests/test_external_catalogue.mjs tests/test_external_review_presentation.mjs
 ```
 
 The dedicated workflow pins GitHub Actions by SHA, selects Python 3.15.1 and Node
@@ -172,25 +180,3 @@ installs the same lock directly into its fresh primary `.venv`.
 Sources: [Beautiful Soup](https://pypi.org/project/beautifulsoup4/),
 [JSON Schema](https://python-jsonschema.readthedocs.io/en/stable/),
 [JSON Schema format validation](https://python-jsonschema.readthedocs.io/en/stable/validate/#validating-formats).
-
-### Selected publisher origins
-
-The CLI accepts repeatable `--official-host` values for an installation's
-qualified publisher origins. Supplying them replaces the built-in origin set;
-include every required exact hostname, including separately observed redirect
-destinations. Keep this selection in private installation configuration.
-
-```sh
-.venv/bin/python -m scripts.ppg_external_catalogue validate \
-  --input PRIVATE_BUNDLE.json --output NEW_PRIVATE_RESULT.json \
-  --official-host updates.publisher.example
-```
-
-The Python helpers accept the same selection as `official_hosts`; the native
-row adapter uses `officialHosts`. Supply it again for snapshot and reconstruction:
-an export cannot silently expand the destination's trusted origin selection.
-Hostname membership preserves paths and opaque queries and refuses credentials,
-fragments, control characters, nonstandard ports and lookalike suffixes. It does
-not fetch URLs, follow redirects, qualify a publication identity, grant access or
-licensing, or accept applicability. Native destination checks and human-edit
-preservation remain separate.

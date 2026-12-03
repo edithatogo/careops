@@ -1,0 +1,19 @@
+{
+  "dataset_id": "aihw_myh0002",
+  "flow_name": "bronze_aihw_myh0002_intake",
+  "title": "AIHW MyHospitals — Median waiting time for surgery for malignant cancer",
+  "endpoint": "https://myhospitalsapi.aihw.gov.au/api/v1/measures/MYH0002/data-items",
+  "measure_code": "MYH0002",
+  "schema_version": 1,
+  "coverage": "All data items returned for MYH0002; no geographic or period filtering",
+  "pagination": "none; publisher v1 documentation",
+  "polling": {
+    "status": "proposed",
+    "frequency": "Day",
+    "interval": 1,
+    "time_zone": "E. Australia Standard Time"
+  },
+  "sharepoint_list_title": "Bronze AIHW MYH0002",
+  "licence_status": "CC-BY 3.0, publisher API page; retain attribution and original publisher wording",
+  "attribution": "Australian Institute of Health and Welfare, MyHospitals API"
+}

@@ -1,9 +1,9 @@
 # CareOps registration assurance — integration contract
 
-**Contract ID:** `careops.registration-assurance`  
-**Version:** `1.1.0-design` (candidate, not deployed; additive to initial source contract)  
-**Date:** 2026-11-13  
-**Track:** [registration_assurance_20261113](../../conductor/tracks/registration_assurance_20261113/index.md)  
+**Contract ID:** `careops.registration-assurance`<br>
+**Version:** `1.1.0-design` (candidate, not deployed; additive to initial source contract)<br>
+**Date:** 2026-11-13<br>
+**Track:** [registration_assurance_20261113](../../conductor/tracks/registration_assurance_20261113/index.md)<br>
 **Machine envelope:** [registration-observation.schema.json](../../conductor/tracks/registration_assurance_20261113/registration-observation.schema.json)
 
 ## 1. Purpose and normative scope

@@ -1,0 +1,18 @@
+# Reviewed exact historical findings only; new occurrences remain scanned.
+# Historical SharePoint OpportunityKey is a record identity, not an authentication credential.
+b075f4f2ac233e686c631c0f31e488b78aa4bfe0:conductor/tracks/G04_grants_ingestion/review.md:generic-api-key:105
+# Synthetic export canonical-key SHA256 checksum; data_kind is synthetic.
+e48e54bd73f97c7145436e24bba034ade55a3a7c:examples/webfirst-synthetic-export/manifest.json:generic-api-key:9
+# Synthetic test fixture expected-key SHA256 checksum; data_kind is synthetic.
+e48e54bd73f97c7145436e24bba034ade55a3a7c:tests/fixtures/webfirst-export-synthetic.json:generic-api-key:10
+# Reviewed documentation prose: source-key followed by duplicate/orphan and typed relationship rules; no credential.
+3406d840a6fb97ad555ab6bcc42f9b5dd4710907:docs/G06_RELATIONSHIP_GUARDS_20261029.md:generic-api-key:12
+# Reviewed documentation prose describing partial keys and empty/duplicate shapes; no credential.
+f1a95df1c69f4093df4a4a3561ac45cdacdbf78b:docs/GRANTS_EXECUTABLE_SOURCE_CLOSURE_20261029.md:generic-api-key:39
+# Reviewed documentation prose about complete file coverage and malformed JSON; no credential.
+a2b2c37dcb42d1ba002289f3a246074ab769c04b:docs/ARC_SOURCE_EXPORT_CLOSURE_20261029.md:generic-api-key:71
+
+# Reviewed workbook diagnostic record-key construction; no authentication credential.
+dcbd62ea58b80485f6c737270cd20bbd902fd5ff:scripts/government_award_crosswalks.py:generic-api-key:261
+# Synthetic author-record identity: SHA256 of fixture identifier 0000-0001, not a credential.
+b59291e01dadfc17f279b14093fce1b11c839c3e:tests/test_author_registry.py:generic-api-key:13

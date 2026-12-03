@@ -1,0 +1,7 @@
+# R52 target evidence reconciliation — cases 597 and 598 — 29 October 2026
+
+An additive private reconciliation resolves contradictory statements in the original case packets about whether five target payloads were available. Independent verification passed 28 checks, including exact R52/R54 equality for the catalogue, assessments and relationships; PDF/text SHA-256 parity against each EvidenceManifest row; active-row identity and open-state checks; source text hashes; and rendered-page anchors for source pages 7, 8 and 9. The later target revalidation receipts supersede the earlier missing-payload notes. Original packets and files were not changed.
+
+The rendered source pages visibly contain the cited passages. This resolves byte and passage presence only. Candidate disposition remains held: target 355 has an edition conflict; target 376 has PHITH/PHaH identity/title and qualified-edition ambiguity; target 247 has title/procedure mismatch and DUE status; target 471 has an edition conflict; target 130 is active V4-05/26 and OVERDUE while the source cites V3-05/23. There is no live-current read, version/application equivalence, clinical acceptance or native relationship write. No assessment or relationship row was changed.
+
+Private reconciliation and verifier: `.local/relationship-target-reconciliation-r52-cases597-598-20261029/`. The retained verification receipt records 28/28 checks passed, zero native/tracked writes and `clinicalAcceptance: null`.

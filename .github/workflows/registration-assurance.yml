@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'modules/careops-registration-assurance/**'
+      - 'tests/cross_module_qualification/**'
       - 'conductor/tracks/registration_assurance_20261113/**'
       - 'docs/credentialing/registration-assurance-integration-contract.md'
       - '.github/workflows/registration-assurance.yml'
@@ -10,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'modules/careops-registration-assurance/**'
+      - 'tests/cross_module_qualification/**'
       - 'conductor/tracks/registration_assurance_20261113/**'
       - 'docs/credentialing/registration-assurance-integration-contract.md'
       - '.github/workflows/registration-assurance.yml'
@@ -66,5 +68,10 @@ jobs:
         run: python -m compileall -q modules/careops-registration-assurance/src modules/careops-registration-assurance/tests
       - name: Run source-only deterministic and adversarial tests
         run: python -m unittest discover -s modules/careops-registration-assurance/tests -p 'test_*.py' -v
+      - name: Run independent cross-module qualification
+        run: |
+          git rev-parse HEAD
+          git ls-files --stage -- tests/cross_module_qualification
+          python -m unittest discover -s tests/cross_module_qualification -p 'test_*.py' -v
       - name: Check contract JSON is valid
         run: python -m json.tool conductor/tracks/registration_assurance_20261113/registration-observation.schema.json > /dev/null

@@ -16,7 +16,7 @@ class SimComposition(unittest.TestCase):
     def setUp(self):
         self.packet = json.loads((ROOT / "portfolio-scripts/fixtures/sim/run-packet-v1.json").read_text())
         self.input_files = {"scenario-v1.json": (ROOT / "portfolio-scripts/fixtures/sim/scenario-v1.json").read_bytes()}
-        self.as_of = date(2026, 10, 25)
+        self.as_of = date(2026, 11, 8)
 
     def validate(self, packet):
         return interop.validate_packet(packet, as_of_date=self.as_of, input_files=self.input_files)
@@ -47,7 +47,7 @@ class SimComposition(unittest.TestCase):
         self.assertEqual("IncompatibleVersion", self.validate(boolean_version)["status"])
 
     def test_stale_future_and_missing_observations_fail_closed(self):
-        for observed, expected in [("2026-09-01", "Stale"), ("2026-10-26", "Stale"), (None, "MissingInput")]:
+        for observed, expected in [("2026-09-01", "Stale"), ("2026-11-09", "Stale"), (None, "MissingInput")]:
             packet = deepcopy(self.packet)
             packet["observedDate"] = observed
             with self.subTest(observed=observed):
@@ -84,7 +84,7 @@ class SimComposition(unittest.TestCase):
         duplicate["runDocuments"].append(deepcopy(duplicate["runDocuments"][0]))
         self.assertEqual(1, len(self.validate(duplicate)["runs"]))
         conflict = deepcopy(duplicate)
-        conflict["runDocuments"][1]["summary"]["events_processed"] = 38
+        conflict["runDocuments"][1]["summary"]["completed"] = 0
         self.assertEqual("DuplicateConflict", self.validate(conflict)["status"])
 
     def test_non_synthetic_or_clinical_validation_claims_are_rejected(self):

@@ -53,7 +53,7 @@ Assert-FileContains -RelativePath 'docs/guides/decisions-workspace-quick-start.m
     'Secretariat',
     'Administrator',
     'Sample Data vs. Real Data',
-    'NSW Outlook, SharePoint, Teams, or user-provided exports',
+    'approved Outlook, SharePoint, Teams, or user-provided exports',
     'Gmail is not a valid source',
     'Import-MedicationSafetySampleToDataverse.ps1 -WhatIfOnly',
     'Environment variables'
@@ -93,7 +93,7 @@ Assert-FileContains -RelativePath 'docs/architecture/ai-human-review-gates.md' -
 ) | Out-Null
 
 Assert-FileContains -RelativePath 'docs/operations/medication-safety-committee-workflows.md' -Patterns @(
-    'NSW Outlook, SharePoint, Teams, or user-provided exported files',
+    'approved Outlook, SharePoint, Teams, or user-provided exported files',
     'Gmail is not a valid source',
     'Synthetic',
     'Outlook invite sync',

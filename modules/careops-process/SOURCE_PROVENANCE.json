@@ -1854,6 +1854,9 @@
     "conductor/code_styleguides/python.md": {
       "sha256": "e7bcfff864489b9c72a15c1d26d00769a3391be6f63a7a18a58de0bb9fd72ed2"
     },
+    "conductor/email-semantic-ocpm-frontier-roadmap-20261108.md": {
+      "sha256": "0ee4ac83ba1274f2120d5d1c924876e7e978a367c7e2934e1759699c2820af78"
+    },
     "conductor/index.md": {
       "sha256": "9db4499d4f7db95bbf88203292521b69c4e04175668f4f20341077b1725f4415"
     },
@@ -2581,7 +2584,7 @@
       "sha256": "a4840c9b8be5b6a5730a06c39541bee6fae26122167688b6c0af5a04ba55192d"
     },
     "pyproject.toml": {
-      "sha256": "8ec50a15180aac52f88a204ce2a39f7e69e3eb39a4a834dc71c0822d30f67961"
+      "sha256": "79e2631db8e7db7857056882444876d91a3ec6b1c060f3211f315d0557edc1eb"
     },
     "renovate.json": {
       "sha256": "74491406527c2254f9d11e410e68983131302b0fac8c2d7d77e66d9da758a44e"
@@ -2727,6 +2730,9 @@
     "src/careops_process/discover.py": {
       "sha256": "6829f1a821e29672fd8b2cc0cfed27ce8185013ff62655e305b5aacc5ac4f3a9"
     },
+    "src/careops_process/email_observation.py": {
+      "sha256": "49e609aae2cb39ac0b466f171befa0cd726367afef0d076e6555b6fb8c4b2666"
+    },
     "src/careops_process/evaluate.py": {
       "sha256": "454187187d39039fdabe904b467efb93a12075d6aff8c0360c771f27233fc725"
     },
@@ -2846,6 +2852,12 @@
     },
     "tests/backfill_fixture.py": {
       "sha256": "49c8183363dc636122de95a575ca0d12f0b10290c6a799117505dbf3902b56ed"
+    },
+    "tests/fixtures/email/root.eml": {
+      "sha256": "6a8537a1ff72ed60c647783e19053194fe1a1862b5a2d096f512352faedd9646"
+    },
+    "tests/fixtures/email/thread-reply.eml": {
+      "sha256": "98386d37ee2a3c6b3119793b54d75787d054c349be5c278ba9508082b5ac65eb"
     },
     "tests/fixtures/hub_capabilities/dataverse.json": {
       "sha256": "77c4aca2cef0e1f1b2971d87042fad87fa8c94d7558b775ae3b222c33fd8b48e"
@@ -2975,6 +2987,9 @@
     },
     "tests/test_discover.py": {
       "sha256": "dd90c6f1e5be700b217b178ede88c670f0491ef71faf61fe6d748c010e5fb708"
+    },
+    "tests/test_email_observation.py": {
+      "sha256": "5ccc747ac83a97ea35331e4b202d313c3632e74049d16e65fff3456395138222"
     },
     "tests/test_evaluate.py": {
       "sha256": "c681d0a45d6764391b0c540443f6886f9da06399ba2853610a122282a79c8e62"
@@ -3109,7 +3124,7 @@
       "sha256": "9adb5bcba33fd115e887a64e17a914fe44299c96bc89bcf33f0aabbb7c7a5267"
     },
     "uv.lock": {
-      "sha256": "e8fa9bec9fb87de73dbd5e3897b89e64b5ee56464c1323e5d81567340baab9e0"
+      "sha256": "2f4cabac76e0bb3ec88df19b7c37581107a2fb529c5a16c717284cd4cf993760"
     }
   }
 }

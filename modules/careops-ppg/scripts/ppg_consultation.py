@@ -14,7 +14,9 @@ STATES = {'Consultation': {'Unknown', 'Pending response', 'Responded', 'Declined
           'Ownership handoff': {'Unknown', 'Proposed', 'Accepted', 'Declined', 'Withdrawn'}}
 
 
-def validate(event: dict, history: list[dict] | None = None) -> list[str]:
+def _record_issues(event: dict) -> list[str]:
+    if not isinstance(event, dict):
+        return ['invalid_type:event']
     config = json.loads(CONFIG.read_text())
     issues = []
     for f in config['fields']:
@@ -56,6 +58,21 @@ def validate(event: dict, history: list[dict] | None = None) -> list[str]:
             date.fromisoformat(value) if len(value) == 10 else datetime.fromisoformat(value.replace('Z', '+00:00'))
         except ValueError:
             issues.append('invalid:OccurredOn')
+    return issues
+
+
+def validate(event: dict, history: list[dict] | None = None) -> list[str]:
+    issues = _record_issues(event)
+    if not isinstance(event, dict):
+        return issues
+    if history is not None:
+        if not isinstance(history, list) or any(not isinstance(e, dict) for e in history):
+            return issues + ['invalid_type:history']
+        ids = [e.get('EventUID') for e in history]
+        if any(not isinstance(uid, str) or not uid.strip() for uid in ids):
+            return issues + ['invalid:history_identity']
+        if len(ids) != len(set(ids)):
+            issues.append('ambiguous:history_identity')
     if history is not None and any(e.get('EventUID') == event.get('EventUID') for e in history):
         issues.append('duplicate:EventUID')
     for name in ('ParentEventUID', 'SupersedesEventUID'):
@@ -70,6 +87,8 @@ def validate(event: dict, history: list[dict] | None = None) -> list[str]:
             issues.append('missing_ambiguous_or_self:' + name)
             continue
         parent = matches[0]
+        if _record_issues(parent):
+            issues.append('invalid_linked_record:' + name)
         if any(parent.get(k) != event.get(k) for k in SCOPE + ('EventKind', 'SubjectRole')):
             issues.append('scope_mismatch:' + name)
         if event.get('EventKind') == 'Ownership handoff' and parent.get('FromRole') != event.get('FromRole'):
@@ -86,12 +105,14 @@ def validate(event: dict, history: list[dict] | None = None) -> list[str]:
 def for_version(event: dict, case_uid: str, document_ref: str, version_ref: str,
                 sha256: str, history: list[dict] | None = None) -> dict:
     issues = validate(event, history)
-    matches = all(event.get(k) == v for k, v in zip(SCOPE[:3], (case_uid, document_ref, version_ref))) and str(event.get('DocumentSHA256', '')).lower() == sha256.lower()
-    superseded = bool(history and any(e.get('SupersedesEventUID') == event.get('EventUID') for e in history))
+    record = event if isinstance(event, dict) else {}
+    history_records = history if isinstance(history, list) and all(isinstance(e, dict) for e in history) else []
+    matches = all(record.get(k) == v for k, v in zip(SCOPE[:3], (case_uid, document_ref, version_ref))) and str(record.get('DocumentSHA256', '')).lower() == sha256.lower()
+    superseded = bool(history_records and any(e.get('SupersedesEventUID') == record.get('EventUID') for e in history_records))
     usable = matches and not issues and not superseded
     return {'validRecord': not issues, 'issues': issues, 'appliesToRequestedVersion': matches,
-            'superseded': superseded, 'recordedState': event.get('RecordState') if usable else 'Unknown',
-            'recordedOwnershipAcceptance': bool(usable and event.get('EventKind') == 'Ownership handoff' and event.get('RecordState') == 'Accepted'),
+            'superseded': superseded, 'recordedState': record.get('RecordState') if usable else 'Unknown',
+            'recordedOwnershipAcceptance': bool(usable and record.get('EventKind') == 'Ownership handoff' and record.get('RecordState') == 'Accepted'),
             'ownershipTransferred': False, 'assignmentPerformed': False, 'notificationSent': False,
             'policyApproved': False, 'notice': 'Recorded human assertion only; verify authority, evidence and version before operational reliance.'}
 
