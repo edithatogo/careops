@@ -2,9 +2,9 @@
 
 ## Source Rule
 
-Real Medical Safety or Medication Safety Committee records must come from NSW Outlook, SharePoint, Teams, or user-provided exported files. Gmail is not a valid source for these records. Sample data and validation evidence must remain synthetic and must not be copied from live NSW records.
+Real Medical Safety or Medication Safety Committee records must come from approved Outlook, SharePoint, Teams, or user-provided exported files. Gmail is not a valid source for these records. Use synthetic data for samples and validation.
 
-The current agent session exposes Gmail but not a callable Outlook Email tool. Until NSW Outlook or SharePoint access is available, sample records must remain synthetic or redacted.
+Use synthetic or redacted samples until authorised source access has been verified for the deployment.
 
 ## Operating Model
 
@@ -90,7 +90,7 @@ The AI Human Review Gates document ([ai-human-review-gates.md](../architecture/a
 
 ## Sample Records
 
-Until real NSW-source documents are available, use synthetic records:
+Use synthetic records until approved source documents are available.
 
 - Synthetic Medication Safety Committee meeting series.
 - Synthetic agenda with medication incident review, formulary safety update, policy review, and action follow-up.
@@ -102,7 +102,7 @@ Until real NSW-source documents are available, use synthetic records:
 
 The repo sample lives at `powerplatform/src/seed/medication-safety-sample-data.json`. It is intentionally marked as synthetic and includes placeholder attendees, agenda, papers, draft and approved minutes, decisions, actions, feature settings, access rules, integration bindings, AI Builder prompt and run records, and import-validation integration logs for the May 2026 Medication Safety Committee setup.
 
-When real records become available, import only the minimum required fields and keep original documents in the approved NSW repository.
+When approved records become available, import only the minimum required fields and keep original documents in the approved source repository.
 
 For local validation, use:
 
@@ -130,4 +130,4 @@ Useful operating dashboards:
 - Do not expose confidential papers or transcripts in Teams posts.
 - Store sensitive documents in SharePoint with appropriate permissions.
 - Keep Dataverse as the register and SharePoint as the document store.
-- Record source, import reviewer, and approval status for any real committee record imported from NSW systems.
+- Record the source, import reviewer and approval status for any real committee record.

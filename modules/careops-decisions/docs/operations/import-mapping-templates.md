@@ -2,7 +2,7 @@
 
 ## Purpose
 
-These templates describe how source data fields map to Dataverse columns for each register type. Use them when importing from existing registers (e.g. Excel, SharePoint lists, or NSW Health committee systems).
+These templates map fields from approved Excel registers, SharePoint lists or committee systems to Dataverse columns.
 
 ## Committee Register (→ dft_GovernanceBody)
 
@@ -83,4 +83,4 @@ These templates describe how source data fields map to Dataverse columns for eac
 
 - Lookup fields reference existing records by their natural keys (body code, work email, meeting alternate key, etc.).
 - Choice values must match the choice code (lowercase) defined in `choices.yaml`, not the display label.
-- All source data is treated as synthetic during import. Real NSW Health data remains gated to authorised source systems.
+- Use synthetic data for test imports. Real committee records require an authorised source system.

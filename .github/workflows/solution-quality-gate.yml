@@ -1,0 +1,334 @@
+name: Frontier Quality Gate
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_checker:
+        description: Run Microsoft Solution Checker on main
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  FRONTIER_CHECKER_REQUESTED: >-
+    ${{ ((github.event_name == 'pull_request' && vars.FRONTIER_CHECKER_ON_PR == 'true') ||
+         (github.event_name == 'workflow_dispatch' && inputs.run_checker)) &&
+        'true' || 'false' }}
+  FRONTIER_RUN_CHECKER: >-
+    ${{ ((github.event_name == 'pull_request' &&
+           vars.FRONTIER_CHECKER_ON_PR == 'true' &&
+           github.event.pull_request.head.repo.full_name == github.repository &&
+           github.actor != 'dependabot[bot]') ||
+         (github.event_name == 'workflow_dispatch' && inputs.run_checker && github.ref == 'refs/heads/main')) &&
+        'true' || 'false' }}
+
+concurrency:
+  group: frontier-quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source:
+    name: Pack and lint tracked Power Platform source
+    runs-on: >-
+      ${{ (github.event_name != 'pull_request' ||
+            github.event.pull_request.head.repo.full_name == github.repository) &&
+          github.actor != 'dependabot[bot]' && vars.FRONTIER_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    outputs:
+      packages-ready: ${{ steps.inspect.outputs.packages-ready }}
+      matrix: ${{ steps.inspect.outputs.matrix }}
+      evidence: ${{ steps.inspect.outputs.evidence }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: microsoft/powerplatform-actions/actions-install@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
+        with:
+          add-tools-to-path: true
+          pac-version-override: '2.13.1'
+      - name: Prepare repository-local Python 3.15.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -e .venv-careops-ci ] || [ -L .venv-careops-ci ]; then
+            echo 'Refusing a pre-existing helper environment.'
+            exit 1
+          fi
+          python -I -m venv .venv-careops-ci
+          .venv-careops-ci/bin/python -I -c 'import pathlib,sys; assert sys.version_info[:3]==(3,15,1) and pathlib.Path(sys.prefix).resolve()==(pathlib.Path.cwd()/".venv-careops-ci").resolve()'
+          awk '
+            /^[a-zA-Z0-9][a-zA-Z0-9_.-]*==/ { keep=($0~/^(defusedxml|pyyaml)==/); matched+=keep }
+            keep && !/^ *#/ { print }
+            END { if(matched!=2) exit 3 }
+          ' requirements-ci.lock > "$RUNNER_TEMP/frontier-requirements.lock"
+          .venv-careops-ci/bin/python -m pip install --require-hashes -r "$RUNNER_TEMP/frontier-requirements.lock"
+      - name: Verify the focused scorer tests
+        run: .venv-careops-ci/bin/python -B -m unittest discover -s .github/scripts -p test_frontier_score.py
+      - name: Unpack solutions and lint Canvas, OpenAPI, flows and roles
+        id: inspect
+        env:
+          REQUIRE_MANAGED: ${{ vars.FRONTIER_REQUIRE_MANAGED }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          options=()
+          case "$REQUIRE_MANAGED" in
+            true) options+=(--require-managed) ;;
+            false|'') ;;
+            *) exit 2 ;;
+          esac
+          .venv-careops-ci/bin/python -B .github/scripts/evaluate-frontier-score.py inspect \
+            --output "$RUNNER_TEMP/frontier-source" "${options[@]}"
+          if [ "$FRONTIER_RUN_CHECKER" = false ]; then
+            evidence=$(jq -c . "$RUNNER_TEMP/frontier-source/source.json")
+            if [ "${#evidence}" -gt 65536 ]; then
+              echo 'Source evidence is too large for a workflow output.'
+              exit 1
+            fi
+            printf 'evidence=%s\n' "$evidence" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Retain source findings and PAC logs
+        if: always() && env.FRONTIER_RUN_CHECKER == 'true' && steps.inspect.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frontier-source-evidence
+          path: |
+            ${{ runner.temp }}/frontier-source/source.json
+            ${{ runner.temp }}/frontier-source/logs/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Stage eligible analysis packages
+        if: env.FRONTIER_RUN_CHECKER == 'true' && steps.inspect.outputs.packages-ready == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frontier-solution-packages
+          path: ${{ runner.temp }}/frontier-source/packs/*.zip
+          retention-days: 1
+          if-no-files-found: error
+
+  checker:
+    name: Microsoft Solution Checker (${{ matrix.package }})
+    needs: source
+    if: >-
+      needs.source.outputs.packages-ready == 'true' &&
+      ((github.event_name == 'pull_request' &&
+        vars.FRONTIER_CHECKER_ON_PR == 'true' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.actor != 'dependabot[bot]') ||
+       (github.event_name == 'workflow_dispatch' && inputs.run_checker && github.ref == 'refs/heads/main'))
+    runs-on: ${{ vars.FRONTIER_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    environment: frontier-solution-checker
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.source.outputs.matrix || '{"include":[]}') }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: frontier-solution-packages
+          path: ${{ runner.temp }}/frontier-packs
+      - name: Verify the exact package and checker setup
+        shell: bash
+        env:
+          PACKAGE_ID: ${{ matrix.package }}
+          CHECKER_CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CHECKER_TENANT_ID: ${{ secrets.TENANT_ID }}
+          CHECKER_URL: ${{ secrets.ENVIRONMENT_URL }}
+          CHECKER_SECRET: ${{ secrets.CLIENT_SECRET }}
+          CHECKER_GEO: ${{ vars.FRONTIER_CHECKER_GEO }}
+        run: |
+          set -euo pipefail
+          [[ "$PACKAGE_ID" =~ ^solution-[0-9]{3}(_managed)?$ ]]
+          test -s "$RUNNER_TEMP/frontier-packs/$PACKAGE_ID.zip"
+          if [[ -z "$CHECKER_CLIENT_ID" || -z "$CHECKER_TENANT_ID" || -z "$CHECKER_SECRET" ||
+                ! "$CHECKER_URL" =~ ^https://[A-Za-z0-9.-]+/?$ || -z "$CHECKER_GEO" ]]; then
+            echo 'Configure the Frontier Checker environment secrets and the checker geography.'
+            exit 1
+          fi
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: microsoft/powerplatform-actions/actions-install@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
+        with:
+          pac-version-override: '2.13.1'
+      - name: Analyze the packed solution
+        # v1.9.2 selects Solution Checker and HighIssueCount=0 in its implementation.
+        uses: microsoft/powerplatform-actions/check-solution@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
+        with:
+          environment-url: ${{ secrets.ENVIRONMENT_URL }}
+          app-id: ${{ secrets.CLIENT_ID }}
+          tenant-id: ${{ secrets.TENANT_ID }}
+          client-secret: ${{ secrets.CLIENT_SECRET }}
+          geo: ${{ vars.FRONTIER_CHECKER_GEO }}
+          path: ${{ runner.temp }}/frontier-packs/${{ matrix.package }}.zip
+          checker-logs-artifact-name: frontier-checker-${{ matrix.package }}
+          fail-on-analysis-error: true
+
+  scorecard:
+    name: Frontier scorecard
+    if: always()
+    needs: [source, checker]
+    runs-on: >-
+      ${{ (github.event_name != 'pull_request' ||
+            github.event.pull_request.head.repo.full_name == github.repository) &&
+          github.actor != 'dependabot[bot]' && vars.FRONTIER_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    outputs:
+      passed: ${{ steps.evaluate.outputs.passed }}
+      sarif: ${{ steps.evaluate.outputs.sarif }}
+      summary: ${{ steps.evaluate.outputs.summary }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Read local evidence
+        # The evaluator marks absent evidence unavailable and fails the gate.
+        if: env.FRONTIER_RUN_CHECKER == 'true' && needs.source.outputs.evidence == ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: frontier-source-evidence
+          path: ${{ runner.temp }}/frontier/evidence
+      - name: Read source-only evidence
+        if: needs.source.outputs.evidence != ''
+        shell: bash
+        env:
+          SOURCE_EVIDENCE: ${{ needs.source.outputs.evidence }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/frontier/evidence"
+          printf '%s\n' "$SOURCE_EVIDENCE" > "$RUNNER_TEMP/frontier/evidence/source.json"
+      - name: Read Microsoft SARIF artifacts
+        if: needs.checker.result != 'skipped'
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: frontier-checker-*
+          path: ${{ runner.temp }}/frontier/checker
+      - name: Score complete evidence and write the job summary
+        id: evaluate
+        shell: bash
+        env:
+          SOURCE_RESULT: ${{ needs.source.result }}
+          CHECKER_RESULT: ${{ needs.checker.result }}
+        run: |
+          set -euo pipefail
+          if [ -e .venv-careops-ci ] || [ -L .venv-careops-ci ]; then
+            echo 'Refusing a pre-existing helper environment.'
+            exit 1
+          fi
+          python -I -m venv .venv-careops-ci
+          options=()
+          if [ "$FRONTIER_CHECKER_REQUESTED" = false ]; then
+            options+=(--checker-disabled)
+          fi
+          .venv-careops-ci/bin/python -B .github/scripts/evaluate-frontier-score.py score \
+            --source "$RUNNER_TEMP/frontier/evidence/source.json" \
+            --sarif-dir "$RUNNER_TEMP/frontier/checker" \
+            --source-result "$SOURCE_RESULT" --checker-result "$CHECKER_RESULT" \
+            --output "$RUNNER_TEMP/frontier-scorecard" "${options[@]}"
+          printf 'summary=%s\n' "$(jq -c . "$RUNNER_TEMP/frontier-scorecard/scorecard.json")" >> "$GITHUB_OUTPUT"
+      - name: Retain scorecard and upload-ready SARIF
+        if: env.FRONTIER_RUN_CHECKER == 'true' && steps.evaluate.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frontier-scorecard
+          path: ${{ runner.temp }}/frontier-scorecard/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Require complete evidence for enabled checks and no High or Critical findings
+        if: always()
+        env:
+          PASSED: ${{ steps.evaluate.outputs.passed }}
+        shell: bash
+        run: test "$PASSED" = true
+
+  publish:
+    name: Publish the Frontier scorecard
+    needs: scorecard
+    if: >-
+      always() && needs.scorecard.outputs.passed != '' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.actor != 'dependabot[bot]') ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ${{ vars.FRONTIER_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    permissions:
+      actions: read # Download the scorecard artifact for SARIF upload.
+      contents: read
+      pull-requests: write # Create or update the scorecard comment.
+      security-events: write # Submit SARIF to repository code scanning.
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.scorecard.outputs.sarif == 'true' && vars.FRONTIER_UPLOAD_SARIF == 'true'
+        with:
+          name: frontier-scorecard
+          path: ${{ runner.temp }}/frontier-publish
+      - name: Update one PR comment
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          FRONTIER_SCORECARD: ${{ needs.scorecard.outputs.summary }}
+        with:
+          script: |
+            const summary = process.env.FRONTIER_SCORECARD ?? '';
+            if (Buffer.byteLength(summary) > 65536) throw new Error('Invalid scorecard size');
+            const scorecard = JSON.parse(summary);
+            const checks = ['Structure', 'Solution Checker', 'Canvas and Power Fx', 'Custom connectors', 'Security and governance'];
+            const levels = ['Critical', 'High', 'Medium', 'Low', 'Informational'];
+            const states = ['Pass', 'Fail', 'Review', 'Not applicable', 'Unavailable'];
+            const number = (value) => Number.isSafeInteger(value) && value >= 0;
+            if (!Number.isFinite(scorecard.score) || scorecard.score < 0 || scorecard.score > 100 ||
+                typeof scorecard.passed !== 'boolean' || !Array.isArray(scorecard.checks) ||
+                scorecard.checks.length !== checks.length || !number(scorecard.expectedPackages) ||
+                !number(scorecard.scannedPackages) || scorecard.scannedPackages > scorecard.expectedPackages) {
+              throw new Error('Invalid scorecard');
+            }
+            const rows = scorecard.checks.map((check, index) => {
+              if (check.check !== checks[index] || !states.includes(check.status) ||
+                  !number(check.inspected) || !levels.every((level) => number(check.counts[level]))) {
+                throw new Error('Invalid check row');
+              }
+              return '| ' + [check.check, check.status, check.inspected, ...levels.map(level => check.counts[level])].join(' | ') + ' |';
+            });
+            const marker = '<!-- frontier-quality-gate -->';
+            const body = [
+              marker, '## Frontier Quality Gate', '',
+              '**Frontier Readiness Score · ' + scorecard.score.toFixed(1) + '%**', '',
+              '**Gate · ' + (scorecard.passed ? 'Pass' : 'Fail') + '**', '',
+              '| Check | Status | Inspected | Critical | High | Medium | Low | Info |',
+              '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |',
+              ...rows, '',
+              scorecard.checks[1].status === 'Not applicable' ? 'Solution Checker coverage · Disabled.' :
+                'Solution Checker coverage · ' + scorecard.scannedPackages + '/' + scorecard.expectedPackages + ' packages.',
+            ].join('\n');
+            const issue = { ...context.repo, issue_number: context.issue.number };
+            const comments = await github.paginate(github.rest.issues.listComments, { ...issue, per_page: 100 });
+            const prior = comments.find(comment => comment.user?.login === 'github-actions[bot]' && comment.body?.startsWith(marker));
+            if (prior) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: prior.id, body });
+            } else {
+              await github.rest.issues.createComment({ ...issue, body });
+            }
+      - name: Upload Microsoft SARIF to code scanning
+        if: always() && needs.scorecard.outputs.sarif == 'true' && vars.FRONTIER_UPLOAD_SARIF == 'true'
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          ref: ${{ github.ref }}
+          sha: ${{ github.sha }}
+          sarif_file: ${{ runner.temp }}/frontier-publish/solution-checker.sarif
