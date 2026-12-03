@@ -380,10 +380,16 @@ def validate_neutral_settings(raw, expected):
             raise ValueError("Invalid deployment settings collection")
         seen = set()
         for item in items:
-            if (not isinstance(item, dict) or set(item) != fields
-                    or not isinstance(item[identity], str) or not item[identity]
-                    or item[binding] not in (None, "")):
-                raise ValueError("Non-neutral or unsupported deployment setting")
+            if not isinstance(item, dict):
+                raise ValueError(group + " setting is not an object")
+            if set(item) != fields:
+                missing = ",".join(sorted(fields - set(item))) or "none"
+                extra = len(set(item) - fields)
+                raise ValueError(f"{group} setting fields differ: missing={missing}; extra_count={extra}")
+            if not isinstance(item[identity], str) or not item[identity]:
+                raise ValueError(group + " identity is missing or has an unsupported type")
+            if item[binding] not in (None, ""):
+                raise ValueError(group + " binding is not empty or has an unsupported type")
             key = item[identity].casefold()
             if key in seen or key not in declared:
                 raise ValueError("Duplicate or undeclared deployment setting")
