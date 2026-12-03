@@ -260,7 +260,7 @@ def deterministic(data: dict[str, Any], work: Path, gitleaks: Path | None) -> di
     if mode == "repair":
         failure = data["failure"]
         original = static_validate(Path(failure["path"]), failure["source"], rule=failure["rule"])
-        if not original or failure["rule"] not in original:
+        if original is None or failure["rule"] not in original:
             raise LocalAIError("Original static failure not reproduced")
         return {"needs_model": True, "role": "reasoning"}
     if mode == "pr" and data["command"] == "resolve-conflicts":
@@ -322,7 +322,7 @@ def report(data: dict[str, Any], result: dict[str, Any], publish: bool) -> str:
         if existing & PRIORITIES:
             labels = [x for x in labels if x not in PRIORITIES]
         valid = {"reproduction steps", "expected behaviour", "actual behaviour", "environment/version"}
-        missing = [x for x in t["missing"] if x in valid]
+        missing = [x for x in t["missing"] if isinstance(x, str) and x in valid]
         duplicates = [number(x) for x in t["duplicates"] if type(x) is int and x != data["number"]][:3]
         body = MARK + "\n### Local issue triage (advisory)\n"
         if missing:
@@ -340,6 +340,7 @@ def report(data: dict[str, Any], result: dict[str, Any], publish: bool) -> str:
             if labels:
                 api(f'issues/{data["number"]}/labels', "POST", {"labels": labels})
             upsert_comment(data["number"], body)
+        assert isinstance(body, str)
         return body
     if mode == "audit":
         a = result["audit"]

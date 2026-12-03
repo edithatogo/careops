@@ -69,7 +69,7 @@ def propose(source: str, path: str, line: int, rule: str,
     if not PATH.fullmatch(path) or not re.fullmatch(r"[EF]\d{3}", rule):
         raise LocalAIError("Unsupported static repair")
     initial = validate(source)
-    if not initial or rule not in initial:
+    if initial is None or rule not in initial:
         raise LocalAIError("Original failure not reproduced")
     start, end = enclosing_block(source, line)
     lines = source.splitlines(keepends=True)

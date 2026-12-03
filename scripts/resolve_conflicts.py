@@ -43,7 +43,8 @@ def parse_conflicts(source: str) -> list[Hunk]:
         if MARKER.match(line):
             kind = line[0]
             if kind == "<" and start == -1:
-                start, stage, parts = offset, 0, [[], [], []]
+                start, stage = offset, 0
+                parts = [list[str](), list[str](), list[str]()]
             elif kind == "|" and start >= 0 and stage == 0:
                 stage = 1
             elif kind == "=" and start >= 0 and stage == 1:
@@ -160,7 +161,7 @@ def resolve_text(source: str, filename: str, generate: Generator | None,
     if not unresolved:
         candidate = assembled()
         error = syntax_error(candidate) or validate(candidate)
-        if error:
+        if error is not None:
             raise ResolutionError("Deterministic candidate failed validation")
         return candidate
     assert generate is not None
@@ -174,7 +175,7 @@ def resolve_text(source: str, filename: str, generate: Generator | None,
             raise ResolutionError("Invalid replacement")
         candidate = assembled(replacement)
         error = syntax_error(candidate) or validate(candidate)
-        if not error:
+        if error is None:
             return candidate
         diagnostic = error[:600]
     raise ResolutionError("No validated resolution after bounded attempts")
@@ -221,9 +222,10 @@ def model_generator(model: LocalModel) -> Generator:
                                            "properties": {"replacement": {"type": "string"},
                                                           "abstain": {"type": "boolean"}}},
                                   output_limit=512)
-        if response.get("abstain") is not False or not isinstance(response.get("replacement"), str):
+        replacement = response.get("replacement")
+        if response.get("abstain") is not False or not isinstance(replacement, str):
             return "ABSTAIN"
-        return response["replacement"]
+        return replacement
     return generate
 
 

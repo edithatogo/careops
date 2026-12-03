@@ -11,7 +11,7 @@ import subprocess
 import tarfile
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, override
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
@@ -32,6 +32,7 @@ class LocalAIError(RuntimeError):
 
 
 class NoRedirect(HTTPRedirectHandler):
+    @override
     def redirect_request(self, req: Request, fp: Any, code: int, msg: str,
                          headers: Any, newurl: str) -> None:
         raise LocalAIError("Unexpected redirect from loopback")
