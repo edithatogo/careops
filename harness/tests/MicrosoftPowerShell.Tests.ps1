@@ -15,6 +15,8 @@ Describe 'Microsoft ALM offline PowerShell qualification' {
     }
 
     It 'parses all seven maintained source scripts' {
+        $root | Should -Not -BeNullOrEmpty
+        @($paths).Count | Should -Be 7
         foreach ($relative in $paths) {
             $file = Join-Path $root $relative
             Test-Path -LiteralPath $file -PathType Leaf | Should -BeTrue
@@ -42,6 +44,8 @@ Describe 'Microsoft ALM offline PowerShell qualification' {
     }
 
     It 'requires every statically named PnP cmdlet used in the selected source' {
+        $root | Should -Not -BeNullOrEmpty
+        @($paths).Count | Should -Be 7
         $available = @(Get-Command -Module PnP.PowerShell -CommandType Cmdlet,Function,Alias | ForEach-Object Name)
         $required = @(foreach ($relative in $paths) {
             $tokens = $null
@@ -62,6 +66,8 @@ Describe 'Microsoft ALM offline PowerShell qualification' {
     }
 
     It 'reports unsuppressed and suppressed analyzer findings in maintained source' {
+        $root | Should -Not -BeNullOrEmpty
+        @($paths).Count | Should -Be 7
         $findings = @(foreach ($relative in $paths) {
             PSScriptAnalyzer\Invoke-ScriptAnalyzer -ScriptDefinition (Get-Content -Raw -LiteralPath (Join-Path $root $relative)) -IncludeSuppressed -ErrorAction Stop
         })

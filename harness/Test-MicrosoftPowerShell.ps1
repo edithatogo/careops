@@ -46,6 +46,7 @@ function Invoke-LocalCandidateTests {
 # A deliberate synthetic failed assertion must be counted as a failure.
 $temp = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $temp -ErrorAction Stop | Out-Null
+$qualificationFailed = $false
 try {
     $negative = Join-Path $temp 'Negative.Tests.ps1'
     Set-Content -LiteralPath $negative -Value "Describe 'negative control' { It 'fails' { 1 | Should -Be 2 } }"
@@ -54,8 +55,18 @@ try {
         throw 'Pester failed to detect the negative control.'
     }
 }
+catch {
+    $qualificationFailed = $true
+    throw
+}
 finally {
-    Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction Stop
+    try {
+        Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction Stop
+    }
+    catch {
+        if (-not $qualificationFailed) { throw }
+        Write-Warning -Message 'Could not remove the synthetic Pester control.' -WarningAction Continue
+    }
 }
 
 $result = Invoke-LocalCandidateTests -Path (Join-Path $PSScriptRoot 'tests/MicrosoftPowerShell.Tests.ps1')
