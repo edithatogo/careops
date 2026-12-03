@@ -2,7 +2,7 @@
 
 The workflow checks applicability on pull requests targeting `main`, main pushes and manual dispatch. Relevant source/tooling changes and manual dispatches run the full offline solution baseline; unrelated changes skip packing explicitly without dropping the workflow check identities. No deployment or flow activation occurs.
 
-Reviewed root/mode/scaffold profiles live in `portfolio/power-platform-alm.json`. Missing or unclassified roots and incomplete expected package variants fail closed, even when Checker is disabled. The round trip compares XML using the existing Costing comparator, parsed JSON, and exact other component bytes. Only reviewed formatting/entity-order and empty-relationship normalizations are allowed initially. Actual PAC serialization differences require narrow regression-tested qualification. An empty reviewed scaffold is not deployable.
+Reviewed root/mode/scaffold profiles live in `portfolio/power-platform-alm.json`. Missing or unclassified roots and incomplete expected package variants fail closed, even when Checker is disabled. The round trip compares XML using the existing Costing comparator, parsed JSON, and exact other component bytes. The comparison admits XML formatting, the existing entity-collection and root-component ordering rules, and absence versus an exactly empty dependency or relationship declaration. It does not ignore nonempty dependency declarations, component attributes or content. Actual PAC serialization differences require narrow regression-tested qualification. An empty reviewed scaffold is not deployable.
 
 ## Source coverage
 

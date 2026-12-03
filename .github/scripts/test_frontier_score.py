@@ -78,6 +78,27 @@ class FrontierScoreTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "component content"):
             frontier.compare_component_contents(PATH.parents[2], stage, unpack)
 
+    def test_manifest_normalization_preserves_dependency_and_component_semantics(self):
+        stage, unpack = self.root / "source", self.root / "unpacked"
+        for folder in (stage, unpack):
+            (folder / "Other").mkdir(parents=True)
+        before = stage / "Other" / "Solution.xml"
+        after = unpack / "Other" / "Solution.xml"
+        prefix = '<ImportExportXml><SolutionManifest><UniqueName>Sample</UniqueName><RootComponents>'
+        first = '<RootComponent type="1" schemaName="a" behavior="0"/>'
+        second = '<RootComponent type="1" schemaName="b" behavior="0"/>'
+        suffix = '</RootComponents>'
+        end = '</SolutionManifest></ImportExportXml>'
+        before.write_text(prefix + first + second + suffix + '<MissingDependencies/>' + end)
+        after.write_text(prefix + second + first + suffix + end)
+        frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+        after.write_text(prefix + second.replace('behavior="0"', 'behavior="1"') + first + suffix + end)
+        with self.assertRaisesRegex(ValueError, "component content"):
+            frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+        after.write_text(prefix + second + first + suffix + '<MissingDependencies><MissingDependency/></MissingDependencies>' + end)
+        with self.assertRaisesRegex(ValueError, "component content"):
+            frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+
     def sarif(self, package, findings, *, compressed=False, successful=True):
         path = self.root / ("frontier-checker-" + package)
         path.mkdir()

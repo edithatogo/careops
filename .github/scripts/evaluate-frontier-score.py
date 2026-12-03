@@ -147,6 +147,40 @@ def tree_components(folder):
     return set(component_paths(folder))
 
 
+def solution_manifest_shape(shape):
+    # The existing solution_metadata check treats the root list as unordered.
+    # Absence and an attribute-free empty MissingDependencies both declare zero.
+    if shape[0] != "ImportExportXml":
+        raise ValueError("Unexpected solution XML root")
+    children = []
+    for child in shape[4]:
+        if child[0] == "SolutionManifest":
+            fields = []
+            for field in child[4]:
+                if field[0] == "RootComponents":
+                    field = (*field[:4], tuple(sorted(field[4], key=repr)))
+                if field == ("MissingDependencies", (), None, None, ()):
+                    continue
+                fields.append(field)
+            child = (*child[:4], tuple(fields))
+        children.append(child)
+    return (*shape[:4], tuple(children))
+
+
+def xml_difference(left, right, path=""):
+    # Structural location only: never expose changed text or attribute values.
+    if left[0] != right[0]:
+        return path + " (child tag/order)"
+    path += "/" + left[0]
+    for index, label in ((1, "attributes"), (2, "text"), (3, "tail")):
+        if left[index] != right[index]:
+            return path + " (" + label + ")"
+    for a, b in zip(left[4], right[4]):
+        if a != b:
+            return xml_difference(a, b, path)
+    return path + " (child count)"
+
+
 def compare_component_contents(root, stage, unpack):
     left, right = component_paths(stage), component_paths(unpack)
     if left.keys() != right.keys():
@@ -156,14 +190,17 @@ def compare_component_contents(root, stage, unpack):
 
     def payload(name, path):
         if name.endswith(".xml"):
-            return xml_shape(read_small(path))
+            shape = xml_shape(read_small(path))
+            return solution_manifest_shape(shape) if name == "other/solution.xml" else shape
         if name.endswith(".json"):
             return json.dumps(load_json(path), sort_keys=True, allow_nan=False)
         return read_small(path)
 
     for name in sorted(left):
-        if payload(name, left[name]) != payload(name, right[name]):
-            raise ValueError("PAC round trip changed component content: " + name)
+        before, after = payload(name, left[name]), payload(name, right[name])
+        if before != after:
+            detail = ": " + xml_difference(before, after) if name == "other/solution.xml" else ""
+            raise ValueError("PAC round trip changed component content: " + name + detail)
 
 
 def validate_solution_roots(roots, profiles):
