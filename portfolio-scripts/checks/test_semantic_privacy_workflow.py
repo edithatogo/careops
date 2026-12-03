@@ -136,6 +136,39 @@ class SemanticWorkflowTests(unittest.TestCase):
             self.assertEqual(accepted.returncode, 0, accepted.stderr)
             self.assertEqual(accepted.stdout.splitlines()[-4:], ['--ci-base', base, '--ci-tip', candidate])
             self.assertNotEqual(scan(head=base).returncode, 0)
+
+            # A stacked PR can use an equivalent synthetic merge of its base
+            # as the first parent, rather than the base commit itself.
+            git('switch', '-c', 'stacked-preview', base)
+            git('commit', '--allow-empty', '-m', 'equivalent parent fixture')
+            git('merge', '--no-ff', 'candidate', '-m', 'stacked merge fixture')
+            stacked = scan()
+            self.assertEqual(stacked.returncode, 0, stacked.stderr)
+            self.assertEqual(stacked.stdout.splitlines()[-4:], ['--ci-base', base, '--ci-tip', candidate])
+
+            # Equal final trees must not hide a changed first-parent tree.
+            git('switch', '-c', 'changed-parent', base)
+            (repo / 'parent-only.txt').write_text('fictional parent change\n')
+            git('add', 'parent-only.txt')
+            git('commit', '-m', 'changed parent fixture')
+            git('merge', '--no-ff', '--no-commit', 'candidate')
+            git('rm', 'parent-only.txt')
+            git('commit', '-m', 'misleading merge fixture')
+            self.assertEqual(git('rev-parse', 'HEAD^{tree}'), git('rev-parse', f'{candidate}^{{tree}}'))
+            changed_parent = scan()
+            self.assertNotEqual(changed_parent.returncode, 0)
+            self.assertEqual(changed_parent.stdout, '')
+
+            # A same-tree first parent from an unrelated history is not a
+            # verified preview of the declared base.
+            git('switch', '--orphan', 'unrelated-parent')
+            git('commit', '--allow-empty', '-m', 'unrelated parent fixture')
+            git('merge', '--allow-unrelated-histories', '--no-ff', 'candidate', '-m', 'unrelated merge fixture')
+            self.assertEqual(git('rev-parse', 'HEAD^{tree}'), git('rev-parse', f'{candidate}^{{tree}}'))
+            unrelated = scan()
+            self.assertNotEqual(unrelated.returncode, 0)
+            self.assertEqual(unrelated.stdout, '')
+
             git('switch', '-c', 'different-tree', base)
             git('merge', '--no-ff', '--no-commit', 'candidate')
             (repo / 'example.txt').write_text('different fictional source\n')

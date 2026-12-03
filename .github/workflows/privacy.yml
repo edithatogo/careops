@@ -72,7 +72,14 @@ jobs:
           TIP_REVISION="$(git rev-parse HEAD)"
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
             [[ "$PR_HEAD_REVISION" =~ ^[a-f0-9]{40}$ ]]
-            test "$(git show -s --format=%P "$TIP_REVISION")" = "$BASE_REVISION $PR_HEAD_REVISION"
+            read -r -a merge_parents <<< "$(git show -s --format=%P "$TIP_REVISION")"
+            test "${#merge_parents[@]}" -eq 2
+            test "${merge_parents[1]}" = "$PR_HEAD_REVISION"
+            # GitHub stacked PRs can use a synthetic merge of the declared
+            # base as the first parent. It must contain the base unchanged.
+            git merge-base --is-ancestor "$BASE_REVISION" "${merge_parents[0]}"
+            test "$(git rev-parse "${merge_parents[0]}^{tree}")" = "$(git rev-parse "$BASE_REVISION^{tree}")"
+            git merge-base --is-ancestor "$BASE_REVISION" "$PR_HEAD_REVISION"
             test "$(git rev-parse "$TIP_REVISION^{tree}")" = "$(git rev-parse "$PR_HEAD_REVISION^{tree}")"
             # The reviewed source range contains the actual PR commits.
             TIP_REVISION="$PR_HEAD_REVISION"
