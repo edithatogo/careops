@@ -17,7 +17,13 @@ concurrency:
 jobs:
   privacy:
     name: Privacy and secrets
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ github.repository == 'edithatogo/careops' &&
+          github.event_name == 'pull_request' && github.event.repository.private == true &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.base.repo.full_name == github.repository &&
+          vars.CAREOPS_PRIVACY_LOCAL_PR == format('{0}', github.event.number) &&
+          format('careops-privacy-pr-{0}-{1}', github.event.number, github.event.pull_request.head.sha) || 'ubuntu-latest' }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -112,7 +118,7 @@ jobs:
           import re
           from pathlib import Path
           import subprocess
-          
+
           root = Path.cwd()
           source = root / ".careops-security"
           base = "28d03a7a239fbafcd2b129ac7432705858cfeb66"
@@ -120,7 +126,7 @@ jobs:
           tip = os.environ["CANDIDATE_TIP"]
           def git(*args):
               return subprocess.check_output(["git", *args], stderr=subprocess.DEVNULL).decode().strip()
-          
+
           if (not re.fullmatch(r"[a-f0-9]{40}", tip)
                   or git("show", "-s", "--format=%P", initial) != base):
               raise SystemExit("Diagnostic scope mismatch.")
@@ -163,14 +169,14 @@ jobs:
                                         "blob_sha256": item["blob_sha256"],
                                         "spans": spans}, sort_keys=True))
               return raw
-          
+
           def inspect(root, items, policy):
               try:
                   gate.scanner(root, items, policy, command=command)
               except gate.Refusal as error:
                   if str(error) != "presidio_personal_details_detected":
                       raise SystemExit("Diagnostic unavailable; refusal retained.") from None
-          
+
           try:
               gate.scan_outgoing(root, [(tip, base)], [base], policy, inspect=inspect)
           except Exception:

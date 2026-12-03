@@ -88,21 +88,24 @@ class DestinationTests(unittest.TestCase):
                     lambda _, state=state: json.dumps(state).encode(),
                 )
 
-    def test_explicit_public_destination_and_inconsistent_metadata(self):
+    def test_explicit_destination_visibility_and_inconsistent_metadata(self):
         policy = gate.load_destination_policy(POLICY)
         self.assertEqual("PUBLIC", policy["requiredVisibility"])
         url = "https://github.com/" + policy["repository"] + ".git"
-        accepted = {"full_name": policy["repository"], "private": False, "visibility": "public"}
-        self.assertEqual([], gate.destination(url, policy, lambda _: json.dumps(accepted).encode(), advertise=False))
-        for state in [
-            {**accepted, "private": True},
-            {**accepted, "visibility": "private"},
-            {**accepted, "full_name": "other/repo"},
-            {**accepted, "private": 0},
-            {},
-        ]:
-            with self.assertRaises(gate.Refusal):
-                gate.destination(url, policy, lambda _, value=state: json.dumps(value).encode(), advertise=False)
+        for visibility in ("PRIVATE", "PUBLIC"):
+            candidate = {**policy, "requiredVisibility": visibility}
+            is_private = visibility == "PRIVATE"
+            accepted = {"full_name": policy["repository"], "private": is_private, "visibility": visibility.lower()}
+            self.assertEqual([], gate.destination(url, candidate, lambda _: json.dumps(accepted).encode(), advertise=False))
+            for state in [
+                {**accepted, "private": not is_private},
+                {**accepted, "visibility": "public" if is_private else "private"},
+                {**accepted, "full_name": "other/repo"},
+                {**accepted, "private": 0},
+                {},
+            ]:
+                with self.subTest(visibility=visibility, state=state), self.assertRaises(gate.Refusal):
+                    gate.destination(url, candidate, lambda _, value=state: json.dumps(value).encode(), advertise=False)
         with self.assertRaises(gate.Refusal):
             gate.destination(url + "?extra=value", policy, lambda _: b"{}")
         with self.assertRaises(gate.Refusal):
