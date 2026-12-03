@@ -109,10 +109,11 @@ jobs:
           paths = set(git("diff", "--name-only", base, tip).splitlines())
           allowed = set(git("diff", "--name-only", base, initial).splitlines()) | {
               ".careops-security/gitleaks-reviewed.ignore",
+              ".careops-security/presidio-reviewed-observatory.json",
               ".careops-security/source-security-reviewed.json",
           }
           commits = git("rev-list", tip, "--not", base).splitlines()
-          if not paths <= allowed or len(commits) > 6:
+          if paths != allowed or len(commits) != 7:
               raise SystemExit("Diagnostic source scope changed.")
           spec = importlib.util.spec_from_file_location("reviewed_gate", source / "pre_push.py")
           gate = importlib.util.module_from_spec(spec)
