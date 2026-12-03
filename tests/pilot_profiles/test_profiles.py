@@ -68,11 +68,15 @@ class ProfileTests(unittest.TestCase):
             self.assertFalse(result.requires_new_entra_application)
 
     def test_no_truth_coercion_in_any_observation(self) -> None:
+        def malformed_boolean(value: object) -> bool:
+            # Negative runtime boundary test: preserve the deliberately bad value.
+            return cast(bool, value)
+
         invalid: tuple[object, ...] = (0, 1, "true", "false", [], {})
         for field in fields(Observations):
             for value in invalid:
                 with self.subTest(field=field.name, value=value), self.assertRaises(ValueError):
-                    Observations(**{field.name: cast(bool, value)})
+                    Observations(**{field.name: malformed_boolean(value)})
 
     def test_invalid_inputs_fail_closed(self) -> None:
         invalid: tuple[tuple[object, object], ...] = (

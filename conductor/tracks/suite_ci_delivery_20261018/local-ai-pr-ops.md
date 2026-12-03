@@ -144,3 +144,10 @@ diagnostics in Approve and Decisions; review trust boundaries before changing
 them, never remove runtime guards merely because an annotation implies a
 narrower type. Independently owned modules and the development canary remain
 open. Rerun both checkers and negative tests at each receiving revision.
+
+First receiving candidate `9e40692d294de7f0c18a61e670be729b949cafa5`:
+native-roadmap mypy/ty both passed, pilot-profile retained one disjoint-cast
+diagnostic in the existing malformed-boolean loop. Keep all six original
+malformed values and ValueError assertions; place the intentional test-only
+cast at an explicit object-typed function boundary so no runtime conversion
+or guard is introduced. Recheck at the new exact head.
