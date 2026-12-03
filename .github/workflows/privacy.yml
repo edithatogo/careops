@@ -17,24 +17,8 @@ concurrency:
 jobs:
   privacy:
     name: Privacy and secrets
-    runs-on: >-
-      ${{ github.repository == 'edithatogo/careops' &&
-          (
-            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-              github.ref_protected && 'careops-private-main') ||
-            (github.event_name == 'pull_request' &&
-              github.event.pull_request.head.repo.full_name == github.repository &&
-              github.event.pull_request.base.ref == 'main' &&
-              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
-              format('careops-private-pr-{0}', github.event.number))
-          ) || 'ubuntu-latest' }}
-    timeout-minutes: >-
-      ${{ github.repository == 'edithatogo/careops' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.base.ref == 'main' &&
-          (github.event.number == 241 ||
-           vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number)) && 75 || 25 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -73,7 +57,7 @@ jobs:
         run: |
           .venv-careops-privacy/bin/python -I -m unittest discover -s .careops-security -p test_presidio.py -v
           .venv-careops-presidio/bin/python -I .careops-security/qualify_presidio.py
-      - name: Verify private destination and scan changed intermediate text
+      - name: Verify approved destination and scan changed intermediate text
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_REVISION: ${{ github.event.inputs.base_commit || github.event.pull_request.base.sha || github.event.before }}

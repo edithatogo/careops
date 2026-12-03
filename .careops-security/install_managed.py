@@ -17,6 +17,7 @@ FILES = (
     "pre_push.py",
     "presidio_scan.py",
     "presidio-policy.json",
+    "destination-policy.json",
     "presidio-reviewed-findings.json",
     "presidio-reviewed-costing.json",
     "presidio-reviewed-decisions.json",
@@ -301,7 +302,7 @@ def main(enable_staged_reviews=False):
             + command
             + " >/dev/null 2>&1; then\n"
         )
-        push += "  echo 'CareOps private destination and offline privacy guards passed.'\n  exit 0\nfi\n"
+        push += "  echo 'CareOps approved destination and offline privacy guards passed.'\n  exit 0\nfi\n"
         push += "echo 'CareOps push blocked; diagnostic content withheld.' >&2\n"
         push += 'if [ -z "${CI:-}" ] && [ "$(uname -s)" = Darwin ]; then\n'
         push += '  osascript -e \'display notification "Push blocked. Review the local privacy gate." with title "CareOps privacy"\' >/dev/null 2>&1 || true\nfi\nexit 1\n'
@@ -343,7 +344,8 @@ def main(enable_staged_reviews=False):
                 "installedHookHashes": installed,
                 "installedGitleaksReviewSha256": hashlib.sha256(ignore_after).hexdigest(),
                 "legacyDispatcherPreserved": True,
-                "privateDestinationRequired": True,
+                "requiredDestinationVisibility": json.loads(payload["destination-policy.json"])["requiredVisibility"],
+                "privateDestinationRequired": json.loads(payload["destination-policy.json"])["requiredVisibility"] == "PRIVATE",
                 "missingRuntimeOrModelBlocksPush": True,
             }
             if guards:

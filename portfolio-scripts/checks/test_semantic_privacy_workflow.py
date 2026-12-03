@@ -21,6 +21,8 @@ def verify(document):
     job = document['jobs']['privacy']
     if job['name'] != 'Privacy and secrets' or job.get('continue-on-error') or job.get('if'):
         raise ValueError('Required context must execute and fail closed')
+    if job.get('runs-on') != 'ubuntu-latest':
+        raise ValueError('Public privacy checks require a disposable hosted runner')
     steps = job['steps']
     for step in steps:
         if step.get('continue-on-error') or step.get('if'):
@@ -45,6 +47,12 @@ class SemanticWorkflowTests(unittest.TestCase):
 
     def test_required_context_covers_rules_secrets_and_semantic_privacy(self):
         verify(self.workflow)
+
+    def test_private_runner_is_rejected(self):
+        value = copy.deepcopy(self.workflow)
+        value['jobs']['privacy']['runs-on'] = 'self-hosted'
+        with self.assertRaises(ValueError):
+            verify(value)
 
     def test_omitting_model_qualification_is_rejected(self):
         value = copy.deepcopy(self.workflow)
