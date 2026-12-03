@@ -392,6 +392,14 @@ class DeterministicLedger:
     def verify_integrity(self) -> bool:
         """Detect accidental corruption; hashes are NOT signatures or tamper proof."""
         with self._connect() as db:
+            db.execute("BEGIN")
+            try:
+                return self._verify_integrity_in_tx(db)
+            finally:
+                if db.in_transaction:
+                    db.execute("ROLLBACK")
+
+    def _verify_integrity_in_tx(self, db: sqlite3.Connection) -> bool:
             rows = db.execute(
                 "SELECT * FROM observations ORDER BY watch_ref,seq").fetchall()
             last: dict[str,tuple[int,str]] = {}
@@ -521,21 +529,27 @@ class DeterministicLedger:
     def recovery_manifest(self) -> dict[str, Any]:
         """Private-free counts and a required manual/native reconciliation signal."""
         with self._connect() as db:
-            outstanding = db.execute(
-                "SELECT COUNT(*) FROM outbox WHERE state='pending'").fetchone()[0]
-            counts = {
-                "observationCount": db.execute(
-                    "SELECT COUNT(*) FROM observations").fetchone()[0],
-                "projectionCount": db.execute(
-                    "SELECT COUNT(*) FROM projections").fetchone()[0],
-                "watchCount": db.execute(
-                    "SELECT COUNT(*) FROM ledger_heads").fetchone()[0],
-                "jobCount": db.execute(
-                    "SELECT COUNT(*) FROM job_heads").fetchone()[0],
-                "reviewCount": db.execute(
-                    "SELECT COUNT(*) FROM review_heads").fetchone()[0],
-            }
+            db.execute("BEGIN")
+            try:
+                integrity_ok = self._verify_integrity_in_tx(db)
+                outstanding = db.execute(
+                    "SELECT COUNT(*) FROM outbox WHERE state='pending'").fetchone()[0]
+                counts = {
+                    "observationCount": db.execute(
+                        "SELECT COUNT(*) FROM observations").fetchone()[0],
+                    "projectionCount": db.execute(
+                        "SELECT COUNT(*) FROM projections").fetchone()[0],
+                    "watchCount": db.execute(
+                        "SELECT COUNT(*) FROM ledger_heads").fetchone()[0],
+                    "jobCount": db.execute(
+                        "SELECT COUNT(*) FROM job_heads").fetchone()[0],
+                    "reviewCount": db.execute(
+                        "SELECT COUNT(*) FROM review_heads").fetchone()[0],
+                }
+            finally:
+                if db.in_transaction:
+                    db.execute("ROLLBACK")
         return {**counts, "outstandingEvents":outstanding,
-                "integrityOK":self.verify_integrity(),
+                "integrityOK":integrity_ok,
                 "outboundEmailEnabled":False,
                 "requiresNativeReconciliation":True}
