@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "kind": "careops.recovery.p5.metadata-reconciliation",
+  "source": "local verified supplied v0.7.1 ZIP; exact source hashes from pinned P1 record",
+  "sourceCommit": "b356e39f1b7e290d938b6b7c5c2ccb80010d4048",
+  "p1RecordSha256": "2c82e01fe45a9d020e0d42e8cc447e4a35ee423f0f7ac802e50c0e0fb8ae0a66",
+  "counts": {
+    "P5-TOOLING": 7,
+    "P5-GATE-REPORTING": 2,
+    "P5-VERTICALS": 9
+  },
+  "totalPaths": 18,
+  "rightsAndPrivacyStatus": "all 18 held; content SHA does not establish rights",
+  "records": [
+    {
+      "packet": "P5-GATE-REPORTING",
+      "sourcePath": "portfolio-scripts/checks/test_gate_status.py",
+      "sourceSha256": "be9ede64e4d3fc1bf81ef75c11c768594cd9e57ee38f91235d7d8c9b5114cebc",
+      "ownerPrs": [
+        313
+      ],
+      "receivingStatus": "prepared_for_existing_owner",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-GATE-REPORTING",
+      "sourcePath": "portfolio-scripts/gate_status.py",
+      "sourceSha256": "97bc619fc76fcb9fef33881a98b1ffc63b92304739568af9087334850eee13f3",
+      "ownerPrs": [
+        313
+      ],
+      "receivingStatus": "prepared_for_existing_owner",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-TOOLING",
+      "sourcePath": ".agents/THIRD_PARTY_NOTICES.md",
+      "sourceSha256": "943659829ed74c2385cb98619704ce57415765c5f9403922f14a28ff23c3b709",
+      "ownerPrs": [
+        314
+      ],
+      "receivingStatus": "prepared_for_existing_owner",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-TOOLING",
+      "sourcePath": ".claude/.gitignore",
+      "sourceSha256": "ced771be89a8b13b6517f27cdcf0c8aadc2e16863cf7be34100eba45572ed1e5",
+      "ownerPrs": [
+        314
+      ],
+      "receivingStatus": "prepared_for_existing_owner",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-TOOLING",
+      "sourcePath": ".claude/settings.json",
+      "sourceSha256": "59c138d7029da4ecaf7eee482237a76ae18f8c64e6b3ae03385835e143720347",
+      "ownerPrs": [
+        314
+      ],
+      "receivingStatus": "prepared_for_existing_owner",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-TOOLING",
+      "sourcePath": ".github/copilot/.gitignore",
+      "sourceSha256": "ced771be89a8b13b6517f27cdcf0c8aadc2e16863cf7be34100eba45572ed1e5",
+      "ownerPrs": [
+        314
+      ],
+      "receivingStatus": "prepared_for_existing_owner",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-TOOLING",
+      "sourcePath": ".github/copilot/settings.json",
+      "sourceSha256": "59c138d7029da4ecaf7eee482237a76ae18f8c64e6b3ae03385835e143720347",
+      "ownerPrs": [
+        314
+      ],
+      "receivingStatus": "prepared_for_existing_owner",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-TOOLING",
+      "sourcePath": ".local-agent-marketplaces/.gitignore",
+      "sourceSha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "ownerPrs": [
+        314
+      ],
+      "receivingStatus": "prepared_for_existing_owner",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-TOOLING",
+      "sourcePath": "docs/development/power-platform-agent-skills.md",
+      "sourceSha256": "71892142ccc90201c81ab99efc16e53130d05782254ec0d2a738262183ba6651",
+      "ownerPrs": [
+        314
+      ],
+      "receivingStatus": "prepared_for_existing_owner",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-VERTICALS",
+      "sourcePath": "conductor/tracks/operational_medallion_verticals_20261115/fixtures/gold_layer_synthetic.json",
+      "sourceSha256": "e3ed30154a8a02ba5ef29e061e051b1e86a81c5e0e36f41a6e7dc87480679e96",
+      "ownerPrs": [],
+      "receivingStatus": "blocked_owner_nomination",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-VERTICALS",
+      "sourcePath": "conductor/tracks/operational_medallion_verticals_20261115/index.md",
+      "sourceSha256": "50161796324a1370b81c8f2263107a1f0dde980a65b6c7faf572af37d3a08baf",
+      "ownerPrs": [],
+      "receivingStatus": "blocked_owner_nomination",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-VERTICALS",
+      "sourcePath": "conductor/tracks/operational_medallion_verticals_20261115/metadata.json",
+      "sourceSha256": "3b7365f5d0beb594177bc5d2d686e18bfeca4a3319419a28ebc0a8b7a7626ce0",
+      "ownerPrs": [],
+      "receivingStatus": "blocked_owner_nomination",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-VERTICALS",
+      "sourcePath": "conductor/tracks/operational_medallion_verticals_20261115/schemas/consumer_engagement_gold.v1.json",
+      "sourceSha256": "ebd871fafbbff56b47cbb02562cbb21cb70f37291d4bf9fc14b90a757f3420ea",
+      "ownerPrs": [],
+      "receivingStatus": "blocked_owner_nomination",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-VERTICALS",
+      "sourcePath": "conductor/tracks/operational_medallion_verticals_20261115/schemas/equipment_assets_gold.v1.json",
+      "sourceSha256": "3d47e3f17d03e4a2e20084364d61d5679e208f7425d18aa833649bffb287bf98",
+      "ownerPrs": [],
+      "receivingStatus": "blocked_owner_nomination",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-VERTICALS",
+      "sourcePath": "conductor/tracks/operational_medallion_verticals_20261115/tests/test_verticals.py",
+      "sourceSha256": "37cf4e9991756e70b8736a906e08b8aef96e330e1b2997824f5d6699d0e95797",
+      "ownerPrs": [],
+      "receivingStatus": "blocked_owner_nomination",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-VERTICALS",
+      "sourcePath": "conductor/tracks/operational_medallion_verticals_20261115/vertical-products.v1.json",
+      "sourceSha256": "5983da965343e5c0d74931906dee94a92ca5d467b4b33b4e12387e230a00847b",
+      "ownerPrs": [],
+      "receivingStatus": "blocked_owner_nomination",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-VERTICALS",
+      "sourcePath": "conductor/tracks/source_admission_gaps_20261115/admissions.v1.json",
+      "sourceSha256": "78befcf661e28ec4883c785196a3dd777161a7ffd243c1c5f3ab034df2463aa8",
+      "ownerPrs": [],
+      "receivingStatus": "blocked_owner_nomination",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    },
+    {
+      "packet": "P5-VERTICALS",
+      "sourcePath": "conductor/tracks/source_admission_gaps_20261115/tests/test_admissions.py",
+      "sourceSha256": "cac4bf1361c2374c00e6e231bcb3f2034add7d46f0e69c3faac5338585d5ebf9",
+      "ownerPrs": [],
+      "receivingStatus": "blocked_owner_nomination",
+      "archiveSha256MatchesPinnedP1": true,
+      "sourceImportAdmitted": false,
+      "rightsQualified": false,
+      "nativeQualified": false
+    }
+  ],
+  "claims": {
+    "originalSourceAdmitted": false,
+    "externalCopyrightVerified": false,
+    "nativeOperationallyQualified": false,
+    "activeProviderOrMailEnabled": false,
+    "toolingInstalled": false,
+    "merged": false
+  }
+}

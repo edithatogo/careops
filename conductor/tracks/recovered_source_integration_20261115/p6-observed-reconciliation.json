@@ -1,0 +1,1424 @@
+{
+  "schemaVersion": 1,
+  "kind": "careops.recovery.p6.live-reconciliation",
+  "basis": {
+    "p1RecordSha256": "2c82e01fe45a9d020e0d42e8cc447e4a35ee423f0f7ac802e50c0e0fb8ae0a66",
+    "sourceCommit": "b356e39f1b7e290d938b6b7c5c2ccb80010d4048",
+    "mainTree": "88943cf0cc0a4db6f74f28b341d456ed8e2cb6a1"
+  },
+  "refs": {
+    "main": "11f5b224fdd0263cc9ec7f27441231eb72674a24",
+    "p304": "3eb762e567162a7b9d005ef941d9bb6149d0674f",
+    "p305": "e652f61ecb5da2801ae06d72db9b66afa8ef9418",
+    "p313": "08abaf791fb21712ee538f086379d03f01a62db1",
+    "p314": "11ec87020f9963c0ca27e4b4b42a698df231a3f5",
+    "p334": "7d992709a89986e8285750361b9056cddd9ff86e"
+  },
+  "rows": [
+    {
+      "path": ".careops-security/presidio-reviewed-costing.json",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "d073e0b02f70da37f494bcddacb0595629fb466c",
+        "sha256": "ce7f5f89d4f010e65ec5b4591e98530ff6a0487048d7a88a95a8ec43ac1dfe49",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R001",
+        "R002"
+      ],
+      "observed": {
+        "main": {
+          "blob": "ffb47fdc6a29f706a28356c0cf9d5dbba59db15b",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "af5fc3850e432b129b807cac39dd4f8bcfb53e1c",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "d9d30eb13bed29554ed6ba6da9ab935067c219fe",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "d073e0b02f70da37f494bcddacb0595629fb466c",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "d073e0b02f70da37f494bcddacb0595629fb466c",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "ffb47fdc6a29f706a28356c0cf9d5dbba59db15b",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": ".careops/module.json",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "4b1d8cc332fd478a1c742b5c21093191a8ebc6c1",
+        "sha256": "ceff8b0b7224f568a5637e75d0ee4915468a2bb45cbea835ec4f0e933521503a",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "a6c34387b71dd8aaef1141bb308c57f87335958c",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "2ab6db4e7f3b6b9b337d9bcadd70c70cad477407",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "a6c34387b71dd8aaef1141bb308c57f87335958c",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "517cc6f5d99fd54e86e65ab60423a776a33cb5e3",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "a6c34387b71dd8aaef1141bb308c57f87335958c",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "a6c34387b71dd8aaef1141bb308c57f87335958c",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": ".github/workflows/clinical-hub-candidate.yml",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "a412fe926e0e383633aa731c482cf6ff663bbaa6",
+        "sha256": "3c1df06a7147863845dfee578af3d054a514d252ef9bb9e77c9923a8879092ad",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "ecc540ca57c8f4049bcf507bf66ec01417706456",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "ecc540ca57c8f4049bcf507bf66ec01417706456",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "a412fe926e0e383633aa731c482cf6ff663bbaa6",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "ecc540ca57c8f4049bcf507bf66ec01417706456",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "a412fe926e0e383633aa731c482cf6ff663bbaa6",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "ecc540ca57c8f4049bcf507bf66ec01417706456",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": ".github/workflows/privacy.yml",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "d2ad332bcaf122691828611443306820ce9188dc",
+        "sha256": "7d67f2665457eac8df5ee9bf7f03f8106a195a129a2d985e282272a84e0ac082",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "ab00ca231f4739e319368c25a7aa5ba50138102f",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "6c6dac83e3ca44a7b5c604421f3bf82ee87c96a6",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "d2ad332bcaf122691828611443306820ce9188dc",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "d2ad332bcaf122691828611443306820ce9188dc",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "d2ad332bcaf122691828611443306820ce9188dc",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "b51f39942aba2e88e35df79bd697d278c4847197",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": ".github/workflows/rims-platform-contracts.yml",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "5103fd77df843475c8392ffa02b82f87f84a5f85",
+        "sha256": "8f781524d0cd440c1b748911ba1ac1132f1193395bd60c4a804ee603dcadba45",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "69fb1f5193d1948de8d58ee206016ac87551d28a",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "69fb1f5193d1948de8d58ee206016ac87551d28a",
+          "mode": "100644"
+        },
+        "p305": null,
+        "p313": {
+          "blob": "69fb1f5193d1948de8d58ee206016ac87551d28a",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "69fb1f5193d1948de8d58ee206016ac87551d28a",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "69fb1f5193d1948de8d58ee206016ac87551d28a",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": ".github/workflows/security.yml",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "e8f30f51dc24b536bad742615de15add376ba7e1",
+        "sha256": "741503c207c1cc5a7c6b320092260fa5f0d1386e67cd105ec60d916445637085",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "6c0099cd62da7f3c72f3673f7df2cf295fc234c6",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "e8f30f51dc24b536bad742615de15add376ba7e1",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "e8f30f51dc24b536bad742615de15add376ba7e1",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "e8f30f51dc24b536bad742615de15add376ba7e1",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "e8f30f51dc24b536bad742615de15add376ba7e1",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "6c0099cd62da7f3c72f3673f7df2cf295fc234c6",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "6dce36f9c33a983db87a0678d64bb6e66e5e7c68",
+        "sha256": "c1b0f9d12732cdd9fec23de57898e5dce562a4858cac63f3d6a05090d2765f33",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "10d84eb41849845871a49937c956679f7bfaeb46",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "10d84eb41849845871a49937c956679f7bfaeb46",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "10d84eb41849845871a49937c956679f7bfaeb46",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "10d84eb41849845871a49937c956679f7bfaeb46",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "10d84eb41849845871a49937c956679f7bfaeb46",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "10d84eb41849845871a49937c956679f7bfaeb46",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": ".gitignore",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "2c3d0b8309004f3c8bec3e5a7fbbdb0aa52a6e91",
+        "sha256": "4575170a0f7646e9d10f88a5044fdd442851c7b3b5a9782206b025404a3fe816",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "1508feed174c04de57af531173a908ff5096b646",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "7dd06eebb60e567f8f661cb201249357674747d8",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "1508feed174c04de57af531173a908ff5096b646",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "1508feed174c04de57af531173a908ff5096b646",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "1508feed174c04de57af531173a908ff5096b646",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "1508feed174c04de57af531173a908ff5096b646",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "PUBLIC_SOURCE_FILES.json",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "72bf59e2ef04968b9c4cef3e8bd5f86bac8ef0a4",
+        "sha256": "5071988ed1b1a3ac9e83038390c3559c9d667f32136ff48ba0d75a2ef04b8082",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "cbd67af8cd20e4f06c04b5b84e3574782ad4b2ae",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "8d7e4dda37267d30d8c58017e67397d0d91db780",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "1992697ea2d0362854bb2c4bd8ab53e3526b96e5",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "b4f48009da3728caa2d7e80cd19acce055e09037",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "a95746268954f1ddee8b9d7df96f719265fc1dde",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "65e844350494c99c39fc98953ada82a71530825a",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "README.md",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "d1a42677adc746b7b025560c706b334e90cec565",
+        "sha256": "5c351ae8cd95ae8aaeb91816667503ea4dbb7f98e0fd879af932a98f0dffa7c1",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "f80553ebcd0328eaddaed48b4f876f30363292ff",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "85744f073a22ba716343dd595ab91e0629435968",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "29ed3254be7882e600bea3d0437a5d753574a89e",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "7d850313d1870bd7357b4d92ca7c1f30add2e23c",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "1528f260162d6c4fe77e607b6422d09c896e09d3",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "f80553ebcd0328eaddaed48b4f876f30363292ff",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "conductor/index.md",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "c1772fdfa91001605541bedf445efc1b537235da",
+        "sha256": "ae2d1a355f476f541bf432817231b597a100495ddd5b728d267c06947882cc27",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "3ae6f7a472dbaaafa45f3288678d197409fd1a99",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "e667438fdeb86378823dd19fb8856708ca92fab7",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "f05f0b086181e18be481d1b25c76502e5831d2a5",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "54765dcf2ef0e20e1af351cc31e5b8c3f6b28208",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "3ae6f7a472dbaaafa45f3288678d197409fd1a99",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "3ae6f7a472dbaaafa45f3288678d197409fd1a99",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "conductor/suite-delivery.md",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "bb0a1bed0d8e4e45c86f19ba67e5b9f692d4341f",
+        "sha256": "db68dd23ddd44eaee26fae82e46de1f496432ef63e3da634c20928fe84d16ef3",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "e911ed436852ef76227d3dd68500e1ac3e06540c",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "58f12f8ac11e904b9d3f349df4eee72cde9178c4",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "fa459b7d993aa79dc913dc94455abf99148cf07a",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "e911ed436852ef76227d3dd68500e1ac3e06540c",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "e911ed436852ef76227d3dd68500e1ac3e06540c",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "e911ed436852ef76227d3dd68500e1ac3e06540c",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "conductor/tracks.md",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "a9e5be7eb3f003a459eed0d35e6c15014ef484c2",
+        "sha256": "d544355575824cdb529baaa5d42709df533c7be87eb048e66416e088d0a6775c",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "cacb5d200d8fb6d7f3b7abb7ed6a30af2ef65695",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "8df7767cd961bb90511d7d69d05ec3a87ae9894f",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "2a4540c9abc876ed77eafc9d3e0cdc3f208020ff",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "ae90e2675436b558e79e268f88bb969dd56977c8",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "b4d9c3f97bcb7db10667cde5f5b093eda6ea371f",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "cacb5d200d8fb6d7f3b7abb7ed6a30af2ef65695",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "conductor/tracks/portfolio_expansion_20261115/implementation.md",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "6bae660e966057055a5aa871b8721271ca6f8bd1",
+        "sha256": "7dc9341a1ab5216ceeeed410eadef5f8e9ffb6abf3a830f1b67abf48b5c3b8f7",
+        "mode": "100644"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": null,
+        "p304": null,
+        "p305": null,
+        "p313": null,
+        "p314": null,
+        "p334": null
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "conductor/tracks/portfolio_expansion_20261115/index.md",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "dd162b62db81e6fe58a47cae85bb589aa62a087a",
+        "sha256": "9567c87ad02bb38b5d5206423050844ec65e8a85bc8865718a501e03266df20c",
+        "mode": "100644"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": null,
+        "p304": null,
+        "p305": null,
+        "p313": null,
+        "p314": null,
+        "p334": null
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "conductor/tracks/portfolio_expansion_20261115/metadata.json",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "4c5491d8101e240e88c3e5b248c42c9bff1d220b",
+        "sha256": "281c2aaf472321ba812c0615526bb7ead5787aed36fe1e7ae416e4fe6679b3b1",
+        "mode": "100644"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": null,
+        "p304": null,
+        "p305": null,
+        "p313": null,
+        "p314": null,
+        "p334": null
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "docs/ci-delivery-contract.md",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "0281560aa9b3fa8cfa544cd4341e145e871e6023",
+        "sha256": "039e06c31292cb38b215544b435d08c58354ce8621fb75765dfa1d41d068714b",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "05628d4cd07a6ec54b684178e9e4862f56f0f64b",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "05628d4cd07a6ec54b684178e9e4862f56f0f64b",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "05628d4cd07a6ec54b684178e9e4862f56f0f64b",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "29f17dcf6def416b15f85040fa38de16707bf913",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "05628d4cd07a6ec54b684178e9e4862f56f0f64b",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "05628d4cd07a6ec54b684178e9e4862f56f0f64b",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "docs/credentialing/next-implementation-backlog.md",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "bb8144a2f143b19a68ab5192fb8f3f868ef663aa",
+        "sha256": "ab44642e1d0802ef8a42f5fe25815da3c52b5f5f4aea74f428ebad948794aa33",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "f273e0807bf45b2fd66a60cade1f53c8161d6acc",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "bb8144a2f143b19a68ab5192fb8f3f868ef663aa",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "bb8144a2f143b19a68ab5192fb8f3f868ef663aa",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "bb8144a2f143b19a68ab5192fb8f3f868ef663aa",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "bb8144a2f143b19a68ab5192fb8f3f868ef663aa",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "f273e0807bf45b2fd66a60cade1f53c8161d6acc",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "docs/medallion-architecture.md",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "f1c798de2f1b2e901ca20ea1cbe5a8d194fc5fc4",
+        "sha256": "49dc11b3f8e741d80bc342c7c8a54a9987900475d17622845c52345a777b9207",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": null,
+        "p304": null,
+        "p305": null,
+        "p313": null,
+        "p314": null,
+        "p334": null
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/careops-ppg/requirements-atlas.lock",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "224f7e517686da4f7e965c7f9153c4949662cb72",
+        "sha256": "8a01bbf791c35410728728d1cffa4ab37abd03781a901cc2fab2a07bff718c92",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R013",
+        "R014",
+        "R015"
+      ],
+      "observed": {
+        "main": {
+          "blob": "b99f66bcd8967c9407fe07cca7980cd138458d3a",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "224f7e517686da4f7e965c7f9153c4949662cb72",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "224f7e517686da4f7e965c7f9153c4949662cb72",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "224f7e517686da4f7e965c7f9153c4949662cb72",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "224f7e517686da4f7e965c7f9153c4949662cb72",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "b99f66bcd8967c9407fe07cca7980cd138458d3a",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/careops-ppg/requirements-external-catalogue.in",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "70cbc035d07b1d6dbe975c484ca18c881e1b96de",
+        "sha256": "2e41ab9d073a55b80f284aed3950e77ed719e038466e50545b5178557b46d8bf",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R013",
+        "R014",
+        "R015"
+      ],
+      "observed": {
+        "main": {
+          "blob": "625177f88829238da498375b9ff71a03d5620af5",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "70cbc035d07b1d6dbe975c484ca18c881e1b96de",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "70cbc035d07b1d6dbe975c484ca18c881e1b96de",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "70cbc035d07b1d6dbe975c484ca18c881e1b96de",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "70cbc035d07b1d6dbe975c484ca18c881e1b96de",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "625177f88829238da498375b9ff71a03d5620af5",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/careops-ppg/requirements-external-catalogue.lock",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "9350afd825796274e2833c5305580f961bd567d4",
+        "sha256": "924cf6dddeef86509f4762cebbd4098db58d5db6788af3226eb9a386b70d954a",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R013",
+        "R014",
+        "R015"
+      ],
+      "observed": {
+        "main": {
+          "blob": "105e0718feff19470c9e215713c201ac7447df75",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "9350afd825796274e2833c5305580f961bd567d4",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "9350afd825796274e2833c5305580f961bd567d4",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "9350afd825796274e2833c5305580f961bd567d4",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "9350afd825796274e2833c5305580f961bd567d4",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "105e0718feff19470c9e215713c201ac7447df75",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/careops-ppg/tests/test_cli_operating_walkthrough.py",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "6cae331b50602b5172535ceccd20ef0d9a5759a0",
+        "sha256": "785c3fc247e60fec12c83f17dd8ee802eb42a3b49d750e37533e7dce6aa1c618",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R013",
+        "R014",
+        "R015"
+      ],
+      "observed": {
+        "main": {
+          "blob": "e95deed81897f1a2341297c8c0f431f4590bace9",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "e95deed81897f1a2341297c8c0f431f4590bace9",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "e95deed81897f1a2341297c8c0f431f4590bace9",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "e95deed81897f1a2341297c8c0f431f4590bace9",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "e95deed81897f1a2341297c8c0f431f4590bace9",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "e95deed81897f1a2341297c8c0f431f4590bace9",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/careops-ppg/tests/test_url_acquisition_qualification.py",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "028af24dea26a6d045aa4ca03253bc989314f0dd",
+        "sha256": "cbb051f6449ea4cd7ac69bd165f41145424375ead6677686599ebecf3d8599bc",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R013",
+        "R014",
+        "R015"
+      ],
+      "observed": {
+        "main": {
+          "blob": "c05ca7c3050ba3556caa862a0f67212e8837c3dd",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "c05ca7c3050ba3556caa862a0f67212e8837c3dd",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "c05ca7c3050ba3556caa862a0f67212e8837c3dd",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "c05ca7c3050ba3556caa862a0f67212e8837c3dd",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "c05ca7c3050ba3556caa862a0f67212e8837c3dd",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "c05ca7c3050ba3556caa862a0f67212e8837c3dd",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/careops-ppg/tests/test_workbench_cli.py",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "df75765cadf6c89fb87ed8ac9a6c9893aba7fce8",
+        "sha256": "de704cb6aa57044b9cb0e3d1c86286c06c631dc03b99cbd6b3219c22f4336edb",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R013",
+        "R014",
+        "R015"
+      ],
+      "observed": {
+        "main": {
+          "blob": "2161f60aa24a2555072997c93db6d786681cea07",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "2161f60aa24a2555072997c93db6d786681cea07",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "2161f60aa24a2555072997c93db6d786681cea07",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "2161f60aa24a2555072997c93db6d786681cea07",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "2161f60aa24a2555072997c93db6d786681cea07",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "2161f60aa24a2555072997c93db6d786681cea07",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/careops-workforce/.gitignore",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "26e15011c5c81c3a7fd598947caa1c91e472d536",
+        "sha256": "653193f83240a06abc17de7bc82055e23a529827f4680fc0e1042e8607ebd68c",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R005",
+        "R016"
+      ],
+      "observed": {
+        "main": {
+          "blob": "62e85b49e9bc5143c6ad718ceddc5d1061b37593",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "62e85b49e9bc5143c6ad718ceddc5d1061b37593",
+          "mode": "100644"
+        },
+        "p305": null,
+        "p313": {
+          "blob": "62e85b49e9bc5143c6ad718ceddc5d1061b37593",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "26e15011c5c81c3a7fd598947caa1c91e472d536",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "62e85b49e9bc5143c6ad718ceddc5d1061b37593",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/careops-workforce/Workforce.Report/definition/pages/pages.json",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "52f2aa0a5753787865485e2f70fc274390b8ef31",
+        "sha256": "e0e6f895148fc40880234f6c30e93a241e40244386441e9626c2a5eddef0eadd",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R005",
+        "R016"
+      ],
+      "observed": {
+        "main": {
+          "blob": "70332d4f34544f088ca09c44b002a85ec6bfb51a",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "52f2aa0a5753787865485e2f70fc274390b8ef31",
+          "mode": "100644"
+        },
+        "p305": null,
+        "p313": {
+          "blob": "52f2aa0a5753787865485e2f70fc274390b8ef31",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "52f2aa0a5753787865485e2f70fc274390b8ef31",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "70332d4f34544f088ca09c44b002a85ec6bfb51a",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/careops-workforce/source-lock.json",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "fa30cff15dd09c2e8708cbe359e2f8a71aac7305",
+        "sha256": "b81ba41c8aba4835db81261882c4381c68125566b74b29fc738c3955b087f55c",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R005",
+        "R016"
+      ],
+      "observed": {
+        "main": {
+          "blob": "bed6f405c2935aa5b49e331fabb2b925315b1dc1",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "52d4708d2cfb028a02bc57f0e05b93370eeeb49d",
+          "mode": "100644"
+        },
+        "p305": null,
+        "p313": {
+          "blob": "52d4708d2cfb028a02bc57f0e05b93370eeeb49d",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "52d4708d2cfb028a02bc57f0e05b93370eeeb49d",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "bed6f405c2935aa5b49e331fabb2b925315b1dc1",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/clinical-hub-core/conductor/h2-forum-reuse-plan.md",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "91a6fb40fd14f3dd6f896fdf79a2ba017e5eaad9",
+        "sha256": "1960d93c585ecc5b3d12d800404ebc4abcdd7ad67bb05e2b201b6919894a61c1",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R017",
+        "R018",
+        "R019",
+        "R020",
+        "R021"
+      ],
+      "observed": {
+        "main": {
+          "blob": "563315c05e18b6ba9e45be8c88714e4eb877975c",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "563315c05e18b6ba9e45be8c88714e4eb877975c",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "563315c05e18b6ba9e45be8c88714e4eb877975c",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "563315c05e18b6ba9e45be8c88714e4eb877975c",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "563315c05e18b6ba9e45be8c88714e4eb877975c",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "563315c05e18b6ba9e45be8c88714e4eb877975c",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/clinical-hub-core/conductor/h2-source-recovery.md",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "7578c9483b744544c072c98fb7ab38a6fdd6f8ee",
+        "sha256": "2a8692ccbbae836594457fbdd5249e28ee39378c5bc60ff2da65e823a8b161c1",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R017",
+        "R018",
+        "R019",
+        "R020",
+        "R021"
+      ],
+      "observed": {
+        "main": {
+          "blob": "c2883452faa11b1152572bafb4f4869ae898e511",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "c2883452faa11b1152572bafb4f4869ae898e511",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "c2883452faa11b1152572bafb4f4869ae898e511",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "c2883452faa11b1152572bafb4f4869ae898e511",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "c2883452faa11b1152572bafb4f4869ae898e511",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "c2883452faa11b1152572bafb4f4869ae898e511",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "modules/clinical-hub-core/conductor/suite-delivery.md",
+      "packet": "P6-MAINTAINED-MODULES",
+      "source": {
+        "blob": "52407af236763abd53b3dae5b3fe8598bf8fa91d",
+        "sha256": "28b550c318e3976eef93504bb4f7c37d7491aab773b00601181eb90578fd028b",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R017",
+        "R018",
+        "R019",
+        "R020",
+        "R021"
+      ],
+      "observed": {
+        "main": {
+          "blob": "807bcc7687b56d5909d31605729e613521f2589b",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "807bcc7687b56d5909d31605729e613521f2589b",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "807bcc7687b56d5909d31605729e613521f2589b",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "807bcc7687b56d5909d31605729e613521f2589b",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "807bcc7687b56d5909d31605729e613521f2589b",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "807bcc7687b56d5909d31605729e613521f2589b",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "portfolio-scripts/checks/test_expansion_integration.py",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "4e8ce707d0e48a290f78946cc6874be8db8fb600",
+        "sha256": "5acad6f1839fef12ff273b2b98d2f2e1ee7137cff066c19e7d1f41627fb8f0ac",
+        "mode": "100644"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": null,
+        "p304": null,
+        "p305": null,
+        "p313": null,
+        "p314": null,
+        "p334": null
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "portfolio/delivery-catalog.json",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "03aca95d4bf9e23a145617950c664a835c787929",
+        "sha256": "d2f019e0a66f17ed8d5a8347fd8a6aab0d1bc9743c5d95edad66cb1c9e86b14b",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "9fcb9deebce88785a3bdf9e5ce71322cb46a01ec",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "7dae06c359d91532cc42fc894cba48755b97b466",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "e7125180ed848c1e75231d0c9c49415920a4d1aa",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "7dae06c359d91532cc42fc894cba48755b97b466",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "7dae06c359d91532cc42fc894cba48755b97b466",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "9fcb9deebce88785a3bdf9e5ce71322cb46a01ec",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "portfolio/module-catalog.md",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "53df7098a39698de6191c3d5c2a5e5e6487d0f76",
+        "sha256": "a8f47ef12165f180d24f43c9283d3bedc3e7d4de505870182bb9dbebd4657d6b",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "4c1dfa259f5f0af4ec5383dad237e87dbf49f509",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "e0603514d04ed379e0f3e4ef7a651b9fae965607",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "f0118f041d8b9360545ee0e31d5efc4072c33841",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "c3d6947067ba287acc12eb8db58415862c2d8bd1",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "c3d6947067ba287acc12eb8db58415862c2d8bd1",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "4c1dfa259f5f0af4ec5383dad237e87dbf49f509",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    },
+    {
+      "path": "portfolio/repos.json",
+      "packet": "P6-SHARED-RECORDS",
+      "source": {
+        "blob": "e385c12374f88f7692d18be02a94b8c42a63431f",
+        "sha256": "d479c2a175624ae2b2730e228e7e1d9e2501a917e956b12ee42c9fd8b607c711",
+        "mode": "100755"
+      },
+      "rights_evidence_ids": [
+        "R004",
+        "R005"
+      ],
+      "observed": {
+        "main": {
+          "blob": "b75fdc1add8b0959e307c0c6f71adb689e8ccfec",
+          "mode": "100644"
+        },
+        "p304": {
+          "blob": "e385c12374f88f7692d18be02a94b8c42a63431f",
+          "mode": "100644"
+        },
+        "p305": {
+          "blob": "0be46711abeccd432463347949278f6d1efe02c6",
+          "mode": "100644"
+        },
+        "p313": {
+          "blob": "e385c12374f88f7692d18be02a94b8c42a63431f",
+          "mode": "100644"
+        },
+        "p314": {
+          "blob": "e385c12374f88f7692d18be02a94b8c42a63431f",
+          "mode": "100644"
+        },
+        "p334": {
+          "blob": "b75fdc1add8b0959e307c0c6f71adb689e8ccfec",
+          "mode": "100644"
+        }
+      },
+      "reviewDisposition": "retain-current-and-review",
+      "sourceImportAdmitted": false,
+      "nativeQualified": false
+    }
+  ],
+  "claims": {
+    "sourceImportsAdmitted": false,
+    "merged": false,
+    "nativeQualified": false,
+    "operationallyAccepted": false
+  }
+}
