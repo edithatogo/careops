@@ -1,11 +1,18 @@
 # SPDX-License-Identifier: Apache-2.0
+import json
+import os
+import re
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from local_ai_common import LocalAIError, commit, number, safe_path  # noqa: E402
+from local_ai_common import LocalAIError, collect, commit, inference, number, prepare_merge, safe_path  # noqa: E402
 
 
 class PolicyTests(unittest.TestCase):
@@ -30,3 +37,86 @@ class PolicyTests(unittest.TestCase):
             self.assertIn("runs-on: ubuntu-latest", text)
             self.assertIn("persist-credentials: false", text)
             self.assertNotIn("contents: write", text)
+
+    def test_model_cache_keys_match_the_verified_manifest_digest(self):
+        manifest = json.loads((ROOT / "scripts/local-ai-models.json").read_text())
+        digest = manifest["reasoning"]["sha256"]
+        for path in sorted((ROOT / ".github/workflows").glob("local-ai-*.yml")):
+            keys = re.findall(r"key: careops-local-ai-linux-x64-qwen7b-([a-f0-9]+)", path.read_text())
+            self.assertEqual(keys, [digest, digest], str(path))
+
+    def test_inference_rejects_unknown_modes_and_missing_commands(self):
+        for data in ({"mode": "unknown"}, {"mode": "pr"}, {"mode": "pr", "command": "unknown"}):
+            with self.subTest(data=data), self.assertRaises(LocalAIError):
+                inference(data, Path("."), None, None)
+
+    def test_workflow_run_rejects_forks_before_any_pr_read(self):
+        for head_repo in ({"full_name": "other/fork"}, None):
+            event = {"repository": {"full_name": "edithatogo/careops"},
+                     "workflow_run": {"head_repository": head_repo, "pull_requests": [{"number": 1}]}}
+            with self.subTest(head_repo=head_repo), patch("local_ai_common.pr_identity") as identity:
+                with self.assertRaises(LocalAIError):
+                    collect("repair", event, "workflow_run", Path("."))
+                identity.assert_not_called()
+
+    def test_workflow_run_accepts_same_repository_for_exact_pr_checks(self):
+        event = {"repository": {"full_name": "edithatogo/careops"},
+                 "workflow_run": {"head_repository": {"full_name": "edithatogo/careops"},
+                                  "pull_requests": [{"number": 1}]}}
+        pr = {"number": 1, "head": "a" * 40, "base": "b" * 40, "head_repo": "edithatogo/careops"}
+        with patch("local_ai_common.pr_identity", return_value=pr), \
+                patch("local_ai_common.failed_run", return_value={"rule": "F821"}) as failed, \
+                patch("local_ai_common.exact_head") as exact:
+            result = collect("repair", event, "workflow_run", Path("."))
+        failed.assert_called_once_with(event, pr)
+        exact.assert_called_once()
+        self.assertEqual(result["failure"], {"rule": "F821"})
+
+    def test_workflow_run_rejects_fork_pr_even_if_event_claims_local(self):
+        event = {"repository": {"full_name": "edithatogo/careops"},
+                 "workflow_run": {"head_repository": {"full_name": "edithatogo/careops"},
+                                  "pull_requests": [{"number": 1}]}}
+        pr = {"number": 1, "head": "a" * 40, "base": "b" * 40, "head_repo": "other/fork"}
+        with patch("local_ai_common.pr_identity", return_value=pr), \
+                patch("local_ai_common.failed_run") as failed:
+            with self.assertRaises(LocalAIError):
+                collect("repair", event, "workflow_run", Path("."))
+            failed.assert_not_called()
+
+    def test_ci_repair_checks_out_trusted_default_and_gates_fork_events(self):
+        workflow = (ROOT / ".github/workflows/local-ai-ci-repair.yml").read_text()
+        self.assertIn("ref: ${{ github.event.repository.default_branch }}", workflow)
+        self.assertIn("github.event.workflow_run.head_repository.full_name == github.repository", workflow)
+        self.assertNotIn("github.event.pull_request.base.sha", workflow)
+
+    def test_disposable_merge_fetch_uses_nonpersistent_scoped_gh_credentials(self):
+        pr = {"number": 42, "head": "a" * 40, "base": "b" * 40}
+        with tempfile.TemporaryDirectory() as directory, \
+                patch("local_ai_common.git", side_effect=["", "", pr["head"], "", ""]) as git, \
+                patch("local_ai_common.subprocess.run", return_value=SimpleNamespace(returncode=0)):
+            self.assertFalse(prepare_merge(pr, Path(directory)))
+        args = git.call_args_list[1].args[1:]
+        self.assertEqual(args[:4], ("-c", "credential.helper=", "-c",
+                                    "credential.https://github.com.helper=!gh auth git-credential"))
+        self.assertEqual(args[4:7], ("fetch", "--no-tags", "https://github.com/edithatogo/careops.git"))
+
+    def test_fetch_helper_is_called_only_for_github(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            helper = root / "gh"
+            marker = root / "called"
+            helper.write_text('#!/bin/sh\nprintf called > "$TEST_MARKER"\nprintf "username=fixture\\npassword=fictional\\n"\n')
+            helper.chmod(0o700)
+            env = {**os.environ, "PATH": str(root) + os.pathsep + os.environ["PATH"],
+                   "TEST_MARKER": str(marker), "GIT_TERMINAL_PROMPT": "0"}
+            command = ["git", "-c", "credential.helper=", "-c",
+                       "credential.https://github.com.helper=!gh auth git-credential", "credential", "fill"]
+            accepted = subprocess.run(command, input="protocol=https\nhost=github.com\n\n",
+                                      text=True, capture_output=True, env=env, cwd=root)
+            self.assertEqual(accepted.returncode, 0, accepted.stderr)
+            self.assertTrue(marker.exists())
+            marker.unlink()
+            rejected = subprocess.run(command, input="protocol=https\nhost=example.invalid\n\n",
+                                      text=True, capture_output=True, env=env, cwd=root)
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertFalse(marker.exists())

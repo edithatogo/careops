@@ -6688,6 +6688,230 @@
       "sha256": "8effdeb0f74fee2873dd66b86c740b7d118a25ae5cd036c6c1548c3bca2b5ece",
       "reason": "Reviewed subprocess.run(args, ...) in run_pac helper: executes explicit argument list for pac solution pack/unpack with shell=False and timeout=180; no untrusted shell interpolation.",
       "reviewer": "codex"
+    },
+    {
+      "path": ".careops-security/pre_push.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 43,
+      "sha256": "cc71381f6980eb3b4da316c21abc89d1e07a473cbcc7f628edc76884770b2233",
+      "reason": "run() uses argument vectors, no shell, and a timeout. Active callers select fixed Git and GitHub metadata, pinned local scanner and guarded legacy-dispatcher commands. Network metadata goes to the policy-approved destination and local payload data travels via stdin.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/pre_push.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 208,
+      "sha256": "cc71381f6980eb3b4da316c21abc89d1e07a473cbcc7f628edc76884770b2233",
+      "reason": "SHA1 with usedforsecurity=False reconstructs Git object identity for typed exact-path review controls. Matching restricts this to a valid fixed policy-bound control and specific typed fields. Presidio finding bindings use separate SHA256 values.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 184,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "CompletedProcess models a synthetic failing command outcome while subprocess.run is patched. No child is spawned.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 219,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "TimeoutExpired is raised by a test-provided stub after checking the legacy timeout argument. Root, Git, destination and notification are also mocked.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 486,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known test interpreter uses -m venv --without-pip in the disposable repository fixture. The child performs no package installation.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 526,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known fixture interpreter runs fixed test-authored installer driver with the fault flag in the disposable staged-review repository. It tests rollback after a synthetic receipt failure.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 532,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known fixture interpreter runs the same fixed driver only against synthetic registry, hooks and dispatcher paths to verify the legacy chain is preserved.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 548,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known fixture interpreter injects a second receipt failure after changing the temporary review control to test that the disposable hook/dispatcher bytes roll back.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 557,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known fixture interpreter repeats the fixed installer driver on the same modelled repository to verify idempotence on identical fixture controls.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 562,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Runs the test-generated pre-commit wrapper in a disposable repository with a fixture marker. It checks preserved legacy steps on a fictional allowlisted staged blob.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 567,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Runs the same local fixture hook on changed synthetic staged bytes. The case must refuse without updating the marker. No push is made.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 574,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known fixture interpreter invokes the copied dispatcher from another disposable Git checkout. That tests unregistered-checkout refusal using fixed arguments.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 618,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known test interpreter creates a venv with --without-pip only inside the disposable Git common directory fixture.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 647,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Fixed fixture interpreter executes the copied install_managed.py with cwd confined to the disposable repository and its synthetic registry and hooksPath.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 658,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Executes the fixture pre-push wrapper with an explicitly unapproved .invalid destination. Destination policy refuses before GitHub/network/model calls. The test does not run git push.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 669,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Executes the fixture pre-commit wrapper only to verify the fake legacy diagnostic remains suppressed. Child path and working directory are from the same temporary fixture.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 702,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Fixture interpreter runs test-authored inline fault-injection code for an installer run in temporary Git metadata. The controlled fault occurs at receipt replacement.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 712,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Fixed fixture installer command tests refusal of a non-additive synthetic review control and byte preservation of its disposable installation.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 718,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Fixed fixture installer command tests that another fictional owner\u2019s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 745,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "SHA1 with usedforsecurity=False emulates the Git blob object ID for synthetic review metadata. It supplies a fixture object identity rather than a credential or integrity algorithm.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": "scripts/local_ai_common.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 43,
+      "sha256": "9ca60ae7cd143c5b57d604cf132e0d58e6bded165424584cbac9eae05c172c79",
+      "reason": "The bounded metadata launcher passes explicit argument vectors with no shell. Its current callers construct gh or git operations and validate PR identifiers, revisions and paths; mutation authorization remains separate.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/local_ai_common.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 62,
+      "sha256": "9ca60ae7cd143c5b57d604cf132e0d58e6bded165424584cbac9eae05c172c79",
+      "reason": "The GitHub API call uses an argument vector without shell interpolation and supplies JSON on stdin under a timeout. Workflow permissions and any authorized mutations remain separate controls.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/local_ai_pr_ops.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 36,
+      "sha256": "35be659b95c2b9efa02157662ccfa173e09266a3d7d4fab4652bdf464006398c",
+      "reason": "The PR-Agent call uses an argument vector with a validated operation and a cleared, restricted environment. The configured workflow supplies a pinned source and locked environment; this review does not establish native qualification.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/local_llm_runner.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 142,
+      "sha256": "c9eea9a4df4f08345d114078d0e423ab45d7cefefc5faf42df04ba83c8eb2dda",
+      "reason": "The local server starts from an explicit argument vector without a shell. The configured workflow provisions digest-verified artifacts and uses an isolated launcher; the marker alone does not prove network isolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/repair_ci.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 46,
+      "sha256": "85c934f2d86af3684fdb44a3091c3270a9aa54633e730890115184fe1d289b85",
+      "reason": "Static validation invokes fixed Ruff and ty argument vectors in a temporary directory without a shell. Candidate source is passed as data, and process errors or timeouts refuse the result.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/repo_audit.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 66,
+      "sha256": "44b10c06b55fa864ee4fa11333e1b58719bd2439564d87685dbcdc0827aec455",
+      "reason": "The audit invokes four constructed scanner and validator argument vectors without a shell. The configured Gitleaks executable is supplied by the digest-verified setup; incomplete scans remain unverified.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "tests/test_local_ai_policy.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 114,
+      "sha256": "4e1eccee7b1b682e43136888426985f4ef0fb1766a392a95f05998fde5162968",
+      "reason": "This fictional regression invokes git credential fill with a fixed temporary fake helper and captured output. It supplies no real credential and performs no network request.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "tests/test_local_ai_policy.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 119,
+      "sha256": "4e1eccee7b1b682e43136888426985f4ef0fb1766a392a95f05998fde5162968",
+      "reason": "This fictional negative regression invokes git credential fill for an invalid host with prompting disabled and a temporary fake helper. It supplies no real credential and performs no network request.",
+      "reviewer": "careops-source-integrator"
     }
   ]
 }

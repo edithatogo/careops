@@ -1,6 +1,6 @@
 # Copyright (c) 2026 CareOps contributors.
 # SPDX-License-Identifier: Apache-2.0
-"""Pre-transfer private-destination and Presidio gate; diagnostics contain no raw data."""
+"""Pre-transfer approved-destination and Presidio gate; diagnostics contain no raw data."""
 
 from __future__ import annotations
 
@@ -48,6 +48,34 @@ def run(command: list[str], *, data: bytes | None = None, timeout: int = 60) -> 
     return result.stdout
 
 
+def load_destination_policy(detector: dict) -> dict:
+    """Explicit destination authority, independent of immutable detector reviews."""
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise Refusal("duplicate_destination_member")
+            result[key] = value
+        return result
+
+    path = HERE / "destination-policy.json"
+    if path.is_symlink():
+        raise Refusal("linked_destination_policy")
+    policy = json.loads(path.read_text(), object_pairs_hook=unique)
+    if (
+        not isinstance(policy, dict)
+        or set(policy) != {"schemaVersion", "repository", "host", "requiredVisibility"}
+        or type(policy["schemaVersion"]) is not int
+        or policy["schemaVersion"] != 1
+        or policy["repository"] != detector["repository"]
+        or policy["host"] != detector["host"]
+        or policy["host"] != "github.com"
+        or policy["requiredVisibility"] not in ("PRIVATE", "PUBLIC")
+    ):
+        raise Refusal("invalid_destination_policy")
+    return policy
+
+
 def destination(url: str, policy: dict, command=run, *, advertise=True) -> list[str]:
     """Only the approved repository; no credentials, query, fragments or alternate host."""
     repo = policy["repository"]
@@ -57,9 +85,10 @@ def destination(url: str, policy: dict, command=run, *, advertise=True) -> list[
         f"git@github.com:{repo}",
         f"git@github.com:{repo}.git",
     }
+    visibility = policy.get("requiredVisibility")
     if (
         policy["host"] != "github.com"
-        or policy["requiredVisibility"] != "PRIVATE"
+        or visibility not in ("PRIVATE", "PUBLIC")
         or url not in permitted
     ):
         raise Refusal("destination_not_approved")
@@ -68,10 +97,10 @@ def destination(url: str, policy: dict, command=run, *, advertise=True) -> list[
     )
     if (
         state.get("full_name", "").lower() != repo.lower()
-        or state.get("private") is not True
-        or state.get("visibility") != "private"
+        or state.get("private") is not (visibility == "PRIVATE")
+        or state.get("visibility") != visibility.lower()
     ):
-        raise Refusal("private_visibility_not_verified")
+        raise Refusal("destination_visibility_not_verified")
     if not advertise:
         return []  # CI uses its explicit fetched range, without Git transport credentials.
     refs = command(["git", "ls-remote", "--heads", url])
@@ -421,6 +450,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         policy = json.loads((HERE / "presidio-policy.json").read_text())
+        destination_policy = load_destination_policy(policy)
         root = Path(
             run(["git", "rev-parse", "--show-toplevel"]).decode().strip()
         ).resolve()
@@ -428,11 +458,11 @@ def main() -> int:
             raise Refusal("complete_history_required")
         # Network metadata preflight precedes analysis. No source text leaves this process tree.
         if args.ci_tip:
-            if os.environ.get("GITHUB_REPOSITORY") != policy["repository"]:
+            if os.environ.get("GITHUB_REPOSITORY") != destination_policy["repository"]:
                 raise Refusal("ci_repository_not_approved")
             destination(
-                "https://github.com/" + policy["repository"] + ".git",
-                policy,
+                "https://github.com/" + destination_policy["repository"] + ".git",
+                destination_policy,
                 advertise=False,
             )
             if (
@@ -447,7 +477,7 @@ def main() -> int:
                 raise Refusal("explicit_destination_required")
             # URL rewriting can route a seemingly approved URL to another server.
             check_transport_rewrites()
-            known = destination(args.url, policy)
+            known = destination(args.url, destination_policy)
             payload = sys.stdin.buffer.read(1024 * 1024 + 1)
             rows = push_rows(payload)
         bases = []
@@ -493,13 +523,13 @@ def main() -> int:
                     timeout=LEGACY_AUDIT_TIMEOUT_SECONDS,
                 )
         if not args.ci_tip:
-            confirm_destination(args.url, policy, known)
-        print("CareOps private destination and offline Presidio gate passed.")
+            confirm_destination(args.url, destination_policy, known)
+        print("CareOps approved destination and offline Presidio gate passed.")
         return 0
     except Exception:  # noqa: BLE001 -- privacy boundary; arbitrary raw errors must not escape
         # No exception, filename, URL, subprocess stderr, match or snippet is echoed.
         print(
-            "CareOps push blocked: private destination or complete privacy scan not verified.",
+            "CareOps push blocked: approved destination or complete privacy scan not verified.",
             file=sys.stderr,
         )
         notify()

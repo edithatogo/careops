@@ -102,6 +102,13 @@ for opened PRs and review for synchronize/reopened. Manual issue commands
 are restricted to the canonical repository owner. Draft/fork PRs receive
 read-only analysis, never a privileged checkout or execution.
 
+The automatic CI-repair trigger accepts only a same-repository failed run and
+same-repository PR. Its workflow checks out the trusted default branch for its
+scripts; the exact PR source is read as data for static validation. Owner-only
+manual repair requests retain the existing exact-revision and static-only checks.
+Disposable PR conflict fetches use the GitHub CLI credential helper for that
+fetch only; no credential configuration is persisted or passed to inference.
+
 Issue triage and weekly digest have issues-write only for bounded label/comment
 or digest mutations. Labels are restricted to bug/enhancement/chore,
 needs-info and three priorities. Existing human labels are retained, duplicate
