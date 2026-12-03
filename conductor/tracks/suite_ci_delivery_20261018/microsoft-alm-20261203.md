@@ -241,3 +241,40 @@ runtime acceptance remain pending. The working PAC 2.13.1 and existing two
 action revisions are unchanged. Consolidate only after PAC-02 is received and
 the exact new version is qualified under PAC-04. No duplicate solution scorer,
 native execution or new installer.
+
+## Power Query parser candidate — MS-ALM-05
+
+[Qualification entry point](../../../harness/powerquery/qualify.cjs) uses the
+official parser and language-service APIs from the published 5.0.0 release
+(tag v5.0.0, peeled commit `6359742ef49021ba7c24fc1c1245ec17f96deb06`).
+The newer inspected development source is 6.0.0; its published package was
+not established. Keep 5.0.0 as the initial candidate, not a promoted pin.
+
+Prepare a separate clean package directory with exact
+`@microsoft/powerquery-parser` and `@microsoft/powerquery-language-services`
+5.0.0 dependencies. Generate and independently review the complete npm lock,
+all resolved registry origins, SHA-512 integrities, licence notices and
+vulnerability results before installing with npm ci and ignored lifecycle
+scripts. Use a reviewed exact Node runtime (upstream consumer minimum 22).
+No lockfile was fabricated: registry access was unavailable during authoring.
+In a network-disabled process run
+`node harness/powerquery/qualify.cjs <reviewed-package-directory> <exact-node-version>`.
+The script verifies package-lock metadata and installed versions, not installed
+file integrity; the independent locked install receipt remains required.
+
+It reads the existing public source inventory, not operational query data.
+At the inspected tree 90 standalone documents in Finance and RIMS are selected,
+including native test expressions. The one Incidents multi-query paste guide is
+explicitly reported as excluded, not treated as parsed. Its queries need a
+separate reviewed document boundary. Embedded TMDL M expressions are not yet
+covered. Results contain path/status only, without expression text, AST or
+raw diagnostics. The real parser must pass a valid expression and reject a
+malformed one, and the language service must find a synthetic document symbol.
+No query is evaluated, refreshed or sent to a service. Cross-query names and
+library-aware diagnostics remain separate; do not treat a no-library result as
+a complete semantic-model check.
+
+Four synthetic Node 22.16.0 orchestration tests passed after a failing initial
+test run. Run `node --test harness/powerquery/qualify.test.cjs` independently.
+Actual upstream-package controls, all selected M parse results, supported
+runtime lock, source remediation and receiving-main checks remain pending.
