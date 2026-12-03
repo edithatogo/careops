@@ -123,3 +123,47 @@ development canary separately with exact preview locks and repeat timings.
 Then remove active mypy invocations, tool configuration and lock entries,
 regenerate affected exact locks and dependency inventory and preserve pinned
 historical/shared donor trees. Do not remove the comparator before its receipt.
+
+### First measured type migration result
+
+At the LAI-07 comparison head `4ff8dd77287d822adaad0b7cbb9f0908793af6f4`,
+all six mypy scopes passed; ty passed one (Approve M365 pilot) and rejected five.
+The synthetic argument/return negative controls both rejected as expected.
+The observed cold/single-run mypy/ty elapsed seconds were 0.79/0.02 and
+0.11/0.01 for root planning scopes; 1.52/0.05, 0.53/0.05, 0.23/0.04 for
+Approve scopes; 1.14/0.06 for Decisions. These are non-repeated diagnostic
+runs, not a performance qualification. Do not remove the existing gate yet.
+
+First remediation: explicit override in native-roadmap test; retain the exact
+two deliberately malformed pilot-profile input cases and assertions, type
+their heterogeneous fixture boundary as object before the existing casts.
+No suppression, changed expected result or production behaviour. The parent
+comparison identified additional override, disjoint-cast, redundant-condition,
+unsound assignment, deprecated context-manager and incompatible argument
+diagnostics in Approve and Decisions; review trust boundaries before changing
+them, never remove runtime guards merely because an annotation implies a
+narrower type. Independently owned modules and the development canary remain
+open. Rerun both checkers and negative tests at each receiving revision.
+
+First receiving candidate `9e40692d294de7f0c18a61e670be729b949cafa5`:
+native-roadmap mypy/ty both passed, pilot-profile retained one disjoint-cast
+diagnostic in the existing malformed-boolean loop. Keep all six original
+malformed values and ValueError assertions; place the intentional test-only
+cast at an explicit object-typed function boundary so no runtime conversion
+or guard is introduced. Recheck at the new exact head.
+
+At `77bfc287305a14aa1aca712858f3228bf8349300` both portfolio
+source scopes returned zero from both type checkers, but the negative-control
+job remained red despite exit status 1 from each checker. Diagnostic identity
+was not retained. The next increment uses a valid identifier-shaped temporary
+Python module name, explicit mypy error codes, full ty diagnostic format, fixed
+literal comparisons and synthetic-only diagnostic output. This tests a likely
+fixture defect; neither checker is accepted based on exit status alone. If it
+still fails, use the emitted synthetic evidence rather than changing acceptance
+criteria. Other module scopes, strict diagnostic equivalence, existing gates
+and active mypy removal remain unchanged.
+
+Deliver each separately qualified source slice first; full ReviewBench,
+specialist tournament, fine-tuning and all-module completion are research or
+portfolio milestones, not prerequisites to independent working capabilities.
+Preserve actual receiving privacy/security, type-scope and native-write gates.

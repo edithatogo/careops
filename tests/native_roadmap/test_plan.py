@@ -3,11 +3,13 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from typing import override
 
 from scripts.validate_native_roadmap import validate
 
 
 class RoadmapTests(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
