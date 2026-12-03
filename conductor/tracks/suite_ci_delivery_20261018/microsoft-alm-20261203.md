@@ -196,3 +196,28 @@ script has been changed or run. Static discovery is not actual permission,
 parameter-set or idempotency qualification. Current candidate source has not
 been executed in PowerShell; exact module/runtime locks, real execution,
 finding remediation and protected acceptance remain open.
+
+## Azure DevOps Build Tools candidate — MS-ALM-09.7
+
+[Manual offline profile](../../../portfolio/azure-devops/powerplatform-offline.yml)
+uses the v2 tool installer, pack and unpack tasks against the existing Approve
+unmanaged scaffold. The selected source, task names and inputs were checked
+against the [official task documentation](https://learn.microsoft.com/en-us/power-platform/alm/devops-build-tool-tasks)
+and Build Tools v2.0.162 source
+`2bae6ceee921e16177ed1718f8b8c9831810ce19`. No pipeline, Azure DevOps project,
+service connection or source mirror has been registered. No native import,
+checker, publishing or artifact upload is included.
+
+The profile is deliberately optional and not a GitHub Actions workflow.
+A future authorised operator must verify the installed extension, actual
+task versions, resolved PAC executable, isolated runner and approved source
+before manually qualifying it. A major selector of @2 and the hosted image
+label do not constitute immutable runtime pins. Compare the produced package
+and unpacked semantics through the existing PAC-02 comparator before claiming
+parity; a scaffold pack is not a native release. No new pack/unpack engine
+or competing inventory. Keep the existing working PAC pin unchanged.
+
+The parent source-contract test refuses automatic triggers, unexpected
+tasks, credential persistence and non-temporary output locations. Four
+synthetic tests passed under the local older Python; actual repository tests
+and Azure DevOps execution remain unqualified.
