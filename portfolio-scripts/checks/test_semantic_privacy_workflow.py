@@ -21,8 +21,15 @@ def verify(document):
     job = document['jobs']['privacy']
     if job['name'] != 'Privacy and secrets' or job.get('continue-on-error') or job.get('if'):
         raise ValueError('Required context must execute and fail closed')
-    if job.get('runs-on') != 'ubuntu-latest':
-        raise ValueError('Public privacy checks require a disposable hosted runner')
+    runner = job.get('runs-on')
+    expected_runner = " ".join("""${{ github.repository == 'edithatogo/careops' &&
+        github.event_name == 'pull_request' && github.event.repository.private == true &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.base.repo.full_name == github.repository &&
+        vars.CAREOPS_PRIVACY_LOCAL_PR == format('{0}', github.event.number) &&
+        format('careops-privacy-pr-{0}-{1}', github.event.number, github.event.pull_request.head.sha) || 'ubuntu-latest' }}""".split())
+    if not isinstance(runner, str) or " ".join(runner.split()) != expected_runner:
+        raise ValueError('Local privacy runner must be scoped to a selected private PR and exact head')
     steps = job['steps']
     always_steps = {
         'Test redacted Gitleaks diagnostics',
@@ -68,6 +75,14 @@ class SemanticWorkflowTests(unittest.TestCase):
         value['jobs']['privacy']['runs-on'] = 'self-hosted'
         with self.assertRaises(ValueError):
             verify(value)
+        for clause in ('github.event.repository.private == true &&',
+                       'github.event.pull_request.head.repo.full_name == github.repository &&',
+                       'github.event.pull_request.base.repo.full_name == github.repository &&',
+                       'github.event.pull_request.head.sha'):
+            value = copy.deepcopy(self.workflow)
+            value['jobs']['privacy']['runs-on'] = value['jobs']['privacy']['runs-on'].replace(clause, '')
+            with self.subTest(clause=clause), self.assertRaises(ValueError):
+                verify(value)
 
     def test_gitleaks_diagnostics_remain_independent_of_semantic_refusal(self):
         for name in ('Test redacted Gitleaks diagnostics', 'Scan complete history with verified Gitleaks'):
@@ -110,6 +125,8 @@ class SemanticWorkflowTests(unittest.TestCase):
             git('init', '--quiet', '--initial-branch=main')
             git('config', 'user.name', 'Fictional CI')
             git('config', 'user.email', 'ci@example.invalid')
+            git('commit', '--allow-empty', '-m', 'root fixture')
+            root_commit = git('rev-parse', 'HEAD')
             git('commit', '--allow-empty', '-m', 'base fixture')
             base = git('rev-parse', 'HEAD')
             git('switch', '-c', 'candidate')
@@ -125,8 +142,8 @@ class SemanticWorkflowTests(unittest.TestCase):
             recorder.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
             recorder.chmod(0o700)
 
-            def scan(event='pull_request', head=candidate):
-                env = {**os.environ, 'GITHUB_EVENT_NAME': event, 'BASE_REVISION': base, 'PR_HEAD_REVISION': head}
+            def scan(event='pull_request', head=candidate, base_revision=base):
+                env = {**os.environ, 'GITHUB_EVENT_NAME': event, 'BASE_REVISION': base_revision, 'PR_HEAD_REVISION': head}
                 return subprocess.run(
                     ['bash', '--noprofile', '--norc', '-eo', 'pipefail', '-c', step['run']],
                     env=env, cwd=repo, capture_output=True, text=True,
@@ -136,6 +153,67 @@ class SemanticWorkflowTests(unittest.TestCase):
             self.assertEqual(accepted.returncode, 0, accepted.stderr)
             self.assertEqual(accepted.stdout.splitlines()[-4:], ['--ci-base', base, '--ci-tip', candidate])
             self.assertNotEqual(scan(head=base).returncode, 0)
+
+            # A stacked PR can use an equivalent synthetic merge of its base
+            # as the first parent, rather than the base commit itself.
+            git('switch', '-c', 'stacked-preview', root_commit)
+            git('merge', '--no-ff', base, '-m', f'Merge {base} into {root_commit}')
+            synthetic_base = git('rev-parse', 'HEAD')
+            git('merge', '--no-ff', 'candidate', '-m', f'Merge {candidate} into {synthetic_base}')
+            synthetic_tip = git('rev-parse', 'HEAD')
+            stacked = scan()
+            self.assertEqual(stacked.returncode, 0, stacked.stderr)
+            self.assertEqual(stacked.stdout.splitlines()[-4:], ['--ci-base', base, '--ci-tip', candidate])
+
+            # A deeper stack may contain several GitHub-generated merges.
+            git('switch', '-c', 'deeper-candidate', 'candidate')
+            (repo / 'example.txt').write_text('fictional source, next layer\n')
+            git('add', 'example.txt')
+            git('commit', '-m', 'next candidate fixture')
+            next_tip = git('rev-parse', 'HEAD')
+            git('switch', 'stacked-preview')
+            git('merge', '--no-ff', 'deeper-candidate', '-m', f'Merge {next_tip} into {synthetic_tip}')
+            deeper = scan(head=next_tip, base_revision=candidate)
+            self.assertEqual(deeper.returncode, 0, deeper.stderr)
+            self.assertEqual(deeper.stdout.splitlines()[-4:], ['--ci-base', candidate, '--ci-tip', next_tip])
+
+            # Reverting hidden intermediate content must not make an
+            # arbitrary first-parent history look like a synthetic preview.
+            git('switch', '-c', 'hidden-history', base)
+            (repo / 'hidden.txt').write_text('fictional intermediate content\n')
+            git('add', 'hidden.txt')
+            git('commit', '-m', 'hidden intermediate fixture')
+            git('rm', 'hidden.txt')
+            git('commit', '-m', 'restore base tree fixture')
+            git('merge', '--no-ff', 'candidate', '-m', 'misleading history fixture')
+            self.assertEqual(git('rev-parse', 'HEAD^{tree}'), git('rev-parse', f'{candidate}^{{tree}}'))
+            hidden = scan()
+            self.assertNotEqual(hidden.returncode, 0)
+            self.assertEqual(hidden.stdout, '')
+
+            # Equal final trees must not hide a changed first-parent tree.
+            git('switch', '-c', 'changed-parent', base)
+            (repo / 'parent-only.txt').write_text('fictional parent change\n')
+            git('add', 'parent-only.txt')
+            git('commit', '-m', 'changed parent fixture')
+            git('merge', '--no-ff', '--no-commit', 'candidate')
+            git('rm', 'parent-only.txt')
+            git('commit', '-m', 'misleading merge fixture')
+            self.assertEqual(git('rev-parse', 'HEAD^{tree}'), git('rev-parse', f'{candidate}^{{tree}}'))
+            changed_parent = scan()
+            self.assertNotEqual(changed_parent.returncode, 0)
+            self.assertEqual(changed_parent.stdout, '')
+
+            # A same-tree first parent from an unrelated history is not a
+            # verified preview of the declared base.
+            git('switch', '--orphan', 'unrelated-parent')
+            git('commit', '--allow-empty', '-m', 'unrelated parent fixture')
+            git('merge', '--allow-unrelated-histories', '--no-ff', 'candidate', '-m', 'unrelated merge fixture')
+            self.assertEqual(git('rev-parse', 'HEAD^{tree}'), git('rev-parse', f'{candidate}^{{tree}}'))
+            unrelated = scan()
+            self.assertNotEqual(unrelated.returncode, 0)
+            self.assertEqual(unrelated.stdout, '')
+
             git('switch', '-c', 'different-tree', base)
             git('merge', '--no-ff', '--no-commit', 'candidate')
             (repo / 'example.txt').write_text('different fictional source\n')

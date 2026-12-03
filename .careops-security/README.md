@@ -1,8 +1,8 @@
 # Privacy protection
 
-## Approved public destination and connector route
+## Approved private destination and guarded CLI route
 
-The owner selected public source hosting on 3 December 2026. The separate
+The owner confirmed private CareOps hosting on 3 December 2026. The separate
 `destination-policy.json` binds the approved repository, host and visibility.
 The legacy destination fields in `presidio-policy.json` are retained solely
 to preserve the exact detector-policy bytes and existing finding/rejection
@@ -15,14 +15,11 @@ receiving this change, use the existing managed installer to update its
 immutable snapshot; do not alter the hook path. The local installer and CI
 retain the same detectors, model fingerprint, limits and exact reviews.
 
-The repository owner also permits GitHub connector development for reviewed
-reusable text source and fictional fixtures, as specified in [AGENTS.md](../AGENTS.md).
-Review exact bytes, file paths, base and destination before creating any
-remote object. This is a separate human/agent review route and does not
-claim a pre-transfer Presidio or Gitleaks result. Do not use it for ambiguous,
-sensitive, binary, operational or private historical material. Use normal
-protected PR checks; the hosted privacy job runs on a disposable GitHub
-runner, not a private machine. Public commits are visible before CI runs.
+Use the CLI for repository work, as specified in [AGENTS.md](../AGENTS.md).
+Review exact bytes, file paths, base and destination before transfer. Do not
+use direct API or connector writes to avoid a refused local guard. Use normal
+protected PR checks; the hosted privacy job runs on a disposable GitHub runner.
+Repository access and disclosure remain subject to the owner's current policy.
 
 
 The legacy privacy gate uses Python 3.15.1 standard library and Gitleaks 8.30.1.
