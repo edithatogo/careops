@@ -50,11 +50,11 @@ jobs:
           CANDIDATE_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.qualify_pac_candidate && 'true' || 'false' }}
         run: |
           set -euo pipefail
-          if [[ "$FRONTIER_CHECKER_REQUESTED" == true && "$FRONTIER_RUN_CHECKER" != true ]]; then
+          if [[ "$FRONTIER_CHECKER_REQUESTED" == "true" && "$FRONTIER_RUN_CHECKER" != "true" ]]; then
             echo 'Checker requires an approved private main-branch dispatch.'
             exit 1
           fi
-          if [[ "$CANDIDATE_REQUESTED" == true && "$FRONTIER_CHECKER_REQUESTED" == true ]]; then
+          if [[ "$CANDIDATE_REQUESTED" == "true" && "$FRONTIER_CHECKER_REQUESTED" == "true" ]]; then
             echo 'Candidate qualification and cloud Checker must be separate runs.'
             exit 1
           fi
@@ -88,7 +88,7 @@ jobs:
           fi
           echo "required=$required" >> "$GITHUB_OUTPUT"
           echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
-          if [[ "$required" == false ]]; then
+          if [[ "$required" == "false" ]]; then
             echo 'No relevant Power Platform source/tooling change; offline packing not applicable.' >> "$GITHUB_STEP_SUMMARY"
           fi
 
@@ -339,7 +339,7 @@ jobs:
   scorecard:
     name: Frontier scorecard
     if: always() && (needs.scope.result != 'success' || needs.scope.outputs.required != 'false')
-    needs: [scope, source, checker]
+    needs: [scope, source, checker, pac_candidate]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -422,8 +422,17 @@ jobs:
         if: always()
         env:
           PASSED: ${{ steps.evaluate.outputs.passed }}
+          CANDIDATE_REQUIRED: ${{ needs.scope.outputs.candidate }}
+          CANDIDATE_RESULT: ${{ needs.pac_candidate.result }}
         shell: bash
-        run: test "$PASSED" = true
+        run: |
+          set -euo pipefail
+          test "$PASSED" = true
+          case "$CANDIDATE_REQUIRED" in
+            true) test "$CANDIDATE_RESULT" = success ;;
+            false) test "$CANDIDATE_RESULT" = skipped ;;
+            *) exit 1 ;;
+          esac
 
   publish:
     name: Publish the Frontier scorecard

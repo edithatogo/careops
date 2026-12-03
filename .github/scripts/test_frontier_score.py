@@ -113,6 +113,28 @@ class FrontierScoreTests(unittest.TestCase):
                 PATH.parents[2], archive, {**package, "version": "2.0.0.0"},
                 "a" * 40, 0, self.root / "wrong.spdx.json")
 
+    def test_malformed_artifact_inventory_is_controlled_refusal(self):
+        archive = self.root / "solution-001.zip"
+        with ZipFile(archive, "w") as output:
+            output.writestr("solution.xml",
+                '<ImportExportXml><SolutionManifest><UniqueName>Sample</UniqueName>'
+                '<Version>1.0.0.0</Version><Managed>0</Managed><RootComponents>'
+                '<RootComponent type="1" schemaName="sample"/>'
+                '</RootComponents></SolutionManifest></ImportExportXml>')
+        package = {"id": archive.stem, "solution": "Sample", "version": "1.0.0.0",
+                   "type": "Unmanaged", "componentCount": 1, "scaffold": False}
+        for malformed in ({"packages": [], "files": []},
+                          {"packages": [{"checksums": []}], "files": [{}]},
+                          {"packages": [{"checksums": [{"algorithm": "SHA256",
+                                                       "checksumValue": "b" * 64}]}], "files": []}):
+            destination = self.root / "invalid.spdx.json"
+            with self.subTest(case=malformed), patch.object(
+                    frontier.runpy, "run_path", return_value={"build": lambda *args: malformed}):
+                with self.assertRaisesRegex(ValueError, "Incomplete artifact inventory"):
+                    frontier.package_release_receipt(
+                        PATH.parents[2], archive, package, "a" * 40, 0, destination)
+            self.assertFalse(destination.exists())
+
     def test_release_receipt_schema_refuses_unbound_or_incomplete_evidence(self):
         evidence = self.evidence("solution-001")
         evidence["sourceCommit"] = "a" * 40
@@ -199,6 +221,37 @@ class FrontierScoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             frontier.validate_neutral_settings(
                 b'{"EnvironmentVariables":[],"EnvironmentVariables":[],"ConnectionReferences":[]}', ({}, {}))
+
+    def test_pac_extended_metadata_is_exact_and_neutral(self):
+        archive = self.root / "sample.zip"
+        declaration = (
+            '<environmentvariabledefinition schemaname="sample_variable">'
+            '<displayname default="Sample"><label languagecode="1033" description="Sample"/>'
+            '</displayname><isrequired>1</isrequired><type>100000000</type>'
+            '</environmentvariabledefinition>')
+        with ZipFile(archive, "w") as output:
+            output.writestr("environmentvariabledefinitions/sample/environmentvariabledefinition.xml", declaration)
+        expected = frontier.settings_expectations(archive)
+        item = {"SchemaName": "sample_variable", "Value": "", "DefaultValue": "",
+                "Name": {"Default": "Sample", "ByLcid": {"1033": "Sample"}},
+                "TypeId": 100000000, "IsRequired": True}
+        def validate(value):
+            return frontier.validate_neutral_settings(json.dumps({
+                "EnvironmentVariables": [value], "ConnectionReferences": []}).encode(), expected)
+        self.assertEqual(validate(item), {"environmentVariables": 1, "connectionReferences": 0})
+        for invalid in ({"DefaultValue": "bound"}, {"TypeId": True}, {"TypeId": 100000001},
+                        {"IsRequired": 1}, {"IsRequired": False},
+                        {"Name": {"Default": "Other", "ByLcid": {"1033": "Sample"}}},
+                        {"UnknownField": ""}):
+            with self.subTest(case=invalid), self.assertRaises(ValueError):
+                validate({**item, **invalid})
+        bound = self.root / "bound.zip"
+        with ZipFile(bound, "w") as output:
+            output.writestr("environmentvariabledefinitions/sample/environmentvariabledefinition.xml",
+                            declaration.replace("</environmentvariabledefinition>",
+                                                "<defaultvalue>bound</defaultvalue></environmentvariabledefinition>"))
+        with self.assertRaisesRegex(ValueError, "nonempty default"):
+            frontier.settings_expectations(bound)
 
     def test_settings_generation_refuses_bound_output_without_retaining_it(self):
         archive = self.root / "sample.zip"

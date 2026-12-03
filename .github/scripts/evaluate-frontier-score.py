@@ -315,13 +315,53 @@ def package_release_receipt(root, archive, package, source_commit, created_epoch
             or len(components) != package["componentCount"] or bool(components) == package["scaffold"]
             or missing):
         raise ValueError("Package identity or component metadata mismatch")
-    digest = document["packages"][0]["checksums"][0]["checksumValue"]
+    try:
+        sbom_package, = document["packages"]
+        checksum, = sbom_package["checksums"]
+        digest = checksum["checksumValue"]
+        files = document["files"]
+        if (checksum["algorithm"] != "SHA256" or not isinstance(digest, str)
+                or not isinstance(files, list) or not files):
+            raise ValueError("Invalid artifact inventory")
+    except (KeyError, IndexError, TypeError, ValueError) as error:
+        raise ValueError("Incomplete artifact inventory evidence") from error
     verify_release_digest(archive, digest)
     write_json(sbom_path, document)
     with sbom_path.open("rb") as stream:
         sbom_digest = hashlib.file_digest(stream, "sha256").hexdigest()
     return {"sourceCommit": source_commit, "createdEpoch": created_epoch,
             "sha256": digest, "sbomSha256": sbom_digest, "fileCount": len(document["files"])}
+
+
+def declared_localized_text(node, field):
+    element = node.find(field)
+    if element is None:
+        return None
+    labels = {}
+    for label in element.findall("label"):
+        language = label.get("languagecode")
+        description = label.get("description")
+        if (not language or not language.isdecimal() or description is None
+                or language in labels):
+            raise ValueError("Invalid localized settings declaration")
+        labels[language] = description
+    return {"Default": element.get("default", ""), "ByLcid": labels}
+
+
+def declared_variable_metadata(node):
+    # Source metadata is not a deployment binding. Default values remain empty.
+    if (node.findtext("defaultvalue") or ""):
+        raise ValueError("Environment-variable source contains a nonempty default")
+    kind = node.findtext("type")
+    required = node.findtext("isrequired")
+    if kind is not None and not kind.isdecimal():
+        raise ValueError("Invalid variable type declaration")
+    if required not in (None, "0", "1"):
+        raise ValueError("Invalid variable required declaration")
+    return {"Name": declared_localized_text(node, "displayname"),
+            "Description": declared_localized_text(node, "description"),
+            "TypeId": int(kind) if kind is not None else None,
+            "IsRequired": required == "1" if required is not None else None}
 
 
 def settings_expectations(archive):
@@ -344,7 +384,8 @@ def settings_expectations(archive):
                     if not identity or not re.fullmatch(r"[A-Za-z0-9_]+", identity):
                         raise ValueError("Invalid settings declaration identity")
                     key = identity.casefold()
-                    value = (node.findtext("connectorid") or "").strip() if tag == "connectionreference" else None
+                    value = ((node.findtext("connectorid") or "").strip() if tag == "connectionreference"
+                             else declared_variable_metadata(node))
                     if tag == "connectionreference" and not re.fullmatch(
                             r"/providers/Microsoft\.PowerApps/apis/[A-Za-z0-9_]+", value, re.I):
                         raise ValueError("Unsupported connector declaration")
@@ -382,9 +423,11 @@ def validate_neutral_settings(raw, expected):
         for item in items:
             if not isinstance(item, dict):
                 raise ValueError(group + " setting is not an object")
-            if set(item) != fields:
+            optional = ({"DefaultValue", "Name", "Description", "TypeId", "IsRequired"}
+                        if group == "EnvironmentVariables" else set())
+            if not fields.issubset(item) or set(item) - fields - optional:
                 missing = ",".join(sorted(fields - set(item))) or "none"
-                extra = len(set(item) - fields)
+                extra = len(set(item) - fields - optional)
                 raise ValueError(f"{group} setting fields differ: missing={missing}; extra_count={extra}")
             if not isinstance(item[identity], str) or not item[identity]:
                 raise ValueError(group + " identity is missing or has an unsupported type")
@@ -395,6 +438,17 @@ def validate_neutral_settings(raw, expected):
                 raise ValueError("Duplicate or undeclared deployment setting")
             if group == "ConnectionReferences" and item["ConnectorId"] != declared[key]:
                 raise ValueError("Connector declaration mismatch")
+            if group == "EnvironmentVariables":
+                if item.get("DefaultValue") not in (None, ""):
+                    raise ValueError("EnvironmentVariables default is not empty")
+                metadata = declared[key]
+                for field in ("Name", "Description", "TypeId", "IsRequired"):
+                    if field not in item:
+                        continue
+                    expected_value = metadata.get(field) if isinstance(metadata, dict) else None
+                    actual_value = item[field]
+                    if (type(actual_value) is not type(expected_value) or actual_value != expected_value):
+                        raise ValueError("EnvironmentVariables declared metadata mismatch: " + field)
             seen.add(key)
         if seen != set(declared):
             raise ValueError("Missing declared deployment settings")

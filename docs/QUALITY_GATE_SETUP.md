@@ -22,7 +22,13 @@ PAC generates deployment settings from each actual non-scaffold package with
 `pac solution create-settings --solution-zip ... --settings-file ...`. The
 validator uses the package's declared environment-variable and connection
 reference identities, requires complete unique coverage and exact connector
-identity, and refuses any nonempty binding or unsupported schema. Only
+identity, and refuses any nonempty binding or unsupported schema. For newer
+PAC output, optional declared display-name, description, type and required-status
+metadata must match the archive; source/generated defaults must remain empty.
+Unknown fields still fail closed. The official minimal settings schema and
+extended metadata shape reported in microsoft/powerplatform-build-tools
+issue 1041 inform this candidate; actual tool-version behavior must pass.
+Only
 validated neutral settings are retained in the local release evidence; the
 public workflow carries digest and counts, not the settings file. Scaffolds
 are explicitly not applicable. This applies the existing Process neutral
@@ -54,7 +60,9 @@ coverage, inspected counts and findings; archive, SBOM and settings byte
 digests remain individually verified but are not assumed reproducible across
 tool versions. Only a digest of the baseline projection crosses into the
 candidate job; no packages or detailed candidate artifacts are published.
-A failure is a candidate refusal, not permission to switch the working pin.
+A requested candidate must succeed before the aggregate Frontier job passes;
+a failed or unexpectedly skipped candidate blocks that run. A failure is a
+candidate refusal, not permission to switch the working pin.
 Do not combine candidate qualification with authenticated Checker. PACX remains
 owned by the existing Approve fork toolchain and needs separate supported
 platform qualification.
