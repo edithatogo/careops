@@ -60,6 +60,10 @@ coverage, inspected counts and findings; archive, SBOM and settings byte
 digests remain individually verified but are not assumed reproducible across
 tool versions. Only a digest of the baseline projection crosses into the
 candidate job; no packages or detailed candidate artifacts are published.
+Both offline jobs explicitly select .NET SDK 10.0.403 in the disposable checkout
+and verify the installed PAC executable and tool version. The SDK selector is
+untracked, refuses symlinks and does not overwrite an existing selector. A
+preinstalled newer SDK is not evidence of the qualified pin.
 A requested candidate must succeed before the aggregate Frontier job passes;
 a failed or unexpectedly skipped candidate blocks that run. A failure is a
 candidate refusal, not permission to switch the working pin.
