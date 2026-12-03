@@ -167,6 +167,7 @@ def resolve_text(source: str, filename: str, generate: Generator | None,
     assert generate is not None
     diagnostic = ""
     hunk = hunks[unresolved[0]]
+    attempted: set[str] = set()
     for _ in range(3):
         replacement = generate(scope_prompt(source, hunk, diagnostic))
         if replacement == "ABSTAIN":
@@ -174,6 +175,9 @@ def resolve_text(source: str, filename: str, generate: Generator | None,
         if not isinstance(replacement, str) or len(replacement.encode()) > 8000:
             raise ResolutionError("Invalid replacement")
         candidate = assembled(replacement)
+        if candidate in attempted:
+            raise ResolutionError("Repeated merge resolution candidate")
+        attempted.add(candidate)
         error = syntax_error(candidate) or validate(candidate)
         if error is None:
             return candidate

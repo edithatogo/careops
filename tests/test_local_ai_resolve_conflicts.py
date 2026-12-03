@@ -57,7 +57,7 @@ class ResolverTests(unittest.TestCase):
             return "x = (\n"
         with self.assertRaises(ResolutionError):
             resolve_text(source, "module.py", generate, lambda _: None)
-        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(calls), 2)
         self.assertTrue(parse_conflicts(source))
 
     def test_abstention_and_non_diff3(self):
@@ -74,3 +74,9 @@ class ResolverTests(unittest.TestCase):
         self.assertIn("import json", prompt)
         self.assertNotIn("import os", prompt)
         self.assertNotIn("sentinel", prompt)
+
+    def test_distinct_candidates_can_use_full_retry_budget(self):
+        source = conflict("x = 1\n", "x = 0\n", "x = 2\n")
+        attempts = iter(("x = missing\n", "x = (\n", "x = (1, 2)\n"))
+        self.assertEqual(resolve_text(source, "module.py", lambda _: next(attempts),
+                         lambda text: "F821" if "missing" in text else None), "x = (1, 2)\n")

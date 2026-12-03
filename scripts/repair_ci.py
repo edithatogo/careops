@@ -77,6 +77,7 @@ def propose(source: str, path: str, line: int, rule: str,
     if len(block.encode()) > 5500:
         raise LocalAIError("AST block too large")
     diagnostic = initial
+    attempted: set[str] = set()
     for _ in range(3):  # initial generation plus two retries
         response = generate({"rule": rule, "diagnostic": diagnostic[:600], "block": block})
         replacement = response.get("replacement")
@@ -87,6 +88,9 @@ def propose(source: str, path: str, line: int, rule: str,
         if not replacement.endswith("\n"):
             replacement += "\n"
         candidate = "".join(lines[:start]) + replacement + "".join(lines[end:])
+        if candidate in attempted:
+            raise LocalAIError("Repeated static repair candidate")
+        attempted.add(candidate)
         try:
             ast.parse(candidate)
         except SyntaxError as exc:
@@ -98,6 +102,58 @@ def propose(source: str, path: str, line: int, rule: str,
                                                f"a/{path}", f"b/{path}"))
         diagnostic = error or "Candidate made no change"
     raise LocalAIError("No validated static repair")
+
+
+def native_patch(source: str, path: str, line: int, rule: str,
+                 fix: Callable[[str], str | None],
+                 validate: Callable[[str], str | None]) -> str | None:
+    """One safe native attempt; only a fully validated in-scope patch is returned."""
+    if not PATH.fullmatch(path) or not re.fullmatch(r"[EF]\d{3}", rule):
+        return None
+    original = validate(source)
+    if original is None or rule not in original:
+        return None
+    try:
+        start, end = enclosing_block(source, line)
+    except (LocalAIError, SyntaxError):
+        return None
+    lines = source.splitlines(keepends=True)
+    prefix, suffix = "".join(lines[:start]), "".join(lines[end:])
+    candidate = fix(source)
+    if (candidate is None or candidate == source or
+            not candidate.startswith(prefix) or not candidate.endswith(suffix) or
+            len(candidate) < len(prefix) + len(suffix)):
+        return None
+    try:
+        ast.parse(candidate)
+    except SyntaxError:
+        return None
+    if validate(candidate) is not None:
+        return None
+    return "".join(difflib.unified_diff(lines, candidate.splitlines(keepends=True),
+                                       f"a/{path}", f"b/{path}"))
+
+
+def try_native_repair(data: dict[str, Any]) -> str | None:
+    path, rule = str(data["path"]), str(data["rule"])
+
+    def fix(source: str) -> str | None:
+        with tempfile.TemporaryDirectory() as folder:
+            candidate = Path(folder) / Path(path).name
+            candidate.write_text(source, encoding="utf-8")
+            try:
+                result = subprocess.run(
+                    ["ruff", "check", "--isolated", "--select", rule,
+                     "--fix-only", "--no-unsafe-fixes", str(candidate)],
+                    cwd=folder, capture_output=True, timeout=25)
+            except (OSError, subprocess.TimeoutExpired):
+                return None
+            if result.returncode:
+                return None
+            return candidate.read_text(encoding="utf-8")
+
+    return native_patch(str(data["source"]), path, int(data["line"]), rule,
+                        fix, lambda s: static_validate(Path(path), s))
 
 
 def generate_repair(data: dict[str, Any], model: LocalModel) -> str:

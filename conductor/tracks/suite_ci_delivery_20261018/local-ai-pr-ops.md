@@ -89,3 +89,17 @@ network namespace is not filesystem isolation; exact candidate changes require
 independent replay; stale or duplicate retries must fail closed. No claim of an
 actual disclosure or successful exploit without evidence. Preserve all source
 inventory, Presidio/Gitleaks and existing owner approval controls.
+
+### LAI-12 / LAI-19 first implementation candidate
+
+Reuse the existing repair and merge feedback loops; stop repeated candidate
+states rather than spend the remaining budget on a cycle. Three distinct
+attempts remain possible. The existing CI preflight now tries one isolated,
+native Ruff safe-fix pass on the reproduced diagnostic, accepts only a
+changed candidate confined to the original enclosing AST block with syntax
+and full E/F checks, and skips model provisioning on that advisory result.
+No automatic write, arbitrary command, unsafe fix or behavioural acceptance.
+Synthetic controls cover repeated and distinct candidates, scope escape and
+validation failure. Exact Python 3.15.1 and hosted qualification, complete
+independent replay, cross-event budgets, durable metadata-only learning
+receipts and owner-approved promotion are pending.

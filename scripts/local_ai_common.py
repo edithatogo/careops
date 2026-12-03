@@ -14,7 +14,7 @@ from typing import Any
 
 from local_ai_pr_ops import review
 from local_llm_runner import LocalAIError, LocalModel, extract_asset, read_manifest
-from repair_ci import extract_failure, generate_repair, static_validate
+from repair_ci import extract_failure, generate_repair, static_validate, try_native_repair
 from repo_audit import scan, summarize
 from resolve_conflicts import ResolutionError, model_generator, resolve_worktree
 from sync_docs import draft_notes, drift
@@ -262,6 +262,9 @@ def deterministic(data: dict[str, Any], work: Path, gitleaks: Path | None) -> di
         original = static_validate(Path(failure["path"]), failure["source"], rule=failure["rule"])
         if original is None or failure["rule"] not in original:
             raise LocalAIError("Original static failure not reproduced")
+        patch = try_native_repair(failure)
+        if patch is not None:
+            return {"needs_model": False, "patch": patch}
         return {"needs_model": True, "role": "reasoning"}
     if mode == "pr" and data["command"] == "resolve-conflicts":
         if not data["conflicted"]:
