@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "dataverse-skills",
+      "path": ".agents/plugins/dataverse-skills",
+      "url": "https://github.com/microsoft/Dataverse-skills.git",
+      "commit": "1966192f0bee20216f1b58cf11f8b0c4b0e3edb8",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "entrypoints": [
+        ".github/plugins/dataverse/skills/dv-overview/SKILL.md",
+        ".github/plugins/dataverse/skills/dv-solution/SKILL.md",
+        ".github/plugins/dataverse/skills/dv-metadata/SKILL.md"
+      ],
+      "usage": "optional-source-guidance-only"
+    },
+    {
+      "id": "power-platform-skills",
+      "path": ".agents/plugins/power-platform-skills",
+      "url": "https://github.com/microsoft/power-platform-skills.git",
+      "commit": "aed70bfca39805db167e6bf08364d8bf55c49592",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "entrypoints": [
+        "plugins/canvas-apps/skills/canvas-app/SKILL.md",
+        "plugins/power-automate/skills/build-flow/SKILL.md",
+        "plugins/power-automate/skills/debug-flow/SKILL.md"
+      ],
+      "usage": "optional-source-guidance-only"
+    },
+    {
+      "id": "skills-for-fabric",
+      "path": ".agents/plugins/skills-for-fabric",
+      "url": "https://github.com/microsoft/skills-for-fabric.git",
+      "commit": "bc42aaf734771bf752c1d7082dd91e5a6ca72b9f",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "entrypoints": [
+        "skills/powerbi-report-cli/SKILL.md",
+        "skills/semantic-model-authoring/SKILL.md",
+        "skills/deployment-pipelines-authoring-cli/SKILL.md",
+        "skills/git-integration-operations-cli/SKILL.md",
+        "skills/dataflows-cli/SKILL.md",
+        "skills/onelake-catalog-govern-cli/SKILL.md"
+      ],
+      "usage": "optional-source-guidance-only"
+    },
+    {
+      "id": "microsoft-skills",
+      "path": ".agents/plugins/microsoft-skills",
+      "url": "https://github.com/microsoft/skills.git",
+      "commit": "2130750147dee0311215099ddf36647ba1e0f006",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "entrypoints": [
+        ".github/skills/microsoft-docs/SKILL.md"
+      ],
+      "usage": "optional-source-guidance-only"
+    },
+    {
+      "id": "cli-microsoft365",
+      "path": ".agents/plugins/cli-microsoft365",
+      "url": "https://github.com/pnp/cli-microsoft365.git",
+      "commit": "41515e723c0ce7dafb33245178681a037ee30e32",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "entrypoints": [
+        "skills/clim365/SKILL.md"
+      ],
+      "usage": "optional-source-guidance-only"
+    },
+    {
+      "id": "fabric-cli",
+      "path": ".agents/plugins/fabric-cli",
+      "url": "https://github.com/microsoft/fabric-cli.git",
+      "commit": "2c58d3519b7b828a01ead3e4273fb530177f6df6",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "entrypoints": [
+        ".ai-assets/skills/fabric-cli-core/SKILL.md",
+        ".ai-assets/skills/fabric-cli-powerbi/SKILL.md"
+      ],
+      "usage": "optional-source-guidance-only"
+    },
+    {
+      "id": "tabular-editor-cli",
+      "path": ".agents/plugins/tabular-editor-cli",
+      "url": "https://github.com/TabularEditor/CLI.git",
+      "commit": "d63412d846e1b586cd62c15b2aeb713f0dce6753",
+      "license": "MIT",
+      "license_path": "skills/te-cli/LICENSE",
+      "entrypoints": [
+        "skills/te-cli/SKILL.md"
+      ],
+      "usage": "optional-source-guidance-only"
+    },
+    {
+      "id": "pnp-powershell",
+      "path": ".agents/plugins/pnp-powershell",
+      "url": "https://github.com/pnp/powershell.git",
+      "commit": "928edb67fe6a2ac03d20c9d57beebbe97ea15dcc",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "entrypoints": [
+        ".agents/skills/permissions-auditor/SKILL.md",
+        ".agents/skills/whatif-audit/SKILL.md"
+      ],
+      "usage": "optional-source-guidance-only"
+    }
+  ]
+}

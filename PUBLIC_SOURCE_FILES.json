@@ -1,7 +1,17 @@
 {
   "files": [
     ".agents/THIRD_PARTY_NOTICES.md",
+    ".agents/microsoft-alm-skills.json",
+    ".agents/plugins/cli-microsoft365",
     ".agents/plugins/conductor",
+    ".agents/plugins/dataverse-skills",
+    ".agents/plugins/fabric-cli",
+    ".agents/plugins/microsoft-skills",
+    ".agents/plugins/pnp-powershell",
+    ".agents/plugins/power-platform-skills",
+    ".agents/plugins/skills-for-fabric",
+    ".agents/plugins/tabular-editor-cli",
+    ".agents/skills/careops-microsoft-alm/SKILL.md",
     ".agents/skills/careops-power-platform/SKILL.md",
     ".agents/skills/power-automate-action-configuration/SKILL.md",
     ".agents/skills/power-automate-action-configuration/references/actions-connectors.md",
@@ -9661,6 +9671,7 @@
     "portfolio-scripts/checks/test_harness_secret_lines.py",
     "portfolio-scripts/checks/test_incidents_composition.py",
     "portfolio-scripts/checks/test_integrated_module_source.py",
+    "portfolio-scripts/checks/test_microsoft_alm_skills.py",
     "portfolio-scripts/checks/test_module_capabilities.py",
     "portfolio-scripts/checks/test_observatory_advanced_views.py",
     "portfolio-scripts/checks/test_observatory_anzctr.py",
@@ -9979,7 +9990,15 @@
     "tests/test_mjp_storage_preflight.py"
   ],
   "gitlinks": {
+    ".agents/plugins/cli-microsoft365": "41515e723c0ce7dafb33245178681a037ee30e32",
     ".agents/plugins/conductor": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    ".agents/plugins/dataverse-skills": "1966192f0bee20216f1b58cf11f8b0c4b0e3edb8",
+    ".agents/plugins/fabric-cli": "2c58d3519b7b828a01ead3e4273fb530177f6df6",
+    ".agents/plugins/microsoft-skills": "2130750147dee0311215099ddf36647ba1e0f006",
+    ".agents/plugins/pnp-powershell": "928edb67fe6a2ac03d20c9d57beebbe97ea15dcc",
+    ".agents/plugins/power-platform-skills": "aed70bfca39805db167e6bf08364d8bf55c49592",
+    ".agents/plugins/skills-for-fabric": "bc42aaf734771bf752c1d7082dd91e5a6ca72b9f",
+    ".agents/plugins/tabular-editor-cli": "d63412d846e1b586cd62c15b2aeb713f0dce6753",
     "modules/careops-sim": "e013dcbfff4fa5ac2c0e60d03b06d3a11f75afc1"
   }
 }
