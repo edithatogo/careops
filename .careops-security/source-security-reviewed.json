@@ -6688,6 +6688,38 @@
       "sha256": "8effdeb0f74fee2873dd66b86c740b7d118a25ae5cd036c6c1548c3bca2b5ece",
       "reason": "Reviewed subprocess.run(args, ...) in run_pac helper: executes explicit argument list for pac solution pack/unpack with shell=False and timeout=180; no untrusted shell interpolation.",
       "reviewer": "codex"
+    },
+    {
+      "path": "careops-approve/reference/docusign_connector_contract.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 129,
+      "sha256": "c8ab99a8a0724d464d18274ca3b0db2010a6f063d61eb8b54b859f388c980e07",
+      "reason": "Exact Git blob object identifier comparison only: length-prefixed blob bytes and SHA-1 usedforsecurity=False reproduce the upstream Git object name. This is not authentication, a signature, a password hash or a security digest; the immutable source commit and independent review remain prerequisites, and native qualification is expressly false.",
+      "reviewer": "assistant-source-review"
+    },
+    {
+      "path": "careops-approve/tests/reference/test_docusign_connector_contract.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 12,
+      "sha256": "7d93a64922f1c81612bd32bd4739f6eeb1dc4f17c3b71c26ac8e78c533d46786",
+      "reason": "Fictional test fixture computes the Git blob identifier with usedforsecurity=False to exercise the pinned-match and drift outcomes; no cryptographic trust, real credential or external source input is involved.",
+      "reviewer": "assistant-source-review"
+    },
+    {
+      "path": "portfolio-scripts/standard_bootstrap.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 13,
+      "sha256": "8e204f93dffa748100c88472e87d9fafe3c390585b0f9be6e686ed2c746e43db",
+      "reason": "Re-review of the existing writer-only Element/SubElement/tostring import after the opt-in module mapping and explicit column-scope guard changed the full source digest. No XML input is parsed. Field names/types are constrained and serializer escapes values; the test parser uses the existing defusedxml dependency.",
+      "reviewer": "assistant-source-review"
+    },
+    {
+      "path": "portfolio-scripts/standard_bootstrap.py",
+      "rule": "python.lang.security.use-defusedcsv.use-defusedcsv",
+      "line": 258,
+      "sha256": "8e204f93dffa748100c88472e87d9fafe3c390585b0f9be6e686ed2c746e43db",
+      "reason": "Re-review of the unchanged bounded column-dictionary CSV writer at its new line and full file digest. Every string cell beginning with a spreadsheet formula marker after whitespace is prefixed as literal text; the existing fictional formula-injection regression is retained. JSON remains the canonical typed source.",
+      "reviewer": "assistant-source-review"
     }
   ]
 }
