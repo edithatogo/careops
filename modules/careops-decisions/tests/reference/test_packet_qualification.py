@@ -144,6 +144,25 @@ class StandalonePacketQualificationTests(unittest.TestCase):
                 now=datetime(2026, 11, 14),
             )
 
+    def test_invalid_mapping_version_and_non_evidence_object_fail_closed(self) -> None:
+        self.assertEqual(
+            evaluate_authority_boundary(
+                self.authority,
+                expected_mapping_version="   ",
+                now=self.now,
+            ),
+            AuthorityStatus.SOURCE_UNVERIFIED,
+        )
+        bad_evidence: object = {"state": "qualified"}
+        self.assertEqual(
+            evaluate_authority_boundary(
+                bad_evidence,  # type: ignore[arg-type]
+                expected_mapping_version="test:mapping-v1",
+                now=self.now,
+            ),
+            AuthorityStatus.UNSUPPORTED_STATE,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
