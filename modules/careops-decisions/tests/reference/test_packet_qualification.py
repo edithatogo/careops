@@ -4,10 +4,16 @@ import unittest
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
-from reference.governance_packet import AgendaItem, DecisionRecord, GovernancePacket, MinutesRevision
+from reference.governance_packet import (
+    AgendaItem,
+    DecisionRecord,
+    GovernancePacket,
+    MinutesRevision,
+)
 from reference.packet_qualification import (
     AuthorityEvidence,
     AuthorityStatus,
+    PacketQualification,
     PacketStatus,
     evaluate_authority_boundary,
     qualify_standalone_packet,
@@ -34,8 +40,8 @@ class StandalonePacketQualificationTests(unittest.TestCase):
             effective_until=self.now + timedelta(days=1),
         )
 
-    def qualify(self, **changes):
-        args = {
+    def qualify(self, **changes: object) -> PacketQualification:
+        args: dict[str, object] = {
             "source_bytes": self.source,
             "claimed_source_sha256": self.digest,
             "contract_version": "0.1.0",
@@ -45,21 +51,21 @@ class StandalonePacketQualificationTests(unittest.TestCase):
             "now": self.now,
         }
         args.update(changes)
-        return qualify_standalone_packet(self.packet, **args)
+        return qualify_standalone_packet(self.packet, **args)  # type: ignore[arg-type]
 
-    def test_standalone_packet_qualifies_without_optional_process_input(self):
+    def test_standalone_packet_qualifies_without_optional_process_input(self) -> None:
         result = self.qualify()
         self.assertEqual(result.status, PacketStatus.QUALIFIED)
         self.assertEqual(result.authority_status, AuthorityStatus.QUALIFIED)
 
-    def test_existing_packet_identity_semantics_remain_authoritative(self):
+    def test_existing_packet_identity_semantics_remain_authoritative(self) -> None:
         invalid = replace(self.packet, decisions=(
             DecisionRecord("decision-syn-2", "missing-agenda", "minutes-syn-1", 1),
         ))
         result = self.qualify_packet(invalid)
         self.assertEqual(result.status, PacketStatus.INVALID_PACKET)
 
-    def qualify_packet(self, packet):
+    def qualify_packet(self, packet: GovernancePacket) -> PacketQualification:
         return qualify_standalone_packet(
             packet,
             source_bytes=self.source,
@@ -71,24 +77,24 @@ class StandalonePacketQualificationTests(unittest.TestCase):
             now=self.now,
         )
 
-    def test_missing_source_unsupported_contract_and_hash_mismatch_hold(self):
+    def test_missing_source_unsupported_contract_and_hash_mismatch_hold(self) -> None:
         self.assertEqual(self.qualify(source_bytes=b"").status, PacketStatus.MISSING_SOURCE)
         self.assertEqual(self.qualify(contract_version="9.9.9").status, PacketStatus.UNSUPPORTED_CONTRACT)
         self.assertEqual(self.qualify(claimed_source_sha256="0" * 64).status, PacketStatus.SOURCE_HASH_MISMATCH)
 
-    def test_missing_authority_holds_packet(self):
+    def test_missing_authority_holds_packet(self) -> None:
         result = self.qualify(authority=None)
         self.assertEqual(result.status, PacketStatus.AUTHORITY_HELD)
         self.assertEqual(result.authority_status, AuthorityStatus.MISSING)
 
-    def test_only_exact_qualified_state_is_accepted(self):
+    def test_only_exact_qualified_state_is_accepted(self) -> None:
         for state in ("approved", "permitted", "active", "pending", "revoked", "ambiguous", "unknown", ""):
             with self.subTest(state=state):
                 result = self.qualify(authority=replace(self.authority, state=state))
                 self.assertEqual(result.status, PacketStatus.AUTHORITY_HELD)
                 self.assertEqual(result.authority_status, AuthorityStatus.UNSUPPORTED_STATE)
 
-    def test_mapping_mismatch_and_unverifiable_source_hold(self):
+    def test_mapping_mismatch_and_unverifiable_source_hold(self) -> None:
         self.assertEqual(
             self.qualify(authority=replace(self.authority, mapping_version="test:other")).authority_status,
             AuthorityStatus.MAPPING_MISMATCH,
@@ -106,7 +112,7 @@ class StandalonePacketQualificationTests(unittest.TestCase):
             AuthorityStatus.SOURCE_UNVERIFIED,
         )
 
-    def test_effective_window_is_half_open_and_fails_closed(self):
+    def test_effective_window_is_half_open_and_fails_closed(self) -> None:
         before = replace(self.authority, effective_from=self.now + timedelta(seconds=1))
         after = replace(self.authority, effective_until=self.now)
         self.assertEqual(evaluate_authority_boundary(before, expected_mapping_version="test:mapping-v1", now=self.now),
@@ -118,7 +124,7 @@ class StandalonePacketQualificationTests(unittest.TestCase):
             AuthorityStatus.QUALIFIED,
         )
 
-    def test_naive_or_invalid_authority_period_is_not_qualified(self):
+    def test_naive_or_invalid_authority_period_is_not_qualified(self) -> None:
         naive = replace(self.authority, effective_from=datetime(2026, 11, 13))
         self.assertEqual(
             evaluate_authority_boundary(naive, expected_mapping_version="test:mapping-v1", now=self.now),
@@ -130,7 +136,7 @@ class StandalonePacketQualificationTests(unittest.TestCase):
             AuthorityStatus.SOURCE_UNVERIFIED,
         )
 
-    def test_naive_clock_is_rejected(self):
+    def test_naive_clock_is_rejected(self) -> None:
         with self.assertRaisesRegex(ValueError, "timezone-aware"):
             evaluate_authority_boundary(
                 self.authority,

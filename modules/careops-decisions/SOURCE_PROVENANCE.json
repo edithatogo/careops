@@ -2609,9 +2609,6 @@
     }
   },
   "maintainedFiles": {
-    ".careops/module.json": {
-      "sha256": "f77ce0dba719f515d77b534925be0980d9447440e0a5fd569dd926fb27fcfba7"
-    },
     ".careops-security/.gitattributes": {
       "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
     },
@@ -2687,6 +2684,9 @@
     ".careops-security/upstream/30df4953ea87c8915b4a525fc671a4c9857c3f7f/requirements-ci.txt": {
       "sha256": "7806741dc780161e4e9c8a1abd786033fd0b8c9bf64f12de2ec62125879c2090"
     },
+    ".careops/module.json": {
+      "sha256": "8faf05155b76c33aad7db9e3d5cab38ca6d8ce573f1395df2b03b0d45ec6c0da"
+    },
     ".gitattributes": {
       "sha256": "9993e06b5953ab6630c08a709567b8acee8eb3c03eeacf45ae8587cecf2039ca"
     },
@@ -2757,7 +2757,7 @@
       "sha256": "01dd77c5bb97c59d7d594bcafc4b4cf0a5659b4d7daed21ccf1010294401d549"
     },
     "README.md": {
-      "sha256": "2aad8147542009733701be0ac51eb053772d527fce02c3c474c639e8c7b32be5"
+      "sha256": "f224eb86da11a7c297da31f250e2cf5f8a5296e8a9bf1084262d9bfbbea48205"
     },
     "VERSION": {
       "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
@@ -2782,6 +2782,9 @@
     },
     "conductor/tech-stack.md": {
       "sha256": "a0389c799109878513c2942ce446d1c84f9c7f301c2fd481205a376ba42eb37d"
+    },
+    "conductor/tracks.md": {
+      "sha256": "06504e1545ecd675e4ef37ed3e5c4037927bc99ffd37b1ed3c6302c5f9f8f6a4"
     },
     "conductor/tracks/README.md": {
       "sha256": "808fadbb496f3559e4fbc11fd390a8d9d34aa919c09b46ae6e416a55cae245fc"
@@ -3035,9 +3038,6 @@
     "conductor/tracks/track-25-credentialing-governance-extension_20260829/spec.md": {
       "sha256": "a388f19c42527128f8d1fce1d1249475f3e3d3c3b36260f3b457a5cd5501b495"
     },
-    "conductor/tracks.md": {
-      "sha256": "06504e1545ecd675e4ef37ed3e5c4037927bc99ffd37b1ed3c6302c5f9f8f6a4"
-    },
     "conductor/workflow.md": {
       "sha256": "7162ee7c7f861ed5a8ac7faee4addf68a661d977b8287866eacb52efcab888bf"
     },
@@ -3150,7 +3150,7 @@
       "sha256": "e024e9462e9dac934bd8b7b3f4d4b1f7ca13e0f1576296072237d6b5b5224a31"
     },
     "docs/deployment/deployment-profiles.md": {
-      "sha256": "e40bdec38056527470a82e4da1eb154af4f4dccad8df7b4bd4dfcb8d7e201c66"
+      "sha256": "68301ac58bcd5ec2b344e4ea443401cf5f9da4a221417377fd5f8714e4830a83"
     },
     "docs/deployment/document-storage-conventions.md": {
       "sha256": "a6e3572ae6397ad5e94acedb0dcca12b3fb1834b20c1a5af01b2b1db3cd5a31e"
@@ -3183,19 +3183,19 @@
       "sha256": "9f04a71905a93fa3386469066842a3b879cb1ce417e26c63d5fe952e52ae0116"
     },
     "docs/deployment/solution-export-process.md": {
-      "sha256": "df2c9a36f01d0084e949505c0d2483ae21d228584cfec74b4912776bcd7fd247"
+      "sha256": "8e10221e230014248c2cfd17b5599a7c082f6049ad7f70c7f706dbc08e398f2f"
     },
     "docs/guides/decisions-workspace-quick-start.md": {
-      "sha256": "0370f9d9148cadeaca970af587afdeca8a4d7ef79e0346b1687f71c071304c0a"
-    },
-    "docs/implementation/decisions-feature-coverage.md": {
-      "sha256": "ae126b1f6b804447eee4df4b7f8b85046fa65228f778ba518f4815beae9d8423"
+      "sha256": "8cc4760e694d311b0b6cdee7e6fed36548e95a324e5ebdda8a404b783da48ea0"
     },
     "docs/implementation-roadmap.md": {
       "sha256": "4e949898c323dca158fbf600de8ca9c3306071cb86b7140ca1d6c53bf22ebc19"
     },
     "docs/implementation-status.md": {
       "sha256": "4b054b6f7655aee53fd628bc4ede47bd77d09d99586487c10988d2b57fc34410"
+    },
+    "docs/implementation/decisions-feature-coverage.md": {
+      "sha256": "ae126b1f6b804447eee4df4b7f8b85046fa65228f778ba518f4815beae9d8423"
     },
     "docs/operations/README.md": {
       "sha256": "1f43d7fa3ee88e2478f3c60f3c39e107dc1be57a77bde9b61ffeed3c3c907b4e"
@@ -3213,10 +3213,10 @@
       "sha256": "3a0659d5423ac5ff12a8bc9a01b1baac3c22e2baecbb94b22075b4316d48e416"
     },
     "docs/operations/import-mapping-templates.md": {
-      "sha256": "83244131f08fdba532ac229048aa27ff7bf8a7b55e605d49c551873043e51ca5"
+      "sha256": "8e2f6a4c494fafa7370ee9dd546fb9e30d8c6abc4ab0a130240aa89762363600"
     },
     "docs/operations/medication-safety-committee-workflows.md": {
-      "sha256": "ebf86db5521bad9065c18843dea0e9550d7ccb9f2dc29142124d9a920bfb9455"
+      "sha256": "f9cfe67a13f092a32ca13219ae0764006feb4ff0eafe112909ad88ac96b5f2c8"
     },
     "docs/operations/monitoring-requirements.md": {
       "sha256": "2758790afe833e5a342c0044f3a178288b8b81df944505b2f23dbdba6ed2ee20"
@@ -3368,6 +3368,9 @@
     "powerplatform/native/DataverseIdentity/HumanDecisionConfirmation.cs": {
       "sha256": "c7a14b4790f24f66a376e0bbaf49d06a163bac6400b6592ce8335104f7b4c545"
     },
+    "powerplatform/native/DataverseIdentity/NativeConfirmationFence.cs": {
+      "sha256": "0a6398db1035d81dd8bf7edbef1b64eec65908ed0409db5935a3bb57d153a67d"
+    },
     "powerplatform/native/DataverseIdentity/NativeConfirmationSource.cs": {
       "sha256": "8860b3240edcd995814bb8223a68e48fe5f00bd2c590ab69fd17a08a82bcc825"
     },
@@ -3403,6 +3406,9 @@
     },
     "powerplatform/native/DataverseIdentity/human-confirmed-journal.md": {
       "sha256": "e43f389348c8f58d5c6ae40bf94275cbaf654c2c39bc15fe95bc127d3826b5fd"
+    },
+    "powerplatform/native/DataverseIdentity/native-confirmation-fence.md": {
+      "sha256": "4217b0db2b6a4a71b56fbf770f4ec462d7a3887b920da36c5b8747456274229c"
     },
     "powerplatform/native/DataverseIdentity/native-confirmation-source.md": {
       "sha256": "573afe0335d20e08fd82866b275eb82c5374e4e14bd9d79aa698148c82f7b64b"
@@ -3461,6 +3467,9 @@
     "powerplatform/native/RegisterSchema/RecordedScopeProjection.cs": {
       "sha256": "68933cc2b1edc7916909faa279c19b3821be9b3b2a5c4110d4839d7b18b66892"
     },
+    "powerplatform/native/RegisterSchema/RecordedScopeReader.cs": {
+      "sha256": "562f209a3d71a7fd0f3b09451b66d05a98be58a1806e0d5f5b2a780a468d63c2"
+    },
     "powerplatform/native/RegisterSchema/RegisterIdentityStepDefinition.cs": {
       "sha256": "29518e6596dca5ddbdd0e669b10d7528d3253af22651e9084ac2341f2ea874a0"
     },
@@ -3512,6 +3521,9 @@
     "powerplatform/native/RegisterSchema/transactional-outbox.md": {
       "sha256": "10c1f82731eaa5eb95d8b4630d96556bf33402886d42d1c51b3ba6977329d31d"
     },
+    "powerplatform/native/RegisterSchema/versioned-recorded-scope-read.md": {
+      "sha256": "a2728b011ef5bf654c30896375c57f3fd3948f67f212608b6fbf0ec0873399e3"
+    },
     "powerplatform/native/RegisterSchema/versioned-scope-read.md": {
       "sha256": "5944a0ec8661af36dcb9d2cbd54258901a8f042c0f409158e3dc7e4a9ef40345"
     },
@@ -3519,7 +3531,7 @@
       "sha256": "4d4d82ed6ad7028fab80541c556268404266d7c7db865fd5b2423bb2bf17eece"
     },
     "powerplatform/settings/alm-profiles.json": {
-      "sha256": "d68a7375c226d541587293f369f549ae0cacadb5d92c990ea537d04120baa06e"
+      "sha256": "e0940f799367703f5d72fca41702ce7807b7006b67693aaccb0ee204a52e605e"
     },
     "powerplatform/settings/connection-references.json": {
       "sha256": "24400a711af96e64cf30f414a2b6d21829aed8ba9a28ef3d1c8e1b53b4f07cbb"
@@ -3533,11 +3545,41 @@
     "powerplatform/settings/environment-variables.md": {
       "sha256": "60b4049ff8fc47fc4b6bd94c1c6e084c1713c14767ea5b3927b0bc81fa077a16"
     },
+    "powerplatform/sharepoint/README.md": {
+      "sha256": "be0a619a1a8054364ecc6c4b20c81b7e52d83c00b74e3c3b01be10f7e375e26e"
+    },
+    "powerplatform/sharepoint/org-hierarchy-sync.json": {
+      "sha256": "288dd0ece8489ac32430133aa19b4ba0e4e4bdd2f69799bcde619e254bfdd026"
+    },
+    "powerplatform/sharepoint/outlook-invite-sync.json": {
+      "sha256": "a3ca59c301b6cffa4ce653820e9e2362b8429a21c7d56179b57d9c44561338e1"
+    },
+    "powerplatform/sharepoint/planner-sync.json": {
+      "sha256": "c5d79a445fbf114bd69df7a7d3843ce34e8b69da1dd58d6c1084dba39323cac1"
+    },
+    "powerplatform/sharepoint/profile.json": {
+      "sha256": "fb8301b35ba4e547d6ab80c9f152dc082d6a7e094c3c28be6ac2e6a53f9ba45c"
+    },
+    "powerplatform/sharepoint/reminders.json": {
+      "sha256": "43b94634a0be05d2bf8fffc4423330a417c411786e4f0aac120df434bbd99c5c"
+    },
+    "powerplatform/sharepoint/reviewed-minutes-document.json": {
+      "sha256": "49561f745de22af9ccf6bc0b7b7384d4d615a4ca6f4fdd75ba8fb1c649af6ea3"
+    },
+    "powerplatform/sharepoint/schema.json": {
+      "sha256": "24af0d7ef9cf61b8d1103b0cd4c733fe6181980137ee34d5e2ed28a1b03510f2"
+    },
+    "powerplatform/sharepoint/sharepoint-file-registration.json": {
+      "sha256": "9ad9ffff577343b2dcbd2aa1f5b8347a1172887c41ebe2c909fb1b21e8461154"
+    },
+    "powerplatform/sharepoint/teams-summary-post.json": {
+      "sha256": "b37eee6340c718786f5ae7a279cc8114f9b8604164bb85915d50c6ed19e48f25"
+    },
     "powerplatform/solutions/DecisionsWorkspace/AppModuleSiteMaps/decisions_workspace_64f7b61a/AppModuleSiteMap.xml": {
-      "sha256": "3b11eaa4b887917337e97f0edfe8557ab20ce8a1b243e75399b5c360fdc26f70"
+      "sha256": "c84d83f0b987735632bd59d7b63e05d75e8d94895130806c2490edc91a98fd91"
     },
     "powerplatform/solutions/DecisionsWorkspace/AppModules/decisions_workspace_64f7b61a/AppModule.xml": {
-      "sha256": "1202572578d2268ee022c3344a920e82c08b3d3f28d6988203261ca36659899b"
+      "sha256": "132a03f2eccdd4ef0279b2eda3b41271a14bd1a06f2cd02396c61696cd389706"
     },
     "powerplatform/solutions/DecisionsWorkspace/Entities/dft_AIBuilderPrompt/Entity.xml": {
       "sha256": "4b6dda5144e4c7d0a76374277d77d3107a2e0f4afd80b65aaf3e8cd7f08322e7"
@@ -4530,7 +4572,10 @@
       "sha256": "be34b1f988b01cd86803e6fb2127537fa3d17816777fa3d7865f7cc173fe7e41"
     },
     "powerplatform/solutions/DecisionsWorkspace/Other/Customizations.xml": {
-      "sha256": "3440ab48e4f6aaad28ddc45468aa8f6e10192d3a3594918842303df50bb7fa4f"
+      "sha256": "08ede9e7bb7f25130f657d8450c654cc3b8fe03fb46e4308c1e307d1f2599477"
+    },
+    "powerplatform/solutions/DecisionsWorkspace/Other/Relationships.xml": {
+      "sha256": "d5fca9aa97625f59d0020627341960cde5a1776b810e787275165d334f7f8d37"
     },
     "powerplatform/solutions/DecisionsWorkspace/Other/Relationships/BusinessUnit.xml": {
       "sha256": "3dbcf882850dff6f889845b26f819ba44874dd798c2f94c6544b16a1b1e47ed0"
@@ -4580,14 +4625,17 @@
     "powerplatform/solutions/DecisionsWorkspace/Other/Relationships/dft_Vote.xml": {
       "sha256": "9c0bfad6b21514e1d9de731d4b0aafe0379cb8fd6737c87198988c364a253daa"
     },
-    "powerplatform/solutions/DecisionsWorkspace/Other/Relationships.xml": {
-      "sha256": "d5fca9aa97625f59d0020627341960cde5a1776b810e787275165d334f7f8d37"
-    },
     "powerplatform/solutions/DecisionsWorkspace/Other/Solution.xml": {
-      "sha256": "3e185c0c5663663c46439667702230cd2b2b039dc1511140dd4db6ed27b24584"
+      "sha256": "516a76869da6935386724eb82d66dd5989f637d66a3830fffae27a63d1ae5ae6"
     },
     "powerplatform/solutions/DecisionsWorkspace/README.md": {
-      "sha256": "54159f313843ec1775feb4cdc5cc4b5c4b57c15e2ce377ca8dce1ca72748ce5d"
+      "sha256": "9054b7d711e0ab64e71a3108a58b69c93f7211ea63eef78b7ffad13b9a881562"
+    },
+    "powerplatform/solutions/DecisionsWorkspace/WebResources/dft_DecisionsWorkspaceQuickStart.html": {
+      "sha256": "70819c140c1aa8f1f5a4bf8240df4a891778f2e5b2ff2160bb386239db9df1f2"
+    },
+    "powerplatform/solutions/DecisionsWorkspace/WebResources/dft_DecisionsWorkspaceQuickStart.html.data.xml": {
+      "sha256": "feca2cfb6d4241a383f08e8608a993f47e44a7a4dab8dc98538c3098cb0a41b2"
     },
     "powerplatform/solutions/README.md": {
       "sha256": "145745dbd09f5686cef3df06ecef223dfbe625021df2b367a631ec5c7d54439a"
@@ -4701,10 +4749,13 @@
       "sha256": "9df726dcef8403577acf6cbd334aa0107438b575a928f69a3f92224d74e9d010"
     },
     "powerplatform/src/genpages/decisions-workspace-quick-start.tsx": {
-      "sha256": "8601d72e9cf28302b16bbf530ee991493717c76f2558d8dfe68eaa4ea664cf76"
+      "sha256": "f82bd4338caa372789b8287572d677104c79d3c13223e0113a95ad49d89a370e"
     },
     "powerplatform/src/reporting/README.md": {
       "sha256": "ab086f9dcff02d704ee6dbed87e47431b15901c557ae02e35a5c79e03f3c0bfa"
+    },
+    "powerplatform/src/reporting/clinical-hub-analytics-contract.md": {
+      "sha256": "3a4fb7c2020ad36f8f22343bc8787e91728473f669e583b49b966a016229371c"
     },
     "powerplatform/src/reporting/dataverse-dashboards.yaml": {
       "sha256": "22f21aa3d34d175ec8968e54f7c4b4a9c329947775e0e26a7d2b6ac8d703ba1f"
@@ -4766,6 +4817,12 @@
     "reference/governance_packet.py": {
       "sha256": "61c1e0a022c9d4a718d731348134652f16ba7f991c317b911d9cfd09e4063e76"
     },
+    "reference/packet-qualification.md": {
+      "sha256": "0ecb24641429b520e15d722e5dc8322fe545751eac6741fcf980f46579508754"
+    },
+    "reference/packet_qualification.py": {
+      "sha256": "f0e355d40e3bb32e5913dc56b6d30a3d48c0b525c06a3ed5ca0bf5f22a19f42e"
+    },
     "reference/profile-releases.md": {
       "sha256": "c019af10961def5c4766e77db4da96b25a31fbdefa8266d0ec6153a636973fa0"
     },
@@ -4815,7 +4872,7 @@
       "sha256": "73328dce4a265f497f69dd02dfe74621b6d1754a3aeeacafa5f265cb8d78c3f4"
     },
     "scripts/Import-MedicationSafetySampleToDataverse.ps1": {
-      "sha256": "146b0f1f66449be1f8288ca8b49b5b6238d12aee99feb10b929662f4fb0928fc"
+      "sha256": "ad17a34aacf4b67bddf712dc579c1f9215b0769c74c1cd8ef1b667a8c0591b28"
     },
     "scripts/Import-SeedData.ps1": {
       "sha256": "27a2019205ec7db44860839fd43160ba0176b84ee5b01de28612441e3eb5e5d0"
@@ -4875,7 +4932,7 @@
       "sha256": "04c2424dac425bc720ce089ef4339aa77c8b49cef7caf3bbb2972743242895e3"
     },
     "scripts/Test-AgentWorkflowContracts.ps1": {
-      "sha256": "2afcc093c40b185c0b7d438a09c6406a1256d627f3253ea402ee92b1c91e769c"
+      "sha256": "5426043f8ceb2c69b1316f0d3e8dd91d5d97c03cd04910faf0f9019f3950e7ed"
     },
     "scripts/Test-AlmActivation.ps1": {
       "sha256": "32b74b9fa7e3b471af4dc4a754861aa86d1d1d6463438bd708d4177c29edac26"
@@ -4914,7 +4971,7 @@
       "sha256": "5df80511b85d8f248c164aa2c5a29d43cc64f772b69313fe20aa047e8883e2da"
     },
     "scripts/Test-MedicationSafetyContracts.ps1": {
-      "sha256": "2fe28a02546d202b356e8a2a0b29f6c096c618114114001108e2a4070f331384"
+      "sha256": "b69a4c2bcda6c644a6fe47e173f3d55b46c4eac6a700adf98cd8f8b73a3aa403"
     },
     "scripts/Test-MvpActivationContracts.ps1": {
       "sha256": "e4f23fc702fe532cff75144aac796dcaf8e206d28bfa86d68146243ef0ee31d1"
@@ -4930,6 +4987,9 @@
     },
     "scripts/Test-PlanningArtifacts.ps1": {
       "sha256": "1dd8c56a52382a4e9f31ffac241c84f1dfa326d39b7e957769bf493e95093e1e"
+    },
+    "scripts/Test-PrivateConnectionSelection.ps1": {
+      "sha256": "09be2300f273b6a9672d1848fbdd2fa4ae62e7154023b21efaee7f29684e3d45"
     },
     "scripts/Test-ReadinessContracts.ps1": {
       "sha256": "517f6cdb51c35f297a2ad018edc2a4f95a8eb12bc013c9dce46724e3a6841c52"
@@ -4965,7 +5025,10 @@
       "sha256": "b85d7013783d9269094a8c23d23aee8d7dbb0c22f1f743cfb05c1f05455a5dec"
     },
     "scripts/Verify-DylanDeployment.ps1": {
-      "sha256": "ded4b1bfe322448d94997fa1886a37e974feccc647a4c30da1a14d9d820deae8"
+      "sha256": "956aff4b25dda11997a81032f036a518e14ac613ddab89a08a50c8e7ac5c0424"
+    },
+    "scripts/sharepoint_meetings.py": {
+      "sha256": "535d1175672691866e577d47b342330c909e298b06e23b1e533656ad41cffb71"
     },
     "scripts/verify_native_release.py": {
       "sha256": "30022e11945b18c756586782fe69150f6ebcb1160024f5221b9ed12ddf4b7178"
@@ -5033,6 +5096,9 @@
     "tests/native_identity/Identity.Tests.csproj": {
       "sha256": "82332a0364001103ccf4fd0809862fe65b4711850070f360f1db61ac58b13aa3"
     },
+    "tests/native_identity/NativeConfirmationFenceTests.cs": {
+      "sha256": "e07aeee1601b2c578689c98637c27169bed5a3745a9844567c583cf3fd125151"
+    },
     "tests/native_identity/NativeConfirmationSourceTests.cs": {
       "sha256": "9da7df5798778b3ba20a794c8705f8ae77205bea34011120dae30d6ecf9ca981"
     },
@@ -5086,6 +5152,9 @@
     },
     "tests/native_register_schema/RecordedScopeProjectionTests.cs": {
       "sha256": "a2a3df12cc11da5256265fa479d89e90cf44c4977265aec2bd26cef0f3366bf2"
+    },
+    "tests/native_register_schema/RecordedScopeReaderTests.cs": {
+      "sha256": "01b6ea8af350cc5d497d835d44c97b152e9adf9ec277a1d7bab163b21f1ffd8c"
     },
     "tests/native_register_schema/RecordedScopeSafetyRegressions.cs": {
       "sha256": "299170eb7ccdbaf864621e0773cd6292f69380ca0995fcb9aa1895dab9201e97"
@@ -5153,6 +5222,9 @@
     "tests/reference/test_lock_pairing.py": {
       "sha256": "3488844ec64f363d7437c8c2f04bf5979a118a0539cebd8f07e98a0bda2d431a"
     },
+    "tests/reference/test_packet_qualification.py": {
+      "sha256": "fcd00026ae6a30a44de9f84703c4c473e0daa2ac8ca7712db7652eb6b5de59ab"
+    },
     "tests/reference/test_profile_releases.py": {
       "sha256": "2cd4511768f9ea98687d7c88d725741b374d7e856a5df50f1cd24303af86f941"
     },
@@ -5195,6 +5267,9 @@
     "tests/scope_card/timer_receiver.test.cjs": {
       "sha256": "56509155d76b648fe5b24e0641d59cc334628f3243f5adbcff4889d5fd15b442"
     },
+    "tests/sharepoint/test_meeting_migration.py": {
+      "sha256": "be290f1cfd6ef66ec684129b2116ec57805e6cde2350fb4cca0739189925dcae"
+    },
     "tests/smoke/README.md": {
       "sha256": "20b4c1ca3757f83538a9c453b19e14cd3be86d47618fc0c8fa317980ca4242a1"
     },
@@ -5212,30 +5287,6 @@
     },
     "workflow.md": {
       "sha256": "7180ce21445c8388c79e0aef584154684db5574a6f0fbf01a00e6d786243e3c2"
-    },
-    "powerplatform/native/DataverseIdentity/NativeConfirmationFence.cs": {
-      "sha256": "0a6398db1035d81dd8bf7edbef1b64eec65908ed0409db5935a3bb57d153a67d"
-    },
-    "tests/native_identity/NativeConfirmationFenceTests.cs": {
-      "sha256": "e07aeee1601b2c578689c98637c27169bed5a3745a9844567c583cf3fd125151"
-    },
-    "scripts/Test-PrivateConnectionSelection.ps1": {
-      "sha256": "09be2300f273b6a9672d1848fbdd2fa4ae62e7154023b21efaee7f29684e3d45"
-    },
-    "powerplatform/native/RegisterSchema/RecordedScopeReader.cs": {
-      "sha256": "562f209a3d71a7fd0f3b09451b66d05a98be58a1806e0d5f5b2a780a468d63c2"
-    },
-    "powerplatform/native/RegisterSchema/versioned-recorded-scope-read.md": {
-      "sha256": "a2728b011ef5bf654c30896375c57f3fd3948f67f212608b6fbf0ec0873399e3"
-    },
-    "tests/native_register_schema/RecordedScopeReaderTests.cs": {
-      "sha256": "01b6ea8af350cc5d497d835d44c97b152e9adf9ec277a1d7bab163b21f1ffd8c"
-    },
-    "powerplatform/native/DataverseIdentity/native-confirmation-fence.md": {
-      "sha256": "4217b0db2b6a4a71b56fbf770f4ec462d7a3887b920da36c5b8747456274229c"
-    },
-    "powerplatform/src/reporting/clinical-hub-analytics-contract.md": {
-      "sha256": "3a4fb7c2020ad36f8f22343bc8787e91728473f669e583b49b966a016229371c"
     }
   },
   "residualSource": [

@@ -24,7 +24,9 @@ def test_reply_preserves_thread_identity_without_content_or_addresses() -> None:
     """A reply links to its reference root while output excludes narrative and PII."""
     raw = (FIXTURES / "thread-reply.eml").read_bytes()
 
-    observation = parse_eml_observation(raw, pseudonym_secret=SYNTHETIC_SALT_A, observed_at=OBSERVED_AT)
+    observation = parse_eml_observation(
+        raw, pseudonym_secret=SYNTHETIC_SALT_A, observed_at=OBSERVED_AT
+    )
 
     assert observation.sent_at_utc == datetime(2026, 11, 2, 23, 15, tzinfo=UTC)
     assert observation.observed_at_utc == OBSERVED_AT
@@ -88,7 +90,9 @@ def test_missing_or_invalid_date_uses_observation_time() -> None:
     """Missing or invalid Date is not fabricated; observed time remains explicit."""
     raw = b"Message-ID: <no-date@example.invalid>\r\nDate: not-a-date\r\n\r\nbody"
 
-    observation = parse_eml_observation(raw, pseudonym_secret=SYNTHETIC_SALT_A, observed_at=OBSERVED_AT)
+    observation = parse_eml_observation(
+        raw, pseudonym_secret=SYNTHETIC_SALT_A, observed_at=OBSERVED_AT
+    )
 
     assert observation.sent_at_utc is None
     assert observation.observed_at_utc == OBSERVED_AT
@@ -111,13 +115,17 @@ def test_rejects_short_secret_and_oversized_source() -> None:
     with pytest.raises(EmailObservationError, match="32 bytes"):
         parse_eml_observation(raw, pseudonym_secret=SHORT_SALT, observed_at=OBSERVED_AT)
     with pytest.raises(EmailObservationError, match="size"):
-        parse_eml_observation(raw, pseudonym_secret=SYNTHETIC_SALT_A, observed_at=OBSERVED_AT, max_bytes=8)
+        parse_eml_observation(
+            raw, pseudonym_secret=SYNTHETIC_SALT_A, observed_at=OBSERVED_AT, max_bytes=8
+        )
 
 
 def test_rejects_non_bytes_input() -> None:
     """The parser accepts source bytes only, not already-decoded narrative."""
     with pytest.raises(EmailObservationError, match="parsed"):
-        parse_eml_observation("From: somebody", pseudonym_secret=SYNTHETIC_SALT_A, observed_at=OBSERVED_AT)  # type: ignore[arg-type]
+        parse_eml_observation(
+            "From: somebody", pseudonym_secret=SYNTHETIC_SALT_A, observed_at=OBSERVED_AT
+        )  # type: ignore[arg-type]
 
 
 def test_rejects_empty_source_and_malformed_headers() -> None:

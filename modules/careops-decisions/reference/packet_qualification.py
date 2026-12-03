@@ -14,7 +14,6 @@ from enum import StrEnum
 
 from reference.governance_packet import GovernancePacket, validate_packet
 
-
 _SHA256 = re.compile(r"^[a-f0-9]{64}$")
 
 
