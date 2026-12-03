@@ -14,6 +14,7 @@ import runpy
 import shutil
 import subprocess
 import sys
+import tempfile
 from zipfile import BadZipFile, ZipFile
 
 WEIGHTS = {"Structure": 20, "Solution Checker": 35, "Canvas and Power Fx": 15,
@@ -323,10 +324,98 @@ def package_release_receipt(root, archive, package, source_commit, created_epoch
             "sha256": digest, "sbomSha256": sbom_digest, "fileCount": len(document["files"])}
 
 
+def settings_expectations(archive):
+    """Read declared logical identities from the actual qualified archive."""
+    variables, references = {}, {}
+    with ZipFile(archive) as zipped:
+        for entry in zipped.infolist():
+            name = entry.filename.removeprefix("./").casefold()
+            if not (name == "customizations.xml" or
+                    (name.endswith(".xml") and name.startswith(("environmentvariabledefinitions/", "connectionreferences/")))):
+                continue
+            if entry.file_size > MAX_INPUT:
+                raise ValueError("Settings declaration exceeds inspection limit")
+            document = xml(zipped.read(entry))
+            for tag, attribute, target in (
+                    ("environmentvariabledefinition", "schemaname", variables),
+                    ("connectionreference", "connectionreferencelogicalname", references)):
+                for node in document.iter(tag):
+                    identity = node.get(attribute)
+                    if not identity or not re.fullmatch(r"[A-Za-z0-9_]+", identity):
+                        raise ValueError("Invalid settings declaration identity")
+                    key = identity.casefold()
+                    value = (node.findtext("connectorid") or "").strip() if tag == "connectionreference" else None
+                    if tag == "connectionreference" and not re.fullmatch(
+                            r"/providers/Microsoft\.PowerApps/apis/[A-Za-z0-9_]+", value, re.I):
+                        raise ValueError("Unsupported connector declaration")
+                    if key in target and target[key] != value:
+                        raise ValueError("Conflicting settings declarations")
+                    target[key] = value
+    return variables, references
+
+
+def unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate settings property")
+        result[key] = value
+    return result
+
+
+def validate_neutral_settings(raw, expected):
+    settings = json.loads(raw, object_pairs_hook=unique_json_object)
+    required = {"EnvironmentVariables", "ConnectionReferences"}
+    if (not isinstance(settings, dict) or not required.issubset(settings)
+            or set(settings) - required - {"CopilotAgents"}
+            or settings.get("CopilotAgents", []) != []):
+        raise ValueError("Unsupported deployment settings schema")
+    variables, references = expected
+    for group, identity, binding, declared, fields in (
+            ("EnvironmentVariables", "SchemaName", "Value", variables, {"SchemaName", "Value"}),
+            ("ConnectionReferences", "LogicalName", "ConnectionId", references,
+             {"LogicalName", "ConnectionId", "ConnectorId"})):
+        items = settings[group]
+        if not isinstance(items, list):
+            raise ValueError("Invalid deployment settings collection")
+        seen = set()
+        for item in items:
+            if (not isinstance(item, dict) or set(item) != fields
+                    or not isinstance(item[identity], str) or not item[identity]
+                    or item[binding] not in (None, "")):
+                raise ValueError("Non-neutral or unsupported deployment setting")
+            key = item[identity].casefold()
+            if key in seen or key not in declared:
+                raise ValueError("Duplicate or undeclared deployment setting")
+            if group == "ConnectionReferences" and item["ConnectorId"] != declared[key]:
+                raise ValueError("Connector declaration mismatch")
+            seen.add(key)
+        if seen != set(declared):
+            raise ValueError("Missing declared deployment settings")
+    return {"environmentVariables": len(variables), "connectionReferences": len(references)}
+
+
+def generate_package_settings(pac, archive, destination, log):
+    expected = settings_expectations(archive)
+    if destination.exists() or destination.is_symlink():
+        raise ValueError("Preserve existing settings evidence")
+    with tempfile.TemporaryDirectory(prefix="neutral-settings-", dir=destination.parent) as temporary:
+        candidate = Path(temporary) / "settings.json"
+        run_pac([pac, "solution", "create-settings", "--solution-zip", str(archive),
+                 "--settings-file", str(candidate)], log)
+        if candidate.is_symlink() or not candidate.is_file():
+            raise ValueError("Generated settings file unavailable")
+        raw = read_small(candidate)
+        counts = validate_neutral_settings(raw, expected)
+        with destination.open("xb") as stream:
+            stream.write(raw)
+    return {"status": "qualified", "sha256": hashlib.sha256(raw).hexdigest(), **counts}
+
+
 def validate_release_receipt(package, source_commit):
     receipt = package.get("release")
     if (not isinstance(receipt, dict)
-            or set(receipt) != {"sourceCommit", "createdEpoch", "sha256", "sbomSha256", "fileCount"}
+            or set(receipt) != {"sourceCommit", "createdEpoch", "sha256", "sbomSha256", "fileCount", "settings"}
             or receipt["sourceCommit"] != source_commit
             or type(receipt["createdEpoch"]) is not int or receipt["createdEpoch"] < 0
             or type(receipt["fileCount"]) is not int or receipt["fileCount"] < 1
@@ -339,6 +428,19 @@ def validate_release_receipt(package, source_commit):
             or type(package.get("scaffold")) is not bool
             or package["scaffold"] != (package["componentCount"] == 0)):
         raise ValueError("Incomplete or unbound package release evidence")
+    settings = receipt["settings"]
+    if (not isinstance(settings, dict)
+            or set(settings) != {"status", "sha256", "environmentVariables", "connectionReferences"}
+            or any(type(settings[key]) is not int or settings[key] < 0
+                   for key in ("environmentVariables", "connectionReferences"))):
+        raise ValueError("Invalid deployment settings evidence")
+    if package["scaffold"]:
+        if (settings["status"] != "not-applicable-scaffold" or settings["sha256"] is not None
+                or settings["environmentVariables"] or settings["connectionReferences"]):
+            raise ValueError("Scaffold settings evidence is not deployable")
+    elif (settings["status"] != "qualified" or not isinstance(settings["sha256"], str)
+          or not DIGEST_PATTERN.fullmatch(settings["sha256"])):
+        raise ValueError("Qualified neutral settings evidence is required")
 
 
 def flow_definition(document):
@@ -562,6 +664,16 @@ def source_inspection(args):
                     root, output / "packs" / (item["id"] + ".zip"), item,
                     args.source_commit, args.created_epoch,
                     output / "release" / (item["id"] + ".spdx.json"))
+                if item["scaffold"]:
+                    item["release"]["settings"] = {
+                        "status": "not-applicable-scaffold", "sha256": None,
+                        "environmentVariables": 0, "connectionReferences": 0}
+                else:
+                    item["release"]["settings"] = generate_package_settings(
+                        args.pac, output / "packs" / (item["id"] + ".zip"),
+                        output / "release" / (item["id"] + ".settings.json"),
+                        output / "logs" / (item["id"] + "-settings.log"))
+                validate_release_receipt(item, args.source_commit)
             packages.extend(candidates)
             unpacked.append((folder, unpack))
         except (OSError, ValueError, AssertionError, KeyError, ImportError, subprocess.SubprocessError, SyntaxError, BadZipFile) as error:

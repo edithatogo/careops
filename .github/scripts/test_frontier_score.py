@@ -120,11 +120,15 @@ class FrontierScoreTests(unittest.TestCase):
         package.update(solution="Sample", type="Unmanaged", version="1.0.0.0",
                        componentCount=1, scaffold=False,
                        release={"sourceCommit": "a" * 40, "createdEpoch": 0,
-                                "sha256": "b" * 64, "sbomSha256": "c" * 64, "fileCount": 2})
+                                "sha256": "b" * 64, "sbomSha256": "c" * 64, "fileCount": 2,
+                                "settings": {"status": "qualified", "sha256": "d" * 64,
+                                             "environmentVariables": 1, "connectionReferences": 0}})
         path = self.root / "source.json"
         frontier.write_json(path, evidence)
         self.assertEqual(frontier.validated_source(path), evidence)
-        for invalid in ({"sourceCommit": "d" * 40}, {"sha256": "not-a-digest"}, {"fileCount": 0}):
+        for invalid in ({"sourceCommit": "d" * 40}, {"sha256": "not-a-digest"}, {"fileCount": 0},
+                        {"settings": {"status": "not-applicable-scaffold", "sha256": None,
+                                      "environmentVariables": 0, "connectionReferences": 0}}):
             with self.subTest(invalid=invalid):
                 original = package["release"]
                 package["release"] = {**original, **invalid}
@@ -136,6 +140,58 @@ class FrontierScoreTests(unittest.TestCase):
         frontier.write_json(path, evidence)
         with self.assertRaises(ValueError):
             frontier.validated_source(path)
+
+    def test_settings_names_and_connector_identity_match_actual_archive(self):
+        archive = self.root / "sample.zip"
+        connector = "/providers/Microsoft.PowerApps/apis/shared_sample"
+        with ZipFile(archive, "w") as output:
+            output.writestr("customizations.xml",
+                '<ImportExportXml><connectionreferences><connectionreference '
+                'connectionreferencelogicalname="sample_ref"><connectorid>' + connector +
+                '</connectorid></connectionreference></connectionreferences></ImportExportXml>')
+            output.writestr("environmentvariabledefinitions/sample_variable/environmentvariabledefinition.xml",
+                '<environmentvariabledefinition schemaname="sample_variable"/>')
+        expected = frontier.settings_expectations(archive)
+        neutral = {"EnvironmentVariables": [{"SchemaName": "sample_variable", "Value": ""}],
+                   "ConnectionReferences": [{"LogicalName": "sample_ref", "ConnectionId": "",
+                                              "ConnectorId": connector}]}
+        self.assertEqual(frontier.validate_neutral_settings(json.dumps(neutral).encode(), expected),
+                         {"environmentVariables": 1, "connectionReferences": 1})
+        cases = [
+            {**neutral, "EnvironmentVariables": []},
+            {**neutral, "EnvironmentVariables": [{"SchemaName": "sample_variable", "Value": False}]},
+            {**neutral, "EnvironmentVariables": neutral["EnvironmentVariables"] * 2},
+            {**neutral, "ConnectionReferences": [{"LogicalName": "sample_ref", "ConnectionId": "bound",
+                                                  "ConnectorId": connector}]},
+            {**neutral, "ConnectionReferences": [{"LogicalName": "sample_ref", "ConnectionId": "",
+                                                  "ConnectorId": connector + "_other"}]},
+            {**neutral, "Unknown": []},
+            {**neutral, "CopilotAgents": [{}]},
+        ]
+        for invalid in cases:
+            with self.subTest(case=invalid):
+                with self.assertRaises(ValueError):
+                    frontier.validate_neutral_settings(json.dumps(invalid).encode(), expected)
+        with self.assertRaises(ValueError):
+            frontier.validate_neutral_settings(
+                b'{"EnvironmentVariables":[],"EnvironmentVariables":[],"ConnectionReferences":[]}', ({}, {}))
+
+    def test_settings_generation_refuses_bound_output_without_retaining_it(self):
+        archive = self.root / "sample.zip"
+        with ZipFile(archive, "w") as output:
+            output.writestr("customizations.xml",
+                '<ImportExportXml><environmentvariabledefinitions><environmentvariabledefinition '
+                'schemaname="sample_variable"/></environmentvariabledefinitions></ImportExportXml>')
+        destination = self.root / "settings.json"
+        def generate(command, log):
+            Path(command[-1]).write_text(
+                '{"EnvironmentVariables":[{"SchemaName":"sample_variable","Value":"bound"}],'
+                '"ConnectionReferences":[]}')
+        with patch.object(frontier, "run_pac", side_effect=generate):
+            with self.assertRaises(ValueError):
+                frontier.generate_package_settings("pac", archive, destination, self.root / "settings.log")
+        self.assertFalse(destination.exists())
+        self.assertEqual({item.name for item in self.root.iterdir()}, {"sample.zip"})
 
     def test_missing_comparator_is_reported_as_a_controlled_failure(self):
         helper = self.root / "modules/careops-costing/powerplatform/scripts/compare_solution_packages.py"
