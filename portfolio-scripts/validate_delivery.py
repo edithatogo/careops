@@ -92,19 +92,20 @@ def validate_deployment(
     Draft202012Validator.check_schema(schema)
     if not Draft202012Validator(schema).is_valid(profile):
         return ["deployment envelope does not satisfy schema v1"]
-    if not isinstance(profile, dict) or type(profile["schemaVersion"]) is not int:
+    if not isinstance(profile, dict) or type(profile.get("schemaVersion")) is not int:
         return ["unsupported deployment schema version"]
     if profile["source"]["commit"] != expected_commit:
         return ["source revision does not match selected checkout"]
     known = {item["id"]: item for item in catalog["modules"]}
+    errors = []
     if profile["platformProfile"] not in catalog["profiles"]:
-        return ["unknown platform profile"]
+        errors.append("unknown platform profile")
     for module_id, selection in profile["modules"].items():
         if module_id not in known:
-            return ["unknown module selection"]
-        if not set(selection["extensions"]).issubset(known[module_id]["extensions"]):
-            return ["unknown extension for selected module"]
-    return []
+            errors.append("unknown module selection")
+        elif not set(selection["extensions"]).issubset(known[module_id]["extensions"]):
+            errors.append("unknown extension for selected module")
+    return errors
 
 
 def main() -> int:

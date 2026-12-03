@@ -148,8 +148,13 @@ class DeliveryTests(unittest.TestCase):
 class DeploymentProfileTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(__file__).resolve().parents[2]
-        self.schema = json.loads((self.root / "portfolio/deployment-profile.schema.json").read_text())
-        self.catalog = json.loads((self.root / "portfolio/module-capabilities.json").read_text())
+        try:
+            self.schema = json.loads((self.root / "portfolio/deployment-profile.schema.json").read_text())
+            self.catalog = json.loads((self.root / "portfolio/module-capabilities.json").read_text())
+        except (OSError, ValueError):
+            self.fail("Required deployment schema or module catalog is missing or malformed")
+        self.assertIsInstance(self.schema, dict, "Deployment schema must be an object")
+        self.assertIsInstance(self.catalog, dict, "Module catalog must be an object")
         self.revision = "a" * 40
         self.profile = {
             "schemaVersion": 1,
@@ -186,6 +191,17 @@ class DeploymentProfileTests(unittest.TestCase):
         self.profile["modules"]["careops-ppg"]["extensions"] = ["unsupported-extension"]
         self.assertTrue(self.validate())
 
+    def test_multiple_invalid_selections_are_reported_without_values(self):
+        self.profile["modules"]["fictional-one"] = {"extensions": [], "bindingFiles": []}
+        self.profile["modules"]["fictional-two"] = {"extensions": [], "bindingFiles": []}
+        self.profile["modules"]["careops-ppg"]["extensions"] = ["unsupported-extension"]
+        self.assertEqual(self.validate(), ["unknown extension for selected module",
+                                           "unknown module selection", "unknown module selection"])
+
+    def test_missing_version_in_permissive_schema_fails_closed(self):
+        self.assertEqual(delivery.validate_deployment({}, {}, self.catalog, self.revision),
+                         ["unsupported deployment schema version"])
+
     def test_inline_values_unknown_fields_and_unsafe_binding_paths_are_rejected(self):
         self.profile["targetFile"] = None
         self.assertTrue(self.validate())
@@ -202,6 +218,15 @@ class DeploymentProfileTests(unittest.TestCase):
     def test_local_profile_cannot_select_a_native_target(self):
         self.profile["stage"] = "local"
         self.assertTrue(self.validate())
+        self.profile["targetFile"] = None
+        self.assertEqual(self.validate(), [])
+
+    def test_local_condition_requires_an_explicit_stage(self):
+        from jsonschema import Draft202012Validator
+
+        condition = Draft202012Validator(self.schema["allOf"][0]["if"])
+        self.assertFalse(condition.is_valid({}))
+        self.assertTrue(condition.is_valid({"stage": "local"}))
 
 
 if __name__ == "__main__":

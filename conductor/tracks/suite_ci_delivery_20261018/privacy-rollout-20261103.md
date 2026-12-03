@@ -2,24 +2,23 @@
 
 ## Current owner decision — 3 December 2026
 
-The owner explicitly selected PUBLIC visibility for CareOps and authorised a
-connector-compatible reviewed-source policy. This supersedes only the parent
-visibility and channel assumptions in the historical November checkpoint below.
-The destination control is separated from the byte-bound detector policy;
-all exact finding and rejection records remain unchanged. The connector route
-is limited to reviewed reusable source and fictional fixtures; private data,
-history, native permissions and email authority are unchanged.
+The owner selected public visibility, briefly confirmed private visibility, and
+then selected PUBLIC for CareOps on 3 December. The repository-work instruction uses
+the CLI and the installed pre-transfer guard. The separate
+destination control preserves the byte-bound detector policy and its exact
+finding and rejection records. Private data, history, native permissions and
+email authority remain outside this change.
 
 - [ ] PVR-04a: receive the public destination control, strict visibility tests,
   installer snapshot and hosted privacy runner through the existing protected
   PR checks; verify the receiving main revision.
 - [ ] PVR-04b: update the registered managed checkout through its installer
   and verify exact local guard readback; no hook bypass or new credentials.
-- [ ] PVR-09a: qualify a bounded connector source-only PR with exact outgoing
-  content review and all required hosted checks; retain the review and exact
-  head receipt, without representing CI as a pre-transfer model scan.
-- [ ] Reconcile other private-runner or private-visibility assumptions before
-  those separate workflows run in public; no private runner access for
+- [ ] PVR-09a: qualify a bounded guarded CLI source-only PR with exact outgoing
+  content review and all required hosted checks; retain the local scan and
+  exact-head receipts.
+- [ ] Reconcile other runner and visibility assumptions before
+  those separate workflows run; no private runner access for
   untrusted changes. Do not alter other repositories' visibility.
 - [ ] Resume the Microsoft ALM source candidate after this policy is received;
   native deployment and tool qualification retain their separate gates.

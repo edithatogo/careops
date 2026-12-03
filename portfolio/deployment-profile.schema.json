@@ -100,6 +100,7 @@
   "allOf": [
     {
       "if": {
+        "required": ["stage"],
         "properties": {
           "stage": {
             "const": "local"
