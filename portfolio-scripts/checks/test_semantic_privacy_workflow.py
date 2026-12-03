@@ -21,10 +21,27 @@ def verify(document):
     job = document['jobs']['privacy']
     if job['name'] != 'Privacy and secrets' or job.get('continue-on-error') or job.get('if'):
         raise ValueError('Required context must execute and fail closed')
+    if job.get('runs-on') != 'ubuntu-latest':
+        raise ValueError('Public privacy checks require a disposable hosted runner')
     steps = job['steps']
+    always_steps = {
+        'Test redacted Gitleaks diagnostics',
+        'Scan complete history with verified Gitleaks',
+    }
+    diagnostic = 'Diagnose fixed public policy candidate'
     for step in steps:
-        if step.get('continue-on-error') or step.get('if'):
-            raise ValueError('Required privacy stages must not be skipped or ignored')
+        condition = step.get('if')
+        if step.get('continue-on-error'):
+            raise ValueError('Required privacy stages must not be ignored')
+        if step.get('name') in always_steps:
+            if condition != 'always()':
+                raise ValueError('Full history diagnostics must execute even after another refusal')
+        elif step.get('name') == diagnostic:
+            expected = "${{ failure() && github.event_name == 'pull_request' && github.event.number == 384 && github.event.pull_request.head.repo.full_name == github.repository }}"
+            if condition != expected:
+                raise ValueError('Diagnostic scope changed')
+        elif condition:
+            raise ValueError('Required privacy stages must not be skipped')
     checkouts = [s for s in steps if s.get('uses', '').startswith('actions/checkout@')]
     if len(checkouts) != 1 or checkouts[0]['with'].get('persist-credentials') is not False or checkouts[0]['with'].get('fetch-depth') != 0:
         raise ValueError('Complete source history without persisted credentials required')
@@ -45,6 +62,20 @@ class SemanticWorkflowTests(unittest.TestCase):
 
     def test_required_context_covers_rules_secrets_and_semantic_privacy(self):
         verify(self.workflow)
+
+    def test_private_runner_is_rejected(self):
+        value = copy.deepcopy(self.workflow)
+        value['jobs']['privacy']['runs-on'] = 'self-hosted'
+        with self.assertRaises(ValueError):
+            verify(value)
+
+    def test_gitleaks_diagnostics_remain_independent_of_semantic_refusal(self):
+        for name in ('Test redacted Gitleaks diagnostics', 'Scan complete history with verified Gitleaks'):
+            value = copy.deepcopy(self.workflow)
+            step = next(s for s in value['jobs']['privacy']['steps'] if s.get('name') == name)
+            step['if'] = 'success()'
+            with self.assertRaises(ValueError):
+                verify(value)
 
     def test_omitting_model_qualification_is_rejected(self):
         value = copy.deepcopy(self.workflow)

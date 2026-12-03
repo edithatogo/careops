@@ -88,6 +88,47 @@ class DestinationTests(unittest.TestCase):
                     lambda _, state=state: json.dumps(state).encode(),
                 )
 
+    def test_explicit_public_destination_and_inconsistent_metadata(self):
+        policy = gate.load_destination_policy(POLICY)
+        self.assertEqual("PUBLIC", policy["requiredVisibility"])
+        url = "https://github.com/" + policy["repository"] + ".git"
+        accepted = {"full_name": policy["repository"], "private": False, "visibility": "public"}
+        self.assertEqual([], gate.destination(url, policy, lambda _: json.dumps(accepted).encode(), advertise=False))
+        for state in [
+            {**accepted, "private": True},
+            {**accepted, "visibility": "private"},
+            {**accepted, "full_name": "other/repo"},
+            {**accepted, "private": 0},
+            {},
+        ]:
+            with self.assertRaises(gate.Refusal):
+                gate.destination(url, policy, lambda _, value=state: json.dumps(value).encode(), advertise=False)
+        with self.assertRaises(gate.Refusal):
+            gate.destination(url + "?extra=value", policy, lambda _: b"{}")
+        with self.assertRaises(gate.Refusal):
+            gate.destination(url, {**policy, "requiredVisibility": "UNKNOWN"}, lambda _: b"{}")
+
+    def test_destination_control_required_and_exact(self):
+        policy = gate.load_destination_policy(POLICY)
+        with tempfile.TemporaryDirectory() as directory, patch.object(gate, "HERE", Path(directory)):
+            path = Path(directory) / "destination-policy.json"
+            with self.assertRaises(FileNotFoundError):
+                gate.load_destination_policy(POLICY)
+            for candidate in [
+                {**policy, "repository": "other/repo"},
+                {**policy, "host": "example.invalid"},
+                {**policy, "requiredVisibility": "UNKNOWN"},
+                {**policy, "schemaVersion": True},
+            ]:
+                path.write_text(json.dumps(candidate))
+                with self.assertRaises(gate.Refusal):
+                    gate.load_destination_policy(POLICY)
+            path.write_text(json.dumps(policy)[:-1] + ', "requiredVisibility": "PUBLIC"}')
+            with self.assertRaises(gate.Refusal):
+                gate.load_destination_policy(POLICY)
+            path.write_text(json.dumps(policy))
+            self.assertEqual(policy, gate.load_destination_policy(POLICY))
+
     def test_invalid_push_and_nonbranch_refused(self):
         for payload in [
             b"bad line",
@@ -554,6 +595,7 @@ installer.main(enable_staged_reviews=True)
                 "pre_push.py",
                 "presidio_scan.py",
                 "presidio-policy.json",
+                "destination-policy.json",
                 "presidio-reviewed-findings.json",
                 "presidio-reviewed-costing.json",
                 "presidio-reviewed-decisions.json",
@@ -606,7 +648,9 @@ installer.main(enable_staged_reviews=True)
                 command, cwd=root, capture_output=True, check=False
             )
             self.assertEqual(0, installed.returncode)
-            self.assertTrue((bundle / "presidio-hook-installation.json").is_file())
+            installed_receipt = json.loads((bundle / "presidio-hook-installation.json").read_text())
+            self.assertEqual("PUBLIC", installed_receipt["requiredDestinationVisibility"])
+            self.assertFalse(installed_receipt["privateDestinationRequired"])
             self.assertEqual((source / "gitleaks-reviewed.ignore").read_bytes(),
                              (bundle / "gitleaks-reviewed.ignore").read_bytes())
             self.assertEqual(before, (bundle / "pre-push.before-presidio").read_text())
@@ -949,6 +993,31 @@ class RejectedSourceTests(unittest.TestCase):
                 control.unlink()
                 with self.assertRaises(FileNotFoundError):
                     gate.load_rejections(POLICY)
+
+
+class InstallerDestinationSnapshotTests(unittest.TestCase):
+    def test_exact_snapshot_validation(self):
+        installer = module("install_managed")
+        detector = {"repository": "example/fixture", "host": "github.com"}
+        destination = {**detector, "schemaVersion": 1, "requiredVisibility": "PUBLIC"}
+        payload = {
+            "presidio-policy.json": json.dumps(detector).encode(),
+            "destination-policy.json": json.dumps(destination).encode(),
+        }
+        self.assertEqual("PUBLIC", installer.destination_visibility(payload))
+        private = json.dumps({**destination, "requiredVisibility": "PRIVATE"}).encode()
+        self.assertEqual("PRIVATE", installer.destination_visibility({**payload, "destination-policy.json": private}))
+        for raw in (
+            b"{}", b"[]", b"null", b"{",
+            json.dumps({**destination, "schemaVersion": True}).encode(),
+            json.dumps({**destination, "requiredVisibility": "UNKNOWN"}).encode(),
+            json.dumps({**destination, "repository": "other/fixture"}).encode(),
+            json.dumps({**destination, "host": "example.invalid"}).encode(),
+            json.dumps({**destination, "unexpected": True}).encode(),
+            json.dumps(destination).encode()[:-1] + b', "requiredVisibility": "PUBLIC"}',
+        ):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                installer.destination_visibility({**payload, "destination-policy.json": raw})
 
 
 if __name__ == "__main__":
