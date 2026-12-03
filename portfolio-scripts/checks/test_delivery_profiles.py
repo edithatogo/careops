@@ -144,5 +144,65 @@ class DeliveryTests(unittest.TestCase):
             dependencies.inventory(self.root)
 
 
+
+class DeploymentProfileTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[2]
+        self.schema = json.loads((self.root / "portfolio/deployment-profile.schema.json").read_text())
+        self.catalog = json.loads((self.root / "portfolio/module-capabilities.json").read_text())
+        self.revision = "a" * 40
+        self.profile = {
+            "schemaVersion": 1,
+            "source": {
+                "repository": "https://github.com/edithatogo/careops",
+                "commit": self.revision,
+            },
+            "stage": "development",
+            "platformProfile": "standard-m365",
+            "targetFile": "bindings/target.json",
+            "modules": {
+                "careops-rims": {"extensions": [], "bindingFiles": ["bindings/rims.json"]},
+                "careops-ppg": {"extensions": [], "bindingFiles": ["bindings/ppg.json"]},
+            },
+        }
+
+    def validate(self):
+        return delivery.validate_deployment(self.profile, self.schema, self.catalog, self.revision)
+
+    def test_only_selected_modules_and_no_actual_binding_reads(self):
+        self.assertEqual(self.validate(), [])
+        self.profile["modules"] = {}
+        self.assertEqual(self.validate(), [])
+        self.profile.update(stage="local", targetFile=None)
+        self.assertEqual(self.validate(), [])
+
+    def test_wrong_revision_and_unknown_modules_or_extensions_fail_closed(self):
+        self.profile["source"]["commit"] = "b" * 40
+        self.assertTrue(self.validate())
+        self.profile["source"]["commit"] = self.revision
+        self.profile["modules"]["fictional-module"] = {"extensions": [], "bindingFiles": []}
+        self.assertTrue(self.validate())
+        del self.profile["modules"]["fictional-module"]
+        self.profile["modules"]["careops-ppg"]["extensions"] = ["unsupported-extension"]
+        self.assertTrue(self.validate())
+
+    def test_inline_values_unknown_fields_and_unsafe_binding_paths_are_rejected(self):
+        self.profile["targetFile"] = None
+        self.assertTrue(self.validate())
+        for value in ("/absolute.json", "bindings/../escape.json",
+                      "bindings/target.json\n", "bindings\\target.json",
+                      "https://example.invalid/bindings/target.json"):
+            self.profile["targetFile"] = value
+            self.assertTrue(self.validate())
+        self.profile["targetFile"] = "bindings/target.json"
+        self.profile["modules"]["careops-ppg"]["inlineSettings"] = {"example": "fictional"}
+        self.assertTrue(self.validate())
+        self.assertNotIn("fictional", str(self.validate()))
+
+    def test_local_profile_cannot_select_a_native_target(self):
+        self.profile["stage"] = "local"
+        self.assertTrue(self.validate())
+
+
 if __name__ == "__main__":
     unittest.main()
