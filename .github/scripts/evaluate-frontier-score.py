@@ -314,7 +314,16 @@ def package_release_receipt(root, archive, package, source_commit, created_epoch
             or len(components) != package["componentCount"] or bool(components) == package["scaffold"]
             or missing):
         raise ValueError("Package identity or component metadata mismatch")
-    digest = document["packages"][0]["checksums"][0]["checksumValue"]
+    try:
+        sbom_package, = document["packages"]
+        checksum, = sbom_package["checksums"]
+        digest = checksum["checksumValue"]
+        files = document["files"]
+        if (checksum["algorithm"] != "SHA256" or not isinstance(digest, str)
+                or not isinstance(files, list) or not files):
+            raise ValueError("Invalid artifact inventory")
+    except (KeyError, IndexError, TypeError, ValueError) as error:
+        raise ValueError("Incomplete artifact inventory evidence") from error
     verify_release_digest(archive, digest)
     write_json(sbom_path, document)
     with sbom_path.open("rb") as stream:

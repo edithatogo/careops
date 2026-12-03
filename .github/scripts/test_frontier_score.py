@@ -113,6 +113,28 @@ class FrontierScoreTests(unittest.TestCase):
                 PATH.parents[2], archive, {**package, "version": "2.0.0.0"},
                 "a" * 40, 0, self.root / "wrong.spdx.json")
 
+    def test_malformed_artifact_inventory_is_controlled_refusal(self):
+        archive = self.root / "solution-001.zip"
+        with ZipFile(archive, "w") as output:
+            output.writestr("solution.xml",
+                '<ImportExportXml><SolutionManifest><UniqueName>Sample</UniqueName>'
+                '<Version>1.0.0.0</Version><Managed>0</Managed><RootComponents>'
+                '<RootComponent type="1" schemaName="sample"/>'
+                '</RootComponents></SolutionManifest></ImportExportXml>')
+        package = {"id": archive.stem, "solution": "Sample", "version": "1.0.0.0",
+                   "type": "Unmanaged", "componentCount": 1, "scaffold": False}
+        for malformed in ({"packages": [], "files": []},
+                          {"packages": [{"checksums": []}], "files": [{}]},
+                          {"packages": [{"checksums": [{"algorithm": "SHA256",
+                                                       "checksumValue": "b" * 64}]}], "files": []}):
+            destination = self.root / "invalid.spdx.json"
+            with self.subTest(case=malformed), patch.object(
+                    frontier.runpy, "run_path", return_value={"build": lambda *args: malformed}):
+                with self.assertRaisesRegex(ValueError, "Incomplete artifact inventory"):
+                    frontier.package_release_receipt(
+                        PATH.parents[2], archive, package, "a" * 40, 0, destination)
+            self.assertFalse(destination.exists())
+
     def test_release_receipt_schema_refuses_unbound_or_incomplete_evidence(self):
         evidence = self.evidence("solution-001")
         evidence["sourceCommit"] = "a" * 40
