@@ -1014,6 +1014,8 @@
     "harness/Test-Harness.ps1",
     "harness/Test-MicrosoftPowerShell.ps1",
     "harness/policy.json",
+    "harness/powerquery/qualify.cjs",
+    "harness/powerquery/qualify.test.cjs",
     "harness/tests/MicrosoftPowerShell.Tests.ps1",
     "modules/careops-costing/.careops-security/.gitattributes",
     "modules/careops-costing/.careops-security/.gitignore",
