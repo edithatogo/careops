@@ -50,3 +50,42 @@ class ReleaseCandidateTests(unittest.TestCase):
             commit()
             self.assertNotEqual(run('private').returncode, 0)
             self.assertFalse((root / '.local/private').exists())
+
+    def test_integrated_module_package_excludes_dirty_sibling(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            module = root / 'modules' / 'careops-rims'
+            (module / 'scripts').mkdir(parents=True)
+            for name in ['build_release_candidate.py', 'check_public_source.py']:
+                shutil.copyfile(ROOT / 'scripts' / name, module / 'scripts' / name)
+            (module / 'README.md').write_text('Fictional RIMS source fixture\n')
+            sibling = root / 'modules' / 'fictional-sibling'
+            sibling.mkdir()
+            (sibling / 'README.md').write_text('Fictional sibling fixture\n')
+
+            def git(*args):
+                return subprocess.check_output(['git', '-C', str(root), *args])
+
+            git('init', '-q')
+            git('add', '.')
+            git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                '-c', 'commit.gpgsign=false', 'commit', '-qm', 'Fictional integrated source')
+            (sibling / 'README.md').write_text('Independent uncommitted fixture edit\n')
+            output = root / 'separate-output'
+            result = subprocess.run(
+                [sys.executable, str(module / 'scripts/build_release_candidate.py'),
+                 '--output', str(output)], cwd=module, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with zipfile.ZipFile(output / 'careops-rims-source.zip') as bundle:
+                files = {name for name in bundle.namelist() if not name.endswith('/')}
+                self.assertEqual(files, {'README.md', 'scripts/build_release_candidate.py',
+                                         'scripts/check_public_source.py'})
+            self.assertEqual(json.loads((output / 'package.json').read_text())['sourceCommit'],
+                             git('rev-parse', 'HEAD').decode().strip())
+            (module / 'README.md').write_text('Uncommitted selected module edit\n')
+            rejected = root / 'rejected-output'
+            result = subprocess.run(
+                [sys.executable, str(module / 'scripts/build_release_candidate.py'),
+                 '--output', str(rejected)], cwd=module, capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(rejected.exists())
