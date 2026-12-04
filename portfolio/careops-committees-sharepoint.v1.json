@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "1.0.0-proposed",
+  "status": "design-not-provisioned",
+  "product": "Committees",
+  "moduleId": "clinical-hub-core",
+  "sourceAuthority": {
+    "profiles": "Existing H2 forum profiles or approved new-site profile records",
+    "occurrences": "Existing calendar or approved occurrence register",
+    "agenda": "Existing meeting preparation route",
+    "decisions": "References only; retain one authoritative Decisions or local register",
+    "security": "Actual SharePoint permissions; isolate access boundaries"
+  },
+  "core": {
+    "lists": [
+      {
+        "name": "Committees_Profiles",
+        "purpose": "Reusable forum definitions and source links",
+        "idColumn": "ProfileKey",
+        "indexed": [
+          "ProfileKey",
+          "ForumRef"
+        ],
+        "columns": [
+          {
+            "name": "ProfileKey",
+            "type": "Text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "name": "ForumRef",
+            "type": "Text",
+            "required": true,
+            "indexed": true
+          },
+          {
+            "name": "ProfileRevision",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "StarterType",
+            "type": "Text"
+          },
+          {
+            "name": "StandardEdition",
+            "type": "Text"
+          },
+          {
+            "name": "StandardRef",
+            "type": "Text"
+          },
+          {
+            "name": "RegisterRef",
+            "type": "Text"
+          },
+          {
+            "name": "TemplateRef",
+            "type": "Text"
+          },
+          {
+            "name": "Title",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "SourceRevision",
+            "type": "Text"
+          },
+          {
+            "name": "AccessClass",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "internal",
+              "restricted",
+              "approved-public"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          }
+        ]
+      },
+      {
+        "name": "Committees_Meetings",
+        "purpose": "Meeting occurrence references without copying authoritative calendar records",
+        "idColumn": "OccurrenceKey",
+        "indexed": [
+          "OccurrenceKey",
+          "ForumRef"
+        ],
+        "columns": [
+          {
+            "name": "OccurrenceKey",
+            "type": "Text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "name": "ForumRef",
+            "type": "Text",
+            "required": true,
+            "indexed": true
+          },
+          {
+            "name": "ProfileRevision",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "EventRef",
+            "type": "Text"
+          },
+          {
+            "name": "StartUTC",
+            "type": "DateTime"
+          },
+          {
+            "name": "EndUTC",
+            "type": "DateTime"
+          },
+          {
+            "name": "Title",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "SourceRevision",
+            "type": "Text"
+          },
+          {
+            "name": "AccessClass",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "internal",
+              "restricted",
+              "approved-public"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          }
+        ]
+      },
+      {
+        "name": "Committees_Agenda",
+        "purpose": "Agenda item and evidence references, not a second decision or action register",
+        "idColumn": "AgendaItemKey",
+        "indexed": [
+          "AgendaItemKey",
+          "ForumRef"
+        ],
+        "columns": [
+          {
+            "name": "AgendaItemKey",
+            "type": "Text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "name": "ForumRef",
+            "type": "Text",
+            "required": true,
+            "indexed": true
+          },
+          {
+            "name": "OccurrenceKey",
+            "type": "Text",
+            "required": true,
+            "indexed": true
+          },
+          {
+            "name": "PaperRef",
+            "type": "Text"
+          },
+          {
+            "name": "OutcomeRef",
+            "type": "Text"
+          },
+          {
+            "name": "ActionRef",
+            "type": "Text"
+          },
+          {
+            "name": "StandardRef",
+            "type": "Text"
+          },
+          {
+            "name": "Title",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "SourceRevision",
+            "type": "Text"
+          },
+          {
+            "name": "AccessClass",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "internal",
+              "restricted",
+              "approved-public"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          }
+        ]
+      }
+    ],
+    "sharedSiteColumns": [
+      {
+        "name": "COM_ForumRef",
+        "type": "Text",
+        "required": true,
+        "indexed": true
+      },
+      {
+        "name": "COM_OccurrenceKey",
+        "type": "Text",
+        "required": true,
+        "indexed": true
+      },
+      {
+        "name": "COM_DocumentKey",
+        "type": "Text",
+        "required": true,
+        "unique": true
+      },
+      {
+        "name": "COM_SourceRevision",
+        "type": "Text"
+      },
+      {
+        "name": "COM_TemplateRevision",
+        "type": "Text"
+      },
+      {
+        "name": "COM_SourceRef",
+        "type": "Text"
+      },
+      {
+        "name": "COM_ContentSHA256",
+        "type": "Text"
+      },
+      {
+        "name": "COM_ReviewState",
+        "type": "Choice",
+        "options": [
+          "draft",
+          "reviewed",
+          "issued",
+          "superseded"
+        ],
+        "required": true,
+        "default": "draft"
+      },
+      {
+        "name": "COM_AccessClass",
+        "type": "Choice",
+        "options": [
+          "not-assessed",
+          "internal",
+          "restricted",
+          "approved-public"
+        ],
+        "required": true,
+        "default": "not-assessed"
+      }
+    ],
+    "libraries": [
+      {
+        "name": "Committees_Papers",
+        "purpose": "Meeting papers and versioned agenda, pack and minutes outputs",
+        "contentTypes": [
+          "Committee Paper",
+          "Committee Agenda",
+          "Committee Meeting Pack",
+          "Committee Minutes",
+          "Committee Evidence"
+        ],
+        "columns": [
+          "COM_ForumRef",
+          "COM_OccurrenceKey",
+          "COM_DocumentKey",
+          "COM_SourceRevision",
+          "COM_TemplateRevision",
+          "COM_SourceRef",
+          "COM_ContentSHA256",
+          "COM_ReviewState",
+          "COM_AccessClass"
+        ]
+      }
+    ],
+    "views": [
+      "By forum and occurrence",
+      "Drafts requiring review",
+      "Issued revisions"
+    ],
+    "forms": [
+      "Forum profile",
+      "Meeting occurrence",
+      "Agenda item"
+    ],
+    "sitePage": [
+      "List web part",
+      "Document Library web part"
+    ]
+  },
+  "reuse": "Reuse the existing H2 forum and flow catalogue. Apply only to a verified new empty scope or explicitly reconciled observed scope. Existing Clinical Hub resources and IDs are unchanged. Separate sites/libraries as required by actual permissions, not filtered views. No automatic writes, minutes issue, email or approvals."
+}
