@@ -1,4 +1,4 @@
-"""Validate portable delivery profiles without tenant access or third-party packages."""
+"""Validate portable source profiles and optional private deployment envelopes offline."""
 
 from __future__ import annotations
 
@@ -79,6 +79,35 @@ def validate(root: Path) -> list[str]:
     return errors
 
 
+def validate_deployment(
+    profile: object, schema: dict, catalog: dict, expected_commit: str
+) -> list[str]:
+    """Validate only the envelope and selection, never read referenced bindings.
+
+    Return fixed messages: a private profile's values and identifiers must not
+    be included in public logs. This does not verify native rights or readiness.
+    """
+    from jsonschema import Draft202012Validator
+
+    Draft202012Validator.check_schema(schema)
+    if not Draft202012Validator(schema).is_valid(profile):
+        return ["deployment envelope does not satisfy schema v1"]
+    if not isinstance(profile, dict) or type(profile.get("schemaVersion")) is not int:
+        return ["unsupported deployment schema version"]
+    if profile["source"]["commit"] != expected_commit:
+        return ["source revision does not match selected checkout"]
+    known = {item["id"]: item for item in catalog["modules"]}
+    errors = []
+    if profile["platformProfile"] not in catalog["profiles"]:
+        errors.append("unknown platform profile")
+    for module_id, selection in profile["modules"].items():
+        if module_id not in known:
+            errors.append("unknown module selection")
+        elif not set(selection["extensions"]).issubset(known[module_id]["extensions"]):
+            errors.append("unknown extension for selected module")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -87,8 +116,26 @@ def main() -> int:
         action="append",
         help="repeat for independent repository roots",
     )
+    parser.add_argument("--deployment-profile", type=Path, help="private envelope file")
+    parser.add_argument("--expected-source-commit", help="verified exact source checkout")
     args = parser.parse_args()
     roots = args.root or [Path(__file__).resolve().parents[1]]
+    if args.deployment_profile is not None:
+        if len(roots) != 1 or not args.expected_source_commit:
+            parser.error("deployment validation requires one source root and expected commit")
+        from standard_bootstrap import read_json
+
+        try:
+            schema = read_json(roots[0] / "portfolio/deployment-profile.schema.json")
+            catalog = read_json(roots[0] / "portfolio/module-capabilities.json")
+            profile = read_json(args.deployment_profile)
+            errors = validate_deployment(profile, schema, catalog, args.expected_source_commit)
+        except (OSError, ValueError, TypeError, KeyError):
+            errors = ["deployment profile or source contract unavailable or malformed"]
+        print(json.dumps({"passed": not errors, "errors": errors, "deploymentAuthorized": False}))
+        return int(bool(errors))
+    if args.expected_source_commit:
+        parser.error("expected source commit is only for deployment validation")
     failed = False
     for root in roots:
         errors = validate(root)
