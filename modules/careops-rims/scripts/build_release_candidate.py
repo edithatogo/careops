@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def package(output):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=ROOT)
-    if git('status', '--porcelain', '--untracked-files=all').strip():
+    if git('status', '--porcelain', '--untracked-files=all', '--', '.').strip():
         raise ValueError('Commit the reviewed public source before packaging.')
     subprocess.run([sys.executable, str(ROOT / 'scripts/check_public_source.py'), '--staged'], cwd=ROOT, check=True)
     revision = git('rev-parse', 'HEAD').decode().strip()
