@@ -100,11 +100,14 @@ def validate_deployment(
     errors = []
     if profile["platformProfile"] not in catalog["profiles"]:
         errors.append("unknown platform profile")
+    premium_only = set(catalog.get("contracts", {}).get("dataProjection", {}).get("premiumOnlyExtensions", []))
     for module_id, selection in profile["modules"].items():
         if module_id not in known:
             errors.append("unknown module selection")
         elif not set(selection["extensions"]).issubset(known[module_id]["extensions"]):
             errors.append("unknown extension for selected module")
+        elif profile["platformProfile"] == "standard-m365" and premium_only.intersection(selection["extensions"]):
+            errors.append("premium extension requires explicit premium profile")
     return errors
 
 
