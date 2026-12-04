@@ -31,8 +31,8 @@ Current authorities: [standard suite](../docs/standard-suite.md),
 1. Inventory and classify a component before publication.
 2. Reject secrets, personal data, operational exports, and generated evidence.
 3. Retain independent repositories by default. Where the user selects direct-source migration, use the existing module track to review/sanitise source, preserve private recovery history, qualify and merge ordinary module files, then verify private archival of the replaced repository. Incidents is the first authorised direct-source migration.
-4. Use the exact approved PUBLIC parent destination declared in the destination control. Local pushes retain the installed pre-transfer guard; connector writes follow the narrow reviewed-source route in [AGENTS.md](../AGENTS.md). Enterprise targets stay in private profiles; other repositories retain their own visibility and publication decisions.
-5. Validate reviewed source through existing protected GitHub checks. A connector review is not an offline scanner result; CI is a backstop after publication. Enterprise delivery remains separately authorised.
+4. Use the exact approved PUBLIC parent destination declared in the destination control. Use the CLI and installed pre-transfer guard as described in [AGENTS.md](../AGENTS.md). Enterprise targets stay in private profiles; other repositories retain their own visibility and publication decisions.
+5. Validate reviewed source through existing protected GitHub checks. CI is a backstop after publication. Enterprise delivery remains separately authorised.
 6. Create sanitized issues from Conductor metadata; never copy raw evidence.
 7. Use protected branches, least-privilege workflows, dependency automation,
    security scanning, and reproducible release artifacts where host policy permits.

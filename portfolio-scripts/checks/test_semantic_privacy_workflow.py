@@ -21,8 +21,15 @@ def verify(document):
     job = document['jobs']['privacy']
     if job['name'] != 'Privacy and secrets' or job.get('continue-on-error') or job.get('if'):
         raise ValueError('Required context must execute and fail closed')
-    if job.get('runs-on') != 'ubuntu-latest':
-        raise ValueError('Public privacy checks require a disposable hosted runner')
+    runner = job.get('runs-on')
+    expected_runner = " ".join("""${{ github.repository == 'edithatogo/careops' &&
+        github.event_name == 'pull_request' && github.event.repository.private == true &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.base.repo.full_name == github.repository &&
+        vars.CAREOPS_PRIVACY_LOCAL_PR == format('{0}', github.event.number) &&
+        format('careops-privacy-pr-{0}-{1}', github.event.number, github.event.pull_request.head.sha) || 'ubuntu-latest' }}""".split())
+    if not isinstance(runner, str) or " ".join(runner.split()) != expected_runner:
+        raise ValueError('Local privacy runner must be scoped to a selected private PR and exact head')
     steps = job['steps']
     always_steps = {
         'Test redacted Gitleaks diagnostics',
@@ -68,6 +75,14 @@ class SemanticWorkflowTests(unittest.TestCase):
         value['jobs']['privacy']['runs-on'] = 'self-hosted'
         with self.assertRaises(ValueError):
             verify(value)
+        for clause in ('github.event.repository.private == true &&',
+                       'github.event.pull_request.head.repo.full_name == github.repository &&',
+                       'github.event.pull_request.base.repo.full_name == github.repository &&',
+                       'github.event.pull_request.head.sha'):
+            value = copy.deepcopy(self.workflow)
+            value['jobs']['privacy']['runs-on'] = value['jobs']['privacy']['runs-on'].replace(clause, '')
+            with self.subTest(clause=clause), self.assertRaises(ValueError):
+                verify(value)
 
     def test_gitleaks_diagnostics_remain_independent_of_semantic_refusal(self):
         for name in ('Test redacted Gitleaks diagnostics', 'Scan complete history with verified Gitleaks'):

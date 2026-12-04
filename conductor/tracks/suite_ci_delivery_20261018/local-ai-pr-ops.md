@@ -34,3 +34,10 @@ candidate category and digest rather than raw model content. No exemption,
 new authority, activation or weakened gate. Automatic CI discovery, qualified
 filesystem isolation, publication and write authority remain follow-up slices.
 Reconcile descendants and exact receiving main before claiming integration.
+
+Receiving reconciliation: merge current main `6bc9ee8faaa5bff6de37822926338515b5b8e0e9` into the LAI branch.
+Keep all current-main privacy policy, scanner, exact review, guard and workflow
+bytes; older #384 copies on the LAI branch are superseded, not reintroduced.
+Retain the 27 new LAI paths and reconcile the explicit inventory and track link.
+This is source reconciliation only; old branch checks do not qualify the new
+head. Descendant stacked branches must receive this revision independently.
