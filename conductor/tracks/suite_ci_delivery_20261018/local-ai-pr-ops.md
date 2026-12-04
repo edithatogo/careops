@@ -167,3 +167,7 @@ Deliver each separately qualified source slice first; full ReviewBench,
 specialist tournament, fine-tuning and all-module completion are research or
 portfolio milestones, not prerequisites to independent working capabilities.
 Preserve actual receiving privacy/security, type-scope and native-write gates.
+
+### Exact ty negative-control correction — 4 December 2026
+
+Portfolio job [144239110495](https://github.com/edithatogo/careops/actions/runs/47102357369/job/144239110495) at `6fe26036083974c1b5978d01a927ed4a049ac79e` reports mypy=0 and ty=0 in both existing portfolio scopes. Both tools reject the fictional wrong return/argument fixture (exit 1). The pinned ty binary reports `invalid-explicit-return` and `invalid-argument-type`, not the previously assumed `invalid-return-type`. Match the observed exact error categories; retain both exit checks and both independent type failures. Re-run the affected hosted comparison and resolve remaining Approve/Decisions scope differences before removing their existing checkers. No relaxation or inferred successful new head.

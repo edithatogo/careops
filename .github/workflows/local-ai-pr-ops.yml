@@ -194,6 +194,6 @@ jobs:
           cat "$RUNNER_TEMP/ty-control-mypy.txt" "$RUNNER_TEMP/ty-control-ty.txt"
           if [ "$mypy_rc" -ne 1 ] || [ "$ty_rc" -ne 1 ]; then failed=1; fi
           if ! grep -Fq '[return-value]' "$RUNNER_TEMP/ty-control-mypy.txt" || ! grep -Fq '[arg-type]' "$RUNNER_TEMP/ty-control-mypy.txt"; then failed=1; fi
-          if ! grep -Fq 'invalid-return-type' "$RUNNER_TEMP/ty-control-ty.txt" || ! grep -Fq 'invalid-argument-type' "$RUNNER_TEMP/ty-control-ty.txt"; then failed=1; fi
+          if ! grep -Fq 'error[invalid-explicit-return]' "$RUNNER_TEMP/ty-control-ty.txt" || ! grep -Fq 'error[invalid-argument-type]' "$RUNNER_TEMP/ty-control-ty.txt"; then failed=1; fi
           printf 'Type checker controls: mypy=%s ty=%s scope_status=%s\n' "$mypy_rc" "$ty_rc" "$failed"
           exit "$failed"
