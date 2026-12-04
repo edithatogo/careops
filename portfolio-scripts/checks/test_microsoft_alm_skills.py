@@ -20,7 +20,10 @@ def verify(sources, inventory, modules, process_sources):
         raise ValueError('Missing or duplicate Microsoft skill source')
     for source in sources:
         path = '.agents/plugins/' + source['id']
-        section = modules['submodule "' + path + '"']
+        section_key = 'submodule "' + path + '"'
+        if section_key not in modules:
+            raise ValueError('Missing .gitmodules section for: ' + path)
+        section = modules[section_key]
         if (source['path'] != path or section.get('path') != path
                 or section.get('url') != source['url']
                 or section.get('update') != 'none' or 'branch' in section
@@ -63,6 +66,12 @@ class MicrosoftSkillContract(unittest.TestCase):
     def test_floating_branch_refused(self):
         self.mod['submodule "' + self.sources[0]['path'] + '"']['branch'] = 'main'
         with self.assertRaises(ValueError):
+            verify(self.sources, self.inv, self.mod, [])
+
+    def test_missing_gitmodules_section_refused(self):
+        path = self.sources[0]['path']
+        self.mod.remove_section('submodule "' + path + '"')
+        with self.assertRaisesRegex(ValueError, r'Missing \.gitmodules section for: ' + re.escape(path)):
             verify(self.sources, self.inv, self.mod, [])
 
     def test_mismatched_gitlink_refused(self):
