@@ -42,7 +42,10 @@ jobs:
   power-platform-package:
     name: power-platform-package
     timeout-minutes: 20
-    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    if: >-
+      (github.event_name != 'push' && github.event_name != 'workflow_dispatch') ||
+      github.ref != 'refs/heads/main' || github.repository != 'edithatogo/careops' ||
+      github.event.repository.private != true
     runs-on: windows-latest
     steps:
       - name: Check out repository
@@ -117,30 +120,17 @@ jobs:
           assert files and Path('out/CareOpsApprove_unmanaged.zip').is_file()
           receipt = {'sourceCommit': os.environ['GITHUB_SHA'], 'files': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}, 'artifactUploadExecuted': False}
           with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as output:
-              output.write('\nPackage built and inventoried; main candidates are retained privately.\n\n```json\n' + json.dumps(receipt, indent=2) + '\n```\n')
+              output.write('\nPackage built and inventoried; no candidate assets uploaded by this job.\n\n```json\n' + json.dumps(receipt, indent=2) + '\n```\n')
           PYCODE
-      - name: Retain private main candidate without Actions artifact storage
-        id: private_candidate
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          test "$GITHUB_REPOSITORY" = edithatogo/careops
-          test "$GITHUB_REF" = refs/heads/main
-          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq '.private')" = true
-          tag="careops-approve-candidate-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          gh release create "$tag" out/CareOpsApprove_unmanaged.zip out/CareOpsApprove.spdx.json out/LICENSE out/NOTICE --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" --title "careops-approve private source candidate" --notes 'Private source candidate. Verification pending; no native deployment or operational acceptance.'
-          test "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')" = true
-          test "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq '.targetCommitish')" = "$GITHUB_SHA"
-          printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
   attest-package:
     name: Attest main source package
     needs:
       - deliver-main
       - repository
-    if: github.event_name == 'workflow_dispatch' && inputs.native-attestation == true && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.native-attestation == true &&
+      github.ref == 'refs/heads/main' && github.repository == 'edithatogo/careops' &&
+      github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -253,7 +243,10 @@ jobs:
   deliver-main:
     name: Build main package and retain private candidate
     timeout-minutes: 20
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main' && github.repository == 'edithatogo/careops' &&
+      github.event.repository.private == true
     runs-on: windows-latest
     steps:
       - name: Check out repository
@@ -355,7 +348,10 @@ jobs:
     needs:
       - deliver-main
       - repository
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main' && github.repository == 'edithatogo/careops' &&
+      github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
