@@ -173,3 +173,26 @@ Current reconciliation notes: PAC-02 comment
 Power BI receiving review
 [7374838629](https://github.com/edithatogo/careops/pull/370#issuecomment-7374838629).
 No tenant, email, deployment, credentials or repository protection changes.
+
+## PowerShell source qualification candidate — MS-ALM-02/11
+
+The optional shared entry point is [Test-MicrosoftPowerShell.ps1](../../../harness/Test-MicrosoftPowerShell.ps1), with
+[synthetic controls and maintained-source tests](../../../harness/tests/MicrosoftPowerShell.Tests.ps1).
+Use a clean, network-disabled process and review exact PowerShell, Pester,
+PSScriptAnalyzer and PnP module packages, complete dependency integrity and
+supported host before execution. Invoke from the root with
+`pwsh -NoProfile -File harness/Test-MicrosoftPowerShell.ps1` and the four
+mandatory exact version parameters. The script does not install modules,
+authenticate, dot-source application code or invoke PnP cmdlets. It checks
+actual imported versions, an intentional Pester failure, native parser and
+analyzer controls, seven maintained scripts and statically named PnP command
+metadata. Any absent command, parser error, analyzer finding or skipped test
+blocks candidate qualification. No suppressions or parallel required gate.
+
+The selected PnP source tree does not expose the RIMS indexing command.
+Issue [#391](https://github.com/edithatogo/careops/issues/391) records the
+existing owner handoff and expected list-scoped property readback. No native
+script has been changed or run. Static discovery is not actual permission,
+parameter-set or idempotency qualification. Current candidate source has not
+been executed in PowerShell; exact module/runtime locks, real execution,
+finding remediation and protected acceptance remain open.
