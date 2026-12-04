@@ -20,3 +20,17 @@ No active repository-wide mypy replacement, auto-push, cloud provider,
 automatic release or native business action is authorised by a source
 candidate. All operational switches default off. Qualification and normal
 integration are open. See [operator design](../../../docs/local-ai-workflows.md).
+
+## Receiving security correction — 4 December 2026
+
+#387 exact head af4adf51742f0636da81e6175468570339deee97 had shared workflow security failures for
+workflow_run, issue_comment and broad issues-write permission, plus a harness
+failure caused by a fictional Git credential-output fixture. The first safe
+candidate removes the high-risk triggers, uses explicit default-branch manual
+PR/CI-repair dispatch with canonical same-repository/current-head checks,
+keeps triage/audit read-only, and removes the need for dummy credential output
+while retaining the invocation/rejection test. Public summaries emit only
+candidate category and digest rather than raw model content. No exemption,
+new authority, activation or weakened gate. Automatic CI discovery, qualified
+filesystem isolation, publication and write authority remain follow-up slices.
+Reconcile descendants and exact receiving main before claiming integration.

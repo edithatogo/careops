@@ -88,40 +88,25 @@ gate passes:
 |---|---|
 | CAREOPS_LOCAL_AI_PR | PR review/describe/improve and conflict advice |
 | CAREOPS_LOCAL_AI_TRIAGE | Issue classification, duplicate candidates, readiness |
-| CAREOPS_LOCAL_AI_REPAIR | Failed CI and /fix-ci static repair candidates |
+| CAREOPS_LOCAL_AI_REPAIR | Explicit main-branch dispatch of failed-CI static repair candidates |
 | CAREOPS_LOCAL_AI_DOCS | Doc drift and draft release-note summaries |
 | CAREOPS_LOCAL_AI_AUDIT | Weekly/manual maintenance digest |
 | CAREOPS_LOCAL_AI_ALLOW_QWEN_RESEARCH | Optional 3B weight; independent licence decision |
 
-Unset or set false to stop that agent. Owner-only exact comment commands:
-review, improve, resolve-conflicts, fix-ci (each prefixed with a slash).
-The PR workflow ordinarily cannot run on a conflicting PR; the comment event
-can. It prepares an isolated disposable merge against the exact current base
-and head, and refuses stale identity. Automatic event commands are describe
-for opened PRs and review for synchronize/reopened. Manual issue commands
-are restricted to the canonical repository owner. Draft/fork PRs receive
-read-only analysis, never a privileged checkout or execution.
+Unset or set false to stop that agent. Initial PR automation accepts only
+same-repository PRs. Conflicting PRs and CI repair use an explicitly selected
+main-branch workflow dispatch with PR number; CI repair reads only a failed
+eligible run bound to the current head. No privileged issue-comment or
+workflow-run trigger is installed. A safe bounded automatic discovery route
+can be added separately after qualification; do not activate legacy triggers.
 
-The automatic CI-repair trigger accepts only a same-repository failed run and
-same-repository PR. Its workflow checks out the trusted default branch for its
-scripts; the exact PR source is read as data for static validation. Owner-only
-manual repair requests retain the existing exact-revision and static-only checks.
-Disposable PR conflict fetches use the GitHub CLI credential helper for that
-fetch only; no credential configuration is persisted or passed to inference.
-
-Issue triage and weekly digest have issues-write only for bounded label/comment
-or digest mutations. Labels are restricted to bug/enhancement/chore,
-needs-info and three priorities. Existing human labels are retained, duplicate
-candidates are links rather than automatic closures, and bot-owned comments
-are updated idempotently. Audit publishes metadata only; raw matches, secrets,
-logs and scanner outputs are not published.
-
-PR, repair and docs workflows have no write permission; their results are
-job-summary candidates. No autonomous push, PR approval, patch comment,
-release creation or tag mutation is enabled in this first candidate.
-A separate receiving phase must qualify exact-head readback, privacy guard,
-write-token separation, and protected integration before enabling such actions.
-Do not promote a model-produced patch on a lint result alone.
+Issue triage and weekly audit are advisory/read-only, not automatic issue
+mutations. Job summaries contain constrained metadata; raw patch, review and
+notes bodies are withheld from public CI. Existing publisher code is not
+invoked by these workflows. No autonomous push, approval, release, tag or
+patch publication; require separate owner authority and verification for any
+subsequent mutation. Preserve existing labels and comments. The model's
+inference result never substitutes for independent verification.
 
 ## Conflict and repair scope
 

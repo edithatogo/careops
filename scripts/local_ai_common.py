@@ -190,7 +190,21 @@ def collect(mode: str, event: dict[str, Any], event_name: str, work: Path) -> di
             range_ = tip
         data.update(tag=tag, head_tag=tip, items=git(ROOT, "log", "--format=%s", "--max-count=30", range_).splitlines())
         return data
-    if event_name == "issue_comment":
+    if event_name == "workflow_dispatch":
+        if mode not in {"pr", "repair"} or event.get("ref") not in {"main", "refs/heads/main"}:
+            raise LocalAIError("Manual analysis requires canonical main")
+        inputs = event.get("inputs")
+        if not isinstance(inputs, dict):
+            raise LocalAIError("Missing explicit dispatch input")
+        raw = inputs.get("pr_number")
+        if not isinstance(raw, str) or not re.fullmatch(r"[1-9][0-9]{0,9}", raw):
+            raise LocalAIError("Invalid manual PR identity")
+        n = number(int(raw))
+        selected = inputs.get("command") if mode == "pr" else "fix-ci"
+        if selected not in ({"review", "improve", "resolve-conflicts"} if mode == "pr" else {"fix-ci"}):
+            raise LocalAIError("Unsupported dispatch command")
+        data["command"] = selected
+    elif event_name == "issue_comment":
         comment = event["comment"]
         allowed = {"pr": {"/review", "/improve", "/resolve-conflicts"}, "repair": {"/fix-ci"}}
         if comment["author_association"] != "OWNER" or comment["body"].strip() not in allowed.get(mode, set()):
@@ -211,7 +225,7 @@ def collect(mode: str, event: dict[str, Any], event_name: str, work: Path) -> di
     else:
         raise LocalAIError("Unsupported event")
     pr = pr_identity(n)
-    if event_name == "workflow_run" and pr["head_repo"] != REPO:
+    if event_name in {"workflow_run", "workflow_dispatch", "pull_request"} and pr["head_repo"] != REPO:
         raise LocalAIError("Only same-repository pull requests are supported")
     if event_name == "pull_request" and (pr["head"] != commit(event["pull_request"]["head"]["sha"])
                                         or pr["base"] != commit(event["pull_request"]["base"]["sha"])):
@@ -375,18 +389,16 @@ def report(data: dict[str, Any], result: dict[str, Any], publish: bool) -> str:
             else:
                 api("issues", "POST", {"title": DIGEST_TITLE, "body": body})
         return body
-    # Advisory only: do not publish raw model output as an issue/PR comment or write a branch.
-    # Keep source patches in the disposable job summary, escaped as code and bounded.
-    if "patch" in result:
-        text = result["patch"]
-    elif "resolved" in result:
-        text = json.dumps(result["resolved"], indent=2)
-    elif "review" in result:
-        text = result["review"]
-    else:
-        text = "\n".join(result.get("notes", []))
-    text = "".join(c for c in text if c in "\n\t" or 32 <= ord(c) < 127)[:12000]
-    return "### Local advisory candidate (not merged or approved)\n\n    " + text.replace("\n", "\n    ")
+    # Public CI is a publication boundary. Do not emit raw candidate content.
+    from hashlib import sha256
+
+    kind = next((key for key in ("patch", "resolved", "review", "notes") if key in result), None)
+    if kind is None:
+        return "### Local advisory candidate unavailable; human review required."
+    encoded = json.dumps(result[kind], sort_keys=True, ensure_ascii=True).encode("utf-8")
+    return ("### Local advisory candidate (not merged or approved)\n\n"
+            f"- Result category: {kind}\n- Candidate digest: {sha256(encoded).hexdigest()}\n"
+            "- Content retained only in the disposable runner; no patch publication.")
 
 
 def main() -> None:

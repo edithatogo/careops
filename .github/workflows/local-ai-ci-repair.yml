@@ -1,11 +1,12 @@
 name: Local AI CI repair
 
 on:
-  workflow_run:
-    workflows: [Security and fuzzing, Validate portfolio, Harness gate, Delivery policy]
-    types: [completed]
-  issue_comment:
-    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Open same-repository PR targeting main
+        required: true
+        type: number
 
 permissions:
   contents: read
@@ -13,14 +14,14 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: local-ai-repair-${{ github.event.workflow_run.head_sha || github.event.issue.number || github.run_id }}
+  group: local-ai-repair-${{ inputs.pr_number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   candidate:
     if: >-
       ${{ github.repository == 'edithatogo/careops' && github.actor != 'github-actions[bot]' &&
-          vars.CAREOPS_LOCAL_AI_REPAIR == 'true' && ((github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.conclusion == 'failure') || (github.event_name == 'issue_comment' && github.event.issue.pull_request && github.event.comment.author_association == 'OWNER' && github.event.comment.body == '/fix-ci')) }}
+          vars.CAREOPS_LOCAL_AI_REPAIR == 'true' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

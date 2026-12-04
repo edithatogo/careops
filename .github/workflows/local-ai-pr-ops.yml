@@ -3,22 +3,31 @@ name: Local AI PR operations
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-  issue_comment:
-    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Open same-repository PR targeting main
+        required: true
+        type: number
+      command:
+        description: Advisory operation
+        required: true
+        type: choice
+        options: [review, improve, resolve-conflicts]
 
 permissions:
   contents: read
   pull-requests: read
 
 concurrency:
-  group: local-ai-pr-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
+  group: local-ai-pr-${{ github.event.pull_request.number || inputs.pr_number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   candidate:
     if: >-
       ${{ github.repository == 'edithatogo/careops' && github.actor != 'github-actions[bot]' &&
-          vars.CAREOPS_LOCAL_AI_PR == 'true' && (github.event_name == 'pull_request' || (github.event.issue.pull_request && github.event.comment.author_association == 'OWNER' && (github.event.comment.body == '/review' || github.event.comment.body == '/improve' || github.event.comment.body == '/resolve-conflicts'))) }}
+          vars.CAREOPS_LOCAL_AI_PR == 'true' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

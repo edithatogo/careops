@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from local_ai_common import LocalAIError, collect, commit, inference, number, prepare_merge, safe_path  # noqa: E402
+from local_ai_common import LocalAIError, collect, commit, inference, number, prepare_merge, report, safe_path  # noqa: E402
 
 
 class PolicyTests(unittest.TestCase):
@@ -37,6 +37,10 @@ class PolicyTests(unittest.TestCase):
             self.assertIn("runs-on: ubuntu-latest", text)
             self.assertIn("persist-credentials: false", text)
             self.assertNotIn("contents: write", text)
+            self.assertNotIn("issues: write", text)
+            self.assertNotIn("  workflow_run:", text)
+            self.assertNotIn("  issue_comment:", text)
+            self.assertNotIn(" --publish", text)
 
     def test_model_cache_keys_match_the_verified_manifest_digest(self):
         manifest = json.loads((ROOT / "scripts/local-ai-models.json").read_text())
@@ -86,7 +90,8 @@ class PolicyTests(unittest.TestCase):
     def test_ci_repair_checks_out_trusted_default_and_gates_fork_events(self):
         workflow = (ROOT / ".github/workflows/local-ai-ci-repair.yml").read_text()
         self.assertIn("ref: ${{ github.event.repository.default_branch }}", workflow)
-        self.assertIn("github.event.workflow_run.head_repository.full_name == github.repository", workflow)
+        self.assertIn("github.ref == 'refs/heads/main'", workflow)
+        self.assertIn("workflow_dispatch:", workflow)
         self.assertNotIn("github.event.pull_request.base.sha", workflow)
 
     def test_disposable_merge_fetch_uses_nonpersistent_scoped_gh_credentials(self):
@@ -105,7 +110,7 @@ class PolicyTests(unittest.TestCase):
             root = Path(directory)
             helper = root / "gh"
             marker = root / "called"
-            helper.write_text('#!/bin/sh\nprintf called > "$TEST_MARKER"\nprintf "username=fixture\\npassword=fictional\\n"\n')
+            helper.write_text('#!/bin/sh\nprintf called > "$TEST_MARKER"\nexit 1\n')
             helper.chmod(0o700)
             env = {**os.environ, "PATH": str(root) + os.pathsep + os.environ["PATH"],
                    "TEST_MARKER": str(marker), "GIT_TERMINAL_PROMPT": "0"}
@@ -113,10 +118,38 @@ class PolicyTests(unittest.TestCase):
                        "credential.https://github.com.helper=!gh auth git-credential", "credential", "fill"]
             accepted = subprocess.run(command, input="protocol=https\nhost=github.com\n\n",
                                       text=True, capture_output=True, env=env, cwd=root)
-            self.assertEqual(accepted.returncode, 0, accepted.stderr)
+            self.assertNotEqual(accepted.returncode, 0)
+            # Invocation is the assertion; never generate a dummy credential.
             self.assertTrue(marker.exists())
             marker.unlink()
             rejected = subprocess.run(command, input="protocol=https\nhost=example.invalid\n\n",
                                       text=True, capture_output=True, env=env, cwd=root)
             self.assertNotEqual(rejected.returncode, 0)
             self.assertFalse(marker.exists())
+
+    def test_manual_repair_is_same_repository_and_explicit(self):
+        event = {"repository": {"full_name": "edithatogo/careops"},
+                 "ref": "main", "inputs": {"pr_number": "42"}}
+        pr = {"number": 42, "head": "a" * 40, "base": "b" * 40,
+              "head_repo": "edithatogo/careops"}
+        with patch("local_ai_common.pr_identity", return_value=pr) as identity, \
+                patch("local_ai_common.failed_run", return_value={"rule": "F821"}), \
+                patch("local_ai_common.exact_head"):
+            result = collect("repair", event, "workflow_dispatch", Path("."))
+            identity.assert_called_once_with(42)
+            self.assertEqual(result["command"], "fix-ci")
+        for invalid in (dict(event, ref="other"), dict(event, inputs={"pr_number": "-1"})):
+            with patch("local_ai_common.pr_identity") as identity, self.assertRaises(LocalAIError):
+                collect("repair", invalid, "workflow_dispatch", Path("."))
+            identity.assert_not_called()
+        with patch("local_ai_common.pr_identity", return_value=dict(pr, head_repo="other/fork")), \
+                patch("local_ai_common.failed_run") as failed, self.assertRaises(LocalAIError):
+            collect("repair", event, "workflow_dispatch", Path("."))
+        failed.assert_not_called()
+
+    def test_public_summary_never_contains_candidate_body(self):
+        with patch("local_ai_common.exact_head"):
+            for key in ("patch", "resolved", "review", "notes"):
+                result = report({"mode": "pr"}, {key: "fictional withheld candidate"}, False)
+                self.assertIn("Candidate digest:", result)
+                self.assertNotIn("fictional withheld candidate", result)
