@@ -99,8 +99,12 @@ def provision(role: str, root: Path, cache: Path) -> tuple[Path, Path]:
         raise LocalAIError("Weight exceeds cache budget")
     directory = cache if selected == "reasoning" else root / "fast"
     directory.mkdir(parents=True, exist_ok=True)
-    if any(p.name != "model.gguf" for p in directory.iterdir()):
+    if any(p.name not in {"model.gguf", "model.gguf.part"} for p in directory.iterdir()):
         raise LocalAIError("Unexpected cache contents")
+    partial = directory / "model.gguf.part"
+    if partial.is_symlink() or (partial.exists() and not partial.is_file()):
+        raise LocalAIError("Unexpected partial-file type")
+    partial.unlink(missing_ok=True)
     path = directory / "model.gguf"
     url = f'https://huggingface.co/{model["repo"]}/resolve/{model["revision"]}/{model["file"]}'
     verified_download(url, path, model["sha256"], model["bytes"])

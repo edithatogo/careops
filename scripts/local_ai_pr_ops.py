@@ -43,7 +43,6 @@ def review(diff: str, command: str, root: Path, cli: Path, work: Path) -> str:
         raise LocalAIError("PR-Agent failed or produced no local report")
     return output_path.read_text(encoding="utf-8")[:6000]
 
-
 REVIEWBENCH_BLOB = "c12d9f760bd4d79965e5870eb860cbcf78c07c9a"
 
 

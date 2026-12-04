@@ -21,6 +21,27 @@ automatic release or native business action is authorised by a source
 candidate. All operational switches default off. Qualification and normal
 integration are open. See [operator design](../../../docs/local-ai-workflows.md).
 
+## Receiving security correction — 4 December 2026
+
+#387 exact head af4adf51742f0636da81e6175468570339deee97 had shared workflow security failures for
+workflow_run, issue_comment and broad issues-write permission, plus a harness
+failure caused by a fictional Git credential-output fixture. The first safe
+candidate removes the high-risk triggers, uses explicit default-branch manual
+PR/CI-repair dispatch with canonical same-repository/current-head checks,
+keeps triage/audit read-only, and removes the need for dummy credential output
+while retaining the invocation/rejection test. Public summaries emit only
+candidate category and digest rather than raw model content. No exemption,
+new authority, activation or weakened gate. Automatic CI discovery, qualified
+filesystem isolation, publication and write authority remain follow-up slices.
+Reconcile descendants and exact receiving main before claiming integration.
+
+Receiving reconciliation: merge current main `6bc9ee8faaa5bff6de37822926338515b5b8e0e9` into the LAI branch.
+Keep all current-main privacy policy, scanner, exact review, guard and workflow
+bytes; older #384 copies on the LAI branch are superseded, not reintroduced.
+Retain the 27 new LAI paths and reconcile the explicit inventory and track link.
+This is source reconciliation only; old branch checks do not qualify the new
+head. Descendant stacked branches must receive this revision independently.
+
 ## Frontier continuation — 3 December 2026
 
 CareOps is the reference implementation; promote the smallest proven reusable
@@ -89,3 +110,6 @@ network namespace is not filesystem isolation; exact candidate changes require
 independent replay; stale or duplicate retries must fail closed. No claim of an
 actual disclosure or successful exploit without evidence. Preserve all source
 inventory, Presidio/Gitleaks and existing owner approval controls.
+
+
+4 December: #384 and #408 are received; #387 branch is reconciled to current main. Preserve the new read-only dispatch and summary boundaries while receiving this continuation. Implement obvious fixes independently of full benchmark completion.

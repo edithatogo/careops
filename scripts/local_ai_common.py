@@ -115,7 +115,10 @@ def prepare_merge(pr: dict[str, Any], work: Path) -> bool:
     target = work / "merge"
     target.mkdir()
     git(target, "init", "--quiet")
-    git(target, "fetch", "--no-tags", "https://github.com/edithatogo/careops.git",
+    # Scope the installed gh credential helper to this one fetch; never persist it.
+    git(target, "-c", "credential.helper=", "-c",
+        "credential.https://github.com.helper=!gh auth git-credential",
+        "fetch", "--no-tags", "https://github.com/edithatogo/careops.git",
         pr["base"], f'refs/pull/{pr["number"]}/head:refs/heads/candidate')
     if git(target, "rev-parse", "refs/heads/candidate").strip() != pr["head"]:
         raise LocalAIError("PR ref changed")
@@ -173,10 +176,11 @@ def collect(mode: str, event: dict[str, Any], event_name: str, work: Path) -> di
         tag = str(event["ref"]).removeprefix("refs/tags/")
         if not re.fullmatch(r"v[A-Za-z0-9._-]{1,60}", tag):
             raise LocalAIError("Invalid release tag")
-        tip = commit(git(ROOT, "rev-parse", f"refs/tags/{tag}^{{commit}}").strip())
-        if tip != commit(event["after"]):
-            # Annotated tags may supply a tag object in the event; refuse rather than guess.
-            raise LocalAIError("Tag event identity does not match peeled commit")
+        tag_ref = f"refs/tags/{tag}"
+        tag_object = commit(git(ROOT, "rev-parse", tag_ref).strip())
+        if tag_object != commit(event["after"]):
+            raise LocalAIError("Tag event identity does not match the tag ref")
+        tip = commit(git(ROOT, "rev-parse", f"{tag_object}^{{commit}}").strip())
         git(ROOT, "merge-base", "--is-ancestor", tip, "HEAD")
         try:
             previous = git(ROOT, "describe", "--tags", "--abbrev=0", f"{tip}^").strip()
@@ -186,7 +190,21 @@ def collect(mode: str, event: dict[str, Any], event_name: str, work: Path) -> di
             range_ = tip
         data.update(tag=tag, head_tag=tip, items=git(ROOT, "log", "--format=%s", "--max-count=30", range_).splitlines())
         return data
-    if event_name == "issue_comment":
+    if event_name == "workflow_dispatch":
+        if mode not in {"pr", "repair"} or event.get("ref") not in {"main", "refs/heads/main"}:
+            raise LocalAIError("Manual analysis requires canonical main")
+        inputs = event.get("inputs")
+        if not isinstance(inputs, dict):
+            raise LocalAIError("Missing explicit dispatch input")
+        raw = inputs.get("pr_number")
+        if not isinstance(raw, str) or not re.fullmatch(r"[1-9][0-9]{0,9}", raw):
+            raise LocalAIError("Invalid manual PR identity")
+        n = number(int(raw))
+        selected = inputs.get("command") if mode == "pr" else "fix-ci"
+        if selected not in ({"review", "improve", "resolve-conflicts"} if mode == "pr" else {"fix-ci"}):
+            raise LocalAIError("Unsupported dispatch command")
+        data["command"] = selected
+    elif event_name == "issue_comment":
         comment = event["comment"]
         allowed = {"pr": {"/review", "/improve", "/resolve-conflicts"}, "repair": {"/fix-ci"}}
         if comment["author_association"] != "OWNER" or comment["body"].strip() not in allowed.get(mode, set()):
@@ -194,6 +212,9 @@ def collect(mode: str, event: dict[str, Any], event_name: str, work: Path) -> di
         n = number(event["issue"]["number"])
         data["command"] = comment["body"].strip()[1:]
     elif event_name == "workflow_run":
+        head_repository = event["workflow_run"].get("head_repository")
+        if not isinstance(head_repository, dict) or head_repository.get("full_name") != REPO:
+            raise LocalAIError("Only same-repository workflow runs are supported")
         associated = event["workflow_run"].get("pull_requests", [])
         if len(associated) != 1:
             raise LocalAIError("Failed run lacks one unambiguous associated PR")
@@ -204,6 +225,8 @@ def collect(mode: str, event: dict[str, Any], event_name: str, work: Path) -> di
     else:
         raise LocalAIError("Unsupported event")
     pr = pr_identity(n)
+    if event_name in {"workflow_run", "workflow_dispatch", "pull_request"} and pr["head_repo"] != REPO:
+        raise LocalAIError("Only same-repository pull requests are supported")
     if event_name == "pull_request" and (pr["head"] != commit(event["pull_request"]["head"]["sha"])
                                         or pr["base"] != commit(event["pull_request"]["base"]["sha"])):
         raise LocalAIError("Stale PR event")
@@ -278,7 +301,7 @@ def deterministic(data: dict[str, Any], work: Path, gitleaks: Path | None) -> di
 
 
 def inference(data: dict[str, Any], work: Path, model: LocalModel, cli: Path | None) -> dict[str, Any]:
-    mode = data["mode"]
+    mode = data.get("mode")
     if mode == "triage":
         return {"triage": triage(data["title"], data["body"], data["recent"], data["number"], model)}
     if mode == "docs":
@@ -287,12 +310,17 @@ def inference(data: dict[str, Any], work: Path, model: LocalModel, cli: Path | N
         return {"audit": summarize(data["findings"], data["statuses"], model)}
     if mode == "repair":
         return {"patch": generate_repair(data["failure"], model)}
-    if data["command"] == "resolve-conflicts":
+    command = data.get("command")
+    if mode != "pr" or not isinstance(command, str) or command not in {
+        "describe", "review", "improve", "resolve-conflicts"
+    }:
+        raise LocalAIError("Unsupported inference mode or command")
+    if command == "resolve-conflicts":
         return {"resolved": resolve_worktree(work / "merge", model_generator(model),
                          lambda p, s: static_validate(p, s, strict=True), False)}
     if cli is None:
         raise LocalAIError("Qualified PR-Agent executable required")
-    return {"review": review(data["diff"], data["command"], ROOT, cli, work / "review")}
+    return {"review": review(data["diff"], command, ROOT, cli, work / "review")}
 
 
 def upsert_comment(n: int, body: str) -> None:
@@ -361,18 +389,16 @@ def report(data: dict[str, Any], result: dict[str, Any], publish: bool) -> str:
             else:
                 api("issues", "POST", {"title": DIGEST_TITLE, "body": body})
         return body
-    # Advisory only: do not publish raw model output as an issue/PR comment or write a branch.
-    # Keep source patches in the disposable job summary, escaped as code and bounded.
-    if "patch" in result:
-        text = result["patch"]
-    elif "resolved" in result:
-        text = json.dumps(result["resolved"], indent=2)
-    elif "review" in result:
-        text = result["review"]
-    else:
-        text = "\n".join(result.get("notes", []))
-    text = "".join(c for c in text if c in "\n\t" or 32 <= ord(c) < 127)[:12000]
-    return "### Local advisory candidate (not merged or approved)\n\n    " + text.replace("\n", "\n    ")
+    # Public CI is a publication boundary. Do not emit raw candidate content.
+    from hashlib import sha256
+
+    kind = next((key for key in ("patch", "resolved", "review", "notes") if key in result), None)
+    if kind is None:
+        return "### Local advisory candidate unavailable; human review required."
+    encoded = json.dumps(result[kind], sort_keys=True, ensure_ascii=True).encode("utf-8")
+    return ("### Local advisory candidate (not merged or approved)\n\n"
+            f"- Result category: {kind}\n- Candidate digest: {sha256(encoded).hexdigest()}\n"
+            "- Content retained only in the disposable runner; no patch publication.")
 
 
 def main() -> None:

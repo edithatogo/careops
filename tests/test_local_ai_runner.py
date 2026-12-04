@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from local_llm_runner import LocalAIError, LocalModel, read_manifest, select_role, CACHE_LIMIT  # noqa: E402
+from local_llm_runner import LocalAIError, LocalModel, provision, read_manifest, select_role, CACHE_LIMIT  # noqa: E402
 
 
 class RunnerTests(unittest.TestCase):
@@ -16,6 +16,36 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(select_role("fast", False), "reasoning")
         self.assertEqual(select_role("fast", True), "fast")
         self.assertEqual(select_role("reasoning", True), "reasoning")
+
+    def test_interrupted_download_is_removed_before_retry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cache = root / "cache"
+            cache.mkdir()
+            partial = cache / "model.gguf.part"
+            partial.write_bytes(b"fictional incomplete weight")
+            with patch("local_llm_runner.verified_download") as download, \
+                    patch("local_llm_runner.extract_asset", return_value=root / "server"):
+                provision("reasoning", root, cache)
+            self.assertFalse(partial.exists())
+            self.assertEqual(download.call_count, 1)
+
+    def test_cache_rejects_unexpected_files_and_partial_symlinks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cache = root / "cache"
+            cache.mkdir()
+            unexpected = cache / "unrelated"
+            unexpected.write_text("keep")
+            with self.assertRaises(LocalAIError):
+                provision("reasoning", root, cache)
+            self.assertEqual(unexpected.read_text(), "keep")
+            unexpected.unlink()
+            partial = cache / "model.gguf.part"
+            partial.symlink_to(root / "outside")
+            with self.assertRaises(LocalAIError):
+                provision("reasoning", root, cache)
+            self.assertTrue(partial.is_symlink())
 
     def test_reject_non_loopback_route(self):
         model = LocalModel(Path("server"), Path("weights"))
