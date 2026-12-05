@@ -11,6 +11,10 @@ on:
         description: Run Microsoft Solution Checker on main
         type: boolean
         default: false
+      qualify_pac_candidate:
+        description: Compare isolated PAC 2.16.1 with the working offline baseline
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,6 +36,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       required: ${{ steps.scope.outputs.required }}
+      candidate: ${{ steps.scope.outputs.candidate }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,13 +47,19 @@ jobs:
         shell: bash
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CANDIDATE_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.qualify_pac_candidate && 'true' || 'false' }}
         run: |
           set -euo pipefail
-          if [[ "$FRONTIER_CHECKER_REQUESTED" == true && "$FRONTIER_RUN_CHECKER" != true ]]; then
+          if [[ "$FRONTIER_CHECKER_REQUESTED" == "true" && "$FRONTIER_RUN_CHECKER" != "true" ]]; then
             echo 'Checker requires an approved private main-branch dispatch.'
             exit 1
           fi
+          if [[ "$CANDIDATE_REQUESTED" == "true" && "$FRONTIER_CHECKER_REQUESTED" == "true" ]]; then
+            echo 'Candidate qualification and cloud Checker must be separate runs.'
+            exit 1
+          fi
           required=true
+          candidate="$CANDIDATE_REQUESTED"
           if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             status=0
             git diff --quiet --no-renames "$BASE" "$GITHUB_SHA" -- \
@@ -66,9 +77,18 @@ jobs:
               1) required=true ;;
               *) exit "$status" ;;
             esac
+            status=0
+            git diff --quiet --no-renames "$BASE" "$GITHUB_SHA" -- \
+              '.github/workflows/solution-quality-gate.yml' 'portfolio/power-platform-alm.json' || status=$?
+            case "$status" in
+              0) candidate=false ;;
+              1) candidate=true ;;
+              *) exit "$status" ;;
+            esac
           fi
           echo "required=$required" >> "$GITHUB_OUTPUT"
-          if [[ "$required" == false ]]; then
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+          if [[ "$required" == "false" ]]; then
             echo 'No relevant Power Platform source/tooling change; offline packing not applicable.' >> "$GITHUB_STEP_SUMMARY"
           fi
 
@@ -82,6 +102,7 @@ jobs:
       packages-ready: ${{ steps.inspect.outputs.packages-ready }}
       matrix: ${{ steps.inspect.outputs.matrix }}
       evidence: ${{ steps.inspect.outputs.evidence }}
+      parity: ${{ steps.parity.outputs.digest }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -113,10 +134,43 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '10.0.403'
+      - name: Select the exact installed offline SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          # setup-dotnet installs the SDK but a newer preinstalled SDK may be selected.
+          # The disposable checkout gets an untracked selector, never a tracked edit.
+          if [[ ! -e global.json && ! -L global.json ]]; then
+            (set -o noclobber; printf '%s\n' '{"sdk":{"version":"10.0.403","rollForward":"disable","allowPrerelease":false}}' > global.json)
+          fi
+          [[ -f global.json && ! -L global.json ]]
+          if [[ "$(dotnet --version)" != "10.0.403" ]]; then
+            echo 'The selected offline .NET SDK is not the exact qualified pin.'
+            exit 1
+          fi
+          echo 'Selected offline .NET SDK 10.0.403.'
       - uses: microsoft/powerplatform-actions/actions-install@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
         with:
           add-tools-to-path: true
           pac-version-override: '2.13.1'
+      - name: Verify the installed offline PAC tool
+        shell: bash
+        run: |
+          set -euo pipefail
+          pac_path=$(command -v pac)
+          if [[ -z "${POWERPLATFORMTOOLS_PACPATH:-}" ||
+                "$(realpath "$pac_path")" != "$(realpath "$POWERPLATFORMTOOLS_PACPATH")" ]]; then
+            echo 'The selected PAC executable is not the one installed by the pinned action.'
+            exit 1
+          fi
+          if ! dotnet tool list --tool-path "$(dirname "$pac_path")" | awk '
+            tolower($1)=="microsoft.powerapps.cli.tool" && $2=="2.13.1" && tolower($3)=="pac" { found++ }
+            END { exit found==1 ? 0 : 1 }
+          '; then
+            echo 'The installed PAC tool does not match the exact package pin.'
+            exit 1
+          fi
+          echo 'Verified offline PAC 2.13.1.'
       - name: Verify the focused scorer tests
         run: .venv-careops-ci/bin/python -B -m unittest discover -s .github/scripts -p test_frontier_score.py
       - name: Unpack solutions and lint Canvas, OpenAPI, flows and roles
@@ -146,6 +200,15 @@ jobs:
             fi
             printf 'evidence=%s\n' "$evidence" >> "$GITHUB_OUTPUT"
           fi
+      - name: Record baseline release semantics
+        id: parity
+        if: needs.scope.outputs.candidate == 'true' && env.FRONTIER_RUN_CHECKER == 'false' && steps.inspect.outputs.packages-ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          digest=$(.venv-careops-ci/bin/python -B .github/scripts/evaluate-frontier-score.py parity --source "$RUNNER_TEMP/frontier-source/source.json")
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
       - name: Retain source findings and PAC logs
         if: always() && env.FRONTIER_RUN_CHECKER == 'true' && steps.inspect.outcome != 'skipped'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -165,6 +228,112 @@ jobs:
           path: ${{ runner.temp }}/frontier-source/packs/*.zip
           retention-days: 1
           if-no-files-found: error
+
+  pac_candidate:
+    name: Frontier PAC 2.16.1 offline candidate
+    needs: [scope, source]
+    if: needs.scope.outputs.candidate == 'true' && needs.source.outputs.packages-ready == 'true' && (github.event_name != 'workflow_dispatch' || !inputs.run_checker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        id: python_runtime
+        with:
+          python-version: '3.15.1'
+      - name: Select verified repository-local Python
+        env:
+          SELECTED_PYTHON: ${{ steps.python_runtime.outputs.python-path }}
+          EXPECTED_PYTHON: '3.15.1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -e "$GITHUB_WORKSPACE/.venv-careops-ci" ] || [ -L "$GITHUB_WORKSPACE/.venv-careops-ci" ]; then
+            echo 'Refusing a pre-existing helper environment.'
+            exit 1
+          fi
+          "$SELECTED_PYTHON" -I -m venv "$GITHUB_WORKSPACE/.venv-careops-ci"
+          "$GITHUB_WORKSPACE/.venv-careops-ci/bin/python" -I -c 'import os,pathlib,platform,sys; expected=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/".venv-careops-ci"; assert sys.version_info[:3]==(3,15,1) and platform.python_version()==os.environ["EXPECTED_PYTHON"] and pathlib.Path(sys.prefix).resolve()==expected.resolve()'
+          awk '
+            /^[a-zA-Z0-9][a-zA-Z0-9_.-]*==/ { keep=($0~/^(defusedxml|pyyaml)==/); matched+=keep }
+            keep && !/^ *#/ { print }
+            END { if(matched!=2) exit 3 }
+          ' requirements-ci.lock > "$RUNNER_TEMP/frontier-requirements.lock"
+          "$GITHUB_WORKSPACE/.venv-careops-ci/bin/python" -m pip install --require-hashes -r "$RUNNER_TEMP/frontier-requirements.lock"
+          echo "$GITHUB_WORKSPACE/.venv-careops-ci/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.403'
+      - name: Select the exact installed offline SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          # setup-dotnet installs the SDK but a newer preinstalled SDK may be selected.
+          # The disposable checkout gets an untracked selector, never a tracked edit.
+          if [[ ! -e global.json && ! -L global.json ]]; then
+            (set -o noclobber; printf '%s\n' '{"sdk":{"version":"10.0.403","rollForward":"disable","allowPrerelease":false}}' > global.json)
+          fi
+          [[ -f global.json && ! -L global.json ]]
+          if [[ "$(dotnet --version)" != "10.0.403" ]]; then
+            echo 'The selected offline .NET SDK is not the exact qualified pin.'
+            exit 1
+          fi
+          echo 'Selected offline .NET SDK 10.0.403.'
+      - uses: microsoft/powerplatform-actions/actions-install@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
+        with:
+          add-tools-to-path: true
+          pac-version-override: '2.16.1'
+      - name: Verify the installed offline PAC tool
+        shell: bash
+        run: |
+          set -euo pipefail
+          pac_path=$(command -v pac)
+          if [[ -z "${POWERPLATFORMTOOLS_PACPATH:-}" ||
+                "$(realpath "$pac_path")" != "$(realpath "$POWERPLATFORMTOOLS_PACPATH")" ]]; then
+            echo 'The selected PAC executable is not the one installed by the pinned action.'
+            exit 1
+          fi
+          if ! dotnet tool list --tool-path "$(dirname "$pac_path")" | awk '
+            tolower($1)=="microsoft.powerapps.cli.tool" && $2=="2.16.1" && tolower($3)=="pac" { found++ }
+            END { exit found==1 ? 0 : 1 }
+          '; then
+            echo 'The installed PAC tool does not match the exact package pin.'
+            exit 1
+          fi
+          echo 'Verified offline PAC 2.16.1.'
+      - name: Verify the focused scorer tests
+        run: .venv-careops-ci/bin/python -B -m unittest discover -s .github/scripts -p test_frontier_score.py
+      - name: Verify the isolated tool installation and compare real releases
+        env:
+          BASELINE_DIGEST: ${{ needs.source.outputs.parity }}
+          REQUIRE_MANAGED: ${{ vars.FRONTIER_REQUIRE_MANAGED }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BASELINE_DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          # SDK and installed executable were checked before source qualification.
+          options=()
+          case "$REQUIRE_MANAGED" in
+            true) options+=(--require-managed) ;;
+            false|'') ;;
+            *) exit 2 ;;
+          esac
+          revision=$(git rev-parse HEAD)
+          [[ "$revision" == "$GITHUB_SHA" ]]
+          git diff --quiet HEAD --
+          .venv-careops-ci/bin/python -B .github/scripts/evaluate-frontier-score.py inspect \
+            --source-commit "$revision" --created-epoch "$(git show -s --format=%ct HEAD)" \
+            --output "$RUNNER_TEMP/frontier-candidate" "${options[@]}"
+          .venv-careops-ci/bin/python -B .github/scripts/evaluate-frontier-score.py score \
+            --source "$RUNNER_TEMP/frontier-candidate/source.json" \
+            --sarif-dir "$RUNNER_TEMP/frontier-candidate/no-checker" \
+            --checker-disabled --output "$RUNNER_TEMP/frontier-candidate-score"
+          jq -e .passed "$RUNNER_TEMP/frontier-candidate-score/scorecard.json" >/dev/null
+          actual=$(.venv-careops-ci/bin/python -B .github/scripts/evaluate-frontier-score.py parity --source "$RUNNER_TEMP/frontier-candidate/source.json")
+          [[ "$actual" == "$BASELINE_DIGEST" ]]
+          echo 'Isolated PAC candidate passed complete offline semantic parity; baseline pin unchanged.'
 
   checker:
     name: Microsoft Solution Checker (${{ matrix.package }})
@@ -231,7 +400,7 @@ jobs:
   scorecard:
     name: Frontier scorecard
     if: always() && (needs.scope.result != 'success' || needs.scope.outputs.required != 'false')
-    needs: [scope, source, checker]
+    needs: [scope, source, checker, pac_candidate]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -314,8 +483,17 @@ jobs:
         if: always()
         env:
           PASSED: ${{ steps.evaluate.outputs.passed }}
+          CANDIDATE_REQUIRED: ${{ needs.scope.outputs.candidate }}
+          CANDIDATE_RESULT: ${{ needs.pac_candidate.result }}
         shell: bash
-        run: test "$PASSED" = true
+        run: |
+          set -euo pipefail
+          test "$PASSED" = true
+          case "$CANDIDATE_REQUIRED" in
+            true) test "$CANDIDATE_RESULT" = success ;;
+            false) test "$CANDIDATE_RESULT" = skipped ;;
+            *) exit 1 ;;
+          esac
 
   publish:
     name: Publish the Frontier scorecard

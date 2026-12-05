@@ -163,6 +163,30 @@ class FrontierScoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             frontier.validated_source(path)
 
+    def test_candidate_parity_binds_semantics_not_zip_serialization(self):
+        evidence = self.evidence("solution-001")
+        evidence["sourceCommit"] = "a" * 40
+        package = evidence["packages"][0]
+        package.update(solution="Sample", type="Unmanaged", version="1.0.0.0",
+                       componentCount=1, scaffold=False,
+                       release={"sourceCommit": "a" * 40, "createdEpoch": 0,
+                                "sha256": "b" * 64, "sbomSha256": "c" * 64, "fileCount": 2,
+                                "settings": {"status": "qualified", "sha256": "d" * 64,
+                                             "environmentVariables": 1, "connectionReferences": 0}})
+        baseline = frontier.semantic_release_digest(evidence)
+        package["release"]["sha256"] = "e" * 64
+        package["release"]["sbomSha256"] = "f" * 64
+        package["release"]["settings"]["sha256"] = "e" * 64
+        self.assertEqual(frontier.semantic_release_digest(evidence), baseline)
+        package["release"]["settings"]["environmentVariables"] = 2
+        self.assertNotEqual(frontier.semantic_release_digest(evidence), baseline)
+        package["release"]["settings"]["environmentVariables"] = 1
+        package["componentCount"] = 2
+        self.assertNotEqual(frontier.semantic_release_digest(evidence), baseline)
+        evidence["packages"].clear()
+        with self.assertRaises(ValueError):
+            frontier.semantic_release_digest(evidence)
+
     def test_settings_names_and_connector_identity_match_actual_archive(self):
         archive = self.root / "sample.zip"
         connector = "/providers/Microsoft.PowerApps/apis/shared_sample"

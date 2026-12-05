@@ -47,6 +47,30 @@ checks; a stacked source result is not permission to merge into its parent.
 - Canvas checks read tracked YAML or unpack `.msapp` packages with PAC's `SourceCode` layout. They flag more than 500 controls, missing `App.OnError`, more than five collection calls in `App.OnStart`, literal URLs or GUIDs, and likely non-delegation. Confirm delegation in the Maker editor against the actual connector. [Canvas source format](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/power-apps-yaml)
 - The connector linter checks tracked `*.swagger.json` files for Swagger 2.0, HTTPS, local references, unique operation IDs, response definitions and declared authentication. The Microsoft certification process adds functional and submission checks. [Custom connector certification](https://learn.microsoft.com/en-us/connectors/custom-connectors/certification-submission)
 
+## Qualify a newer PAC independently
+
+The working PAC 2.13.1 and exact .NET SDK pin remain unchanged. The Frontier
+workflow runs PAC 2.16.1 on a separate hosted runner when its workflow or ALM
+inventory changes, or when explicitly requested through manual offline
+dispatch. It uses the same exact source revision, pinned action and scorer,
+and checks the actual installed candidate version. Its independent package,
+round-trip, settings and scorecard evidence must pass. The semantic projection
+compares revision, package identities and component/member counts, settings
+coverage, inspected counts and findings; archive, SBOM and settings byte
+digests remain individually verified but are not assumed reproducible across
+tool versions. Only a digest of the baseline projection crosses into the
+candidate job; no packages or detailed candidate artifacts are published.
+Both offline jobs explicitly select .NET SDK 10.0.403 in the disposable checkout
+and verify the installed PAC executable and tool version. The SDK selector is
+untracked, refuses symlinks and does not overwrite an existing selector. A
+preinstalled newer SDK is not evidence of the qualified pin.
+A requested candidate must succeed before the aggregate Frontier job passes;
+a failed or unexpectedly skipped candidate blocks that run. A failure is a
+candidate refusal, not permission to switch the working pin.
+Do not combine candidate qualification with authenticated Checker. PACX remains
+owned by the existing Approve fork toolchain and needs separate supported
+platform qualification.
+
 ## Enable Microsoft Solution Checker
 
 The gate runs offline by default. Checker is a separately authorised private-infrastructure operation: only an explicit main-branch dispatch on a private repository is eligible. Public-repository or other-ref requests fail closed without uploading packages, raw logs or Checker results. Do not enable credentials or provision a new identity under source qualification.
