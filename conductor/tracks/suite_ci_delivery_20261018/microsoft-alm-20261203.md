@@ -313,3 +313,30 @@ The source and synthetic controls are uncompiled and unexecuted; full
 package lock, build, actual positive/negative controls, receiving models,
 review and hosted source qualification remain open. Coordinate #370 and
 retain Finance's existing export-contract tests.
+
+## Shared offline source CI — MS-ALM-02/05
+
+[The source-only workflow](../../../.github/workflows/microsoft-alm-offline.yml)
+reuses the four RIMS synthetic M365 guard suites already declared in its
+standalone quality workflow, which is retained source rather than an active
+parent workflow. Clinical Hub's existing parent workflow already runs its
+correspondence guard; the PPG package workflow already discovers the cited
+evidence reader tests. Do not duplicate those tests in this job or introduce
+another native authentication route.
+
+Only relevant ordinary pull requests trigger the new parent job, on a
+disposable hosted runner with read-only permissions, no persisted checkout
+credentials, no submodule fetch, no service credential or package installation.
+Reuse the exact Node 26.12.1 candidate and pinned setup action already used
+in PPG. The Power Query orchestration fixtures run without upstream packages;
+actual Microsoft parser and language-service qualification is still separate.
+The RIMS suites use fictional SDK bindings and injected transport; they are
+not live reads and do not qualify an installed M365 SDK version or permission.
+No new required check or protection change is made here.
+
+The two synthetic workflow-policy tests passed on local Python 3.13.5
+after the initial missing implementation failed. The committed profile check
+runs through existing parent discovery; actual Node CI evidence is pending.
+After source receipt, regenerate the existing dependency inventory through
+its owning process. Do not promote any package or modify operational
+configuration from this job.
