@@ -66,7 +66,8 @@ class FrontierScoreTests(unittest.TestCase):
             with self.subTest(case=index):
                 (self.root / profile_path).write_text(content)
                 args = SimpleNamespace(root=self.root, output=self.root / f"evidence-{index}",
-                                       pac="unused", require_managed=False)
+                                       pac="unused", require_managed=False,
+                                       source_commit="a" * 40, created_epoch=0)
                 with (patch.object(frontier, "tracked_files", return_value=[profile_path, manifest_path]),
                       patch.object(frontier, "pack_solution") as pack,
                       patch.object(frontier, "github_output") as output):
@@ -80,6 +81,83 @@ class FrontierScoreTests(unittest.TestCase):
                     evidence, self.root, "success", "skipped", checker_disabled=True)
                 self.assertFalse(report["passed"])
                 self.assertEqual(report["checks"][0]["status"], "Unavailable")
+
+    def test_actual_archive_receipt_binds_metadata_and_member_inventory(self):
+        archive = self.root / "solution-001.zip"
+        manifest = (
+            '<ImportExportXml><SolutionManifest><UniqueName>Sample</UniqueName>'
+            '<Version>1.0.0.0</Version><Managed>0</Managed><RootComponents>'
+            '<RootComponent type="1" schemaName="sample"/>'
+            '</RootComponents></SolutionManifest></ImportExportXml>'
+        )
+        package = {"id": archive.stem, "source": "solution/sample", "solution": "Sample",
+                   "type": "Unmanaged", "version": "1.0.0.0", "componentCount": 1,
+                   "scaffold": False}
+        with ZipFile(archive, "w") as output:
+            output.writestr("solution.xml", manifest)
+            output.writestr("customizations.xml", "<Sample/>")
+        sbom = self.root / "solution-001.spdx.json"
+        receipt = frontier.package_release_receipt(
+            PATH.parents[2], archive, package, "a" * 40, 0, sbom)
+        document = json.loads(sbom.read_text())
+        self.assertEqual(receipt["fileCount"], 2)
+        self.assertEqual(receipt["sourceCommit"], "a" * 40)
+        self.assertEqual(receipt["sha256"], document["packages"][0]["checksums"][0]["checksumValue"])
+        frontier.verify_release_digest(archive, receipt["sha256"])
+        with ZipFile(archive, "a") as output:
+            output.writestr("changed.txt", "synthetic")
+        with self.assertRaisesRegex(ValueError, "digest"):
+            frontier.verify_release_digest(archive, receipt["sha256"])
+        with self.assertRaisesRegex(ValueError, "identity"):
+            frontier.package_release_receipt(
+                PATH.parents[2], archive, {**package, "version": "2.0.0.0"},
+                "a" * 40, 0, self.root / "wrong.spdx.json")
+
+    def test_malformed_artifact_inventory_is_controlled_refusal(self):
+        archive = self.root / "solution-001.zip"
+        with ZipFile(archive, "w") as output:
+            output.writestr("solution.xml",
+                '<ImportExportXml><SolutionManifest><UniqueName>Sample</UniqueName>'
+                '<Version>1.0.0.0</Version><Managed>0</Managed><RootComponents>'
+                '<RootComponent type="1" schemaName="sample"/>'
+                '</RootComponents></SolutionManifest></ImportExportXml>')
+        package = {"id": archive.stem, "solution": "Sample", "version": "1.0.0.0",
+                   "type": "Unmanaged", "componentCount": 1, "scaffold": False}
+        for malformed in ({"packages": [], "files": []},
+                          {"packages": [{"checksums": []}], "files": [{}]},
+                          {"packages": [{"checksums": [{"algorithm": "SHA256",
+                                                       "checksumValue": "b" * 64}]}], "files": []}):
+            destination = self.root / "invalid.spdx.json"
+            with self.subTest(case=malformed), patch.object(
+                    frontier.runpy, "run_path", return_value={"build": lambda *args: malformed}):
+                with self.assertRaisesRegex(ValueError, "Incomplete artifact inventory"):
+                    frontier.package_release_receipt(
+                        PATH.parents[2], archive, package, "a" * 40, 0, destination)
+            self.assertFalse(destination.exists())
+
+    def test_release_receipt_schema_refuses_unbound_or_incomplete_evidence(self):
+        evidence = self.evidence("solution-001")
+        evidence["sourceCommit"] = "a" * 40
+        package = evidence["packages"][0]
+        package.update(solution="Sample", type="Unmanaged", version="1.0.0.0",
+                       componentCount=1, scaffold=False,
+                       release={"sourceCommit": "a" * 40, "createdEpoch": 0,
+                                "sha256": "b" * 64, "sbomSha256": "c" * 64, "fileCount": 2})
+        path = self.root / "source.json"
+        frontier.write_json(path, evidence)
+        self.assertEqual(frontier.validated_source(path), evidence)
+        for invalid in ({"sourceCommit": "d" * 40}, {"sha256": "not-a-digest"}, {"fileCount": 0}):
+            with self.subTest(invalid=invalid):
+                original = package["release"]
+                package["release"] = {**original, **invalid}
+                frontier.write_json(path, evidence)
+                with self.assertRaises(ValueError):
+                    frontier.validated_source(path)
+                package["release"] = original
+        del package["release"]
+        frontier.write_json(path, evidence)
+        with self.assertRaises(ValueError):
+            frontier.validated_source(path)
 
     def test_missing_comparator_is_reported_as_a_controlled_failure(self):
         helper = self.root / "modules/careops-costing/powerplatform/scripts/compare_solution_packages.py"
