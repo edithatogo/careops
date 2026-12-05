@@ -7232,6 +7232,14 @@
       "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
       "reason": "SHA1 with usedforsecurity=False emulates the Git blob object ID for synthetic review metadata. It supplies a fixture object identity rather than a credential or integrity algorithm.",
       "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".github/scripts/evaluate-frontier-score.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 124,
+      "sha256": "61eeb993722e04968f4769d01b924af6eaf68e762b7f738aedcf1a9e03c69d3a",
+      "reason": "Reviewed fixed argv for offline PAC pack, unpack, Canvas extraction and the existing local Improvement generator. The executable is operator-selected or installed by pinned CI tooling; no shell interpolation, network authentication or native mutation; bounded timeout and nonzero refusal. This disposition covers only the observed subprocess audit on these exact bytes.",
+      "reviewer": "ChatGPT source review 2026-12-03"
     }
   ]
 }

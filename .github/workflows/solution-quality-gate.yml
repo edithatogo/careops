@@ -3,6 +3,8 @@ name: Frontier Quality Gate
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       run_checker:
@@ -15,28 +17,66 @@ permissions:
 
 env:
   FRONTIER_CHECKER_REQUESTED: >-
-    ${{ ((github.event_name == 'pull_request' && vars.FRONTIER_CHECKER_ON_PR == 'true') ||
-         (github.event_name == 'workflow_dispatch' && inputs.run_checker)) &&
-        'true' || 'false' }}
+    ${{ (github.event_name == 'workflow_dispatch' && inputs.run_checker) && 'true' || 'false' }}
   FRONTIER_RUN_CHECKER: >-
-    ${{ ((github.event_name == 'pull_request' &&
-           vars.FRONTIER_CHECKER_ON_PR == 'true' &&
-           github.event.pull_request.head.repo.full_name == github.repository &&
-           github.actor != 'dependabot[bot]') ||
-         (github.event_name == 'workflow_dispatch' && inputs.run_checker && github.ref == 'refs/heads/main')) &&
-        'true' || 'false' }}
+    ${{ (github.event_name == 'workflow_dispatch' && inputs.run_checker && github.ref == 'refs/heads/main' && github.event.repository.private) && 'true' || 'false' }}
 
 concurrency:
   group: frontier-quality-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
+  scope:
+    name: Frontier source applicability
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      required: ${{ steps.scope.outputs.required }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Select relevant source or full manual qualification
+        id: scope
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$FRONTIER_CHECKER_REQUESTED" == true && "$FRONTIER_RUN_CHECKER" != true ]]; then
+            echo 'Checker requires an approved private main-branch dispatch.'
+            exit 1
+          fi
+          required=true
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            status=0
+            git diff --quiet --no-renames "$BASE" "$GITHUB_SHA" -- \
+              ':(glob,icase)**/Other/Solution.xml' ':(glob,icase)**/Workflows/**' \
+              ':(glob,icase)**/flows/**' ':(glob,icase)**/roles/**' \
+              ':(glob,icase)**/*.definition.json' ':(glob,icase)**/*.flow.json' \
+              ':(glob,icase)**/*.swagger.json' ':(glob,icase)**/*.msapp' \
+              ':(glob,icase)**/*.pa.yaml' ':(glob,icase)**/*.fx.yaml' \
+              'careops-approve/src/solutions/' ':(glob)modules/**/powerplatform/**' \
+              'modules/careops-improvement/platform/' 'modules/careops-improvement/tools/' \
+              'portfolio/power-platform-alm.json' '.github/scripts/' \
+              '.github/workflows/solution-quality-gate.yml' '.python-version' 'requirements-ci.lock' || status=$?
+            case "$status" in
+              0) required=false ;;
+              1) required=true ;;
+              *) exit "$status" ;;
+            esac
+          fi
+          echo "required=$required" >> "$GITHUB_OUTPUT"
+          if [[ "$required" == false ]]; then
+            echo 'No relevant Power Platform source/tooling change; offline packing not applicable.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   source:
+    needs: scope
+    if: needs.scope.outputs.required == 'true'
     name: Pack and lint tracked Power Platform source
-    runs-on: >-
-      ${{ (github.event_name != 'pull_request' ||
-            github.event.pull_request.head.repo.full_name == github.repository) &&
-          github.actor != 'dependabot[bot]' && vars.FRONTIER_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
       packages-ready: ${{ steps.inspect.outputs.packages-ready }}
@@ -72,7 +112,7 @@ jobs:
           echo "$GITHUB_WORKSPACE/.venv-careops-ci/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.403'
       - uses: microsoft/powerplatform-actions/actions-install@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
         with:
           add-tools-to-path: true
@@ -126,11 +166,8 @@ jobs:
     needs: source
     if: >-
       needs.source.outputs.packages-ready == 'true' &&
-      ((github.event_name == 'pull_request' &&
-        vars.FRONTIER_CHECKER_ON_PR == 'true' &&
-        github.event.pull_request.head.repo.full_name == github.repository &&
-        github.actor != 'dependabot[bot]') ||
-       (github.event_name == 'workflow_dispatch' && inputs.run_checker && github.ref == 'refs/heads/main'))
+      github.event_name == 'workflow_dispatch' && inputs.run_checker &&
+      github.ref == 'refs/heads/main' && github.event.repository.private
     runs-on: ${{ vars.FRONTIER_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     environment: frontier-solution-checker
@@ -163,7 +200,7 @@ jobs:
           fi
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.403'
       - uses: microsoft/powerplatform-actions/actions-install@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
         with:
           pac-version-override: '2.13.1'
@@ -182,12 +219,9 @@ jobs:
 
   scorecard:
     name: Frontier scorecard
-    if: always()
-    needs: [source, checker]
-    runs-on: >-
-      ${{ (github.event_name != 'pull_request' ||
-            github.event.pull_request.head.repo.full_name == github.repository) &&
-          github.actor != 'dependabot[bot]' && vars.FRONTIER_RUNNER || 'ubuntu-latest' }}
+    if: always() && (needs.scope.result != 'success' || needs.scope.outputs.required != 'false')
+    needs: [scope, source, checker]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       passed: ${{ steps.evaluate.outputs.passed }}
@@ -281,7 +315,7 @@ jobs:
         github.event.pull_request.head.repo.full_name == github.repository &&
         github.actor != 'dependabot[bot]') ||
        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
-    runs-on: ${{ vars.FRONTIER_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       actions: read # Download the scorecard artifact for SARIF upload.
@@ -290,7 +324,7 @@ jobs:
       security-events: write # Submit SARIF to repository code scanning.
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: needs.scorecard.outputs.sarif == 'true' && vars.FRONTIER_UPLOAD_SARIF == 'true'
+        if: github.event.repository.private && needs.scorecard.outputs.sarif == 'true' && vars.FRONTIER_UPLOAD_SARIF == 'true'
         with:
           name: frontier-scorecard
           path: ${{ runner.temp }}/frontier-publish
@@ -341,7 +375,7 @@ jobs:
               await github.rest.issues.createComment({ ...issue, body });
             }
       - name: Upload Microsoft SARIF to code scanning
-        if: always() && needs.scorecard.outputs.sarif == 'true' && vars.FRONTIER_UPLOAD_SARIF == 'true'
+        if: always() && github.event.repository.private && needs.scorecard.outputs.sarif == 'true' && vars.FRONTIER_UPLOAD_SARIF == 'true'
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           ref: ${{ github.ref }}
