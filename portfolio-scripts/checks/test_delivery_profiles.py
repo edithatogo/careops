@@ -228,6 +228,52 @@ class DeploymentProfileTests(unittest.TestCase):
         self.assertFalse(condition.is_valid({}))
         self.assertTrue(condition.is_valid({"stage": "local"}))
 
+    def alm_fixture(self):
+        ids = [f"ALM-{number:02d}" for number in range(1, 25)]
+        required = {"ALM-01", "ALM-06", "ALM-09", "ALM-12", "ALM-14", "ALM-16",
+                    "ALM-17", "ALM-18", "ALM-21", "ALM-22", "ALM-24"}
+        return {"schemaVersion": 1, "profileSha256": delivery.profile_digest(self.profile),
+                "modules": {name: {"artifactSha256": "b" * 64, "capabilities": {
+                    capability: {"disposition": "required" if capability in required else "not-applicable",
+                                 "status": "qualified" if capability in required else "not-applicable",
+                                 "ownerRole": "fixture role", "reason": "fictional decision",
+                                 "receiptSha256": "c" * 64 if capability in required else None}
+                    for capability in ids}} for name in self.profile["modules"]}}
+
+    def test_alm_disposition_completeness_and_stale_selection(self):
+        evidence = self.alm_fixture()
+        self.assertEqual(delivery.validate_alm_dispositions(self.profile, evidence), [])
+        del evidence["modules"]["careops-rims"]["capabilities"]["ALM-24"]
+        self.assertTrue(delivery.validate_alm_dispositions(self.profile, evidence))
+        evidence = self.alm_fixture()
+        self.profile["stage"] = "test"
+        self.assertEqual(delivery.validate_alm_dispositions(self.profile, evidence),
+                         ["ALM dispositions refer to a different deployment selection"])
+
+    def test_alm_required_cannot_be_waived_or_qualified_without_receipt(self):
+        evidence = self.alm_fixture()
+        entry = evidence["modules"]["careops-rims"]["capabilities"]["ALM-24"]
+        entry.update(disposition="not-applicable", status="not-applicable", receiptSha256=None)
+        self.assertIn("mandatory ALM capability must be selected", delivery.validate_alm_dispositions(self.profile, evidence))
+        entry.update(disposition="required", status="qualified")
+        self.assertIn("invalid ALM qualification or receipt reference", delivery.validate_alm_dispositions(self.profile, evidence))
+        entry.update(status="pending")
+        self.assertIn("required ALM qualification declaration remains outstanding", delivery.validate_alm_dispositions(self.profile, evidence))
+
+    def test_alm_selected_native_solution_requires_native_controls(self):
+        self.profile["modules"]["careops-rims"]["extensions"] = ["dataverse"]
+        evidence = self.alm_fixture()
+        self.assertIn("mandatory ALM capability must be selected", delivery.validate_alm_dispositions(self.profile, evidence))
+
+    def test_alm_rejects_unknown_or_malformed_selection_without_disclosing_values(self):
+        evidence = self.alm_fixture()
+        evidence["modules"]["fictional-private-module"] = {}
+        errors = delivery.validate_alm_dispositions(self.profile, evidence)
+        self.assertEqual(errors, ["ALM module coverage does not match selected modules"])
+        evidence = self.alm_fixture()
+        evidence["modules"]["careops-rims"]["capabilities"]["ALM-01"]["status"] = []
+        self.assertEqual(delivery.validate_alm_dispositions(self.profile, evidence), ["invalid ALM capability declaration"])
+
 
 if __name__ == "__main__":
     unittest.main()
