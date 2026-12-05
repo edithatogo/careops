@@ -1,0 +1,35 @@
+name: Microsoft ALM offline source controls
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/microsoft-alm-offline.yml'
+      - 'harness/powerquery/**'
+      - 'portfolio-scripts/checks/test_microsoft_alm_offline_workflow.py'
+      - 'modules/careops-rims/scripts/**'
+      - 'modules/careops-rims/tests/test_m365*.mjs'
+      - 'modules/careops-rims/tests/test_sharepoint_change_log_read.mjs'
+      - 'modules/careops-rims/tests/test_grants_monitor_compatibility.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: microsoft-alm-offline-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  offline:
+    name: Offline ALM guard and parser orchestration controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '26.12.1'
+          package-manager-cache: false
+      - name: Power Query orchestration fixtures
+        run: node --test harness/powerquery/qualify.test.cjs
+      - name: Existing RIMS fictional SDK and workload guards
+        working-directory: modules/careops-rims
+        run: node --test tests/test_m365_qualified.mjs tests/test_m365_workload_lock.mjs tests/test_sharepoint_change_log_read.mjs tests/test_grants_monitor_compatibility.mjs
