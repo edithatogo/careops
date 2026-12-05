@@ -49,6 +49,7 @@ internal static class Program
         Directory.CreateDirectory(output);
         TmdlSerializer.SerializeDatabaseToFolder(first, output);
         var second = TmdlSerializer.DeserializeDatabaseFromFolder(output);
+        Require(second.Model is not null && second.Model.Tables.Count > 0);
         Require(JsonNode.DeepEquals(JsonNode.Parse(TomJson.SerializeDatabase(first)),
             JsonNode.Parse(TomJson.SerializeDatabase(second))));
     }
@@ -74,24 +75,42 @@ internal static class Program
         RoundTrip(fixture, Path.Combine(temp, "fixture-roundtrip"));
 
         string definition = Path.Combine(fixture, "database.tmdl");
-        string original = File.ReadAllText(definition);
-        File.WriteAllText(definition, "not a valid TMDL document\n");
+        byte[] original = File.ReadAllBytes(definition);
         bool formatRefused = false;
-        try { TmdlSerializer.DeserializeDatabaseFromFolder(fixture); }
+        try
+        {
+            File.WriteAllText(definition, "not a valid TMDL document\n");
+            TmdlSerializer.DeserializeDatabaseFromFolder(fixture);
+        }
         catch (TmdlFormatException) { formatRefused = true; }
+        finally { File.WriteAllBytes(definition, original); }
         Require(formatRefused);
 
-        File.WriteAllText(definition, original);
-        string model = Path.Combine(fixture, "model.tmdl");
-        File.AppendAllText(model, "\nref table MissingFixtureTable\n");
+        // A missing collection-order reference is not a metadata failure.
+        // Force a real dependency on a nonexistent column in the fixture table.
+        string tableFile = Path.Combine(fixture, "tables", "FixtureTable.tmdl");
+        byte[] originalTable = File.ReadAllBytes(tableFile);
+        var tableLines = File.ReadAllLines(tableFile).ToList();
+        int columnLine = Enumerable.Range(0, tableLines.Count)
+            .Single(i => tableLines[i].Trim() == "sourceColumn: Value");
+        string sourceLine = tableLines[columnLine];
+        string indent = sourceLine[..(sourceLine.Length - sourceLine.TrimStart().Length)];
         bool metadataRefused = false;
-        try { TmdlSerializer.DeserializeDatabaseFromFolder(fixture); }
+        try
+        {
+            tableLines.Insert(columnLine + 1, indent + "sortByColumn: MissingFixtureColumn");
+            File.WriteAllLines(tableFile, tableLines);
+            TmdlSerializer.DeserializeDatabaseFromFolder(fixture);
+        }
         catch (TmdlSerializationException) { metadataRefused = true; }
+        finally { File.WriteAllBytes(tableFile, originalTable); }
         Require(metadataRefused);
+        RoundTrip(fixture, Path.Combine(temp, "fixture-restored-roundtrip"));
     }
 
     private static int Main(string[] args)
     {
+        string stage = "scope";
         try
         {
             Require(args.Length == 1 && Path.IsPathFullyQualified(args[0]));
@@ -115,7 +134,9 @@ internal static class Program
             string temp = Directory.CreateTempSubdirectory("careops-tmdl-").FullName;
             try
             {
+                stage = "controls";
                 Controls(temp);
+                stage = "models";
                 var results = new List<object>();
                 bool passed = true;
                 for (int i = 0; i < roots.Length; i++)
@@ -147,9 +168,24 @@ internal static class Program
             }
             finally { Directory.Delete(temp, recursive: true); }
         }
+        catch (JsonException)
+        {
+            Console.Error.WriteLine($"TMDL {stage}: invalid metadata document.");
+            return 1;
+        }
+        catch (IOException)
+        {
+            Console.Error.WriteLine($"TMDL {stage}: source or temporary I/O refused.");
+            return 1;
+        }
+        catch (InvalidOperationException)
+        {
+            Console.Error.WriteLine($"TMDL {stage}: qualification assertion failed.");
+            return 1;
+        }
         catch (Exception)
         {
-            Console.Error.WriteLine("TMDL qualification refused; raw diagnostics withheld.");
+            Console.Error.WriteLine($"TMDL {stage}: runtime failure; raw diagnostics withheld.");
             return 1;
         }
     }
