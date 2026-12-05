@@ -221,3 +221,23 @@ The parent source-contract test refuses automatic triggers, unexpected
 tasks, credential persistence and non-temporary output locations. Four
 synthetic tests passed under the local older Python; actual repository tests
 and Azure DevOps execution remain unqualified.
+
+## PAC action consistency — MS-ALM-09.1/09.2
+
+The existing parent regression discovery now includes
+[test_pac_action_pins.py](../../../portfolio-scripts/checks/test_pac_action_pins.py).
+It reads the working PAC version from Approve's existing tooling manifest and
+checks the eight observed root and retained standalone workflow routes.
+Each observed official action must use the reviewed per-route SHA; installation
+must explicitly select the working PAC version before later action calls in
+that job. A floating or different revision, ambient PAC selection or previously
+unreviewed action kind refuses the contract. New root routes require explicit
+review. This is static source consistency, not workflow execution, conditional
+path analysis, native authorisation, or an effective version readback.
+
+Four isolated synthetic controls passed under Python 3.13.5 after the initial
+missing implementation failed. The actual repository test and full supported
+runtime acceptance remain pending. The working PAC 2.13.1 and existing two
+action revisions are unchanged. Consolidate only after PAC-02 is received and
+the exact new version is qualified under PAC-04. No duplicate solution scorer,
+native execution or new installer.
