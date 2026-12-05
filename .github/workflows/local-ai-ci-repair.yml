@@ -10,8 +10,8 @@ on:
 
 permissions:
   contents: read
-  actions: read
-  pull-requests: read
+  actions: read # Read failed workflow metadata for the selected PR.
+  pull-requests: read # Read exact PR metadata and review inputs; no write permission.
 
 concurrency:
   group: local-ai-repair-${{ inputs.pr_number || github.run_id }}
@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   candidate:
+    name: Advisory CI repair
     if: >-
       ${{ github.repository == 'edithatogo/careops' && github.actor != 'github-actions[bot]' &&
           vars.CAREOPS_LOCAL_AI_REPAIR == 'true' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
@@ -33,10 +34,17 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           submodules: false
-      - uses: ./.github/actions/local-ai-setup
+      - name: Select the pinned Python runtime
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: local_ai_runtime
         with:
-          static-tools: 'true'
-          audit-tools: 'false'
+          python-version: '3.15.1'
+      - name: Set up tooling from the checked-out trusted source
+        env:
+          SELECTED_PYTHON: ${{ steps.local_ai_runtime.outputs.python-path }}
+          STATIC_TOOLS: 'true'
+          AUDIT_TOOLS: 'false'
+        run: bash scripts/local-ai-setup.sh
       - name: Collect bounded, exact-revision metadata
         env:
           GH_TOKEN: ${{ github.token }}

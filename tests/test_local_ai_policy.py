@@ -42,6 +42,40 @@ class PolicyTests(unittest.TestCase):
             self.assertNotIn("  issue_comment:", text)
             self.assertNotIn(" --publish", text)
 
+    def test_advisory_setup_preserves_checked_out_source_boundary(self):
+        import yaml
+
+        for path in sorted((ROOT / ".github/workflows").glob("local-ai-*.yml")):
+            with self.subTest(workflow=path.name):
+                document = yaml.safe_load(path.read_text())
+                candidate = document["jobs"]["candidate"]
+                self.assertTrue(candidate["name"])
+                self.assertTrue(all(value == "read" for value in document["permissions"].values()))
+                steps = candidate["steps"]
+                checkout = [i for i, step in enumerate(steps)
+                            if step.get("uses", "").startswith("actions/checkout@")]
+                setup = [i for i, step in enumerate(steps)
+                         if step.get("run") == "bash scripts/local-ai-setup.sh"]
+                self.assertEqual(len(checkout), 1)
+                self.assertEqual(len(setup), 1)
+                self.assertLess(checkout[0], setup[0])
+                self.assertTrue(steps[checkout[0]]["with"]["ref"])
+                self.assertFalse(steps[checkout[0]]["with"]["persist-credentials"])
+                self.assertTrue(all(not step.get("uses", "").startswith(("./", "$/"))
+                                    for step in steps))
+                self.assertEqual(steps[setup[0] - 1]["with"]["python-version"], "3.15.1")
+
+    def test_setup_refuses_unrecognised_tooling_before_creating_environment(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                ["bash", str(ROOT / "scripts/local-ai-setup.sh")], cwd=directory,
+                env={**os.environ, "STATIC_TOOLS": "invalid", "AUDIT_TOOLS": "false"},
+                capture_output=True, text=True, timeout=10,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Invalid static tooling selection.", result.stderr)
+            self.assertFalse((Path(directory) / ".venv-careops-local-ai").exists())
+
     def test_model_cache_keys_match_the_verified_manifest_digest(self):
         manifest = json.loads((ROOT / "scripts/local-ai-models.json").read_text())
         digest = manifest["reasoning"]["sha256"]
