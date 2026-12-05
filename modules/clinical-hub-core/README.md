@@ -1,9 +1,15 @@
-# Clinical Hub Core
+# Committees (formerly Clinical Hub Core)
 
 Current source home: `edithatogo/careops`, `modules/clinical-hub-core`.
 See [migration and continuity](MIGRATION.md). This supersedes older child-repository development directions below.
 
-Reusable meeting-management development tools for Power Platform and Microsoft 365.
+Reusable committee and meeting-management development tools for Power Platform and Microsoft 365.
+Clinical Hub is one configurable instance. Eight NSQHS second-edition starter designs
+reuse the existing review-only compiler, templates and flow catalogue. The stable
+legacy capability ID, path, package names and native identities remain compatible.
+Starter designs are not adopted terms of reference, actual authority or evidence
+of accreditation. See the official NSQHS standards at
+https://www.safetyandquality.gov.au/national-standards/nsqhs-standards.
 This source-only repository contains fictional tests and no deployed application,
 tenant bindings, meeting records or credentials. Its Git history starts fresh.
 

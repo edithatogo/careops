@@ -80,3 +80,81 @@ def compile_meeting_portfolio(forum_profiles: object) -> dict:
         "premium_required": False, "copilot_required": False,
         "core_connectors": ["sharepoint", "office365_outlook", "planner_basic_optional"],
     }
+
+
+# Generic second-edition NSQHS starter designs, not actual adopted committees.
+_STARTERS = {
+    "clinical-hub": [
+        "Clinical Hub",
+        "Service issues and escalation",
+        "Cross-service coordination"
+    ],
+    "nsqhs-01": [
+        "Clinical Governance",
+        "Quality and safety measures",
+        "Risk and improvement assurance"
+    ],
+    "nsqhs-02": [
+        "Partnering with Consumers",
+        "Consumer feedback and engagement",
+        "Co-design and accessibility"
+    ],
+    "nsqhs-03": [
+        "Preventing and Controlling Infections",
+        "Infection surveillance",
+        "Infection prevention and antimicrobial stewardship"
+    ],
+    "nsqhs-04": [
+        "Medication Safety",
+        "Medication incidents and audit",
+        "Medication stewardship and improvement"
+    ],
+    "nsqhs-05": [
+        "Comprehensive Care",
+        "Comprehensive care measures",
+        "Care planning and harm prevention"
+    ],
+    "nsqhs-06": [
+        "Communicating for Safety",
+        "Clinical communication and handover",
+        "Critical information and identification"
+    ],
+    "nsqhs-07": [
+        "Blood Management",
+        "Blood use and stewardship",
+        "Transfusion safety and haemovigilance"
+    ],
+    "nsqhs-08": [
+        "Recognising and Responding to Acute Deterioration",
+        "Recognition and escalation",
+        "Response system assurance"
+    ]
+}
+_STARTER_FIELDS = frozenset({"starter", "forum_ref", "profile_revision", "register_ref", "template_ref"})
+
+
+def compile_committee_starters(selections: object) -> dict:
+    """Expand explicitly selected designs through the existing review-only compiler.
+
+    Native register/template/committee identities remain caller supplied.
+    Domain agenda sections are proposals, not admitted native choice values.
+    Multiple instances can share a template but not identity.
+    """
+    if not isinstance(selections, list) or not 1 <= len(selections) <= 64:
+        return compile_meeting_portfolio(None)
+    profiles = []
+    for selection in selections:
+        if not isinstance(selection, dict) or set(selection) != _STARTER_FIELDS:
+            return compile_meeting_portfolio(None)
+        starter = selection["starter"]
+        if not isinstance(starter, str) or starter not in _STARTERS:
+            return compile_meeting_portfolio(None)
+        title, domain_a, domain_b = _STARTERS[starter]
+        profiles.append({
+            **{key: selection[key] for key in _STARTER_FIELDS if key != "starter"},
+            "display_name": title,
+            "agenda_sections": ["Decisions", "Discussion", "Service returns", "Risk assurance", domain_a, domain_b],
+            "control_keys": ["papers", "review", "returns", "risks"],
+            "capabilities": ["prepare", "compare_calendar"],
+        })
+    return compile_meeting_portfolio(profiles)
