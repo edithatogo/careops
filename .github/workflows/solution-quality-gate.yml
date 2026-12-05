@@ -200,6 +200,17 @@ jobs:
             fi
             printf 'evidence=%s\n' "$evidence" >> "$GITHUB_OUTPUT"
           fi
+      - name: Verify non-scaffold release handoffs offline
+        if: steps.inspect.outputs.packages-ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/frontier-source"
+          jq -r '.packages[] | select(.scaffold == false) | [.id, (if .type == "Managed" then "test" else "dev" end)] | @tsv' "$bundle/source.json" |
+            while IFS=$'\t' read -r package stage; do
+              .venv-careops-ci/bin/python -B .github/scripts/evaluate-frontier-score.py verify-release \
+                --bundle "$bundle" --package-id "$package" --expected-source-commit "$GITHUB_SHA" --stage "$stage"
+            done
       - name: Record baseline release semantics
         id: parity
         if: needs.scope.outputs.candidate == 'true' && env.FRONTIER_RUN_CHECKER == 'false' && steps.inspect.outputs.packages-ready == 'true'

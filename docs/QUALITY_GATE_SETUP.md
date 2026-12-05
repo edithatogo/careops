@@ -71,6 +71,32 @@ Do not combine candidate qualification with authenticated Checker. PACX remains
 owned by the existing Approve fork toolchain and needs separate supported
 platform qualification.
 
+## Offline release handoff (not deployment)
+
+Reassemble only an authorised private run's matching evidence and package
+files under a local bundle directory: `source.json`, `packs/<id>.zip`,
+`release/<id>.spdx.json` and `release/<id>.settings.json`. Establish the
+source commit independently from the trusted run and check its qualification.
+The following command verifies the exact artifact, reconstructs the bounded
+SPDX inventory, revalidates neutral settings and checks source completeness:
+
+```bash
+.venv-careops-ci/bin/python -B .github/scripts/evaluate-frontier-score.py verify-release \
+  --bundle "$frontier_dir/source" --package-id solution-001 \
+  --expected-source-commit "$(git rev-parse HEAD)" --stage dev
+```
+
+Use an eligible non-scaffold package ID from the actual source evidence.
+The verification refuses scaffold packages and requires managed packages
+for test/prod; it does not permit a deployment. The CI preflight exercises
+each eligible package and an appropriate offline stage. Do not upload the
+bundle to public artifact storage or use local output as a signature or
+independent provenance attestation. Actual targets, settings bindings,
+dependency/layer readback, backup, recovery, native smoke/flow-state tests
+and operational/delivery approvals remain with authorised native owners.
+Reuse the existing Process preparation and N01/N10 rather than inventing
+a second import or promotion route. No automatic deployment is introduced.
+
 ## Enable Microsoft Solution Checker
 
 The gate runs offline by default. Checker is a separately authorised private-infrastructure operation: only an explicit main-branch dispatch on a private repository is eligible. Public-repository or other-ref requests fail closed without uploading packages, raw logs or Checker results. Do not enable credentials or provision a new identity under source qualification.
