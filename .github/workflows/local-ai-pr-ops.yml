@@ -1,0 +1,134 @@
+name: Local AI PR operations
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Open same-repository PR targeting main
+        required: true
+        type: number
+      command:
+        description: Advisory operation
+        required: true
+        type: choice
+        options: [review, improve, resolve-conflicts]
+
+permissions:
+  contents: read
+  pull-requests: read # Read exact PR metadata and review inputs; no write permission.
+
+concurrency:
+  group: local-ai-pr-${{ github.event.pull_request.number || inputs.pr_number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  candidate:
+    name: Advisory pull request review
+    if: >-
+      ${{ github.repository == 'edithatogo/careops' && github.actor != 'github-actions[bot]' &&
+          vars.CAREOPS_LOCAL_AI_PR == 'true' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LOCAL_AI_ALLOW_QWEN_RESEARCH: ${{ vars.CAREOPS_LOCAL_AI_ALLOW_QWEN_RESEARCH }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - name: Select the pinned Python runtime
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: local_ai_runtime
+        with:
+          python-version: '3.15.1'
+      - name: Set up tooling from the checked-out trusted source
+        env:
+          SELECTED_PYTHON: ${{ steps.local_ai_runtime.outputs.python-path }}
+          STATIC_TOOLS: 'true'
+          AUDIT_TOOLS: 'false'
+        run: bash scripts/local-ai-setup.sh
+      - name: Collect bounded, exact-revision metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/local_ai_common.py collect --mode pr --work "$RUNNER_TEMP/local-ai-work"
+      - name: Deterministic first pass without network or credentials
+        id: preflight
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "${LOCAL_AI_GITLEAKS:-}" ]; then args+=(--gitleaks "$LOCAL_AI_GITLEAKS"); fi
+          bash scripts/local-ai-isolated.sh deterministic --work "$RUNNER_TEMP/local-ai-work" "${args[@]}"
+          python - "$RUNNER_TEMP/local-ai-work" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          data = json.loads((p / "input.json").read_text())
+          result = json.loads((p / "result.json").read_text())
+          needed = result.get("needs_model") is True
+          role = result.get("role", "fast")
+          assert role in {"fast", "reasoning"}
+          print("needed=" + str(needed).lower())
+          print("role=" + role)
+          print("pr_agent=" + str(needed and data["mode"] == "pr" and data.get("command") != "resolve-conflicts").lower())
+          PY
+      - name: Restore the one retained 7B weight cache
+        if: steps.preflight.outputs.needed == 'true' && (steps.preflight.outputs.role == 'reasoning' || vars.CAREOPS_LOCAL_AI_ALLOW_QWEN_RESEARCH != 'true')
+        id: weights
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ runner.temp }}/local-ai-cache/model.gguf
+          key: careops-local-ai-linux-x64-qwen7b-509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c
+      - name: Provision exactly one digest-verified model and CPU runtime
+        id: runtime
+        if: steps.preflight.outputs.needed == 'true'
+        env:
+          MODEL_ROLE: ${{ steps.preflight.outputs.role }}
+        run: python scripts/local_llm_runner.py "$MODEL_ROLE" --root "$RUNNER_TEMP/local-ai-runtime" --cache "$RUNNER_TEMP/local-ai-cache"
+      - name: Install PR-Agent at the locked upstream commit
+        id: pr_agent
+        if: steps.preflight.outputs.pr_agent == 'true'
+        run: bash scripts/local-ai-pr-agent-setup.sh
+      - name: Local-only inference and validation
+        if: steps.preflight.outputs.needed == 'true'
+        env:
+          SERVER_PATH: ${{ steps.runtime.outputs.server }}
+          WEIGHT_PATH: ${{ steps.runtime.outputs.weights }}
+          AGENT_CLI: ${{ steps.pr_agent.outputs.cli }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "$AGENT_CLI" ]; then args+=(--cli "$AGENT_CLI"); fi
+          bash scripts/local-ai-isolated.sh infer --work "$RUNNER_TEMP/local-ai-work" --server "$SERVER_PATH" --weights "$WEIGHT_PATH" "${args[@]}"
+      - name: Save one verified weight on the trusted default branch
+        if: steps.preflight.outputs.needed == 'true' && steps.weights.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (steps.preflight.outputs.role == 'reasoning' || vars.CAREOPS_LOCAL_AI_ALLOW_QWEN_RESEARCH != 'true')
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ runner.temp }}/local-ai-cache/model.gguf
+          key: careops-local-ai-linux-x64-qwen7b-509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c
+      - name: Read back identity and record advisory result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/local_ai_common.py report --work "$RUNNER_TEMP/local-ai-work"
+  qualify:
+    name: Local AI harness candidate checks
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: $/.github/actions/local-ai-setup
+        with:
+          static-tools: 'true'
+      - name: Synthetic local unit tests
+        run: python portfolio-scripts/run_tests.py --runner unittest --mode focused --tests-root tests 'test_local_ai_*.py'
+      - name: Strict candidate ty and Ruff checks
+        run: |
+          set -euo pipefail
+          ruff check --select E9,F63,F7,F82 scripts/local_llm_runner.py scripts/local_ai_common.py scripts/local_ai_pr_ops.py scripts/resolve_conflicts.py scripts/triage_issue.py scripts/repair_ci.py scripts/sync_docs.py scripts/repo_audit.py
+          ty check --error all scripts/local_llm_runner.py scripts/local_ai_common.py scripts/local_ai_pr_ops.py scripts/resolve_conflicts.py scripts/triage_issue.py scripts/repair_ci.py scripts/sync_docs.py scripts/repo_audit.py
