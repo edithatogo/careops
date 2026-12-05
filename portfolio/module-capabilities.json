@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewDate": "2026-11-08",
+  "reviewDate": "2026-12-04",
   "defaultProfile": "standard-m365",
   "enabledModules": [],
   "assessmentExcludes": [
@@ -75,14 +75,14 @@
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
-      "standardImplementation": "administrative design and Clinical Hub reuse; dedicated SharePoint register adapter pending"
+      "standardImplementation": "administrative design and Committees reuse; dedicated SharePoint register adapter pending"
     },
     {
       "id": "clinical-hub-core",
       "path": "modules/clinical-hub-core",
       "state": "integrated-source",
       "parent": "careops-decisions",
-      "purpose": "Optional Decisions workspace for meetings, papers, minutes, correspondence and follow-up",
+      "purpose": "Reusable optional Decisions workspace; Clinical Hub and eight NSQHS second-edition starter designs",
       "standardRoute": "SharePoint, Word manual/library-column route and optional Basic Planner",
       "extensions": [
         "copilot-document-generation",
@@ -92,7 +92,8 @@
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
-      "standardImplementation": "existing source route; current native availability and acceptance remain module-specific"
+      "standardImplementation": "existing source and review-only starter compiler; actual native availability and acceptance remain separate",
+      "displayName": "Committees"
     },
     {
       "id": "careops-ppg",

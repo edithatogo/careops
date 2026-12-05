@@ -43,6 +43,7 @@ class CapabilityContractTests(unittest.TestCase):
         hub = next(m for m in self.manifest['modules'] if m['id'] == 'clinical-hub-core')
         self.assertEqual(hub['parent'], 'careops-decisions')
         self.assertEqual(hub['path'], 'modules/clinical-hub-core')
+        self.assertEqual(hub['displayName'], 'Committees')
 
     def test_implicit_install_and_premium_defaults_fail(self):
         for key in ('requiresPremium', 'requiresCopilot', 'requiresCLIForDailyUse'):
