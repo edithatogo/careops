@@ -13,7 +13,7 @@ Related destination-policy reconciliation PR #384 remains separate.
 | LAI-04 | Static diagnostic repair candidates, original failure replay and bounded retries | Exact failing-command/test replay in qualified filesystem/network sandbox, privacy and current-head acceptance before any mutation |
 | LAI-05 | API/CLI/workflow doc-drift and tag notes | Synthetic drift and release range checks; qualified comment/draft-release route separately |
 | LAI-06 | Weekly local scanner digest | Verified scanner invocation, metadata-only findings and single-issue update |
-| LAI-07 | Strict ty 1.0.0 candidate | Compare same scope against existing mypy, validate diagnostic parity and performance, update exact declarations/hash lock only on promotion |
+| LAI-07 | Strict ty 1.0.0 sole-checker migration target | Compare same scope against existing mypy, validate diagnostic parity and performance, then remove active mypy declarations, invocations and hash-lock entries in one qualified migration |
 | LAI-08 | Runner qualification and receiving integration | Cold/warm disk/RSS/latency receipts, cache scope, no artifacts, all exact-head checks, reviewed merge and main verification |
 
 No active repository-wide mypy replacement, auto-push, cloud provider,
@@ -41,3 +41,75 @@ bytes; older #384 copies on the LAI branch are superseded, not reintroduced.
 Retain the 27 new LAI paths and reconcile the explicit inventory and track link.
 This is source reconciliation only; old branch checks do not qualify the new
 head. Descendant stacked branches must receive this revision independently.
+
+## Frontier continuation — 3 December 2026
+
+CareOps is the reference implementation; promote the smallest proven reusable
+slice to repository-standards only after exact receiving-main, independent
+replay and cross-repository qualification. Do not create a second portfolio
+orchestration framework. Owner direction selects strict ty as the sole target
+Python type checker; complete same-scope diagnostics and speed comparison,
+fix regressions, replace active mypy invocations, configuration, dependency
+declarations and regenerated hash locks together. Preserve historical receipts
+and independently pinned modules until their owner-qualified migration. No
+weakening of required checks, blanket ignores, or simulated parity.
+
+Sequence: receive #384 and #387 independently through their existing owners,
+then retarget the continuation to actual receiving main. Reuse EF task packets,
+gateway and isolation; N06/N09 remain separate optional operational inference
+and native authority. Reuse PAC/Microsoft ALM validators, not a duplicate engine.
+
+| Package | Deliverable | Acceptance |
+|---|---|---|
+| LAI-09 | Reconcile receiving heads, review findings and privacy/security gates | All current-head required checks and independent review |
+| LAI-10 | ReviewBench corpus eligibility and native adapter | Pin corpus and judge; 25-task adapter smoke then all 219 tasks, per-case outcomes, no golden leakage |
+| LAI-11 | Compact model/quantisation tournament | Deterministic and current 7B baselines versus Qwen3.5-4B, Nanbeige4.2-3B, other rights-cleared compatible candidates; measure quality, warm/cold time, RSS and disk before promotion |
+| LAI-12 | Native deterministic repairs then constrained generation | Safe Ruff fixes, attributable diagnostic families, original failure and clean replay |
+| LAI-13 | Semantic merge resolution | Git merge-tree, approved rerere, AST/schema rules; held-out behavioural replay for both parents |
+| LAI-14 | Selective repository context | Exact-head file/hunk partition, token counts, callers/tests/schemas, stable finding deduplication; account for all files or abstain |
+| LAI-15 | Independent verifier and receipts | Trusted test selection, immutable base/head/patch and validator identities; separate clean verification, no model-written pass claims |
+| LAI-16 | Calibrated routing | Risk/coverage curve, no-model baseline, budgeted escalation, uncertainty/abstention |
+| LAI-17 | Optional retrieval and ranking | Lexical baseline before embeddings/rerankers or learned patch ranker; promote only on held-out incremental benefit |
+| LAI-18 | Native ALM repair oracles | Reuse PAC, Power Query, TOM/TMDL and existing schema validators; no tenant actions |
+| LAI-19 | Recursive self-healing and learning | Same task identity, bounded attempts/depth, repeated candidate detection, independent replay, kill switch and rollback; proposal only |
+| LAI-20 | Optional fine-tuning | Rights-cleared, temporal/repository-separated repair triples; no private records, test/golden leakage or automatic weight promotion |
+| LAI-21 | Champion/challenger and archetype handoff | Frozen offline benchmark plus new temporal holdout, prospective review workload, protected promotion and portable versioned receipt |
+
+ReviewBench pinned source revision:
+`86b8fd643e7bbcf41d1cdddd54cc450a420075d1` in review-bench/ReviewBench,
+`corpus/manifest.json` Git blob `c12d9f760bd4d79965e5870eb860cbcf78c07c9a`.
+Full corpus: 219 PRs; smoke subset: 25 (not an independent holdout).
+At this revision 193 pass the 50-file filter and at most 185 pass both that
+filter and the optimistic two-byte-per-changed-line lower bound on the 8,000
+byte diff. Actual eligibility is lower or equal; the manifest does not contain
+patch byte counts, complete representations or model token counts. No executed
+or scored cases are claimed. Target all 219 review attempts with explicit
+incomplete/abstain statuses and category/severity/language/size-stratified
+precision, recall, critical errors, latency, cost and reviewer burden. Use
+upstream agent contract and local runner, pin judge/configuration, report
+official and alternative judging separately. Never consume golden labels in
+review inference or tune and claim the same corpus as an independent holdout.
+
+Recursive improvement: event -> exact identity -> native checks -> constrained
+proposal -> independent verification -> bounded retry on a new state -> reviewed
+candidate or abstention. Keep a metadata-only receipt of outcome and model,
+prompt, policy and validator revisions. Learn candidate rule/prompt/model
+changes on separate development evidence; require a frozen comparator, new
+temporal holdout, negative controls, independent review and normal PR gates.
+Never let an agent edit its own tests, permissions, budget, policy, reviewer,
+benchmark, protected branches or promotion criteria to accept its own changes.
+No persistent autonomous retraining, arbitrary commands, live credentials,
+native writes or email. Operational switches remain off; publish no raw logs.
+
+Owner decisions before enabling: public issue/comment or summary publication
+versus private advisory evidence; isolated self-hosted higher-resource compute
+versus public CPU runner; allowed scope of auto-created repair PRs (never
+auto-merge or approve); and whether any external benchmark judging is permitted.
+Confirmed boundaries: public branch and summaries are publication; current
+network namespace is not filesystem isolation; exact candidate changes require
+independent replay; stale or duplicate retries must fail closed. No claim of an
+actual disclosure or successful exploit without evidence. Preserve all source
+inventory, Presidio/Gitleaks and existing owner approval controls.
+
+
+4 December: #384 and #408 are received; #387 branch is reconciled to current main. Preserve the new read-only dispatch and summary boundaries while receiving this continuation. Implement obvious fixes independently of full benchmark completion.

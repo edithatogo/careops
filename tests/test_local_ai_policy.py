@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+import hashlib
 import json
 import os
 import re
@@ -13,6 +14,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from local_ai_common import LocalAIError, collect, commit, inference, number, prepare_merge, report, safe_path  # noqa: E402
+from local_ai_pr_ops import reviewbench_scope  # noqa: E402
+import local_ai_pr_ops as pr_ops  # noqa: E402
 
 
 class PolicyTests(unittest.TestCase):
@@ -28,7 +31,11 @@ class PolicyTests(unittest.TestCase):
 
     def test_workflow_source_has_no_artifact_upload_or_privileged_pr_execution(self):
         paths = sorted((ROOT / ".github/workflows").glob("local-ai-*.yml"))
-        self.assertEqual(len(paths), 5)
+        self.assertTrue({
+            "local-ai-ci-repair.yml", "local-ai-docs-sync.yml",
+            "local-ai-issue-triage.yml", "local-ai-pr-ops.yml",
+            "local-ai-weekly-audit.yml",
+        }.issubset({path.name for path in paths}))
         for path in paths:
             text = path.read_text()
             self.assertNotIn("upload-artifact", text)
@@ -187,3 +194,42 @@ class PolicyTests(unittest.TestCase):
                 result = report({"mode": "pr"}, {key: "fictional withheld candidate"}, False)
                 self.assertIn("Candidate digest:", result)
                 self.assertNotIn("fictional withheld candidate", result)
+
+    def test_reviewbench_scope_is_upper_bound_not_completion(self):
+        fixture = [
+            {"nwo": "example/fictional", "pr_number": 1, "files_changed": 1,
+             "lines_added": 12, "lines_removed": 2},
+            {"nwo": "example/fictional", "pr_number": 2, "files_changed": 51,
+             "lines_added": 12, "lines_removed": 2},
+            {"nwo": "example/fictional", "pr_number": 3, "files_changed": 2,
+             "lines_added": 4000, "lines_removed": 1},
+            {"nwo": "example/fictional", "pr_number": 4, "files_changed": 51,
+             "lines_added": 4000, "lines_removed": 1},
+        ]
+        self.assertEqual(reviewbench_scope(fixture),
+                         {"total": 4, "file_excluded": 2, "line_excluded": 2,
+                          "excluded_either": 3, "eligible_upper_bound": 1})
+        with self.assertRaises(LocalAIError):
+            reviewbench_scope(fixture + [fixture[0]])
+        with self.assertRaises(LocalAIError):
+            reviewbench_scope([dict(fixture[0], files_changed=True)])
+
+    def test_review_refuses_missing_or_empty_host_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for env in ({}, {"PATH": ""}):
+                with self.subTest(env=env), patch.dict(os.environ, env, clear=True), patch("local_ai_pr_ops.subprocess.run") as process:
+                    with self.assertRaisesRegex(LocalAIError, "Host executable search path unavailable"):
+                        pr_ops.review("fictional", "review", root, root / "cli", root / "work")
+                    process.assert_not_called()
+                    self.assertFalse((root / "work").exists())
+
+    def test_reviewbench_pinned_malformed_json_is_refused_without_payload(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "fixture.json"
+            for raw in (b"{fictional", b"\xff\xfe\xff"):
+                path.write_bytes(raw)
+                digest = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw, usedforsecurity=False).hexdigest()
+                with self.subTest(raw=raw), patch.object(pr_ops, "REVIEWBENCH_BLOB", digest), patch.object(sys, "argv", ["reviewbench", str(path)]):
+                    with self.assertRaisesRegex(LocalAIError, "Invalid ReviewBench manifest JSON"):
+                        pr_ops.main()
