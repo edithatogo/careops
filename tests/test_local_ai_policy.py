@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+import hashlib
 import json
 import os
 import re
@@ -14,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from local_ai_common import LocalAIError, collect, commit, inference, number, prepare_merge, report, safe_path  # noqa: E402
 from local_ai_pr_ops import reviewbench_scope  # noqa: E402
+import local_ai_pr_ops as pr_ops  # noqa: E402
 
 
 class PolicyTests(unittest.TestCase):
@@ -29,7 +31,11 @@ class PolicyTests(unittest.TestCase):
 
     def test_workflow_source_has_no_artifact_upload_or_privileged_pr_execution(self):
         paths = sorted((ROOT / ".github/workflows").glob("local-ai-*.yml"))
-        self.assertEqual(len(paths), 5)
+        self.assertTrue({
+            "local-ai-ci-repair.yml", "local-ai-docs-sync.yml",
+            "local-ai-issue-triage.yml", "local-ai-pr-ops.yml",
+            "local-ai-weekly-audit.yml",
+        }.issubset({path.name for path in paths}))
         for path in paths:
             text = path.read_text()
             self.assertNotIn("upload-artifact", text)
@@ -42,6 +48,40 @@ class PolicyTests(unittest.TestCase):
             self.assertNotIn("  workflow_run:", text)
             self.assertNotIn("  issue_comment:", text)
             self.assertNotIn(" --publish", text)
+
+    def test_advisory_setup_preserves_checked_out_source_boundary(self):
+        import yaml
+
+        for path in sorted((ROOT / ".github/workflows").glob("local-ai-*.yml")):
+            with self.subTest(workflow=path.name):
+                document = yaml.safe_load(path.read_text())
+                candidate = document["jobs"]["candidate"]
+                self.assertTrue(candidate["name"])
+                self.assertTrue(all(value == "read" for value in document["permissions"].values()))
+                steps = candidate["steps"]
+                checkout = [i for i, step in enumerate(steps)
+                            if step.get("uses", "").startswith("actions/checkout@")]
+                setup = [i for i, step in enumerate(steps)
+                         if step.get("run") == "bash scripts/local-ai-setup.sh"]
+                self.assertEqual(len(checkout), 1)
+                self.assertEqual(len(setup), 1)
+                self.assertLess(checkout[0], setup[0])
+                self.assertTrue(steps[checkout[0]]["with"]["ref"])
+                self.assertFalse(steps[checkout[0]]["with"]["persist-credentials"])
+                self.assertTrue(all(not step.get("uses", "").startswith(("./", "$/"))
+                                    for step in steps))
+                self.assertEqual(steps[setup[0] - 1]["with"]["python-version"], "3.15.1")
+
+    def test_setup_refuses_unrecognised_tooling_before_creating_environment(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                ["bash", str(ROOT / "scripts/local-ai-setup.sh")], cwd=directory,
+                env={**os.environ, "STATIC_TOOLS": "invalid", "AUDIT_TOOLS": "false"},
+                capture_output=True, text=True, timeout=10,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Invalid static tooling selection.", result.stderr)
+            self.assertFalse((Path(directory) / ".venv-careops-local-ai").exists())
 
     def test_model_cache_keys_match_the_verified_manifest_digest(self):
         manifest = json.loads((ROOT / "scripts/local-ai-models.json").read_text())
@@ -173,3 +213,23 @@ class PolicyTests(unittest.TestCase):
             reviewbench_scope(fixture + [fixture[0]])
         with self.assertRaises(LocalAIError):
             reviewbench_scope([dict(fixture[0], files_changed=True)])
+
+    def test_review_refuses_missing_or_empty_host_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for env in ({}, {"PATH": ""}):
+                with self.subTest(env=env), patch.dict(os.environ, env, clear=True), patch("local_ai_pr_ops.subprocess.run") as process:
+                    with self.assertRaisesRegex(LocalAIError, "Host executable search path unavailable"):
+                        pr_ops.review("fictional", "review", root, root / "cli", root / "work")
+                    process.assert_not_called()
+                    self.assertFalse((root / "work").exists())
+
+    def test_reviewbench_pinned_malformed_json_is_refused_without_payload(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "fixture.json"
+            for raw in (b"{fictional", b"\xff\xfe\xff"):
+                path.write_bytes(raw)
+                digest = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw, usedforsecurity=False).hexdigest()
+                with self.subTest(raw=raw), patch.object(pr_ops, "REVIEWBENCH_BLOB", digest), patch.object(sys, "argv", ["reviewbench", str(path)]):
+                    with self.assertRaisesRegex(LocalAIError, "Invalid ReviewBench manifest JSON"):
+                        pr_ops.main()
