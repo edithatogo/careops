@@ -18,6 +18,23 @@ analysis. Public CI does not upload release packages, logs or SPDX documents;
 private retention remains restricted to an explicitly authorised Checker run.
 File inventory is not resolved-dependency, licensing or deployment acceptance.
 
+PAC generates deployment settings from each actual non-scaffold package with
+`pac solution create-settings --solution-zip ... --settings-file ...`. The
+validator uses the package's declared environment-variable and connection
+reference identities, requires complete unique coverage and exact connector
+identity, and refuses any nonempty binding or unsupported schema. For newer
+PAC output, optional declared display-name, description, type and required-status
+metadata must match the archive; source/generated defaults must remain empty.
+Unknown fields still fail closed. The official minimal settings schema and
+extended metadata shape reported in microsoft/powerplatform-build-tools
+issue 1041 inform this candidate; actual tool-version behavior must pass.
+Only
+validated neutral settings are retained in the local release evidence; the
+public workflow carries digest and counts, not the settings file. Scaffolds
+are explicitly not applicable. This applies the existing Process neutral
+settings boundary to the shared multi-solution release gate; it does not
+replace the Process-specific deployment preparation or its owner checks.
+
 Stacked PAC PRs receive the same offline Frontier tests against their immediate
 base. Retargeting after parent integration must still obtain all receiving-main
 checks; a stacked source result is not permission to merge into its parent.

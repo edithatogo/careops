@@ -19,8 +19,11 @@ is `portfolio/power-platform-alm.json` (`offlineQualification`).
   Stacked release-evidence candidate reuses the existing artifact SPDX builder;
   actual archive identity, digest and member inventory are checked before
   Checker input is admitted. Keep packages/SPDX/logs off public artifact storage.
-  Neutral settings generation/validation and hosted receiving evidence remain
-  separate acceptance steps; no deployment or signing claim.
+  The settings child adds native PAC neutral-template generation, matching
+  declared logical identities and exact connector type, with strict binding
+  refusal. Scaffolds remain non-deployable; unknown schemas require a qualified
+  adapter. Actual hosted settings and receiving evidence remain required;
+  no deployment or signing claim.
 - [ ] PAC-04 Qualify exact PAC/PACX candidates; authenticated Checker requires
   separately approved private infrastructure. No public artifact uploads.
 - [ ] PAC-05 Native deployment, smoke tests, drift and recovery stay with N01/N10

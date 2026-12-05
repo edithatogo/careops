@@ -7248,6 +7248,14 @@
       "sha256": "2cdda0422bd34a7a01c846e414722829e1ba4a418149639b63a9e9a0ccf60135",
       "reason": "Reviewed fixed argument vectors for offline PAC packaging, unpacking, settings generation where present, Canvas extraction and the existing Improvement generator. No shell interpolation; operator-selected or pinned CI executable, bounded timeout and nonzero refusal. Exact observed subprocess audit only.",
       "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".github/scripts/evaluate-frontier-score.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 129,
+      "sha256": "d40acb1694c9dd8e63fbe9931247db6f1f593e46199c521cea2a18e0682f732f",
+      "reason": "Reviewed fixed argument vectors for offline PAC packaging, unpacking, settings generation where present, Canvas extraction and the existing Improvement generator. No shell interpolation; operator-selected or pinned CI executable, bounded timeout and nonzero refusal. Exact observed subprocess audit only.",
+      "reviewer": "ChatGPT source review 2026-12-03"
     }
   ]
 }
