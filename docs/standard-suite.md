@@ -70,6 +70,16 @@ variables/connection references, PPG settings, RIMS reporting bindings, Decision
 ALM profiles or other module-native contracts. Use the existing registry to validate
 module/extension IDs; keep native owners and existing approval gates.
 
+All generic development, fixes, reusable workflows and tests belong upstream in
+CareOps. Institutional deployments consume verified immutable module releases;
+private-only work contains institutional bindings, policies, analytic projects and
+report instances, not a second generic source authority. Submit reusable changes
+upstream with fictional fixtures, then upgrade the private release pin.
+Follow the [ALM capability and deployment contract](alm-capability-contract.md)
+for mandatory applicability decisions, release evidence and private promotion.
+Existing provisional infrastructure must be inventoried and migrated under the
+same contract, with approved private receipt before retiring duplicate source.
+
 Fictional illustration (the repeated-letter revision is not a real release):
 
 ```json
