@@ -249,6 +249,18 @@ class ProjectionSnapshotTests(unittest.TestCase):
               self.assertRaises(ValueError)):
             restore_projection(snapshot)
 
+    def test_creation_and_restore_share_manifest_inclusive_size_bound(self) -> None:
+        snapshot = snapshot_projection([])
+        total = sum(map(len, snapshot.values()))
+        with patch("reference.docusign_reconciliation.MAX_SNAPSHOT_BYTES", total):
+            self.assertEqual(snapshot_projection([]), snapshot)
+            self.assertEqual(restore_projection(snapshot), [])
+        with patch("reference.docusign_reconciliation.MAX_SNAPSHOT_BYTES", total - 1):
+            with self.assertRaisesRegex(ValueError, "Projection snapshot exceeds reference size bound"):
+                snapshot_projection([])
+            with self.assertRaisesRegex(ValueError, "Projection snapshot exceeds reference size bound"):
+                restore_projection(snapshot)
+
     def test_snapshot_is_deterministic_and_restore_recomputes_projection(self) -> None:
         rows = [observation("1", status="sent", day=1), observation("2")]
         snapshot = snapshot_projection(rows)

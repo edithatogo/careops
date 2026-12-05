@@ -241,7 +241,10 @@ def snapshot_projection(observations: Iterable[dict[str, object]]) -> dict[str, 
                 "nativeCoverageVerified": False, "documentCoverageVerified": False,
                 "fullBackup": False,
                 "sha256": {name: hashlib.sha256(data).hexdigest() for name, data in members.items()}}
-    return {**members, "manifest.json": _json_bytes(manifest)}
+    members["manifest.json"] = _json_bytes(manifest)
+    if sum(map(len, members.values())) > MAX_SNAPSHOT_BYTES:
+        raise ValueError("Projection snapshot exceeds reference size bound")
+    return members
 
 
 def restore_projection(members: dict[str, bytes]) -> list[dict[str, object]]:
