@@ -192,10 +192,6 @@ class AttributionTests(unittest.TestCase):
         self.assertNotEqual(gate.digest(other), proof[-1])
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class DestinationTests(unittest.TestCase):
     def test_only_explicit_private_repository(self):
         calls = []
