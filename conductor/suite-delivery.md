@@ -12,9 +12,9 @@ revision on Rust 1.99.1. The earlier source pins below record their original che
 
 ## Current privacy continuation — 3 December 2026
 
-The owner selected PUBLIC visibility for CareOps, retaining the reviewed source
+The owner confirmed PUBLIC visibility for CareOps, retaining the reviewed source
 boundary. [AGENTS.md](../AGENTS.md) and the [destination control](../.careops-security/destination-policy.json)
-define the local guarded and narrow connector routes. All required checks remain
+define the guarded CLI route. All required checks remain
 controlling; hosted and installed qualification require separate receipts.
 [PVR-00–10](tracks/suite_ci_delivery_20261018/privacy-rollout-20261103.md)
 retains the historical private checkpoint, installed hooks and outstanding

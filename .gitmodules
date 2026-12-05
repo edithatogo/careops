@@ -8,3 +8,43 @@
 	url = https://github.com/edithatogo/careops-sim.git
 	branch = main
 	update = none
+
+[submodule ".agents/plugins/dataverse-skills"]
+	path = .agents/plugins/dataverse-skills
+	url = https://github.com/microsoft/Dataverse-skills.git
+	update = none
+
+[submodule ".agents/plugins/power-platform-skills"]
+	path = .agents/plugins/power-platform-skills
+	url = https://github.com/microsoft/power-platform-skills.git
+	update = none
+
+[submodule ".agents/plugins/skills-for-fabric"]
+	path = .agents/plugins/skills-for-fabric
+	url = https://github.com/microsoft/skills-for-fabric.git
+	update = none
+
+[submodule ".agents/plugins/microsoft-skills"]
+	path = .agents/plugins/microsoft-skills
+	url = https://github.com/microsoft/skills.git
+	update = none
+
+[submodule ".agents/plugins/cli-microsoft365"]
+	path = .agents/plugins/cli-microsoft365
+	url = https://github.com/pnp/cli-microsoft365.git
+	update = none
+
+[submodule ".agents/plugins/fabric-cli"]
+	path = .agents/plugins/fabric-cli
+	url = https://github.com/microsoft/fabric-cli.git
+	update = none
+
+[submodule ".agents/plugins/tabular-editor-cli"]
+	path = .agents/plugins/tabular-editor-cli
+	url = https://github.com/TabularEditor/CLI.git
+	update = none
+
+[submodule ".agents/plugins/pnp-powershell"]
+	path = .agents/plugins/pnp-powershell
+	url = https://github.com/pnp/powershell.git
+	update = none

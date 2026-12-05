@@ -17,7 +17,13 @@ concurrency:
 jobs:
   privacy:
     name: Privacy and secrets
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ github.repository == 'edithatogo/careops' &&
+          github.event_name == 'pull_request' && github.event.repository.private == true &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.base.repo.full_name == github.repository &&
+          vars.CAREOPS_PRIVACY_LOCAL_PR == format('{0}', github.event.number) &&
+          format('careops-privacy-pr-{0}-{1}', github.event.number, github.event.pull_request.head.sha) || 'ubuntu-latest' }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -72,7 +78,28 @@ jobs:
           TIP_REVISION="$(git rev-parse HEAD)"
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
             [[ "$PR_HEAD_REVISION" =~ ^[a-f0-9]{40}$ ]]
-            test "$(git show -s --format=%P "$TIP_REVISION")" = "$BASE_REVISION $PR_HEAD_REVISION"
+            read -r -a merge_parents <<< "$(git show -s --format=%P "$TIP_REVISION")"
+            test "${#merge_parents[@]}" -eq 2
+            test "${merge_parents[1]}" = "$PR_HEAD_REVISION"
+            # GitHub stacked PRs can use a synthetic merge of the declared
+            # base as the first parent. It must contain the base unchanged.
+            git merge-base --is-ancestor "$BASE_REVISION" "${merge_parents[0]}"
+            test "$(git rev-parse "${merge_parents[0]}^{tree}")" = "$(git rev-parse "$BASE_REVISION^{tree}")"
+            # Extra ancestry must consist only of GitHub's tree-preserving
+            # preview merges, not unscanned intermediate source or messages.
+            synthetic_commits="$(git rev-list "${merge_parents[0]}" --not "$BASE_REVISION")"
+            synthetic_count=0
+            while IFS= read -r synthetic; do
+              [[ -n "$synthetic" ]] || continue
+              synthetic_count=$((synthetic_count + 1))
+              test "$synthetic_count" -le 256
+              read -r -a synthetic_parents <<< "$(git show -s --format=%P "$synthetic")"
+              test "${#synthetic_parents[@]}" -eq 2
+              git merge-base --is-ancestor "${synthetic_parents[1]}" "$BASE_REVISION"
+              test "$(git rev-parse "$synthetic^{tree}")" = "$(git rev-parse "${synthetic_parents[1]}^{tree}")"
+              test "$(git show -s --format=%B "$synthetic")" = "Merge ${synthetic_parents[1]} into ${synthetic_parents[0]}"
+            done <<< "$synthetic_commits"
+            git merge-base --is-ancestor "$BASE_REVISION" "$PR_HEAD_REVISION"
             test "$(git rev-parse "$TIP_REVISION^{tree}")" = "$(git rev-parse "$PR_HEAD_REVISION^{tree}")"
             # The reviewed source range contains the actual PR commits.
             TIP_REVISION="$PR_HEAD_REVISION"
@@ -91,7 +118,7 @@ jobs:
           import re
           from pathlib import Path
           import subprocess
-          
+
           root = Path.cwd()
           source = root / ".careops-security"
           base = "28d03a7a239fbafcd2b129ac7432705858cfeb66"
@@ -99,7 +126,7 @@ jobs:
           tip = os.environ["CANDIDATE_TIP"]
           def git(*args):
               return subprocess.check_output(["git", *args], stderr=subprocess.DEVNULL).decode().strip()
-          
+
           if (not re.fullmatch(r"[a-f0-9]{40}", tip)
                   or git("show", "-s", "--format=%P", initial) != base):
               raise SystemExit("Diagnostic scope mismatch.")
@@ -142,14 +169,14 @@ jobs:
                                         "blob_sha256": item["blob_sha256"],
                                         "spans": spans}, sort_keys=True))
               return raw
-          
+
           def inspect(root, items, policy):
               try:
                   gate.scanner(root, items, policy, command=command)
               except gate.Refusal as error:
                   if str(error) != "presidio_personal_details_detected":
                       raise SystemExit("Diagnostic unavailable; refusal retained.") from None
-          
+
           try:
               gate.scan_outgoing(root, [(tip, base)], [base], policy, inspect=inspect)
           except Exception:
