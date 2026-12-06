@@ -75,8 +75,13 @@ class IdempotencyRecord:
     payload_hash: str
 
 
+def _has_text(value: object) -> bool:
+    """Validate runtime text without trusting a caller's declared field type."""
+    return isinstance(value, str) and bool(value.strip())
+
+
 def _require_text(value: str, field: str) -> None:
-    if not isinstance(value, str) or not value.strip():
+    if not _has_text(value):
         raise ValueError(f"{field} is required")
 
 
@@ -174,7 +179,7 @@ def evaluate_optional_snapshot(
         snapshot.correlation_id,
         snapshot.idempotency_key,
     )
-    if any(not isinstance(value, str) or not value.strip() for value in identity) or snapshot.captured_at is None:
+    if any(not _has_text(value) for value in identity) or snapshot.captured_at is None:
         return ProviderStatus.MISSING
     if (snapshot.meeting_id != expected_meeting_id
             or snapshot.contract_version != expected_contract_version):

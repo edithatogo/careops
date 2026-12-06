@@ -251,3 +251,11 @@ transaction context, and keep all original malformed-input assertions and
 setup overrides. Update maintained source hashes only; imported provenance is
 unchanged. The new head still requires exact-host comparison and module checks.
 No type checker removed, no new diagnostic suppression or native action.
+
+Job 145908133043 at 663a0c9a99200136c7bd63cdc014fa842b44fa7f reduced Decisions from 25 diagnostics to one
+redundant-condition diagnostic in the optional-context identity loop. The
+other two matrix groups and Local AI harness passed. Factor the existing
+nonempty runtime-text predicate through an object-typed function boundary;
+reuse it for required text. Preserve identity, missing-context and freshness
+semantics; no new suppressions or removed negative controls. Requalify exact
+head before selecting ty as the sole active checker.
