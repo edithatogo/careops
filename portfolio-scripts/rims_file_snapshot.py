@@ -303,3 +303,82 @@ def render_xlsx_projection(snapshot: dict, *, workbook_module) -> dict[str, byte
     files["projection.json"] = json.dumps(receipt, ensure_ascii=False, sort_keys=True,
                                          separators=(",", ":"), allow_nan=False).encode("utf-8")
     return files
+
+# Reuse the existing source-only flow admission report, never raw flow payloads.
+_FLOW_INVENTORY_TYPES = {
+    "name": "string", "sha256": "string", "nested_actions": "integer",
+    "action_groups": "integer", "connectors": "array", "premium_candidates": "array",
+    "unqualified_connectors": "array", "source_included_writes": "integer",
+    "personal_path_candidate": "boolean", "errors": "array",
+    "source_only": "boolean", "native_verified": "boolean",
+}
+
+
+def build_flow_inventory_snapshot(report: dict, *, expected_archive_sha256: str,
+                                  run_id: str, captured_utc: str,
+                                  source_revision: str, complete: bool) -> dict:
+    """Stage source-level audit metadata, retaining errors without native approval.
+
+    Caller completeness and archive digest bind the selected source inventory;
+    they do not prove completeness of a tenant or authenticity of native data.
+    """
+    required = {"schema", "source_archive_sha256", "flows", "summary",
+                "core_scope", "source_only", "native_verified"}
+    if (complete is not True or not isinstance(report, dict)
+            or set(report) != required
+            or report["schema"] != "careops-rims.flow-admission/1"
+            or report["source_only"] is not True or report["native_verified"] is not False
+            or not isinstance(expected_archive_sha256, str)
+            or not re.fullmatch(r"[a-f0-9]{64}", expected_archive_sha256)
+            or report["source_archive_sha256"] != expected_archive_sha256):
+        raise ValueError("Unqualified or incomplete flow inventory")
+    rows = report["flows"]
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 256:
+        raise ValueError("Bounded source flow inventory required")
+    names = set()
+    for row in rows:
+        if (not isinstance(row, dict) or set(row) != set(_FLOW_INVENTORY_TYPES)
+                or not isinstance(row["name"], str)
+                or not re.fullmatch(r"[A-Za-z0-9_-]{1,96}", row["name"])
+                or row["name"].casefold() in names
+                or not isinstance(row["sha256"], str)
+                or not re.fullmatch(r"[a-f0-9]{64}", row["sha256"])
+                or row["source_only"] is not True or row["native_verified"] is not False):
+            raise ValueError("Invalid flow audit row")
+        names.add(row["name"].casefold())
+        for field in ("nested_actions", "action_groups", "source_included_writes"):
+            if type(row[field]) is not int or row[field] < 0:
+                raise ValueError("Invalid audit count")
+        if type(row["personal_path_candidate"]) is not bool:
+            raise ValueError("Invalid path audit flag")
+        for field in ("connectors", "premium_candidates", "unqualified_connectors", "errors"):
+            values = row[field]
+            if (not isinstance(values, list) or len(values) > 1024
+                    or any(not isinstance(value, str)
+                           or not re.fullmatch(r"[A-Za-z0-9_-]{1,160}", value) for value in values)
+                    or len(values) != len(set(values))):
+                raise ValueError("Invalid or unbounded audit metadata")
+    scope = report["core_scope"]
+    if (not isinstance(scope, list) or len(scope) > 256
+            or any(not isinstance(name, str) or name.casefold() not in names for name in scope)
+            or len(scope) != len(set(scope))):
+        raise ValueError("Invalid source audit scope")
+    expected = {
+        "flow_count": len(rows),
+        "nested_actions": sum(row["nested_actions"] for row in rows),
+        "included_writes": sum(row["source_included_writes"] for row in rows),
+        "premium_candidate_flows": sum(bool(row["premium_candidates"]) for row in rows),
+        "unqualified_flows": sum(bool(row["unqualified_connectors"]) for row in rows),
+        "personal_path_candidate_flows": sum(row["personal_path_candidate"] for row in rows),
+        "invalid_flows": sum(bool(row["errors"]) for row in rows),
+    }
+    summary = report["summary"]
+    if (not isinstance(summary, dict) or set(summary) != set(expected)
+            or any(type(summary[key]) is not int or summary[key] != value
+                   for key, value in expected.items())):
+        raise ValueError("Source audit summary does not match rows")
+    fields = [{"name": key, "type": kind} for key, kind in _FLOW_INVENTORY_TYPES.items()]
+    retained = json.loads(json.dumps(sorted(rows, key=lambda row: row["name"]),
+                                     ensure_ascii=False, allow_nan=False))
+    return build("flow-inventory:" + expected_archive_sha256, run_id, retained, fields,
+                 captured_utc=captured_utc, source_revision=source_revision, complete=True)
