@@ -80,6 +80,72 @@ study or publication, which can link to datasets and resources. Their status and
 authority remain distinct. Research approval is not improvement completion;
 publication is not dataset release; a catalogue entry is not permission to access.
 
+## Private deployment repository boundary — 3 December 2026
+
+Retain the modular monorepo as the canonical reusable source. Separate deployments
+by Git repository and environment, not by copying the public source into a private
+fork or requiring each business module to be a Git submodule. Sim remains an
+independent pinned submodule; archived module predecessors remain read-only
+provenance. Revisit extraction of one module only when distinct maintainers,
+release cadence, external consumers or access/CI costs demonstrate a benefit.
+Do not recreate dual source authorities. Independently installable packages and
+versioned adapter contracts remain mandatory regardless of Git topology.
+
+A private deployment repository (suggested name `careops-deployments`) consumes a
+verified immutable CareOps source revision; the dependency never points back from
+public CareOps to private configuration. Maintain a small profile file per approved
+environment and private `bindings/` files in the native modules' existing formats.
+The public [deployment envelope schema](../portfolio/deployment-profile.schema.json)
+defines selection and file references only. It does not duplicate PAC environment
+variables/connection references, PPG settings, RIMS reporting bindings, Decisions
+ALM profiles or other module-native contracts. Use the existing registry to validate
+module/extension IDs; keep native owners and existing approval gates.
+
+Fictional illustration (the repeated-letter revision is not a real release):
+
+```json
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "https://github.com/edithatogo/careops",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "stage": "development",
+  "platformProfile": "standard-m365",
+  "targetFile": "bindings/target.json",
+  "modules": {
+    "careops-rims": {"extensions": [], "bindingFiles": ["bindings/rims.json"]},
+    "careops-ppg": {"extensions": [], "bindingFiles": ["bindings/ppg.json"]}
+  }
+}
+```
+
+Validate against a reviewed source checkout at the profile's exact revision, with
+the existing hash-locked CI environment:
+
+```sh
+python portfolio-scripts/validate_delivery.py --deployment-profile /approved/private/profile.json --expected-source-commit VERIFIED_SOURCE_SHA
+```
+
+The validator checks schema and selection and returns fixed non-sensitive errors;
+it neither reads referenced bindings nor connects to a tenant. A selected module
+is an intention, not proof of source maturity, installed licence, rights or native
+acceptance. Reconcile stale catalogue entries with the existing module owners.
+The authorised private deployment owner must verify the actual checked-out commit,
+reject symlinks or path escape before opening referenced files, validate each
+binding against its existing native contract and exact release artefact, and
+enforce explicit approvals before any write. Local profiles have no native target.
+Do not write credentials, access tokens, operational exports, person records,
+private history or unapproved health-service configuration to any Git repository.
+Keep secrets in an approved secret store; a private repository is not permission
+to store restricted material. Private validation must not upload raw binding
+values, diagnostic text, snapshots or generated bound packages to public CI.
+
+Use PAC-03B neutral settings and PAC-05 release handoff as the existing packaging
+and verification route; resolve private bindings only at the authorised deployment
+boundary. No new deployment engine, mandatory central database, auto-promotion,
+tenant registration or repository-wide submodule conversion is required.
+
 ## Catalogue meaning
 
 The catalogue is CKAN-inspired: **dataset -> one or more resources**. A clinical
