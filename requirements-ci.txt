@@ -1,9 +1,9 @@
 # Exact-qualified CI tools; regenerate the hash lock before changing versions.
-hypothesis==6.170.17
+hypothesis==6.170.27
 pip-audit==2.10.1
 zizmor==1.33.1
 PyYAML==6.0.4
-coverage==7.17.5
+coverage==7.18.0
 mypy==2.4.1
 ruff==0.17.6
 jsonschema==4.26.0
