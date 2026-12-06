@@ -1,0 +1,24 @@
+# Optional manual offline Build Tools qualification profile. Not registered.
+trigger: none
+pr: none
+pool:
+  vmImage: windows-latest
+steps:
+  - checkout: self
+    persistCredentials: false
+    submodules: false
+  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.tool-installer.PowerPlatformToolInstaller@2
+    inputs:
+      DefaultVersion: true
+      AddToolsToPath: true
+  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.pack-solution.PowerPlatformPackSolution@2
+    inputs:
+      SolutionSourceFolder: '$(Build.SourcesDirectory)/careops-approve/src/solutions/CareOpsApprove'
+      SolutionOutputFile: '$(Agent.TempDirectory)/careops-approve-qualification.zip'
+      SolutionType: Unmanaged
+  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.unpack-solution.PowerPlatformUnpackSolution@2
+    inputs:
+      SolutionInputFile: '$(Agent.TempDirectory)/careops-approve-qualification.zip'
+      SolutionTargetFolder: '$(Agent.TempDirectory)/careops-approve-unpacked'
+      SolutionType: Unmanaged
+      OverwriteFiles: false

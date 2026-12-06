@@ -14,29 +14,11 @@ runs:
       id: runtime
       with:
         python-version: '3.15.1'
-    - name: Select isolated repository-local interpreter
+    - name: Set up verified source tooling
       shell: bash
       env:
         SELECTED_PYTHON: ${{ steps.runtime.outputs.python-path }}
-      run: |
-        set -euo pipefail
-        test ! -e .venv-careops-local-ai
-        test ! -L .venv-careops-local-ai
-        "$SELECTED_PYTHON" -I -m venv .venv-careops-local-ai
-        .venv-careops-local-ai/bin/python -I -c 'import pathlib,sys; assert sys.version_info[:3]==(3,15,1); assert pathlib.Path(sys.prefix).resolve()==pathlib.Path(".venv-careops-local-ai").resolve(); assert sys.prefix != sys.base_prefix'
-        echo "$GITHUB_WORKSPACE/.venv-careops-local-ai/bin" >> "$GITHUB_PATH"
-    - name: Install selected exact static tooling
-      if: inputs.static-tools == 'true'
-      shell: bash
-      run: |
-        set -euo pipefail
-        python -m pip install --no-cache-dir --require-hashes -r requirements-ci.lock
-        tool=$(python scripts/local_ai_common.py tools --tool ty --work "$RUNNER_TEMP/local-ai-tools")
-        test "$("$tool" --version | cut -d ' ' -f 2)" = "1.0.0"
-        dirname "$tool" >> "$GITHUB_PATH"
-    - name: Install verified Gitleaks
-      if: inputs.audit-tools == 'true'
-      shell: bash
-      run: |
-        tool=$(python scripts/local_ai_common.py tools --tool gitleaks --work "$RUNNER_TEMP/local-ai-tools")
-        echo "LOCAL_AI_GITLEAKS=$tool" >> "$GITHUB_ENV"
+        EXPECTED_PYTHON: '3.15.1'
+        STATIC_TOOLS: ${{ inputs.static-tools }}
+        AUDIT_TOOLS: ${{ inputs.audit-tools }}
+      run: bash scripts/local-ai-setup.sh

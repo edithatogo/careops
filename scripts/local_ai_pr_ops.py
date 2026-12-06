@@ -17,13 +17,16 @@ def review(diff: str, command: str, root: Path, cli: Path, work: Path) -> str:
         raise LocalAIError("Unsupported PR command")
     if len(diff.encode()) > 8000:
         raise LocalAIError("PR diff exceeds the bounded candidate limit")
+    search_path = os.environ.get("PATH")
+    if search_path is None or search_path == "":
+        raise LocalAIError("Host executable search path unavailable")
     work.mkdir(parents=True, exist_ok=True)
     input_path, output_path = work / "review.diff", work / "review.md"
     input_path.write_text(diff, encoding="utf-8")
     output_path.unlink(missing_ok=True)
     # Host-controlled settings override any untrusted configuration in a diff.
     env = {
-        "PATH": os.environ["PATH"], "HOME": str(work),
+        "PATH": search_path, "HOME": str(work),
         "OPENAI_API_KEY": "local-no-key", "OPENAI_API_BASE": "http://127.0.0.1:8080/v1",
         "OPENAI__KEY": "local-no-key", "OPENAI__API_BASE": "http://127.0.0.1:8080/v1",
         "CONFIG__MODEL": "openai/careops-local", "CONFIG__MODEL_WEAK": "openai/careops-local",
@@ -42,7 +45,6 @@ def review(diff: str, command: str, root: Path, cli: Path, work: Path) -> str:
     if result.returncode or not output_path.is_file():
         raise LocalAIError("PR-Agent failed or produced no local report")
     return output_path.read_text(encoding="utf-8")[:6000]
-
 
 REVIEWBENCH_BLOB = "c12d9f760bd4d79965e5870eb860cbcf78c07c9a"
 
@@ -99,7 +101,11 @@ def main() -> None:
                         usedforsecurity=False).hexdigest()
     if blob != REVIEWBENCH_BLOB:
         raise LocalAIError("Unexpected ReviewBench manifest identity")
-    print(json.dumps(reviewbench_scope(json.loads(raw)), sort_keys=True))
+    try:
+        manifest = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise LocalAIError("Invalid ReviewBench manifest JSON") from None
+    print(json.dumps(reviewbench_scope(manifest), sort_keys=True))
 
 
 if __name__ == "__main__":

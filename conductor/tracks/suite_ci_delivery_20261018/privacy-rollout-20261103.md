@@ -1,5 +1,29 @@
 # Privacy protection and repository exposure continuation
 
+## Current owner decision — 3 December 2026
+
+The owner selected public visibility, briefly confirmed private visibility, and
+then selected PUBLIC for CareOps on 3 December. The repository-work instruction uses
+the CLI and the installed pre-transfer guard. The separate
+destination control preserves the byte-bound detector policy and its exact
+finding and rejection records. Private data, history, native permissions and
+email authority remain outside this change.
+
+- [ ] PVR-04a: receive the public destination control, strict visibility tests,
+  installer snapshot and hosted privacy runner through the existing protected
+  PR checks; verify the receiving main revision.
+- [ ] PVR-04b: update the registered managed checkout through its installer
+  and verify exact local guard readback; no hook bypass or new credentials.
+- [ ] PVR-09a: qualify a bounded guarded CLI source-only PR with exact outgoing
+  content review and all required hosted checks; retain the local scan and
+  exact-head receipts.
+- [ ] Reconcile other runner and visibility assumptions before
+  those separate workflows run; no private runner access for
+  untrusted changes. Do not alter other repositories' visibility.
+- [ ] Resume the Microsoft ALM source candidate after this policy is received;
+  native deployment and tool qualification retain their separate gates.
+
+
 User-selected continuation, 3 November 2026, within the existing suite CI track.
 Parent CareOps remains PRIVATE. Earlier public cutover records are historical;
 source suitable for publication is a classification, not current visibility or

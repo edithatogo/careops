@@ -1,5 +1,27 @@
 # Privacy protection
 
+## Approved public destination and guarded CLI route
+
+The owner confirmed public CareOps hosting on 3 December 2026. The separate
+`destination-policy.json` binds the approved repository, host and visibility.
+The legacy destination fields in `presidio-policy.json` are retained solely
+to preserve the exact detector-policy bytes and existing finding/rejection
+bindings; runtime destination authorisation reads the separate control and
+checks its identity against that detector policy. Missing or inconsistent
+destination metadata refuses the scan or transfer.
+
+Local transfers still require the installed managed pre-push guard. After
+receiving this change, use the existing managed installer to update its
+immutable snapshot; do not alter the hook path. The local installer and CI
+retain the same detectors, model fingerprint, limits and exact reviews.
+
+Use the CLI for repository work, as specified in [AGENTS.md](../AGENTS.md).
+Review exact bytes, file paths, base and destination before transfer. Do not
+use direct API or connector writes to avoid a refused local guard. Use normal
+protected PR checks; the hosted privacy job runs on a disposable GitHub runner.
+Repository access and disclosure remain subject to the owner's current policy.
+
+
 The legacy privacy gate uses Python 3.15.1 standard library and Gitleaks 8.30.1.
 The managed pre-push chain also requires the locked offline Presidio runtime and
 the exact qualified model. A scan never downloads a model or calls a PII service.
@@ -23,7 +45,7 @@ batches using the existing per-batch size and item limits. Every distinct
 selected identity must pass; an oversized item, missing model, failed batch or
 incomplete selection still blocks the whole push. The legacy hook and document
 and binary reviews run after the complete text scan, as before. Before transfer,
-the guard rechecks private visibility, URL rewriting and the advertised tips
+the guard rechecks the approved visibility, URL rewriting and the advertised tips
 whose already-remote history was excluded from the scan.
 The retained legacy audit has a bounded two-hour timeout; a timeout blocks the
 push and is never treated as a completed scan.

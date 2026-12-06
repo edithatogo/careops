@@ -21,6 +21,27 @@ automatic release or native business action is authorised by a source
 candidate. All operational switches default off. Qualification and normal
 integration are open. See [operator design](../../../docs/local-ai-workflows.md).
 
+## Receiving security correction — 4 December 2026
+
+#387 exact head af4adf51742f0636da81e6175468570339deee97 had shared workflow security failures for
+workflow_run, issue_comment and broad issues-write permission, plus a harness
+failure caused by a fictional Git credential-output fixture. The first safe
+candidate removes the high-risk triggers, uses explicit default-branch manual
+PR/CI-repair dispatch with canonical same-repository/current-head checks,
+keeps triage/audit read-only, and removes the need for dummy credential output
+while retaining the invocation/rejection test. Public summaries emit only
+candidate category and digest rather than raw model content. No exemption,
+new authority, activation or weakened gate. Automatic CI discovery, qualified
+filesystem isolation, publication and write authority remain follow-up slices.
+Reconcile descendants and exact receiving main before claiming integration.
+
+Receiving reconciliation: merge current main `6bc9ee8faaa5bff6de37822926338515b5b8e0e9` into the LAI branch.
+Keep all current-main privacy policy, scanner, exact review, guard and workflow
+bytes; older #384 copies on the LAI branch are superseded, not reintroduced.
+Retain the 27 new LAI paths and reconcile the explicit inventory and track link.
+This is source reconciliation only; old branch checks do not qualify the new
+head. Descendant stacked branches must receive this revision independently.
+
 ## Frontier continuation — 3 December 2026
 
 CareOps is the reference implementation; promote the smallest proven reusable
@@ -90,6 +111,30 @@ independent replay; stale or duplicate retries must fail closed. No claim of an
 actual disclosure or successful exploit without evidence. Preserve all source
 inventory, Presidio/Gitleaks and existing owner approval controls.
 
+
+4 December: #384 and #408 are received; #387 branch is reconciled to current main. Preserve the new read-only dispatch and summary boundaries while receiving this continuation. Implement obvious fixes independently of full benchmark completion.
+
+## LAI receiving runtime correction — 6 December 2026
+
+At `e450486608c33032aac22eb6f30bb3b171d4fc75` the hosted source-boundary suite reported five
+runtime-bootstrap naming/expected-version contract failures (job 145553450411).
+The shared workflow checker rejected the malformed local action reference in
+the qualification job (job 145553450649). Align the five existing setup steps
+with the parent contract, pass EXPECTED_PYTHON explicitly and verify it before
+creating the environment, and use the same exact pinned setup path for the
+qualification job. No new runtime, changed acceptance test, scanner exception
+or activation. Re-run the existing checks against this new head.
+Other OpenGrep findings and the redacted privacy refusal remain open; a source
+fix does not waive those gates. Reconcile the dependent LAI PRs in order.
+
+### LAI-10 strict typing correction — 6 December 2026
+
+Exact job 145553937319 at `03d0d7f2ab0b9b25606ba23dfa7b1d3a176ea15a` reported a truthiness-test-of-none-union
+diagnostic for the executable search path. Explicitly distinguish absent and
+empty strings; retain the existing negative test for both and the same refusal
+before any process or file is created. Receive the hardened runtime setup from
+#387. No benchmark execution or new model performance is claimed.
+
 ### LAI-12 / LAI-19 first implementation candidate
 
 Reuse the existing repair and merge feedback loops; stop repeated candidate
@@ -103,6 +148,8 @@ Synthetic controls cover repeated and distinct candidates, scope escape and
 validation failure. Exact Python 3.15.1 and hosted qualification, complete
 independent replay, cross-event budgets, durable metadata-only learning
 receipts and owner-approved promotion are pending.
+
+6 December receiving: inherit current LAI parent 31a9d03ed968578b38ce81abc7ffd1b6f68323a4, its metadata-only advisory boundary and exact runtime controls. Preserve native-first repair and bounded-cycle tests; no activation or write authority.
 
 ### LAI-07 migration qualification candidate
 
@@ -123,3 +170,7 @@ development canary separately with exact preview locks and repeat timings.
 Then remove active mypy invocations, tool configuration and lock entries,
 regenerate affected exact locks and dependency inventory and preserve pinned
 historical/shared donor trees. Do not remove the comparator before its receipt.
+
+6 December: receive #403 at 8317bfe6d352fcdca65fdca7b1eeb3ddf2a740aa. Use the same verified repository-local
+runtime bootstrap for the comparison matrix; retain all existing scopes and
+checks. #407 supplies the observed negative-control correction and source fixes.
