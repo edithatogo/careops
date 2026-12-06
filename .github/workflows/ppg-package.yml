@@ -128,15 +128,21 @@ jobs:
         assert files and Path('.local/release-candidate/careops-ppg-portable.zip').is_file()
         receipt = {'sourceCommit': os.environ['GITHUB_SHA'], 'files': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}, 'artifactUploadExecuted': False, 'nativeAttestationExecuted': False, 'signedReleaseQualified': False}
         with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as output:
-            output.write('\nPackage built and inventoried; main candidates are retained privately.\n\n```json\n' + json.dumps(receipt, indent=2) + '\n```\n')
+            output.write('\nPackage built and inventoried; no candidate assets uploaded by this job.\n\n```json\n' + json.dumps(receipt, indent=2) + '\n```\n')
         PYCODE
-    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    if: >-
+      (github.event_name != 'push' && github.event_name != 'workflow_dispatch') ||
+      github.ref != 'refs/heads/main' || github.repository != 'edithatogo/careops' ||
+      github.event.repository.private != true
   attest-package:
     name: Attest main source package
     needs:
     - deliver-main
     - verify-main-candidate
-    if: github.event_name == 'workflow_dispatch' && inputs.native-attestation == true && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.native-attestation == true &&
+      github.ref == 'refs/heads/main' && github.repository == 'edithatogo/careops' &&
+      github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -388,7 +394,10 @@ jobs:
         test "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq '.targetCommitish')" = "$GITHUB_SHA"
         .venv/bin/python -I -B scripts/ppg_candidate_evidence.py capture --directory .local/release-candidate --tag "$tag"
         printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main' && github.repository == 'edithatogo/careops' &&
+      github.event.repository.private == true
     permissions:
       contents: write # Main-only private draft candidate publication; PR jobs remain read-only.
     outputs:
@@ -399,7 +408,10 @@ jobs:
     name: Verify private main PPG candidate bytes
     needs:
     - deliver-main
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main' && github.repository == 'edithatogo/careops' &&
+      github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -48,3 +48,7 @@ ca20fbb7c08b9f2c4d235b2ea959b8a2a8bd54a1:modules/careops-process/tests/test_emai
 ca20fbb7c08b9f2c4d235b2ea959b8a2a8bd54a1:modules/careops-process/tests/test_email_observation.py:generic-api-key:68
 # Exact blob SHA-256 fd643227d7212708c19a9544702ac74f31408e7408ff56ae25449402fdefcb90; Timestamp argument in a fictional test call.
 ca20fbb7c08b9f2c4d235b2ea959b8a2a8bd54a1:modules/careops-process/tests/test_email_observation.py:generic-api-key:119
+
+# Exact public connector provenance finding; reviewer: source-integrator.
+# Exact blob SHA-256 77c446ff873808e2108dcdbb80bfb002f3a283e73f2d01b27c6cdb8efbccf480; Independently verified the flagged apiPropertiesBlob field against the Git object for the pinned upstream connector metadata; it is a source object identity, not an authentication credential.
+7ff751c7ae3a226547364df480bce5e944ccfc36:careops-approve/config/docusign-connector-profile.json:generic-api-key:11

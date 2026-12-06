@@ -19,7 +19,10 @@
     "portfolio-scripts/frontier_ci_evidence.py",
     "portfolio-scripts/frontier_gateway.py",
     "portfolio-scripts/frontier_isolation.py",
-    "portfolio/repos.json"
+    "portfolio/repos.json",
+    ".agents/microsoft-alm-skills.json",
+    ".agents/skills/careops-microsoft-alm/SKILL.md",
+    "portfolio-scripts/checks/test_microsoft_alm_skills.py"
   ],
   "forbiddenTrackedPrefixes": [
     "_scratch/",

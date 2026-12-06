@@ -96,30 +96,20 @@ jobs:
           assert files and Path('dist/careops_process-0.1.0-py3-none-any.whl').is_file()
           receipt = {'sourceCommit': os.environ['GITHUB_SHA'], 'files': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}, 'artifactUploadExecuted': False}
           with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as output:
-              output.write('\nPackage built and inventoried; main candidates are retained privately.\n\n```json\n' + json.dumps(receipt, indent=2) + '\n```\n')
+              output.write('\nPackage built and inventoried; no candidate assets uploaded by this job.\n\n```json\n' + json.dumps(receipt, indent=2) + '\n```\n')
           PYCODE
-      - name: Retain private main candidate without Actions artifact storage
-        id: private_candidate
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          test "$GITHUB_REPOSITORY" = edithatogo/careops
-          test "$GITHUB_REF" = refs/heads/main
-          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq '.private')" = true
-          tag="careops-process-candidate-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          gh release create "$tag" dist/careops_process-0.1.0-py3-none-any.whl dist/careops-process.spdx.json dist/resolved-dependencies.cdx.json --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" --title "careops-process private source candidate" --notes 'Private source candidate. Verification pending; no native deployment or operational acceptance.'
-          test "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')" = true
-          test "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq '.targetCommitish')" = "$GITHUB_SHA"
-          printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
-    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    if: >-
+      (github.event_name != 'push' && github.event_name != 'workflow_dispatch') ||
+      github.ref != 'refs/heads/main' || github.repository != 'edithatogo/careops' ||
+      github.event.repository.private != true
   attest-package:
     name: Attest main source package
     needs:
       - deliver-main
-    if: github.event_name == 'workflow_dispatch' && inputs.native-attestation == true && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.native-attestation == true &&
+      github.ref == 'refs/heads/main' && github.repository == 'edithatogo/careops' &&
+      github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -236,7 +226,10 @@ jobs:
     name: Build main package and retain private candidate
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main' && github.repository == 'edithatogo/careops' &&
+      github.event.repository.private == true
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@v2
@@ -329,7 +322,10 @@ jobs:
     name: Verify private main candidate bytes
     needs:
       - deliver-main
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main' && github.repository == 'edithatogo/careops' &&
+      github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

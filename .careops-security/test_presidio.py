@@ -15,7 +15,7 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 HERE = Path(__file__).resolve().parent
 
@@ -29,6 +29,167 @@ def module(name):
 
 scan, gate = module("presidio_scan"), module("pre_push")
 POLICY = json.loads((HERE / "presidio-policy.json").read_text())
+
+
+REPO = 'fictional/example'
+BASE, TIP, HEAD = ('a' * 40, 'b' * 40, 'c' * 40)
+ADDR = '123+fictional@users.noreply.github.com'
+MESSAGE = f'Validate source (#5)\n\nCo-authored-by: Fictional <{ADDR}>\n\n'
+ENV = {'GITHUB_REPOSITORY': REPO, 'GITHUB_EVENT_NAME': 'push', 'GITHUB_REF': 'refs/heads/main',
+       'GITHUB_ACTIONS': 'true', 'GITHUB_REF_PROTECTED': 'true', 'GITHUB_SHA': TIP}
+COMMIT = f'repos/{REPO}/commits/{TIP}'
+PR = f'repos/{REPO}/pulls/5'
+AUTHORS = PR + '/commits?per_page=100'
+
+
+def proof_data(message=MESSAGE):
+    return {
+        COMMIT: {'sha': TIP, 'parents': [{'sha': BASE}], 'committer': {'login': 'web-flow'},
+                 'commit': {'message': message.rstrip('\n'),
+                            'verification': {'verified': True, 'reason': 'valid'}}},
+        PR: {'number': 5, 'merged': True, 'merge_commit_sha': TIP,
+             'base': {'ref': 'main', 'repo': {'full_name': REPO, 'visibility': 'public', 'private': False}},
+             'head': {'sha': HEAD}, 'commits': 1},
+        AUTHORS: [{'sha': HEAD, 'author': {'id': 123, 'login': 'fictional'},
+                   'commit': {'message': 'Synthetic source change', 'author': {'email': ADDR}}}],
+    }
+
+
+def bind(data=None, env=ENV, message=MESSAGE):
+    data = proof_data(message) if data is None else data
+    return gate.verified_bindings(REPO, BASE, TIP, message, 1, env, data.__getitem__)
+
+
+class AttributionTests(unittest.TestCase):
+    def test_exact_positive(self):
+        bindings = bind()
+        blob = gate.digest(MESSAGE)
+        start = MESSAGE.index(ADDR)
+        self.assertEqual(frozenset({(gate.digest('message:' + blob), blob, 1, start,
+                                     start + len(ADDR), gate.digest(ADDR))}), bindings)
+
+    def test_wrong_events_do_not_query_api(self):
+        for key, wrong in [('GITHUB_REPOSITORY', 'fictional/fork'), ('GITHUB_EVENT_NAME', 'pull_request'),
+                           ('GITHUB_REF', 'refs/heads/topic'), ('GITHUB_REF_PROTECTED', 'false'),
+                           ('GITHUB_SHA', HEAD), ('GITHUB_ACTIONS', 'false')]:
+            observer = Mock()
+            self.assertFalse(gate.verified_bindings(REPO, BASE, TIP, MESSAGE, 1, ENV | {key: wrong}, observer))
+            observer.assert_not_called()
+
+    def test_body_or_incomplete_footer_not_considered(self):
+        for msg in [MESSAGE + 'Further prose\n', f'Validate source (#5)\nCo-authored-by: Fictional <{ADDR}>',
+                    MESSAGE.replace('Co-authored-by:', 'Signed-off-by:')]:
+            self.assertFalse(bind(message=msg))
+
+    def test_different_domain_and_unlinked_addresses_are_not_excluded(self):
+        for address in [ADDR + '.invalid', ADDR.replace('123+', '456+'), 'person@example.invalid',
+                        'fictional@users.noreply.github.com']:
+            self.assertFalse(bind(message=MESSAGE.replace(ADDR, address)))
+
+    def test_legacy_login_address_requires_exact_public_association(self):
+        legacy = ADDR.split('+', 1)[1]
+        message = MESSAGE.replace(ADDR, legacy)
+        data = proof_data(message)
+        self.assertFalse(bind(data, message=message))
+        data[AUTHORS][0]['commit']['author']['email'] = legacy
+        self.assertEqual(1, len(bind(data, message=message)))
+
+    def test_invalid_commit_proof(self):
+        for field, value in [('sha', HEAD), ('committer', {'login': 'fictional'}),
+                             ('parents', [{'sha': HEAD}]), ('parents', [{'sha': BASE}, {'sha': HEAD}])]:
+            data = proof_data()
+            data[COMMIT][field] = value
+            self.assertFalse(bind(data))
+        data = proof_data()
+        data[COMMIT]['commit']['verification']['verified'] = False
+        self.assertFalse(bind(data))
+        data = proof_data()
+        data[COMMIT]['commit']['message'] += '\nUnverified content'
+        self.assertFalse(bind(data))
+
+    def test_wrong_pr_proof(self):
+        for field, value in [('merged', False), ('merge_commit_sha', HEAD), ('number', 6), ('commits', 101)]:
+            data = proof_data()
+            data[PR][field] = value
+            self.assertFalse(bind(data))
+        data = proof_data()
+        data[PR]['base']['repo']['private'] = True
+        self.assertFalse(bind(data))
+        data = proof_data()
+        data[PR]['base']['ref'] = 'topic'
+        self.assertFalse(bind(data))
+
+    def test_rebase_does_not_supply_a_distinct_merge_message(self):
+        data = proof_data()
+        data[AUTHORS][0]['commit']['message'] = MESSAGE.rstrip('\n')
+        self.assertFalse(bind(data))
+
+    def test_public_handle_or_exact_commit_association_missing(self):
+        for field in ['author', 'commit', 'sha']:
+            data = proof_data()
+            data[AUTHORS][0].pop(field)
+            self.assertFalse(bind(data))
+        data = proof_data()
+        data[AUTHORS][0]['commit']['author']['email'] = 'fictional@example.invalid'
+        self.assertFalse(bind(data))
+
+    def test_partial_or_unavailable_metadata(self):
+        data = proof_data()
+        data[PR]['commits'] = 2
+        self.assertFalse(bind(data))
+        self.assertFalse(bind({}))
+        self.assertFalse(gate.verified_bindings(REPO, BASE, TIP, MESSAGE, 1, ENV,
+                                                Mock(side_effect=OSError('unavailable'))))
+
+    def test_only_exact_email_finding_can_match(self):
+        verified = bind()
+        row, = verified
+        keys = ('identity', 'blob_sha256', 'entity_index', 'start', 'end', 'value_sha256')
+        finding = dict(zip(keys, row, strict=True))
+        item = {**finding, 'text': MESSAGE}
+        self.assertTrue(gate.admits_finding(item, finding, verified))
+        for key, bad in [('identity', 'a' * 64), ('blob_sha256', 'a' * 64), ('entity_index', 0),
+                         ('entity_index', True), ('start', row[3] - 1), ('end', row[4] + 1),
+                         ('value_sha256', 'a' * 64)]:
+            self.assertFalse(gate.admits_finding(item, finding | {key: bad}, verified))
+        self.assertFalse(gate.admits_finding(item | {'text': MESSAGE + 'altered'}, finding, verified))
+
+    def test_transport_passes_only_one_verified_detector_row(self):
+        approved = bind()
+        row, = approved
+        keys = ('identity', 'blob_sha256', 'entity_index', 'start', 'end', 'value_sha256')
+        finding = dict(zip(keys, row, strict=True))
+        item = {'identity': row[0], 'blob_sha256': row[1], 'text': MESSAGE}
+
+        def result(details):
+            def worker(*_args, **_kwargs):
+                return json.dumps({'protocol': 1, 'checked': 1, 'findings': [
+                    {'identity': item['identity'], 'details': details},
+                ]}).encode()
+            return worker
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            python = root / '.venv-careops-presidio/bin/python'
+            python.parent.mkdir(parents=True)
+            python.touch()
+            with (
+                patch.object(gate, 'load_rejections', return_value=set()),
+                patch.object(gate, 'load_reviews', return_value={'findings': []}),
+            ):
+                with self.assertRaises(gate.Refusal):
+                    gate.scanner(root, [item], POLICY, result([finding]))
+                gate.scanner(root, [item], POLICY, result([finding]), attribution=approved)
+                with self.assertRaises(gate.Refusal):
+                    gate.scanner(root, [item], POLICY, result([finding, dict(finding, start=0)]),
+                                 attribution=approved)
+
+    def test_unlinked_canonical_address_still_flagged_next_to_verified_span(self):
+        other = '456+elsewhere@users.noreply.github.com'
+        message = MESSAGE.rstrip('\n') + f'\nCo-authored-by: Other <{other}>\n\n'
+        proof, = bind(message=message)
+        self.assertEqual(gate.digest(ADDR), proof[-1])
+        self.assertNotEqual(gate.digest(other), proof[-1])
 
 
 class DestinationTests(unittest.TestCase):
@@ -87,6 +248,50 @@ class DestinationTests(unittest.TestCase):
                     POLICY,
                     lambda _, state=state: json.dumps(state).encode(),
                 )
+
+    def test_explicit_destination_visibility_and_inconsistent_metadata(self):
+        policy = gate.load_destination_policy(POLICY)
+        self.assertEqual("PUBLIC", policy["requiredVisibility"])
+        url = "https://github.com/" + policy["repository"] + ".git"
+        for visibility in ("PRIVATE", "PUBLIC"):
+            candidate = {**policy, "requiredVisibility": visibility}
+            is_private = visibility == "PRIVATE"
+            accepted = {"full_name": policy["repository"], "private": is_private, "visibility": visibility.lower()}
+            self.assertEqual([], gate.destination(url, candidate, lambda _: json.dumps(accepted).encode(), advertise=False))
+            for state in [
+                {**accepted, "private": not is_private},
+                {**accepted, "visibility": "public" if is_private else "private"},
+                {**accepted, "full_name": "other/repo"},
+                {**accepted, "private": 0},
+                {},
+            ]:
+                with self.subTest(visibility=visibility, state=state), self.assertRaises(gate.Refusal):
+                    gate.destination(url, candidate, lambda _, value=state: json.dumps(value).encode(), advertise=False)
+        with self.assertRaises(gate.Refusal):
+            gate.destination(url + "?extra=value", policy, lambda _: b"{}")
+        with self.assertRaises(gate.Refusal):
+            gate.destination(url, {**policy, "requiredVisibility": "UNKNOWN"}, lambda _: b"{}")
+
+    def test_destination_control_required_and_exact(self):
+        policy = gate.load_destination_policy(POLICY)
+        with tempfile.TemporaryDirectory() as directory, patch.object(gate, "HERE", Path(directory)):
+            path = Path(directory) / "destination-policy.json"
+            with self.assertRaises(FileNotFoundError):
+                gate.load_destination_policy(POLICY)
+            for candidate in [
+                {**policy, "repository": "other/repo"},
+                {**policy, "host": "example.invalid"},
+                {**policy, "requiredVisibility": "UNKNOWN"},
+                {**policy, "schemaVersion": True},
+            ]:
+                path.write_text(json.dumps(candidate))
+                with self.assertRaises(gate.Refusal):
+                    gate.load_destination_policy(POLICY)
+            path.write_text(json.dumps(policy)[:-1] + ', "requiredVisibility": "PUBLIC"}')
+            with self.assertRaises(gate.Refusal):
+                gate.load_destination_policy(POLICY)
+            path.write_text(json.dumps(policy))
+            self.assertEqual(policy, gate.load_destination_policy(POLICY))
 
     def test_invalid_push_and_nonbranch_refused(self):
         for payload in [
@@ -554,6 +759,7 @@ installer.main(enable_staged_reviews=True)
                 "pre_push.py",
                 "presidio_scan.py",
                 "presidio-policy.json",
+                "destination-policy.json",
                 "presidio-reviewed-findings.json",
                 "presidio-reviewed-costing.json",
                 "presidio-reviewed-decisions.json",
@@ -606,7 +812,9 @@ installer.main(enable_staged_reviews=True)
                 command, cwd=root, capture_output=True, check=False
             )
             self.assertEqual(0, installed.returncode)
-            self.assertTrue((bundle / "presidio-hook-installation.json").is_file())
+            installed_receipt = json.loads((bundle / "presidio-hook-installation.json").read_text())
+            self.assertEqual("PUBLIC", installed_receipt["requiredDestinationVisibility"])
+            self.assertFalse(installed_receipt["privateDestinationRequired"])
             self.assertEqual((source / "gitleaks-reviewed.ignore").read_bytes(),
                              (bundle / "gitleaks-reviewed.ignore").read_bytes())
             self.assertEqual(before, (bundle / "pre-push.before-presidio").read_text())
@@ -949,6 +1157,31 @@ class RejectedSourceTests(unittest.TestCase):
                 control.unlink()
                 with self.assertRaises(FileNotFoundError):
                     gate.load_rejections(POLICY)
+
+
+class InstallerDestinationSnapshotTests(unittest.TestCase):
+    def test_exact_snapshot_validation(self):
+        installer = module("install_managed")
+        detector = {"repository": "example/fixture", "host": "github.com"}
+        destination = {**detector, "schemaVersion": 1, "requiredVisibility": "PUBLIC"}
+        payload = {
+            "presidio-policy.json": json.dumps(detector).encode(),
+            "destination-policy.json": json.dumps(destination).encode(),
+        }
+        self.assertEqual("PUBLIC", installer.destination_visibility(payload))
+        private = json.dumps({**destination, "requiredVisibility": "PRIVATE"}).encode()
+        self.assertEqual("PRIVATE", installer.destination_visibility({**payload, "destination-policy.json": private}))
+        for raw in (
+            b"{}", b"[]", b"null", b"{",
+            json.dumps({**destination, "schemaVersion": True}).encode(),
+            json.dumps({**destination, "requiredVisibility": "UNKNOWN"}).encode(),
+            json.dumps({**destination, "repository": "other/fixture"}).encode(),
+            json.dumps({**destination, "host": "example.invalid"}).encode(),
+            json.dumps({**destination, "unexpected": True}).encode(),
+            json.dumps(destination).encode()[:-1] + b', "requiredVisibility": "PUBLIC"}',
+        ):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                installer.destination_visibility({**payload, "destination-policy.json": raw})
 
 
 if __name__ == "__main__":

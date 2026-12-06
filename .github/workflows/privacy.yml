@@ -19,22 +19,12 @@ jobs:
     name: Privacy and secrets
     runs-on: >-
       ${{ github.repository == 'edithatogo/careops' &&
-          (
-            (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-              github.ref_protected && 'careops-private-main') ||
-            (github.event_name == 'pull_request' &&
-              github.event.pull_request.head.repo.full_name == github.repository &&
-              github.event.pull_request.base.ref == 'main' &&
-              vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
-              format('careops-private-pr-{0}', github.event.number))
-          ) || 'ubuntu-latest' }}
-    timeout-minutes: >-
-      ${{ github.repository == 'edithatogo/careops' &&
-          github.event_name == 'pull_request' &&
+          github.event_name == 'pull_request' && github.event.repository.private == true &&
           github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.base.ref == 'main' &&
-          (github.event.number == 241 ||
-           vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number)) && 75 || 25 }}
+          github.event.pull_request.base.repo.full_name == github.repository &&
+          vars.CAREOPS_PRIVACY_LOCAL_PR == format('{0}', github.event.number) &&
+          format('careops-privacy-pr-{0}-{1}', github.event.number, github.event.pull_request.head.sha) || 'ubuntu-latest' }}
+    timeout-minutes: 75
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@v2
@@ -78,7 +68,7 @@ jobs:
         run: |
           .venv-careops-privacy/bin/python -I -m unittest discover -s .careops-security -p test_presidio.py -v
           .venv-careops-presidio/bin/python -I .careops-security/qualify_presidio.py
-      - name: Verify private destination and scan changed intermediate text
+      - name: Verify approved destination and scan changed intermediate text
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_REVISION: ${{ github.event.inputs.base_commit || github.event.pull_request.base.sha || github.event.before }}
@@ -93,16 +83,118 @@ jobs:
           TIP_REVISION="$(git rev-parse HEAD)"
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
             [[ "$PR_HEAD_REVISION" =~ ^[a-f0-9]{40}$ ]]
-            test "$(git show -s --format=%P "$TIP_REVISION")" = "$BASE_REVISION $PR_HEAD_REVISION"
+            read -r -a merge_parents <<< "$(git show -s --format=%P "$TIP_REVISION")"
+            test "${#merge_parents[@]}" -eq 2
+            test "${merge_parents[1]}" = "$PR_HEAD_REVISION"
+            # GitHub stacked PRs can use a synthetic merge of the declared
+            # base as the first parent. It must contain the base unchanged.
+            git merge-base --is-ancestor "$BASE_REVISION" "${merge_parents[0]}"
+            test "$(git rev-parse "${merge_parents[0]}^{tree}")" = "$(git rev-parse "$BASE_REVISION^{tree}")"
+            # Extra ancestry must consist only of GitHub's tree-preserving
+            # preview merges, not unscanned intermediate source or messages.
+            synthetic_commits="$(git rev-list "${merge_parents[0]}" --not "$BASE_REVISION")"
+            synthetic_count=0
+            while IFS= read -r synthetic; do
+              [[ -n "$synthetic" ]] || continue
+              synthetic_count=$((synthetic_count + 1))
+              test "$synthetic_count" -le 256
+              read -r -a synthetic_parents <<< "$(git show -s --format=%P "$synthetic")"
+              test "${#synthetic_parents[@]}" -eq 2
+              git merge-base --is-ancestor "${synthetic_parents[1]}" "$BASE_REVISION"
+              test "$(git rev-parse "$synthetic^{tree}")" = "$(git rev-parse "${synthetic_parents[1]}^{tree}")"
+              test "$(git show -s --format=%B "$synthetic")" = "Merge ${synthetic_parents[1]} into ${synthetic_parents[0]}"
+            done <<< "$synthetic_commits"
+            git merge-base --is-ancestor "$BASE_REVISION" "$PR_HEAD_REVISION"
             test "$(git rev-parse "$TIP_REVISION^{tree}")" = "$(git rev-parse "$PR_HEAD_REVISION^{tree}")"
             # The reviewed source range contains the actual PR commits.
             TIP_REVISION="$PR_HEAD_REVISION"
           fi
           git merge-base --is-ancestor "$base" "$TIP_REVISION"
           .venv-careops-privacy/bin/python -I .careops-security/pre_push.py --ci-base "$base" --ci-tip "$TIP_REVISION"
+      - name: Diagnose fixed public policy candidate
+        if: ${{ failure() && github.event_name == 'pull_request' && github.event.number == 384 && github.event.pull_request.head.repo.full_name == github.repository }}
+        env:
+          CANDIDATE_TIP: ${{ github.event.pull_request.head.sha }}
+        run: |
+          .venv-careops-privacy/bin/python -I - <<'PYCODE'
+          import importlib.util
+          import json
+          import os
+          import re
+          from pathlib import Path
+          import subprocess
+
+          root = Path.cwd()
+          source = root / ".careops-security"
+          base = "28d03a7a239fbafcd2b129ac7432705858cfeb66"
+          initial = "452b3f54b3327662f0de3dd671884510cbb7403a"
+          tip = os.environ["CANDIDATE_TIP"]
+          def git(*args):
+              return subprocess.check_output(["git", *args], stderr=subprocess.DEVNULL).decode().strip()
+
+          if (not re.fullmatch(r"[a-f0-9]{40}", tip)
+                  or git("show", "-s", "--format=%P", initial) != base):
+              raise SystemExit("Diagnostic scope mismatch.")
+          for ancestor, descendant in [(initial, tip), (tip, "HEAD")]:
+              subprocess.run(["git", "merge-base", "--is-ancestor", ancestor, descendant],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+          paths = set(git("diff", "--name-only", base, tip).splitlines())
+          allowed = set(git("diff", "--name-only", base, initial).splitlines()) | {
+              ".careops-security/gitleaks-reviewed.ignore",
+              ".careops-security/presidio-reviewed-observatory.json",
+              ".careops-security/source-security-reviewed.json",
+          }
+          commits = git("rev-list", tip, "--not", base).splitlines()
+          if paths != allowed or len(commits) != 7:
+              raise SystemExit("Diagnostic source scope changed.")
+          spec = importlib.util.spec_from_file_location("reviewed_gate", source / "pre_push.py")
+          gate = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(gate)
+          policy = json.loads((source / "presidio-policy.json").read_text())
+          count = 0
+          def command(args, *, data, timeout):
+              global count
+              raw = gate.run(args, data=data, timeout=timeout)
+              payload, response = json.loads(data), json.loads(raw)
+              items = {item["identity"]: item for item in payload["items"]}
+              if (response.get("protocol") != 1 or response.get("error")
+                      or response.get("checked") != len(items)):
+                  raise gate.Refusal("diagnostic_result_unavailable")
+              for group in response["findings"]:
+                  item = items[group["identity"]]
+                  spans = []
+                  for finding in group["details"]:
+                      if gate.review_control_number(item, finding, policy):
+                          continue
+                      count += 1
+                      if count <= 1000:
+                          spans.append([finding["entity_index"], finding["start"], finding["end"]])
+                  if spans:
+                      print(json.dumps({"identity": item["identity"],
+                                        "blob_sha256": item["blob_sha256"],
+                                        "spans": spans}, sort_keys=True))
+              return raw
+
+          def inspect(root, items, policy):
+              try:
+                  gate.scanner(root, items, policy, command=command)
+              except gate.Refusal as error:
+                  if str(error) != "presidio_personal_details_detected":
+                      raise SystemExit("Diagnostic unavailable; refusal retained.") from None
+
+          try:
+              gate.scan_outgoing(root, [(tip, base)], [base], policy, inspect=inspect)
+          except Exception:
+              raise SystemExit("Diagnostic could not cover the fixed public candidate.") from None
+          print(f"Reviewed public candidate range: {count} unresolved findings; metadata only.")
+          if count > 1000:
+              raise SystemExit("Diagnostic metadata bound exceeded.")
+          PYCODE
       - name: Test redacted Gitleaks diagnostics
+        if: always()
         run: .venv-careops-privacy/bin/python -I -m unittest discover -s portfolio-scripts/checks -p test_gitleaks_diagnostics.py -v
       - name: Scan complete history with verified Gitleaks
+        if: always()
         env:
           GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
           GITLEAKS_ARM64_SHA256: e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
