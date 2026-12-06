@@ -41,3 +41,16 @@ bytes; older #384 copies on the LAI branch are superseded, not reintroduced.
 Retain the 27 new LAI paths and reconcile the explicit inventory and track link.
 This is source reconciliation only; old branch checks do not qualify the new
 head. Descendant stacked branches must receive this revision independently.
+
+## LAI receiving runtime correction — 6 December 2026
+
+At `e450486608c33032aac22eb6f30bb3b171d4fc75` the hosted source-boundary suite reported five
+runtime-bootstrap naming/expected-version contract failures (job 145553450411).
+The shared workflow checker rejected the malformed local action reference in
+the qualification job (job 145553450649). Align the five existing setup steps
+with the parent contract, pass EXPECTED_PYTHON explicitly and verify it before
+creating the environment, and use the same exact pinned setup path for the
+qualification job. No new runtime, changed acceptance test, scanner exception
+or activation. Re-run the existing checks against this new head.
+Other OpenGrep findings and the redacted privacy refusal remain open; a source
+fix does not waive those gates. Reconcile the dependent LAI PRs in order.

@@ -5,6 +5,9 @@ set -euo pipefail
 case "${STATIC_TOOLS:-}" in true|false) ;; *) echo 'Invalid static tooling selection.' >&2; exit 1 ;; esac
 case "${AUDIT_TOOLS:-}" in true|false) ;; *) echo 'Invalid audit tooling selection.' >&2; exit 1 ;; esac
 : "${SELECTED_PYTHON:?Verified Python required}"
+: "${EXPECTED_PYTHON:?Exact Python version required}"
+test "$EXPECTED_PYTHON" = '3.15.1'
+"$SELECTED_PYTHON" -I -c 'import os, platform; assert platform.python_version() == os.environ["EXPECTED_PYTHON"]'
 : "${GITHUB_WORKSPACE:?Workspace required}"
 : "${GITHUB_PATH:?Runner path file required}"
 test ! -e .venv-careops-local-ai

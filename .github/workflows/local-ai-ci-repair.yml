@@ -39,9 +39,10 @@ jobs:
         id: local_ai_runtime
         with:
           python-version: '3.15.1'
-      - name: Set up tooling from the checked-out trusted source
+      - name: Select verified repository-local Python
         env:
           SELECTED_PYTHON: ${{ steps.local_ai_runtime.outputs.python-path }}
+          EXPECTED_PYTHON: '3.15.1'
           STATIC_TOOLS: 'true'
           AUDIT_TOOLS: 'false'
         run: bash scripts/local-ai-setup.sh
