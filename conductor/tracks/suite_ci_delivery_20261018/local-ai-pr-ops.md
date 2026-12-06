@@ -113,3 +113,24 @@ inventory, Presidio/Gitleaks and existing owner approval controls.
 
 
 4 December: #384 and #408 are received; #387 branch is reconciled to current main. Preserve the new read-only dispatch and summary boundaries while receiving this continuation. Implement obvious fixes independently of full benchmark completion.
+
+## LAI receiving runtime correction — 6 December 2026
+
+At `e450486608c33032aac22eb6f30bb3b171d4fc75` the hosted source-boundary suite reported five
+runtime-bootstrap naming/expected-version contract failures (job 145553450411).
+The shared workflow checker rejected the malformed local action reference in
+the qualification job (job 145553450649). Align the five existing setup steps
+with the parent contract, pass EXPECTED_PYTHON explicitly and verify it before
+creating the environment, and use the same exact pinned setup path for the
+qualification job. No new runtime, changed acceptance test, scanner exception
+or activation. Re-run the existing checks against this new head.
+Other OpenGrep findings and the redacted privacy refusal remain open; a source
+fix does not waive those gates. Reconcile the dependent LAI PRs in order.
+
+### LAI-10 strict typing correction — 6 December 2026
+
+Exact job 145553937319 at `03d0d7f2ab0b9b25606ba23dfa7b1d3a176ea15a` reported a truthiness-test-of-none-union
+diagnostic for the executable search path. Explicitly distinguish absent and
+empty strings; retain the existing negative test for both and the same refusal
+before any process or file is created. Receive the hardened runtime setup from
+#387. No benchmark execution or new model performance is claimed.

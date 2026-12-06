@@ -18,6 +18,7 @@ runs:
       shell: bash
       env:
         SELECTED_PYTHON: ${{ steps.runtime.outputs.python-path }}
+        EXPECTED_PYTHON: '3.15.1'
         STATIC_TOOLS: ${{ inputs.static-tools }}
         AUDIT_TOOLS: ${{ inputs.audit-tools }}
       run: bash scripts/local-ai-setup.sh

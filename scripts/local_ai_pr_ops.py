@@ -18,7 +18,7 @@ def review(diff: str, command: str, root: Path, cli: Path, work: Path) -> str:
     if len(diff.encode()) > 8000:
         raise LocalAIError("PR diff exceeds the bounded candidate limit")
     search_path = os.environ.get("PATH")
-    if not search_path:
+    if search_path is None or search_path == "":
         raise LocalAIError("Host executable search path unavailable")
     work.mkdir(parents=True, exist_ok=True)
     input_path, output_path = work / "review.diff", work / "review.md"
