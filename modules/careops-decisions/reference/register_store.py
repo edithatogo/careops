@@ -52,7 +52,7 @@ class SQLiteRegisterStore:
         return store
 
     @contextmanager
-    def _transaction(self, *, write: bool) -> Generator[sqlite3.Connection, None, None]:
+    def _transaction(self, *, write: bool) -> Generator[sqlite3.Connection]:
         with closing(sqlite3.connect(self._uri, uri=True, autocommit=True, timeout=0)) as connection:
             connection.execute("PRAGMA synchronous=FULL")
             connection.execute("BEGIN IMMEDIATE" if write else "BEGIN")

@@ -259,3 +259,14 @@ nonempty runtime-text predicate through an object-typed function boundary;
 reuse it for required text. Preserve identity, missing-context and freshness
 semantics; no new suppressions or removed negative controls. Requalify exact
 head before selecting ty as the sole active checker.
+
+### Full static gate correction — 6 December 2026
+
+The all-six strict ty comparison and negative controls passed at 9947fb191b69ae301847101ea2ce8af1457cb6f0
+(run 47594656089). The broader Decisions Reference safety job 145909112358
+reported UP043 and four I001 findings. Apply the exact Ruff suggested default
+generator annotation and import ordering changes; maintain all behavioral
+assertions, type guards and original provenance. Re-run both the broader
+static gate and strict typing matrix at the next head. The shared filelock,
+privacy and offline runner gates remain separate; no checker removal or
+receiving-main claim is established by this correction.

@@ -1,8 +1,8 @@
 """Synthetic governance packet contract tests; no live records or providers."""
 import unittest
-from typing import override
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from typing import override
 
 from reference.governance_packet import (
     ActionRecord,

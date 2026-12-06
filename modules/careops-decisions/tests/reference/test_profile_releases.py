@@ -1,8 +1,8 @@
 """Synthetic approval binding; no CHHHS live identities or instruments."""
 import unittest
-from typing import override
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta, timezone
+from typing import override
 
 from reference.delegations import Context, Grant, Profile
 from reference.profile_releases import (

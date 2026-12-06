@@ -1,8 +1,8 @@
 """Synthetic authority tests; no real person or live delegation is configured."""
 import unittest
-from typing import override
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from typing import override
 from zoneinfo import ZoneInfo
 
 from reference.delegations import Context, Grant, Profile, check_authority
