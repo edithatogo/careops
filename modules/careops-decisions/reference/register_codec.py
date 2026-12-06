@@ -81,7 +81,8 @@ def decode_revision(payload: str) -> Revision:
 
 def encode_revision(revision: Revision) -> str:
     """Write canonical UTC JSON; validate the wire representation before storage."""
-    data: dict[str, object] = asdict(revision)
+    # Dataclass field names are strings; retain a fresh mutable mapping.
+    data: dict[str, object] = dict(asdict(revision))
     for key in TIME_FIELDS:
         value: object = data[key]
         if not isinstance(value, datetime) or value.utcoffset() is None:

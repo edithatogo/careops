@@ -166,7 +166,7 @@ def evaluate_optional_snapshot(
         raise ValueError("max_age must be positive")
     if snapshot is None:
         return ProviderStatus.ABSENT
-    identity = (
+    identity: tuple[object, ...] = (
         snapshot.provider_id,
         snapshot.contract_version,
         snapshot.snapshot_id,

@@ -1,5 +1,6 @@
 """Synthetic authority tests; no real person or live delegation is configured."""
 import unittest
+from typing import override
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -8,6 +9,7 @@ from reference.delegations import Context, Grant, Profile, check_authority
 
 
 class DelegationTest(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         self.at = datetime(2026, 9, 22, tzinfo=UTC)
         self.start = self.at - timedelta(days=1)

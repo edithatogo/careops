@@ -1,6 +1,7 @@
 """Synthetic tests for standalone packet qualification and fail-closed authority."""
 import hashlib
 import unittest
+from typing import override
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
@@ -21,6 +22,7 @@ from reference.packet_qualification import (
 
 
 class StandalonePacketQualificationTests(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         self.now = datetime(2026, 11, 14, 8, tzinfo=UTC)
         minutes = MinutesRevision("minutes-syn-1", "meeting-syn-1", 1, "a" * 64, False)
@@ -156,7 +158,7 @@ class StandalonePacketQualificationTests(unittest.TestCase):
         bad_evidence: object = {"state": "qualified"}
         self.assertEqual(
             evaluate_authority_boundary(
-                bad_evidence,  # type: ignore[arg-type]
+                bad_evidence,
                 expected_mapping_version="test:mapping-v1",
                 now=self.now,
             ),

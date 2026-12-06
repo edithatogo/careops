@@ -1,5 +1,6 @@
 """Synthetic governance packet contract tests; no live records or providers."""
 import unittest
+from typing import override
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
@@ -20,6 +21,7 @@ from reference.governance_packet import (
 
 
 class GovernancePacketTests(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         self.minutes = MinutesRevision("minutes-syn-1", "meeting-syn-1", 1, "a" * 64, False)
         self.agenda = AgendaItem("agenda-syn-1", "meeting-syn-1", 1)

@@ -4815,13 +4815,13 @@
       "sha256": "d67509d0057006be67f557ea04df4b8bdd8b7f4ef5e030e979a68d17cc8f0563"
     },
     "reference/governance_packet.py": {
-      "sha256": "61c1e0a022c9d4a718d731348134652f16ba7f991c317b911d9cfd09e4063e76"
+      "sha256": "1b175d23c8a064be37a73983a068351d5acca9d9bfdeb232e84738ecd08bc184"
     },
     "reference/packet-qualification.md": {
       "sha256": "0ecb24641429b520e15d722e5dc8322fe545751eac6741fcf980f46579508754"
     },
     "reference/packet_qualification.py": {
-      "sha256": "f023d7b826e4366b729affd3464e6b6657d6925d97ecea53d7b85ac3fe62c482"
+      "sha256": "ff03cd920c345c6d601bc1b338bbdfffea5f6618b390d798095079370aeeb22c"
     },
     "reference/profile-releases.md": {
       "sha256": "c019af10961def5c4766e77db4da96b25a31fbdefa8266d0ec6153a636973fa0"
@@ -4842,10 +4842,10 @@
       "sha256": "0126bec89865143885499b056c80cf304dd23594e1ac336c883d6836d213b0b4"
     },
     "reference/register_codec.py": {
-      "sha256": "7a194c1dd48a009c05ba0e6781de6742735ceccbc2a4161a0d6ce5ef7eb1d78c"
+      "sha256": "56690987f9b893db50b050ad529cdcbc7525af49592f56f0d3b70acc8f720137"
     },
     "reference/register_store.py": {
-      "sha256": "19ce0f3fbc467480822521c1382c1efefd6e2cbe72be56b610b4e92f42169454"
+      "sha256": "80e04eee5f8971d92974b5bf5831d1598c6d03d685379bf9213f40cef6993155"
     },
     "renovate.json": {
       "sha256": "fd3c0a90835dede42ab0d70fadb368d3dded533074610ab92034000e70baefe6"
@@ -5214,28 +5214,28 @@
       "sha256": "5acc3620fd89be8b2f3eaa0a5c8e5fd79fabafaf0ba0141143b4634c7676f346"
     },
     "tests/reference/test_delegations.py": {
-      "sha256": "7e53c9c9d43c763dd4173c062d3a3331071232a60924b88d6daa534df0613a01"
+      "sha256": "15b78b920793c192b782f5caf2d51f538f7e6dbfcb2e0bca08c209c08735d5ff"
     },
     "tests/reference/test_governance_packet.py": {
-      "sha256": "5565c99465fdc2bad5231776336600a84f6546ac1b7ee433f68e0cdc54a725c5"
+      "sha256": "ccb4530855733bb320f43ac4b1904f75bfe5f3fd4c3f59fa23aa2732459da3c4"
     },
     "tests/reference/test_lock_pairing.py": {
       "sha256": "3488844ec64f363d7437c8c2f04bf5979a118a0539cebd8f07e98a0bda2d431a"
     },
     "tests/reference/test_packet_qualification.py": {
-      "sha256": "b6e88bd194259026b664071f75cdfdb728a559f97c66f33f7744b88c160838aa"
+      "sha256": "ba54b20c17435ff4a23305195e5add8582b79faeddba486bcf2f38454c5cfcbf"
     },
     "tests/reference/test_profile_releases.py": {
-      "sha256": "2cd4511768f9ea98687d7c88d725741b374d7e856a5df50f1cd24303af86f941"
+      "sha256": "6d1adbd78848c3439b470268fe705feb74c0a3a3a50921bc72fa4d7b29ca425e"
     },
     "tests/reference/test_register.py": {
-      "sha256": "f4d40011cc8163050815616aa628beff1be22d67a4fcfccb45d293981620b5ff"
+      "sha256": "3588d19c11b0d4e160d007c4e886d28b318195881a5c1221700e2e74b78d0ff0"
     },
     "tests/reference/test_register_codec.py": {
-      "sha256": "a4aba31c9896ed4c898fbf71340a2778572f8813f6aee6d718c62684fa64468d"
+      "sha256": "0b5000e7610227003075141b5c273fd05328568d7817111f71772a7248f9a8a7"
     },
     "tests/reference/test_register_store.py": {
-      "sha256": "557335877c6307bb78b280b4d6e4be0a79c65103f866c4aa6c90e0c8822a04ac"
+      "sha256": "eb56df58628d7ee8605552bb5ac13601aff2a87815bb62b07e5d89c6df6d8899"
     },
     "tests/release/test_native_package.py": {
       "sha256": "fac3b60a66ef59f0c57fc794b8a870b1081851c73236bb097e2bd2cb155e5f43"

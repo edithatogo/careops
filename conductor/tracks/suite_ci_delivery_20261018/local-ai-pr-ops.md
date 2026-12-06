@@ -239,3 +239,15 @@ Exact new-head source/negative-control, module and full receiving qualification
 remain required. The root migration job 145903745956 passed its two source
 scopes and both synthetic negative controls; Decisions remediation and
 independent ty-only replacement remain open.
+
+## Decisions strict ty continuation — 6 December 2026
+
+At c1d365ee4af50ef6300bc9677f9ab43c4a7457ee, hosted job 145906884324 passed all three Approve scopes;
+145906884280 passed both portfolio scopes and the negative controls. Job
+145906884265 retained 25 Decisions source/test diagnostics. Preserve runtime
+type and authority checks across the object boundary, use an explicit mutable
+mapping for dataclass serialization and the generator return annotation for the
+transaction context, and keep all original malformed-input assertions and
+setup overrides. Update maintained source hashes only; imported provenance is
+unchanged. The new head still requires exact-host comparison and module checks.
+No type checker removed, no new diagnostic suppression or native action.

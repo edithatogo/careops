@@ -1,5 +1,6 @@
 """Synthetic approval binding; no CHHHS live identities or instruments."""
 import unittest
+from typing import override
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta, timezone
 
@@ -13,6 +14,7 @@ from reference.profile_releases import (
 
 
 class ReleaseTest(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         self.at = datetime(2026, 9, 22, tzinfo=UTC)
         self.before = self.at - timedelta(days=1)

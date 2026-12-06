@@ -56,8 +56,13 @@ class PacketQualification:
     reason: str
 
 
+def _has_runtime_type(value: object, expected: type[object]) -> bool:
+    # A host-resolved record can still contain values violating annotations.
+    return isinstance(value, expected)
+
+
 def evaluate_authority_boundary(
-    evidence: AuthorityEvidence | None,
+    evidence: object,
     *,
     expected_mapping_version: str,
     now: datetime,
@@ -68,28 +73,28 @@ def evaluate_authority_boundary(
     classification does not prove that the host authenticated the snapshot and
     does not grant permission to make or record a decision.
     """
-    if not isinstance(expected_mapping_version, str) or not expected_mapping_version.strip():
+    if not _has_runtime_type(expected_mapping_version, str) or not expected_mapping_version.strip():
         return AuthorityStatus.SOURCE_UNVERIFIED
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
     if evidence is None:
         return AuthorityStatus.MISSING
     if not isinstance(evidence, AuthorityEvidence):
-        return AuthorityStatus.UNSUPPORTED_STATE  # type: ignore[unreachable]
-    if not isinstance(evidence.state, str) or evidence.state != "qualified":
+        return AuthorityStatus.UNSUPPORTED_STATE
+    if not _has_runtime_type(evidence.state, str) or evidence.state != "qualified":
         return AuthorityStatus.UNSUPPORTED_STATE
     if evidence.mapping_version != expected_mapping_version:
         return AuthorityStatus.MAPPING_MISMATCH
     if (
-        not isinstance(evidence.authority_reference, str)
+        not _has_runtime_type(evidence.authority_reference, str)
         or not evidence.authority_reference.strip()
-        or not isinstance(evidence.source_sha256, str)
+        or not _has_runtime_type(evidence.source_sha256, str)
         or not _SHA256.fullmatch(evidence.source_sha256)
-        or not isinstance(evidence.source_bytes, bytes)
+        or not _has_runtime_type(evidence.source_bytes, bytes)
         or not evidence.source_bytes
         or hashlib.sha256(evidence.source_bytes).hexdigest() != evidence.source_sha256
-        or not isinstance(evidence.effective_from, datetime)
-        or not isinstance(evidence.effective_until, datetime)
+        or not _has_runtime_type(evidence.effective_from, datetime)
+        or not _has_runtime_type(evidence.effective_until, datetime)
     ):
         return AuthorityStatus.SOURCE_UNVERIFIED
     start, end = evidence.effective_from, evidence.effective_until
@@ -129,14 +134,14 @@ def qualify_standalone_packet(
         return PacketQualification(
             PacketStatus.INVALID_PACKET, AuthorityStatus.MISSING, "existing packet identity validation failed"
         )
-    if not isinstance(source_bytes, bytes) or not source_bytes:
+    if not _has_runtime_type(source_bytes, bytes) or not source_bytes:
         return PacketQualification(
             PacketStatus.MISSING_SOURCE, AuthorityStatus.MISSING, "immutable source bytes are required"
         )
     if (
-        not isinstance(contract_version, str)
+        not _has_runtime_type(contract_version, str)
         or not contract_version.strip()
-        or not isinstance(expected_contract_version, str)
+        or not _has_runtime_type(expected_contract_version, str)
         or not expected_contract_version.strip()
         or contract_version != expected_contract_version
     ):
@@ -145,7 +150,7 @@ def qualify_standalone_packet(
         )
     actual_hash = hashlib.sha256(source_bytes).hexdigest()
     if (
-        not isinstance(claimed_source_sha256, str)
+        not _has_runtime_type(claimed_source_sha256, str)
         or not _SHA256.fullmatch(claimed_source_sha256)
         or claimed_source_sha256 != actual_hash
     ):
