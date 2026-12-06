@@ -16,6 +16,13 @@ Owner: Integration architect, to be named. All tasks planned.
 Each optional adapter can remain explicitly deferred with an accepted absence
 path. Do not require the whole portfolio for an Approve/Decisions deployment.
 
+## DocuSign integration elaboration — 3 December 2026
+
+[Approve DocuSign reconciliation track](../../../careops-approve/conductor/tracks/docusign_reconciliation_20261203/index.md)
+elaborates the planned optional N09.02/03/04/05/09/10 interfaces without transferring
+native authority or closing any N09 task. See #376 and #377. No native activation
+or premium dependency is implied.
+
 ## N09.04 AHPRA registration-monitoring elaboration — 13 November 2026
 
 The optional [registration assurance Conductor track](../registration_assurance_20261113/index.md) provides the detailed source qualification, typed observation, state/identity, standalone adapter, native review, privacy, testing and staged commissioning contract for N09.04. Its prototype source and public autocomplete endpoint are *not* accepted as an authoritative registration-status feed. Existing N03 Decisions register and native CGov authority remain unchanged. The 26 RA work tasks are **planned**, not completed by this N09 link, and the existing N09.04 item stays unchecked.
