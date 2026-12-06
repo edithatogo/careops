@@ -115,3 +115,18 @@ external links, operational data, native writes or claim of reproducible XLSX
 archive bytes. Workbook qualification runs in its own exact environment; the
 standard-library snapshot suite remains dependency-free. No new lock or
 premium requirement. Native adapters and optional Parquet remain separate.
+
+### Shared flow inventory adapter — 6 December 2026
+
+Hosted RIMS job 145906435574 at e92bb85841f07536d1cc383b5d35617775b018cd passed 12 typed snapshot tests and
+three workbook qualification tests using the exact existing runtime lock.
+Reuse the existing source-only flow-admission report for the first flow
+inventory export. Bind selected archive hash, caller completeness, exact
+metadata fields, source-only flags and reconciled counts; retain errors,
+unknown and premium dependency candidates as evidence, not approvals.
+Reject duplicate identities, raw parameters, invalid metadata and incomplete
+scope. Feed the same typed snapshot into JSON/CSV and XLSX; add an archive
+fixture and workbook parity control. This is flow-level inventory, not an
+action/edge-level graph, live export, native verification or publication.
+Next apply the shared path to SharePoint schema inventories and separately
+qualified record snapshots; native read and action graph work remain open.

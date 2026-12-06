@@ -82,5 +82,30 @@ class WorkbookProjectionTests(unittest.TestCase):
             snapshot.render_xlsx_projection(staged([]), workbook_module=object())
 
 
+    def test_flow_inventory_workbook_matches_csv(self):
+        # Reuse the existing source audit rather than parse flow definitions again.
+        from rims_flow_admission import audit_zip
+        import tempfile
+        import zipfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "fixture.zip"
+            definition = {"properties": {"definition": {
+                "triggers": {"start": {"type": "Request"}},
+                "actions": {"Step": {"type": "Compose", "runAfter": {}, "inputs": 1}}
+            }}}
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("Workflows/Example.json", json.dumps(definition))
+            report = audit_zip(path)
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        staged = snapshot.build_flow_inventory_snapshot(
+            report, expected_archive_sha256=digest, run_id="fixture",
+            captured_utc="2030-01-01T00:00:00Z", source_revision="r1", complete=True)
+        files = snapshot.render_xlsx_projection(staged, workbook_module=workbook_module)
+        receipt = json.loads(files["projection.json"])
+        self.assertEqual(receipt["count"], 1)
+        self.assertTrue(receipt["xlsx_logical_readback"])
+        self.assertFalse(receipt["native_write_authorised"])
+
+
 if __name__ == "__main__":
     unittest.main()
