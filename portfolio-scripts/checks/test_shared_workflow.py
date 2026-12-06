@@ -219,5 +219,34 @@ class SharedCallerLock(unittest.TestCase):
             self.assertNotEqual(run().returncode, 0)
 
 
+
+class StrictTyCutover(unittest.TestCase):
+    def test_six_source_scopes_use_pinned_ty_without_changing_their_ruff_scope(self):
+        scopes = (
+            ("native-m365-roadmap", "3.13", "scripts/validate_native_roadmap.py tests/native_roadmap"),
+            ("pilot-profiles", "3.13", "scripts/pilot_profiles.py tests/pilot_profiles"),
+            ("approve-reference", "3.15", "reference tests/reference"),
+            ("approve-studio", "3.15", "pilot/studio_store.py pilot/studio_server.py tests/studio"),
+            ("approve-m365-pilot", "3.15", "scripts/build_m365_pilot.py tests/m365_pilot"),
+            ("fcd-source", "3.15", "reference tests/reference"),
+        )
+        for workflow, target, scope in scopes:
+            with self.subTest(workflow=workflow):
+                document = yaml.safe_load((ROOT / ".github/workflows" / (workflow + ".yml")).read_text())
+                scripts = [step.get("run", "") for job in document["jobs"].values()
+                           for step in job.get("steps", [])]
+                selected = [script for script in scripts
+                            if "check --error all" in script and scope in script]
+                self.assertEqual(len(selected), 1)
+                script = selected[0]
+                self.assertIn("set -euo pipefail", script)
+                self.assertIn('tools --tool ty --work "$RUNNER_TEMP/careops-static-ty"', script)
+                self.assertIn('= "1.0.0"', script)
+                self.assertIn('--python "$(command -v python)"', script)
+                self.assertIn("--python-version " + target + " " + scope, script)
+                self.assertIn("python -m ruff check", script)
+                self.assertNotIn("mypy", script)
+
+
 if __name__ == '__main__':
     unittest.main()

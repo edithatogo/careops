@@ -62,8 +62,11 @@ jobs:
         python -m pip install --require-hashes -r requirements-ci.lock
     - name: Static checks
       run: |
+        set -euo pipefail
         python -m ruff check --config reference/pyproject.toml pilot/studio_store.py pilot/studio_server.py tests/studio
-        python -m mypy --config-file reference/pyproject.toml pilot/studio_store.py pilot/studio_server.py tests/studio
+        ty_bin="$(python "$GITHUB_WORKSPACE/scripts/local_ai_common.py" tools --tool ty --work "$RUNNER_TEMP/careops-static-ty")"
+        test "$("$ty_bin" --version | cut -d ' ' -f 2)" = "1.0.0"
+        "$ty_bin" check --error all --python "$(command -v python)" --python-version 3.15 pilot/studio_store.py pilot/studio_server.py tests/studio
         node --check pilot/workflow-studio/app.js
     - name: Storage and HTTP integration tests
       run: |

@@ -270,3 +270,18 @@ assertions, type guards and original provenance. Re-run both the broader
 static gate and strict typing matrix at the next head. The shared filelock,
 privacy and offline runner gates remain separate; no checker removal or
 receiving-main claim is established by this correction.
+
+## LAI-07 active invocation migration candidate — 6 December 2026
+
+The six comparison scopes and synthetic argument/return negative controls
+passed on #407 at 9947fb191b69ae301847101ea2ce8af1457cb6f0 (run
+47594656089). Start the source cutover using the qualified ty 1.0.0 artifact
+and existing SHA-256-verified tool provisioner. The six parent workflow
+static jobs retain exact analysis scopes, selected interpreters, Ruff,
+behavioral tests and coverage. Use a parsed-workflow regression to prove the
+six invocations remain strict and version-pinned. Keep the side-by-side
+comparison, canary and current exact locks until coordinated #409 refresh
+regenerates and verifies them; this is partial active invocation cutover,
+not removal of mypy from the full dependency graph. Retain source receipts.
+The latest requested ty 1.1.0 and Python 3.15.2 require separate exact
+qualification through #409/#420; no floating versions or new inference use.
