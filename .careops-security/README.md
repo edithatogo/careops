@@ -19,6 +19,17 @@ Use the CLI for repository work, as specified in [AGENTS.md](../AGENTS.md).
 Review exact bytes, file paths, base and destination before transfer. Do not
 use direct API or connector writes to avoid a refused local guard. Use normal
 protected PR checks; the hosted privacy job runs on a disposable GitHub runner.
+
+On a protected public `main` push, the host can recognize one narrow form of
+attribution. It verifies the exact GitHub-signed single-parent squash message
+and the merged PR, then checks that the email is both a GitHub no-reply address
+for an associated public author and that author's exact email in the public PR
+commits. Only that email span in the final `Co-authored-by:` block is accepted;
+the rest of the message and every other selected object remain subject to the
+scanner. This proof is constructed in memory from unauthenticated, read-only
+GitHub metadata; the workflow gets no new token permissions.
+Missing or inconsistent proof leaves the finding in place. Local pushes, PR
+checks, manual scans, and source files do not receive this treatment.
 Repository access and disclosure remain subject to the owner's current policy.
 
 
