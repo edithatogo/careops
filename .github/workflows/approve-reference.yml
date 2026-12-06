@@ -62,8 +62,11 @@ jobs:
         python -m pip install --require-hashes -r requirements-ci.lock
     - name: Static quality
       run: |
+        set -euo pipefail
         python -m ruff check --config reference/pyproject.toml reference tests/reference
-        python -m mypy --config-file reference/pyproject.toml reference tests/reference
+        ty_bin="$(python "$GITHUB_WORKSPACE/scripts/local_ai_common.py" tools --tool ty --work "$RUNNER_TEMP/careops-static-ty")"
+        test "$("$ty_bin" --version | cut -d ' ' -f 2)" = "1.0.0"
+        "$ty_bin" check --error all --python "$(command -v python)" --python-version 3.15 reference tests/reference
     - name: Behavioural safety and full branch coverage
       run: |
         python -m coverage run --branch --source=reference -m unittest discover -s tests/reference -v

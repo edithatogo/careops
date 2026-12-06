@@ -60,8 +60,11 @@ jobs:
         run: python -m pip install --require-hashes -r requirements-ci.lock
       - name: Strict static checks
         run: |
+          set -euo pipefail
           python -m ruff check --config tests/native_roadmap/pyproject.toml scripts/validate_native_roadmap.py tests/native_roadmap
-          python -m mypy --config-file tests/native_roadmap/pyproject.toml scripts/validate_native_roadmap.py tests/native_roadmap
+          ty_bin="$(python "$GITHUB_WORKSPACE/scripts/local_ai_common.py" tools --tool ty --work "$RUNNER_TEMP/careops-static-ty")"
+          test "$("$ty_bin" --version | cut -d ' ' -f 2)" = "1.0.0"
+          "$ty_bin" check --error all --python "$(command -v python)" --python-version 3.13 scripts/validate_native_roadmap.py tests/native_roadmap
       - name: Planning regressions and actual track validation
         run: |
           python -m unittest discover -s tests/native_roadmap -v

@@ -62,8 +62,11 @@ jobs:
           python -m pip install --require-hashes -r requirements-ci.lock
       - name: Strict static checks
         run: |
+          set -euo pipefail
           python -m ruff check --config tests/m365_pilot/pyproject.toml scripts/build_m365_pilot.py tests/m365_pilot
-          python -m mypy --config-file tests/m365_pilot/pyproject.toml scripts/build_m365_pilot.py tests/m365_pilot
+          ty_bin="$(python "$GITHUB_WORKSPACE/scripts/local_ai_common.py" tools --tool ty --work "$RUNNER_TEMP/careops-static-ty")"
+          test "$("$ty_bin" --version | cut -d ' ' -f 2)" = "1.0.0"
+          "$ty_bin" check --error all --python "$(command -v python)" --python-version 3.15 scripts/build_m365_pilot.py tests/m365_pilot
       - name: Behaviour and committed-source parity
         run: |
           python -m coverage run --branch --source=scripts.build_m365_pilot -m unittest discover -s tests/m365_pilot -v
