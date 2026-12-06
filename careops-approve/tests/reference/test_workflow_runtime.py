@@ -19,6 +19,11 @@ from reference.workflow_runtime import (
 )
 
 
+# A negative test supplies a deliberately malformed node without conversion.
+def malformed_node_type(value: object) -> NodeType:
+    return cast(NodeType, value)
+
+
 def linear_workflow(*, middle_kind: NodeType = NodeType.HUMAN_REVIEW) -> Workflow:
     middle = Node(
         "review",
@@ -146,7 +151,7 @@ class WorkflowRuntimeTest(unittest.TestCase):
         good = linear_workflow()
         unsupported = replace(
             good,
-            nodes=(Node("intake", cast(NodeType, "unknown")), Node("done", NodeType.END)),
+            nodes=(Node("intake", malformed_node_type("unknown")), Node("done", NodeType.END)),
             transitions=(Transition("intake", "done"),),
         )
         no_role = linear_workflow()

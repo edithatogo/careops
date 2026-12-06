@@ -8,7 +8,7 @@ from http.client import HTTPConnection
 from json import loads
 from pathlib import Path
 from threading import Thread
-from typing import cast
+from typing import cast, override
 from unittest.mock import patch
 
 from pilot.studio_server import ASSETS, StudioServer, main
@@ -33,6 +33,7 @@ def draft() -> dict[str, object]:
 
 
 class ServerTests(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name) / "root"
@@ -47,6 +48,7 @@ class ServerTests(unittest.TestCase):
         self.thread = Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.01})
         self.thread.start()
 
+    @override
     def tearDown(self) -> None:
         self.server.shutdown()
         self.thread.join(timeout=5)

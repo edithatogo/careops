@@ -224,3 +224,18 @@ Preserve actual receiving privacy/security, type-scope and native-write gates.
 Portfolio job [144239110495](https://github.com/edithatogo/careops/actions/runs/47102357369/job/144239110495) at `6fe26036083974c1b5978d01a927ed4a049ac79e` reports mypy=0 and ty=0 in both existing portfolio scopes. Both tools reject the fictional wrong return/argument fixture (exit 1). The pinned ty binary reports `invalid-explicit-return` and `invalid-argument-type`, not the previously assumed `invalid-return-type`. Match the observed exact error categories; retain both exit checks and both independent type failures. Re-run the affected hosted comparison and resolve remaining Approve/Decisions scope differences before removing their existing checkers. No relaxation or inferred successful new head.
 
 6 December: receive #404 at 8736980e870a0bc1c025fc47cb70be0591fd5fe2, preserving the exact runtime bootstrap and all six comparison scopes. Retain the previous root test corrections and the measured diagnostic labels. Current-head qualification and remaining Approve/Decisions remediation precede removal of their existing checkers.
+
+## Approve strict ty remediation — 6 December 2026
+
+Hosted comparison job 145903745932 at 203cc091f4f97b14c61a5ea586aaed33169952d5 showed
+Approve M365 passing both checkers; reference and Studio had eleven diagnostic
+instances. Keep the exact runtime worker/definition enum checks using an
+object-typed validation boundary, preserve the original malformed enum/node
+test inputs through explicit test-only object boundaries, and decorate the
+existing inherited setup/teardown and HTTP logging methods. No production
+validation is removed, no diagnostics suppressed, no assertion changed.
+Update maintained-file digests only; preserve imported provenance.
+Exact new-head source/negative-control, module and full receiving qualification
+remain required. The root migration job 145903745956 passed its two source
+scopes and both synthetic negative controls; Decisions remediation and
+independent ty-only replacement remain open.

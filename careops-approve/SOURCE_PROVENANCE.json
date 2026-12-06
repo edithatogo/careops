@@ -2193,7 +2193,7 @@
       "sha256": "756cc9e506ae4ee1a6f6c0507088b5cfc0dc8ba350fb2d2d46f1ffa72033adb6"
     },
     "pilot/studio_server.py": {
-      "sha256": "172a07657f33c8fc3dce518a6cf99402dfb2bab90803290376190946e041e007"
+      "sha256": "6ea362fc553c8c3802a729f861d3a2f22ac44b093b23a87ebad37b512452a02a"
     },
     "pilot/studio_store.py": {
       "sha256": "6b37d4461411ac3a93369e58257a93409f3216cbff721067c3361e83dd2e568a"
@@ -2223,7 +2223,7 @@
       "sha256": "76553b18588d802d5a953f7bb102237c850789070adb7dd36e475ecbeee98615"
     },
     "reference/credentialing_checks.py": {
-      "sha256": "c8cd6602c90069bf16b7821f1e0aa5bd562bfc13b1e6dfc86720144bb8a2da28"
+      "sha256": "40898c8bbcba485b3227aaf5d44fa3ba3b6348e95d95d4485111b6bec16a187b"
     },
     "reference/pyproject.toml": {
       "sha256": "0442aa3928ae33392e72be4a825d47bf974f82190470e37ffb1be4070ebc03dc"
@@ -2397,10 +2397,10 @@
       "sha256": "71466a4dba1d67eb9125c2562a016774535fc8d8cbb1b69c01d2f33c4279292f"
     },
     "tests/reference/test_check_jobs.py": {
-      "sha256": "5f42efb96fc1713de500b82155e1fc633eac49ff481d1b990a7d25d32fad528e"
+      "sha256": "982c9dff084918affc67e5c2f88e96fdfd8bbf00f51b288f4a181c5837382c63"
     },
     "tests/reference/test_credentialing_checks.py": {
-      "sha256": "4251c942a76fa05198cd403b51aa142d3c8331a62dbcf4bf7150edcf2e62f27c"
+      "sha256": "dbcaa1d791d20ce3802ebffff1789877d90acac6ebb36c738f3b6089f95fb07d"
     },
     "tests/reference/test_workflow_compiler.py": {
       "sha256": "b38133efcc4657a5f50b9647d5afd44ab13cc6fe1aa54d2392fc3bcba52b5d03"
@@ -2409,7 +2409,7 @@
       "sha256": "9f7b06fb89e36276226efc3c006bbc75ad49e0b556b5942608a19783c7a1fe77"
     },
     "tests/reference/test_workflow_runtime.py": {
-      "sha256": "ba138bbf1eb48bdb3c00f67dd4c0309d44405804d68dec3f8dc643d141358121"
+      "sha256": "8994b84df14800ad94a1783e6f34678228a7c48a978ba3bddee4a5b39925fc47"
     },
     "tests/reference/test_workflow_service.py": {
       "sha256": "743ffe28841f8a6fda2aa93ea6dd51e455882ea1749f88afea9ba6cabb517738"
@@ -2418,10 +2418,10 @@
       "sha256": "8e5377223d5bc90758c2ea9b6367527c734c1dc175726066887c11084a095686"
     },
     "tests/studio/test_server.py": {
-      "sha256": "8ac4251c0a8786ac820026d0d28c2a8e7e5ac28e95772e730504fc222a455189"
+      "sha256": "2d92c0c11ba8314f5bf1da57eb71e39b7aa8509f23ace42f5667eaea4ac269a8"
     },
     "tests/studio/test_store.py": {
-      "sha256": "1799afcaff2f8097bbd824a51a64fa96ffe89c3818ba3a9b6bdbfdcd7f932ac2"
+      "sha256": "c0a35035b7a36c286b448c92c2ad02a55b6efcb131d72cf7ec9cba12408a962a"
     },
     "tooling/pacx-fork-build.md": {
       "sha256": "3cfb800acc2f5c843f5be535cfc4ed26f245e7fb85de4af6045cc93fecae8385"

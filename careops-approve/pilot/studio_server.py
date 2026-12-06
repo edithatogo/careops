@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from re import fullmatch
 from sqlite3 import Error as DatabaseError
-from typing import cast
+from typing import cast, override
 from urllib.parse import urlsplit
 
 from pilot.studio_store import MAX_BYTES, Conflict, StudioStore, canonical, parse_document
@@ -50,6 +50,7 @@ class StudioHandler(BaseHTTPRequestHandler):
     def app(self) -> StudioServer:
         return cast(StudioServer, self.server)
 
+    @override
     def log_message(self, format: str, *args: object) -> None:
         # URLs and exception strings can contain sensitive values; do not log them.
         return

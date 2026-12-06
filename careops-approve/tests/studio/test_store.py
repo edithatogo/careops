@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
 from threading import Barrier
-from typing import cast
+from typing import cast, override
 from unittest.mock import patch
 
 from pilot.studio_store import MAX_BYTES, Conflict, StudioStore, canonical, digest, parse_document
@@ -31,6 +31,7 @@ def definition(version: str = "1.0.0") -> dict[str, object]:
 
 
 class StoreTests(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
