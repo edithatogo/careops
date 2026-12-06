@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   source:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') || (github.event.pull_request.base.ref == 'main' && vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number)) }}
     name: Public source boundary
     runs-on: >-
       ${{ github.repository == 'edithatogo/careops' &&
@@ -22,7 +23,13 @@ jobs:
               vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
               format('careops-private-pr-{0}', github.event.number))
           ) || 'ubuntu-latest' }}
-    timeout-minutes: 10
+    # The commissioning VM runs the inventory scan and five full repository fixtures.
+    timeout-minutes: >-
+      ${{ github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning' &&
+          github.event.pull_request.base.ref == 'main' &&
+          vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) && 120 || 10 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -1,5 +1,10 @@
 # Portfolio tracks
 
+## Clinical registry assurance — Catalogue extension
+
+- [~] [RA0–RA4 registry participation work packet](tracks/ckan_catalogue_20261106/registry-assurance.md): source candidate, native qualification and clinical owner adoption pending. Existing Catalogue M1 remains separate.
+- [~] [TD typed-definition companions](tracks/ckan_catalogue_20261106/typed-definitions.md): 18 proposed definitions; owner review and qualification pending.
+
 ## AHPRA registration assurance integration — 13 November 2026
 
 - [~] [Registration assurance integration contract, reference source and Conductor plan](tracks/registration_assurance_20261113/index.md): optional registration evidence service, 1.0/1.1 machine contract, synthetic qualification/review/job/coverage source and RA-T01–RA-T26 track. **Partial source only**; no AHPRA verification rights, native deployment, alerts, SoCP writes or live PIE connection. Elaborates N09.04 without replacing Decisions-owned registration/SoCP authority.

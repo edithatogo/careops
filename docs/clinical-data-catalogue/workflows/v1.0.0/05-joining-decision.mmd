@@ -1,0 +1,19 @@
+%% Registry joining, expansion or withdrawal decision
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Candidate or existing participation review] --> B[Check clinical need, eligibility and comparative value]
+    B --> C[Assess costs, capture burden, governance and privacy]
+    C --> D[Consider equity, consumer and service implications]
+    D --> E[Prepare proposal for accountable decision-maker]
+    E --> F{Human decision under existing authority?}
+    F -->|Defer or investigate| G[Record next review and missing evidence]
+    F -->|Decline| H[Record exact decision reference]
+    F -->|Approve join, expand or withdraw| I[Record exact approval and scope]
+    I --> J{Native and operator onboarding or exit authorised?}
+    J -->|No| G
+    J -->|Yes| K[Service lead completes approved action]
+    K --> L[Verify actual participation or cessation]
+    L --> M[Update register with dated evidence]
+    H --> M
+    G --> M
+    M --> N[Link existing Decisions or Approve record, no duplicate authority]

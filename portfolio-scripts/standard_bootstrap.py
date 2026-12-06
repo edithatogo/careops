@@ -14,7 +14,10 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = 'https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json'
-MANIFESTS = {'careops-catalogue': 'portfolio/careops-catalogue-sharepoint.v1.json'}
+MANIFESTS = {
+    'careops-catalogue': 'portfolio/careops-catalogue-sharepoint.v1.json',
+    'careops-registry-participation': 'portfolio/registry-participation.sharepoint.v1.json',
+}
 TYPES = frozenset({'Text', 'Note', 'Number', 'Boolean', 'DateTime', 'Choice', 'URL'})
 NAME = re.compile(r'[A-Za-z][A-Za-z0-9_]{0,31}\Z')
 TITLE_ID = 'fa564e0f-0c70-4ab9-b863-0177e6ddd247'
@@ -143,6 +146,11 @@ def validate_existing(desired: dict, observed: dict | None) -> None:
             fields[column_key] = column
         actual[key] = (resource, fields)
     for resource in desired['resources']:
+        if resource.get('module') == 'careops-registry-participation' and any(
+            {'registrykey', 'participationkey', 'scopekey', 'predecessorparticipationkey'} <= columns.keys()
+            for _, columns in actual.values()
+        ):
+            raise ValueError('Existing episode register requires reconciliation with registry_episodes.py')
         current = actual.get(resource['name'].casefold())
         if current is None:
             continue
@@ -248,17 +256,32 @@ def compile_plan(modules: list[str], *, root: Path = ROOT, existing: dict | None
     }
 
 
+def write_literal_csv(stream, header, rows):
+    """Write every string, including column names, as a spreadsheet literal."""
+    formula = re.compile(r'^[\s\ufeff]*[=+@-]')
+    writer = csv.writer(stream)
+    def write(row):
+        writer.writerow([
+            "'" + value if isinstance(value, str) and (
+                value.startswith(('\t', '\n', '\r')) or formula.match(value)
+            ) else value for value in row
+        ])
+    write(header)
+    for row in rows:
+        write(row)
+
+
 def csv_dictionary(inventory: dict) -> str:
     output = io.StringIO(newline='')
-    writer = csv.writer(output)
-    writer.writerow(['Resource', 'InternalName', 'Type', 'Required', 'Unique', 'Indexed', 'Choices', 'Default', 'FieldID'])
+    header = ['Resource', 'InternalName', 'Type', 'Required', 'Unique', 'Indexed', 'Choices', 'Default', 'FieldID']
+    rows = []
     for resource in inventory['resources']:
         for column in resource['fields']:
             cells = [resource['name'], column['name'], column['type'], column['required'],
                      column['unique'], column['indexed'], '|'.join(column.get('options', [])),
                      column.get('default', ''), column['id']]
-            # Dictionary exports may be opened in Excel; do not emit active formulas.
-            writer.writerow(["'" + v if isinstance(v, str) and v.lstrip().startswith(('=', '+', '-', '@')) else v for v in cells])
+            rows.append(cells)
+    write_literal_csv(output, header, rows)
     return output.getvalue()
 
 

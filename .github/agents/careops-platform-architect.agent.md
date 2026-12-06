@@ -19,3 +19,5 @@ When working in this repository:
 
 Before proposing implementation, state the owning module, dependency contract,
 release gate, acceptance evidence, and residual human decision.
+
+For native SharePoint capability packs, prefer versioned typed JSON and generated Microsoft Site Scripts. Use the sharepoint-declarative-provisioning skill; XLSX is the manual initial-import convenience, not a schema or approval authority. Preserve existing column identities, choose the smallest standalone List, and require native schema readback before claiming deployment. Preserve CSV compatibility; reconcile typed definitions and generate XLSX/JSON companions from source-owner contracts. Unknown constraints remain unknown. Maintain versioned Mermaid workflow and WireMD screen documentation; check field mappings and source consistency without claiming rendering or native execution.

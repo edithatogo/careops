@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   privacy:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') || (github.event.pull_request.base.ref == 'main' && vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number)) }}
     name: Privacy and secrets
     runs-on: >-
       ${{ github.repository == 'edithatogo/careops' &&

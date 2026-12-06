@@ -1,0 +1,19 @@
+%% Snapshot, portable recovery and future provider migration
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Authoritative native List or approved source] --> B[Authorised read-only snapshot with schema and watermark]
+    B --> C[Preserve stable IDs, versions and references]
+    C --> D[Validate coverage, file integrity and consistency]
+    D --> E{Complete and verified?}
+    E -->|No| F[Mark incomplete; reconcile privately]
+    F --> B
+    E -->|Yes| G[Encrypted approved private snapshot and manifest]
+    G --> H{Recovery or provider migration required?}
+    H -->|No| I[Maintain native records and retention]
+    H -->|Yes| J[Review target mapping, permission and owner approval]
+    J --> K[Test restore using fictional data]
+    K --> L{Identity, access and rollback verified?}
+    L -->|No| F
+    L -->|Yes| M[Separately approved restore or cutover]
+    M --> N[Read back target and reconcile before changing authority]
+    Q[No operational exports in Git; no second editable register]

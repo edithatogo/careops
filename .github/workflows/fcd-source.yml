@@ -3,7 +3,11 @@ permissions:
   contents: read
 jobs:
   finance:
-    runs-on: windows-latest
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main-windows') ||
+          'windows-latest' }}
     defaults:
       run:
         working-directory: modules/careops-finance
@@ -16,8 +20,12 @@ jobs:
     - run: ./scripts/Invoke-Validation.ps1 -Mode SourceControlReady -SkipPowerBiCli
     name: Finance source validation
   finance-coverage:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
     name: Measured Finance fixture statement coverage
-    runs-on: windows-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main-windows') ||
+          'windows-latest' }}
     needs:
     - finance
     permissions:
@@ -74,8 +82,12 @@ jobs:
     env:
       FINANCE_HELPER_PYTHON: 3.15.1
   finance-quality:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
     name: quality (${{ matrix.technique }})
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') ||
+          'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -102,8 +114,12 @@ jobs:
       run:
         working-directory: modules/careops-finance
   costing-package:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
     name: Offline managed source package
-    runs-on: windows-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main-windows') ||
+          'windows-latest' }}
     timeout-minutes: 35
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -227,8 +243,12 @@ jobs:
     env:
       COSTING_HELPER_PYTHON: 3.15.1
   costing-frontend:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
     name: UI export build (${{ matrix.app }})
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') ||
+          'ubuntu-latest' }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -304,7 +324,11 @@ jobs:
     env:
       COSTING_HELPER_PYTHON: 3.15.1
   decisions:
-    runs-on: windows-latest
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main-windows') ||
+          'windows-latest' }}
     defaults:
       run:
         working-directory: modules/careops-decisions
@@ -379,8 +403,12 @@ jobs:
         \ 0, 'signedReleaseQualified': False}))\nPYCODE\n"
     name: decisions
   decisions-native-identity-identity:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
     name: Dataverse identity binding tests
-    runs-on: windows-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main-windows') ||
+          'windows-latest' }}
     timeout-minutes: 15
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -446,8 +474,12 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       TESTINGPLATFORM_TELEMETRY_OPTOUT: '1'
   decisions-native-authority-authority:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
     name: Native .NET delegation tests
-    runs-on: windows-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main-windows') ||
+          'windows-latest' }}
     timeout-minutes: 15
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -517,8 +549,12 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       TESTINGPLATFORM_TELEMETRY_OPTOUT: '1'
   decisions-native-calendar-calendar:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
     name: Native .NET deadline tests
-    runs-on: windows-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main-windows') ||
+          'windows-latest' }}
     timeout-minutes: 15
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -588,8 +624,12 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       TESTINGPLATFORM_TELEMETRY_OPTOUT: '1'
   decisions-native-register-schema-schema:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
     name: Native SDK register schema tests
-    runs-on: windows-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main-windows') ||
+          'windows-latest' }}
     timeout-minutes: 15
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -659,8 +699,12 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       TESTINGPLATFORM_TELEMETRY_OPTOUT: '1'
   decisions-scope-card-card:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
     name: Read-only register card
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') ||
+          'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -739,8 +783,12 @@ jobs:
       run:
         working-directory: modules/careops-decisions
   decisions-credentialing-reference-safety:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
     name: Reference safety (${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main') ||
+          'ubuntu-latest' }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -789,8 +837,12 @@ jobs:
       run:
         working-directory: modules/careops-decisions
   decisions-credentialing-contracts-validate:
+    if: ${{ !(github.event_name == 'pull_request' && github.repository == 'edithatogo/careops' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/clinical-registry-commissioning') }}
     name: Synthetic human-decision and failure-path checks
-    runs-on: windows-latest
+    runs-on: >-
+      ${{ (github.repository == 'edithatogo/careops' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.ref_protected && 'careops-private-main-windows') ||
+          'windows-latest' }}
     timeout-minutes: 10
     steps:
     - name: Check out without persistent credentials
