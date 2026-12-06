@@ -3,22 +3,32 @@ name: Local AI PR operations
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-  issue_comment:
-    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Open same-repository PR targeting main
+        required: true
+        type: number
+      command:
+        description: Advisory operation
+        required: true
+        type: choice
+        options: [review, improve, resolve-conflicts]
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: read # Read exact PR metadata and review inputs; no write permission.
 
 concurrency:
-  group: local-ai-pr-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
+  group: local-ai-pr-${{ github.event.pull_request.number || inputs.pr_number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   candidate:
+    name: Advisory pull request review
     if: >-
       ${{ github.repository == 'edithatogo/careops' && github.actor != 'github-actions[bot]' &&
-          vars.CAREOPS_LOCAL_AI_PR == 'true' && (github.event_name == 'pull_request' || (github.event.issue.pull_request && github.event.comment.author_association == 'OWNER' && (github.event.comment.body == '/review' || github.event.comment.body == '/improve' || github.event.comment.body == '/resolve-conflicts'))) }}
+          vars.CAREOPS_LOCAL_AI_PR == 'true' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -30,10 +40,18 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           submodules: false
-      - uses: ./.github/actions/local-ai-setup
+      - name: Select the pinned Python runtime
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: local_ai_runtime
         with:
-          static-tools: 'true'
-          audit-tools: 'false'
+          python-version: '3.15.1'
+      - name: Select verified repository-local Python
+        env:
+          SELECTED_PYTHON: ${{ steps.local_ai_runtime.outputs.python-path }}
+          EXPECTED_PYTHON: '3.15.1'
+          STATIC_TOOLS: 'true'
+          AUDIT_TOOLS: 'false'
+        run: bash scripts/local-ai-setup.sh
       - name: Collect bounded, exact-revision metadata
         env:
           GH_TOKEN: ${{ github.token }}
@@ -63,7 +81,7 @@ jobs:
         uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ${{ runner.temp }}/local-ai-cache/model.gguf
-          key: careops-local-ai-linux-x64-qwen7b-509287f78cb4d4cf6b3843733b914b2c158e43e22a7f4bf5e963800894d3c
+          key: careops-local-ai-linux-x64-qwen7b-509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c
       - name: Provision exactly one digest-verified model and CPU runtime
         id: runtime
         if: steps.preflight.outputs.needed == 'true'
@@ -90,7 +108,7 @@ jobs:
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ${{ runner.temp }}/local-ai-cache/model.gguf
-          key: careops-local-ai-linux-x64-qwen7b-509287f78cb4d4cf6b3843733b914b2c158e43e22a7f4bf5e963800894d3c
+          key: careops-local-ai-linux-x64-qwen7b-509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c
       - name: Read back identity and record advisory result
         env:
           GH_TOKEN: ${{ github.token }}
@@ -105,9 +123,17 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - uses: ./.github/actions/local-ai-setup
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: local_ai_qualify_runtime
         with:
-          static-tools: 'true'
+          python-version: '3.15.1'
+      - name: Select verified repository-local Python
+        env:
+          SELECTED_PYTHON: ${{ steps.local_ai_qualify_runtime.outputs.python-path }}
+          EXPECTED_PYTHON: '3.15.1'
+          STATIC_TOOLS: 'true'
+          AUDIT_TOOLS: 'false'
+        run: bash scripts/local-ai-setup.sh
       - name: Synthetic local unit tests
         run: python portfolio-scripts/run_tests.py --runner unittest --mode focused --tests-root tests 'test_local_ai_*.py'
       - name: Strict candidate ty and Ruff checks
@@ -130,9 +156,17 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - uses: ./.github/actions/local-ai-setup
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: local_ai_migration_runtime
         with:
-          static-tools: 'true'
+          python-version: '3.15.1'
+      - name: Select verified repository-local Python
+        env:
+          SELECTED_PYTHON: ${{ steps.local_ai_migration_runtime.outputs.python-path }}
+          EXPECTED_PYTHON: '3.15.1'
+          STATIC_TOOLS: 'true'
+          AUDIT_TOOLS: 'false'
+        run: bash scripts/local-ai-setup.sh
       - name: Compare exact existing scopes without replacing working checks
         env:
           CHECK_SCOPE: ${{ matrix.scope }}
