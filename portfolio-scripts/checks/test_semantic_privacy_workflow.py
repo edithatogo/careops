@@ -31,6 +31,15 @@ def verify(document):
         raise ValueError('Required context must execute and fail closed')
     if job.get('if') != REGISTRY_PR_HOLD:
         raise ValueError('Only the unassigned registry commissioning PR may hold the privacy job')
+    runner = job.get('runs-on')
+    expected_runner = " ".join("""${{ github.repository == 'edithatogo/careops' &&
+        github.event_name == 'pull_request' && github.event.repository.private == true &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.base.repo.full_name == github.repository &&
+        vars.CAREOPS_PRIVACY_LOCAL_PR == format('{0}', github.event.number) &&
+        format('careops-privacy-pr-{0}-{1}', github.event.number, github.event.pull_request.head.sha) || 'ubuntu-latest' }}""".split())
+    if not isinstance(runner, str) or " ".join(runner.split()) != expected_runner:
+        raise ValueError('Local privacy runner must be scoped to a selected private PR and exact head')
     steps = job['steps']
     always_steps = {
         'Test redacted Gitleaks diagnostics',
