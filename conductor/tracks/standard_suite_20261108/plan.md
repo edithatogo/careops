@@ -80,6 +80,22 @@ Do not reopen or republish archived private histories.
   catalogue and physical source inventory before enabling new modules. Only
   extract a module if a specific need survives this test; one source owner and
   immutable versioned interfaces, not mirrored active development.
+- [ ] S4.5 Receive the [ALM capability and deployment contract](../../../docs/alm-capability-contract.md).
+  Record ALM-01–24 applicability, owner, qualification and exact receipt for
+  each selected module/profile. Reconcile with the existing MS-ALM, PAC,
+  Power BI and PVR lanes; do not create a second deployment engine.
+- [ ] S4.6 Adopt public-first generic development and immutable private
+  consumption. Reconcile existing release evidence; enforce one upstream
+  source authority and no reverse dependency on private bindings.
+- [ ] S4.7 Inventory existing pre-operational assets with native owners;
+  separate institutional bibliometry projects, profiles and report instances
+  from reusable upstream workflows. Verify approved private storage, copy
+  receipt, dependency parity and recovery before removing duplicate eligible
+  copies. Do not transfer restricted operational records, private history,
+  secrets or unapproved assets. Keep native changes separately authorised.
+- [ ] S4.8 Link redacted DEID-00/PVR-02/R00.08 coverage and disposition status;
+  full historical scope and restricted review remain open. Do not mark source
+  safe or publish raw historical findings based on a metadata-only inventory.
 
 Parallel LAI implementation proceeds through its existing stack. Neither full
 ReviewBench research nor a module split blocks delivery of a separately
