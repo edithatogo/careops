@@ -85,3 +85,17 @@ Parallel LAI implementation proceeds through its existing stack. Neither full
 ReviewBench research nor a module split blocks delivery of a separately
 qualified source capability. No tenant calls, actual deployment configuration,
 email or automatic activation authorised by this contract.
+
+## S3/S5 shared projection continuation — 6 December 2026
+
+Use the existing typed RIMS snapshot and byte-readback implementation as the
+first common standard projection rather than invent a separate ingestion
+engine. This slice derives CSV alongside exact JSON and schema, records source
+identity, row count and per-output SHA-256, and distinguishes absent/null/empty
+values with explicit state columns. Spreadsheet formula-like strings and
+headers are escaped and recorded; canonical JSON preserves original values.
+Synthetic regressions cover source tampering, reserved names, Unicode, nested
+objects and spreadsheet safety. No operational data, native calls, file writes
+or publication authority. XLSX remains a next increment using the existing
+qualified workbook lock/reader, and premium Parquet remains explicit. Reuse
+the common projection in module adapters only after the focused tests qualify.

@@ -153,3 +153,79 @@ def verify_readback(snapshot, *, persisted_rows, persisted_schema):
         raise ValueError("source identity mismatch")
     return {"readback_valid": True, "native_commit_authorised": False,
             "next_action": "qualified native completion-marker step only"}
+
+# Reusable standard file projection; the existing typed JSON remains authoritative.
+_PROJECTION_FIELDS = ("__careops_missing", "__careops_null", "__careops_escaped")
+_FORMULA_PREFIXES = ("=", "+", "-", "@", "＝", "＋", "－", "＠", "'")
+
+
+def _csv_text(value: str) -> tuple[str, bool]:
+    # Escape formula-like strings and preserve existing apostrophes explicitly.
+    # CSV consumers must use the schema and the accompanying state/escape columns;
+    # spreadsheet import heuristics are not a typed restoration mechanism.
+    if value.startswith(("\t", "\r", "\n")) or value.lstrip().startswith(_FORMULA_PREFIXES):
+        return "'" + value, True
+    return value, False
+
+
+def render_csv_projection(snapshot: dict) -> dict[str, bytes]:
+    """Derive CSV from the exact staged typed JSON, with no native writes.
+
+    Null, absent and empty-string values remain distinguishable. The canonical
+    JSON/schema are retained alongside the spreadsheet-safe derivative. A hash
+    is evidence of bytes, not permission to publish or a native commit receipt.
+    """
+    import csv
+    import io
+
+    marker = snapshot["manifest"]
+    if marker.get("status") != "staged" or marker.get("native_committed") is not False:
+        raise ValueError("Expected an uncommitted staged snapshot")
+    files = render_bytes(snapshot)
+    verify_byte_readback(snapshot, persisted_rows_bytes=files["rows.json"],
+                         persisted_schema_bytes=files["schema.json"])
+    fields = list(snapshot["json_schema"]["items"]["properties"])
+    if set(fields) & set(_PROJECTION_FIELDS):
+        raise ValueError("Reserved projection field")
+    # Header order derives from the same canonical schema, rather than caller
+    # insertion order; use sorted fields for reproducible cross-source exports.
+    fields.sort()
+    header = [_csv_text(name) for name in fields]
+    output = io.StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\r\n")
+    writer.writerow([value for value, _ in header] + list(_PROJECTION_FIELDS))
+    for row in snapshot["rows"]["rows"]:
+        cells, missing, null, escaped = [], [], [], []
+        for field in fields:
+            if field not in row:
+                missing.append(field)
+                cells.append("")
+            elif row[field] is None:
+                null.append(field)
+                cells.append("")
+            elif isinstance(row[field], str):
+                value, changed = _csv_text(row[field])
+                cells.append(value)
+                if changed:
+                    escaped.append(field)
+            else:
+                cells.append(json.dumps(row[field], ensure_ascii=False, sort_keys=True,
+                                        separators=(",", ":"), allow_nan=False))
+        writer.writerow(cells + [json.dumps(state, ensure_ascii=False, separators=(",", ":"))
+                                 for state in (missing, null, escaped)])
+    files["rows.csv"] = output.getvalue().encode("utf-8")
+    receipt = {
+        "schema": "careops.tabular-projection/1",
+        "source_id": marker["source_id"],
+        "run_id": marker["run_id"],
+        "source_revision": snapshot["rows"]["source_revision"],
+        "captured_utc": snapshot["rows"]["captured_utc"],
+        "count": marker["count"],
+        "fields": fields,
+        "escapedHeaders": [name for name, (_, changed) in zip(fields, header) if changed],
+        "files": {name: hashlib.sha256(data).hexdigest() for name, data in files.items()},
+        "native_write_authorised": False,
+    }
+    files["projection.json"] = json.dumps(receipt, ensure_ascii=False, sort_keys=True,
+                                         separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return files
