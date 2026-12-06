@@ -99,3 +99,19 @@ objects and spreadsheet safety. No operational data, native calls, file writes
 or publication authority. XLSX remains a next increment using the existing
 qualified workbook lock/reader, and premium Parquet remains explicit. Reuse
 the common projection in module adapters only after the focused tests qualify.
+
+### XLSX standard projection continuation — 6 December 2026
+
+Hosted RIMS job 145904501526 at 901f9f2320a68459005a935dd99dcee31b9f6f8a passed all 12 typed
+snapshot tests, including the three added CSV controls. Add workbook
+rendering to the same verified JSON/CSV projection, using the existing RIMS
+hash-locked workbook runtime and workbook_security guard. Literal-text cells
+retain exact CSV representations (including long integer identities, nested
+JSON, missing/null/escape metadata); typed JSON remains authoritative.
+Refuse oversized/unrepresentable cells instead of truncating. Reopen the
+generated workbook and compare every cell/shape with the CSV derivative;
+receipt records the workbook digest and logical readback. No formula cells,
+external links, operational data, native writes or claim of reproducible XLSX
+archive bytes. Workbook qualification runs in its own exact environment; the
+standard-library snapshot suite remains dependency-free. No new lock or
+premium requirement. Native adapters and optional Parquet remain separate.
