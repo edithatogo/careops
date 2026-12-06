@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 PATH = Path(__file__).with_name("evaluate-frontier-score.py")
@@ -23,8 +25,116 @@ class FrontierScoreTests(unittest.TestCase):
         self.root = Path(directory.name)
 
     def evidence(self, *packages):
-        return {"counts": {check: int(check == frontier.STRUCTURE) for check in frontier.WEIGHTS},
-                "packages": [{"id": name, "source": "solution/source"} for name in packages], "findings": []}
+        expected = {name: "solution/" + name.removesuffix("_managed") for name in packages}
+        counts = dict.fromkeys(frontier.WEIGHTS, 0)
+        counts[frontier.STRUCTURE] = len(set(expected.values()))
+        return {"counts": counts,
+                "packages": [{"id": name, "source": source} for name, source in expected.items()],
+                "expectedPackageSources": expected, "findings": []}
+
+    def test_offline_gate_refuses_incomplete_inventory(self):
+        missing = self.evidence("solution-001", "solution-001_managed")
+        missing["packages"].pop()
+        misplaced = self.evidence("solution-001", "solution-002")
+        misplaced["packages"][1]["source"] = misplaced["packages"][0]["source"]
+        duplicate = self.evidence("solution-001")
+        duplicate["packages"].append(dict(duplicate["packages"][0]))
+        for evidence in (self.evidence(), missing, misplaced, duplicate):
+            with self.subTest(evidence=evidence):
+                report, _, _ = frontier.scorecard_report(
+                    evidence, self.root, "success", "skipped", checker_disabled=True)
+                self.assertFalse(report["passed"])
+                self.assertEqual(report["checks"][0]["status"], "Unavailable")
+
+    def test_reviewed_roots_cannot_silently_disappear_or_expand(self):
+        profiles = {"solution/a": {"mode": "2", "scaffold": False}}
+        frontier.validate_solution_roots([Path("solution/a")], profiles)
+        for roots in ([], [Path("solution/a"), Path("solution/b")]):
+            with self.assertRaises(ValueError):
+                frontier.validate_solution_roots(roots, profiles)
+        self.assertEqual(frontier.expected_package_ids(1, "2", False),
+                         ["solution-001", "solution-001_managed"])
+        self.assertEqual(frontier.expected_package_ids(1, "2", True), ["solution-001_managed"])
+        self.assertEqual(frontier.expected_package_ids(1, "0", True), [])
+
+    def test_invalid_inventory_produces_unavailable_evidence_without_packing(self):
+        profile_path = Path("portfolio/power-platform-alm.json")
+        manifest_path = Path("solution/a/Other/Solution.xml")
+        (self.root / profile_path.parent).mkdir()
+        for index, content in enumerate(("{", "{}", '{"offlineQualification":{}}',
+                                         '{"offlineQualification":{"solution/a":{"mode":[],"scaffold":false}}}')):
+            with self.subTest(case=index):
+                (self.root / profile_path).write_text(content)
+                args = SimpleNamespace(root=self.root, output=self.root / f"evidence-{index}",
+                                       pac="unused", require_managed=False)
+                with (patch.object(frontier, "tracked_files", return_value=[profile_path, manifest_path]),
+                      patch.object(frontier, "pack_solution") as pack,
+                      patch.object(frontier, "github_output") as output):
+                    frontier.source_inspection(args)
+                pack.assert_not_called()
+                evidence = frontier.validated_source(args.output / "source.json")
+                self.assertFalse(evidence["packages"])
+                self.assertEqual(evidence["findings"][0]["rule"], "solution-inventory")
+                output.assert_called_once_with({"packages-ready": "false", "matrix": '{"include":[]}'})
+                report, _, _ = frontier.scorecard_report(
+                    evidence, self.root, "success", "skipped", checker_disabled=True)
+                self.assertFalse(report["passed"])
+                self.assertEqual(report["checks"][0]["status"], "Unavailable")
+
+    def test_missing_comparator_is_reported_as_a_controlled_failure(self):
+        helper = self.root / "modules/careops-costing/powerplatform/scripts/compare_solution_packages.py"
+        helper.parent.mkdir(parents=True)
+        helper.write_text("# Synthetic module with no comparator export.\n")
+        stage, unpack = self.root / "source", self.root / "unpacked"
+        for folder in (stage, unpack):
+            folder.mkdir()
+            (folder / "sample.xml").write_text("<Sample/>")
+        with self.assertRaisesRegex(ValueError, "XML comparator unavailable"):
+            frontier.compare_component_contents(self.root.resolve(), stage, unpack)
+
+    def test_round_trip_checks_content_not_just_path_inventory(self):
+        stage, unpack = self.root / "source", self.root / "unpacked"
+        stage.mkdir()
+        unpack.mkdir()
+        (stage / "entity.xml").write_text('<Entity a="1" b="2"><Name>Sample</Name></Entity>')
+        (unpack / "entity.xml").write_text('<Entity b="2" a="1">\n<Name>Sample</Name>\n</Entity>')
+        (stage / "flow.json").write_text('{"enabled":false,"name":"Sample"}')
+        (unpack / "flow.json").write_text('{"name":"Sample","enabled":false}')
+        (stage / "asset.bin").write_bytes(b"abc")
+        (unpack / "asset.bin").write_bytes(b"abc")
+        frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+        (unpack / "flow.json").write_text('{"name":"Sample","enabled":true}')
+        with self.assertRaisesRegex(ValueError, "component content"):
+            frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+        (unpack / "flow.json").write_text('{"name":"Sample","enabled":false}')
+        (unpack / "entity.xml").write_text('<Entity b="2" a="1"><Name>Changed</Name></Entity>')
+        with self.assertRaisesRegex(ValueError, "component content"):
+            frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+        (unpack / "entity.xml").write_text('<Entity b="2" a="1"><Name>Sample</Name></Entity>')
+        (unpack / "asset.bin").write_bytes(b"xyz")
+        with self.assertRaisesRegex(ValueError, "component content"):
+            frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+
+    def test_manifest_normalization_preserves_dependency_and_component_semantics(self):
+        stage, unpack = self.root / "source", self.root / "unpacked"
+        for folder in (stage, unpack):
+            (folder / "Other").mkdir(parents=True)
+        before = stage / "Other" / "Solution.xml"
+        after = unpack / "Other" / "Solution.xml"
+        prefix = '<ImportExportXml><SolutionManifest><UniqueName>Sample</UniqueName><RootComponents>'
+        first = '<RootComponent type="1" schemaName="a" behavior="0"/>'
+        second = '<RootComponent type="1" schemaName="b" behavior="0"/>'
+        suffix = '</RootComponents>'
+        end = '</SolutionManifest></ImportExportXml>'
+        before.write_text(prefix + first + second + suffix + '<MissingDependencies/>' + end)
+        after.write_text(prefix + second + first + suffix + end)
+        frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+        after.write_text(prefix + second.replace('behavior="0"', 'behavior="1"') + first + suffix + end)
+        with self.assertRaisesRegex(ValueError, "component content"):
+            frontier.compare_component_contents(PATH.parents[2], stage, unpack)
+        after.write_text(prefix + second + first + suffix + '<MissingDependencies><MissingDependency/></MissingDependencies>' + end)
+        with self.assertRaisesRegex(ValueError, "component content"):
+            frontier.compare_component_contents(PATH.parents[2], stage, unpack)
 
     def sarif(self, package, findings, *, compressed=False, successful=True):
         path = self.root / ("frontier-checker-" + package)

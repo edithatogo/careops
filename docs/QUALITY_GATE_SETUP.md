@@ -1,6 +1,8 @@
 # Frontier Quality Gate
 
-The workflow runs on pull requests targeting `main` and on manual dispatch. It packs and round-trips solution source offline and reports a weighted score and a gate decision. Microsoft Solution Checker is optional. The workflow performs no deployment or flow activation.
+The workflow checks applicability on pull requests targeting `main`, main pushes and manual dispatch. Relevant source/tooling changes and manual dispatches run the full offline solution baseline; unrelated changes skip packing explicitly without dropping the workflow check identities. No deployment or flow activation occurs.
+
+Reviewed root/mode/scaffold profiles live in `portfolio/power-platform-alm.json`. Missing or unclassified roots and incomplete expected package variants fail closed, even when Checker is disabled. The round trip compares XML using the existing Costing comparator, parsed JSON, and exact other component bytes. The comparison admits XML formatting, the existing entity-collection and root-component ordering rules, and absence versus an exactly empty dependency or relationship declaration. It does not ignore nonempty dependency declarations, component attributes or content. Actual PAC serialization differences require narrow regression-tested qualification. An empty reviewed scaffold is not deployable.
 
 ## Source coverage
 
@@ -12,7 +14,7 @@ The workflow runs on pull requests targeting `main` and on manual dispatch. It p
 
 ## Enable Microsoft Solution Checker
 
-The gate runs offline by default. Set `FRONTIER_CHECKER_ON_PR=true` to opt in on pull requests, or select **Run Microsoft Solution Checker on main** when dispatching the workflow on `main`. Leave both off until the Checker identity is configured.
+The gate runs offline by default. Checker is a separately authorised private-infrastructure operation: only an explicit main-branch dispatch on a private repository is eligible. Public-repository or other-ref requests fail closed without uploading packages, raw logs or Checker results. Do not enable credentials or provision a new identity under source qualification.
 
 Register a dedicated single-tenant Queensland Health Entra application for Checker. Give it the **PowerApps-Advisor** application permission `Analysis.All` and obtain tenant admin consent. The action authenticates at tenant scope and retains analysis in run artifacts. Select the approved non-production Queensland Health Dataverse environment. [Checker authentication and permissions](https://learn.microsoft.com/en-us/powershell/powerapps/get-started-powerapps-checker?view=pa-ps-latest)
 
@@ -30,14 +32,13 @@ Microsoft's pinned `check-solution` action v1.9.2 authenticates with a client se
 | GitHub variable | Configuration |
 | --- | --- |
 | `FRONTIER_CHECKER_GEO` | Approved regional Checker instance. For example, `Australia` if approved for these packages. |
-| `FRONTIER_CHECKER_ON_PR` | Set to `true` to require Checker on PRs. Unset or `false` disables it. |
 | `FRONTIER_REQUIRE_MANAGED` | Set to `true` when qualifying managed releases. Unset allows unmanaged development packages. |
 | `FRONTIER_UPLOAD_SARIF` | Set to `true` only if the repository supports third-party code scanning uploads. |
-| `FRONTIER_RUNNER` | Optional isolated Ubuntu runner label for trusted jobs, including scorecard publication. Defaults to `ubuntu-latest`. |
+| `FRONTIER_RUNNER` | Optional qualified isolated Ubuntu runner for the authorised private Checker job only. Defaults to `ubuntu-latest`. |
 
-Enable PR credentials only if everyone who can push to a branch can be trusted with the Checker identity, or if the environment requires approval before releasing secrets for PR merge refs. Otherwise, restrict the Checker environment to protected `main` for manual dispatch. Use a fresh runner without shared PAC profiles because the action clears its PAC authentication after each run. Fork and Dependabot PRs receive only the offline checks and a job summary. If Checker is required on PRs, missing coverage fails the gate. [GitHub deployment environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
+PR source/scorecard jobs use hosted runners without Checker credentials. Restrict the separately qualified Checker environment to protected main with required approval. Use a fresh runner without shared PAC profiles because the action clears PAC authentication after each run.
 
-After configuring the environment, enable Checker for a manual test on `main` and test a same-repository PR if PR opt-in is enabled. Confirm that Checker returned evidence for every eligible package and that the `Frontier scorecard` job passed. Enable SARIF uploads only on an eligible private repository with GitHub Code Security. The workflow retains the Microsoft results as private run artifacts when upload is disabled. [GitHub SARIF upload requirements](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file)
+Only after separate approval and qualification, request Checker on protected main in private infrastructure. Confirm complete package evidence before relying on the result. SARIF and detailed artifacts remain private; the public source workflow must not submit them.
 
 ## Run locally
 
