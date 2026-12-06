@@ -2,12 +2,22 @@
 import itertools
 import unittest
 from dataclasses import replace
-from typing import cast
+from typing import cast, override
 
 from reference.credentialing_checks import Check, Colour, Kind, Result, assess, delivery_key
 
 
+# Intentionally malformed worker/definition inputs exercise runtime guards.
+def malformed_colour(value: object) -> Colour:
+    return cast(Colour, value)
+
+
+def malformed_kind(value: object) -> Kind:
+    return cast(Kind, value)
+
+
 class ChecksTest(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         self.check = Check("evidence", "1", Kind.DETERMINISTIC, True, True, frozenset({"source-1"}))
         self.result = Result("evidence", "1", "revision-1", Colour.GREEN, "checked", ("source-1",))
@@ -79,7 +89,7 @@ class ChecksTest(unittest.TestCase):
 
     def test_invalid_results_never_become_green(self) -> None:
         invalid = [
-            replace(self.result, colour=cast(Colour, "green")),
+            replace(self.result, colour=malformed_colour("green")),
             replace(self.result, reason=" "), replace(self.result, evidence=()),
             replace(self.result, evidence=("",)),
             replace(self.result, evidence=("untrusted-source",)),
@@ -106,7 +116,7 @@ class ChecksTest(unittest.TestCase):
 
     def test_definition_validation(self) -> None:
         bad_sets = [[], [self.check, self.check], [replace(self.check, identifier="")],
-                    [replace(self.check, version="")], [replace(self.check, kind=cast(Kind, "unknown"))]]
+                    [replace(self.check, version="")], [replace(self.check, kind=malformed_kind("unknown"))]]
         for checks in bad_sets:
             with self.assertRaises(ValueError):
                 assess(checks, {}, "revision-1")

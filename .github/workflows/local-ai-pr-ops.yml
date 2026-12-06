@@ -217,15 +217,17 @@ jobs:
           esac
           # A clean existing scope alone cannot prove diagnostic parity.
           # Both checkers must reject a fictional wrong argument and return.
-          control="$(mktemp "$RUNNER_TEMP/ty-control-XXXXXX.py")"
+          control="$(mktemp "$RUNNER_TEMP/ty_control_XXXXXX.py")"
           trap 'rm -f "$control"' EXIT
           printf '%s\n' 'def fictional(value: int) -> int:' '    return "not an integer"' 'fictional("wrong")' > "$control"
           mypy_rc=0
           ty_rc=0
-          "$py" -m mypy --strict "$control" > "$RUNNER_TEMP/ty-control-mypy.txt" 2>&1 || mypy_rc=$?
-          "$ty_bin" check --error all --python "$py" --python-version 3.15 --output-format concise "$control" > "$RUNNER_TEMP/ty-control-ty.txt" 2>&1 || ty_rc=$?
+          "$py" -m mypy --strict --show-error-codes "$control" > "$RUNNER_TEMP/ty-control-mypy.txt" 2>&1 || mypy_rc=$?
+          "$ty_bin" check --error all --python "$py" --python-version 3.15 "$control" > "$RUNNER_TEMP/ty-control-ty.txt" 2>&1 || ty_rc=$?
+          # Both files contain diagnostics for the invented fixture only.
+          cat "$RUNNER_TEMP/ty-control-mypy.txt" "$RUNNER_TEMP/ty-control-ty.txt"
           if [ "$mypy_rc" -ne 1 ] || [ "$ty_rc" -ne 1 ]; then failed=1; fi
-          if ! grep -q '\[return-value\]' "$RUNNER_TEMP/ty-control-mypy.txt" || ! grep -q '\[arg-type\]' "$RUNNER_TEMP/ty-control-mypy.txt"; then failed=1; fi
-          if ! grep -q 'invalid-return-type' "$RUNNER_TEMP/ty-control-ty.txt" || ! grep -q 'invalid-argument-type' "$RUNNER_TEMP/ty-control-ty.txt"; then failed=1; fi
+          if ! grep -Fq '[return-value]' "$RUNNER_TEMP/ty-control-mypy.txt" || ! grep -Fq '[arg-type]' "$RUNNER_TEMP/ty-control-mypy.txt"; then failed=1; fi
+          if ! grep -Fq 'error[invalid-explicit-return]' "$RUNNER_TEMP/ty-control-ty.txt" || ! grep -Fq 'error[invalid-argument-type]' "$RUNNER_TEMP/ty-control-ty.txt"; then failed=1; fi
           printf 'Type checker controls: mypy=%s ty=%s scope_status=%s\n' "$mypy_rc" "$ty_rc" "$failed"
           exit "$failed"

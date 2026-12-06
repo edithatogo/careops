@@ -9,6 +9,11 @@ from reference.credentialing_register import DecisionState, Register, Revision
 from reference.register_codec import MAX_PAYLOAD_BYTES, decode_revision, encode_revision
 
 
+# Exercise invalid persisted values without coercing the deliberately bad input.
+def malformed_timestamp(value: object) -> datetime:
+    return cast(datetime, value)
+
+
 def example() -> Revision:
     start = datetime(2026, 1, 1, tzinfo=UTC)
     return Revision(
@@ -108,6 +113,6 @@ class CodecTests(unittest.TestCase):
     def test_encoder_rejects_invalid_domain_values(self) -> None:
         for value in (replace(example(), human_confirmed=False),
                       replace(example(), recorded_at=datetime(2026, 1, 1)),
-                      replace(example(), recorded_at=cast(datetime, "bad"))):
+                      replace(example(), recorded_at=malformed_timestamp("bad"))):
             with self.assertRaises(ValueError):
                 encode_revision(value)

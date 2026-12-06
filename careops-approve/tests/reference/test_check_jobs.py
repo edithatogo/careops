@@ -2,13 +2,14 @@
 import unittest
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
-from typing import cast
+from typing import cast, override
 
 from reference.check_jobs import Job, Phase
 from reference.credentialing_checks import Check, Colour, Kind, Result
 
 
 class JobTest(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         self.at = datetime(2026, 9, 22, tzinfo=UTC)
         self.check = Check("evidence", "1", Kind.DETERMINISTIC,

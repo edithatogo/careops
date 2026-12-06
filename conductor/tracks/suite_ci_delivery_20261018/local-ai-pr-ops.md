@@ -174,3 +174,99 @@ historical/shared donor trees. Do not remove the comparator before its receipt.
 6 December: receive #403 at 8317bfe6d352fcdca65fdca7b1eeb3ddf2a740aa. Use the same verified repository-local
 runtime bootstrap for the comparison matrix; retain all existing scopes and
 checks. #407 supplies the observed negative-control correction and source fixes.
+
+### First measured type migration result
+
+At the LAI-07 comparison head `4ff8dd77287d822adaad0b7cbb9f0908793af6f4`,
+all six mypy scopes passed; ty passed one (Approve M365 pilot) and rejected five.
+The synthetic argument/return negative controls both rejected as expected.
+The observed cold/single-run mypy/ty elapsed seconds were 0.79/0.02 and
+0.11/0.01 for root planning scopes; 1.52/0.05, 0.53/0.05, 0.23/0.04 for
+Approve scopes; 1.14/0.06 for Decisions. These are non-repeated diagnostic
+runs, not a performance qualification. Do not remove the existing gate yet.
+
+First remediation: explicit override in native-roadmap test; retain the exact
+two deliberately malformed pilot-profile input cases and assertions, type
+their heterogeneous fixture boundary as object before the existing casts.
+No suppression, changed expected result or production behaviour. The parent
+comparison identified additional override, disjoint-cast, redundant-condition,
+unsound assignment, deprecated context-manager and incompatible argument
+diagnostics in Approve and Decisions; review trust boundaries before changing
+them, never remove runtime guards merely because an annotation implies a
+narrower type. Independently owned modules and the development canary remain
+open. Rerun both checkers and negative tests at each receiving revision.
+
+First receiving candidate `9e40692d294de7f0c18a61e670be729b949cafa5`:
+native-roadmap mypy/ty both passed, pilot-profile retained one disjoint-cast
+diagnostic in the existing malformed-boolean loop. Keep all six original
+malformed values and ValueError assertions; place the intentional test-only
+cast at an explicit object-typed function boundary so no runtime conversion
+or guard is introduced. Recheck at the new exact head.
+
+At `77bfc287305a14aa1aca712858f3228bf8349300` both portfolio
+source scopes returned zero from both type checkers, but the negative-control
+job remained red despite exit status 1 from each checker. Diagnostic identity
+was not retained. The next increment uses a valid identifier-shaped temporary
+Python module name, explicit mypy error codes, full ty diagnostic format, fixed
+literal comparisons and synthetic-only diagnostic output. This tests a likely
+fixture defect; neither checker is accepted based on exit status alone. If it
+still fails, use the emitted synthetic evidence rather than changing acceptance
+criteria. Other module scopes, strict diagnostic equivalence, existing gates
+and active mypy removal remain unchanged.
+
+Deliver each separately qualified source slice first; full ReviewBench,
+specialist tournament, fine-tuning and all-module completion are research or
+portfolio milestones, not prerequisites to independent working capabilities.
+Preserve actual receiving privacy/security, type-scope and native-write gates.
+
+### Exact ty negative-control correction — 4 December 2026
+
+Portfolio job [144239110495](https://github.com/edithatogo/careops/actions/runs/47102357369/job/144239110495) at `6fe26036083974c1b5978d01a927ed4a049ac79e` reports mypy=0 and ty=0 in both existing portfolio scopes. Both tools reject the fictional wrong return/argument fixture (exit 1). The pinned ty binary reports `invalid-explicit-return` and `invalid-argument-type`, not the previously assumed `invalid-return-type`. Match the observed exact error categories; retain both exit checks and both independent type failures. Re-run the affected hosted comparison and resolve remaining Approve/Decisions scope differences before removing their existing checkers. No relaxation or inferred successful new head.
+
+6 December: receive #404 at 8736980e870a0bc1c025fc47cb70be0591fd5fe2, preserving the exact runtime bootstrap and all six comparison scopes. Retain the previous root test corrections and the measured diagnostic labels. Current-head qualification and remaining Approve/Decisions remediation precede removal of their existing checkers.
+
+## Approve strict ty remediation — 6 December 2026
+
+Hosted comparison job 145903745932 at 203cc091f4f97b14c61a5ea586aaed33169952d5 showed
+Approve M365 passing both checkers; reference and Studio had eleven diagnostic
+instances. Keep the exact runtime worker/definition enum checks using an
+object-typed validation boundary, preserve the original malformed enum/node
+test inputs through explicit test-only object boundaries, and decorate the
+existing inherited setup/teardown and HTTP logging methods. No production
+validation is removed, no diagnostics suppressed, no assertion changed.
+Update maintained-file digests only; preserve imported provenance.
+Exact new-head source/negative-control, module and full receiving qualification
+remain required. The root migration job 145903745956 passed its two source
+scopes and both synthetic negative controls; Decisions remediation and
+independent ty-only replacement remain open.
+
+## Decisions strict ty continuation — 6 December 2026
+
+At c1d365ee4af50ef6300bc9677f9ab43c4a7457ee, hosted job 145906884324 passed all three Approve scopes;
+145906884280 passed both portfolio scopes and the negative controls. Job
+145906884265 retained 25 Decisions source/test diagnostics. Preserve runtime
+type and authority checks across the object boundary, use an explicit mutable
+mapping for dataclass serialization and the generator return annotation for the
+transaction context, and keep all original malformed-input assertions and
+setup overrides. Update maintained source hashes only; imported provenance is
+unchanged. The new head still requires exact-host comparison and module checks.
+No type checker removed, no new diagnostic suppression or native action.
+
+Job 145908133043 at 663a0c9a99200136c7bd63cdc014fa842b44fa7f reduced Decisions from 25 diagnostics to one
+redundant-condition diagnostic in the optional-context identity loop. The
+other two matrix groups and Local AI harness passed. Factor the existing
+nonempty runtime-text predicate through an object-typed function boundary;
+reuse it for required text. Preserve identity, missing-context and freshness
+semantics; no new suppressions or removed negative controls. Requalify exact
+head before selecting ty as the sole active checker.
+
+### Full static gate correction — 6 December 2026
+
+The all-six strict ty comparison and negative controls passed at 9947fb191b69ae301847101ea2ce8af1457cb6f0
+(run 47594656089). The broader Decisions Reference safety job 145909112358
+reported UP043 and four I001 findings. Apply the exact Ruff suggested default
+generator annotation and import ordering changes; maintain all behavioral
+assertions, type guards and original provenance. Re-run both the broader
+static gate and strict typing matrix at the next head. The shared filelock,
+privacy and offline runner gates remain separate; no checker removal or
+receiving-main claim is established by this correction.
