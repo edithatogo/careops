@@ -382,3 +382,114 @@ def build_flow_inventory_snapshot(report: dict, *, expected_archive_sha256: str,
                                      ensure_ascii=False, allow_nan=False))
     return build("flow-inventory:" + expected_archive_sha256, run_id, retained, fields,
                  captured_utc=captured_utc, source_revision=source_revision, complete=True)
+
+
+# Export the desired SharePoint schema compiled by standard_bootstrap. This is
+# not a connector, a live inventory, an operational record or a deployment.
+def build_sharepoint_schema_snapshot(inventory: dict, *, expected_inventory_sha256: str,
+                                     run_id: str, captured_utc: str,
+                                     source_revision: str, complete: bool) -> dict:
+    """Project resources, scoped columns, shared columns and content types.
+
+    The expected digest binds the caller-selected design inventory using the
+    canonical JSON hash convention of this module. It does not authenticate
+    the source or establish native permission, completeness or readback.
+    """
+    if (complete is not True or not isinstance(inventory, dict)
+            or set(inventory) != {"schemaVersion", "resources", "siteColumns", "contentTypes"}
+            or type(inventory["schemaVersion"]) is not int or inventory["schemaVersion"] != 1
+            or not isinstance(expected_inventory_sha256, str)
+            or not re.fullmatch(r"[a-f0-9]{64}", expected_inventory_sha256)
+            or _hash(inventory) != expected_inventory_sha256):
+        raise ValueError("Incomplete or mismatched desired SharePoint inventory")
+    if any(not isinstance(inventory[key], list) or len(inventory[key]) > 512
+           for key in ("resources", "siteColumns", "contentTypes")):
+        raise ValueError("Unbounded SharePoint schema inventory")
+    rows = []
+    keys = set()
+    field_types = {"Text", "Note", "Number", "Boolean", "DateTime", "Choice", "URL"}
+
+    def internal_name(value):
+        return isinstance(value, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,31}", value) is not None
+
+    def bounded_text(value, limit):
+        return (isinstance(value, str) and bool(value.strip()) and len(value) <= limit
+                and all(ord(c) >= 32 and not 0xD800 <= ord(c) <= 0xDFFF for c in value))
+
+    def add(kind, name, *, module="", resource="", **metadata):
+        identity = [kind, module.casefold(), resource.casefold(), name.casefold()]
+        key = _hash(identity)
+        if key in keys or len(rows) >= 4096:
+            raise ValueError("Duplicate or excessive schema row")
+        keys.add(key)
+        rows.append({"record_key": key, "record_type": kind, "name": name,
+                     "module": module, "resource": resource,
+                     "source_only": True, "native_verified": False, **metadata})
+
+    def add_field(column, kind, *, module="", resource=""):
+        required = {"name", "type", "id", "required", "unique", "indexed"}
+        if (not isinstance(column, dict) or not required.issubset(column)
+                or set(column) - required - {"options", "default"}
+                or not internal_name(column["name"])
+                or column["type"] not in field_types
+                or not isinstance(column["id"], str)
+                or not re.fullmatch(r"[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}", column["id"])
+                or any(type(column[flag]) is not bool for flag in ("required", "unique", "indexed"))):
+            raise ValueError("Invalid desired SharePoint column")
+        data = {"field_id": column["id"], "field_type": column["type"],
+                **{flag: column[flag] for flag in ("required", "unique", "indexed")}}
+        if column["type"] == "Choice":
+            values = column.get("options")
+            if (not isinstance(values, list) or not 1 <= len(values) <= 100
+                    or any(not bounded_text(v, 255) for v in values)
+                    or len(values) != len(set(values))):
+                raise ValueError("Invalid desired choice set")
+            data["options"] = list(values)
+        elif "options" in column:
+            raise ValueError("Choice options on non-choice column")
+        if "default" in column:
+            if (not bounded_text(column["default"], 255)
+                    or ("options" in data and column["default"] not in data["options"])):
+                raise ValueError("Invalid desired default")
+            data["default"] = column["default"]
+        add(kind, column["name"], module=module, resource=resource, **data)
+
+    for resource in inventory["resources"]:
+        if (not isinstance(resource, dict)
+                or set(resource) != {"module", "name", "templateType", "fields"}
+                or not isinstance(resource["module"], str)
+                or not re.fullmatch(r"[a-z][a-z0-9-]{0,63}", resource["module"])
+                or not internal_name(resource["name"])
+                or type(resource["templateType"]) is not int or resource["templateType"] not in (100, 101)
+                or not isinstance(resource["fields"], list) or len(resource["fields"]) > 256):
+            raise ValueError("Invalid desired SharePoint resource")
+        module, name = resource["module"], resource["name"]
+        add("resource", name, module=module, resource=name, template_type=resource["templateType"])
+        for column in resource["fields"]:
+            add_field(column, "resource-field", module=module, resource=name)
+    for column in inventory["siteColumns"]:
+        add_field(column, "site-column")
+    shared_names = {row["name"].casefold() for row in rows if row["record_type"] == "site-column"}
+    for content_type in inventory["contentTypes"]:
+        if (not isinstance(content_type, dict) or set(content_type) != {"name", "id", "columns"}
+                or not bounded_text(content_type["name"], 128)
+                or not isinstance(content_type["id"], str)
+                or not re.fullmatch(r"0x[0-9a-fA-F]{2,256}", content_type["id"])
+                or not isinstance(content_type["columns"], list) or len(content_type["columns"]) > 256
+                or any(not internal_name(name) or name.casefold() not in shared_names
+                       for name in content_type["columns"])
+                or len(content_type["columns"]) != len({name.casefold() for name in content_type["columns"]})):
+            raise ValueError("Invalid desired content type")
+        add("content-type", content_type["name"], content_type_id=content_type["id"],
+            content_type_columns=list(content_type["columns"]))
+    fields = [{"name": key, "type": kind} for key, kind in {
+        "record_key": "string", "record_type": "string", "name": "string",
+        "module": "string", "resource": "string", "source_only": "boolean",
+        "native_verified": "boolean"}.items()]
+    fields.extend({"name": key, "type": kind, "nullable": True} for key, kind in {
+        "template_type": "integer", "field_id": "string", "field_type": "string",
+        "required": "boolean", "unique": "boolean", "indexed": "boolean", "options": "array",
+        "default": "string", "content_type_id": "string", "content_type_columns": "array"}.items())
+    return build("desired-sharepoint-schema:" + expected_inventory_sha256, run_id,
+                 sorted(rows, key=lambda row: row["record_key"]), fields,
+                 captured_utc=captured_utc, source_revision=source_revision, complete=True)

@@ -182,5 +182,65 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(json.loads(mod.render_csv_projection(snapshot)["projection.json"])["escapedHeaders"], ["=field"])
 
 
+    def test_sharepoint_desired_inventory_projection_retains_resource_and_field_scope(self):
+        import csv
+        import io
+        bootstrap_path = script.with_name("standard_bootstrap.py")
+        bootstrap_spec = importlib.util.spec_from_file_location("snapshot_bootstrap", bootstrap_path)
+        bootstrap = importlib.util.module_from_spec(bootstrap_spec)
+        bootstrap_spec.loader.exec_module(bootstrap)
+        inventory = bootstrap.compile_plan(["careops-catalogue"])["inventory"]
+        digest = hashlib.sha256(json.dumps(inventory, sort_keys=True, ensure_ascii=False,
+                                           separators=(",", ":")).encode()).hexdigest()
+        snapshot = mod.build_sharepoint_schema_snapshot(
+            inventory, expected_inventory_sha256=digest, run_id="fixture",
+            captured_utc="2030-01-01T00:00:00Z", source_revision="r1", complete=True)
+        rows = snapshot["rows"]["rows"]
+        resources = [row for row in rows if row["record_type"] == "resource"]
+        self.assertEqual({row["name"] for row in resources},
+                         {resource["name"] for resource in inventory["resources"]})
+        self.assertEqual({row["template_type"] for row in resources}, {100, 101})
+        fields = [row for row in rows if row["record_type"] == "resource-field"]
+        self.assertEqual(len(fields), sum(len(resource["fields"]) for resource in inventory["resources"]))
+        self.assertEqual(len([row for row in rows if row["record_type"] == "site-column"]),
+                         len(inventory["siteColumns"]))
+        self.assertEqual(len([row for row in rows if row["record_type"] == "content-type"]),
+                         len(inventory["contentTypes"]))
+        self.assertEqual(len({row["record_key"] for row in rows}), len(rows))
+        self.assertTrue(all(row["source_only"] and not row["native_verified"] for row in rows))
+        files = mod.render_csv_projection(snapshot)
+        self.assertEqual(len(list(csv.DictReader(io.StringIO(files["rows.csv"].decode())))), len(rows))
+        self.assertFalse(json.loads(files["projection.json"])["native_write_authorised"])
+        self.assertEqual(files, mod.render_csv_projection(snapshot))
+
+    def test_sharepoint_schema_projection_refuses_drift_and_unknown_metadata(self):
+        from copy import deepcopy
+        inventory = {"schemaVersion": 1, "siteColumns": [], "contentTypes": [],
+                     "resources": [{"module": "fictional", "name": "Example", "templateType": 100,
+                                    "fields": [{"name": "Field", "type": "Text",
+                                                "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+                                                "required": False, "unique": False, "indexed": False}]}]}
+        def stage(value, *, complete=True, wrong_digest=False):
+            digest = hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                                separators=(",", ":")).encode()).hexdigest()
+            return mod.build_sharepoint_schema_snapshot(
+                value, expected_inventory_sha256="0" * 64 if wrong_digest else digest,
+                run_id="fixture", captured_utc="2030-01-01T00:00:00Z",
+                source_revision="r1", complete=complete)
+        self.assertEqual(len(stage(inventory)["rows"]["rows"]), 2)
+        for mode in ("partial", "stale", "duplicate", "unknown", "wrong-type", "raw-record"):
+            bad = deepcopy(inventory)
+            if mode == "duplicate":
+                bad["resources"].append(deepcopy(bad["resources"][0]))
+            elif mode == "unknown":
+                bad["resources"][0]["fields"][0]["nativeBinding"] = "fictional"
+            elif mode == "wrong-type":
+                bad["resources"][0]["fields"][0]["required"] = "false"
+            elif mode == "raw-record":
+                bad["records"] = []
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                stage(bad, complete=mode != "partial", wrong_digest=mode == "stale")
+
+
 if __name__ == "__main__":
     unittest.main()

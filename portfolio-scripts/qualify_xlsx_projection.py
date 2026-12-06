@@ -107,5 +107,20 @@ class WorkbookProjectionTests(unittest.TestCase):
         self.assertFalse(receipt["native_write_authorised"])
 
 
+    def test_sharepoint_schema_workbook_preserves_inventory_rows(self):
+        from standard_bootstrap import compile_plan
+        inventory = compile_plan(["careops-catalogue"])["inventory"]
+        digest = hashlib.sha256(json.dumps(inventory, ensure_ascii=False,
+            sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        staged = snapshot.build_sharepoint_schema_snapshot(
+            inventory, expected_inventory_sha256=digest, run_id="fixture",
+            captured_utc="2030-01-01T00:00:00Z", source_revision="r1", complete=True)
+        files = snapshot.render_xlsx_projection(staged, workbook_module=workbook_module)
+        receipt = json.loads(files["projection.json"])
+        self.assertEqual(receipt["count"], len(staged["rows"]["rows"]))
+        self.assertTrue(receipt["xlsx_logical_readback"])
+        self.assertFalse(receipt["native_write_authorised"])
+
+
 if __name__ == "__main__":
     unittest.main()

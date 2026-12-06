@@ -130,3 +130,19 @@ fixture and workbook parity control. This is flow-level inventory, not an
 action/edge-level graph, live export, native verification or publication.
 Next apply the shared path to SharePoint schema inventories and separately
 qualified record snapshots; native read and action graph work remain open.
+
+### Shared SharePoint schema projection — 6 December 2026
+
+The flow inventory and workbook tests passed at 9fe8eac34df2252177377ad99525f08c164bd71e (RIMS job
+145909316434). Reuse the desired inventory from the standard bootstrap
+compiler for the next standard projection: Lists and Libraries, resource
+columns, shared site columns and content types. Bind an independently selected
+canonical inventory digest and explicit completeness; preserve resource/module
+scope, stable column IDs, required/unique/indexed flags, choices and defaults.
+Refuse duplicate rows, unknown properties, invalid field types and stale or
+incomplete inputs. Output the existing verified JSON/CSV/XLSX representation.
+The fixture exercises the existing Catalogue compiler; the same contract
+can consume Committees after #416 receives. This is design-time metadata
+only, not native record export, permissions validation, or tenant readback.
+No new dependencies or premium connector required. The native Lists/Library
+record adapters and detailed action graph remain separately qualified work.
