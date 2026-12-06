@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$EnvironmentUrl = "https://environment.example.invalid/",
+    [string]$ExpectedAccount = $env:CAREOPS_DECISIONS_ACCOUNT,
     [string]$AppId = "22222222-2222-4222-8222-222222222222",
     [string]$AppUniqueName = "decisions_workspace_64f7b61a",
     [string]$QuickStartPageName = "Quick Start Guide",
@@ -11,6 +12,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+
+if ($ExpectedAccount -notmatch '^[^@\s]+@health\.qld\.gov\.au$') {
+    throw 'Set CAREOPS_DECISIONS_ACCOUNT to the exact Queensland Health account approved for this environment.'
+}
 
 function Invoke-PacText {
     param(
@@ -70,7 +75,8 @@ if (-not (Get-Command pac -ErrorAction SilentlyContinue)) {
 $checks = New-Object System.Collections.Generic.List[object]
 
 $who = Invoke-PacText -Arguments @('env', 'who', '--environment', $EnvironmentUrl) -TimeoutSeconds $PacTimeoutSeconds
-$checks.Add((New-CheckResult -Name 'connect-dylan' -Passed ($who.ExitCode -eq 0 -and $who.Text -match 'Dylan\.Mordaunt@health\.nsw\.gov\.au') -Detail $who.Text))
+$accountLine = '(?im)^\s*Connected as\s+' + [regex]::Escape($ExpectedAccount) + '\s*$'
+$checks.Add((New-CheckResult -Name 'connect-dylan' -Passed ($who.ExitCode -eq 0 -and $who.Text -match $accountLine) -Detail $who.Text))
 
 if (-not $checks[0].passed) {
     $summary = [pscustomobject]@{
@@ -99,11 +105,13 @@ if (-not $checks[0].passed) {
 }
 
 $appFetchXml = "<fetch count='5'><entity name='appmodule'><attribute name='uniquename'/><attribute name='name'/><attribute name='appmoduleid'/><filter><condition attribute='uniquename' operator='eq' value='$AppUniqueName'/></filter></entity></fetch>"
-$app = Invoke-PacText -Arguments @('env', 'fetch', '--environment', $EnvironmentUrl, '--xml', $appFetchXml) -TimeoutSeconds $PacTimeoutSeconds
+$app = Invoke-PacText -Arguments @('env', 'fetch', '--environment', $EnvironmentUrl, '--xml', ('"' + $appFetchXml + '"')) -TimeoutSeconds $PacTimeoutSeconds
 $checks.Add((New-CheckResult -Name 'app-module' -Passed ($app.ExitCode -eq 0 -and $app.Text -match [regex]::Escape($AppUniqueName) -and $app.Text -match [regex]::Escape($AppId)) -Detail $app.Text))
 
-$pages = Invoke-PacText -Arguments @('model', 'genpage', 'list', '--environment', $EnvironmentUrl, '--app-id', $AppId) -TimeoutSeconds $PacTimeoutSeconds
-$checks.Add((New-CheckResult -Name 'quick-start-generated-page' -Passed ($pages.ExitCode -eq 0 -and $pages.Text -match [regex]::Escape($QuickStartPageName)) -Detail $pages.Text))
+$resourceName = 'dft_DecisionsWorkspaceQuickStart.html'
+$resourceFetch = "<fetch count='2'><entity name='webresource'><attribute name='name'/><attribute name='displayname'/><filter><condition attribute='name' operator='eq' value='$resourceName'/></filter></entity></fetch>"
+$pages = Invoke-PacText -Arguments @('env', 'fetch', '--environment', $EnvironmentUrl, '--xml', ('"' + $resourceFetch + '"')) -TimeoutSeconds $PacTimeoutSeconds
+$checks.Add((New-CheckResult -Name 'quick-start-web-resource' -Passed ($pages.ExitCode -eq 0 -and $pages.Text -match [regex]::Escape($resourceName) -and $pages.Text -match [regex]::Escape($QuickStartPageName)) -Detail $pages.Text))
 
 $requiredTables = @(
     'dft_meeting',

@@ -79,8 +79,10 @@ that a module's domain tests, native operation or operational acceptance occurre
 ## Protected merge verification
 
 Use one private receipt for the current PR head, base, tested tree and links
-to all successful required checks. After a squash merge, add the merged commit,
-parent and tree to that receipt.
+to all successful required checks. Before confirming a squash merge, inspect
+its final title, body and generated attribution trailers against the publication
+policy; a PR scan cannot cover a commit message that does not exist yet. After
+merging, add the merged commit, parent and tree to the receipt.
 
 Reuse tree-bound results when the tested and merged trees match and the other
 check inputs agree. Rerun checks for changed inputs. Run checks that depend on
@@ -248,15 +250,22 @@ runtime scope. Those properties remain outside this installed-tooling inventory
 contract. Existing frozen-graph consumers keep their separate qualification gate.
 No repository security settings, credentials or notification preferences change.
 
-## Process and Approve private candidate retention
+## Source package verification and private candidate retention
 
-Actions artifact quota refusal is a retention failure, never a successful upload.
-Process and Approve PR jobs build/inventory the complete package with read-only
-permissions and retain exact digests in their run summaries. On protected main,
-a separate job uses the same recipe once and retains only the declared package,
-inventory and licence assets in a private draft release. It verifies the exact
-repository visibility, source commit and draft state. Candidate identifiers include
-the immutable source, run and attempt; existing assets are never overwritten.
+Process, Approve, PPG, Finance, Costing and Decisions use their existing read-only
+package build and verification jobs on PRs and on public main. Run summaries retain
+source-bound digests or byte-verification receipts, not candidate archives. Public
+main does not request write permissions for private retention or attestation jobs,
+upload packages, or prove signed release or native deployment qualification.
+
+The private path remains limited to the canonical repository, its protected main
+branch and a push or explicit workflow dispatch. Both the event metadata and the live
+repository check must confirm private visibility before a candidate is retained.
+That path builds once and retains only the declared assets as a private draft.
+Candidate identifiers include the immutable source, run and attempt; existing assets
+are never overwritten. No new private destination is configured; a different target
+requires separate approval and qualification. Actions artifact quota refusal is
+a retention failure, never a successful upload.
 
 The signing job downloads that run's candidate through the declared job output,
 independently compares actual archive/file hashes with the source-bound inventory,
@@ -279,8 +288,8 @@ archive/file inventory checks and source-bound records are available and qualifi
 These establish source-candidate byte acceptance. They do not provide a signature
 or satisfy formal signed-release qualification.
 
-Automatic main delivery builds the package once, downloads it independently,
-compares every archive/file hash and source identity, checks native release-asset
+Automatic delivery on eligible private main builds the package once, downloads
+it independently, compares every archive/file hash and source identity, checks native release-asset
 digests, and retains an explicit byte-verification receipt. That receipt records
 nativeAttestationExecuted=false, signedReleaseQualified=false and
 nativeDeploymentQualified=false. Drafts remain private and unpublished.
@@ -292,3 +301,12 @@ blocked until the service supports the private target and that complete gate
 actually passes. A source migration or successful byte receipt cannot waive it.
 No visibility change, purchase, alternate signing service or public metadata
 upload is authorised by this separation.
+
+
+## EF-00 source-only executed-step verification (11 November 2026)
+
+`portfolio-scripts/frontier_ci_evidence.py` validates a **locally supplied**, sanitized JSON snapshot of the exact head, required check names, check outcomes, job steps and optional annotations. It requires evidence of executed successful steps and refuses missing, duplicated, skipped, stale, billing-blocked or partially executed required checks. Annotation text and test logs are **never** reproduced in the output. A success classification is `passed-executed`, not a merge permission.
+
+Use `python portfolio-scripts/frontier_ci_evidence.py --input .local/current-ci-snapshot.json` in an approved local runtime. A separate read-only collector must obtain the facts from GitHub and prove their provenance; synthetic fixture JSON does not qualify a real check. Native branch protection, approved review, candidate/base SHA, exact hosted check runs and receiving-main checks remain controlling. The related `engineering_frontier.py checks` compatibility entrypoint also requires evidence of actual executed steps and retains its timestamp requirement. See [EF-00 Conductor programme](../conductor/tracks/engineering_frontier_20261111/index.md).
+
+The local classifier was exercised with 11 synthetic cases on Python 3.13.5, not the required release-runtime pin. No normal merge gate, private-host billing restriction, signed-release or Power Platform native qualification is changed by this source addition.

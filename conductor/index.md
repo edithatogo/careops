@@ -17,7 +17,9 @@
 
 - [RIMS implementation and operations](../modules/careops-rims/conductor/IMPLEMENTATION_AND_OPERATIONS.md)
 
+- [Recovered source integration plan and provenance — 15 November 2026](tracks/recovered_source_integration_20261115/index.md)
 - [Suite CI/CD implementation](tracks/suite_ci_delivery_20261018/index.md)
+- [Technical engineering frontier: executable requirements and work packages](tracks/engineering_frontier_20261111/index.md)
 
 - [Clinical Hub migration and work continuity](tracks/suite_clinical_hub_migration_20261018/index.md)
 - [Clinical Hub capability plans](../modules/clinical-hub-core/conductor/index.md)
@@ -40,6 +42,7 @@
 - [Remaining H2 native implementation: current proposal and execution queue](../modules/clinical-hub-core/conductor/h2-native-implementation.md)
 
 - [PPG policy/external standards and accreditation assurance expansion](../modules/careops-ppg/conductor/tracks/policy_accreditation_20261111/index.md)
-
 <!-- external-research-observatory-20261119 -->
 - [External Research Intelligence Observatory](tracks/chhhs_research_observatory_20261119/index.md) — six tier public and source-qualified capability; operational acceptance and research cohort validation held.
+
+- [CHHHS virtual clinical registries: minimum governance, Databricks/Fabric architecture and Git-forkable pipelines](tracks/virtual_clinical_registry_20261113/index.md)

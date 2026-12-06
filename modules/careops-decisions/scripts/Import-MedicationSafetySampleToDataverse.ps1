@@ -269,7 +269,7 @@ if ($WhatIfOnly) {
             aiBuilderRuns = @($seed.aiBuilderRuns).Count
         }
         validation = 'passed'
-        note = 'Offline validation only. Real NSW data remains gated to Outlook, SharePoint, Teams, or user-provided exports.'
+        note = 'Offline validation only. Use real records only from approved Outlook, SharePoint, Teams, or user-provided exports.'
     }
 
     Write-Host 'Medication Safety sample validation passed.'
@@ -511,7 +511,7 @@ foreach ($transcript in @($seed.transcripts)) {
     $body = @{
         dft_name = $transcript.title
         dft_transcripttext = $transcript.transcriptText
-        dft_fileurl = "https://example.invalid/nsw/medication-safety/2026-05/transcript-placeholder.txt"
+        dft_fileurl = "https://example.invalid/medication-safety/2026-05/transcript-placeholder.txt"
     }
     Set-LookupBinding -Body $body -LookupColumn 'dft_meetingid' -EntitySet 'dft_meetings' -Id (Get-MeetingId $transcript.meetingKey)
     $transcriptIds[$transcript.key] = Upsert-Record -Label "transcript placeholder $($transcript.title)" -EntitySet 'dft_transcripts' -IdColumn 'dft_transcriptid' -KeyColumn 'dft_name' -KeyValue $transcript.title -Body $body

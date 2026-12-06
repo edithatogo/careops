@@ -4,6 +4,14 @@
     "modules/careops-process/docs/process-models/credentialing-routine-renewal.png": {
       "sha256": "d44cb4344a58ea205b3fbf269fd597ac37fb78bb0a8e2bb3802db747fecc15ac",
       "reason": "Inspected image and PNG metadata: synthetic, non-executable routine-renewal reference diagram; no person, tenant or clinical information. Original source asset retained unchanged."
+    },
+    "modules/careops-process/tests/fixtures/email/root.eml": {
+      "sha256": "6a8537a1ff72ed60c647783e19053194fe1a1862b5a2d096f512352faedd9646",
+      "reason": "Inspected synthetic RFC 5322 email test fixture: example.invalid placeholders only, no real person, tenant, or clinical information."
+    },
+    "modules/careops-process/tests/fixtures/email/thread-reply.eml": {
+      "sha256": "98386d37ee2a3c6b3119793b54d75787d054c349be5c278ba9508082b5ac65eb",
+      "reason": "Inspected synthetic RFC 5322 email test fixture: example.invalid placeholders only, no real person, tenant, or clinical information."
     }
   }
 }

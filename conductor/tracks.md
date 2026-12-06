@@ -15,6 +15,9 @@
 
 - [ ] [Independent Medical Job Planning module, Power Platform native implementation and optional CareOps integrations](tracks/medical_job_planning_20261113/index.md): source ZIP v0.4.2 assessed; 72 granular tasks (10 W-1 pre-implementation decisions and 62 W0–W6 implementation work packages), MoSCoW business requirements, [normative integration contract](tracks/medical_job_planning_20261113/integration-contract.md), v1 JSON Schema, typed session input, metric dictionary, semantic validation, and positive/negative synthetic fixtures. **Planning only.** No source admission, native deployment, policy adoption, module activation or operational acceptance is claimed. Existing Workforce BI is an independent read-only consumer with its original feed/model authority.
 
+## Virtual clinical registry design and Conductor setup — 13 November 2026
+
+- [~] [Federated clinical registries, registry-as-code and governed Fabric consumption](tracks/virtual_clinical_registry_20261113/index.md) — source-only specification/design and workspace setup; existing Conductor gitlink preserved, native Gemini activation and clinical connectivity unverified. Keep existing clinical-data-catalogue, Rhapsody–Databricks–MSSQL and custodianship authorities unchanged.
 ## RIMS maximal utilisation of existing data — 10 November 2026
 
 - [~] [Full retained-field use and consumer coverage track](tracks/rims_full_data_utilisation_20261110/index.md): 17 existing source integrations, 136 granular source-specific tasks, source-only nested field/quality profiler, explicit mapped/retained/excluded/unassessed classifications and a cross-source analytical coverage scorecard. This is not native accepted reporting or complete provider acquisition. No new Trove/API collectors or premium/Copilot core dependencies.
@@ -33,6 +36,10 @@
 
 - [~] [Standard core, optional modules, SharePoint bootstrap and source migration](tracks/standard_suite_20261108/index.md). Coordinates existing tracks; native qualification and protected merge remain open.
 
+
+## Recovered source integration — 15 November 2026
+
+- [~] [Supporting recovery, source dispositions and owner handoffs](tracks/recovered_source_integration_20261115/index.md) — P1 reconstruction, owner comparison and evidence verifier implemented; source admission and integration acceptance pending. Supports the existing suite coordinator and module owners. No runtime import or native qualification is claimed.
 
 ## Optional local-model qualification (proposed, 8 November 2026)
 
@@ -402,6 +409,18 @@ the exact API Hub preauthorisation hold remains. Keep H2 incomplete and unarchiv
 
 The existing track ID is retained solely for provenance. **M0** source/auth/permissions readiness → **M1** two Lists/one Library with native forms/views → **M2** quality and logical medallion → **M3** optional CareOps references → **M4** advanced discovery/features. No bespoke SPFx React or CKAN runtime, no premium/Copilot baseline. Organisation-neutral; no deployment claim.
 
+## CareOps Workforce: CHHHS medical job planning — Power Apps bootstrap (11 November 2026)
+
+- [ ] [Medical job planning Canvas App: reusable PnP timesheet vs fresh SharePoint-generated app, standard connector design and qualified solution packaging](../modules/careops-workforce/conductor/tracks/chhhs_medical_job_planning_powerapp_20261111/index.md). This is a proposed source and native commissioning track, not an approved CHHHS PPG or production deployment.
+
+---
+
+## Technical engineering frontier — 11 November 2026
+
+- [ ] **Track: executable agent harness, context engineering, privacy, quality, security, automation and reproducibility**
+  *Link: [./tracks/engineering_frontier_20261111/](./tracks/engineering_frontier_20261111/)*
+
+This coordinates missing cross-cutting engineering acceptance, not a new mandatory runtime or governance layer. Existing suite CI, native N01–N12, module-specific tracks and PR owners retain their work. Start with hosted CI restoration (#301), technical baseline and deterministic task/context/tool contracts. The full requirements, design, acceptance contracts and granular implementation plan are in the linked track. Nothing in this planning entry establishes implementation, hosted CI success, native qualification or a production deployment.
 ## Decisions × Clinical Hub reporting — 11 November 2026
 
 - [~] [Versioned analytics/semantic model, interactive dashboard and paginated governance report programme](tracks/decisions_clinical_hub_reporting_20261111/index.md)

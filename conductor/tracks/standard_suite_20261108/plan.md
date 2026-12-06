@@ -55,3 +55,33 @@ migration tracks; do not duplicate archival work for retired predecessors.
 
 No activity here authorises email sends, premium purchase, tenant consent,
 live credentialing decisions or an unapproved repository destination.
+
+## S4 Deployment separation — 3 December 2026
+
+Implementation-first: this source increment defines the envelope and offline
+selection validator, not a private deployment migration or native action.
+Keep one canonical monorepo and the current Sim gitlink; defer any business
+module extraction until a concrete release, ownership or access requirement.
+Do not reopen or republish archived private histories.
+
+- [~] S4.1 Validate versioned deployment envelope with exact source pin,
+  environment stage, selected capabilities and relative private binding references.
+  Synthetic positive/negative regressions accompany the source candidate.
+- [ ] S4.2 Establish an approved private deployment repository (or existing
+  approved configuration store) with independent access/retention controls.
+  Start with a fictional profile only; no real configuration transfer until the
+  relevant native/data owner approves storage and the migration inventory.
+- [ ] S4.3 Reuse existing native settings and PAC-03B/#397 neutral settings,
+  PAC-05/#401 release handoff and #370 Power BI stage controls. Resolve only
+  the selected module's binding references privately and enforce existing
+  native write/approval gates. Test a fictional standalone RIMS or PPG profile
+  with other modules absent and a stale/missing binding refusal.
+- [ ] S4.4 Qualify each module package independently; reconcile capability
+  catalogue and physical source inventory before enabling new modules. Only
+  extract a module if a specific need survives this test; one source owner and
+  immutable versioned interfaces, not mirrored active development.
+
+Parallel LAI implementation proceeds through its existing stack. Neither full
+ReviewBench research nor a module split blocks delivery of a separately
+qualified source capability. No tenant calls, actual deployment configuration,
+email or automatic activation authorised by this contract.

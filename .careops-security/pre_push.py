@@ -1,12 +1,11 @@
 # Copyright (c) 2026 CareOps contributors.
 # SPDX-License-Identifier: Apache-2.0
-"""Pre-transfer private-destination and Presidio gate; diagnostics contain no raw data."""
+"""Pre-transfer approved-destination and Presidio gate; diagnostics contain no raw data."""
 
 from __future__ import annotations
 
 import argparse
 import hashlib
-from functools import lru_cache
 import importlib.util
 import json
 import os
@@ -14,6 +13,8 @@ import re
 import stat
 import subprocess
 import sys
+from collections.abc import Callable, Mapping
+from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -48,6 +49,34 @@ def run(command: list[str], *, data: bytes | None = None, timeout: int = 60) -> 
     return result.stdout
 
 
+def load_destination_policy(detector: dict) -> dict:
+    """Explicit destination authority, independent of immutable detector reviews."""
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise Refusal("duplicate_destination_member")
+            result[key] = value
+        return result
+
+    path = HERE / "destination-policy.json"
+    if path.is_symlink():
+        raise Refusal("linked_destination_policy")
+    policy = json.loads(path.read_text(), object_pairs_hook=unique)
+    if (
+        not isinstance(policy, dict)
+        or set(policy) != {"schemaVersion", "repository", "host", "requiredVisibility"}
+        or type(policy["schemaVersion"]) is not int
+        or policy["schemaVersion"] != 1
+        or policy["repository"] != detector["repository"]
+        or policy["host"] != detector["host"]
+        or policy["host"] != "github.com"
+        or policy["requiredVisibility"] not in ("PRIVATE", "PUBLIC")
+    ):
+        raise Refusal("invalid_destination_policy")
+    return policy
+
+
 def destination(url: str, policy: dict, command=run, *, advertise=True) -> list[str]:
     """Only the approved repository; no credentials, query, fragments or alternate host."""
     repo = policy["repository"]
@@ -57,9 +86,10 @@ def destination(url: str, policy: dict, command=run, *, advertise=True) -> list[
         f"git@github.com:{repo}",
         f"git@github.com:{repo}.git",
     }
+    visibility = policy.get("requiredVisibility")
     if (
         policy["host"] != "github.com"
-        or policy["requiredVisibility"] != "PRIVATE"
+        or visibility not in ("PRIVATE", "PUBLIC")
         or url not in permitted
     ):
         raise Refusal("destination_not_approved")
@@ -68,10 +98,10 @@ def destination(url: str, policy: dict, command=run, *, advertise=True) -> list[
     )
     if (
         state.get("full_name", "").lower() != repo.lower()
-        or state.get("private") is not True
-        or state.get("visibility") != "private"
+        or state.get("private") is not (visibility == "PRIVATE")
+        or state.get("visibility") != visibility.lower()
     ):
-        raise Refusal("private_visibility_not_verified")
+        raise Refusal("destination_visibility_not_verified")
     if not advertise:
         return []  # CI uses its explicit fetched range, without Git transport credentials.
     refs = command(["git", "ls-remote", "--heads", url])
@@ -302,7 +332,171 @@ def load_rejections(policy: dict) -> set[tuple[str, str]]:
     return result
 
 
-def scanner(root: Path, items: list[dict], policy: dict, command=run) -> None:
+AttributionBinding = tuple[str, str, int, int, int, str]
+REPOSITORY = re.compile(r"[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}")
+COAUTHOR = re.compile(
+    r"Co-authored-by: [^<>\r\n]{1,200} "
+    r"<((?:[1-9][0-9]{0,19}\+)?[A-Za-z0-9][A-Za-z0-9-]{0,38}@users\.noreply\.github\.com)>"
+)
+
+
+def eligible_push(env: Mapping[str, str], repository: str, base: str, tip: str) -> bool:
+    """Network proof is only considered for the trusted protected push event."""
+    return bool(
+        REPOSITORY.fullmatch(repository)
+        and OID.fullmatch(base) and OID.fullmatch(tip)
+        and env.get("GITHUB_ACTIONS") == "true"
+        and env.get("GITHUB_REPOSITORY") == repository
+        and env.get("GITHUB_EVENT_NAME") == "push"
+        and env.get("GITHUB_REF") == "refs/heads/main"
+        and env.get("GITHUB_REF_PROTECTED") == "true"
+        and env.get("GITHUB_SHA") == tip
+    )
+
+
+def attribution_spans(message: str) -> tuple[str, list[tuple[int, int, str]]] | None:
+    """Select only canonical addresses in a separate, final co-author block."""
+    if len(message) > 16384:
+        return None
+    before, sep, footer = message.rstrip("\n").rpartition("\n\n")
+    if not sep:
+        return None
+    number = re.search(r" \(#([1-9][0-9]{0,9})\)$", before.split("\n", 1)[0])
+    if not number:
+        return None
+    offset, spans = len(before) + len(sep), []
+    lines = footer.split("\n")
+    if len(lines) > 20:
+        return None
+    for line in lines:
+        candidate = COAUTHOR.fullmatch(line)
+        if not candidate:
+            return None
+        start, end = candidate.span(1)
+        spans.append((offset + start, offset + end, candidate[1]))
+        offset += len(line) + 1
+    return number[1], spans
+
+
+def digest(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def verified_bindings(
+    repository: str,
+    base: str,
+    tip: str,
+    message: str,
+    email_entity: int,
+    env: Mapping[str, str],
+    public_metadata: Callable[[str], object],
+) -> frozenset[AttributionBinding]:
+    """Return no exception if event, message, PR or associated author proof is incomplete."""
+    if not eligible_push(env, repository, base, tip):
+        return frozenset()
+    attempt = attribution_spans(message)
+    if attempt is None:
+        return frozenset()
+    number, spans = attempt
+    try:
+        commit = public_metadata(f"repos/{repository}/commits/{tip}")
+        if not isinstance(commit, dict):
+            return frozenset()
+        verification = commit["commit"]["verification"]
+        if (commit["sha"] != tip or [p["sha"] for p in commit["parents"]] != [base]
+                or verification["verified"] is not True or verification["reason"] != "valid"
+                or commit["committer"]["login"] != "web-flow"
+                or commit["commit"]["message"].rstrip("\n") != message.rstrip("\n")):
+            return frozenset()
+        pr = public_metadata(f"repos/{repository}/pulls/{number}")
+        if not isinstance(pr, dict):
+            return frozenset()
+        count = pr["commits"]
+        head = pr["head"]["sha"]
+        if (pr["number"] != int(number) or pr["merged"] is not True or pr["merge_commit_sha"] != tip
+                or pr["base"]["ref"] != "main" or pr["base"]["repo"]["full_name"] != repository
+                or pr["base"]["repo"]["visibility"] != "public" or pr["base"]["repo"]["private"] is not False
+                or not OID.fullmatch(head) or head in {base, tip}
+                or type(count) is not int or not 1 <= count <= 100):
+            return frozenset()
+        authors = public_metadata(f"repos/{repository}/pulls/{number}/commits?per_page=100")
+        if (not isinstance(authors, list) or len(authors) != count
+                or len({row["sha"] for row in authors}) != count
+                or not any(row["sha"] == head for row in authors)
+                or any(row["commit"]["message"].rstrip("\n") == message.rstrip("\n") for row in authors)):
+            # A rebase preserves the source commit message; this is a distinct squash message.
+            return frozenset()
+        public = set()
+        for row in authors:
+            account = row.get("author")
+            if account is None or type(account["id"]) is not int or not OID.fullmatch(row["sha"]):
+                continue
+            # Accept the legacy login form only when it is also the exact public author email.
+            login_address = f'{account["login"]}@users.noreply.github.com'
+            numbered = f'{account["id"]}+{login_address}'
+            address = row["commit"]["author"]["email"]
+            if address in (numbered, login_address):
+                public.add(address)
+        blob = digest(message)
+        identity = digest("message:" + blob)
+        return frozenset(
+            (identity, blob, email_entity, start, end, digest(address))
+            for start, end, address in spans if address in public
+        )
+    except (OSError, KeyError, TypeError, ValueError, AttributeError):
+        # No evidence means the detector's normal decision still applies.
+        return frozenset()
+
+
+def admits_finding(item: dict, finding: dict, verified: frozenset[AttributionBinding]) -> bool:
+    """Suppress only a detector row identical to a verified exact email span."""
+    if not verified:
+        return False
+    binding = tuple(finding.get(key) for key in (
+        "identity", "blob_sha256", "entity_index", "start", "end", "value_sha256",
+    ))
+    if (binding[:2] != (item["identity"], item["blob_sha256"])
+            or any(type(n) is not int for n in binding[2:5]) or binding not in verified):
+        return False
+    text = item["text"]
+    blob = digest(text)
+    return (
+        blob == item["blob_sha256"] and digest("message:" + blob) == item["identity"]
+        and digest(text[binding[3]:binding[4]]) == binding[5]
+    )
+
+
+def scan_verified_main_attribution(root, rows, bases, policy, repository, base, tip):
+    """Keep network proof outside the offline detector, and out of local pushes and PRs."""
+    if not eligible_push(os.environ, repository, base, tip):
+        scan_outgoing(root, rows, bases, policy)
+        return
+
+    def public_metadata(path):
+        try:
+            # No token or redirect is needed for approved public metadata.
+            return json.loads(run([
+                "curl", "-q", "-fsS", "--proto", "=https", "--max-time", "15",
+                "--max-filesize", str(4 * 1024 * 1024),
+                "-H", "Accept: application/vnd.github+json",
+                "-H", "X-GitHub-Api-Version: 2022-11-28", "https://api.github.com/" + path,
+            ], timeout=16))
+        except (Refusal, subprocess.SubprocessError) as exc:
+            raise OSError("github_proof_unavailable") from exc
+
+    message = git(root, "show", "-s", "--format=%B", tip).decode()
+    attribution = verified_bindings(
+        repository, base, tip, message, policy["entities"].index("EMAIL_ADDRESS"), os.environ, public_metadata,
+    )
+
+    def inspect(scan_root, items, scan_policy):
+        scanner(scan_root, items, scan_policy, attribution=attribution)
+
+    scan_outgoing(root, rows, bases, policy, inspect=inspect)
+
+
+def scanner(root: Path, items: list[dict], policy: dict, command=run, *,
+            attribution: frozenset[AttributionBinding] = frozenset()) -> None:
     rejected = load_rejections(policy)
     batch_bindings = {(item["identity"], item["blob_sha256"]) for item in items}
     if batch_bindings & rejected:
@@ -344,7 +538,8 @@ def scanner(root: Path, items: list[dict], policy: dict, command=run) -> None:
             raise Refusal("invalid_scanner_findings")
         item = selected[group["identity"]]
         if any(
-            not review_control_number(item, finding, policy)
+            not admits_finding(item, finding, attribution)
+            and not review_control_number(item, finding, policy)
             for finding in group["details"]
         ):
             raise Refusal("presidio_personal_details_detected")
@@ -421,6 +616,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         policy = json.loads((HERE / "presidio-policy.json").read_text())
+        destination_policy = load_destination_policy(policy)
         root = Path(
             run(["git", "rev-parse", "--show-toplevel"]).decode().strip()
         ).resolve()
@@ -428,11 +624,11 @@ def main() -> int:
             raise Refusal("complete_history_required")
         # Network metadata preflight precedes analysis. No source text leaves this process tree.
         if args.ci_tip:
-            if os.environ.get("GITHUB_REPOSITORY") != policy["repository"]:
+            if os.environ.get("GITHUB_REPOSITORY") != destination_policy["repository"]:
                 raise Refusal("ci_repository_not_approved")
             destination(
-                "https://github.com/" + policy["repository"] + ".git",
-                policy,
+                "https://github.com/" + destination_policy["repository"] + ".git",
+                destination_policy,
                 advertise=False,
             )
             if (
@@ -447,7 +643,7 @@ def main() -> int:
                 raise Refusal("explicit_destination_required")
             # URL rewriting can route a seemingly approved URL to another server.
             check_transport_rewrites()
-            known = destination(args.url, policy)
+            known = destination(args.url, destination_policy)
             payload = sys.stdin.buffer.read(1024 * 1024 + 1)
             rows = push_rows(payload)
         bases = []
@@ -457,7 +653,12 @@ def main() -> int:
                     bases.append(oid)
             except Refusal:
                 pass  # Never exclude an unknown object; conservative full scan instead.
-        scan_outgoing(root, rows, bases, policy)
+        if args.ci_tip and destination_policy["requiredVisibility"] == "PUBLIC":
+            scan_verified_main_attribution(
+                root, rows, bases, policy, destination_policy["repository"], args.ci_base, args.ci_tip,
+            )
+        else:
+            scan_outgoing(root, rows, bases, policy)
         if args.legacy:
             run(
                 [sys.executable, "-I", args.legacy, "pre-push", args.remote, args.url],
@@ -493,13 +694,13 @@ def main() -> int:
                     timeout=LEGACY_AUDIT_TIMEOUT_SECONDS,
                 )
         if not args.ci_tip:
-            confirm_destination(args.url, policy, known)
-        print("CareOps private destination and offline Presidio gate passed.")
+            confirm_destination(args.url, destination_policy, known)
+        print("CareOps approved destination and offline Presidio gate passed.")
         return 0
     except Exception:  # noqa: BLE001 -- privacy boundary; arbitrary raw errors must not escape
         # No exception, filename, URL, subprocess stderr, match or snippet is echoed.
         print(
-            "CareOps push blocked: private destination or complete privacy scan not verified.",
+            "CareOps push blocked: approved destination or complete privacy scan not verified.",
             file=sys.stderr,
         )
         notify()

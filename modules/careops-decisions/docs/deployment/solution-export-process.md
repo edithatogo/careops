@@ -1,12 +1,12 @@
 # Solution Export Process
 
-This document describes how to export the unmanaged `DecisionsWorkspace` solution from the Dylan development environment and prepare it for source control.
+Use this process to compare an authorised unmanaged Decisions Workspace export from the Queensland Health development environment with the checked-in source.
 
 ## Prerequisites
 
-- Authenticated PAC session with the Dylan environment
+- Authenticated Queensland Health PAC session and a private `POWER_PLATFORM_ENVIRONMENT_URL` binding
 - `pac` CLI available on PATH
-- Write access to the `powerplatform/solutions/` directory
+- A private directory for the native export and its unpacked files
 
 ## Export Steps
 
@@ -14,16 +14,20 @@ This document describes how to export the unmanaged `DecisionsWorkspace` solutio
 
 ```powershell
 pac auth list
+pac env who --environment $env:POWER_PLATFORM_ENVIRONMENT_URL
 ```
 
-Verify an active session shows the Dylan environment URL (`https://environment.example.invalid/`).
+Verify the returned account and environment against the private profile. Export only after Decisions Workspace is present in that environment.
 
 ### 2. Export the Unmanaged Solution
 
 ```powershell
+$exportDir = Join-Path ([IO.Path]::GetTempPath()) ('decisions-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $exportDir | Out-Null
 pac solution export `
+  --environment $env:POWER_PLATFORM_ENVIRONMENT_URL `
   --name DecisionsWorkspace `
-  --path powerplatform/solutions/DecisionsWorkspace_raw.zip `
+  --path (Join-Path $exportDir 'DecisionsWorkspace_raw.zip') `
   --managed false
 ```
 
@@ -33,20 +37,16 @@ The `--managed false` flag ensures the export is unmanaged. Do not use `--manage
 
 ```powershell
 pac solution unpack `
-  --zipfile powerplatform/solutions/DecisionsWorkspace_raw.zip `
-  --folder powerplatform/solutions/DecisionsWorkspace `
+  --zipfile (Join-Path $exportDir 'DecisionsWorkspace_raw.zip') `
+  --folder (Join-Path $exportDir 'unpacked') `
   --packagetype Unmanaged
 ```
 
-This overwrites the existing `powerplatform/solutions/DecisionsWorkspace/` folder with the live environment state.
+Compare the unpacked files with `powerplatform/solutions/DecisionsWorkspace/`. Preserve authored changes and carry over only the reviewed source changes.
 
-### 4. Remove the Raw Zip
+### 4. Keep the Raw Export Private
 
-The raw zip contains environment-specific metadata and should not be committed:
-
-```powershell
-Remove-Item powerplatform/solutions/DecisionsWorkspace_raw.zip
-```
+Retain the native ZIP and comparison in the private work area. The export can include environment-specific bindings.
 
 ### 5. Validate the Unpacked Source
 
@@ -61,20 +61,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\Test-AlmLayout.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\New-ReleaseArtifact.ps1 -Unmanaged -DryRun
 ```
 
-Review the output paths. If the pack succeeds, the unpack is valid for source control.
+Inspect the repacked manifest and each changed component. Confirm that the site map points to the packaged Quick Start HTML resource before committing.
 
 ### 7. Commit
 
 ```powershell
 git add powerplatform/solutions/DecisionsWorkspace/
-git commit -m "solution: export unmanaged DecisionsWorkspace v{version} from Dylan"
+git commit -m "Reconcile Decisions Workspace solution source"
 ```
 
 ## When to Re-Export
 
 Re-export and unpack whenever:
 
-- A maker makes changes directly in the Dylan environment (avoid when possible)
+- A maker changes the app in the approved development environment
 - Connection references or environment variables change in the live environment
 - New tables, columns, or choices are added via the maker portal
 - Before creating a managed release build
@@ -97,4 +97,4 @@ Those items should be versioned through the repo directly and applied via settin
 - Version: `1.0.0.0` (baseline import on 2026-05-03)
 - Publisher: `DecisionsWorkspacePublisher` (prefix `dft`)
 - Source: `powerplatform/solutions/DecisionsWorkspace/`
-- Status: The initial 1.0.0.0 export was imported and published. The unmanaged solution source in this repo matches that baseline. If the live environment has diverged through maker edits, re-export before making additional source changes.
+- The initial source is retained in Git history. Qualify import and publication independently in the approved environment.
