@@ -2142,7 +2142,7 @@
       "rule": "bandit:B314",
       "line": 108,
       "sha256": "cacada80eac7257b36060dea19873c89fedc3e74559b92bf34440971257dc40e",
-      "reason": "The test parses CareOpsImprovementScorecard.rdl in its own temporary output directory after invoking its checked-in fixture builder. The report tree is created and escaped by the project\u2019s ElementTree generator.",
+      "reason": "The test parses CareOpsImprovementScorecard.rdl in its own temporary output directory after invoking its checked-in fixture builder. The report tree is created and escaped by the project’s ElementTree generator.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -2150,7 +2150,7 @@
       "rule": "bandit:B314",
       "line": 113,
       "sha256": "cacada80eac7257b36060dea19873c89fedc3e74559b92bf34440971257dc40e",
-      "reason": "The test parses CareOpsImprovementScorecard.rdl in its own temporary output directory after invoking its checked-in fixture builder. The report tree is created and escaped by the project\u2019s ElementTree generator.",
+      "reason": "The test parses CareOpsImprovementScorecard.rdl in its own temporary output directory after invoking its checked-in fixture builder. The report tree is created and escaped by the project’s ElementTree generator.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -2158,7 +2158,7 @@
       "rule": "python.lang.security.use-defused-xml-parse.use-defused-xml-parse",
       "line": 108,
       "sha256": "cacada80eac7257b36060dea19873c89fedc3e74559b92bf34440971257dc40e",
-      "reason": "The test parses CareOpsImprovementScorecard.rdl in its own temporary output directory after invoking its checked-in fixture builder. The report tree is created and escaped by the project\u2019s ElementTree generator.",
+      "reason": "The test parses CareOpsImprovementScorecard.rdl in its own temporary output directory after invoking its checked-in fixture builder. The report tree is created and escaped by the project’s ElementTree generator.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -2166,7 +2166,7 @@
       "rule": "python.lang.security.use-defused-xml-parse.use-defused-xml-parse",
       "line": 113,
       "sha256": "cacada80eac7257b36060dea19873c89fedc3e74559b92bf34440971257dc40e",
-      "reason": "The test parses CareOpsImprovementScorecard.rdl in its own temporary output directory after invoking its checked-in fixture builder. The report tree is created and escaped by the project\u2019s ElementTree generator.",
+      "reason": "The test parses CareOpsImprovementScorecard.rdl in its own temporary output directory after invoking its checked-in fixture builder. The report tree is created and escaped by the project’s ElementTree generator.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -2174,7 +2174,7 @@
       "rule": "python.lang.security.use-defused-xml.use-defused-xml",
       "line": 9,
       "sha256": "cacada80eac7257b36060dea19873c89fedc3e74559b92bf34440971257dc40e",
-      "reason": "The test parses CareOpsImprovementScorecard.rdl in its own temporary output directory after invoking its checked-in fixture builder. The report tree is created and escaped by the project\u2019s ElementTree generator.",
+      "reason": "The test parses CareOpsImprovementScorecard.rdl in its own temporary output directory after invoking its checked-in fixture builder. The report tree is created and escaped by the project’s ElementTree generator.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -2206,7 +2206,7 @@
       "rule": "bandit:B314",
       "line": 11,
       "sha256": "bc5c5e2096ca45c16fa28da7aee36830d66beca2c835163f7a4447ce487f5ede",
-      "reason": "The parse is limited to a fixed checked-in module solution manifest under the test\u2019s source root. No argument or external package can replace the path.",
+      "reason": "The parse is limited to a fixed checked-in module solution manifest under the test’s source root. No argument or external package can replace the path.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -2214,7 +2214,7 @@
       "rule": "python.lang.security.use-defused-xml-parse.use-defused-xml-parse",
       "line": 11,
       "sha256": "bc5c5e2096ca45c16fa28da7aee36830d66beca2c835163f7a4447ce487f5ede",
-      "reason": "The parse is limited to a fixed checked-in module solution manifest under the test\u2019s source root. No argument or external package can replace the path.",
+      "reason": "The parse is limited to a fixed checked-in module solution manifest under the test’s source root. No argument or external package can replace the path.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -2222,7 +2222,7 @@
       "rule": "python.lang.security.use-defused-xml.use-defused-xml",
       "line": 3,
       "sha256": "bc5c5e2096ca45c16fa28da7aee36830d66beca2c835163f7a4447ce487f5ede",
-      "reason": "The parse is limited to a fixed checked-in module solution manifest under the test\u2019s source root. No argument or external package can replace the path.",
+      "reason": "The parse is limited to a fixed checked-in module solution manifest under the test’s source root. No argument or external package can replace the path.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -2350,7 +2350,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "60f9bd7a771b479670d3582e7afe706ef9e11e675466336597a92ec6366b6026",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2366,7 +2366,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "0b042de6c4d6cb4931cc00003c4a5b6e171ebc0b66bd22161952c8942acb1f04",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2374,7 +2374,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "eff27f16d01deb756e2445b662cd9487e5ebb18e0176d7e5b45c5b10f2af1b89",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2382,7 +2382,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "4d915a78ecd64b6126bbc4706baaeb82b5bd1be8d40ac9b4904c9cdbf32cd321",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2390,7 +2390,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "5382537d9a6219b01e474a7c5b8382a057881e40a28ab492faa136a635bb85a3",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2398,7 +2398,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "22bb1737c4c57d3ffb3e969cea5941e03e7886504b7c3a74a79b1bbe7914424f",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2406,7 +2406,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "5585df7b96bd5a221c2d4b927e384bd6e368174f8ea59c1d8f05fc76309a0355",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2414,7 +2414,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 16,
       "sha256": "ef374e945f198968cf293f5d2cc4d3d65dc43d5a3667418cf0da8ceb6814fd40",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2422,7 +2422,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 16,
       "sha256": "96ad6627361b04d7c88f4edca2163e53095eb42221d813740f2fb9b3ab11684b",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2430,7 +2430,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 16,
       "sha256": "39775eddbbf8f02eafea0c60b3c762bc4a68378f92808483e3556d4df94bb71d",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2438,7 +2438,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "1bcd5e2e5165a1fd06e667514cac5c4529786a97de997c3156b2134fe54f1e61",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2446,7 +2446,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "ee481189d3eef807bebb11e6b664d794fade169200ac79404fb0f2d190740145",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2454,7 +2454,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "044f946cb70b3cd1b87c31364d2bd9f27c64f18aae4fc794acbb0b76798aab5f",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2462,7 +2462,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "8b54e592df7639c5e16585ba75e4e0b7644d712e50a401e907dd81fe4e469573",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2470,7 +2470,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "aabdc99c809a068f78b54ef6e9bcdf503540d6e7113763a32428837bdd7df782",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2478,7 +2478,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "146fb38305b38b24d3d04bf2d1f05798fa7f5f4bdec8afe1c8c6e7f287b0aa72",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2486,7 +2486,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "1350e2b3912eec4b7703a2ee51f6601888ab5ddff44f909320c204ddb5a28856",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2494,7 +2494,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 15,
       "sha256": "4e30483cbdb41b906b578cfff7ca4f8c1b34d5e62d28f58418d31ac111faf218",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2502,7 +2502,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 16,
       "sha256": "adfec24b1862d21b08e559593b34e17c1b6cc1164abc0748d2ef855ee27abf51",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2550,7 +2550,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 16,
       "sha256": "86acaecf8f6a077c09deace7c554d8c8b94e07c5b08275dc1cc009bdfeb350ec",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2574,7 +2574,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 16,
       "sha256": "bca5ebe182abc20a2d7e0c73d13de1f77d80ba0d352f501aae51372ca74570cb",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2582,7 +2582,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 16,
       "sha256": "120e6834b4093c587ebd804438ff69e65bbdd8ffdd15c8d531f13c9a2a5c3f65",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2590,7 +2590,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 16,
       "sha256": "167663b7b757283e2302e80796d92d11a71ca7513a013f5dfcbf8bd49a5e0aaf",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2598,7 +2598,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 25,
       "sha256": "c8f629525d23c2b4f2655d29beeb57028b95fc820efaee44eb7fd21c11abad9e",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2606,7 +2606,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 27,
       "sha256": "28ce2c5cccfa6b94d6f84b079cdd4796161f3af46ff481c414abe600ffa685d3",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2614,7 +2614,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 27,
       "sha256": "7ac55dd46e4e6038f76465a6093d08bebc872b84cdbdf983ea772ef9842aada7",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2622,7 +2622,7 @@
       "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
       "line": 27,
       "sha256": "9e0a74201cc9a1ac66e133beb18d9c77f6066f8fc1729be26fa7f27ba997cefb",
-      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner\u2019s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
+      "reason": "The sink produces a SharePoint schema/CAML payload with that provisioner’s static field map identifier/type pairs and boolean-derived attributes; private binding titles and provider results are not interpolated into the field XML. No open-ended markup or captured provider text enters this interpolation.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -2966,7 +2966,7 @@
       "rule": "bandit:B314",
       "line": 27,
       "sha256": "ab6bb33862e261cb98cb29eed5318753c0faa7a828b068f6a75b7fdbba427932",
-      "reason": "The only parse consumes metadata(c) from the imported fictional test generator. That generator builds and serializes an ElementTree from the test\u2019s controlled contract.",
+      "reason": "The only parse consumes metadata(c) from the imported fictional test generator. That generator builds and serializes an ElementTree from the test’s controlled contract.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -2982,7 +2982,7 @@
       "rule": "python.lang.security.use-defused-xml.use-defused-xml",
       "line": 16,
       "sha256": "ab6bb33862e261cb98cb29eed5318753c0faa7a828b068f6a75b7fdbba427932",
-      "reason": "The only parse consumes metadata(c) from the imported fictional test generator. That generator builds and serializes an ElementTree from the test\u2019s controlled contract.",
+      "reason": "The only parse consumes metadata(c) from the imported fictional test generator. That generator builds and serializes an ElementTree from the test’s controlled contract.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -2998,7 +2998,7 @@
       "rule": "python.lang.security.use-defused-xml.use-defused-xml",
       "line": 13,
       "sha256": "456dedbb084032e134c36e97c170981ffcd3317d82fe4e3eef0b4562ab026bc1",
-      "reason": "ElementTree only constructs worksheet and relationship fixture nodes before serializing them into the test\u2019s temporary workbook.",
+      "reason": "ElementTree only constructs worksheet and relationship fixture nodes before serializing them into the test’s temporary workbook.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -3118,7 +3118,7 @@
       "rule": "bandit:B314",
       "line": 79,
       "sha256": "53c38dc3c1d55d6b95318c762da995f762f7964d6e38d5e858b67f434d70ab2d",
-      "reason": "The assertion reads word/document.xml from the template utility\u2019s temp output, generated using the checked-in markdown template and explicitly fictional test records.",
+      "reason": "The assertion reads word/document.xml from the template utility’s temp output, generated using the checked-in markdown template and explicitly fictional test records.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -3126,7 +3126,7 @@
       "rule": "python.lang.security.use-defused-xml.use-defused-xml",
       "line": 9,
       "sha256": "53c38dc3c1d55d6b95318c762da995f762f7964d6e38d5e858b67f434d70ab2d",
-      "reason": "The assertion reads word/document.xml from the template utility\u2019s temp output, generated using the checked-in markdown template and explicitly fictional test records.",
+      "reason": "The assertion reads word/document.xml from the template utility’s temp output, generated using the checked-in markdown template and explicitly fictional test records.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -3222,7 +3222,7 @@
       "rule": "bandit:B314",
       "line": 11,
       "sha256": "edf5ea98361484514d64b572e6c0a19f839c0b0e0b3db92ad78e7f05107ffdc9",
-      "reason": "The parse reads SchemaXml strings from the fixed checked-in standards-registers configuration to construct the test\u2019s fictional native response. The helper does not accept a caller-selected input path.",
+      "reason": "The parse reads SchemaXml strings from the fixed checked-in standards-registers configuration to construct the test’s fictional native response. The helper does not accept a caller-selected input path.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -3230,7 +3230,7 @@
       "rule": "python.lang.security.use-defused-xml.use-defused-xml",
       "line": 3,
       "sha256": "edf5ea98361484514d64b572e6c0a19f839c0b0e0b3db92ad78e7f05107ffdc9",
-      "reason": "The parse reads SchemaXml strings from the fixed checked-in standards-registers configuration to construct the test\u2019s fictional native response. The helper does not accept a caller-selected input path.",
+      "reason": "The parse reads SchemaXml strings from the fixed checked-in standards-registers configuration to construct the test’s fictional native response. The helper does not accept a caller-selected input path.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4486,7 +4486,7 @@
       "rule": "python.lang.security.audit.non-literal-import.non-literal-import",
       "line": 39,
       "sha256": "4bc1bc23ee51df9eacd19b92d0473823c5951f6201df609d67f514af247aaada",
-      "reason": "The dynamic scripts.* module names are drawn from the test\u2019s fixed tuple of repository modules in a temporary test harness, not external data.",
+      "reason": "The dynamic scripts.* module names are drawn from the test’s fixed tuple of repository modules in a temporary test harness, not external data.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -4566,7 +4566,7 @@
       "rule": "bandit:B314",
       "line": 37,
       "sha256": "7343ef9ac506a8f76b08eba11b1e3eda154bc8f72422ebcbe3eb945c449c70e8",
-      "reason": "Each highlighted parse consumes this test module\u2019s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
+      "reason": "Each highlighted parse consumes this test module’s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4574,7 +4574,7 @@
       "rule": "bandit:B314",
       "line": 57,
       "sha256": "7343ef9ac506a8f76b08eba11b1e3eda154bc8f72422ebcbe3eb945c449c70e8",
-      "reason": "Each highlighted parse consumes this test module\u2019s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
+      "reason": "Each highlighted parse consumes this test module’s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4582,7 +4582,7 @@
       "rule": "bandit:B314",
       "line": 207,
       "sha256": "7343ef9ac506a8f76b08eba11b1e3eda154bc8f72422ebcbe3eb945c449c70e8",
-      "reason": "Each highlighted parse consumes this test module\u2019s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
+      "reason": "Each highlighted parse consumes this test module’s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4590,7 +4590,7 @@
       "rule": "bandit:B314",
       "line": 288,
       "sha256": "7343ef9ac506a8f76b08eba11b1e3eda154bc8f72422ebcbe3eb945c449c70e8",
-      "reason": "Each highlighted parse consumes this test module\u2019s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
+      "reason": "Each highlighted parse consumes this test module’s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4598,7 +4598,7 @@
       "rule": "bandit:B314",
       "line": 293,
       "sha256": "7343ef9ac506a8f76b08eba11b1e3eda154bc8f72422ebcbe3eb945c449c70e8",
-      "reason": "Each highlighted parse consumes this test module\u2019s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
+      "reason": "Each highlighted parse consumes this test module’s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4606,7 +4606,7 @@
       "rule": "bandit:B314",
       "line": 299,
       "sha256": "7343ef9ac506a8f76b08eba11b1e3eda154bc8f72422ebcbe3eb945c449c70e8",
-      "reason": "Each highlighted parse consumes this test module\u2019s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
+      "reason": "Each highlighted parse consumes this test module’s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4614,7 +4614,7 @@
       "rule": "bandit:B314",
       "line": 318,
       "sha256": "7343ef9ac506a8f76b08eba11b1e3eda154bc8f72422ebcbe3eb945c449c70e8",
-      "reason": "Each highlighted parse consumes this test module\u2019s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
+      "reason": "Each highlighted parse consumes this test module’s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4622,7 +4622,7 @@
       "rule": "bandit:B314",
       "line": 324,
       "sha256": "7343ef9ac506a8f76b08eba11b1e3eda154bc8f72422ebcbe3eb945c449c70e8",
-      "reason": "Each highlighted parse consumes this test module\u2019s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
+      "reason": "Each highlighted parse consumes this test module’s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4646,7 +4646,7 @@
       "rule": "python.lang.security.use-defused-xml.use-defused-xml",
       "line": 9,
       "sha256": "7343ef9ac506a8f76b08eba11b1e3eda154bc8f72422ebcbe3eb945c449c70e8",
-      "reason": "Each highlighted parse consumes this test module\u2019s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
+      "reason": "Each highlighted parse consumes this test module’s embedded article template and synthetic values, or a serialization derived from that fixture tree. The fixture/replace helpers are called with controlled test values. Hostile-profile tests direct their input to the production admission function instead.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4694,7 +4694,7 @@
       "rule": "bandit:B314",
       "line": 58,
       "sha256": "a88c45a1fe09224a04266813ad129251d979a8c00c458a115b4b0f7be8cb3223",
-      "reason": "The parse reads SchemaXml produced by the test\u2019s metadata_snapshot field fixture generator. changed_field callers pass generated snapshots; the second path modifies generated IDs/names to test identity rules.",
+      "reason": "The parse reads SchemaXml produced by the test’s metadata_snapshot field fixture generator. changed_field callers pass generated snapshots; the second path modifies generated IDs/names to test identity rules.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4702,7 +4702,7 @@
       "rule": "bandit:B314",
       "line": 133,
       "sha256": "a88c45a1fe09224a04266813ad129251d979a8c00c458a115b4b0f7be8cb3223",
-      "reason": "The parse reads SchemaXml produced by the test\u2019s metadata_snapshot field fixture generator. changed_field callers pass generated snapshots; the second path modifies generated IDs/names to test identity rules.",
+      "reason": "The parse reads SchemaXml produced by the test’s metadata_snapshot field fixture generator. changed_field callers pass generated snapshots; the second path modifies generated IDs/names to test identity rules.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -4710,7 +4710,7 @@
       "rule": "python.lang.security.use-defused-xml.use-defused-xml",
       "line": 9,
       "sha256": "a88c45a1fe09224a04266813ad129251d979a8c00c458a115b4b0f7be8cb3223",
-      "reason": "The parse reads SchemaXml produced by the test\u2019s metadata_snapshot field fixture generator. changed_field callers pass generated snapshots; the second path modifies generated IDs/names to test identity rules.",
+      "reason": "The parse reads SchemaXml produced by the test’s metadata_snapshot field fixture generator. changed_field callers pass generated snapshots; the second path modifies generated IDs/names to test identity rules.",
       "reviewer": "Codex independent XML source review"
     },
     {
@@ -5078,7 +5078,7 @@
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 32,
       "sha256": "b57416c817693984a532f121c36e45fa395537f91cdaf2f2ea800ed210f630e6",
-      "reason": "Test creates and commits a fictional temporary repository, copies fixed module scripts into it, and runs the local candidate builder into the temp repository\u2019s ignored output. No push or remote call. Reviewed context is run.",
+      "reason": "Test creates and commits a fictional temporary repository, copies fixed module scripts into it, and runs the local candidate builder into the temp repository’s ignored output. No push or remote call. Reviewed context is run.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -5606,7 +5606,7 @@
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 634,
       "sha256": "30a08b9ebbe0caa7e8ac0734a236ed0e673d193afe3f0f34aae259ba72a97ba9",
-      "reason": "Fixed fixture installer command tests that another fictional owner\u2019s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
+      "reason": "Fixed fixture installer command tests that another fictional owner’s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
       "reviewer": "Codex independent source review"
     },
     {
@@ -5838,7 +5838,7 @@
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 634,
       "sha256": "ca7831ee289e8af98bc0a613895f68db6d4d6d0fec30c78034d728cbbcad87f5",
-      "reason": "Fixed fixture installer command tests that another fictional owner\u2019s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
+      "reason": "Fixed fixture installer command tests that another fictional owner’s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
       "reviewer": "independent-source-security-review"
     },
     {
@@ -5998,7 +5998,7 @@
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 634,
       "sha256": "6e954eab085249fdd52163fb468c62423b91a4b0029b5a7447a6d3176db07f18",
-      "reason": "Fixed fixture installer command tests that another fictional owner\u2019s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
+      "reason": "Fixed fixture installer command tests that another fictional owner’s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
       "reviewer": "independent-source-security-review"
     },
     {
@@ -6158,7 +6158,7 @@
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 634,
       "sha256": "40a74d5809cfa8a9a4212b3790ede9bace8f929881c5d12bbc9ea8d0549f7189",
-      "reason": "Fixed fixture installer command tests that another fictional owner\u2019s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
+      "reason": "Fixed fixture installer command tests that another fictional owner’s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
       "reviewer": "independent-source-security-review"
     },
     {
@@ -6340,7 +6340,7 @@
     {
       "line": 673,
       "path": ".careops-security/test_presidio.py",
-      "reason": "Fixed fixture installer command tests that another fictional owner\u2019s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
+      "reason": "Fixed fixture installer command tests that another fictional owner’s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "sha256": "ecb3497f3d8b176f653a58c3391b9ce6bb79f2b92eb9efc5aa054533c764eca7",
       "reviewer": "source integrator"
@@ -6534,7 +6534,7 @@
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 674,
       "sha256": "8af517849a0110b92d0b79bbc589e58abcb705b65c56a23853dc6efd6692c4e4",
-      "reason": "Fixed fixture installer command tests that another fictional owner\u2019s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
+      "reason": "Fixed fixture installer command tests that another fictional owner’s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
       "reviewer": "source integrator"
     },
     {
@@ -6688,6 +6688,550 @@
       "sha256": "8effdeb0f74fee2873dd66b86c740b7d118a25ae5cd036c6c1548c3bca2b5ece",
       "reason": "Reviewed subprocess.run(args, ...) in run_pac helper: executes explicit argument list for pac solution pack/unpack with shell=False and timeout=180; no untrusted shell interpolation.",
       "reviewer": "codex"
+    },
+    {
+      "path": ".careops-security/pre_push.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 43,
+      "sha256": "cc71381f6980eb3b4da316c21abc89d1e07a473cbcc7f628edc76884770b2233",
+      "reason": "run() uses argument vectors, no shell, and a timeout. Active callers select fixed Git and GitHub metadata, pinned local scanner and guarded legacy-dispatcher commands. Network metadata goes to the policy-approved destination and local payload data travels via stdin.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/pre_push.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 208,
+      "sha256": "cc71381f6980eb3b4da316c21abc89d1e07a473cbcc7f628edc76884770b2233",
+      "reason": "SHA1 with usedforsecurity=False reconstructs Git object identity for typed exact-path review controls. Matching restricts this to a valid fixed policy-bound control and specific typed fields. Presidio finding bindings use separate SHA256 values.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 184,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "CompletedProcess models a synthetic failing command outcome while subprocess.run is patched. No child is spawned.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 219,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "TimeoutExpired is raised by a test-provided stub after checking the legacy timeout argument. Root, Git, destination and notification are also mocked.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 486,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known test interpreter uses -m venv --without-pip in the disposable repository fixture. The child performs no package installation.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 526,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known fixture interpreter runs fixed test-authored installer driver with the fault flag in the disposable staged-review repository. It tests rollback after a synthetic receipt failure.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 532,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known fixture interpreter runs the same fixed driver only against synthetic registry, hooks and dispatcher paths to verify the legacy chain is preserved.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 548,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known fixture interpreter injects a second receipt failure after changing the temporary review control to test that the disposable hook/dispatcher bytes roll back.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 557,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known fixture interpreter repeats the fixed installer driver on the same modelled repository to verify idempotence on identical fixture controls.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 562,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Runs the test-generated pre-commit wrapper in a disposable repository with a fixture marker. It checks preserved legacy steps on a fictional allowlisted staged blob.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 567,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Runs the same local fixture hook on changed synthetic staged bytes. The case must refuse without updating the marker. No push is made.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 574,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known fixture interpreter invokes the copied dispatcher from another disposable Git checkout. That tests unregistered-checkout refusal using fixed arguments.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 618,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Known test interpreter creates a venv with --without-pip only inside the disposable Git common directory fixture.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 647,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Fixed fixture interpreter executes the copied install_managed.py with cwd confined to the disposable repository and its synthetic registry and hooksPath.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 658,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Executes the fixture pre-push wrapper with an explicitly unapproved .invalid destination. Destination policy refuses before GitHub/network/model calls. The test does not run git push.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 669,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Executes the fixture pre-commit wrapper only to verify the fake legacy diagnostic remains suppressed. Child path and working directory are from the same temporary fixture.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 702,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Fixture interpreter runs test-authored inline fault-injection code for an installer run in temporary Git metadata. The controlled fault occurs at receipt replacement.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 712,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Fixed fixture installer command tests refusal of a non-additive synthetic review control and byte preservation of its disposable installation.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 718,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "Fixed fixture installer command tests that another fictional owner’s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 745,
+      "sha256": "dd8788942812502e83fd8513072ef6bc083cebfe1a96a9c8578a306bcf4e9969",
+      "reason": "SHA1 with usedforsecurity=False emulates the Git blob object ID for synthetic review metadata. It supplies a fixture object identity rather than a credential or integrity algorithm.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": "scripts/local_ai_common.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 43,
+      "sha256": "9ca60ae7cd143c5b57d604cf132e0d58e6bded165424584cbac9eae05c172c79",
+      "reason": "The bounded metadata launcher passes explicit argument vectors with no shell. Its current callers construct gh or git operations and validate PR identifiers, revisions and paths; mutation authorization remains separate.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/local_ai_common.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 62,
+      "sha256": "9ca60ae7cd143c5b57d604cf132e0d58e6bded165424584cbac9eae05c172c79",
+      "reason": "The GitHub API call uses an argument vector without shell interpolation and supplies JSON on stdin under a timeout. Workflow permissions and any authorized mutations remain separate controls.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/local_ai_pr_ops.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 36,
+      "sha256": "35be659b95c2b9efa02157662ccfa173e09266a3d7d4fab4652bdf464006398c",
+      "reason": "The PR-Agent call uses an argument vector with a validated operation and a cleared, restricted environment. The configured workflow supplies a pinned source and locked environment; this review does not establish native qualification.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/local_llm_runner.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 142,
+      "sha256": "c9eea9a4df4f08345d114078d0e423ab45d7cefefc5faf42df04ba83c8eb2dda",
+      "reason": "The local server starts from an explicit argument vector without a shell. The configured workflow provisions digest-verified artifacts and uses an isolated launcher; the marker alone does not prove network isolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/repair_ci.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 46,
+      "sha256": "85c934f2d86af3684fdb44a3091c3270a9aa54633e730890115184fe1d289b85",
+      "reason": "Static validation invokes fixed Ruff and ty argument vectors in a temporary directory without a shell. Candidate source is passed as data, and process errors or timeouts refuse the result.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/repo_audit.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 66,
+      "sha256": "44b10c06b55fa864ee4fa11333e1b58719bd2439564d87685dbcdc0827aec455",
+      "reason": "The audit invokes four constructed scanner and validator argument vectors without a shell. The configured Gitleaks executable is supplied by the digest-verified setup; incomplete scans remain unverified.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "tests/test_local_ai_policy.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 114,
+      "sha256": "4e1eccee7b1b682e43136888426985f4ef0fb1766a392a95f05998fde5162968",
+      "reason": "This fictional regression invokes git credential fill with a fixed temporary fake helper and captured output. It supplies no real credential and performs no network request.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "tests/test_local_ai_policy.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 119,
+      "sha256": "4e1eccee7b1b682e43136888426985f4ef0fb1766a392a95f05998fde5162968",
+      "reason": "This fictional negative regression invokes git credential fill for an invalid host with prompting disabled and a temporary fake helper. It supplies no real credential and performs no network request.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "tests/test_local_ai_policy.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 127,
+      "sha256": "90e28a12b5e040ee542962dd7201c2d553a0691202bdd07884d259147fd2400e",
+      "reason": "This fictional positive regression invokes git credential fill with a temporary fake helper and prompting disabled. It supplies no real credential and performs no network request.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "tests/test_local_ai_policy.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 132,
+      "sha256": "90e28a12b5e040ee542962dd7201c2d553a0691202bdd07884d259147fd2400e",
+      "reason": "This fictional negative regression invokes git credential fill for an invalid host with prompting disabled and a temporary fake helper. It supplies no real credential and performs no network request.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/local_ai_common.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 43,
+      "sha256": "1f2d2f10b4fc41686790232b45da07596c88d2d6e4b779ae0052bd51edc3afcd",
+      "reason": "The bounded metadata launcher passes explicit argument vectors with no shell. Its current callers construct gh or git operations and validate PR identifiers, revisions and paths; mutation authorization remains separate.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "scripts/local_ai_common.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 62,
+      "sha256": "1f2d2f10b4fc41686790232b45da07596c88d2d6e4b779ae0052bd51edc3afcd",
+      "reason": "The GitHub API call uses an argument vector without shell interpolation and supplies JSON on stdin under a timeout. Workflow permissions and any authorized mutations remain separate controls.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 187,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "CompletedProcess models a synthetic failing command outcome while subprocess.run is patched. No child is spawned.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 222,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "TimeoutExpired is raised by a test-provided stub after checking the legacy timeout argument. Root, Git, destination and notification are also mocked.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 489,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Known test interpreter uses -m venv --without-pip in the disposable repository fixture. The child performs no package installation.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 529,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Known fixture interpreter runs fixed test-authored installer driver with the fault flag in the disposable staged-review repository. It tests rollback after a synthetic receipt failure.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 535,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Known fixture interpreter runs the same fixed driver only against synthetic registry, hooks and dispatcher paths to verify the legacy chain is preserved.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 551,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Known fixture interpreter injects a second receipt failure after changing the temporary review control to test that the disposable hook/dispatcher bytes roll back.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 560,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Known fixture interpreter repeats the fixed installer driver on the same modelled repository to verify idempotence on identical fixture controls.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 565,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Runs the test-generated pre-commit wrapper in a disposable repository with a fixture marker. It checks preserved legacy steps on a fictional allowlisted staged blob.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 570,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Runs the same local fixture hook on changed synthetic staged bytes. The case must refuse without updating the marker. No push is made.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 577,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Known fixture interpreter invokes the copied dispatcher from another disposable Git checkout. That tests unregistered-checkout refusal using fixed arguments.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 621,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Known test interpreter creates a venv with --without-pip only inside the disposable Git common directory fixture.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 650,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Fixed fixture interpreter executes the copied install_managed.py with cwd confined to the disposable repository and its synthetic registry and hooksPath.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 661,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Executes the fixture pre-push wrapper with an explicitly unapproved .invalid destination. Destination policy refuses before GitHub/network/model calls. The test does not run git push.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 672,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Executes the fixture pre-commit wrapper only to verify the fake legacy diagnostic remains suppressed. Child path and working directory are from the same temporary fixture.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 705,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Fixture interpreter runs test-authored inline fault-injection code for an installer run in temporary Git metadata. The controlled fault occurs at receipt replacement.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 715,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Fixed fixture installer command tests refusal of a non-additive synthetic review control and byte preservation of its disposable installation.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 721,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "Fixed fixture installer command tests that another fictional owner’s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 748,
+      "sha256": "6654d49bc8d613b663787007fc98e54bcad53a64461d1ef9ef343c87eef0d085",
+      "reason": "SHA1 with usedforsecurity=False emulates the Git blob object ID for synthetic review metadata. It supplies a fixture object identity rather than a credential or integrity algorithm.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 187,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "CompletedProcess models a synthetic failing command outcome while subprocess.run is patched. No child is spawned.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 222,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "TimeoutExpired is raised by a test-provided stub after checking the legacy timeout argument. Root, Git, destination and notification are also mocked.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 489,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Known test interpreter uses -m venv --without-pip in the disposable repository fixture. The child performs no package installation.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 529,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Known fixture interpreter runs fixed test-authored installer driver with the fault flag in the disposable staged-review repository. It tests rollback after a synthetic receipt failure.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 535,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Known fixture interpreter runs the same fixed driver only against synthetic registry, hooks and dispatcher paths to verify the legacy chain is preserved.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 551,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Known fixture interpreter injects a second receipt failure after changing the temporary review control to test that the disposable hook/dispatcher bytes roll back.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 560,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Known fixture interpreter repeats the fixed installer driver on the same modelled repository to verify idempotence on identical fixture controls.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 565,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Runs the test-generated pre-commit wrapper in a disposable repository with a fixture marker. It checks preserved legacy steps on a fictional allowlisted staged blob.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 570,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Runs the same local fixture hook on changed synthetic staged bytes. The case must refuse without updating the marker. No push is made.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 577,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Known fixture interpreter invokes the copied dispatcher from another disposable Git checkout. That tests unregistered-checkout refusal using fixed arguments.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 621,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Known test interpreter creates a venv with --without-pip only inside the disposable Git common directory fixture.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 650,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Fixed fixture interpreter executes the copied install_managed.py with cwd confined to the disposable repository and its synthetic registry and hooksPath.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 661,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Executes the fixture pre-push wrapper with an explicitly unapproved .invalid destination. Destination policy refuses before GitHub/network/model calls. The test does not run git push.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 672,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Executes the fixture pre-commit wrapper only to verify the fake legacy diagnostic remains suppressed. Child path and working directory are from the same temporary fixture.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 705,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Fixture interpreter runs test-authored inline fault-injection code for an installer run in temporary Git metadata. The controlled fault occurs at receipt replacement.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 715,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Fixed fixture installer command tests refusal of a non-additive synthetic review control and byte preservation of its disposable installation.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 721,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "Fixed fixture installer command tests that another fictional owner’s local hook bytes remain untouched. The modified hook belongs only to the disposable repository.",
+      "reviewer": "ChatGPT source review 2026-12-03"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 748,
+      "sha256": "a578e3e13df05bff5f019b91a30b8a407d87de2b355e33f59783a961cff504f0",
+      "reason": "SHA1 with usedforsecurity=False emulates the Git blob object ID for synthetic review metadata. It supplies a fixture object identity rather than a credential or integrity algorithm.",
+      "reviewer": "ChatGPT source review 2026-12-03"
     }
   ]
 }

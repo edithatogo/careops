@@ -22,3 +22,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - Microsoft Dataverse Skills `27e6f6a3fef23075ede87d8e5f028cde29e0130e`
 
 All three are Microsoft-published MIT-licensed sources. Their plugin source code is **not copied** to this repository; repository agent settings declare the official marketplaces and plugins for supported agents. Actual agent host downloads/installation and effective plugin commit/version must be verified separately.
+
+## Shared Microsoft ALM skill pins
+
+The root manifest `.agents/microsoft-alm-skills.json` identifies eight optional
+upstream Git submodules, their immutable commits, licence paths and selected
+entrypoints. The earlier Microsoft marketplace audit snapshots above remain
+historical; the root manifest is the candidate source authority for this shared
+route. The Tabular Editor CLI licence reference covers its skill only, not the
+separately licensed executable. No new upstream code was copied or executed,
+and no host activation is claimed. Retain previous Wals.pro attribution and
+Process source provenance until their own migration qualifies.

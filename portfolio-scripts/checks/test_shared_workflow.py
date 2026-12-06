@@ -13,6 +13,55 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 
 
+class PackageDestination(unittest.TestCase):
+    def test_public_builds_and_private_candidate_jobs_are_separate(self):
+        read_only = (
+            "(github.event_name != 'push' && github.event_name != 'workflow_dispatch') || "
+            "github.ref != 'refs/heads/main' || github.repository != 'edithatogo/careops' || "
+            "github.event.repository.private != true"
+        )
+        private_target = (
+            "github.ref == 'refs/heads/main' && github.repository == 'edithatogo/careops' && "
+            "github.event.repository.private == true"
+        )
+        retain = "(github.event_name == 'push' || github.event_name == 'workflow_dispatch') && " + private_target
+        attest = "github.event_name == 'workflow_dispatch' && inputs.native-attestation == true && " + private_target
+        standard_private = ('deliver-main', 'verify-main-candidate', 'attest-package')
+        routes = {
+            'process-package': (('build',), standard_private),
+            'approve': (('power-platform-package',), standard_private),
+            'ppg-package': (('build',), standard_private),
+            'fcd-package': (
+                ('package', 'costing-package', 'decisions-package'),
+                ('retain-private-candidate', 'costing-retain-private-candidate', 'decisions-retain-private-candidate'),
+            ),
+        }
+        for workflow, (build_jobs, private_jobs) in routes.items():
+            with self.subTest(workflow=workflow):
+                document = yaml.safe_load((ROOT / f'.github/workflows/{workflow}.yml').read_text())
+                self.assertEqual(document['permissions'], {'contents': 'read'})
+                jobs = document['jobs']
+                self.assertEqual(
+                    {name for name, job in jobs.items() if job.get('permissions', {}).get('contents') == 'write'},
+                    set(private_jobs),
+                )
+                for name in build_jobs:
+                    job = jobs[name]
+                    self.assertEqual(job['if'], read_only)
+                    self.assertEqual(job.get('permissions', document['permissions']), {'contents': 'read'})
+                    for step in job['steps']:
+                        self.assertNotIn('gh release ', step.get('run', ''))
+                        self.assertNotIn('actions/upload-artifact@', step.get('uses', ''))
+                for name in private_jobs:
+                    job = jobs[name]
+                    self.assertEqual(job['if'], attest if name == 'attest-package' else retain)
+                    if name == 'attest-package':
+                        self.assertIn('deliver-main', job['needs'])
+                if workflow == 'fcd-package':
+                    for build, private in zip(build_jobs, private_jobs, strict=True):
+                        self.assertEqual(jobs[private]['steps'][:-1], jobs[build]['steps'])
+
+
 class PolicyIdentity(unittest.TestCase):
     def test_ppg_candidate_outputs_cross_the_trusted_job_boundary(self):
         workflow = yaml.safe_load((ROOT / '.github/workflows/ppg-package.yml').read_text())
