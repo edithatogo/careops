@@ -6,7 +6,7 @@ from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from local_llm_runner import LocalAIError  # noqa: E402
-from repair_ci import extract_failure, propose  # noqa: E402
+from repair_ci import extract_failure, native_patch, propose  # noqa: E402
 
 
 class RepairTests(unittest.TestCase):
@@ -35,4 +35,33 @@ class RepairTests(unittest.TestCase):
         generator.assert_not_called()
         with self.assertRaises(LocalAIError):
             propose(source, "scripts/example.py", 2, "F821", generator, lambda _: "F821")
+        self.assertEqual(generator.call_count, 2)
+
+    def test_native_fix_requires_scope_and_full_validation(self):
+        source = "def example():\n    import os, sys\n    return os.name, sys.version\n# intact\n"
+        fixed = source.replace("import os, sys", "import os\n    import sys")
+        def validate(text):
+            return "E401 multiple imports" if "import os, sys" in text else None
+        patch = native_patch(source, "scripts/example.py", 2, "E401",
+                             lambda _: fixed, validate)
+        self.assertIsNotNone(patch)
+        self.assertIn("+    import sys", patch)
+        self.assertIsNone(native_patch(source, "scripts/example.py", 2, "E401",
+                                       lambda _: fixed.replace("# intact", "# changed"), validate))
+        self.assertIsNone(native_patch(source, "scripts/example.py", 2, "E401",
+                                       lambda _: fixed,
+                                       lambda text: "E401" if text == source else "F821"))
+        self.assertIsNone(native_patch(source, "scripts/example.py", 2, "E401",
+                                       lambda _: fixed, lambda _: None))
+
+    def test_distinct_candidates_can_use_full_retry_budget(self):
+        source = "def example():\n    return unknown\n"
+        generator = Mock(side_effect=[
+            {"replacement": "def example():\n    return missing\n", "abstain": False},
+            {"replacement": "def example(:", "abstain": False},
+            {"replacement": "def example():\n    return 2\n", "abstain": False},
+        ])
+        patch = propose(source, "scripts/example.py", 2, "F821", generator,
+                        lambda text: "F821" if "unknown" in text or "missing" in text else None)
+        self.assertIn("+    return 2", patch)
         self.assertEqual(generator.call_count, 3)

@@ -134,3 +134,19 @@ diagnostic for the executable search path. Explicitly distinguish absent and
 empty strings; retain the existing negative test for both and the same refusal
 before any process or file is created. Receive the hardened runtime setup from
 #387. No benchmark execution or new model performance is claimed.
+
+### LAI-12 / LAI-19 first implementation candidate
+
+Reuse the existing repair and merge feedback loops; stop repeated candidate
+states rather than spend the remaining budget on a cycle. Three distinct
+attempts remain possible. The existing CI preflight now tries one isolated,
+native Ruff safe-fix pass on the reproduced diagnostic, accepts only a
+changed candidate confined to the original enclosing AST block with syntax
+and full E/F checks, and skips model provisioning on that advisory result.
+No automatic write, arbitrary command, unsafe fix or behavioural acceptance.
+Synthetic controls cover repeated and distinct candidates, scope escape and
+validation failure. Exact Python 3.15.1 and hosted qualification, complete
+independent replay, cross-event budgets, durable metadata-only learning
+receipts and owner-approved promotion are pending.
+
+6 December receiving: inherit current LAI parent 31a9d03ed968578b38ce81abc7ffd1b6f68323a4, its metadata-only advisory boundary and exact runtime controls. Preserve native-first repair and bounded-cycle tests; no activation or write authority.
