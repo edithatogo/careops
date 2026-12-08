@@ -11,7 +11,7 @@
         },
         {
           "path": ".careops-security/requirements-presidio.lock",
-          "sha256": "aea1f4b8a1e1abe47054f9af60c6e4f1a9713d0a29c7e26c73632238c4b2ebec",
+          "sha256": "d5961ddd2d01db276bd3acf486fa7e9f7950cfb750c7570e03b28b79ea147fed",
           "kind": "dependency-declaration"
         },
         {
@@ -41,7 +41,7 @@
         },
         {
           "path": ".github/workflows/approve.yml",
-          "sha256": "54d2840d131cdaff10676031d9203c42633faa7b169b8848375243f3dd64bfc3",
+          "sha256": "3ebd6c36c85a5855b699586a4ae702d712b88e649daebeae4cea98682c9dc8f2",
           "kind": "workflow"
         },
         {
@@ -96,7 +96,7 @@
         },
         {
           "path": ".github/workflows/fcd-package.yml",
-          "sha256": "7d7e6352ba3246bded3bafce4c97a2aa9dc4f784aa14942c0cfd6a7b2ef08019",
+          "sha256": "8af6a39ae55bbbf229d0b2adced580045ace5fbc0c4961cb2448a500b3571f1e",
           "kind": "workflow"
         },
         {
@@ -121,12 +121,17 @@
         },
         {
           "path": ".github/workflows/mjp-domain.yml",
-          "sha256": "e7a605c2380b8e1622f57a9ecd832d650791f3734644dd3f82d8ee34f8ef44a2",
+          "sha256": "f9f2bf8864eb24deadb2107e99645c558465356e8e58c60cbe88b2ead5056dfb",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/native-m365-roadmap.yml",
           "sha256": "73357b4e850734aed5259b383f2c3408def8078858d377a6293097734bfe617c",
+          "kind": "workflow"
+        },
+        {
+          "path": ".github/workflows/offline-ai-security.yml",
+          "sha256": "47ab0b646dd4aaa1c8a941de149671d0e49323fbdde22f4addb96fbf869c65ae",
           "kind": "workflow"
         },
         {
@@ -136,17 +141,17 @@
         },
         {
           "path": ".github/workflows/ppg-package.yml",
-          "sha256": "eb3917acd38417236112b7941619affa3cbf6ba770421836779572633ce634ae",
+          "sha256": "162677fdf88e885fdd7197ec7e301429ae06bf353604b07302044daef65040b5",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/privacy.yml",
-          "sha256": "4c83bcb31c01b1290f5e62bfa4a980e9fe0758bf42815536a027757fb5c9429e",
+          "sha256": "e19b557119338653bcf0aab7086d2cc879d227df3a248f3cfcc0fcd59f73b783",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/process-package.yml",
-          "sha256": "a803b93f6b62e081396a5795d13e8bf049fc0c3c877aa45f915f1df89b5c187e",
+          "sha256": "edec6d4679a52b548408c4f98fdab8fdfad1352d23e7094c4cc331df98666138",
           "kind": "workflow"
         },
         {
@@ -161,7 +166,7 @@
         },
         {
           "path": ".github/workflows/registration-assurance.yml",
-          "sha256": "195094bcec509066d147f06ea09f4163bb2e837e87992160c1a682ee28c45b09",
+          "sha256": "e0b06e2bc9898bdf3557f616dbfbfafea382ecd1ca12f793e1c1ff635b2a0b21",
           "kind": "workflow"
         },
         {
@@ -185,6 +190,11 @@
           "kind": "workflow"
         },
         {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "sha256": "5205a89507c8bb604138bacc4c558c017e980ff36072fef35936aea99eea30ac",
+          "kind": "workflow"
+        },
+        {
           "path": ".github/workflows/source-release.yml",
           "sha256": "ca42330b1a7f86d8c5ad4fe9aadb36a650a9020c8feb8583ec416954871ebdc1",
           "kind": "workflow"
@@ -192,6 +202,11 @@
         {
           "path": ".github/workflows/validate.yml",
           "sha256": "be964f4f778e58047eb9ef70390b03d5a159ca53faac3a9c8bc6b011153a4c9d",
+          "kind": "workflow"
+        },
+        {
+          "path": ".github/workflows/workforce-jobplan-sharepoint.yml",
+          "sha256": "eeb83d97637509ae8b984285f522cc67cfab0e062625b79a2f81e7e21198cfce",
           "kind": "workflow"
         },
         {
@@ -236,7 +251,7 @@
         },
         {
           "path": "careops-approve/requirements-ci.lock",
-          "sha256": "7689d3b02324262cfff443b28930f7a86c1d538fee485f08fe70ba036e5c5ecd",
+          "sha256": "c1e6c89314dadfb5ca4aaac3c14718b7eba08328ae6b6955b96affc73b4f889d",
           "kind": "dependency-declaration"
         },
         {
@@ -361,7 +376,7 @@
         },
         {
           "path": "modules/careops-decisions/requirements-ci.lock",
-          "sha256": "47c08cb2a0218d2c73b9a093555efbf09c9c7dbdb7d7d2d3bea559cc777ba2c6",
+          "sha256": "2b5815b43ce40592c690b9f12f07e93f7ea850649eb6f0f357aaf9bcac3107ae",
           "kind": "dependency-declaration"
         },
         {
@@ -411,7 +426,7 @@
         },
         {
           "path": "modules/careops-improvement/pyproject.toml",
-          "sha256": "e09cbf2c420873b3e9615b5c54d9ae04b240043a0494bf71f3956441a1cc5833",
+          "sha256": "c0d3197d6425591e9c9b11ab25d4cc50cab2ee88c4a8faa004d675edb634a7ad",
           "kind": "dependency-declaration"
         },
         {
@@ -481,7 +496,7 @@
         },
         {
           "path": "modules/careops-ppg/requirements-external-catalogue-ci.lock",
-          "sha256": "77824e1bc1bb5ae89228bcec8b6f7a2077906e271a73b41e299f0faa3970621c",
+          "sha256": "bb7a333e01fc100fc54ce8ffc1bb0fd23d2f6c06b84a8abab279bfa9ea808b0f",
           "kind": "dependency-declaration"
         },
         {
@@ -551,7 +566,7 @@
         },
         {
           "path": "modules/careops-process/uv.lock",
-          "sha256": "2f4cabac76e0bb3ec88df19b7c37581107a2fb529c5a16c717284cd4cf993760",
+          "sha256": "c80350862fc7788eae7d0f9ef96ad380afdadd5e95df2067392f5ed20260fde8",
           "kind": "dependency-declaration"
         },
         {
@@ -581,7 +596,7 @@
         },
         {
           "path": "modules/careops-rims/.privacy-guard/requirements-presidio.lock",
-          "sha256": "aea1f4b8a1e1abe47054f9af60c6e4f1a9713d0a29c7e26c73632238c4b2ebec",
+          "sha256": "d5961ddd2d01db276bd3acf486fa7e9f7950cfb750c7570e03b28b79ea147fed",
           "kind": "dependency-declaration"
         },
         {
@@ -631,7 +646,7 @@
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
-          "sha256": "3b616972e09ce4c239f48e98dd23bef25761b33e59e2ff2e631899c009ebcd03",
+          "sha256": "d60b42e3b0fe641cff86b18f1f308a44e0fd51fc7456d13a2099d2aa95e92d45",
           "kind": "dependency-declaration"
         },
         {
@@ -641,7 +656,7 @@
         },
         {
           "path": "requirements-ci.lock",
-          "sha256": "d3668646305466cae50dea0c03a489a7d3292b135e413d83ceb3c8ca05612669",
+          "sha256": "68aa24b5ea9cf33486f9df8c3afa426a17513ce4d09276eeedb53fc574b5143c",
           "kind": "dependency-declaration"
         },
         {
@@ -754,7 +769,7 @@
         {
           "path": ".careops-security/requirements-presidio.lock",
           "package": "filelock",
-          "version": "==4.2.7",
+          "version": "==4.3.3",
           "ecosystem": "pypi"
         },
         {
@@ -1756,7 +1771,7 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "filelock",
-          "version": "==4.2.4",
+          "version": "==4.3.3",
           "ecosystem": "pypi"
         },
         {
@@ -4174,7 +4189,7 @@
         {
           "path": "modules/careops-decisions/requirements-ci.lock",
           "package": "filelock",
-          "version": "==4.2.4",
+          "version": "==4.3.3",
           "ecosystem": "pypi"
         },
         {
@@ -5128,7 +5143,7 @@
         {
           "path": "modules/careops-improvement/pyproject.toml",
           "package": "python",
-          "version": "==3.15.*",
+          "version": "==3.15.2",
           "ecosystem": "runtime"
         },
         {
@@ -6184,7 +6199,7 @@
         {
           "path": "modules/careops-ppg/requirements-external-catalogue-ci.lock",
           "package": "filelock",
-          "version": "==4.2.4",
+          "version": "==4.3.3",
           "ecosystem": "pypi"
         },
         {
@@ -8272,7 +8287,7 @@
         {
           "path": "modules/careops-rims/.privacy-guard/requirements-presidio.lock",
           "package": "filelock",
-          "version": "==4.2.7",
+          "version": "==4.3.3",
           "ecosystem": "pypi"
         },
         {
@@ -8746,7 +8761,7 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "filelock",
-          "version": "==4.2.4",
+          "version": "==4.3.3",
           "ecosystem": "pypi"
         },
         {
@@ -9052,7 +9067,7 @@
         {
           "path": "requirements-ci.lock",
           "package": "filelock",
-          "version": "==4.2.9",
+          "version": "==4.3.3",
           "ecosystem": "pypi"
         },
         {
@@ -9970,6 +9985,12 @@
           "immutable": true
         },
         {
+          "path": ".github/workflows/offline-ai-security.yml",
+          "action": "edithatogo/repository-standards/.github/workflows/reusable-ai-sec-pipeline.yml",
+          "revision": "36362fa872e4ce747266a6e795fcefa3dd343f67",
+          "immutable": true
+        },
+        {
           "path": ".github/workflows/pilot-profiles.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
@@ -10330,6 +10351,114 @@
           "immutable": true
         },
         {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/setup-python",
+          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/setup-dotnet",
+          "revision": "0f4a354dd5547a28c70b7853dbd95d5b67886e73",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "microsoft/powerplatform-actions/actions-install",
+          "revision": "59c0b2abadc26618ca914c689ab9dc399da4d6bb",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/upload-artifact",
+          "revision": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/upload-artifact",
+          "revision": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/download-artifact",
+          "revision": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/setup-dotnet",
+          "revision": "0f4a354dd5547a28c70b7853dbd95d5b67886e73",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "microsoft/powerplatform-actions/actions-install",
+          "revision": "59c0b2abadc26618ca914c689ab9dc399da4d6bb",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "microsoft/powerplatform-actions/check-solution",
+          "revision": "59c0b2abadc26618ca914c689ab9dc399da4d6bb",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/setup-python",
+          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/download-artifact",
+          "revision": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/download-artifact",
+          "revision": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/upload-artifact",
+          "revision": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/download-artifact",
+          "revision": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "actions/github-script",
+          "revision": "3a2844b7e9c422d3c10d287c895573f7108da1b3",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/solution-quality-gate.yml",
+          "action": "github/codeql-action/upload-sarif",
+          "revision": "915412ff23e8b7659517e607487dbeae018f2934",
+          "immutable": true
+        },
+        {
           "path": ".github/workflows/source-release.yml",
           "action": "edithatogo/careops/.github/workflows/reusable-source-security.yml",
           "revision": "30df4953ea87c8915b4a525fc671a4c9857c3f7f",
@@ -10381,6 +10510,18 @@
           "path": ".github/workflows/validate.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/workforce-jobplan-sharepoint.yml",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/workforce-jobplan-sharepoint.yml",
+          "action": "actions/setup-python",
+          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
           "immutable": true
         }
       ],
