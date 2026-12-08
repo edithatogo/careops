@@ -1,6 +1,6 @@
 ## Current suite direction — 8 November 2026
 
-Use [the standard suite](../docs/standard-suite.md) and [executable migration queue](../docs/source-migration-plan.md). The selected consolidation programme supersedes the dated independent-repository default below. Integrated source stays maintained here; every deployed capability remains optional. Clinical Hub is a standalone-capable child of Decisions, PPG is policy management, and Catalogue describes datasets/resources. Preserve current native owners and existing premium work as optional profiles. Track source implementation in [standard suite integration](tracks/standard_suite_20261108/index.md).
+Use [the standard suite](../docs/standard-suite.md) and [executable migration queue](../docs/source-migration-plan.md). The selected consolidation programme supersedes the dated independent-repository default below. Integrated source stays maintained here; every deployed capability remains optional. Committees (formerly Clinical Hub Core; Clinical Hub is one instance) is a standalone-capable child of Decisions, PPG is policy management, and Catalogue describes datasets/resources. Preserve current native owners and existing premium work as optional profiles. Track source implementation in [standard suite integration](tracks/standard_suite_20261108/index.md).
 
 The optional Sim source pin is now `e013dcbfff4fa5ac2c0e60d03b06d3a11f75afc1`.
 The receiving adapter accepted a fresh fictional scenario run produced by that
