@@ -94,7 +94,8 @@ def validate_deployment(
         return ["deployment envelope does not satisfy schema v1"]
     if not isinstance(profile, dict) or type(profile.get("schemaVersion")) is not int:
         return ["unsupported deployment schema version"]
-    if profile["source"]["commit"] != expected_commit:
+    source = profile.get("source")
+    if not isinstance(source, dict) or source.get("commit") != expected_commit:
         return ["source revision does not match selected checkout"]
     known = {item["id"]: item for item in catalog["modules"]}
     errors = []

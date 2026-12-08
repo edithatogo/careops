@@ -131,7 +131,7 @@ class BootstrapTests(unittest.TestCase):
         BOOT.compile_plan(['clinical-hub-core'], existing=copy.deepcopy(inventory))
         combined = BOOT.compile_plan(['clinical-hub-core', 'careops-catalogue'])
         self.assertEqual(len(combined['inventory']['resources']), 7)
-        self.assertNotIn('Committees_Actions', {r['name'] for r in inventory['resources']})
+        self.assertNotIn('Committees_Actions', {r['name'] for r in combined['inventory']['resources']})
 
 
 if __name__ == '__main__':

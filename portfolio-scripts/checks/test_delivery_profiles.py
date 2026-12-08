@@ -202,6 +202,22 @@ class DeploymentProfileTests(unittest.TestCase):
         self.assertEqual(delivery.validate_deployment({}, {}, self.catalog, self.revision),
                          ["unsupported deployment schema version"])
 
+    def test_missing_or_invalid_source_in_permissive_schema_fails_closed(self):
+        for source in (None, "not-an-object", {}):
+            with self.subTest(source=source):
+                profile = dict(self.profile, source=source)
+                self.assertEqual(
+                    delivery.validate_deployment(profile, {}, self.catalog, self.revision),
+                    ["source revision does not match selected checkout"],
+                )
+
+        profile = dict(self.profile)
+        del profile["source"]
+        self.assertEqual(
+            delivery.validate_deployment(profile, {}, self.catalog, self.revision),
+            ["source revision does not match selected checkout"],
+        )
+
     def test_inline_values_unknown_fields_and_unsafe_binding_paths_are_rejected(self):
         self.profile["targetFile"] = None
         self.assertTrue(self.validate())
