@@ -7392,6 +7392,38 @@
       "sha256": "e4b45dd70b3c5f49aa83ff7055c4b2d45b869a3b0ecb2dc22d93bde6f4302636",
       "reason": "Unchanged Git object identifier calculation; source and detector approval bindings use SHA-256.",
       "reviewer": "source-integrator"
+    },
+    {
+      "path": "modules/careops-rims/scripts/build_release_candidate.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 17,
+      "sha256": "05af79561645be0f3f5932f306ff7fbdde9ba07668a59c3aa475ec524539533a",
+      "reason": "Executes the repository-owned checker with the current Python interpreter and fixed argument list; no shell is used.",
+      "reviewer": "Codex source integrator"
+    },
+    {
+      "path": "modules/careops-rims/tests/test_release_candidate.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 32,
+      "sha256": "15467afed7ff81538ee62a2dbc58091f76c10f0da2623a61a35a2783ed0b6e60",
+      "reason": "Invokes the repository-owned package script in a disposable fictional repository using an argument list and no shell.",
+      "reviewer": "Codex source integrator"
+    },
+    {
+      "path": "modules/careops-rims/tests/test_release_candidate.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 75,
+      "sha256": "15467afed7ff81538ee62a2dbc58091f76c10f0da2623a61a35a2783ed0b6e60",
+      "reason": "Invokes the repository-owned package script in a disposable fictional repository using an argument list and no shell.",
+      "reviewer": "Codex source integrator"
+    },
+    {
+      "path": "modules/careops-rims/tests/test_release_candidate.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 87,
+      "sha256": "15467afed7ff81538ee62a2dbc58091f76c10f0da2623a61a35a2783ed0b6e60",
+      "reason": "Invokes the repository-owned package script in a disposable fictional repository using an argument list and no shell.",
+      "reviewer": "Codex source integrator"
     }
   ]
 }
