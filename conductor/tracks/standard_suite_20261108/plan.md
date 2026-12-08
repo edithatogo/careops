@@ -80,8 +80,50 @@ Do not reopen or republish archived private histories.
   catalogue and physical source inventory before enabling new modules. Only
   extract a module if a specific need survives this test; one source owner and
   immutable versioned interfaces, not mirrored active development.
+- [ ] S4.5 Receive the [ALM capability and deployment contract](../../../docs/alm-capability-contract.md).
+  Record ALM-01–24 applicability, owner, qualification and exact receipt for
+  each selected module/profile. Reconcile with the existing MS-ALM, PAC,
+  Power BI and PVR lanes; do not create a second deployment engine.
+- [ ] S4.6 Adopt public-first generic development and immutable private
+  consumption. Reconcile existing release evidence; enforce one upstream
+  source authority and no reverse dependency on private bindings.
+- [ ] S4.7 Inventory existing pre-operational assets with native owners;
+  separate institutional bibliometry projects, profiles and report instances
+  from reusable upstream workflows. Verify approved private storage, copy
+  receipt, dependency parity and recovery before removing duplicate eligible
+  copies. Do not transfer restricted operational records, private history,
+  secrets or unapproved assets. Keep native changes separately authorised.
+- [ ] S4.8 Link redacted DEID-00/PVR-02/R00.08 coverage and disposition status;
+  full historical scope and restricted review remain open. Do not mark source
+  safe or publish raw historical findings based on a metadata-only inventory.
 
 Parallel LAI implementation proceeds through its existing stack. Neither full
 ReviewBench research nor a module split blocks delivery of a separately
 qualified source capability. No tenant calls, actual deployment configuration,
 email or automatic activation authorised by this contract.
+
+## S4/S5 continuation — 4 December 2026
+
+#384 and #408 merged; S4.1 source receipt established, not native deployment.
+Conductor pin 6e8f9a860bcdd6a2c423473c12e745200688c633 matches upstream main;
+latest tagged release conductor-v0.4.1. Continue LAI/ty in parallel.
+
+- [~] S5.1 Generalise Clinical Hub to Committees; keep legacy source/package IDs
+  and existing native bindings. Nine review-only starter profiles and one common
+  Lists/Library schema reuse the existing compiler. Verify actual native choice
+  values, permissions and existing H2 resources before applying.
+- [ ] S5.2 Reuse F06–F16 flow templates and H2 profiles for each explicit forum;
+  qualify agenda, minutes, carry-forward, action/decision references, workplan,
+  assurance/evidence and reporting separately. No duplicate authority or send.
+- [ ] S5.3 Shared typed projection: standard CSV/JSON/XLSX from approved Lists,
+  Libraries and neutral flow graphs; optional Parquet/Dataverse/Copilot premium.
+  Reuse RIMS and Catalogue adapters; build the smallest common parity verifier,
+  with negative permission and incomplete/paginated fixtures.
+- [~] S4.3 Independent fictional RIMS and PPG selection-envelope tests; existing
+  package builders and native binding validators remain separate stages.
+- [ ] S4.4 Per-module independent versioned artifacts and unpacked smoke tests;
+  reuse RIMS/PPG builders, SBOM and release receipts. Split Git source only for
+  a demonstrated ownership/release/access requirement.
+- [ ] S4.2 Create approved private deployment repository; verify visibility,
+  scoped permissions and fictional profiles before any configuration transfer.
+  Creation is not exposed by the current connector.

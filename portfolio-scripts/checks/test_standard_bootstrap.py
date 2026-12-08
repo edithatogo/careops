@@ -115,6 +115,24 @@ class BootstrapTests(unittest.TestCase):
         self.assertIn("'=1+1", rendered)
         self.assertIn("'+1", rendered)
 
+    def test_committees_reuses_standard_bootstrap_in_isolation(self):
+        result = BOOT.compile_plan(['clinical-hub-core'])
+        self.assertEqual(result, BOOT.compile_plan(['clinical-hub-core']))
+        inventory = result['inventory']
+        self.assertEqual({r['name'] for r in inventory['resources']},
+                         {'Committees_Profiles', 'Committees_Meetings',
+                          'Committees_Agenda', 'Committees_Papers'})
+        self.assertEqual(result['plan']['nativeExecution'], 'not-executed')
+        self.assertEqual(result['plan']['selectedModules'], ['clinical-hub-core'])
+        self.assertEqual(len(inventory['contentTypes']), 5)
+        self.assertTrue(all(r['module'] == 'clinical-hub-core' for r in inventory['resources']))
+        self.assertTrue(all(r['templateType'] == 100 for r in inventory['resources'][:3]))
+        self.assertEqual(inventory['resources'][3]['templateType'], 101)
+        BOOT.compile_plan(['clinical-hub-core'], existing=copy.deepcopy(inventory))
+        combined = BOOT.compile_plan(['clinical-hub-core', 'careops-catalogue'])
+        self.assertEqual(len(combined['inventory']['resources']), 7)
+        self.assertNotIn('Committees_Actions', {r['name'] for r in combined['inventory']['resources']})
+
 
 if __name__ == '__main__':
     unittest.main()
