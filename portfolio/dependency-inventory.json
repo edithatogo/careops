@@ -61,7 +61,7 @@
         },
         {
           "path": ".github/workflows/credentialing-cross-module.yml",
-          "sha256": "a8a54d27ac920788d992c3d89b1f186e500e176ea2388237b7c80d4e4bc3a605",
+          "sha256": "56ed436962ff8d2a6e61db869739e18423f6a322369f71dce44661af6c1cd2e9",
           "kind": "workflow"
         },
         {
@@ -91,7 +91,7 @@
         },
         {
           "path": ".github/workflows/development-canary.yml",
-          "sha256": "1ef243da7368c10e3830e11c7c43524cc375ab1641074060ded7479045c7bbee",
+          "sha256": "6d2b44b521a42ea94f85e978a387c9e6f1694abfb27be578a56cb609af1ad7a0",
           "kind": "workflow"
         },
         {
@@ -101,7 +101,7 @@
         },
         {
           "path": ".github/workflows/fcd-source.yml",
-          "sha256": "dd4b6545712305c2e340bd698658df1a60622e909e422d81caf8ec208f962448",
+          "sha256": "683cde57364731af0334817bb368cce4fc9ba418c55010b003c8fa730f480f82",
           "kind": "workflow"
         },
         {
@@ -116,7 +116,7 @@
         },
         {
           "path": ".github/workflows/lock-refresh.yml",
-          "sha256": "b19e7af7d0416ef014e16eadff474db4f34d2398507e85b4424559c2dc2c1127",
+          "sha256": "e7919f1a8de23f8a5bacb000bb4696fa5ccbb50cd73d90afa3e6b58f8b32d8b3",
           "kind": "workflow"
         },
         {
@@ -141,7 +141,7 @@
         },
         {
           "path": ".github/workflows/ppg-package.yml",
-          "sha256": "162677fdf88e885fdd7197ec7e301429ae06bf353604b07302044daef65040b5",
+          "sha256": "2f769342050137d55d84b8280cf8c4687fbb08eb9c67cd693a800d2d8b55ec02",
           "kind": "workflow"
         },
         {
@@ -151,12 +151,12 @@
         },
         {
           "path": ".github/workflows/process-package.yml",
-          "sha256": "edec6d4679a52b548408c4f98fdab8fdfad1352d23e7094c4cc331df98666138",
+          "sha256": "358ab339d62d25ca061d4435c702fb62fc57c59834344ba41b7ee1f2d7190364",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/process.yml",
-          "sha256": "804e54cf76a8efc5519f1ce03cc6819388ce981010462db499458fa75d4cdab0",
+          "sha256": "0f66e728cd6c93f758c874808d991161253230ae512ac336fb5b516a26335494",
           "kind": "workflow"
         },
         {
@@ -191,7 +191,7 @@
         },
         {
           "path": ".github/workflows/solution-quality-gate.yml",
-          "sha256": "5205a89507c8bb604138bacc4c558c017e980ff36072fef35936aea99eea30ac",
+          "sha256": "a5885b188d0454351d0a49f71d63a1dbd2f97356445bf9c3239c47bc6dafd856",
           "kind": "workflow"
         },
         {
@@ -9561,7 +9561,7 @@
         {
           "path": ".github/workflows/credentialing-cross-module.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -9669,7 +9669,7 @@
         {
           "path": ".github/workflows/development-canary.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -9765,7 +9765,7 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -9795,7 +9795,7 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -9807,13 +9807,13 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -9897,7 +9897,7 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -9951,7 +9951,7 @@
         {
           "path": ".github/workflows/lock-refresh.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10017,7 +10017,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -10065,7 +10065,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -10107,7 +10107,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -10137,7 +10137,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -10167,7 +10167,7 @@
         {
           "path": ".github/workflows/process-package.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10203,7 +10203,7 @@
         {
           "path": ".github/workflows/process-package.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10227,7 +10227,7 @@
         {
           "path": ".github/workflows/process.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10239,7 +10239,7 @@
         {
           "path": ".github/workflows/process.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10407,7 +10407,7 @@
         {
           "path": ".github/workflows/solution-quality-gate.yml",
           "action": "microsoft/powerplatform-actions/check-solution",
-          "revision": "59c0b2abadc26618ca914c689ab9dc399da4d6bb",
+          "revision": "0e44beb5424af932af47250a2568eba4c259e3d8",
           "immutable": true
         },
         {
