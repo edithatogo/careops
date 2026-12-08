@@ -172,5 +172,58 @@ class FlowAdmissionTests(unittest.TestCase):
         self.assertIn("INVALID_RUNAFTER_STATUS", report["errors"])
 
 
+    def test_flow_inventory_projection_preserves_source_failures_and_counts(self):
+        import hashlib
+        import csv
+        import io
+        from copy import deepcopy
+        snapshot_path = source.with_name("rims_file_snapshot.py")
+        snapshot_spec = importlib.util.spec_from_file_location("flow_inventory_snapshot", snapshot_path)
+        snapshot = importlib.util.module_from_spec(snapshot_spec)
+        snapshot_spec.loader.exec_module(snapshot)
+        with tempfile.TemporaryDirectory() as folder:
+            archive_path = Path(folder) / "synthetic.zip"
+            with zipfile.ZipFile(archive_path, "w") as archive:
+                archive.writestr("Workflows/Alpha.json", flow({
+                    "First": {"type": "Compose", "runAfter": {}, "inputs": "fictional-source-only"}
+                }))
+                archive.writestr("Workflows/Beta.json", flow(connection="shared_commondataserviceforapps"))
+            report = audit.audit_zip(archive_path, core_flows=["Beta"])
+            digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+        before = deepcopy(report)
+        args = {"expected_archive_sha256": digest, "run_id": "fixture-run",
+                "captured_utc": "2030-01-01T00:00:00Z", "source_revision": "r1", "complete": True}
+        staged = snapshot.build_flow_inventory_snapshot(report, **args)
+        self.assertEqual(report, before)
+        rows = staged["rows"]["rows"]
+        self.assertEqual([row["name"] for row in rows], ["Alpha", "Beta"])
+        self.assertIn("UNQUALIFIED_CORE_DEPENDENCY", rows[1]["errors"])
+        self.assertTrue(all(row["source_only"] and not row["native_verified"] for row in rows))
+        files = snapshot.render_csv_projection(staged)
+        cells = list(csv.DictReader(io.StringIO(files["rows.csv"].decode("utf-8"))))
+        self.assertEqual(len(cells), 2)
+        self.assertEqual(json.loads(cells[1]["errors"]), rows[1]["errors"])
+        self.assertNotIn(b"fictional-source-only", files["rows.json"])
+        self.assertFalse(json.loads(files["projection.json"])["native_write_authorised"])
+        self.assertEqual(files, snapshot.render_csv_projection(staged))
+        for mutate in ("partial", "wrong-digest", "duplicate", "raw-input", "native", "bad-summary"):
+            with self.subTest(mutate=mutate):
+                bad, selected = deepcopy(report), dict(args)
+                if mutate == "partial":
+                    selected["complete"] = False
+                elif mutate == "wrong-digest":
+                    selected["expected_archive_sha256"] = "0" * 64
+                elif mutate == "duplicate":
+                    bad["flows"][1]["name"] = bad["flows"][0]["name"]
+                elif mutate == "raw-input":
+                    bad["flows"][0]["inputs"] = "fictional unprojected payload"
+                elif mutate == "native":
+                    bad["flows"][0]["native_verified"] = True
+                else:
+                    bad["summary"]["flow_count"] = 1
+                with self.assertRaises(ValueError):
+                    snapshot.build_flow_inventory_snapshot(bad, **selected)
+
+
 if __name__ == "__main__":
     unittest.main()
