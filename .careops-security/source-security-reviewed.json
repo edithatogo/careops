@@ -7440,6 +7440,38 @@
       "sha256": "a3afc11d5e168d64440b5ecb596e8fae627a773c19e6519cffe0f5b20129dad4",
       "reason": "every text cell with a leading spreadsheet formula marker after whitespace is prefixed as literal text before writing; fictional formula-injection regression covers the guard",
       "reviewer": "Codex source integrator"
+    },
+    {
+      "path": "modules/careops-rims/scripts/build_release_candidate.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 17,
+      "sha256": "05af79561645be0f3f5932f306ff7fbdde9ba07668a59c3aa475ec524539533a",
+      "reason": "Executes the repository-owned checker with the current Python interpreter and fixed argument list; no shell is used.",
+      "reviewer": "Codex source integrator"
+    },
+    {
+      "path": "modules/careops-rims/tests/test_release_candidate.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 32,
+      "sha256": "15467afed7ff81538ee62a2dbc58091f76c10f0da2623a61a35a2783ed0b6e60",
+      "reason": "Invokes the repository-owned package script in a disposable fictional repository using an argument list and no shell.",
+      "reviewer": "Codex source integrator"
+    },
+    {
+      "path": "modules/careops-rims/tests/test_release_candidate.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 75,
+      "sha256": "15467afed7ff81538ee62a2dbc58091f76c10f0da2623a61a35a2783ed0b6e60",
+      "reason": "Invokes the repository-owned package script in a disposable fictional repository using an argument list and no shell.",
+      "reviewer": "Codex source integrator"
+    },
+    {
+      "path": "modules/careops-rims/tests/test_release_candidate.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 87,
+      "sha256": "15467afed7ff81538ee62a2dbc58091f76c10f0da2623a61a35a2783ed0b6e60",
+      "reason": "Invokes the repository-owned package script in a disposable fictional repository using an argument list and no shell.",
+      "reviewer": "Codex source integrator"
     }
   ]
 }
