@@ -38,13 +38,20 @@ def load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def bounded(command: list[str], limit: int = 1_000_000) -> str:
-    # Bound stdout before buffering; no command contains interpolated shell source.
-    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+def bounded(command: list[str], limit: int = 1_000_000, *,
+            env: dict[str, str] | None = None) -> str:
+    # Allow only the two expected executables and bound stdout before buffering.
+    if command[:1] == ["git"]:
+        child = subprocess.Popen(["git", *command[1:]], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env)
+    elif command[:1] == ["gh"]:
+        child = subprocess.Popen(["gh", *command[1:]], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env)
+    else:
+        raise LocalAIError("Unsupported metadata command")
+    with child as process:
         assert process.stdout is not None
         try:
             result = subprocess.run(["head", "-c", str(limit + 1)], stdin=process.stdout,
-                                    capture_output=True, timeout=35)
+                                    capture_output=True, timeout=35, env=env)
             if len(result.stdout) > limit:
                 raise LocalAIError("Input exceeds collection budget")
             if process.wait(timeout=5) or result.returncode:
@@ -56,10 +63,10 @@ def bounded(command: list[str], limit: int = 1_000_000) -> str:
 
 
 def api(path: str, method: str = "GET", data: object | None = None) -> Any:
-    command = ["gh", "api", "--method", method, f"repos/{REPO}/{path}"]
+    args = ["api", "--method", method, f"repos/{REPO}/{path}"]
     if data is None:
-        return json.loads(bounded(command))
-    result = subprocess.run(command + ["--input", "-"], input=json.dumps(data), text=True,
+        return json.loads(bounded(["gh", *args]))
+    result = subprocess.run(["gh", *args, "--input", "-"], input=json.dumps(data), text=True,
                             capture_output=True, timeout=30)
     if result.returncode:
         raise LocalAIError("GitHub mutation refused")
@@ -107,11 +114,20 @@ def exact_head(data: dict[str, Any]) -> None:
             raise LocalAIError("PR head/base changed during analysis")
 
 
-def git(root: Path, *args: str) -> str:
-    return bounded(["git", "-C", str(root), *args], 300_000)
+def git(root: Path, *args: str, env: dict[str, str] | None = None) -> str:
+    return bounded(["git", "-C", str(root), *args], 300_000, env=env)
+
+
+def checkout_environment() -> dict[str, str]:
+    """Exclude workflow tokens and runner command files from source operations."""
+    allowed = ("PATH", "HOME", "TMPDIR", "TMP", "TEMP", "LANG", "LC_ALL", "LC_CTYPE",
+               "SYSTEMROOT", "WINDIR")
+    return {name: os.environ[name] for name in allowed if name in os.environ}
 
 
 def prepare_merge(pr: dict[str, Any], work: Path) -> bool:
+    if pr.get("head_repo") != REPO:
+        raise LocalAIError("Conflict preparation requires a same-repository PR")
     target = work / "merge"
     target.mkdir()
     git(target, "init", "--quiet")
@@ -122,13 +138,14 @@ def prepare_merge(pr: dict[str, Any], work: Path) -> bool:
         pr["base"], f'refs/pull/{pr["number"]}/head:refs/heads/candidate')
     if git(target, "rev-parse", "refs/heads/candidate").strip() != pr["head"]:
         raise LocalAIError("PR ref changed")
-    git(target, "checkout", "--quiet", "--detach", pr["head"])
+    environment = checkout_environment()
+    git(target, "checkout", "--quiet", "--detach", pr["head"], env=environment)
     result = subprocess.run(
         ["git", "-C", str(target), "-c", "user.name=CareOps analysis",
          "-c", "user.email=local-ai@invalid.example", "-c", "merge.conflictStyle=diff3",
          "merge", "--no-commit", "--no-ff", pr["base"]],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=45)
-    unmerged = git(target, "diff", "--name-only", "--diff-filter=U")
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=45, env=environment)
+    unmerged = git(target, "diff", "--name-only", "--diff-filter=U", env=environment)
     if result.returncode and not unmerged:
         raise LocalAIError("Merge failed without supported unmerged files")
     return bool(unmerged)
@@ -225,7 +242,7 @@ def collect(mode: str, event: dict[str, Any], event_name: str, work: Path) -> di
     else:
         raise LocalAIError("Unsupported event")
     pr = pr_identity(n)
-    if event_name in {"workflow_run", "workflow_dispatch", "pull_request"} and pr["head_repo"] != REPO:
+    if pr["head_repo"] != REPO:
         raise LocalAIError("Only same-repository pull requests are supported")
     if event_name == "pull_request" and (pr["head"] != commit(event["pull_request"]["head"]["sha"])
                                         or pr["base"] != commit(event["pull_request"]["base"]["sha"])):

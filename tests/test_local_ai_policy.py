@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from local_ai_common import LocalAIError, collect, commit, inference, number, prepare_merge, report, safe_path  # noqa: E402
+from local_ai_common import LocalAIError, bounded, collect, commit, inference, number, prepare_merge, report, safe_path  # noqa: E402
 
 
 class PolicyTests(unittest.TestCase):
@@ -25,6 +25,13 @@ class PolicyTests(unittest.TestCase):
         for value in ("../escape.py", "/absolute.py", "x;echo", "a\nb"):
             with self.assertRaises(LocalAIError):
                 safe_path(value)
+
+    def test_bounded_collection_refuses_unexpected_executables(self):
+        with patch("local_ai_common.subprocess.Popen") as start:
+            for command in ([], ["curl", "https://example.invalid"]):
+                with self.subTest(command=command), self.assertRaises(LocalAIError):
+                    bounded(command)
+            start.assert_not_called()
 
     def test_workflow_source_has_no_artifact_upload_or_privileged_pr_execution(self):
         paths = sorted((ROOT / ".github/workflows").glob("local-ai-*.yml"))
@@ -121,6 +128,23 @@ class PolicyTests(unittest.TestCase):
                 collect("repair", event, "workflow_run", Path("."))
             failed.assert_not_called()
 
+    def test_owner_comment_rejects_fork_before_preparing_merge(self):
+        event = {"repository": {"full_name": "edithatogo/careops"},
+                 "issue": {"number": 42},
+                 "comment": {"author_association": "OWNER", "body": "/resolve-conflicts"}}
+        pr = {"number": 42, "head": "a" * 40, "base": "b" * 40, "head_repo": "other/fork"}
+        with patch("local_ai_common.pr_identity", return_value=pr), \
+                patch("local_ai_common.prepare_merge") as prepare:
+            with self.assertRaises(LocalAIError):
+                collect("pr", event, "issue_comment", Path("."))
+            prepare.assert_not_called()
+
+        with patch("local_ai_common.pr_identity", return_value=dict(pr, head_repo="edithatogo/careops")), \
+                patch("local_ai_common.prepare_merge", return_value=False) as prepare, \
+                patch("local_ai_common.exact_head"):
+            self.assertFalse(collect("pr", event, "issue_comment", Path("."))["conflicted"])
+            prepare.assert_called_once()
+
     def test_ci_repair_checks_out_trusted_default_and_gates_fork_events(self):
         workflow = (ROOT / ".github/workflows/local-ai-ci-repair.yml").read_text()
         self.assertIn("ref: ${{ github.event.repository.default_branch }}", workflow)
@@ -129,7 +153,8 @@ class PolicyTests(unittest.TestCase):
         self.assertNotIn("github.event.pull_request.base.sha", workflow)
 
     def test_disposable_merge_fetch_uses_nonpersistent_scoped_gh_credentials(self):
-        pr = {"number": 42, "head": "a" * 40, "base": "b" * 40}
+        pr = {"number": 42, "head": "a" * 40, "base": "b" * 40,
+              "head_repo": "edithatogo/careops"}
         with tempfile.TemporaryDirectory() as directory, \
                 patch("local_ai_common.git", side_effect=["", "", pr["head"], "", ""]) as git, \
                 patch("local_ai_common.subprocess.run", return_value=SimpleNamespace(returncode=0)):
@@ -138,6 +163,45 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(args[:4], ("-c", "credential.helper=", "-c",
                                     "credential.https://github.com.helper=!gh auth git-credential"))
         self.assertEqual(args[4:7], ("fetch", "--no-tags", "https://github.com/edithatogo/careops.git"))
+
+    def test_disposable_merge_refuses_other_repositories_before_git(self):
+        for head_repo in ("other/fork", None, ""):
+            pr = {"number": 42, "head": "a" * 40, "base": "b" * 40, "head_repo": head_repo}
+            with self.subTest(head_repo=head_repo), tempfile.TemporaryDirectory() as directory, \
+                    patch("local_ai_common.git") as git:
+                with self.assertRaises(LocalAIError):
+                    prepare_merge(pr, Path(directory))
+                git.assert_not_called()
+                self.assertFalse((Path(directory) / "merge").exists())
+
+    def test_checkout_and_merge_exclude_workflow_tokens(self):
+        pr = {"number": 42, "head": "a" * 40, "base": "b" * 40,
+              "head_repo": "edithatogo/careops"}
+        sensitive = {"GH_TOKEN": "fictional-token", "GITHUB_TOKEN": "fictional-token",
+                     "ACTIONS_RUNTIME_TOKEN": "fictional-token", "GITHUB_ENV": "/fictional/env",
+                     "GITHUB_OUTPUT": "/fictional/output"}
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, sensitive), \
+                patch("local_ai_common.git", side_effect=["", "", pr["head"], "", ""]) as git, \
+                patch("local_ai_common.subprocess.run", return_value=SimpleNamespace(returncode=0)) as merge:
+            self.assertFalse(prepare_merge(pr, Path(directory)))
+        checkout = next(call for call in git.call_args_list if "checkout" in call.args)
+        diff = next(call for call in git.call_args_list if "diff" in call.args)
+        child_env = checkout.kwargs["env"]
+        self.assertTrue(all(name not in child_env for name in sensitive))
+        self.assertEqual(merge.call_args.kwargs["env"], child_env)
+        self.assertEqual(diff.kwargs["env"], child_env)
+
+    def test_filtered_environment_reaches_actual_git_child(self):
+        import local_ai_common
+
+        with tempfile.TemporaryDirectory() as directory:
+            fake_git = Path(directory) / "git"
+            fake_git.write_text('#!/bin/sh\n[ -z "${GH_TOKEN+x}" ] && [ -z "${GITHUB_ENV+x}" ] || exit 1\nprintf filtered\n')
+            fake_git.chmod(0o700)
+            with patch.dict(os.environ, {"PATH": directory + os.pathsep + os.environ["PATH"],
+                                         "GH_TOKEN": "fictional-token", "GITHUB_ENV": "/fictional/env"}):
+                result = bounded(["git", "version"], env=local_ai_common.checkout_environment())
+        self.assertEqual(result, "filtered")
 
     def test_fetch_helper_is_called_only_for_github(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -148,18 +212,15 @@ class PolicyTests(unittest.TestCase):
             helper.chmod(0o700)
             env = {**os.environ, "PATH": str(root) + os.pathsep + os.environ["PATH"],
                    "TEST_MARKER": str(marker), "GIT_TERMINAL_PROMPT": "0"}
-            command = ["git", "-c", "credential.helper=", "-c",
-                       "credential.https://github.com.helper=!gh auth git-credential", "credential", "fill"]
-            accepted = subprocess.run(command, input="protocol=https\nhost=github.com\n\n",
-                                      text=True, capture_output=True, env=env, cwd=root)
-            self.assertNotEqual(accepted.returncode, 0)
-            # Invocation is the assertion; never generate a dummy credential.
-            self.assertTrue(marker.exists())
-            marker.unlink()
-            rejected = subprocess.run(command, input="protocol=https\nhost=example.invalid\n\n",
-                                      text=True, capture_output=True, env=env, cwd=root)
-            self.assertNotEqual(rejected.returncode, 0)
-            self.assertFalse(marker.exists())
+            for host, expected in (("github.com", True), ("example.invalid", False)):
+                result = subprocess.run(
+                    ["git", "-c", "credential.helper=", "-c",
+                     "credential.https://github.com.helper=!gh auth git-credential", "credential", "fill"],
+                    input=f"protocol=https\nhost={host}\n\n", text=True, capture_output=True, env=env, cwd=root)
+                self.assertNotEqual(result.returncode, 0)
+                # Invocation is the assertion; never generate a dummy credential.
+                self.assertEqual(marker.exists(), expected)
+                marker.unlink(missing_ok=True)
 
     def test_manual_repair_is_same_repository_and_explicit(self):
         event = {"repository": {"full_name": "edithatogo/careops"},
