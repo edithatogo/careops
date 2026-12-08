@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: CareOps project support
-    url: https://github.com/edithatogo/careops/discussions
-    about: Ask questions and discuss CareOps here.
+  - name: Report a security vulnerability
+    url: https://github.com/edithatogo/careops/security/advisories/new
+    about: Privately report a potential vulnerability to the maintainer.
+  - name: CareOps documentation
+    url: https://github.com/edithatogo/careops#readme
+    about: Read the setup and project guidance.

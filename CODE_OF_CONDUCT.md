@@ -36,7 +36,7 @@ minimum context needed through the available private reporting channel.
 
 Questions about this policy may be raised in a public issue only when they
 contain no private incident details. Vulnerability reports follow the separate
-[security policy](https://github.com/edithatogo/.github/blob/main/SECURITY.md).
+[security policy](SECURITY.md).
 
 ## Enforcement
 
