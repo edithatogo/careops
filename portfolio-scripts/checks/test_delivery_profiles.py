@@ -202,6 +202,22 @@ class DeploymentProfileTests(unittest.TestCase):
         self.assertEqual(delivery.validate_deployment({}, {}, self.catalog, self.revision),
                          ["unsupported deployment schema version"])
 
+    def test_missing_or_invalid_source_in_permissive_schema_fails_closed(self):
+        for source in (None, "not-an-object", {}):
+            with self.subTest(source=source):
+                profile = dict(self.profile, source=source)
+                self.assertEqual(
+                    delivery.validate_deployment(profile, {}, self.catalog, self.revision),
+                    ["source revision does not match selected checkout"],
+                )
+
+        profile = dict(self.profile)
+        del profile["source"]
+        self.assertEqual(
+            delivery.validate_deployment(profile, {}, self.catalog, self.revision),
+            ["source revision does not match selected checkout"],
+        )
+
     def test_inline_values_unknown_fields_and_unsafe_binding_paths_are_rejected(self):
         self.profile["targetFile"] = None
         self.assertTrue(self.validate())
@@ -227,6 +243,30 @@ class DeploymentProfileTests(unittest.TestCase):
         condition = Draft202012Validator(self.schema["allOf"][0]["if"])
         self.assertFalse(condition.is_valid({}))
         self.assertTrue(condition.is_valid({"stage": "local"}))
+
+    def test_independent_fictional_rims_and_ppg_envelopes(self):
+        for module in ("careops-rims", "careops-ppg"):
+            with self.subTest(module=module):
+                self.profile["modules"] = {module: {"extensions": [], "bindingFiles": ["bindings/fictional.json"]}}
+                self.assertEqual(self.validate(), [])
+                self.profile["source"]["commit"] = "b" * 40
+                self.assertTrue(self.validate())
+                self.profile["source"]["commit"] = self.revision
+                self.profile["modules"][module]["bindingFiles"] = ["bindings/../escape.json"]
+                self.assertTrue(self.validate())
+
+    def test_premium_projection_and_copilot_require_explicit_selection(self):
+        for module, extension in (("careops-rims", "parquet-projection"),
+                                  ("careops-ppg", "copilot-document-generation"),
+                                  ("careops-decisions", "dataverse")):
+            self.profile["modules"] = {module: {"extensions": [extension], "bindingFiles": []}}
+            self.profile["platformProfile"] = "standard-m365"
+            self.assertIn("premium extension requires explicit premium profile", self.validate())
+            self.profile["platformProfile"] = "premium-extensions"
+            self.assertEqual(self.validate(), [])
+        self.profile["modules"] = {"careops-ppg": {"extensions": ["ppg-standards"], "bindingFiles": []}}
+        self.profile["platformProfile"] = "standard-m365"
+        self.assertEqual(self.validate(), [])
 
 
 if __name__ == "__main__":
