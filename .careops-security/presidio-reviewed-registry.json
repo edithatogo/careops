@@ -25581,6 +25581,16 @@
       "value_sha256": "3cc509adc5ebc989eababd9c98c8a21de6e0eb2ee3a362c5e3929ca649e3cd53",
       "reason": "Inspected tracked inventory filename; not a person.",
       "reviewer": "codex exact source inspection 2026-12-07"
+    },
+    {
+      "identity": "8da4197adbc7c2086b90299d75188d8f2180b1034438ed6a85792549bbcd13e6",
+      "blob_sha256": "e88b420c93e235ee312e4e2919236ed25ceec206fb8f1b7bb3839348009af35a",
+      "entity_index": 1,
+      "start": 174,
+      "end": 209,
+      "value_sha256": "ef6e2b79cb231fcb29b323219d29e49069dad5fefaeee83e46ce6c28549c4deb",
+      "reason": "Public GitHub no-reply coauthor attribution.",
+      "reviewer": "Codex source integrator"
     }
   ]
 }
