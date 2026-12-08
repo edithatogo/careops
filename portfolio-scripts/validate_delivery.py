@@ -94,17 +94,21 @@ def validate_deployment(
         return ["deployment envelope does not satisfy schema v1"]
     if not isinstance(profile, dict) or type(profile.get("schemaVersion")) is not int:
         return ["unsupported deployment schema version"]
-    if profile["source"]["commit"] != expected_commit:
+    source = profile.get("source")
+    if not isinstance(source, dict) or source.get("commit") != expected_commit:
         return ["source revision does not match selected checkout"]
     known = {item["id"]: item for item in catalog["modules"]}
     errors = []
     if profile["platformProfile"] not in catalog["profiles"]:
         errors.append("unknown platform profile")
+    premium_only = set(catalog.get("contracts", {}).get("dataProjection", {}).get("premiumOnlyExtensions", []))
     for module_id, selection in profile["modules"].items():
         if module_id not in known:
             errors.append("unknown module selection")
         elif not set(selection["extensions"]).issubset(known[module_id]["extensions"]):
             errors.append("unknown extension for selected module")
+        elif profile["platformProfile"] == "standard-m365" and premium_only.intersection(selection["extensions"]):
+            errors.append("premium extension requires explicit premium profile")
     return errors
 
 
