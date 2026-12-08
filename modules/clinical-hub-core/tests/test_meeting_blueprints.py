@@ -46,3 +46,38 @@ def test_configuration_never_issues_decisions_or_tasks():
     assert result["native_write_authorised"] is False
     assert result["premium_required"] is False and result["copilot_required"] is False
     assert result["core_connectors"] == ["sharepoint", "office365_outlook", "planner_basic_optional"]
+
+
+def test_nine_committee_starters_share_workflow_not_identity():
+    from scripts.meeting_blueprints import compile_committee_starters
+    names = ["clinical-hub"] + [f"nsqhs-{n:02d}" for n in range(1, 9)]
+    selections = [{"starter": name, "forum_ref": f"fictional-{name}",
+                   "profile_revision": "rev-1", "register_ref": "fictional-register",
+                   "template_ref": "fictional-template"} for name in names]
+    before = copy.deepcopy(selections)
+    result = compile_committee_starters(selections)
+    assert result["state"] == "review_only"
+    assert len(result["forums"]) == 9
+    assert len({f["namespace"] for f in result["forums"]}) == 9
+    assert {f["template_ref"] for f in result["forums"]} == {"fictional-template"}
+    assert all(f["automations"] == ["preflight", "carry_forward_review", "calendar_compare"]
+               for f in result["forums"])
+    assert all(not f["create_actions"] and not f["issue_minutes"] for f in result["forums"])
+    assert result["native_write_authorised"] is False
+    assert result["premium_required"] is False and result["copilot_required"] is False
+    assert result["sha256"] == compile_committee_starters(list(reversed(selections)))["sha256"]
+    assert selections == before
+
+
+def test_starter_can_be_reused_but_native_binding_and_duplicates_are_refused():
+    from scripts.meeting_blueprints import compile_committee_starters
+    first = {"starter": "nsqhs-04", "forum_ref": "fictional-medicine-a",
+             "profile_revision": "rev-1", "register_ref": "fictional-register",
+             "template_ref": "fictional-template"}
+    second = dict(first, forum_ref="fictional-medicine-b")
+    result = compile_committee_starters([first, second])
+    assert result["state"] == "review_only"
+    assert len({f["namespace"] for f in result["forums"]}) == 2
+    for invalid in ([], [dict(first, starter="unknown")], [dict(first, native_binding="x")],
+                    [first, first], [dict(first, starter=[])], [dict(first, register_ref="")]):
+        assert compile_committee_starters(invalid)["state"] == "blocked"
