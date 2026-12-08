@@ -7472,6 +7472,174 @@
       "sha256": "15467afed7ff81538ee62a2dbc58091f76c10f0da2623a61a35a2783ed0b6e60",
       "reason": "Invokes the repository-owned package script in a disposable fictional repository using an argument list and no shell.",
       "reviewer": "Codex source integrator"
+    },
+    {
+      "path": ".careops-security/pre_push.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 45,
+      "sha256": "1213e5bd2b56adfe242868f7f12275c19036b6ed06b3a9eabee2e536bb5abfb1",
+      "reason": "Unchanged process helper uses an argument vector with no shell. Attribution metadata uses bounded public HTTPS reads only.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/pre_push.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 210,
+      "sha256": "1213e5bd2b56adfe242868f7f12275c19036b6ed06b3a9eabee2e536bb5abfb1",
+      "reason": "Unchanged Git object identifier calculation; source and detector approval bindings use SHA-256.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 348,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test constructs a process result or exception without invoking any process.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 383,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test constructs a process result or exception without invoking any process.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 650,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 690,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 696,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 712,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 721,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 726,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 731,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 738,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 783,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 812,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 823,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 834,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 867,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 877,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 883,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged synthetic test invokes a controlled process with an argument vector in a disposable fixture.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": ".careops-security/test_presidio.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 910,
+      "sha256": "a5cdace7210e508d58309895759fe07bfedcfc71c835785ea4b09091d1e10a49",
+      "reason": "Unchanged Git object identifier calculation; source and detector approval bindings use SHA-256.",
+      "reviewer": "source-integrator"
+    },
+    {
+      "path": "portfolio-scripts/rims_file_snapshot.py",
+      "rule": "python.lang.security.use-defusedcsv.use-defusedcsv",
+      "line": 195,
+      "sha256": "474cbaa9eaef3d4e4b63b9711ef4a04e4fb0063f9207c3a28249bffc4f26ac86",
+      "reason": "The typed projection escapes formula-like string cells and headers before writing; state columns are structured and non-string values are rendered from the validated snapshot. Fictional formula-injection regressions exercise the guard.",
+      "reviewer": "Codex source integrator"
     }
   ]
 }
