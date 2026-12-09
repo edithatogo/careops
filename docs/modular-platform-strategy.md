@@ -1,4 +1,4 @@
-# Modular platform strategy
+# How modules fit together
 
 ## Current decision — 8 November 2026
 
@@ -25,3 +25,44 @@ when another provider is absent. There is no required shared operational databas
 Do not infer native deployment, entitlement, business approval or clinical authority
 from a source merge. Preserve current owners, private recovery references, exact
 checks and explicit send-approval boundaries.
+
+## Service planning registry landing page
+
+Create a standalone page in the same site as the registry. Use the page title
+to identify the registry and one sentence to explain its scope. Link to the
+saved views in these three groups.
+
+- **Services and locations.** Link the service directory, organisational hierarchy,
+  site directory, service locations, clinical spaces and clinical space use.
+- **Planning and evidence.** Link planning returns, plans and models of care,
+  clinical capability evidence, service dependencies and service measures.
+- **Request a correction.** Link the change requests view.
+
+This fictional binding pairs each key with a view path relative to the site.
+
+```json
+{
+  "schemaVersion": 1,
+  "classification": "fictional",
+  "nativeWrites": false,
+  "siteUrl": "https://planning.example.test/sites/service-planning",
+  "views": {
+    "services": "Lists/Services/Directory.aspx",
+    "organisational-units": "Lists/Units/Hierarchy.aspx",
+    "sites": "Lists/Sites/SiteDirectory.aspx",
+    "service-locations": "Lists/ServiceLocations/Locations.aspx",
+    "clinical-spaces": "Lists/Spaces/Spaces.aspx",
+    "space-use": "Lists/SpaceUse/Use.aspx",
+    "planning-returns": "Lists/PlanningReturns/Returns.aspx",
+    "plans-and-models": "Lists/PlansAndModels/Editions.aspx",
+    "capability-evidence": "Lists/CapabilityAssessments/Evidence.aspx",
+    "service-dependencies": "Lists/Dependencies/Dependencies.aspx",
+    "service-measures": "Lists/Measures/Observations.aspx",
+    "change-requests": "Lists/ChangeRequests/Requests.aspx"
+  }
+}
+```
+
+Use the link labels as the displayed text in a web part. Confirm each saved
+view and compare its audience with the page audience before publishing. Reopen
+the saved page, record its version and test each link as an intended reader.

@@ -71,3 +71,18 @@ Status: in_progress. Source packaging, isolated native version/batch display and
 ## Isolated Power BI restore acceptance — 4 November 2026
 - [x] Restore captured report and semantic model definitions on isolated targets and verify complete native readback against each preimage. [Recovery evidence](recovery-review-20261103.md#isolated-power-bi-snapshot-restoration-verified-on-4-november-2026)
 - [x] Open service-managed version history on the isolated semantic model and select the retained version menu. Editing mode exposed the dated current version and its Restore action. The executed report and model restores used retained definition snapshots.
+
+## Integrated source packaging continuation — 4 December 2026
+
+S4.4 receiving scope: RIMS source package remains an independent deliverable.
+A disposable nested Git repository demonstrated that git archive HEAD invoked
+from the selected module emits only that subtree, while the former status
+check saw a dirty sibling. Scope the existing clean-worktree check to the
+selected module, matching the existing PPG approach; do not alter the source
+guard, archive command, provenance, licensing or publication gate. Add a
+nested fictional checkout regression covering sibling exclusion, dirty
+sibling tolerance, exact commit identity and dirty selected module refusal.
+Exact pinned Python/hosted test and real package receipts remain required.
+Reuse the existing source-package and unpacked operator test path. This is
+not native deployment, an accepted release, or authority to package any
+private data. No repository extraction is required.

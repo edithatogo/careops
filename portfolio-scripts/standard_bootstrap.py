@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = 'https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json'
 MANIFESTS = {
     'careops-catalogue': 'portfolio/careops-catalogue-sharepoint.v1.json',
+    'clinical-hub-core': 'portfolio/careops-committees-sharepoint.v1.json',
     'careops-approve-docusign': 'careops-approve/config/docusign-sharepoint.example.json',
 }
 TYPES = frozenset({'Text', 'Note', 'Number', 'Boolean', 'DateTime', 'Choice', 'URL'})
