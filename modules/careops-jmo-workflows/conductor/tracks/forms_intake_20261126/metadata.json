@@ -1,0 +1,440 @@
+{
+  "track_id": "forms_intake_20261126",
+  "type": "feature",
+  "status": "in_progress",
+  "created_at": "2026-11-26T12:50:03Z",
+  "updated_at": "2026-12-06T11:53:18Z",
+  "description": "JMO workforce delivery from staff Canvas intake and authorised campaign handoff through commencement.",
+  "solution": "JMORecruitmentBootstrap",
+  "baseline_version": "0.1.0.0",
+  "delivery_scope": "Staff Canvas and private SharePoint casework. The current connected fictional rehearsal is limited to the site custodian.",
+  "implementation_status": "CareOps Workforce 0.13.0.2 has verified developer and managed-test installations. All 15 flows read back Off in each environment. The custodian verified the assigned-case queue and case details in the published developer staff app. Queue paging, intake replay, ordinary-role access and the connected Approve route remain open.",
+  "staff_campaign_qualification": {
+    "date_brisbane": "2026-12-02",
+    "local_solution_version": "0.12.2.2",
+    "source_commit": "a5307500bdc8f14e4ee399439f8c926aa535cee6",
+    "local_integration_commit": "c003bdd480b737a3102e868fd75d096db8f2ac49",
+    "owner_review": ".private/conductor/forms_intake_20261126/staff-campaign-20261202/owner-review/owner-review.json",
+    "private_owner_response_sheet": ".private/conductor/forms_intake_20261126/staff-campaign-20261202/owner-review/Workforce owner responses.csv",
+    "qualification_record": ".private/conductor/forms_intake_20261126/staff-campaign-20261202/qualification.8pUQ0A/release/verification.json",
+    "package_readback": ".private/conductor/forms_intake_20261126/staff-campaign-20261202/qualification.8pUQ0A/release/package-readback.json",
+    "joined_case": ".private/conductor/forms_intake_20261126/staff-campaign-20261202/qualification.8pUQ0A/release/same-case-handoffs.json",
+    "direct_access": ".private/conductor/forms_intake_20261126/staff-campaign-20261202/qualification.8pUQ0A/direct-access.json",
+    "outstanding_access_cases": 16,
+    "affected_open_tasks": ["T03", "T19", "T25"]
+  },
+  "candidate_version": "0.13.0.2",
+  "local_evidence": ".private/conductor/forms_intake_20261126/workforce-remediation-20261202/implementation/release-0.13.0.2/package-readback.json",
+  "tenant_execution": "The 2 December developer readback verified 15 flows Off, the published staff app and no active screening runs. The 3 December managed-test installation verified five connection references and 27 environment settings. The 6 December managed-test readback verified version 0.13.0.2, two Canvas apps and 15 flows Off.",
+  "release_remediation_plan": {"edition": 8, "path": "conductor/tracks/forms_intake_20261126/plan.md#remaining-issues-and-release-order"},
+  "open_work": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20",
+    "T21",
+    "T22",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27",
+    "T28",
+    "T29",
+    "T30",
+    "T31",
+    "T32",
+    "T33",
+    "T34"
+  ],
+  "local_staff_implementation": {
+    "date": "2026-12-01",
+    "implementation_commit": "75a792c",
+    "developer_reconciliation_commit": "956ec0f30c6a981340aeb885e78f165cc7c58b75",
+    "developer_baseline_version": "0.12.0.4",
+    "local_developer_upgrade_version": "0.12.1.0",
+    "local_review_version": "0.6.1.0",
+    "completed_locally": [
+      "T06"
+    ],
+    "in_progress": [
+      "T07",
+      "T08",
+      "T09",
+      "T14",
+      "T23",
+      "T29"
+    ],
+    "verification": ".private/alm/jmo-staff-workforce-local/2026-12-01/verification.json"
+  },
+  "latest_workflow_review": {
+    "on": "2026-11-27",
+    "guidance": "conductor/skills.md",
+    "mvp_backlog": "conductor/tracks/forms_intake_20261126/mvp-review.md",
+    "supervisor_worklist_query_commit": "eb18f05",
+    "supervisor_worklist_evidence": ".private/conductor/forms_intake_20261126/guidance-20261127/supervisor-worklist.json"
+  },
+  "previous_casework_commit": "8e4c7a14cf2190569c9d1427d0f7bdc5dba00e0a",
+  "native_evidence": ".private/conductor/forms_intake_20261126/canvas-pilot-20261127/qualification.json",
+  "implementation_commit": "d8ba362b851af3919f6a3f77aa071fa14735ac1a",
+  "intake_qualification": {
+    "date": "2026-11-27",
+    "status": "fictional_form_created_sharepoint_provisioning_blocked",
+    "report": "conductor/tracks/forms_intake_20261126/intake-qualification.md",
+    "receipt": ".private/conductor/forms_intake_20261126/intake-qualification-20261127/qualification.json",
+    "fictional_checks": 29,
+    "fictional_personas": 16,
+    "native_role_cases_passed": 0,
+    "native_role_cases_pending": 17,
+    "agreement": "conductor/tracks/forms_intake_20261126/campaign-custodian-agreement.md",
+    "agreement_status": "draft_for_owner_review",
+    "persona_walkthrough": "conductor/tracks/forms_intake_20261126/persona-walkthrough.md",
+    "form_created": true,
+    "form_accepts_responses": false,
+    "saved_form_receipt": ".private/conductor/forms_intake_20261126/intake-qualification-20261127/form-readback.json",
+    "form_mapping_replay": ".private/conductor/forms_intake_20261126/intake-qualification-20261127/form-mapping-rehearsal.json",
+    "sharepoint_site": "Not provisioned; self-service Site control disabled for current tenant account"
+  },
+  "canvas_pilot": {
+    "date": "2026-11-27",
+    "solution": "0.6.0.0",
+    "report": "conductor/tracks/forms_intake_20261126/canvas-pilot.md",
+    "role_evidence": ".private/conductor/forms_intake_20261126/canvas-pilot-20261127/direct-access.json",
+    "native_evidence": ".private/conductor/forms_intake_20261126/canvas-pilot-20261127/qualification.json",
+    "sharepoint_resources": 15,
+    "fictional_fixture_items": 9,
+    "native_role_cases_passed": [
+      "R15"
+    ],
+    "anonymous_negative_control_role_cases": [
+      "R01",
+      "R10"
+    ],
+    "full_role_cases_pending": 16,
+    "canvas_apps": 2,
+    "canvas_bindings_verified": 3,
+    "studio_preview": "The earlier Studio preview stopped at consent. Both published players subsequently opened under custodian consent, as recorded in walkthrough v004."
+  },
+  "role_access_check": {
+    "date": "2026-11-30",
+    "approval_search": "The guarded SharePoint CLI session expired. Signed-in site-scoped search returned no approved JMO roster.",
+    "approved_jmo_accounts_identified": 0,
+    "other_project_trial_participants": 4,
+    "fresh_anonymous_denials": 24,
+    "full_role_cases_pending": 16,
+    "report": "conductor/tracks/forms_intake_20261126/canvas-pilot.md#role-access-follow-up",
+    "receipt": ".private/conductor/forms_intake_20261126/role-access-20261127/qualification.json",
+    "resume_receipt": ".private/conductor/forms_intake_20261126/role-access-resumed-20261127/qualification.json",
+    "latest_receipt": ".private/alm/dataverse/reconciliation-20261130/continued-pilot/sharepoint-roster-browser-readback.json",
+    "status": "deferred_to_approved_actor_rollout"
+  },
+  "dataverse": {
+    "date": "2026-11-30",
+    "source_commit": "7124f6e",
+    "native": "developer_operator_pilot_verified",
+    "auth_receipt": ".private/alm/dataverse/reconciliation-20261129/authenticated-cli-readback.json",
+    "report": "conductor/tracks/forms_intake_20261126/dataverse-delivery.md",
+    "component_delta": ".private/alm/dataverse/reconciliation-20261130/approved-pilot/operator-pilot/promotion/upgrade.json",
+    "packages": 20,
+    "fictional_command_scenarios": {
+      "0.7.0.0": 26,
+      "0.8.0.0": 31,
+      "0.9.0.0": 34,
+      "0.10.0.0": 43,
+      "0.11.0.0": 76,
+      "0.12.0.0": 78,
+      "0.12.0.1": 78,
+      "0.12.0.2": 78,
+      "0.12.0.3": 78,
+      "0.12.0.4": 79
+    },
+    "fictional_app_command_cases_per_release": 1,
+    "legacy_fictional_tests": 60,
+    "contract_assessment": {
+      "status": "local_implementation_verified",
+      "candidate": "0.12.0.4",
+      "native_acceptance": "fictional_forms_and_campaign_verified",
+      "receipt": ".private/alm/dataverse/reconciliation-20261130/approved-pilot/operator-pilot/qualification.json",
+      "source_commit": "e0306a582cb773f15246bb1799a2f7ebf2d5586b",
+      "deployment_path": "PAC-only developer pilot. Team rollout and managed Update deferred.",
+      "previous_delivery_receipt": ".private/alm/dataverse/reconciliation-20261129/verification.json"
+    },
+    "previous_contract_assessment": {
+      "status": "partial",
+      "candidate": "0.10.0.0",
+      "receipt": ".private/alm/dataverse/contract-review-20261129/review.json",
+      "findings": "conductor/tracks/forms_intake_20261126/dataverse-delivery.md#conductor-contract-assessment",
+      "active_supervisor_tasks_expected": 1,
+      "active_supervisor_tasks_observed": {
+        "local_first": 2,
+        "campaign_first": 2
+      },
+      "deployment_path": "One cumulative managed promotion after qualification and legacy-component disposition."
+    },
+    "current_release_packages": 2,
+    "native_qualification": ".private/alm/dataverse/reconciliation-20261130/approved-pilot/operator-pilot/qualification.json",
+    "current_package_manifest": ".private/alm/dataverse/0.12.0.4/release.json",
+    "package_format_commit": "2531e17433143d70d55a8a6f9eb15885d74d733d",
+    "latest_authentication_readback": ".private/alm/dataverse/reconciliation-20261130/authentication-readback.json",
+    "action_cli_access": "separate_dataverse_cli_deferred_tenant_consent_unavailable",
+    "previous_native_qualification": ".private/alm/dataverse/reconciliation-20261130/continued-pilot/qualification.json",
+    "latest_source_commit": "d8e0f88b7d853a7c0ec585ee141d4a03011fb001",
+    "cli_submission": {
+      "state": "verified_forms_and_campaign_through_pac",
+      "step_count": 3,
+      "failing_owner_table": "jmow_case",
+      "guard_and_rollback_receipt": ".private/alm/dataverse/reconciliation-20261130/continued-pilot/qualification.json",
+      "operator_scope": "fictional single operator",
+      "native_receipt": ".private/alm/dataverse/reconciliation-20261130/approved-pilot/operator-pilot/qualification.json"
+    },
+    "blocker_review": {
+      "date": "2026-11-30",
+      "mode": "Ponytail",
+      "verification": ".private/alm/dataverse/reconciliation-20261130/continued-pilot/ponytail-review/review.json",
+      "role_receipt_read_missing": 16,
+      "resolved_in_local_proof": "Basic Read only, 21 role IDs preserved",
+      "native_change": false
+    }
+  },
+  "pilot_status": "qualified_for_fictional_single_operator_cli_use",
+  "deferred_work": [
+    "Team-based Dataverse ownership, separate actor permissions and approved-role walkthroughs, including placements, assessment and registration.",
+    "Scoped publication and walkthrough of the saved JMO Workforce app through an available approved route.",
+    "Ordinary-role row and column checks and the sixteen outstanding SharePoint access checks with approved identities.",
+    "Managed Update after the deferred rollout qualification.",
+    "Operational confirmation of source and campaign agreements, workforce rules, reporting settings and registration editions."
+  ],
+  "workforce_planning_edition": {
+    "number": 1,
+    "dated": "2026-12-01",
+    "baseline_commit": "9b16871b940e0e89cc5cc5417a9aefb6305c41e0",
+    "documents": {
+      "requirements": "conductor/tracks/forms_intake_20261126/requirements.md",
+      "design": "conductor/tracks/forms_intake_20261126/design.md",
+      "contracts": "conductor/tracks/forms_intake_20261126/contracts.md",
+      "plan": "conductor/tracks/forms_intake_20261126/plan.md"
+    },
+    "historical_unfinished_entries_reconciled": 44,
+    "historical_completed_entries_preserved": 65
+  },
+  "workforce_walkthrough": {
+    "edition": 3,
+    "date": "2026-12-01",
+    "report": "conductor/tracks/forms_intake_20261126/walkthrough.md",
+    "staff_package": "0.12.2.1",
+    "screen_count": 15,
+    "evidence": ".private/conductor/forms_intake_20261126/workforce-walkthrough-20261201/verification.json",
+    "policy_register": "../work/jmo-ppg-walkthrough-20261201/policy-source-register.md",
+    "careops_local_source": "2cab64a1a0e1bfdb7a23370bbc881b9df0677253",
+    "careops_protected_base": "54cd401a9605547490982a5e3c220cd44f137349",
+    "native_edition": {
+      "ahpra": 2,
+      "current_ahpra_review": "awaiting task receipt",
+      "google": 1,
+      "current_google_receipt": 4,
+      "saved_ahpra_pdf_version": "4.0",
+      "final_flow_states": {
+        "ahpra": "Off",
+        "google": "Off"
+      },
+      "runs_in_flight": 0,
+      "open_exceptions": 5,
+      "case": 3
+    },
+    "document_set": {
+      "root": "../outputs/JMO workforce walkthrough 2026-12-01/editions",
+      "baseline": "v001",
+      "review": "v004",
+      "previous_review": "v003",
+      "review_date": "2026-12-02",
+      "review_index": "v004/evidence.md",
+      "private_sway_readback": "v004/verification/sway/hosted-readback.json",
+      "word_documents": ["covering brief", "report", "requirements", "design", "contracts", "project plan"],
+      "template_kinds": ["CHHHS briefing note", "CHHHS A4 report", "CHHHS PowerPoint"],
+      "schedule_sources": "conductor/tracks/forms_intake_20261126/schedule/README.md",
+      "developer_publication": {
+        "staff_solution": "0.12.2.1",
+        "saved_screens": 15,
+        "bound_sharepoint_sources": 6,
+        "off_flows": 14,
+        "player_status": "Custodian consented to both apps and captured all 16 published screens.",
+        "captured_player_screens": 16,
+        "screen_register": "v004/sources/player/register.json",
+        "flow_audit": "v004/sources/flow-audit/report.md",
+        "assigned_queue": "Identity or selected case unavailable after refresh; direct case lookup succeeded.",
+        "evidence": ".private/conductor/forms_intake_20261126/workforce-walkthrough-20261201/developer-app-publication.json"
+      },
+      "verified_index": "latest.json",
+      "sources": [
+        "requirements.md",
+        "design.md",
+        "contracts.md",
+        "plan.md"
+      ],
+      "builder": "walkthrough_editions.py",
+      "capture_tasks": [
+        "T05",
+        "T06",
+        "T14",
+        "T23",
+        "T24"
+      ]
+    }
+  },
+  "careops_workforce_release": {
+    "displayName": "CareOps Workforce",
+    "version": "0.13.0.1",
+    "type": "Unmanaged",
+    "sha256": "9a8602a4251c840dceb568ad93ad987ffa2183b598404ea8c954da1ea06c46e6",
+    "apps": 2,
+    "inactiveFlows": 15,
+    "nativeImport": false,
+    "reviewedSource": "8e804e8190decea74e789f832e0b983994d8c3b4",
+    "githubAdmission": "held at exact source privacy review and protected checks",
+    "workforceCaseWriter": "Workforce",
+    "decisionRouting": "CareOps Approve",
+    "observationConsumer": "CareOps Process",
+    "workforceBI": "existing feed",
+    "evidence": {
+      "package": ".private/conductor/forms_intake_20261126/careops-workforce-20261202/release-03/package-readback.json",
+      "tests": ".private/conductor/forms_intake_20261126/careops-workforce-20261202/release-03-final-tests.log",
+      "audit": ".private/conductor/forms_intake_20261126/careops-workforce-20261202/developer-audit-reconciliation.json",
+      "receiptSchema": ".private/conductor/forms_intake_20261126/careops-workforce-20261202/release-03/staff-intake-prerequisites.json",
+      "sourceGate": ".private/conductor/forms_intake_20261126/careops-workforce-20261202/careops-final-findings.json"
+    },
+    "priorCandidate": {
+      "candidate_version": "0.12.0.4",
+      "local_evidence": ".private/alm/dataverse/0.12.0.4/release.json",
+      "implementation_commit": "446624728b20e997299b64402625ad0e2dd3f0ef",
+      "tenant_execution": "1 December 2026 readbacks. Developer Recruitment Bootstrap 0.12.0.4, Selection Sheet 1.0.0.15 and Clinician Onboarding 1.0.0.4, with 14 flows Off. Managed test Recruitment Bootstrap 0.5.0.1 with 11 flows Off. The onboarding managed test export is prepared."
+    }
+  },
+  "workforce_edition8_implementation": {
+    "startedAt": "2026-12-01T22:44:59+00:00",
+    "edition": 8,
+    "scope": "CLI and fictional records. All installed flows Off.",
+    "nativeReceiptField": {
+      "status": "verified",
+      "evidence": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/receipt-field-verify.json"
+    },
+    "assignedCases": {
+      "status": "Published Canvas refresh, positive and negative filters and case reopening verified for the custodian. Paging and other roles open.",
+      "evidence": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/resume-20261202-120110/case3-queue-post-import.json",
+      "offlineCases": 6,
+      "playerReadback": ".private/conductor/forms_intake_20261126/workforce-remediation-20261202/implementation/developer-player-queue-readback-20261202.json"
+    },
+    "screening": {
+      "status": "Two saved Ahpra edition-2 requests with expired grants and no receipt. Both screening flows Off.",
+      "evidence": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/case3-screening-readback.json"
+    },
+    "flowState": {
+      "installedOff": 15,
+      "staffAdapterInstalled": true,
+      "screeningInFlight": 0,
+      "evidence": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/resume-20261202-120110/developer-flows-final-after-selection.json"
+    },
+    "developerBinding": {
+      "resourcesVerified": 4,
+      "connectionAssigned": true,
+      "evidence": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/resume-20261202-120110/developer-scoped-readback/native-checks.json"
+    },
+    "release": {
+      "edition": "0.13.0.2",
+      "priorCandidate": "0.13.0.1",
+      "sha256": "7c8365a7639428b9a5493e9614593f09de7ec4e76637b9381685b884942f3274",
+      "inactiveFlows": 15,
+      "sourceCommit": "f3a003346a1faaaa5a7d6c747a5726ecea93f0ba",
+      "nativeImport": true,
+      "developerPublication": true,
+      "manifest": ".private/conductor/forms_intake_20261126/workforce-remediation-20261202/implementation/release-0.13.0.2/package-readback.json",
+      "sourceHandoff": ".private/conductor/forms_intake_20261126/workforce-remediation-20261202/implementation/implementation-receipt.json",
+      "developerReadback": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/resume-20261202-120110/developer-scoped-readback/native-checks.json",
+      "membershipReadback": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/resume-20261202-120110/developer-reference-membership-by-name/result.json",
+      "consolidatedWorkflowCount": 15,
+      "canvasAppCount": 2,
+      "environmentDefinitionCount": 27,
+      "connectionReferenceCount": 5,
+      "finalDeveloperExport": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/resume-20261202-120110/consolidated-native-release-final/release-readback.json"
+    },
+    "qualification": {
+      "priorFullFixtureSuite": 166,
+      "listCases": 7,
+      "packagedCandidateCases": 81,
+      "dataverseCases": 83,
+      "processObservations": 6,
+      "dataverseEvidence": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/dataverse-rehearsal/edition8-scenarios.log",
+      "postMergeFixtureSuite": 172,
+      "postMergeEvidence": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/full-post-merge-suite.log"
+    },
+    "deliveryHolds": [
+      "Connected queue paging and ordinary-role direct access",
+      "Off-only restriction for staff intake replay, screening starts and other flow run tests",
+      "Ordinary-role direct access and protected CareOps admission"
+    ],
+    "managedTestReadback": ".private/conductor/forms_intake_20261126/workforce-ponytail-binding-20261202/replacement-20261202/conductor-managed-test-0.13.0.2-20261203.json",
+    "selectionSheetPreviewReadback": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/resume-20261202-120110/selection-off-update/post-configuration-checks.json",
+    "selectionSheetUpdate": {
+      "workflowEdition": "1.0.0.19",
+      "nativeImport": true,
+      "mode": "Preview",
+      "fictionalCases": 257,
+      "fictionalPackageTests": 9,
+      "tests": ".private/conductor/forms_intake_20261126/workforce-edition8-implementation-20261202/resume-20261202-120110/selection-off-update/fictional-package-tests.log",
+      "connectedRuntime": false,
+      "hold": "Connected Preview and Apply need an approved fictional run window."
+    },
+    "deploymentVersionEvidence": {
+      "sourceCommit": "f36e53c612cd66ad0af1c394860085de7a89c0c1",
+      "installedDeveloperVersion": "0.13.0.2",
+      "developerFlowsOff": 15,
+      "authenticatedReceipt": ".private/conductor/forms_intake_20261126/workforce-deployment-version-20261202/developer-installed-version-receipt.json",
+      "managedTestInstalledVersion": "0.13.0.2",
+      "managedTestFlowsOff": 15,
+      "managedTestTargetQualified": true,
+      "managedTestVerifiedAt": "2026-12-06T11:33:42Z",
+      "managedTestCurrentReadback": ".private/conductor/forms_intake_20261126/workforce-deployment-version-20261202/managed-test-readback-20261206.Bimjm9/readback.json",
+      "deploymentProfileRepository": "https://github.com/edithatogo/careops-deployments",
+      "deploymentProfileStatus": "Fictional profile in draft review. The managed-test profile awaits an approved CareOps source revision.",
+      "deploymentProfileReview": "https://github.com/edithatogo/careops-deployments/pull/2",
+      "deploymentProfileReviewCommit": "e05d5bc30aae0db35cf0b68b3741c86004df84fe",
+      "deploymentProfileSetupEvidence": ".private/conductor/forms_intake_20261126/workforce-deployment-version-20261202/split-profile-20261206.rcDpdg/split-preflight.json",
+      "deploymentSourceReviewEvidence": ".private/conductor/forms_intake_20261126/workforce-deployment-version-20261202/split-profile-20261206.rcDpdg/source-review.json",
+      "deploymentProfileAdmissionIssue": "https://github.com/edithatogo/careops/issues/372",
+      "managedTestPreflight": ".private/conductor/forms_intake_20261126/workforce-deployment-version-20261202/managed-test-readiness.json",
+      "managedTestSettingsTemplate": ".private/conductor/forms_intake_20261126/workforce-deployment-version-20261202/managed-test.settings.template.json",
+      "walkthroughRevision": 5,
+      "storylineDraft": ".private/conductor/forms_intake_20261126/workforce-deployment-version-20261202/drafts/v005/Storyline.md",
+      "nativeSwayStatus": "held",
+      "nativeSwayLastVerifiedEdition": "v004",
+      "nativeSwayHandoff": ".private/conductor/forms_intake_20261126/workforce-deployment-version-20261202/sway-native-handoff.json"
+    },
+    "guidedWalkthrough": {
+      "sourceCommit": "aace1852c717c99ba7de105cd3f00a1540f35aff",
+      "solutionVersion": "0.13.0.2",
+      "documentationRevision": 6,
+      "state": "local draft",
+      "previousHostedEdition": "v004",
+      "storyline": ".private/conductor/forms_intake_20261126/workforce-deployment-version-20261202/drafts/v006/Storyline.md",
+      "wireframe": ".private/conductor/forms_intake_20261126/workforce-mobile-story-20261202/mobile-storyboard.html",
+      "authority": "Design guidance and local preparation",
+      "nativeReadback": false,
+      "handoff": ".private/conductor/forms_intake_20261126/workforce-mobile-story-20261202/mobile-sway-authoring.json",
+      "evidence": ".private/conductor/forms_intake_20261126/workforce-mobile-story-20261202/design-verification.json"
+    }
+  }
+}

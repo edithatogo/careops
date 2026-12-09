@@ -1,0 +1,60 @@
+{
+  "profiles": {
+    "A": {
+      "namespace": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "formId": "fictional-form-a",
+      "referencePrefix": "RIV"
+    },
+    "B": {
+      "namespace": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "formId": "fictional-form-b",
+      "referencePrefix": "HIL"
+    }
+  },
+  "common": {
+    "site": "https://fictional.example.invalid/sites/jmo",
+    "facility": "sample-hospital",
+    "service": "river",
+    "issuer": "fixture-campaign-office",
+    "campaign": "sample-2027",
+    "round": "one",
+    "publisher": "publisher@example.invalid",
+    "questions": {
+      "contact": "q-contact",
+      "service": "q-service",
+      "term": "q-term",
+      "supervision": "q-supervision"
+    },
+    "mapEdition": "v1"
+  },
+  "batch": {
+    "contract": "jmo-initial/1",
+    "batchId": "release-one",
+    "issuer": "fixture-campaign-office",
+    "campaign": "sample-2027",
+    "facility": "sample-hospital",
+    "round": "one",
+    "expectedCount": 1,
+    "applications": [
+      {
+        "id": "app-104",
+        "workerRef": "fictional-worker-104",
+        "revision": 1,
+        "preferences": [
+          {
+            "id": "p1",
+            "service": "river",
+            "term": "term-1",
+            "supervision": "requested"
+          },
+          {
+            "id": "p2",
+            "service": "hill",
+            "term": "term-2",
+            "supervision": "not-requested"
+          }
+        ]
+      }
+    ]
+  }
+}
