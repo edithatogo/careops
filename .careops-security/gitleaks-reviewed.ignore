@@ -52,3 +52,7 @@ ca20fbb7c08b9f2c4d235b2ea959b8a2a8bd54a1:modules/careops-process/tests/test_emai
 # Exact public connector provenance finding; reviewer: source-integrator.
 # Exact blob SHA-256 77c446ff873808e2108dcdbb80bfb002f3a283e73f2d01b27c6cdb8efbccf480; Independently verified the flagged apiPropertiesBlob field against the Git object for the pinned upstream connector metadata; it is a source object identity, not an authentication credential.
 7ff751c7ae3a226547364df480bce5e944ccfc36:careops-approve/config/docusign-connector-profile.json:generic-api-key:11
+
+# reviewer: source-integrator
+# Exact blob SHA-256 77c446ff873808e2108dcdbb80bfb002f3a283e73f2d01b27c6cdb8efbccf480; public Git object ID.
+16ce102efe4cfe8c53b63d51ecca7b28a623ad92:careops-approve/config/docusign-connector-profile.json:generic-api-key:11
