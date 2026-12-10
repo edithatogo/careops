@@ -64,8 +64,12 @@
 
 ---
 
-- [ ] **Track: Junior medical onboarding with manager and delegate approvals**
+- [~] **Track: Junior medical onboarding with manager and delegate approvals**
   *Link: [Specification and implementation packets](tracks/medical_onboarding_20261103/index.md)*
+
+- [~] **Track: JMO workforce delivery (forms intake, Canvas, selection sheet & whole-workbook mirror)**
+  *Link: [Requirements, design, contracts and executable plan](../modules/careops-jmo-workflows/conductor/tracks/forms_intake_20261126/index.md) · [Rotations and registration roadmap](../modules/careops-jmo-workflows/conductor/rotations-and-registration.md)*
+  *Integrated public source merged via PR #437 with Dataverse and Power BI metrics bridges; deployment bindings and binary Canvas starter assets live in `edithatogo/careops-deployments`; live tenant activation and ordinary-role checks remain open.*
 
 ## Innovation and improvement
 
