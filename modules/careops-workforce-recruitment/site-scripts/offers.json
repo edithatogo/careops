@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Offer Drafts",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Draft and approval register; no automatic issuance. Snapshot full selected texts and version references."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{bcefffe2-c8d9-52c7-9f96-20dbe840e88b}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"Local stable key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" Description=\"Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{7d306d9e-309d-5898-8bf3-ed9fd974175d}\" Name=\"ApplicationKey\" StaticName=\"ApplicationKey\" DisplayName=\"Application key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" Description=\"Stable key of target record; application-level reference, not an enforced foreign key.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{90aa8c6d-0f78-52d8-9208-57c9af32bca7}\" Name=\"TemplateRef\" StaticName=\"TemplateRef\" DisplayName=\"Approved Word template reference\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{e84cade5-5ac2-5f87-9370-16a8f55567e4}\" Name=\"TemplateEdition\" StaticName=\"TemplateEdition\" DisplayName=\"Template edition\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{3115ca8a-95a8-57b7-b767-be365317cc2e}\" Name=\"ClauseKeys\" StaticName=\"ClauseKeys\" DisplayName=\"Selected clause key/version/digest manifest\" Type=\"Note\" Required=\"TRUE\" RichText=\"FALSE\" NumLines=\"8\" AppendOnly=\"FALSE\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{780b8c58-281f-582d-9db6-730117847682}\" Name=\"AppointmentExpenses\" StaticName=\"AppointmentExpenses\" DisplayName=\"Full appointment expenses text\" Type=\"Note\" Required=\"FALSE\" RichText=\"FALSE\" NumLines=\"8\" AppendOnly=\"FALSE\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{ee6d58ce-1614-5d29-a825-596c78c9debf}\" Name=\"RefundExpenses\" StaticName=\"RefundExpenses\" DisplayName=\"Full refund expenses text\" Type=\"Note\" Required=\"FALSE\" RichText=\"FALSE\" NumLines=\"8\" AppendOnly=\"FALSE\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{93b320c7-3b41-5010-a6c5-c62b96f7ba6a}\" Name=\"OtherClauses\" StaticName=\"OtherClauses\" DisplayName=\"Other full approved text\" Type=\"Note\" Required=\"FALSE\" RichText=\"FALSE\" NumLines=\"8\" AppendOnly=\"FALSE\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{a240c2d6-a622-58bf-83eb-9a069b753bf9}\" Name=\"DraftDigest\" StaticName=\"DraftDigest\" DisplayName=\"SHA-256 of reviewed draft manifest\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{8060480e-0fcf-50df-bd2e-21b7b4d2e38f}\" Name=\"OfferState\" StaticName=\"OfferState\" DisplayName=\"Offer state\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Draft</CHOICE><CHOICE>Review required</CHOICE><CHOICE>Approved</CHOICE><CHOICE>Issued manually</CHOICE><CHOICE>Accepted</CHOICE><CHOICE>Held</CHOICE><CHOICE>Superseded</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{f2790f99-0d9f-59cd-9f38-a6cee34ebaa7}\" Name=\"ApproverRef\" StaticName=\"ApproverRef\" DisplayName=\"Delegated approver reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{e876a93b-179f-526d-983a-56582a59fdcf}\" Name=\"ApprovedAt\" StaticName=\"ApprovedAt\" DisplayName=\"Approval date/time\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4ac14592-7b5c-5c80-b816-60f6d268b959}\" Name=\"ApprovalRef\" StaticName=\"ApprovalRef\" DisplayName=\"Approval record reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{6c4cde8a-14ae-5eb6-a655-32d244893d50}\" Name=\"DocumentRef\" StaticName=\"DocumentRef\" DisplayName=\"Controlled document reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{2f7badc4-5d69-59e6-b242-21e1c7c8de39}\" Name=\"IssuedAt\" StaticName=\"IssuedAt\" DisplayName=\"Issued at\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{61bb886a-d2b6-5e06-bc78-f34ed450e6bf}\" Name=\"AcceptedAt\" StaticName=\"AcceptedAt\" DisplayName=\"Accepted at\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Drafts for review",
+          "viewFields": [
+            "Title",
+            "ApplicationKey",
+            "TemplateEdition",
+            "OfferState",
+            "ApproverRef"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"OfferState\" /><Value Type=\"Choice\">Review required</Value></Eq></Where>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        },
+        {
+          "verb": "addSPView",
+          "name": "All offer records",
+          "viewFields": [
+            "Title",
+            "ApplicationKey",
+            "OfferState",
+            "IssuedAt",
+            "AcceptedAt",
+            "DocumentRef"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"Created\" Ascending=\"FALSE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": false
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

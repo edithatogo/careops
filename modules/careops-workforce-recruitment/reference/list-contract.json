@@ -1,0 +1,3221 @@
+{
+  "version": "0.2.0",
+  "sourceSolutionVersion": "0.11.0.0",
+  "lists": [
+    {
+      "id": "candidates",
+      "title": "JMO Candidates",
+      "description": "Minimal identity and contact data for authorised JMW staff only; no identity documents or payroll data.",
+      "dataverseTarget": "jmow_worker (candidate-to-worker identity reconciliation; not automatic)",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "Local stable key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.",
+          "dataverse": "jmow_worker.jmow_key [identity reconciliation]",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "GivenName",
+          "label": "Given name",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "FamilyName",
+          "label": "Family name",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ContactEmail",
+          "label": "Contact email",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ContactPhone",
+          "label": "Contact phone",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 50
+        },
+        {
+          "name": "EnterpriseRef",
+          "label": "Approved enterprise person reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 128
+        },
+        {
+          "name": "SourceRef",
+          "label": "Source evidence reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "IdentityState",
+          "label": "Identity review",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Unreviewed",
+            "Verified",
+            "Held"
+          ]
+        }
+      ],
+      "views": [
+        {
+          "name": "Identity review",
+          "fields": [
+            "Title",
+            "jmow_key",
+            "GivenName",
+            "FamilyName",
+            "IdentityState"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"IdentityState\" /><Value Type=\"Choice\">Unreviewed</Value></Eq></Where>",
+          "default": true
+        },
+        {
+          "name": "Held identities",
+          "fields": [
+            "Title",
+            "jmow_key",
+            "IdentityState"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"IdentityState\" /><Value Type=\"Choice\">Held</Value></Eq></Where>",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "applications",
+      "title": "JMO Applications",
+      "description": "Local recruitment/appointment episode; not authoritative HR or Dataverse application state.",
+      "dataverseTarget": "jmow_case + source/intake + proposed appointment extension",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "Local stable key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.",
+          "dataverse": "jmow_case.jmow_key [receipt key reconciliation]",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "CandidateKey",
+          "label": "Candidate key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "Stable key of target record; application-level reference, not an enforced foreign key.",
+          "dataverse": "jmow_case.jmow_worker [resolve authorised identity]",
+          "relation": "candidates",
+          "maxLength": 64
+        },
+        {
+          "name": "CampaignRef",
+          "label": "Campaign reference",
+          "type": "Text",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_source.jmow_campaign",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ClinicalYear",
+          "label": "Clinical year",
+          "type": "Number",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "min": 2000,
+          "max": 2100,
+          "decimals": 0
+        },
+        {
+          "name": "Facility",
+          "label": "Facility",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_case.jmow_facility",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Service",
+          "label": "Service / unit",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_case.jmow_service",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "CostCentre",
+          "label": "Cost centre",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Grade",
+          "label": "Level / grade",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Classification",
+          "label": "Classification",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "EmploymentStatus",
+          "label": "Employment status",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "RecruitmentStage",
+          "label": "Local recruitment stage",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "Local state; map via approved commands only",
+          "relation": "",
+          "choices": [
+            "New",
+            "Selected",
+            "Checks",
+            "Offer drafting",
+            "Offer issued",
+            "Accepted",
+            "Ready",
+            "Commenced",
+            "Declined",
+            "Withdrawn",
+            "Held"
+          ]
+        },
+        {
+          "name": "RecruitmentStart",
+          "label": "Recruitment commenced",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "ContractStart",
+          "label": "Contract start",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "ContractEnd",
+          "label": "Contract end",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "ActualStart",
+          "label": "Actual start",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "ActualEnd",
+          "label": "Actual end",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "MyHRRef",
+          "label": "myHR process reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "CaseOwner",
+          "label": "Responsible officer reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceRef",
+          "label": "Source evidence reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "EnterpriseRef",
+          "label": "Enterprise appointment reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        }
+      ],
+      "views": [
+        {
+          "name": "Recruitment pipeline",
+          "fields": [
+            "Title",
+            "ClinicalYear",
+            "Facility",
+            "Service",
+            "RecruitmentStage",
+            "CaseOwner",
+            "ContractStart"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"ClinicalYear\" Ascending=\"FALSE\" /></OrderBy>",
+          "default": true
+        },
+        {
+          "name": "Ready to commence",
+          "fields": [
+            "Title",
+            "Service",
+            "ContractStart",
+            "CaseOwner"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"RecruitmentStage\" /><Value Type=\"Choice\">Ready</Value></Eq></Where><OrderBy><FieldRef Name=\"ContractStart\" Ascending=\"TRUE\" /></OrderBy>",
+          "default": false
+        },
+        {
+          "name": "Held applications",
+          "fields": [
+            "Title",
+            "Service",
+            "RecruitmentStage",
+            "CaseOwner"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"RecruitmentStage\" /><Value Type=\"Choice\">Held</Value></Eq></Where>",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "allocations",
+      "title": "JMO Term Allocations",
+      "description": "Planned allocations, not released rosters. One record per term/placement segment. FTE in thousandths to match Dataverse.",
+      "dataverseTarget": "jmow_assignment (approved allocation commands; not direct upsert)",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "Local stable key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.",
+          "dataverse": "jmow_assignment.jmow_key [receipt key reconciliation]",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ApplicationKey",
+          "label": "Application key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "Stable key of target record; application-level reference, not an enforced foreign key.",
+          "dataverse": "",
+          "relation": "applications",
+          "maxLength": 64
+        },
+        {
+          "name": "CandidateKey",
+          "label": "Candidate key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "Stable key of target record; application-level reference, not an enforced foreign key.",
+          "dataverse": "jmow_assignment.jmow_worker [resolve ID]",
+          "relation": "candidates",
+          "maxLength": 64
+        },
+        {
+          "name": "EstablishmentKey",
+          "label": "Establishment key",
+          "type": "Text",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "Stable key of target record; application-level reference, not an enforced foreign key.",
+          "dataverse": "",
+          "relation": "establishment",
+          "maxLength": 64
+        },
+        {
+          "name": "Facility",
+          "label": "Facility",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_assignment.jmow_facility",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Service",
+          "label": "Service / unit",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_assignment.jmow_service",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ClinicalYear",
+          "label": "Clinical year",
+          "type": "Number",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "min": 2000,
+          "max": 2100,
+          "decimals": 0
+        },
+        {
+          "name": "TermRef",
+          "label": "Term / segment reference",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_assignment.jmow_term",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "StartDate",
+          "label": "Start date",
+          "type": "DateTime",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_assignment.jmow_start",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "EndDate",
+          "label": "End date",
+          "type": "DateTime",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_assignment.jmow_end",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "HoursPerFN",
+          "label": "Hours per fortnight",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "min": 0,
+          "decimals": 4
+        },
+        {
+          "name": "FullTimeHoursPerFN",
+          "label": "Approved full-time hours per fortnight",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "min": 0,
+          "decimals": 4
+        },
+        {
+          "name": "FteMilli",
+          "label": "FTE in thousandths",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_assignment.jmow_fte",
+          "relation": "",
+          "min": 0,
+          "max": 2147483647,
+          "decimals": 0
+        },
+        {
+          "name": "HoursBasisRef",
+          "label": "Hours / award basis reference",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "AllocationState",
+          "label": "Local allocation state",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Draft",
+            "Reviewed",
+            "Held",
+            "Superseded"
+          ]
+        },
+        {
+          "name": "SourceRef",
+          "label": "Source evidence reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        }
+      ],
+      "views": [
+        {
+          "name": "Allocations by service",
+          "fields": [
+            "Title",
+            "ClinicalYear",
+            "Service",
+            "TermRef",
+            "StartDate",
+            "EndDate",
+            "FteMilli",
+            "AllocationState"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"Service\" Ascending=\"TRUE\" /></OrderBy>",
+          "default": true
+        },
+        {
+          "name": "Held allocations",
+          "fields": [
+            "Title",
+            "Service",
+            "TermRef",
+            "FteMilli"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"AllocationState\" /><Value Type=\"Choice\">Held</Value></Eq></Where>",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "establishment",
+      "title": "JMO Establishment",
+      "description": "Approved position envelope by scope and period; figures require authoritative approval.",
+      "dataverseTarget": "Proposed establishment extension; jmow_slot capacity is not assumed equivalent",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "Local stable key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ClinicalYear",
+          "label": "Clinical year",
+          "type": "Number",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "min": 2000,
+          "max": 2100,
+          "decimals": 0
+        },
+        {
+          "name": "Facility",
+          "label": "Facility",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Service",
+          "label": "Service / unit",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "CostCentre",
+          "label": "Cost centre",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Classification",
+          "label": "Classification",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "TermRef",
+          "label": "Term reference",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "StartDate",
+          "label": "Start date",
+          "type": "DateTime",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "EndDate",
+          "label": "End date",
+          "type": "DateTime",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "ApprovedFteMilli",
+          "label": "Approved FTE in thousandths",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "min": 0,
+          "decimals": 0
+        },
+        {
+          "name": "FundedFteMilli",
+          "label": "Funded FTE in thousandths",
+          "type": "Number",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "min": 0,
+          "decimals": 0
+        },
+        {
+          "name": "ApprovalRef",
+          "label": "Authoritative approval reference",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "EstablishmentState",
+          "label": "Record state",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Draft",
+            "Approved",
+            "Superseded",
+            "Held"
+          ]
+        }
+      ],
+      "views": [
+        {
+          "name": "Establishment by term",
+          "fields": [
+            "Title",
+            "ClinicalYear",
+            "Facility",
+            "Service",
+            "TermRef",
+            "ApprovedFteMilli",
+            "FundedFteMilli",
+            "EstablishmentState"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"Service\" Ascending=\"TRUE\" /></OrderBy>",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "title": "JMO Tasks",
+      "description": "Pre-employment, registration, visa, relocation, onboarding and IT tracking; no underlying identity or health documents.",
+      "dataverseTarget": "jmow_workitem / jmow_registration (preparation only, use approved commands)",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "Local stable key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.",
+          "dataverse": "jmow_workitem.jmow_key [receipt key reconciliation]",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ApplicationKey",
+          "label": "Application key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "Stable key of target record; application-level reference, not an enforced foreign key.",
+          "dataverse": "jmow_workitem.jmow_case [resolve ID]",
+          "relation": "applications",
+          "maxLength": 64
+        },
+        {
+          "name": "Service",
+          "label": "Service / unit",
+          "type": "Text",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_workitem.jmow_service",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "TaskCategory",
+          "label": "Category",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Pre-employment",
+            "Registration",
+            "Visa",
+            "Offer",
+            "Relocation",
+            "Onboarding",
+            "IT",
+            "Other"
+          ]
+        },
+        {
+          "name": "TaskType",
+          "label": "Requirement code",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_workitem.jmow_kind [controlled mapping]",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "TaskState",
+          "label": "Local task state",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Open",
+            "Waiting",
+            "Complete",
+            "Not applicable",
+            "Held"
+          ]
+        },
+        {
+          "name": "TaskOwner",
+          "label": "Responsible officer reference",
+          "type": "Text",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "DueDate",
+          "label": "Due date",
+          "type": "DateTime",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_workitem.jmow_end",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "ActionedAt",
+          "label": "Actioned at",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "CompletedAt",
+          "label": "Completed at",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "ExpiryDate",
+          "label": "Expiry date",
+          "type": "DateTime",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "EvidenceRef",
+          "label": "Approved evidence reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceRef",
+          "label": "Source evidence reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "LegacyValue",
+          "label": "Reviewed historical status / detail",
+          "type": "Note",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "Do not copy identifiers, health information or unreviewed free text.",
+          "dataverse": "",
+          "relation": ""
+        },
+        {
+          "name": "PolicyRef",
+          "label": "Approved checklist / policy reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        }
+      ],
+      "views": [
+        {
+          "name": "Outstanding documents",
+          "fields": [
+            "Title",
+            "ApplicationKey",
+            "Service",
+            "TaskCategory",
+            "TaskType",
+            "TaskState",
+            "DueDate",
+            "TaskOwner"
+          ],
+          "query": "<Where><Or><Eq><FieldRef Name=\"TaskState\" /><Value Type=\"Choice\">Open</Value></Eq><Eq><FieldRef Name=\"TaskState\" /><Value Type=\"Choice\">Waiting</Value></Eq></Or></Where><OrderBy><FieldRef Name=\"DueDate\" Ascending=\"TRUE\" /></OrderBy>",
+          "default": true
+        },
+        {
+          "name": "Overdue tasks",
+          "fields": [
+            "Title",
+            "ApplicationKey",
+            "TaskType",
+            "DueDate",
+            "TaskOwner"
+          ],
+          "query": "<Where><And><Or><Eq><FieldRef Name=\"TaskState\" /><Value Type=\"Choice\">Open</Value></Eq><Eq><FieldRef Name=\"TaskState\" /><Value Type=\"Choice\">Waiting</Value></Eq></Or><Lt><FieldRef Name=\"DueDate\" /><Value Type=\"DateTime\"><Today /></Value></Lt></And></Where><OrderBy><FieldRef Name=\"DueDate\" Ascending=\"TRUE\" /></OrderBy>",
+          "default": false
+        },
+        {
+          "name": "Registration and visa",
+          "fields": [
+            "Title",
+            "ApplicationKey",
+            "TaskType",
+            "TaskState",
+            "ExpiryDate"
+          ],
+          "query": "<Where><Or><Eq><FieldRef Name=\"TaskCategory\" /><Value Type=\"Choice\">Registration</Value></Eq><Eq><FieldRef Name=\"TaskCategory\" /><Value Type=\"Choice\">Visa</Value></Eq></Or></Where><OrderBy><FieldRef Name=\"ExpiryDate\" Ascending=\"TRUE\" /></OrderBy>",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "JMO Activity History",
+      "description": "Searchable local activity records; not tamper-proof. Retain SharePoint versioning and original evidence.",
+      "dataverseTarget": "jmow_caseevent via approved history/import pathway; long note may require evidence or payload mapping",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "Local stable key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.",
+          "dataverse": "jmow_caseevent.jmow_key [receipt key reconciliation]",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ApplicationKey",
+          "label": "Application key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "Stable key of target record; application-level reference, not an enforced foreign key.",
+          "dataverse": "jmow_caseevent.jmow_target [resolve target]",
+          "relation": "applications",
+          "maxLength": 64
+        },
+        {
+          "name": "EventKind",
+          "label": "Event type",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Note",
+            "Contact",
+            "Milestone",
+            "Correction",
+            "Import"
+          ]
+        },
+        {
+          "name": "EventText",
+          "label": "Activity / note text",
+          "type": "Note",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "Plain multiline; review for minimum necessary content.",
+          "dataverse": "",
+          "relation": ""
+        },
+        {
+          "name": "OriginalAuthor",
+          "label": "Original author if known",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "OccurredAt",
+          "label": "Original occurrence if known",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "jmow_caseevent.jmow_occurred",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "SourceRef",
+          "label": "Source file / sheet / cell reference",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "RecordedAt",
+          "label": "Recorded at",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "RecordedByRef",
+          "label": "Recorded by reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        }
+      ],
+      "views": [
+        {
+          "name": "Activity history",
+          "fields": [
+            "Title",
+            "ApplicationKey",
+            "EventKind",
+            "OccurredAt",
+            "OriginalAuthor",
+            "EventText",
+            "SourceRef"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"Created\" Ascending=\"FALSE\" /></OrderBy>",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "clauses",
+      "title": "JMO Offer Clauses",
+      "description": "Versioned plain-text contractual clauses. No actual text populated; HR approval required.",
+      "dataverseTarget": "Proposed offer-clause extension; do not repurpose jmow_policy without design approval",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "Local stable key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ClauseKind",
+          "label": "Clause type",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Introduction",
+            "Location",
+            "Inaccessibility",
+            "Appointment expenses",
+            "Refund expenses",
+            "Visa",
+            "Other"
+          ]
+        },
+        {
+          "name": "ClauseCode",
+          "label": "Clause code",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Edition",
+          "label": "Edition",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ClauseText",
+          "label": "Full approved clause text",
+          "type": "Note",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": ""
+        },
+        {
+          "name": "EffectiveFrom",
+          "label": "Effective from",
+          "type": "DateTime",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "EffectiveTo",
+          "label": "Effective to",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "ApprovalRef",
+          "label": "HR approval reference",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ClauseState",
+          "label": "Clause state",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Draft",
+            "Approved",
+            "Retired",
+            "Held"
+          ]
+        },
+        {
+          "name": "ContentDigest",
+          "label": "SHA-256 of approved UTF-8 text",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        }
+      ],
+      "views": [
+        {
+          "name": "Clause library",
+          "fields": [
+            "Title",
+            "ClauseKind",
+            "ClauseCode",
+            "Edition",
+            "ClauseState",
+            "EffectiveFrom",
+            "ApprovalRef"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"ClauseCode\" Ascending=\"TRUE\" /></OrderBy>",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "offers",
+      "title": "JMO Offer Drafts",
+      "description": "Draft and approval register; no automatic issuance. Snapshot full selected texts and version references.",
+      "dataverseTarget": "Proposed offer extension + jmow_case.jmow_offer only via authorised action",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "Local stable key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ApplicationKey",
+          "label": "Application key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "Stable key of target record; application-level reference, not an enforced foreign key.",
+          "dataverse": "",
+          "relation": "applications",
+          "maxLength": 64
+        },
+        {
+          "name": "TemplateRef",
+          "label": "Approved Word template reference",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "TemplateEdition",
+          "label": "Template edition",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ClauseKeys",
+          "label": "Selected clause key/version/digest manifest",
+          "type": "Note",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": ""
+        },
+        {
+          "name": "AppointmentExpenses",
+          "label": "Full appointment expenses text",
+          "type": "Note",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": ""
+        },
+        {
+          "name": "RefundExpenses",
+          "label": "Full refund expenses text",
+          "type": "Note",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": ""
+        },
+        {
+          "name": "OtherClauses",
+          "label": "Other full approved text",
+          "type": "Note",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": ""
+        },
+        {
+          "name": "DraftDigest",
+          "label": "SHA-256 of reviewed draft manifest",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "OfferState",
+          "label": "Offer state",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Draft",
+            "Review required",
+            "Approved",
+            "Issued manually",
+            "Accepted",
+            "Held",
+            "Superseded"
+          ]
+        },
+        {
+          "name": "ApproverRef",
+          "label": "Delegated approver reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ApprovedAt",
+          "label": "Approval date/time",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "ApprovalRef",
+          "label": "Approval record reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "DocumentRef",
+          "label": "Controlled document reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "IssuedAt",
+          "label": "Issued at",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "AcceptedAt",
+          "label": "Accepted at",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        }
+      ],
+      "views": [
+        {
+          "name": "Drafts for review",
+          "fields": [
+            "Title",
+            "ApplicationKey",
+            "TemplateEdition",
+            "OfferState",
+            "ApproverRef"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"OfferState\" /><Value Type=\"Choice\">Review required</Value></Eq></Where>",
+          "default": true
+        },
+        {
+          "name": "All offer records",
+          "fields": [
+            "Title",
+            "ApplicationKey",
+            "OfferState",
+            "IssuedAt",
+            "AcceptedAt",
+            "DocumentRef"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"Created\" Ascending=\"FALSE\" /></OrderBy>",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "JMO Reference Data",
+      "description": "Versioned local reference data: service codes, award hours, classification and checklist definitions.",
+      "dataverseTarget": "Proposed governed reference mapping; some policy scopes may use jmow_policy",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "Local stable key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ReferenceKind",
+          "label": "Reference type",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Service",
+            "Classification",
+            "Hours basis",
+            "Checklist",
+            "Term calendar",
+            "Other"
+          ]
+        },
+        {
+          "name": "ReferenceCode",
+          "label": "Reference code",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Edition",
+          "label": "Edition",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ReferenceValue",
+          "label": "Approved value or definition",
+          "type": "Note",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": ""
+        },
+        {
+          "name": "EffectiveFrom",
+          "label": "Effective from",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "EffectiveTo",
+          "label": "Effective to",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "ApprovalRef",
+          "label": "Approval reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ReferenceState",
+          "label": "Record state",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Draft",
+            "Approved",
+            "Retired",
+            "Held"
+          ]
+        }
+      ],
+      "views": [
+        {
+          "name": "Reference data",
+          "fields": [
+            "Title",
+            "ReferenceKind",
+            "ReferenceCode",
+            "Edition",
+            "ReferenceState",
+            "EffectiveFrom"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"ReferenceCode\" Ascending=\"TRUE\" /></OrderBy>",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "followups",
+      "title": "JMO Followup Queue",
+      "description": "Internal reminders prepared for review. No external dispatch in MVP.",
+      "dataverseTarget": "jmow_workitem / jmow_receipt concept; map only after review",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "Local stable key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "Daily queue key R-<canonical task UUID>-<yyyyMMdd> for the standard Lists route. Immutable; never mix with a separate digest key scheme.",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "TaskKey",
+          "label": "Task key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "Stable key of target record; application-level reference, not an enforced foreign key.",
+          "dataverse": "",
+          "relation": "tasks",
+          "maxLength": 64
+        },
+        {
+          "name": "ApplicationKey",
+          "label": "Application key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "Stable key of target record; application-level reference, not an enforced foreign key.",
+          "dataverse": "",
+          "relation": "applications",
+          "maxLength": 64
+        },
+        {
+          "name": "ReminderCycle",
+          "label": "Reminder cycle (local date and kind)",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "DueDate",
+          "label": "Due date",
+          "type": "DateTime",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": true
+        },
+        {
+          "name": "ReviewOwner",
+          "label": "Review owner reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ReviewState",
+          "label": "Review state",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Pending review",
+            "Dismissed",
+            "Completed manually",
+            "Held"
+          ]
+        },
+        {
+          "name": "DraftText",
+          "label": "Internal draft text",
+          "type": "Note",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": ""
+        },
+        {
+          "name": "EvidenceRef",
+          "label": "Resolution evidence reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        }
+      ],
+      "views": [
+        {
+          "name": "Reminders awaiting review",
+          "fields": [
+            "Title",
+            "TaskKey",
+            "ApplicationKey",
+            "DueDate",
+            "ReviewOwner",
+            "DraftText"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"ReviewState\" /><Value Type=\"Choice\">Pending review</Value></Eq></Where><OrderBy><FieldRef Name=\"DueDate\" Ascending=\"TRUE\" /></OrderBy>",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "documents",
+      "title": "JMO Controlled Documents",
+      "description": "Restricted library for approved templates and generated offers; not a repository for identity documents or sensitive evidence without separate approval.",
+      "dataverseTarget": "Document library retained; future evidence references from Dataverse",
+      "template": 101,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "Local stable key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ApplicationKey",
+          "label": "Application key",
+          "type": "Text",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "Stable key of target record; application-level reference, not an enforced foreign key.",
+          "dataverse": "",
+          "relation": "applications",
+          "maxLength": 64
+        },
+        {
+          "name": "OfferKey",
+          "label": "Offer key",
+          "type": "Text",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "Stable key of target record; application-level reference, not an enforced foreign key.",
+          "dataverse": "",
+          "relation": "offers",
+          "maxLength": 64
+        },
+        {
+          "name": "DocumentKind",
+          "label": "Document type",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Template",
+            "Draft offer",
+            "Approved offer",
+            "Other"
+          ]
+        },
+        {
+          "name": "Edition",
+          "label": "Document edition",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ContentDigest",
+          "label": "SHA-256 of document",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ApprovalRef",
+          "label": "Approval reference",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        }
+      ],
+      "views": [
+        {
+          "name": "Controlled documents",
+          "fields": [
+            "Title",
+            "FileLeafRef",
+            "DocumentKind",
+            "ApplicationKey",
+            "OfferKey",
+            "Edition",
+            "ApprovalRef"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"Modified\" Ascending=\"FALSE\" /></OrderBy>",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "mirror-cases",
+      "title": "JMO Dataverse Cases",
+      "description": "Restricted, read-only Dataverse projection. Sync identity alone writes. Source title, personal details and command fields excluded.",
+      "dataverseTarget": "",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "jmow_key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ScopeKey",
+          "label": "ScopeKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "Epoch",
+          "label": "Epoch",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "Facility",
+          "label": "Facility",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Service",
+          "label": "Service",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceVersion",
+          "label": "SourceVersion",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceModifiedUtc",
+          "label": "SourceModifiedUtc",
+          "type": "DateTime",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "TermRef",
+          "label": "TermRef",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "StateText",
+          "label": "StateText",
+          "type": "Text",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        }
+      ],
+      "views": [
+        {
+          "name": "All mirrored records",
+          "fields": [
+            "Title",
+            "Facility",
+            "Service",
+            "TermRef",
+            "StateText",
+            "SourceModifiedUtc"
+          ],
+          "default": true,
+          "query": ""
+        },
+        {
+          "name": "By state",
+          "fields": [
+            "Title",
+            "StateText",
+            "Service",
+            "TermRef",
+            "SourceModifiedUtc"
+          ],
+          "default": false,
+          "query": "<OrderBy><FieldRef Name=\"StateText\"/><FieldRef Name=\"Service\"/></OrderBy>"
+        }
+      ]
+    },
+    {
+      "id": "mirror-allocations",
+      "title": "JMO Dataverse Allocations",
+      "description": "Restricted, read-only Dataverse projection. Sync identity alone writes. Source title, personal details and command fields excluded.",
+      "dataverseTarget": "",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "jmow_key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ScopeKey",
+          "label": "ScopeKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "Epoch",
+          "label": "Epoch",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "Facility",
+          "label": "Facility",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Service",
+          "label": "Service",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceVersion",
+          "label": "SourceVersion",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceModifiedUtc",
+          "label": "SourceModifiedUtc",
+          "type": "DateTime",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "TermRef",
+          "label": "TermRef",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "StateText",
+          "label": "StateText",
+          "type": "Text",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "StartUtc",
+          "label": "StartUtc",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "EndUtc",
+          "label": "EndUtc",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "FteMilli",
+          "label": "FteMilli",
+          "type": "Number",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        }
+      ],
+      "views": [
+        {
+          "name": "All mirrored records",
+          "fields": [
+            "Title",
+            "Facility",
+            "Service",
+            "TermRef",
+            "StateText",
+            "StartUtc",
+            "EndUtc",
+            "FteMilli",
+            "SourceModifiedUtc"
+          ],
+          "default": true,
+          "query": ""
+        },
+        {
+          "name": "By state",
+          "fields": [
+            "Title",
+            "StateText",
+            "Service",
+            "TermRef",
+            "SourceModifiedUtc"
+          ],
+          "default": false,
+          "query": "<OrderBy><FieldRef Name=\"StateText\"/><FieldRef Name=\"Service\"/></OrderBy>"
+        }
+      ]
+    },
+    {
+      "id": "mirror-tasks",
+      "title": "JMO Dataverse Tasks",
+      "description": "Restricted, read-only Dataverse projection. Sync identity alone writes. Source title, personal details and command fields excluded.",
+      "dataverseTarget": "",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "jmow_key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ScopeKey",
+          "label": "ScopeKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "Epoch",
+          "label": "Epoch",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "Facility",
+          "label": "Facility",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Service",
+          "label": "Service",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceVersion",
+          "label": "SourceVersion",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceModifiedUtc",
+          "label": "SourceModifiedUtc",
+          "type": "DateTime",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "TermRef",
+          "label": "TermRef",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "StateText",
+          "label": "StateText",
+          "type": "Text",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "KindText",
+          "label": "KindText",
+          "type": "Text",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "DueUtc",
+          "label": "DueUtc",
+          "type": "DateTime",
+          "required": false,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        }
+      ],
+      "views": [
+        {
+          "name": "All mirrored records",
+          "fields": [
+            "Title",
+            "Facility",
+            "Service",
+            "TermRef",
+            "StateText",
+            "KindText",
+            "DueUtc",
+            "SourceModifiedUtc"
+          ],
+          "default": true,
+          "query": ""
+        },
+        {
+          "name": "By state",
+          "fields": [
+            "Title",
+            "StateText",
+            "Service",
+            "TermRef",
+            "SourceModifiedUtc"
+          ],
+          "default": false,
+          "query": "<OrderBy><FieldRef Name=\"StateText\"/><FieldRef Name=\"Service\"/></OrderBy>"
+        },
+        {
+          "name": "By due date",
+          "fields": [
+            "Title",
+            "KindText",
+            "StateText",
+            "DueUtc",
+            "Service"
+          ],
+          "default": false,
+          "query": "<OrderBy><FieldRef Name=\"DueUtc\"/></OrderBy>"
+        }
+      ]
+    },
+    {
+      "id": "migration-queue",
+      "title": "JMO Migration Queue",
+      "description": "Lists-origin snapshot for reviewed migration only; not a Dataverse command or offer approval. Integration identity alone writes.",
+      "dataverseTarget": "",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "jmow_key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ScopeKey",
+          "label": "ScopeKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "Epoch",
+          "label": "Epoch",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "Facility",
+          "label": "Facility",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Service",
+          "label": "Service",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceVersion",
+          "label": "SourceVersion",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceModifiedUtc",
+          "label": "SourceModifiedUtc",
+          "type": "DateTime",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "ClinicalYear",
+          "label": "ClinicalYear",
+          "type": "Number",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "CandidateKey",
+          "label": "CandidateKey",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "StageText",
+          "label": "StageText",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceListItemId",
+          "label": "SourceListItemId",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        }
+      ],
+      "views": [
+        {
+          "name": "Migration snapshots",
+          "fields": [
+            "Title",
+            "ClinicalYear",
+            "Facility",
+            "Service",
+            "StageText",
+            "SourceModifiedUtc"
+          ],
+          "default": true,
+          "query": ""
+        }
+      ]
+    },
+    {
+      "id": "sync-control",
+      "title": "JMO Sync Control",
+      "description": "Restricted configuration. No row is seeded; missing/duplicate/invalid control is Off or Hold. Only approved integration admins may edit.",
+      "dataverseTarget": "",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "jmow_key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "Authority",
+          "label": "Authority",
+          "type": "Choice",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Lists",
+            "Dataverse"
+          ]
+        },
+        {
+          "name": "Mode",
+          "label": "Mode",
+          "type": "Choice",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Off",
+            "Observe",
+            "Publish"
+          ]
+        },
+        {
+          "name": "Epoch",
+          "label": "Epoch",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "Facility",
+          "label": "Facility",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Service",
+          "label": "Service",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "TermRef",
+          "label": "TermRef",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ClinicalYear",
+          "label": "ClinicalYear",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "ApprovalRef",
+          "label": "ApprovalRef",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "RowCap",
+          "label": "RowCap",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0,
+          "min": 1,
+          "max": 1000
+        },
+        {
+          "name": "EnvironmentRef",
+          "label": "EnvironmentRef",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "SourceSiteRef",
+          "label": "SourceSiteRef",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "DestinationSiteRef",
+          "label": "DestinationSiteRef",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        }
+      ],
+      "views": [
+        {
+          "name": "Control",
+          "fields": [
+            "Title",
+            "Authority",
+            "Mode",
+            "Epoch",
+            "Facility",
+            "Service",
+            "TermRef",
+            "ClinicalYear",
+            "ApprovalRef"
+          ],
+          "default": true,
+          "query": ""
+        }
+      ]
+    },
+    {
+      "id": "sync-runs",
+      "title": "JMO Sync Runs",
+      "description": "Restricted aggregate receipts; no names, source payloads, credentials or candidate identifiers in receipts.",
+      "dataverseTarget": "",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "jmow_key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ScopeKey",
+          "label": "ScopeKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "Epoch",
+          "label": "Epoch",
+          "type": "Number",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "RunMode",
+          "label": "RunMode",
+          "type": "Choice",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Off",
+            "Observe",
+            "Publish"
+          ]
+        },
+        {
+          "name": "Projection",
+          "label": "Projection",
+          "type": "Text",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "RunState",
+          "label": "RunState",
+          "type": "Choice",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Off",
+            "Observe",
+            "Complete",
+            "Hold",
+            "Partial"
+          ]
+        },
+        {
+          "name": "SourceCount",
+          "label": "SourceCount",
+          "type": "Number",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "TargetCount",
+          "label": "TargetCount",
+          "type": "Number",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "CreateCount",
+          "label": "CreateCount",
+          "type": "Number",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "UpdateCount",
+          "label": "UpdateCount",
+          "type": "Number",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "UnchangedCount",
+          "label": "UnchangedCount",
+          "type": "Number",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "decimals": 0
+        },
+        {
+          "name": "StartedUtc",
+          "label": "StartedUtc",
+          "type": "DateTime",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "CompletedUtc",
+          "label": "CompletedUtc",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "ReasonCode",
+          "label": "ReasonCode",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        }
+      ],
+      "views": [
+        {
+          "name": "Recent runs",
+          "fields": [
+            "Title",
+            "Projection",
+            "RunMode",
+            "RunState",
+            "StartedUtc",
+            "CompletedUtc",
+            "ReasonCode"
+          ],
+          "default": true,
+          "query": "<OrderBy><FieldRef Name=\"StartedUtc\" Ascending=\"FALSE\"/></OrderBy>"
+        }
+      ]
+    },
+    {
+      "id": "local-work",
+      "title": "JMO Local Work",
+      "description": "Local operational annotations only; no authoritative state or personal data by default. Never sync back. Restricted to same authorised audience as linked record.",
+      "dataverseTarget": "",
+      "template": 100,
+      "fields": [
+        {
+          "name": "jmow_key",
+          "label": "jmow_key",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": true,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ScopeKey",
+          "label": "ScopeKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "ProjectionKey",
+          "label": "ProjectionKey",
+          "type": "Text",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 64
+        },
+        {
+          "name": "ProjectionKind",
+          "label": "ProjectionKind",
+          "type": "Choice",
+          "required": true,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Case",
+            "Allocation",
+            "Task"
+          ]
+        },
+        {
+          "name": "LocalOwner",
+          "label": "LocalOwner",
+          "type": "Text",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "maxLength": 254
+        },
+        {
+          "name": "LocalStatus",
+          "label": "LocalStatus",
+          "type": "Choice",
+          "required": true,
+          "indexed": true,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "choices": [
+            "Open",
+            "Waiting",
+            "Done"
+          ]
+        },
+        {
+          "name": "LocalDue",
+          "label": "LocalDue",
+          "type": "DateTime",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": "",
+          "dateOnly": false
+        },
+        {
+          "name": "LocalNote",
+          "label": "LocalNote",
+          "type": "Note",
+          "required": false,
+          "indexed": false,
+          "unique": false,
+          "description": "",
+          "dataverse": "",
+          "relation": ""
+        }
+      ],
+      "views": [
+        {
+          "name": "Work queue",
+          "fields": [
+            "Title",
+            "ProjectionKind",
+            "LocalOwner",
+            "LocalStatus",
+            "LocalDue"
+          ],
+          "default": true,
+          "query": ""
+        }
+      ]
+    }
+  ]
+}

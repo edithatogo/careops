@@ -1,5 +1,29 @@
 # Agent instructions
 
+## Portfolio engineering principles — 3 December 2026
+
+- **SharePoint-first, premium-optional.** For applicable administrative workflows,
+  select standard Microsoft 365 connectors, SharePoint Lists, versioned document
+  libraries and portable recovery snapshots. Premium capabilities must be explicit,
+  separately qualified and removable. Test the standard path with them absent.
+  Preserve approved authoritative systems and required security/transactional
+  guarantees; record exceptions and manual fallback rather than weakening them.
+- **Third-party reuse before bespoke development.** Remove unnecessary work;
+  compare native capabilities, standard libraries, maintained external tools,
+  existing qualified dependencies and existing CareOps code. Prefer the supported,
+  appropriately licensed choice with the lowest total ownership burden. Record
+  material choices, compatibility, exact pins, candidate tests and rollback;
+  never introduce paid or preview-only dependencies into the standard core.
+- **Harness-driven development.** Before implementation, define bounded ownership,
+  allowable effects, invariants and executable acceptance checks. Reuse the existing
+  targeted runner and module harnesses; exercise negative paths, absent providers,
+  replay, recovery and access denial. Separate mapped controls from executed
+  results and source qualification from native and operational acceptance.
+
+See [standard-suite policy](docs/standard-suite.md), [portfolio workflow](conductor/workflow.md)
+and [portfolio engineering receiving work](https://github.com/edithatogo/careops/issues/377).
+Existing privacy, explicit email approval and protected merge controls apply unchanged.
+
 ## Modular suite delivery — 18 October 2026
 
 Follow [the suite delivery queue](conductor/suite-delivery.md) and

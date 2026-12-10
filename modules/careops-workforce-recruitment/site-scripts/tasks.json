@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Tasks",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Pre-employment, registration, visa, relocation, onboarding and IT tracking; no underlying identity or health documents."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{752f349e-114d-547a-8512-68ee07a68dc0}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"Local stable key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" Description=\"Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{9c67c383-004d-5af0-b51a-9a752ce1dff2}\" Name=\"ApplicationKey\" StaticName=\"ApplicationKey\" DisplayName=\"Application key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" Description=\"Stable key of target record; application-level reference, not an enforced foreign key.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{10433d9e-7c97-5516-b6a7-e79cf0ba1b4a}\" Name=\"Service\" StaticName=\"Service\" DisplayName=\"Service / unit\" Type=\"Text\" Required=\"FALSE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{bf0cf549-7aaa-54c3-bb11-404ccfdb1d2f}\" Name=\"TaskCategory\" StaticName=\"TaskCategory\" DisplayName=\"Category\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Pre-employment</CHOICE><CHOICE>Registration</CHOICE><CHOICE>Visa</CHOICE><CHOICE>Offer</CHOICE><CHOICE>Relocation</CHOICE><CHOICE>Onboarding</CHOICE><CHOICE>IT</CHOICE><CHOICE>Other</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{ed65a40b-fb0b-5263-9ba0-381aaa65de39}\" Name=\"TaskType\" StaticName=\"TaskType\" DisplayName=\"Requirement code\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{33dc60ce-467e-5aec-9bb1-d6bb1d4c59e5}\" Name=\"TaskState\" StaticName=\"TaskState\" DisplayName=\"Local task state\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Open</CHOICE><CHOICE>Waiting</CHOICE><CHOICE>Complete</CHOICE><CHOICE>Not applicable</CHOICE><CHOICE>Held</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{0e768010-042b-5973-b09b-563401f9f982}\" Name=\"TaskOwner\" StaticName=\"TaskOwner\" DisplayName=\"Responsible officer reference\" Type=\"Text\" Required=\"FALSE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4081394d-8fb2-5c9e-bf63-62836b54b80a}\" Name=\"DueDate\" StaticName=\"DueDate\" DisplayName=\"Due date\" Type=\"DateTime\" Required=\"FALSE\" Indexed=\"TRUE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{8a968a95-c785-5d85-9036-f89b1b0343c7}\" Name=\"ActionedAt\" StaticName=\"ActionedAt\" DisplayName=\"Actioned at\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{a845cbc8-ee31-59b0-bae6-088516f0beb9}\" Name=\"CompletedAt\" StaticName=\"CompletedAt\" DisplayName=\"Completed at\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{7f0c6a19-cca8-543c-a641-8d829938530a}\" Name=\"ExpiryDate\" StaticName=\"ExpiryDate\" DisplayName=\"Expiry date\" Type=\"DateTime\" Required=\"FALSE\" Indexed=\"TRUE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{f67350ad-441b-554e-bcbf-06a2a94c5031}\" Name=\"EvidenceRef\" StaticName=\"EvidenceRef\" DisplayName=\"Approved evidence reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{d7fe0e54-249d-598d-8fda-6fb487481ca3}\" Name=\"SourceRef\" StaticName=\"SourceRef\" DisplayName=\"Source evidence reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{f474b4fe-695c-5959-8d43-eec9711c9e2d}\" Name=\"LegacyValue\" StaticName=\"LegacyValue\" DisplayName=\"Reviewed historical status / detail\" Type=\"Note\" Required=\"FALSE\" Description=\"Do not copy identifiers, health information or unreviewed free text.\" RichText=\"FALSE\" NumLines=\"8\" AppendOnly=\"FALSE\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{445581be-3c21-5609-833d-19cfff34bab4}\" Name=\"PolicyRef\" StaticName=\"PolicyRef\" DisplayName=\"Approved checklist / policy reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Outstanding documents",
+          "viewFields": [
+            "Title",
+            "ApplicationKey",
+            "Service",
+            "TaskCategory",
+            "TaskType",
+            "TaskState",
+            "DueDate",
+            "TaskOwner"
+          ],
+          "query": "<Where><Or><Eq><FieldRef Name=\"TaskState\" /><Value Type=\"Choice\">Open</Value></Eq><Eq><FieldRef Name=\"TaskState\" /><Value Type=\"Choice\">Waiting</Value></Eq></Or></Where><OrderBy><FieldRef Name=\"DueDate\" Ascending=\"TRUE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        },
+        {
+          "verb": "addSPView",
+          "name": "Overdue tasks",
+          "viewFields": [
+            "Title",
+            "ApplicationKey",
+            "TaskType",
+            "DueDate",
+            "TaskOwner"
+          ],
+          "query": "<Where><And><Or><Eq><FieldRef Name=\"TaskState\" /><Value Type=\"Choice\">Open</Value></Eq><Eq><FieldRef Name=\"TaskState\" /><Value Type=\"Choice\">Waiting</Value></Eq></Or><Lt><FieldRef Name=\"DueDate\" /><Value Type=\"DateTime\"><Today /></Value></Lt></And></Where><OrderBy><FieldRef Name=\"DueDate\" Ascending=\"TRUE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Registration and visa",
+          "viewFields": [
+            "Title",
+            "ApplicationKey",
+            "TaskType",
+            "TaskState",
+            "ExpiryDate"
+          ],
+          "query": "<Where><Or><Eq><FieldRef Name=\"TaskCategory\" /><Value Type=\"Choice\">Registration</Value></Eq><Eq><FieldRef Name=\"TaskCategory\" /><Value Type=\"Choice\">Visa</Value></Eq></Or></Where><OrderBy><FieldRef Name=\"ExpiryDate\" Ascending=\"TRUE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": false
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

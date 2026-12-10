@@ -670,7 +670,17 @@ def main() -> int:
             )
         elif not args.ci_tip:
             for tip, old in rows:
-                selection = tip if old == ZERO else old + ".." + tip
+                effective_base = None if old == ZERO else old
+                if effective_base is None and bases:
+                    try:
+                        main_oid = git(root, "rev-parse", "origin/main").decode().strip()
+                        effective_base = git(root, "merge-base", tip, main_oid).decode().strip()
+                    except Refusal:
+                        try:
+                            effective_base = git(root, "merge-base", tip, bases[0]).decode().strip()
+                        except Refusal:
+                            effective_base = None
+                selection = tip if not effective_base else effective_base + ".." + tip
                 run(
                     [
                         "gitleaks",
@@ -693,7 +703,7 @@ def main() -> int:
                     tip,
                 ]
                 run(
-                    command + (["--history"] if old == ZERO else ["--base", old]),
+                    command + (["--base", effective_base] if effective_base else ["--history"]),
                     timeout=LEGACY_AUDIT_TIMEOUT_SECONDS,
                 )
         if not args.ci_tip:

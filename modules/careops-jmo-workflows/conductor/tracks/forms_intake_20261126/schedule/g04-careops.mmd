@@ -1,0 +1,17 @@
+gantt
+    title CareOps handoffs
+    dateFormat YYYY-MM-DD
+    axisFormat W%V
+    tickInterval 1week
+    weekday monday
+    todayMarker off
+    accTitle: CareOps handoffs
+    accDescr: The source port has a protected-runner dependency. Approve needs the authorised delegate and active decision revision. Process supplies the reconciled stage source for the aggregate BI feed.
+    section Source
+    T27 Protected source port :active, t27, 2027-01-04, 21d
+    section Approve
+    T28 Decision receipt :active, t28, 2027-02-08, 14d
+    section Process
+    T29 Stage event feed :active, t29, 2027-02-15, 14d
+    section Workforce BI
+    T30 Aggregate feed :t30, after t29, 14d

@@ -1,0 +1,26 @@
+{
+  "source": "User-provided Lists-first companion 0.2.0; managed solution 0.11.0.0 used as mapping reference only",
+  "candidateSourceDigest": "42dff9b8264df1d7a5d52d89639d9cca35e4995f6d2d35ce592c948d59b50176",
+  "targetBase": "82b8ec04ae32d36153d770a11d93c9794895dab3",
+  "admissionIssue": 372,
+  "licence": "Apache-2.0 for project-owned additions; original materials retain their separate rights and source-admission review",
+  "adaptations": [
+    "Removed original personal names, organisation-specific references and workbook diagnostics from reusable guidance",
+    "Replaced optimisation-sensitive binding assertions with explicit validation",
+    "Enforced canonical projection keys, parsed timestamp preflight and bounded integer FTE thousandths",
+    "Prepared exact-base parent registry and Conductor integration patch",
+    "Added schema-driven offline CSV staging and receiving reconciliation, standard daily queue proposal checks and exact consumer contract handoff; no source workbook records included",
+    "Added version 2 clause staging and historical-note provenance checks, review-only offer snapshots, restricted point-in-time workforce measures and synthetic recovery tests; no original clause text or workforce records included",
+    "Added standard SharePoint follow-up flow draft, indexed reminder cycle, reviewed checklist proposals, generic DOCX review worksheet, restricted metric CSV/Power Query source, existing Process reconciliation observation proposals and isolated staging proposal planner; all example inputs fictional"
+  ],
+  "excluded": [
+    "managed binary",
+    "original workbook and correspondence",
+    "workbook-specific crosswalk",
+    "full Dataverse inventory",
+    "operational evidence and bindings",
+    "historical verification receipts"
+  ],
+  "status": "local-candidate-not-admitted",
+  "nativeQualified": false
+}

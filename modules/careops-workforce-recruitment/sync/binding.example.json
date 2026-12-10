@@ -1,0 +1,21 @@
+{
+  "control_site": "https://contoso.sharepoint.com/sites/JMOSyntheticIntegration",
+  "source_site": "https://contoso.sharepoint.com/sites/JMOSyntheticRecruitment",
+  "target_site": "https://contoso.sharepoint.com/sites/JMOSyntheticIntegration",
+  "control_list": "10000000-0000-4000-8000-000000000001",
+  "source_list": "10000000-0000-4000-8000-000000000002",
+  "target_list": "10000000-0000-4000-8000-000000000003",
+  "scope_key": "10000000-0000-4000-8000-000000000004",
+  "environment_id": "10000000-0000-4000-8000-000000000005",
+  "epoch": 1,
+  "year": 2027,
+  "facility": "SYNTHETIC HOSPITAL",
+  "service": "SYNTHETIC SERVICE",
+  "term": "2027-SYNTHETIC-T1",
+  "approval_ref": "SYNTHETIC-ONLY-NOT-APPROVAL",
+  "row_cap": 100,
+  "sharepoint_connection_ref": "jmow_synthetic_sharepoint",
+  "dataverse_connection_ref": "jmow_synthetic_dataverse",
+  "approved_states": ["New", "Selected", "Checks", "Offer drafting", "Offer issued", "Accepted", "Ready", "Commenced", "Declined", "Withdrawn", "Held"],
+  "approved_kinds": ["SYNTHETIC TASK"]
+}
