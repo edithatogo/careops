@@ -172,6 +172,15 @@
       "profile": ".careops/module.json",
       "nativeQualification": "not-established-by-catalog",
       "path": "modules/careops-improvement"
+    },
+    {
+      "module": "careops-workforce-recruitment",
+      "repository": "https://github.com/edithatogo/careops",
+      "sourceKind": "integrated-source",
+      "purpose": "Optional logical Workforce recruitment child: offline Lists provisioning, bounded reconciliation and draft flow source; existing approvals, credentialing and BI ownership remain separate.",
+      "profile": ".careops/module.json",
+      "nativeQualification": "not-established-by-catalog",
+      "path": "modules/careops-workforce-recruitment"
     }
   ]
 }

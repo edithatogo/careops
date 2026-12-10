@@ -23,3 +23,18 @@
 **Per-task evidence:** source SHA, test command/runtime, fixture identity, artifact hashes, observed output, security classification, blockers, recovery and review decision. Record one canonical receipt, linking existing proofs. Preserve separate statuses for planned, source implemented, offline tested, packed, native configured, operationally accepted and benefit evaluated. CI no-start/billing refusal is *not executed*, not success/failure from a test assertion.
 
 **Native prerequisites:** RMS H2 and exact Standard SharePoint connector qualification; authoritative adopted governance records; actual Power BI workspace/read/share licensing and relevant readers; RLS access and export controls. No document publication, audience expansion or use of sensitive governance data follows from completing source tasks.
+
+## Committees generalisation — 4 December 2026
+
+Clinical Hub is one instance of the reusable Committees capability within Decisions.
+Retain the legacy capability ID, source path, package/import and native identities.
+Nine optional review-only starter designs (Clinical Hub and eight NSQHS second-edition
+standards) use the existing meeting blueprint compiler and explicit independent
+forum, register and template references. Reuse one semantic model and common meeting,
+agenda, document, decision/action reference and assurance dimensions. Use versioned
+standard/action references and many-to-many mappings, not duplicate records.
+The existing GRA-T01–13 work applies across selected instances. Next reuse the
+F06–F16 catalogue and H2 preparation, Lists/Library columns and native choice values;
+qualify each shared flow with independent fictional forum scopes before private
+binding and native owner review. No real committee mandate, email, issue or activation.
+Standard projections CSV/JSON/XLSX; optional Parquet/Dataverse/Copilot remain explicit.

@@ -3220,6 +3220,20 @@
           "https://github.com/edithatogo/careops/pull/227"
         ]
       }
+    },
+    {
+      "module": "careops-workforce-recruitment",
+      "path": "modules/careops-workforce-recruitment",
+      "sourceScope": "offline-source-candidate",
+      "solutionCount": 0,
+      "solutionRootCounts": [],
+      "duplicateRootKeys": 0,
+      "connectionReferenceFiles": 0,
+      "environmentDefinitionFiles": 0,
+      "deploymentSettingsFiles": 0,
+      "githubWorkflowFiles": 0,
+      "nativeCoverage": "not-verified; no import, activation or tenant readback",
+      "externalArtifactCoverage": "Lists site scripts and draft flow generator only; managed solution, private bindings, source documents and native evidence are excluded"
     }
   ],
   "ciSecurityRepair": {

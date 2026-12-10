@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Applications",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Local recruitment/appointment episode; not authoritative HR or Dataverse application state."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4d8fb2c7-6708-55d5-9d2c-8c1913414817}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"Local stable key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" Description=\"Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{72bb9ba5-9e65-5837-b09b-01de7b399b5a}\" Name=\"CandidateKey\" StaticName=\"CandidateKey\" DisplayName=\"Candidate key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" Description=\"Stable key of target record; application-level reference, not an enforced foreign key.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4cf2cb9f-90a6-5214-a9fb-dac258915b14}\" Name=\"CampaignRef\" StaticName=\"CampaignRef\" DisplayName=\"Campaign reference\" Type=\"Text\" Required=\"FALSE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{3467c9cc-88c7-55db-aa9a-0b73c6898f32}\" Name=\"ClinicalYear\" StaticName=\"ClinicalYear\" DisplayName=\"Clinical year\" Type=\"Number\" Required=\"TRUE\" Indexed=\"TRUE\" Min=\"2000\" Max=\"2100\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{d61bdb11-b1fe-53aa-b1cd-91acc84c822f}\" Name=\"Facility\" StaticName=\"Facility\" DisplayName=\"Facility\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{a806b665-ed6e-5388-ab06-c2efe1428fc3}\" Name=\"Service\" StaticName=\"Service\" DisplayName=\"Service / unit\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4ec91272-39fd-5a3b-93c3-8703cae9856f}\" Name=\"CostCentre\" StaticName=\"CostCentre\" DisplayName=\"Cost centre\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{e3c94056-7ff3-5485-9fd8-e92233be44b8}\" Name=\"Grade\" StaticName=\"Grade\" DisplayName=\"Level / grade\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{2b98662d-a5e9-513a-a4e7-2917d3859d26}\" Name=\"Classification\" StaticName=\"Classification\" DisplayName=\"Classification\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{c493449d-0fe4-5a9b-8683-087630ff5388}\" Name=\"EmploymentStatus\" StaticName=\"EmploymentStatus\" DisplayName=\"Employment status\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4a5f0e7f-3c43-5e14-99fd-59ca4ea08bdb}\" Name=\"RecruitmentStage\" StaticName=\"RecruitmentStage\" DisplayName=\"Local recruitment stage\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>New</CHOICE><CHOICE>Selected</CHOICE><CHOICE>Checks</CHOICE><CHOICE>Offer drafting</CHOICE><CHOICE>Offer issued</CHOICE><CHOICE>Accepted</CHOICE><CHOICE>Ready</CHOICE><CHOICE>Commenced</CHOICE><CHOICE>Declined</CHOICE><CHOICE>Withdrawn</CHOICE><CHOICE>Held</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{47065347-69f0-55aa-8ddc-19d54c47bc08}\" Name=\"RecruitmentStart\" StaticName=\"RecruitmentStart\" DisplayName=\"Recruitment commenced\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{69f35a9e-95e3-5766-8a1f-cca42cafa7df}\" Name=\"ContractStart\" StaticName=\"ContractStart\" DisplayName=\"Contract start\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{c34bb3f4-b72e-52f0-818b-6b9384c96c7d}\" Name=\"ContractEnd\" StaticName=\"ContractEnd\" DisplayName=\"Contract end\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{d45c4fe6-ec1a-529e-88e8-df83747d7268}\" Name=\"ActualStart\" StaticName=\"ActualStart\" DisplayName=\"Actual start\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{b3723ab9-1dda-5cc9-8f80-ba69519c8c42}\" Name=\"ActualEnd\" StaticName=\"ActualEnd\" DisplayName=\"Actual end\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{1dcea7c7-21ac-5b44-8e17-0b920f09e241}\" Name=\"MyHRRef\" StaticName=\"MyHRRef\" DisplayName=\"myHR process reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{917d0ce5-fd45-5928-a8b6-36008ae95b22}\" Name=\"CaseOwner\" StaticName=\"CaseOwner\" DisplayName=\"Responsible officer reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{6f7fb023-dd17-599c-badb-5b7bd2890412}\" Name=\"SourceRef\" StaticName=\"SourceRef\" DisplayName=\"Source evidence reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{63cdd27f-c81a-5dc3-8e32-866422549d13}\" Name=\"EnterpriseRef\" StaticName=\"EnterpriseRef\" DisplayName=\"Enterprise appointment reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Recruitment pipeline",
+          "viewFields": [
+            "Title",
+            "ClinicalYear",
+            "Facility",
+            "Service",
+            "RecruitmentStage",
+            "CaseOwner",
+            "ContractStart"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"ClinicalYear\" Ascending=\"FALSE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        },
+        {
+          "verb": "addSPView",
+          "name": "Ready to commence",
+          "viewFields": [
+            "Title",
+            "Service",
+            "ContractStart",
+            "CaseOwner"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"RecruitmentStage\" /><Value Type=\"Choice\">Ready</Value></Eq></Where><OrderBy><FieldRef Name=\"ContractStart\" Ascending=\"TRUE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Held applications",
+          "viewFields": [
+            "Title",
+            "Service",
+            "RecruitmentStage",
+            "CaseOwner"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"RecruitmentStage\" /><Value Type=\"Choice\">Held</Value></Eq></Where>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": false
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

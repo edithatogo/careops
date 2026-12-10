@@ -1,0 +1,21 @@
+gantt
+    title Decisions, release and cohort
+    dateFormat YYYY-MM-DD
+    axisFormat W%V
+    tickInterval 1week
+    weekday monday
+    todayMarker off
+    accTitle: Decisions, release and cohort
+    accDescr: A current selection packet and signed delegation precede the decision. Check each applicable screening outcome before commencement. Developer acceptance precedes the corresponding managed import.
+    section Appointment
+    T18 Selection packet :t18, 2027-01-18, 14d
+    T19 Delegate decision :t19, after t18, 7d
+    T20 Readiness and start :active, t20, after t19, 7d
+    T21 Offer template :t21, 2027-01-25, 7d
+    section Managed test
+    T22 Onboarding import :t22, 2027-01-18, 14d
+    T23 Staff and sheets :active, t23, 2027-02-08, 14d
+    T24 Off and recovery :t24, after t23, 7d
+    section Adoption
+    T25 Role access :t25, 2027-02-15, 14d
+    T26 Cohort acceptance :t26, after t24 t25, 7d

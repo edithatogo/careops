@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Candidates",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Minimal identity and contact data for authorised JMW staff only; no identity documents or payroll data."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{79815d57-7380-508e-8730-f3693f2663d5}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"Local stable key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" Description=\"Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{c50202d4-f6ba-5ef6-88d5-fe1195228996}\" Name=\"GivenName\" StaticName=\"GivenName\" DisplayName=\"Given name\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{135da669-3149-554d-b4cf-fd4d05615c7a}\" Name=\"FamilyName\" StaticName=\"FamilyName\" DisplayName=\"Family name\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{bcec8937-37bf-5bdb-84ed-c44b1d3583f4}\" Name=\"ContactEmail\" StaticName=\"ContactEmail\" DisplayName=\"Contact email\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{e8d51ac7-b17a-5ad0-a2e5-24ed1ab7d395}\" Name=\"ContactPhone\" StaticName=\"ContactPhone\" DisplayName=\"Contact phone\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"50\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{fd412061-5eff-5ea8-84b2-ef30529b33df}\" Name=\"EnterpriseRef\" StaticName=\"EnterpriseRef\" DisplayName=\"Approved enterprise person reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"128\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{dc65a337-8635-5069-8b34-0ecc5a63c579}\" Name=\"SourceRef\" StaticName=\"SourceRef\" DisplayName=\"Source evidence reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{bc46645a-efdf-55c5-bf93-e6b5da322f81}\" Name=\"IdentityState\" StaticName=\"IdentityState\" DisplayName=\"Identity review\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Unreviewed</CHOICE><CHOICE>Verified</CHOICE><CHOICE>Held</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Identity review",
+          "viewFields": [
+            "Title",
+            "jmow_key",
+            "GivenName",
+            "FamilyName",
+            "IdentityState"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"IdentityState\" /><Value Type=\"Choice\">Unreviewed</Value></Eq></Where>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        },
+        {
+          "verb": "addSPView",
+          "name": "Held identities",
+          "viewFields": [
+            "Title",
+            "jmow_key",
+            "IdentityState"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"IdentityState\" /><Value Type=\"Choice\">Held</Value></Eq></Where>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": false
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

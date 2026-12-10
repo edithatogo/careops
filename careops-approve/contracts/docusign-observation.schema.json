@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careops.example.invalid/contracts/docusign-observation/1",
+  "title": "Minimized, source-qualified DocuSign observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "source", "sourceScope", "observationKey", "accountKey", "envelopeKey", "identityBasis", "subjectKind", "status", "eventAt", "observedAt"],
+  "properties": {
+    "schemaVersion": {"const": 1, "type": "integer"},
+    "source": {"enum": ["platform", "email"]},
+    "sourceScope": {"$ref": "#/$defs/key"},
+    "observationKey": {"$ref": "#/$defs/key"},
+    "accountKey": {"anyOf": [{"$ref": "#/$defs/key"}, {"type": "null"}]},
+    "envelopeKey": {"anyOf": [{"$ref": "#/$defs/key"}, {"type": "null"}]},
+    "identityBasis": {"enum": ["verified-origin", "unresolved"]},
+    "subjectKind": {"enum": ["envelope", "recipient"]},
+    "status": {"enum": ["created", "sent", "delivered", "signed", "completed", "declined", "voided", "corrected", "unknown"]},
+    "eventAt": {"$ref": "#/$defs/time"},
+    "observedAt": {"$ref": "#/$defs/time"}
+  },
+  "allOf": [
+    {"if": {"properties": {"source": {"const": "platform"}}}, "then": {"properties": {"identityBasis": {"const": "verified-origin"}}}},
+    {"if": {"properties": {"identityBasis": {"const": "verified-origin"}}}, "then": {"properties": {"accountKey": {"$ref": "#/$defs/key"}, "envelopeKey": {"$ref": "#/$defs/key"}}}}
+  ],
+  "$defs": {
+    "key": {"type": "string", "pattern": "^[0-9a-f]{64}$", "minLength": 64, "maxLength": 64},
+    "time": {"type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$", "maxLength": 27}
+  }
+}
