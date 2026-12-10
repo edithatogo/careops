@@ -384,7 +384,7 @@ Use the [project workflow](../../workflow.md) for focused local checks and exact
 
 <a name="t27"></a>
 
-- [~] **T27 Reconcile and submit the CareOps source port**
+- [x] **T27 Reconcile and submit the CareOps source port** *(Completed via PR #437 and PR #439; `careops-deployments` pinned at `66b8c78`.)*
   - **2 December 2026.** PAC verified one Workforce 0.13.0.1 package, two Canvas apps and 15 inactive flows. All 59 JMO checks passed. The frozen receipt field is missing in developer. The migration patch matched its registered hash. The CareOps candidate `8e804e81` passed 98 Python and seven List tests. Transfer awaits exact-source privacy review, protected checks and the suite integrator. Managed upgrade verification remains open. [Release and receiving scope](careops-integration.md#workforce-application-release-2-december-2026)
   - **Owner** CareOps integrator. **Prerequisites** The frozen source port, current protected base and required private-runner checks. **Contracts** [JMO-C02](contracts.md#jmo-c02), [JMO-C09](contracts.md#jmo-c09).
   - **Execute** Compare the owned source with the latest base using the existing guarded integration and privacy checks. Confirm no workbooks, tenant settings, private run evidence or operational data enter the packet. Submit the exact candidate through protected checks when available. Reference the authoritative JMO task IDs from the existing CareOps track and issue.
@@ -407,7 +407,7 @@ Use the [project workflow](../../workflow.md) for focused local checks and exact
 
 <a name="t30"></a>
 
-- [ ] **T30 Qualify the Workforce BI aggregate feed**
+- [~] **T30 Qualify the Workforce BI aggregate feed** *(Offline `dataverse_bridge.py` -> `recruitment-metrics.pq` CSV + `MANIFEST.json` bridge tested; live Power BI feed wiring remains open.)*
   - **Owner** Workforce BI owner and workforce planning lead. **Prerequisites** The approved observation and aggregation scope, source reconciliation from [T29](#t29) and the qualified workspace route. **Contract** [JMO-C08](contracts.md#jmo-c08).
   - **Execute** Define time basis, denominator, cancelled or split assignments, missing values and applicable small-cohort rules. Produce a fictional aggregate feed and read the refreshed measures and audience settings from the intended workspace. Reconcile with the operational worklist.
   - **Pass** Approved viewers can see the intended aggregates and the measures match the agreed source and denominators. **Hold** Keep the feed in its private test scope if access, refresh or source identity is unresolved.
