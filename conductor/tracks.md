@@ -64,8 +64,12 @@
 
 ---
 
-- [ ] **Track: Junior medical onboarding with manager and delegate approvals**
+- [~] **Track: Junior medical onboarding with manager and delegate approvals**
   *Link: [Specification and implementation packets](tracks/medical_onboarding_20261103/index.md)*
+
+- [~] **Track: JMO workforce delivery (forms intake, Canvas, selection sheet & whole-workbook mirror)**
+  *Link: [Requirements, design, contracts and executable plan](../modules/careops-jmo-workflows/conductor/tracks/forms_intake_20261126/index.md) · [Rotations and registration roadmap](../modules/careops-jmo-workflows/conductor/rotations-and-registration.md)*
+  *Integrated public source merged via PR #437 with Dataverse and Power BI metrics bridges; deployment bindings and binary Canvas starter assets live in `edithatogo/careops-deployments`; live tenant activation and ordinary-role checks remain open.*
 
 ## Innovation and improvement
 
@@ -475,3 +479,7 @@ Only well-defined source-only components currently have an implementation; no en
 ## External research intelligence observatory — 19 November 2026
 
 - [~] [Six-tier CHHHS external research observatory](tracks/chhhs_research_observatory_20261119/index.md): source consolidation, scientometric enrichment, annotated figures, funding/trial translation, population-health comparison and validation. Separate from private RIMS adjudication; source components implemented but independent acceptance and native credentials remain pending.
+
+## Workforce recruitment — 30 November 2026
+
+- [~] [Lists-first recruitment source admission](tracks/workforce_recruitment_20261130/index.md): optional logical Workforce child, with isolated source and native acceptance pending. Existing Approve, Process and Workforce BI owners retain their lanes.

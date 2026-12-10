@@ -1413,7 +1413,7 @@
       "sha256": "b9178bdd95615e189a01c0260fb7454364a4df0263cab44c38032b2541c5a0e7"
     },
     "conductor/tracks.md": {
-      "sha256": "30a6df5453e8445ecfc0911418504a88e952405b8bed9d1ad933498431e8e74d"
+      "sha256": "c516d8828e4d4c1cf25f80ddcb253acd2831cccb6a0fe663d2c9489d075ec9df"
     },
     "conductor/tracks/advisory_ai_review_20260711/index.md": {
       "sha256": "f238540091e5fd2fcd95dd4f7319dd7157e376786110f69a9554a6ddc39488a4"
@@ -1498,6 +1498,18 @@
     },
     "conductor/tracks/desktop_intranet_boundary_20260712/spec.md": {
       "sha256": "f91f416dcd528a17c2244fa180c9c7304adc8ac302f8e9fdd720ff25a48469a7"
+    },
+    "conductor/tracks/docusign_reconciliation_20261203/index.md": {
+      "sha256": "e111ae210ab33acb7c94b11cd8c7823c70fdaca7466391741cf63ef47e80d80c"
+    },
+    "conductor/tracks/docusign_reconciliation_20261203/metadata.json": {
+      "sha256": "6478d81385c9f6067cc4e5643335ea34c3f8ed04a419feeda1b2ce46bb74fb1a"
+    },
+    "conductor/tracks/docusign_reconciliation_20261203/plan.md": {
+      "sha256": "302067f048b4a6b723c3d9abe1853af5771bca06e9582d052225e27028c6c02e"
+    },
+    "conductor/tracks/docusign_reconciliation_20261203/spec.md": {
+      "sha256": "643173057f6412e318bf4ee1acd2182abb4fe46796e7254ba3c5b3a12db14139"
     },
     "conductor/tracks/failure_correction_queue_20260712/index.md": {
       "sha256": "f33301c7eb4d2a7fbf33e71edec0b94fcd664198cb9e0701da3d78e241c064fc"
@@ -1850,6 +1862,12 @@
     "config/desktop-intranet-execution.example.json": {
       "sha256": "dfd59d0fe39a6c12797e24d53add62137066cb86d1117b197bd141b419daf0cc"
     },
+    "config/docusign-connector-profile.json": {
+      "sha256": "77c446ff873808e2108dcdbb80bfb002f3a283e73f2d01b27c6cdb8efbccf480"
+    },
+    "config/docusign-sharepoint.example.json": {
+      "sha256": "741bebd4a55a2a1219a863cd97acdb00e369bd28ec62c07b30b96063090a6d5e"
+    },
     "config/integration-roadmap.example.json": {
       "sha256": "2805a94076c30b344854b444c6aec8fdb10d04bc15dc0bf05647378dc1c5e3f7"
     },
@@ -1922,6 +1940,9 @@
     "config/track-execution-manifest.d/chhhs_credentialing_capability_20260829.json": {
       "sha256": "ce9f2e6de695156d0ec940126ab66e1cc5bfab97e85a2768499941f3843d5f7a"
     },
+    "config/track-execution-manifest.d/docusign_reconciliation_20261203.json": {
+      "sha256": "110650e05b990c5965a5786398da73b21c1aaad0d7c0ac770f384efcf5bb694c"
+    },
     "config/track-execution-manifest.d/python315-qualification.json": {
       "sha256": "84b2ac883e8624a6a4965c4a0a6de2c8edbf46be8b12c7a7e81057158be7dd94"
     },
@@ -1963,6 +1984,12 @@
     },
     "contracts/decision.schema.json": {
       "sha256": "58c3920a389f0e9eeb09573c79de0a0186a08949ce5a10866d625c8be4eb8153"
+    },
+    "contracts/docusign-capture-receipt.schema.json": {
+      "sha256": "7941b30c22b0919f8d7b999f512c08a13c78984241dbc71d2ff9e1899da5bd2a"
+    },
+    "contracts/docusign-observation.schema.json": {
+      "sha256": "f8a753e44c408d2a265f866d04367263bbe99a7f02d90f41ea8afdfe3437df9b"
     },
     "contracts/existing-system-source-record.schema.json": {
       "sha256": "c2b4de07bd22bc4c0594c659797ea36123c70b03e4aeaf55120061962ec175bc"
@@ -2071,6 +2098,9 @@
     },
     "docs/desktop-host-setup-checklist.md": {
       "sha256": "05122f51ab9b0a3a015e7ba5492fca68ffa8c1e651ba0fc36cfad40b375e0916"
+    },
+    "docs/docusign-source-candidate.md": {
+      "sha256": "2996036fd46f080b0c52d83d3575d61319a033a0d6c4adc98dcaf3d54ba3024c"
     },
     "docs/frontier-capability-assessment.md": {
       "sha256": "793c8d909e16bae76ba2e092d423c94e3bafc3c3d1ea23e0ed78e9d8d192e41b"
@@ -2224,6 +2254,12 @@
     },
     "reference/credentialing_checks.py": {
       "sha256": "c8cd6602c90069bf16b7821f1e0aa5bd562bfc13b1e6dfc86720144bb8a2da28"
+    },
+    "reference/docusign_connector_contract.py": {
+      "sha256": "c8ab99a8a0724d464d18274ca3b0db2010a6f063d61eb8b54b859f388c980e07"
+    },
+    "reference/docusign_reconciliation.py": {
+      "sha256": "7474377d54980cf19a33f9204effa936624cdf18037ba5850f1c3056a136004d"
     },
     "reference/pyproject.toml": {
       "sha256": "0442aa3928ae33392e72be4a825d47bf974f82190470e37ffb1be4070ebc03dc"
@@ -2401,6 +2437,12 @@
     },
     "tests/reference/test_credentialing_checks.py": {
       "sha256": "4251c942a76fa05198cd403b51aa142d3c8331a62dbcf4bf7150edcf2e62f27c"
+    },
+    "tests/reference/test_docusign_connector_contract.py": {
+      "sha256": "7d93a64922f1c81612bd32bd4739f6eeb1dc4f17c3b71c26ac8e78c533d46786"
+    },
+    "tests/reference/test_docusign_reconciliation.py": {
+      "sha256": "4bc6dc2630836699f2fb845d6903284af992e182e2d157013889855ecdc2bbe6"
     },
     "tests/reference/test_workflow_compiler.py": {
       "sha256": "b38133efcc4657a5f50b9647d5afd44ab13cc6fe1aa54d2392fc3bcba52b5d03"

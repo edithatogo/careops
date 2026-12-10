@@ -11,6 +11,7 @@
 - [Technology stack](./tech-stack.md)
 - [Workflow](./workflow.md)
 - [Tracks](./tracks.md)
+- [Workforce recruitment source admission](tracks/workforce_recruitment_20261130/index.md) — optional Workforce child; native acceptance pending.
 - [Tracks directory](./tracks/)
 
 - [Modular suite delivery and next useful improvements](suite-delivery.md)

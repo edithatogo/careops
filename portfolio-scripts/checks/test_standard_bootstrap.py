@@ -5,7 +5,9 @@ import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
-from xml.etree.ElementTree import fromstring
+from unittest.mock import patch
+
+from defusedxml.ElementTree import fromstring
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'standard_bootstrap.py'
 SPEC = importlib.util.spec_from_file_location('standard_bootstrap', SCRIPT)
@@ -19,6 +21,33 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(result['siteScript']['actions'], [])
         self.assertEqual(result['inventory']['resources'], [])
         self.assertEqual(result['plan']['nativeExecution'], 'not-executed')
+
+    def test_docusign_is_an_explicit_standard_selection(self):
+        result = BOOT.compile_plan(['careops-approve-docusign'])
+        self.assertEqual(result, BOOT.compile_plan(['careops-approve-docusign']))
+        self.assertEqual(result['plan']['profile'], 'standard-m365')
+        self.assertEqual(result['plan']['nativeExecution'], 'not-executed')
+        resources = {r['name']: r for r in result['inventory']['resources']}
+        self.assertEqual(set(resources), {'Approve_Agreements', 'Approve_Observations',
+                                         'Approve_ReconciliationRuns',
+                                         'Approve_AgreementDocuments', 'Approve_RecoverySnapshots'})
+        for name, key in [('Approve_Agreements', 'AgreementKey'),
+                          ('Approve_Observations', 'ObservationID'),
+                          ('Approve_ReconciliationRuns', 'RunKey')]:
+            field = next(f for f in resources[name]['fields'] if f['name'] == key)
+            self.assertTrue(field['unique'] and field['indexed'] and field['required'])
+        for name in ('Approve_AgreementDocuments', 'Approve_RecoverySnapshots'):
+            self.assertEqual(resources[name]['templateType'], 101)
+        combined = BOOT.compile_plan(['careops-catalogue', 'careops-approve-docusign'])
+        self.assertEqual(len(combined['inventory']['resources']), 8)
+        self.assertEqual(BOOT.compile_plan([])['inventory']['resources'], [])
+
+    def test_library_must_declare_its_own_module_columns(self):
+        manifest = BOOT.read_json(BOOT.ROOT / BOOT.MANIFESTS['careops-approve-docusign'])
+        manifest['core']['libraries'][0]['columns'].append('CAT_AssetID')
+        with patch.object(BOOT, 'read_json', return_value=manifest):
+            with self.assertRaisesRegex(ValueError, 'module-local site column'):
+                BOOT.compile_plan(['careops-approve-docusign'])
 
     def test_catalogue_is_deterministic_and_complete_for_admitted_columns(self):
         first = BOOT.compile_plan(['careops-catalogue'])
@@ -114,6 +143,24 @@ class BootstrapTests(unittest.TestCase):
         rendered = BOOT.csv_dictionary(inventory)
         self.assertIn("'=1+1", rendered)
         self.assertIn("'+1", rendered)
+
+    def test_committees_reuses_standard_bootstrap_in_isolation(self):
+        result = BOOT.compile_plan(['clinical-hub-core'])
+        self.assertEqual(result, BOOT.compile_plan(['clinical-hub-core']))
+        inventory = result['inventory']
+        self.assertEqual({r['name'] for r in inventory['resources']},
+                         {'Committees_Profiles', 'Committees_Meetings',
+                          'Committees_Agenda', 'Committees_Papers'})
+        self.assertEqual(result['plan']['nativeExecution'], 'not-executed')
+        self.assertEqual(result['plan']['selectedModules'], ['clinical-hub-core'])
+        self.assertEqual(len(inventory['contentTypes']), 5)
+        self.assertTrue(all(r['module'] == 'clinical-hub-core' for r in inventory['resources']))
+        self.assertTrue(all(r['templateType'] == 100 for r in inventory['resources'][:3]))
+        self.assertEqual(inventory['resources'][3]['templateType'], 101)
+        BOOT.compile_plan(['clinical-hub-core'], existing=copy.deepcopy(inventory))
+        combined = BOOT.compile_plan(['clinical-hub-core', 'careops-catalogue'])
+        self.assertEqual(len(combined['inventory']['resources']), 7)
+        self.assertNotIn('Committees_Actions', {r['name'] for r in combined['inventory']['resources']})
 
 
 if __name__ == '__main__':

@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "1.0.0-proposed",
+  "status": "design-not-provisioned",
+  "product": "CareOps Approve — optional DocuSign integration",
+  "manifestKind": "standard-sharepoint-bootstrap",
+  "scope": "independent selected capability; no premium or sibling runtime required",
+  "core": {
+    "lists": [
+      {
+        "name": "Approve_Agreements",
+        "purpose": "Replaceable canonical agreement projection; no delegated decision authority.",
+        "idColumn": "AgreementKey",
+        "indexed": [
+          "AgreementKey",
+          "DomainID",
+          "PlatformStatus",
+          "LastObservedUTC",
+          "RequestID"
+        ],
+        "columns": [
+          {
+            "name": "AgreementKey",
+            "type": "Text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "name": "DomainID",
+            "type": "Text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "name": "Title",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "PlatformStatus",
+            "type": "Choice",
+            "options": [
+              "created",
+              "sent",
+              "delivered",
+              "signed",
+              "completed",
+              "declined",
+              "voided",
+              "corrected",
+              "unknown",
+              "conflict"
+            ],
+            "required": true,
+            "default": "unknown"
+          },
+          {
+            "name": "CompletionVerified",
+            "type": "Boolean",
+            "required": true
+          },
+          {
+            "name": "ReviewRequired",
+            "type": "Boolean",
+            "required": true
+          },
+          {
+            "name": "GovernanceStatus",
+            "type": "Choice",
+            "options": [
+              "unassessed",
+              "verified",
+              "exception"
+            ],
+            "required": true,
+            "default": "unassessed"
+          },
+          {
+            "name": "RecordsStatus",
+            "type": "Choice",
+            "options": [
+              "unassessed",
+              "captured",
+              "verified",
+              "exception"
+            ],
+            "required": true,
+            "default": "unassessed"
+          },
+          {
+            "name": "RequestID",
+            "type": "Text"
+          },
+          {
+            "name": "LastObservedUTC",
+            "type": "DateTime"
+          },
+          {
+            "name": "ObservationCount",
+            "type": "Number"
+          },
+          {
+            "name": "EmailClaims",
+            "type": "Note"
+          }
+        ]
+      },
+      {
+        "name": "Approve_Observations",
+        "purpose": "Append-only minimized source-qualified event observations; owner-only corrections.",
+        "idColumn": "ObservationID",
+        "indexed": [
+          "ObservationID",
+          "AgreementKey",
+          "SourceKind",
+          "SourceScope",
+          "EventUTC",
+          "ObservedUTC"
+        ],
+        "columns": [
+          {
+            "name": "ObservationID",
+            "type": "Text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "name": "Title",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "AgreementKey",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "SourceKind",
+            "type": "Choice",
+            "options": [
+              "platform",
+              "email"
+            ],
+            "required": true
+          },
+          {
+            "name": "SourceScope",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "ObservationKey",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "OriginAccountKey",
+            "type": "Text"
+          },
+          {
+            "name": "EnvelopeKey",
+            "type": "Text"
+          },
+          {
+            "name": "IdentityBasis",
+            "type": "Choice",
+            "options": [
+              "verified-origin",
+              "unresolved"
+            ],
+            "required": true
+          },
+          {
+            "name": "SubjectKind",
+            "type": "Choice",
+            "options": [
+              "envelope",
+              "recipient"
+            ],
+            "required": true
+          },
+          {
+            "name": "ObservedStatus",
+            "type": "Choice",
+            "options": [
+              "created",
+              "sent",
+              "delivered",
+              "signed",
+              "completed",
+              "declined",
+              "voided",
+              "corrected",
+              "unknown"
+            ],
+            "required": true
+          },
+          {
+            "name": "EventUTC",
+            "type": "DateTime",
+            "required": true
+          },
+          {
+            "name": "ObservedUTC",
+            "type": "DateTime",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "Approve_ReconciliationRuns",
+        "purpose": "Scoped inventory, checkpoint and coverage receipts; manifests stored in restricted library.",
+        "idColumn": "RunKey",
+        "indexed": [
+          "RunKey",
+          "ScopeHash",
+          "RunStatus",
+          "StartedUTC"
+        ],
+        "columns": [
+          {
+            "name": "RunKey",
+            "type": "Text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "name": "Title",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "ScopeHash",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "SourceSnapshotHash",
+            "type": "Text"
+          },
+          {
+            "name": "RunStatus",
+            "type": "Choice",
+            "options": [
+              "open",
+              "incomplete",
+              "failed",
+              "closed-candidate",
+              "verified"
+            ],
+            "required": true,
+            "default": "open"
+          },
+          {
+            "name": "StartedUTC",
+            "type": "DateTime",
+            "required": true
+          },
+          {
+            "name": "ClosedUTC",
+            "type": "DateTime"
+          },
+          {
+            "name": "CandidateCount",
+            "type": "Number"
+          },
+          {
+            "name": "AcceptedCount",
+            "type": "Number"
+          },
+          {
+            "name": "DuplicateCount",
+            "type": "Number"
+          },
+          {
+            "name": "ExcludedCount",
+            "type": "Number"
+          },
+          {
+            "name": "DeadLetterCount",
+            "type": "Number"
+          },
+          {
+            "name": "ManifestArtifactID",
+            "type": "Text"
+          }
+        ]
+      }
+    ],
+    "libraries": [
+      {
+        "name": "Approve_AgreementDocuments",
+        "purpose": "Original signed bytes and completion certificates; versioning and approved records linkage to be qualified.",
+        "contentTypes": [
+          "Approve Agreement Evidence"
+        ],
+        "columns": [
+          "DS_ArtifactID",
+          "DS_AgreementKey",
+          "DS_ArtifactKind",
+          "DS_SourceVersion",
+          "DS_ContentSHA256",
+          "DS_ByteLength",
+          "DS_DigestState",
+          "DS_CapturedUTC",
+          "DS_RecordsReference"
+        ]
+      },
+      {
+        "name": "Approve_RecoverySnapshots",
+        "purpose": "Restricted versioned export and recovery manifests; not an independent tenant-failure backup.",
+        "contentTypes": [
+          "Approve Recovery Artifact"
+        ],
+        "columns": [
+          "DS_ArtifactID",
+          "DS_RunKey",
+          "DS_ArtifactKind",
+          "DS_SourceVersion",
+          "DS_ContentSHA256",
+          "DS_ByteLength",
+          "DS_DigestState",
+          "DS_CapturedUTC"
+        ]
+      }
+    ],
+    "sharedSiteColumns": [
+      {
+        "name": "DS_ArtifactID",
+        "type": "Text",
+        "required": true,
+        "unique": true
+      },
+      {
+        "name": "DS_AgreementKey",
+        "type": "Text",
+        "indexed": true
+      },
+      {
+        "name": "DS_RunKey",
+        "type": "Text",
+        "indexed": true
+      },
+      {
+        "name": "DS_ArtifactKind",
+        "type": "Choice",
+        "options": [
+          "signed-agreement",
+          "completion-certificate",
+          "supporting-evidence",
+          "snapshot-json",
+          "snapshot-csv",
+          "snapshot-manifest",
+          "other"
+        ],
+        "required": true
+      },
+      {
+        "name": "DS_SourceVersion",
+        "type": "Text"
+      },
+      {
+        "name": "DS_ContentSHA256",
+        "type": "Text"
+      },
+      {
+        "name": "DS_ByteLength",
+        "type": "Number"
+      },
+      {
+        "name": "DS_DigestState",
+        "type": "Choice",
+        "options": [
+          "unverified",
+          "verified",
+          "exception"
+        ],
+        "required": true,
+        "default": "unverified"
+      },
+      {
+        "name": "DS_CapturedUTC",
+        "type": "DateTime",
+        "required": true
+      },
+      {
+        "name": "DS_RecordsReference",
+        "type": "Text"
+      }
+    ],
+    "views": [
+      "Agreements - Completed (PlatformStatus = completed; CompletionVerified = true; ReviewRequired = false)",
+      "Agreements - Review required",
+      "Agreements - Outstanding",
+      "Runs - Incomplete"
+    ],
+    "forms": [
+      "Restricted steward review; no requester self-approval"
+    ],
+    "commissioningRules": {
+      "identity": "Allocate stable DomainID once; enforce unique indexed AgreementKey and ObservationID. Use originating-account and envelope keys. Unresolved email candidates have separate keys. Link candidate resolution; do not rewrite evidence identities.",
+      "permissions": "Separate restricted site/library access; ACLs not inferred from metadata. No public or default requester access.",
+      "versioning": "Verify native list and library versioning, retention, original PDF preservation and approved records destination by readback.",
+      "concurrency": "One selected writer; conditional ETag update and reread conflicts; partial list/library commit remains visible.",
+      "backup": "Native JSON plus CSV derivative, manifest last, exact count and readback; independently qualify file and version restoration. Optional Dataverse replica only.",
+      "authority": "Signature completion does not establish delegated approval or records filing."
+    }
+  },
+  "optionalAfterCore": [
+    "Dataverse read-only replica",
+    "Power BI",
+    "direct approved API",
+    "document extraction"
+  ],
+  "prohibitedAsCoreDependencies": [
+    "full-dataverse",
+    "http-premium",
+    "custom-connectors",
+    "ai-builder",
+    "power-bi-ppu",
+    "fabric"
+  ]
+}

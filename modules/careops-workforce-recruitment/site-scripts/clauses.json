@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Offer Clauses",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Versioned plain-text contractual clauses. No actual text populated; HR approval required."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{db2a8dd2-b609-5c7a-b81d-3ef3ecd30835}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"Local stable key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" Description=\"Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{ee9534a1-14d5-59a7-9f0e-a49f547a8acc}\" Name=\"ClauseKind\" StaticName=\"ClauseKind\" DisplayName=\"Clause type\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Introduction</CHOICE><CHOICE>Location</CHOICE><CHOICE>Inaccessibility</CHOICE><CHOICE>Appointment expenses</CHOICE><CHOICE>Refund expenses</CHOICE><CHOICE>Visa</CHOICE><CHOICE>Other</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{9e0fb35a-0e31-5498-86ca-3228d34a11ff}\" Name=\"ClauseCode\" StaticName=\"ClauseCode\" DisplayName=\"Clause code\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{8d3bdd75-f117-5a16-b37e-cf03989632ad}\" Name=\"Edition\" StaticName=\"Edition\" DisplayName=\"Edition\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{7275361a-3d73-572e-9366-36de6f48740f}\" Name=\"ClauseText\" StaticName=\"ClauseText\" DisplayName=\"Full approved clause text\" Type=\"Note\" Required=\"TRUE\" RichText=\"FALSE\" NumLines=\"8\" AppendOnly=\"FALSE\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{dfa641ab-ea13-5ec4-b449-b795ff2e57ba}\" Name=\"EffectiveFrom\" StaticName=\"EffectiveFrom\" DisplayName=\"Effective from\" Type=\"DateTime\" Required=\"TRUE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{103c6535-d585-5220-beb2-bcab2117ff9c}\" Name=\"EffectiveTo\" StaticName=\"EffectiveTo\" DisplayName=\"Effective to\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{354f4c02-a3ca-5042-adee-012a2b26c3c9}\" Name=\"ApprovalRef\" StaticName=\"ApprovalRef\" DisplayName=\"HR approval reference\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{201832af-eb4a-5127-866a-f236dfe36811}\" Name=\"ClauseState\" StaticName=\"ClauseState\" DisplayName=\"Clause state\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Draft</CHOICE><CHOICE>Approved</CHOICE><CHOICE>Retired</CHOICE><CHOICE>Held</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{6668572f-38ad-5413-ba7e-e4c4dd9cf559}\" Name=\"ContentDigest\" StaticName=\"ContentDigest\" DisplayName=\"SHA-256 of approved UTF-8 text\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Clause library",
+          "viewFields": [
+            "Title",
+            "ClauseKind",
+            "ClauseCode",
+            "Edition",
+            "ClauseState",
+            "EffectiveFrom",
+            "ApprovalRef"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"ClauseCode\" Ascending=\"TRUE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

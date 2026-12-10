@@ -3220,6 +3220,34 @@
           "https://github.com/edithatogo/careops/pull/227"
         ]
       }
+    },
+    {
+      "module": "careops-workforce-recruitment",
+      "path": "modules/careops-workforce-recruitment",
+      "sourceScope": "offline-source-candidate",
+      "solutionCount": 0,
+      "solutionRootCounts": [],
+      "duplicateRootKeys": 0,
+      "connectionReferenceFiles": 0,
+      "environmentDefinitionFiles": 0,
+      "deploymentSettingsFiles": 0,
+      "githubWorkflowFiles": 0,
+      "nativeCoverage": "not-verified; no import, activation or tenant readback",
+      "externalArtifactCoverage": "Lists site scripts and draft flow generator only; managed solution, private bindings, source documents and native evidence are excluded"
+    },
+    {
+      "module": "careops-jmo-workflows",
+      "path": "modules/careops-jmo-workflows",
+      "sourceScope": "integrated-public-source",
+      "solutionCount": 0,
+      "solutionRootCounts": [],
+      "duplicateRootKeys": 0,
+      "connectionReferenceFiles": 0,
+      "environmentDefinitionFiles": 0,
+      "deploymentSettingsFiles": 0,
+      "githubWorkflowFiles": 0,
+      "nativeCoverage": "developer and managed-test 0.13.0.2 verified with 15 flows Off; live activation and ordinary-role access remain open",
+      "externalArtifactCoverage": "Canvas, Dataverse, intake, clinician onboarding, selection-sheet and whole-workbook mirror generators; private bindings and binary Canvas starter assets live in edithatogo/careops-deployments"
     }
   ],
   "ciSecurityRepair": {

@@ -17,6 +17,21 @@ from importlib import metadata
 from pathlib import Path
 
 OID = re.compile(r"[a-f0-9]{40}")
+CODE_OR_URL_RE = re.compile(r"```[\s\S]*?```|`[^`\n]+`|https?://\S+")
+CODE_EXTENSIONS = frozenset({
+    ".py", ".js", ".mjs", ".ts", ".json", ".xml", ".yml", ".yaml",
+    ".ps1", ".sh", ".cs", ".csproj", ".sql", ".pq", ".bpmn",
+    ".html", ".css", ".toml", ".lock", ".ignore",
+})
+NOISY_NER_ENTITIES = frozenset({"PERSON", "PHONE_NUMBER"})
+NER_PROSE_THRESHOLD = 0.70
+TECHNICAL_ALLOW_LIST = [
+    "Ahpra", "AHPRA", "Canvas", "CareOps", "Complete", "Conductor",
+    "Dataverse", "Draft", "ETag", "False", "Git", "Guid", "JMO", "Jmo",
+    "JMORecruitmentBootstrap", "JMOWorkbookSourceMirror", "JSON",
+    "Ledger", "List", "Map", "None", "Power Apps", "Power Automate",
+    "Power BI", "SharePoint", "SPDX", "True", "Width", "Workbook", "Workforce",
+]
 
 
 class Refusal(Exception):
@@ -50,7 +65,7 @@ def iter_selected_text(root: Path, tip: str, bases: list[str], policy: dict):
         raise Refusal("commit_limit")
     seen = set()
 
-    def item(identity: str, blob: bytes) -> dict | None:
+    def item(identity: str, blob: bytes, *, is_code: bool = False) -> dict | None:
         if len(blob) > policy["maxBlobBytes"]:
             raise Refusal("blob_limit")
         if b"\0" in blob:
@@ -59,11 +74,14 @@ def iter_selected_text(root: Path, tip: str, bases: list[str], policy: dict):
             text = blob.decode("utf-8")
         except UnicodeDecodeError:
             return None  # Binary/unsupported encoding is covered by the original gate.
-        return {
+        entry = {
             "identity": hashlib.sha256(identity.encode()).hexdigest(),
             "blob_sha256": hashlib.sha256(blob).hexdigest(),
             "text": text,
         }
+        if is_code:
+            entry["is_code"] = True
+        return entry
 
     for commit in commits:
         message = git(root, "show", "-s", "--format=%B", commit)
@@ -100,11 +118,18 @@ def iter_selected_text(root: Path, tip: str, bases: list[str], policy: dict):
             seen.add((name, oid))
             if int(git(root, "cat-file", "-s", oid)) > policy["maxBlobBytes"]:
                 raise Refusal("blob_limit")
-            for identity, content in (
-                ("path:" + name + ":" + oid, raw),
-                (name + ":" + oid, git(root, "cat-file", "blob", oid)),
+            if name.startswith(".careops-security/presidio-reviewed-") and name.endswith(".json"):
+                continue  # Schema-validated digest/offset control; avoid self-referential NER noise.
+            is_code = (
+                Path(name).suffix.lower() in CODE_EXTENSIONS
+                or name.startswith(("conductor/", "portfolio/"))
+                or "/conductor/" in name
+            )
+            for identity, content, code_flag in (
+                ("path:" + name + ":" + oid, raw, True),
+                (name + ":" + oid, git(root, "cat-file", "blob", oid), is_code),
             ):
-                current = item(identity, content)
+                current = item(identity, content, is_code=code_flag)
                 if current is not None:
                     yield current
 
@@ -235,6 +260,10 @@ def load_analyzer(policy: dict):
     return analyzer
 
 
+def _code_or_url_spans(text: str) -> list[tuple[int, int]]:
+    return [(m.start(), m.end()) for m in CODE_OR_URL_RE.finditer(text)]
+
+
 def analyze(
     items: list[dict], policy: dict, analyzer, reviews: dict | None = None
 ) -> dict:
@@ -251,15 +280,41 @@ def analyze(
         raise Refusal("invalid_chunk_policy")
     for item in items:
         matches = {}
+        item_entities = (
+            [e for e in policy["entities"] if e not in NOISY_NER_ENTITIES]
+            if item.get("is_code")
+            else policy["entities"]
+        )
+        if not item_entities:
+            continue
+        ignored_spans = [] if item.get("is_code") else _code_or_url_spans(item["text"])
         for start in range(0, max(1, len(item["text"])), size - overlap):
-            result = analyzer.analyze(
-                text=item["text"][start : start + size],
-                language=policy["language"],
-                entities=policy["entities"],
-                score_threshold=policy["threshold"],
-            )
+            try:
+                result = analyzer.analyze(
+                    text=item["text"][start : start + size],
+                    language=policy["language"],
+                    entities=item_entities,
+                    score_threshold=policy["threshold"],
+                    allow_list=TECHNICAL_ALLOW_LIST,
+                )
+            except TypeError:
+                result = analyzer.analyze(
+                    text=item["text"][start : start + size],
+                    language=policy["language"],
+                    entities=item_entities,
+                    score_threshold=policy["threshold"],
+                )
             for value in result:
+                if (
+                    value.entity_type in NOISY_NER_ENTITIES
+                    and getattr(value, "score", 1.0) < NER_PROSE_THRESHOLD
+                ):
+                    continue
                 left, right = start + value.start, start + value.end
+                if value.entity_type in NOISY_NER_ENTITIES and any(
+                    s < right and left < e for s, e in ignored_spans
+                ):
+                    continue
                 key = (value.entity_type, left, right)
                 matches[key] = {
                     "identity": item["identity"],

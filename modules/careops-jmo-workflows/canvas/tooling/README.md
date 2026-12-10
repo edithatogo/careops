@@ -1,0 +1,9 @@
+# Canvas packaging inputs
+
+`CanvasStarter.msapp` is the sanitised Microsoft Power Apps Tooling sample shell used by the local Clinical Governance canvas build. It retains the stock label and text-input controls from `SharepointAppWithHostControls.msapp` and the application shell from `AppWithLabel.msapp`. The original source is Microsoft Power Apps Tooling at `85312e1b9587beca65c79675f391ba58806dbcf7`. [Source and licence](https://github.com/microsoft/PowerApps-Tooling/tree/85312e1b9587beca65c79675f391ba58806dbcf7/src/PAModelTests/Apps)
+
+`button_2.2.0.xml` is the stock classic button template from the Microsoft Power CAT Creator Kit reference app at `c2d1471211bc64455801e474ec0c71b97e9bc97c`. Both inputs retain Microsoft's MIT terms. The JMO form code follows the repository's Apache-2.0 licence. [Button template](https://github.com/microsoft/powercat-creator-kit/blob/c2d1471211bc64455801e474ec0c71b97e9bc97c/CreatorKitReferencesCanvas/SolutionPackage/src/CanvasApps/src/cat_creatorkitcontrolreferenceapp_d66f8/pkgs/button_2.2.0.xml) · [Microsoft MIT licence](LICENSE-Microsoft.txt)
+
+The classic gallery template comes from Microsoft's Power Apps Tooling sample. The two-pass pack restores the nonvisual gallery row control using the local Clinical Governance packer's Apache-2.0 helper. The release check reads both the row control and its visible children from the saved app. [Gallery template](https://github.com/microsoft/PowerApps-Tooling/blob/85312e1b9587beca65c79675f391ba58806dbcf7/src/PAModelTests/Templates/gallery_2.10.0.xml) · [Microsoft MIT licence](LICENSE-Microsoft.txt)
+
+The packer also uses the built-in themes from a retained Power Apps export. Those stock Microsoft assets are held with the private tooling inputs. `runtime.json` records the observed file format and runtime options without tenant bindings. [Stock theme package](../../.private/alm/canvas-tooling/StockThemes.zip)

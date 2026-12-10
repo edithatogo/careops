@@ -1,5 +1,36 @@
 # CareOps: standard core and optional capabilities
 
+## Mandatory engineering principles — 3 December 2026
+
+Apply the three portfolio principles in [AGENTS.md](../AGENTS.md). They are
+requirements for selected capabilities, not claims of native implementation.
+
+- SharePoint-first: typed Lists with stable domain IDs, versioned document
+  libraries, indexed unique keys, explicit access and records classification.
+  Use JSON recovery exports, CSV for portable analysis and optional XLSX for
+  review; retain schema, relationships, revisions, tombstones and file manifests.
+  Demonstrate restoration and document consistency, recovery objectives and
+  independent failure-domain limitations. Version history alone is not backup.
+  Optional Dataverse replication is one-way and cannot become a second editable
+  authority. Preserve approved records destinations and existing transactional
+  business/clinical authorities; record any exception, rationale and fallback.
+- Reuse before bespoke: compare maintained third-party libraries and tools with
+  existing project code; prefer the supported option that meets requirements at
+  lowest maintenance cost. Assess licence, security, release health, runtime,
+  transitive cost, exact pin/hash and rollback. Qualify previews in isolation.
+- Harness-driven: specify outcomes and negative cases before implementation;
+  reuse existing source tests, independent oracles and native readback. Prove
+  optional-provider absence, access denial, replay, concurrent updates, partial
+  failure and restore where applicable. Mapped controls, executed results, source
+  readiness, native configuration and operational acceptance remain distinct.
+
+Use one canonical writable owner, versioned configuration with private bindings,
+progressive qualification, coverage/freshness telemetry and explicit degradation.
+Do not add a separate platform or CI lane when an existing owner can qualify it.
+[DocuSign reconciliation](../careops-approve/conductor/tracks/docusign_reconciliation_20261203/index.md)
+is the first worked integration; [#377](https://github.com/edithatogo/careops/issues/377)
+retains the receiving and evidence obligations.
+
 Current direction, 8 November 2026. This decision supersedes the old polyrepo,
 premium-first and Copilot-first setup guidance. It changes source architecture
 and implementation priorities; it does not claim a new native deployment.
@@ -25,7 +56,7 @@ SharePoint register adapter and future Workforce/Interests packs remain to be bu
 | --- | --- | --- |
 | Approve | Requests, routing, response capture and escalation | Decisions, policy references and workforce requests |
 | Decisions | Bodies, recommendations, decisions, conflicts at meetings and actions | Clinical Hub workspace, approvals and policy references |
-| Clinical Hub | Optional Decisions workspace for papers, meetings, minutes, correspondence and follow-up | Can operate standalone; select an external or local decision provider |
+| Committees (formerly Clinical Hub Core) | Optional Decisions workspace for papers, meetings, minutes, correspondence and follow-up | Can operate standalone; select an external or local decision provider |
 | PPG | Policy/procedure/guideline identity, drafting, consultation, approval, issue, review and retirement | Standards mappings and accreditation evidence packs |
 | Improvement | Initiatives, interventions, measures, benefits and review | RIMS research outputs, Catalogue dataset references, Costing and Process |
 | RIMS | Research/publication records, attribution and reporting | Improvement initiative references and research dataset catalogue entries |
@@ -33,7 +64,7 @@ SharePoint register adapter and future Workforce/Interests packs remain to be bu
 | Process, Incidents, Costing and Finance | Their existing analysis and reporting boundaries | Consume approved references or minimised snapshots |
 | Interests, Workforce | Planned declaration/management of interests, credentialing administration, onboarding, job planning and outside work | Approve, Decisions, PPG and catalogue metadata |
 
-Clinical Hub is a **logical submodule of Decisions with standalone delivery**.
+Committees is a **logical submodule of Decisions with standalone delivery**. Clinical Hub is one instance; eight NSQHS second-edition starters are additional optional instances. The stable legacy capability ID remains `clinical-hub-core` while existing consumers are reconciled.
 Keep `modules/clinical-hub-core` until package/build/import consumers are qualified
 for a physical move. One meeting, action or decision has one authoritative owner;
 the workspace links to it. It must not require installing Decisions to prepare
@@ -69,6 +100,16 @@ defines selection and file references only. It does not duplicate PAC environmen
 variables/connection references, PPG settings, RIMS reporting bindings, Decisions
 ALM profiles or other module-native contracts. Use the existing registry to validate
 module/extension IDs; keep native owners and existing approval gates.
+
+All generic development, fixes, reusable workflows and tests belong upstream in
+CareOps. Institutional deployments consume verified immutable module releases;
+private-only work contains institutional bindings, policies, analytic projects and
+report instances, not a second generic source authority. Submit reusable changes
+upstream with fictional fixtures, then upgrade the private release pin.
+Follow the [ALM capability and deployment contract](alm-capability-contract.md)
+for mandatory applicability decisions, release evidence and private promotion.
+Existing provisional infrastructure must be inventoried and migrated under the
+same contract, with approved private receipt before retiring duplicate source.
 
 Fictional illustration (the repeated-letter revision is not a real release):
 
@@ -230,3 +271,30 @@ Use [the executable migration plan](source-migration-plan.md),
 - [Planner connector and Basic plans](https://learn.microsoft.com/en-us/connectors/planner/)
 - [Power Platform changes, including Dataverse for Teams](https://learn.microsoft.com/en-us/power-platform/important-changes-coming)
 - [Power BI sharing licences](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-share-dashboards)
+
+## Shared Committees and data-projection conventions — 4 December 2026
+
+Reuse the H2 forum compiler, Decisions references and canonical F06–F16 flow
+catalogue; no nine independent flow implementations. The eight NSQHS second-edition
+starters and Clinical Hub are design profiles, not assertions of an adopted
+committee or an accreditation requirement. Exact terms, membership, calendars,
+standard edition/action applicability and bindings belong to approved private
+configuration. Several forums can share a register and templates with distinct
+stable identities. The common SharePoint manifest reuses the Catalogue bootstrap
+compiler for optional new-site Lists and a Library with content types and columns.
+Do not overwrite existing native names or allocate duplicate decision/action
+registers; reconcile actual H2 resources first. Filtered views are not permissions.
+
+Use one versioned typed projection from Lists, Library metadata and neutral
+flow graphs (flow/action/edge/connection-reference identifiers; no credentials
+or raw run history) to CSV, JSON and XLSX. Preserve identity, revision, source
+scope, UTC watermark, missing/null semantics, data type, row count, digest and
+classification. Exports remain derived, not editable authorities. Reuse existing
+RIMS snapshot and flow adapters; use an approved standard connector or maintained
+workbook/manual route where automated XLSX is unavailable. Prevent formula
+injection in CSV/XLSX. Preserve raw values in controlled typed JSON; distinguish
+absent, empty and denied. Parquet is optional premium delivery by owner convention,
+not a claim the format needs a paid licence. Dataverse, Copilot and other licensed
+services require explicit selection and entitlement; retain working standard routes.
+Never upload operational exports to public Git. Qualify cross-format parity,
+pagination, empty/missing/denied results, Unicode, version drift and restore.

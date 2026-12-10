@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_SelectionSheet" targetNamespace="urn:jmow:selection-sheet:pilot">
+<bpmn:collaboration id="SelectionSheetPilot" name="Selection-sheet follow-up">
+<bpmn:participant id="Pool_refresh" name="Power Automate" processRef="Process_refresh"/>
+<bpmn:participant id="Pool_workforce" name="Workforce officer" processRef="Process_workforce"/>
+</bpmn:collaboration>
+<bpmn:process id="Process_refresh" name="Scheduled workbook refresh" isExecutable="false">
+<bpmn:documentation>One scheduled run reads a version-checked snapshot of the working workbook. Workbook edits remain with the source team. The flow projects source observations into a restricted pilot List and records its decisions.</bpmn:documentation>
+<bpmn:startEvent id="Run" name="Scheduled refresh">
+<bpmn:documentation>The proposed recurrence is once daily, with one active run.</bpmn:documentation>
+<bpmn:outgoing>StartRun</bpmn:outgoing>
+<bpmn:timerEventDefinition id="ScheduledTimer"><bpmn:timeCycle>R/P1D</bpmn:timeCycle></bpmn:timerEventDefinition>
+</bpmn:startEvent>
+<bpmn:serviceTask id="Snapshot" name="Snapshot working workbook">
+<bpmn:documentation>Verify the source identity and edition around the read. Create a restricted copy. The Excel connector reads only this copy.</bpmn:documentation>
+<bpmn:incoming>StartRun</bpmn:incoming>
+<bpmn:outgoing>CheckWorkbook</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:serviceTask id="Validate" name="Check pilot rows and references">
+<bpmn:documentation>Verify the table, pagination and indexed unique application reference. Hold missing or duplicate references for reconciliation. Map blank or unrecognised selection-sheet values to Needs review.</bpmn:documentation>
+<bpmn:incoming>CheckWorkbook</bpmn:incoming>
+<bpmn:outgoing>ChooseMode</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:exclusiveGateway id="Mode" name="Run mode?">
+<bpmn:documentation>Preview records proposed changes. Apply updates source-owned fields in the restricted follow-up List.</bpmn:documentation>
+<bpmn:incoming>ChooseMode</bpmn:incoming>
+<bpmn:outgoing>Apply</bpmn:outgoing>
+<bpmn:outgoing>Preview</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:serviceTask id="Update" name="Update source fields in List">
+<bpmn:documentation>Upsert by stable application reference. When reconciliation is complete, flag a previously seen case missing from the source for review. Keep workforce-owned values.</bpmn:documentation>
+<bpmn:incoming>Apply</bpmn:incoming>
+<bpmn:outgoing>SaveApplied</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:serviceTask id="Audit" name="Save run receipt">
+<bpmn:documentation>Write a restricted receipt with source edition, counts and row dispositions. Review unsuccessful runs in run history and reconcile before replay.</bpmn:documentation>
+<bpmn:incoming>SaveApplied</bpmn:incoming>
+<bpmn:incoming>Preview</bpmn:incoming>
+<bpmn:outgoing>Complete</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:endEvent id="Logged" name="Run complete">
+<bpmn:documentation>The scheduled run finishes after saving the receipt.</bpmn:documentation>
+<bpmn:incoming>Complete</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="StartRun" sourceRef="Run" targetRef="Snapshot"/>
+<bpmn:sequenceFlow id="CheckWorkbook" sourceRef="Snapshot" targetRef="Validate"/>
+<bpmn:sequenceFlow id="ChooseMode" sourceRef="Validate" targetRef="Mode"/>
+<bpmn:sequenceFlow id="Apply" sourceRef="Mode" targetRef="Update" name="Apply"/>
+<bpmn:sequenceFlow id="SaveApplied" sourceRef="Update" targetRef="Audit"/>
+<bpmn:sequenceFlow id="Preview" sourceRef="Mode" targetRef="Audit" name="Preview"/>
+<bpmn:sequenceFlow id="Complete" sourceRef="Audit" targetRef="Logged"/>
+</bpmn:process>
+<bpmn:process id="Process_workforce" name="Selection-sheet follow-up" isExecutable="false">
+<bpmn:documentation>A separate, proposed workforce process on the same restricted List. Officers establish whether a selection sheet needs follow-up and own assignment, due date, follow-up status and receipt date. Agreement on those decision rights is part of this pilot.</bpmn:documentation>
+<bpmn:startEvent id="Open" name="Review starts">
+<bpmn:documentation>Staff open a case in the restricted follow-up List.</bpmn:documentation>
+<bpmn:outgoing>StartReview</bpmn:outgoing>
+</bpmn:startEvent>
+<bpmn:userTask id="Review" name="Check sheet and source status">
+<bpmn:documentation>Review current evidence. A blank in Excel leaves the source observation as Needs review until staff establish the business meaning.</bpmn:documentation>
+<bpmn:incoming>StartReview</bpmn:incoming>
+<bpmn:incoming>Clarified</bpmn:incoming>
+<bpmn:outgoing>Assess</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:exclusiveGateway id="Known" name="Sheet status?">
+<bpmn:documentation>Workforce can confirm a sheet is outstanding, verify a receipt or ask the source owner for clarification.</bpmn:documentation>
+<bpmn:incoming>Assess</bpmn:incoming>
+<bpmn:outgoing>Outstanding</bpmn:outgoing>
+<bpmn:outgoing>VerifyReceipt</bpmn:outgoing>
+<bpmn:outgoing>Unclear</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:userTask id="Assign" name="Assign owner and due date">
+<bpmn:documentation>An officer confirms Outstanding, assigns the responsible officer and records the due date. The sheet then appears in that officer’s queue.</bpmn:documentation>
+<bpmn:incoming>Outstanding</bpmn:incoming>
+<bpmn:outgoing>Arrives</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:userTask id="Receive" name="Record receipt date">
+<bpmn:documentation>After locating the document, the officer records the actual date and sets follow-up to Received. Whether this may occur directly at initial review is a proposed rule for validation.</bpmn:documentation>
+<bpmn:incoming>Arrives</bpmn:incoming>
+<bpmn:incoming>VerifyReceipt</bpmn:incoming>
+<bpmn:outgoing>Close</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:endEvent id="Closed" name="Task closed">
+<bpmn:documentation>The case leaves the outstanding queue. Later imports do not reopen it.</bpmn:documentation>
+<bpmn:incoming>Close</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:userTask id="Clarify" name="Clarify with source owner">
+<bpmn:documentation>Keep the case out of the outstanding queue. Return to review once the source owner clarifies the evidence.</bpmn:documentation>
+<bpmn:incoming>Unclear</bpmn:incoming>
+<bpmn:outgoing>Clarified</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:sequenceFlow id="StartReview" sourceRef="Open" targetRef="Review"/>
+<bpmn:sequenceFlow id="Assess" sourceRef="Review" targetRef="Known"/>
+<bpmn:sequenceFlow id="Outstanding" sourceRef="Known" targetRef="Assign" name="Outstanding"/>
+<bpmn:sequenceFlow id="Arrives" sourceRef="Assign" targetRef="Receive" name="Sheet arrives"/>
+<bpmn:sequenceFlow id="VerifyReceipt" sourceRef="Known" targetRef="Receive" name="Already received"/>
+<bpmn:sequenceFlow id="Unclear" sourceRef="Known" targetRef="Clarify" name="Unclear"/>
+<bpmn:sequenceFlow id="Clarified" sourceRef="Clarify" targetRef="Review"/>
+<bpmn:sequenceFlow id="Close" sourceRef="Receive" targetRef="Closed"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="SelectionSheetDiagram"><bpmndi:BPMNPlane id="SelectionSheetPlane" bpmnElement="SelectionSheetPilot">
+<bpmndi:BPMNShape id="Pool_refresh_di" bpmnElement="Pool_refresh" isHorizontal="true"><dc:Bounds x="34" y="113" width="1312" height="237"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Run_di" bpmnElement="Run"><dc:Bounds x="76" y="218" width="34" height="34"/><bpmndi:BPMNLabel><dc:Bounds x="48" y="259" width="90" height="36"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Snapshot_di" bpmnElement="Snapshot"><dc:Bounds x="160" y="200" width="182" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Validate_di" bpmnElement="Validate"><dc:Bounds x="396" y="200" width="192" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Mode_di" bpmnElement="Mode"><dc:Bounds x="643" y="197" width="86" height="76"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Update_di" bpmnElement="Update"><dc:Bounds x="782" y="200" width="194" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Audit_di" bpmnElement="Audit"><dc:Bounds x="1043" y="200" width="164" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Logged_di" bpmnElement="Logged"><dc:Bounds x="1260" y="218" width="34" height="34"/><bpmndi:BPMNLabel><dc:Bounds x="1232" y="259" width="90" height="36"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Pool_workforce_di" bpmnElement="Pool_workforce" isHorizontal="true"><dc:Bounds x="34" y="367" width="1312" height="356"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Open_di" bpmnElement="Open"><dc:Bounds x="76" y="512" width="34" height="34"/><bpmndi:BPMNLabel><dc:Bounds x="48" y="553" width="90" height="36"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Review_di" bpmnElement="Review"><dc:Bounds x="155" y="494" width="188" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Known_di" bpmnElement="Known"><dc:Bounds x="408" y="488" width="98" height="82"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Assign_di" bpmnElement="Assign"><dc:Bounds x="595" y="494" width="188" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Receive_di" bpmnElement="Receive"><dc:Bounds x="905" y="494" width="192" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Closed_di" bpmnElement="Closed"><dc:Bounds x="1206" y="512" width="34" height="34"/><bpmndi:BPMNLabel><dc:Bounds x="1178" y="553" width="90" height="36"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Clarify_di" bpmnElement="Clarify"><dc:Bounds x="368" y="619" width="178" height="58"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="StartRun_di" bpmnElement="StartRun"><di:waypoint x="110" y="235"/><di:waypoint x="160" y="235"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="CheckWorkbook_di" bpmnElement="CheckWorkbook"><di:waypoint x="342" y="235"/><di:waypoint x="396" y="235"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="ChooseMode_di" bpmnElement="ChooseMode"><di:waypoint x="588" y="235"/><di:waypoint x="643" y="235"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Apply_di" bpmnElement="Apply"><di:waypoint x="729" y="235"/><di:waypoint x="782" y="235"/><bpmndi:BPMNLabel><dc:Bounds x="733.5" y="209" width="43" height="15"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="SaveApplied_di" bpmnElement="SaveApplied"><di:waypoint x="976" y="235"/><di:waypoint x="1043" y="235"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Preview_di" bpmnElement="Preview"><di:waypoint x="686" y="273"/><di:waypoint x="686" y="310"/><di:waypoint x="1125" y="310"/><di:waypoint x="1125" y="270"/><bpmndi:BPMNLabel><dc:Bounds x="869.5" y="291" width="57" height="15"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Complete_di" bpmnElement="Complete"><di:waypoint x="1207" y="235"/><di:waypoint x="1260" y="235"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="StartReview_di" bpmnElement="StartReview"><di:waypoint x="110" y="529"/><di:waypoint x="155" y="529"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Assess_di" bpmnElement="Assess"><di:waypoint x="343" y="529"/><di:waypoint x="408" y="529"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Outstanding_di" bpmnElement="Outstanding"><di:waypoint x="506" y="529"/><di:waypoint x="595" y="529"/><bpmndi:BPMNLabel><dc:Bounds x="507.5" y="505" width="85" height="15"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Arrives_di" bpmnElement="Arrives"><di:waypoint x="783" y="529"/><di:waypoint x="905" y="529"/><bpmndi:BPMNLabel><dc:Bounds x="794.5" y="505" width="99" height="15"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="VerifyReceipt_di" bpmnElement="VerifyReceipt"><di:waypoint x="457" y="488"/><di:waypoint x="457" y="455"/><di:waypoint x="1001" y="455"/><di:waypoint x="1001" y="494"/><bpmndi:BPMNLabel><dc:Bounds x="666" y="435" width="120" height="15"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Unclear_di" bpmnElement="Unclear"><di:waypoint x="457" y="570"/><di:waypoint x="457" y="619"/><bpmndi:BPMNLabel><dc:Bounds x="461.5" y="584" width="57" height="15"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Clarified_di" bpmnElement="Clarified"><di:waypoint x="368" y="648"/><di:waypoint x="249" y="648"/><di:waypoint x="249" y="564"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Close_di" bpmnElement="Close"><di:waypoint x="1097" y="529"/><di:waypoint x="1206" y="529"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

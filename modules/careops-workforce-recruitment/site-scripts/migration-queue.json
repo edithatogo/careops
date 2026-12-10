@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Migration Queue",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Lists-origin snapshot for reviewed migration only; not a Dataverse command or offer approval. Integration identity alone writes."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{6ec00542-dabb-5d74-8e32-c7ff0b576186}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"jmow_key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{332f6710-4daa-51df-a486-f33827b465ae}\" Name=\"ScopeKey\" StaticName=\"ScopeKey\" DisplayName=\"ScopeKey\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{89533865-9d99-557e-92fb-8320147cf0a8}\" Name=\"Epoch\" StaticName=\"Epoch\" DisplayName=\"Epoch\" Type=\"Number\" Required=\"TRUE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{02767e96-8b2c-5964-ae0c-31cd416bc81e}\" Name=\"Facility\" StaticName=\"Facility\" DisplayName=\"Facility\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{22a01351-94ba-5c95-8268-568087c81310}\" Name=\"Service\" StaticName=\"Service\" DisplayName=\"Service\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{fc1bfa72-c44c-53ed-86c8-4a9ffdcef13b}\" Name=\"SourceVersion\" StaticName=\"SourceVersion\" DisplayName=\"SourceVersion\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{1aa9d802-63c6-5b15-bc74-b7b7ff0cf31d}\" Name=\"SourceModifiedUtc\" StaticName=\"SourceModifiedUtc\" DisplayName=\"SourceModifiedUtc\" Type=\"DateTime\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{bbe375a8-6fb2-598d-80e1-5812a83c2c27}\" Name=\"ClinicalYear\" StaticName=\"ClinicalYear\" DisplayName=\"ClinicalYear\" Type=\"Number\" Required=\"TRUE\" Indexed=\"TRUE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{66b45cb3-74c1-59ba-89e6-d97c433b2066}\" Name=\"CandidateKey\" StaticName=\"CandidateKey\" DisplayName=\"CandidateKey\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{48c04533-ed08-599c-be4f-db4938802aa6}\" Name=\"StageText\" StaticName=\"StageText\" DisplayName=\"StageText\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{c8b81a07-3061-532d-be59-209fd47d6dda}\" Name=\"SourceListItemId\" StaticName=\"SourceListItemId\" DisplayName=\"SourceListItemId\" Type=\"Number\" Required=\"TRUE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Migration snapshots",
+          "viewFields": [
+            "Title",
+            "ClinicalYear",
+            "Facility",
+            "Service",
+            "StageText",
+            "SourceModifiedUtc"
+          ],
+          "query": "",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        }
+      ]
+    }
+  ],
+  "version": 1
+}
