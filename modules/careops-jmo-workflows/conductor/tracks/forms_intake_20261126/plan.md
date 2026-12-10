@@ -338,7 +338,7 @@ Use the [project workflow](../../workflow.md) for focused local checks and exact
 
 <a name="t21"></a>
 
-- [ ] **T21 Qualify offer clauses, templates and controlled issue**
+- [~] **T21 Qualify offer clauses, templates and controlled issue** *(Offline draft binding, manual Word fallback, controlled issue, and reply reconciliation verified in `intake/offer_issue.py` and `tests/test_offer_issue.py`; HR template sign-off and live SharePoint/DocuSign provider qualification remain open.)*
   - **Owner** HR document owner and authorised issuer. **Prerequisites** [T04](#t04), approved clause and template editions, and an eligible private output location. **Contract** [JMO-C10](contracts.md#jmo-c10).
   - **Execute** Try the preferred SharePoint structured-document route with an approved maintained Word template and fictional case. Check required and optional content, rendered output, edits, access and recovery. Verify the approved manual Word fallback and reconcile a fictional signed return or delivery receipt. Keep issue separate from the decision and from draft generation.
   - **Pass** The saved draft and its issue proof trace to the correct case and template editions. A duplicate or lost reply reconciles with the issuing system. **Hold** Use the approved manual route if entitlement, signature provider or template behaviour is unsuitable. Any Queensland Health email requires express user approval of the specific message and all recipients.
