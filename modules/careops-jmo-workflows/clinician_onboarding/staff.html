@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinician onboarding · Staff rehearsal</title>
+  <script src="/staff.js" defer></script>
+  <style>
+    :root { color-scheme: light; --ink: #142935; --muted: #425c67; --line: #c9d6d9;
+      --teal: #005a5b; --quiet: #e6eff0; --paper: #f4f8f9; --hold: #744319; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+    [hidden] { display: none !important; }
+    .width { max-width: 72rem; margin: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+    header { background: var(--ink); color: white; }
+    .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+      padding-block: 1.5rem; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.15rem); letter-spacing: -.025em; line-height: 1.2; }
+    h2 { margin: 0 0 .85rem; font-size: 1.28rem; line-height: 1.25; }
+    h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+    p { margin: 0 0 .7rem; }
+    .subtle { color: var(--muted); font-size: .9rem; }
+    header .subtle { color: #d0e5e6; }
+    main { padding-block: 1.5rem 3rem; }
+    .case-heading { display: flex; flex-wrap: wrap; gap: .75rem; align-items: baseline; margin: 0 0 .5rem; }
+    .case-heading h2 { margin: 0; font-size: 1.65rem; }
+    .section { margin-block: 1.55rem; }
+    .panel { background: white; border: 1px solid var(--line); border-radius: .35rem; }
+    .check, .issue { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .8rem 1.2rem;
+      align-items: start; padding: 1rem; }
+    .check + .check, .issue + .issue { border-top: 1px solid var(--line); }
+    .status { color: var(--teal); background: var(--quiet); padding: .22rem .58rem; border-radius: .22rem;
+      font-size: .85rem; font-weight: 650; }
+    .status[data-held="true"] { color: var(--hold); background: #f7eddc; }
+    button { border: 1px solid var(--teal); background: var(--teal); color: white; font: inherit;
+      font-weight: 600; border-radius: .28rem; cursor: pointer; min-height: 2.65rem; padding: .45rem .8rem; }
+    button.secondary { background: white; color: var(--teal); }
+    button:disabled { opacity: .66; cursor: default; }
+    .buttons { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .feedback { min-height: 1.65rem; margin-top: .65rem; font-weight: 600; color: var(--teal); }
+    .feedback[data-error="true"] { color: #9b3e27; }
+    a { color: var(--teal); text-underline-offset: .17em; }
+    :focus-visible { outline: 3px solid #178483; outline-offset: 3px; }
+    input, select, textarea { color: var(--ink); border: 1px solid #6b858c; border-radius: .23rem;
+      background: white; font: inherit; padding: .36rem .55rem; max-width: 100%; }
+    label { font-weight: 600; }
+    .field > label { display: block; margin-bottom: .3rem; }
+    .field input:not([type="checkbox"]), .field textarea, .field select { width: 100%; }
+    .field { margin-bottom: .75rem; }
+    textarea { min-height: 4rem; resize: vertical; }
+    fieldset { border: 1px solid var(--line); border-radius: .25rem; margin: 0 0 .75rem; padding: .55rem .75rem; }
+    legend { font-weight: 650; padding-inline: .25rem; }
+    .checkline { display: flex; gap: .6rem; align-items: baseline; margin-block: .35rem; }
+    .checkline input { flex: 0 0 auto; }
+    .checkline label { font-weight: 400; }
+    .files { padding-left: 1.15rem; margin: .45rem 0 0; }
+    .files li + li { margin-top: .2rem; }
+    summary { cursor: pointer; color: var(--teal); font-weight: 600; }
+    dialog { border: 1px solid #769196; border-radius: .4rem; width: min(36rem, calc(100% - 1.6rem));
+      max-height: 88vh; color: var(--ink); padding: 1.1rem; }
+    dialog::backdrop { background: #14293580; }
+    .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6rem; }
+    .empty { margin: 0; padding: .8rem 1rem; }
+    @media (max-width: 40rem) {
+      .check, .issue { grid-template-columns: 1fr; }
+      .bar { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="width bar">
+      <div>
+        <h1>Clinician onboarding</h1>
+        <div class="subtle">Fictional staff rehearsal</div>
+      </div>
+      <div>
+        <label for="persona">Fictional identity</label>
+        <select id="persona">
+          <option value="workforce">Workforce officer</option>
+          <option value="ahpra">Registration reviewer</option>
+          <option value="google">Screening reviewer</option>
+          <option value="custodian">Evidence edition custodian</option>
+          <option value="unassigned">Staff member without a case grant</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="width">
+    <div id="feedback" class="feedback" role="status" aria-live="polite">Loading the fictional case…</div>
+    <div id="case-board" hidden>
+      <div class="case-heading">
+        <h2 id="case-reference"></h2>
+        <span id="case-status" class="status"></span>
+      </div>
+      <p id="case-role" class="subtle"></p>
+      <section class="section" aria-labelledby="checks-heading">
+        <h2 id="checks-heading">Screening checks</h2>
+        <div id="checks" class="panel"></div>
+      </section>
+      <section class="section" id="exception-section" aria-labelledby="exceptions-heading" hidden>
+        <h2 id="exceptions-heading">Open exceptions</h2>
+        <div id="exceptions" class="panel"></div>
+      </section>
+      <details class="section" id="ownership">
+        <summary>Case responsibilities</summary>
+        <ul></ul>
+      </details>
+    </div>
+  </main>
+  <dialog id="entry">
+    <form id="entry-form">
+      <h2 id="entry-title"></h2>
+      <div id="entry-fields"></div>
+      <p id="entry-error" class="feedback" role="alert" data-error="true"></p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" id="cancel-entry">Cancel</button>
+        <button type="submit" id="save-entry">Save request</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

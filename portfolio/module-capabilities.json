@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewDate": "2026-11-08",
+  "reviewDate": "2026-12-04",
   "defaultProfile": "standard-m365",
   "enabledModules": [],
   "assessmentExcludes": [
@@ -53,7 +53,8 @@
       "standardRoute": "Forms or Lists, SharePoint and standard approval flow; human-owned manual fallback",
       "extensions": [
         "dataverse",
-        "custom-connectors"
+        "custom-connectors",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
@@ -69,30 +70,33 @@
       "standardRoute": "SharePoint registers, maintained Word templates and manual decision capture",
       "extensions": [
         "dataverse",
-        "ai-assistance"
+        "ai-assistance",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
-      "standardImplementation": "administrative design and Clinical Hub reuse; dedicated SharePoint register adapter pending"
+      "standardImplementation": "administrative design and Committees reuse; dedicated SharePoint register adapter pending"
     },
     {
       "id": "clinical-hub-core",
       "path": "modules/clinical-hub-core",
       "state": "integrated-source",
       "parent": "careops-decisions",
-      "purpose": "Optional Decisions workspace for meetings, papers, minutes, correspondence and follow-up",
-      "standardRoute": "SharePoint, Word manual/library-column route and optional Basic Planner",
+      "purpose": "Reusable optional Decisions workspace; Clinical Hub and eight NSQHS second-edition starter designs",
+      "standardRoute": "SharePoint Lists, Libraries and columns; existing review-only forum and maintained Word routes; optional Basic Planner",
       "extensions": [
         "copilot-document-generation",
-        "word-connector"
+        "word-connector",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
-      "standardImplementation": "existing source route; current native availability and acceptance remain module-specific"
+      "standardImplementation": "Existing legacy source and review-only starter/bootstrap candidate; native availability and acceptance separate",
+      "displayName": "Committees"
     },
     {
       "id": "careops-ppg",
@@ -105,7 +109,8 @@
         "ppg-accreditation",
         "copilot-document-generation",
         "word-connector",
-        "ai-assistance"
+        "ai-assistance",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
@@ -120,7 +125,9 @@
       "parent": "careops-ppg",
       "purpose": "Versioned standards and policy-to-clause mappings",
       "standardRoute": "Exportable structured mappings; links to existing policy versions",
-      "extensions": [],
+      "extensions": [
+        "parquet-projection"
+      ],
       "optional": true,
       "standalone": true,
       "enabledByDefault": false,
@@ -134,7 +141,9 @@
       "parent": "careops-ppg",
       "purpose": "Evidence-to-standard mapping and accreditation submissions",
       "standardRoute": "SharePoint evidence references and maintained submission templates",
-      "extensions": [],
+      "extensions": [
+        "parquet-projection"
+      ],
       "optional": true,
       "standalone": true,
       "enabledByDefault": false,
@@ -148,7 +157,8 @@
       "purpose": "Minimised event ingestion and descriptive process analysis",
       "standardRoute": "Offline versioned file contracts; no mandatory cloud analytics runtime",
       "extensions": [
-        "advanced-process-mining"
+        "advanced-process-mining",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
@@ -163,7 +173,8 @@
       "purpose": "Safety analytics and minimum-necessary aggregate signal references",
       "standardRoute": "Existing offline analysis and approved file reports",
       "extensions": [
-        "power-bi-sharing"
+        "power-bi-sharing",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
@@ -180,7 +191,8 @@
       "extensions": [
         "dataverse",
         "mchs-service-connector",
-        "power-bi-sharing"
+        "power-bi-sharing",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
@@ -195,7 +207,8 @@
       "purpose": "Governed finance models and reporting",
       "standardRoute": "Controlled files and local reporting; no premium distribution assumed",
       "extensions": [
-        "power-bi-sharing"
+        "power-bi-sharing",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
@@ -210,7 +223,8 @@
       "purpose": "Research/publication records, attribution and reporting",
       "standardRoute": "Existing source/file contracts; native standard profile requires qualification",
       "extensions": [
-        "custom-connectors"
+        "custom-connectors",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
@@ -225,7 +239,8 @@
       "purpose": "Improvement initiatives, measures, interventions and benefits",
       "standardRoute": "Planned SharePoint register; proposed offline SQLite is a local harness or export tool",
       "extensions": [
-        "power-bi-sharing"
+        "power-bi-sharing",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
@@ -243,7 +258,8 @@
       "extensions": [
         "catalogue-lineage",
         "catalogue-release-ledger",
-        "search-extension"
+        "search-extension",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
@@ -258,7 +274,8 @@
       "purpose": "Optional source migration, mapping and cutover helpers",
       "standardRoute": "Offline source mapping and native-owner runbooks",
       "extensions": [
-        "premium-migration-adapters"
+        "premium-migration-adapters",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
@@ -273,7 +290,8 @@
       "purpose": "Statements, declarations, management plans, reviews and recusals for interests; COO term unresolved",
       "standardRoute": "Native forms and restricted Lists with versioned management plans",
       "extensions": [
-        "dataverse"
+        "dataverse",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
@@ -288,17 +306,36 @@
       "purpose": "CGov-inspired credentialing administration, onboarding, job planning and outside work workflows",
       "standardRoute": "Forms, restricted Lists and maintained documents for administrative workflows; authoritative credentialing register not qualified",
       "extensions": [
+        "workforce-recruitment",
         "workforce-credentialing",
         "workforce-onboarding",
         "workforce-job-planning",
         "workforce-outside-work",
-        "dataverse"
+        "dataverse",
+        "parquet-projection"
       ],
       "optional": true,
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
       "standardImplementation": "planned or awaiting source/profile reconciliation; not claimed installed"
+    },
+    {
+      "id": "workforce-recruitment",
+      "path": "modules/careops-workforce-recruitment",
+      "state": "source-candidate-native-unverified",
+      "parent": "careops-workforce",
+      "purpose": "Recruitment, term allocations, onboarding tasks and controlled offer drafting",
+      "standardRoute": "Restricted SharePoint Lists and document library, standard flows and maintained manual Word templates",
+      "extensions": [
+        "dataverse",
+        "word-connector"
+      ],
+      "optional": true,
+      "standalone": true,
+      "enabledByDefault": false,
+      "requiredModules": [],
+      "standardImplementation": "Offline source candidate; native permissions, connector behaviour and acceptance remain unqualified"
     }
   ],
   "contracts": {
@@ -312,6 +349,40 @@
     "recordAuthority": "One owner per record; no shared database requirement",
     "archive": "Read-only snapshots and tested restoration; never a second editable authority",
     "email": "Off unless exact send scope has explicit human approval",
-    "nativeReadiness": "Not inferred from source, generated package, metadata or a paid licence"
+    "nativeReadiness": "Not inferred from source, generated package, metadata or a paid licence",
+    "dataProjection": {
+      "status": "portable convention; qualify each selected module adapter",
+      "authoritativeRecords": "SharePoint Lists; document bytes and metadata in Libraries with reusable site/library columns and content types; retain existing approved native owners",
+      "standardFormats": [
+        "csv",
+        "json",
+        "xlsx"
+      ],
+      "premiumFormats": [
+        "parquet"
+      ],
+      "premiumOnlyExtensions": [
+        "dataverse",
+        "custom-connectors",
+        "copilot-document-generation",
+        "word-connector",
+        "mchs-service-connector",
+        "power-bi-sharing",
+        "premium-migration-adapters",
+        "parquet-projection"
+      ],
+      "flowProjection": "Versioned neutral graph with flow, action, edge and binding-reference metadata; no connection secrets or raw run logs",
+      "snapshotIdentity": [
+        "schemaVersion",
+        "module",
+        "sourceRevision",
+        "snapshotId",
+        "asOfUTC",
+        "rowCount",
+        "contentSHA256"
+      ],
+      "standardFallback": "Use approved standard file routes or maintained Excel template/manual export; never infer Excel/Office Scripts entitlement",
+      "security": "Private approved destination only; same selection, watermark, types, row identity and classification; sanitize spreadsheet formula cells; explicit denied/incomplete results; no implicit publication"
+    }
   }
 }

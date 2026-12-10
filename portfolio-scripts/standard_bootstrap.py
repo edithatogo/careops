@@ -14,7 +14,11 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = 'https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json'
-MANIFESTS = {'careops-catalogue': 'portfolio/careops-catalogue-sharepoint.v1.json'}
+MANIFESTS = {
+    'careops-catalogue': 'portfolio/careops-catalogue-sharepoint.v1.json',
+    'clinical-hub-core': 'portfolio/careops-committees-sharepoint.v1.json',
+    'careops-approve-docusign': 'careops-approve/config/docusign-sharepoint.example.json',
+}
 TYPES = frozenset({'Text', 'Note', 'Number', 'Boolean', 'DateTime', 'Choice', 'URL'})
 NAME = re.compile(r'[A-Za-z][A-Za-z0-9_]{0,31}\Z')
 TITLE_ID = 'fa564e0f-0c70-4ab9-b863-0177e6ddd247'
@@ -178,6 +182,8 @@ def compile_plan(modules: list[str], *, root: Path = ROOT, existing: dict | None
             site_columns.append(row)
             actions.append({'verb': 'createSiteColumnXml', 'schemaXml': xml, 'pushChanges': False})
         for library in core.get('libraries', []):
+            if any(identifier(column) not in shared for column in library['columns']):
+                raise ValueError('Library requires an explicitly declared module-local site column')
             for label in library.get('contentTypes', []):
                 label = text(label, limit=128)
                 content_types.append({'name': label,

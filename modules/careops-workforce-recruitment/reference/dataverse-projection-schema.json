@@ -1,0 +1,148 @@
+{
+  "version": "0.11.0.0",
+  "meaning": "Logical schema subset for offline mapping checks; not a deployment receipt or proof of native permissions.",
+  "tables": {
+    "jmow_assignment": {
+      "entitySet": "jmow_assignments",
+      "fields": {
+        "jmow_end": {
+          "type": "datetime",
+          "display": "End or due date"
+        },
+        "jmow_facility": {
+          "type": "nvarchar",
+          "display": "Facility"
+        },
+        "jmow_fte": {
+          "type": "int",
+          "display": "FTE in thousandths"
+        },
+        "jmow_key": {
+          "type": "nvarchar",
+          "display": "Receipt key"
+        },
+        "jmow_service": {
+          "type": "nvarchar",
+          "display": "Service"
+        },
+        "jmow_start": {
+          "type": "datetime",
+          "display": "Start or effective date"
+        },
+        "jmow_state": {
+          "type": "nvarchar",
+          "display": "State"
+        },
+        "jmow_term": {
+          "type": "nvarchar",
+          "display": "Term"
+        },
+        "jmow_worker": {
+          "type": "nvarchar",
+          "display": "Worker"
+        }
+      }
+    },
+    "jmow_case": {
+      "entitySet": "jmow_cases",
+      "fields": {
+        "jmow_facility": {
+          "type": "nvarchar",
+          "display": "Facility"
+        },
+        "jmow_key": {
+          "type": "nvarchar",
+          "display": "Receipt key"
+        },
+        "jmow_service": {
+          "type": "nvarchar",
+          "display": "Service"
+        },
+        "jmow_state": {
+          "type": "nvarchar",
+          "display": "State"
+        },
+        "jmow_term": {
+          "type": "nvarchar",
+          "display": "Term"
+        },
+        "jmow_worker": {
+          "type": "nvarchar",
+          "display": "Worker"
+        }
+      }
+    },
+    "jmow_caseevent": {
+      "entitySet": "jmow_caseevents",
+      "fields": {
+        "jmow_key": {
+          "type": "nvarchar",
+          "display": "Receipt key"
+        },
+        "jmow_occurred": {
+          "type": "datetime",
+          "display": "Recorded on"
+        },
+        "jmow_target": {
+          "type": "nvarchar",
+          "display": "Target record ID"
+        }
+      }
+    },
+    "jmow_source": {
+      "entitySet": "jmow_sources",
+      "fields": {
+        "jmow_campaign": {
+          "type": "nvarchar",
+          "display": "Campaign"
+        }
+      }
+    },
+    "jmow_worker": {
+      "entitySet": "jmow_workers",
+      "fields": {
+        "jmow_key": {
+          "type": "nvarchar",
+          "display": "Receipt key"
+        }
+      }
+    },
+    "jmow_workitem": {
+      "entitySet": "jmow_workitems",
+      "fields": {
+        "jmow_case": {
+          "type": "nvarchar",
+          "display": "Application ID"
+        },
+        "jmow_end": {
+          "type": "datetime",
+          "display": "End or due date"
+        },
+        "jmow_facility": {
+          "type": "nvarchar",
+          "display": "Facility"
+        },
+        "jmow_key": {
+          "type": "nvarchar",
+          "display": "Receipt key"
+        },
+        "jmow_kind": {
+          "type": "nvarchar",
+          "display": "Kind"
+        },
+        "jmow_service": {
+          "type": "nvarchar",
+          "display": "Service"
+        },
+        "jmow_state": {
+          "type": "nvarchar",
+          "display": "State"
+        },
+        "jmow_term": {
+          "type": "nvarchar",
+          "display": "Term"
+        }
+      }
+    }
+  }
+}

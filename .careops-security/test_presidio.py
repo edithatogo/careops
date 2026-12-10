@@ -765,6 +765,7 @@ installer.main(enable_staged_reviews=True)
                 "presidio-reviewed-decisions.json",
                 "presidio-reviewed-rims.json",
                 "presidio-reviewed-observatory.json",
+                "presidio-reviewed-registry.json",
                 "presidio-rejected-source.json",
                 "redact_legacy.py",
                 "gitleaks_staged.py",
@@ -1078,6 +1079,11 @@ class ExactReviewSplitTests(unittest.TestCase):
                 with self.assertRaises(gate.Refusal):
                     gate.load_reviews(limits)
                 extra.write_text(json.dumps(document))
+                registry = root / gate.REGISTRY_REVIEWS
+                registry.write_text(json.dumps(document) + "\n")
+                with self.assertRaises(gate.Refusal):
+                    gate.load_reviews(limits)
+                registry.write_text(json.dumps(document))
                 for name in gate.REVIEW_FILES:
                     missing = root / name
                     missing.unlink()
