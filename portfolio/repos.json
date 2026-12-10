@@ -158,6 +158,16 @@
       "sourceScope": "offline-source-candidate",
       "promotionGate": "Reviewed reusable source only; managed privacy gate and protected source admission required; no native deployment or operational acceptance",
       "sourceProvenance": "modules/careops-workforce-recruitment/SOURCE_PROVENANCE.json"
+    },
+    {
+      "name": "careops-jmo-workflows",
+      "path": "modules/careops-jmo-workflows",
+      "github": "https://github.com/edithatogo/careops.git",
+      "primaryBranch": "main",
+      "materialization": "integrated-source",
+      "sourceScope": "integrated-public-source",
+      "promotionGate": "Reviewed reusable source integrated via PR #437; private bindings and binary Canvas starter assets live in edithatogo/careops-deployments; native flow activation remains Off until authorised",
+      "sourceProvenance": "modules/careops-jmo-workflows/SOURCE_PROVENANCE.json"
     }
   ],
   "sourceRepository": "https://github.com/edithatogo/careops"

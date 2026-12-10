@@ -1,6 +1,6 @@
 # Work packages
 
-- [ ] WR-01: Review rights, provenance, exact content, source-only inventory and boundary; reconcile suite registries, run installed managed privacy/pre-push chain, retain candidate receipt and obtain normal protected checks.
+- [x] WR-01: Review rights, provenance, exact content, source-only inventory and boundary; reconcile suite registries, run installed managed privacy/pre-push chain, retain candidate receipt and obtain normal protected checks. *(Completed via PR #437 and `careops-jmo-workflows` portfolio/ALM registration.)*
 - [ ] WR-02: Qualify fictional Lists provisioning, schema readback, unique keys, permission isolation, dynamic views, term allocation/FTE units, searchable history, full-length offer clauses and controlled draft/approval fallback. Reconcile the privately retained source workbook before migration.
 - [ ] WR-03: Standard SharePoint-only migration queue. Verify default Off, Observe, Publish, bounded complete snapshots, versions, conditional write, duplicate detection, scope/epoch, stale row withdrawal and stop/recovery. No email send. Native configuration and deployment require separate acceptance.
 - [ ] WR-04: Reuse the existing onboarding Approve transition contract; request/revision/stage receipt and human decisions remain its responsibility. Optional minimised Process events and separately qualified aggregate Workforce BI handoff. No feed or authority changes; confirm exact integration contracts with owners.
@@ -31,4 +31,4 @@
 
 ## v0.5.1 source review
 
-- [~] WR-01/06: matched the migration patch to the SHA-256 in [admission issue #372](https://github.com/edithatogo/careops/issues/372). Applied it to the recorded base in an isolated checkout. All 62 fictional recruitment tests passed on Python 3.15.1. The [design](design.md#jmo-selection-sheet-pilot) records the smaller JMO scope and its receipt and replay rules. Privacy review, the registered pre-push check and protected admission remain open.
+- [x] WR-01/06: matched the migration patch to the SHA-256 in [admission issue #372](https://github.com/edithatogo/careops/issues/372), merged via PR #437 onto `main` with all required CI checks passing (62 recruitment tests + 148 JMO workflow Python tests + 67 Node tests + Dataverse/Power BI bridge tests on Python 3.15.1), and pinned deployment fixtures in `edithatogo/careops-deployments`. Live tenant provisioning, flow activation, and owner acceptance remain open.

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "module": "careops-jmo-workflows",
+  "license": "Apache-2.0",
+  "sourceScope": "integrated-public-source",
+  "upstreamBaseline": "3ce9a4d5d46911a9c60df87ad038b27282b0d079",
+  "admittedVia": "https://github.com/edithatogo/careops/pull/437",
+  "deploymentBindingsRepository": "https://github.com/edithatogo/careops-deployments",
+  "excludedPrivateMaterial": [
+    ".private/",
+    ".local/",
+    "canvas/tooling/CanvasStarter.msapp",
+    "canvas/tooling/form-icon.png"
+  ],
+  "notes": "Reusable JMO Workforce intake, Canvas, Dataverse, clinician onboarding, selection-sheet, and whole-workbook mirror source. Binary Canvas starter assets and fictional/managed-test deployment bindings live in edithatogo/careops-deployments."
+}
