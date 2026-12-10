@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Establishment",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Approved position envelope by scope and period; figures require authoritative approval."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{d4fcf8ac-d321-5bf8-9d13-1c12974241c5}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"Local stable key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" Description=\"Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{9cfbdf65-2de4-5901-8887-86fcfb284de4}\" Name=\"ClinicalYear\" StaticName=\"ClinicalYear\" DisplayName=\"Clinical year\" Type=\"Number\" Required=\"TRUE\" Indexed=\"TRUE\" Min=\"2000\" Max=\"2100\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{f103a5d4-bdb4-5872-a095-754ea3fdb0c1}\" Name=\"Facility\" StaticName=\"Facility\" DisplayName=\"Facility\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{f569f128-8d87-5a33-89b6-ca6713e9074e}\" Name=\"Service\" StaticName=\"Service\" DisplayName=\"Service / unit\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4fc2fd14-1a63-5d70-a4d6-1fad83a3be56}\" Name=\"CostCentre\" StaticName=\"CostCentre\" DisplayName=\"Cost centre\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{1c70da3a-417c-5793-a2fc-f8dcfa230c13}\" Name=\"Classification\" StaticName=\"Classification\" DisplayName=\"Classification\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{20373c95-7c4b-5b69-a747-65886836ac31}\" Name=\"TermRef\" StaticName=\"TermRef\" DisplayName=\"Term reference\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{fad53a79-498c-573e-a616-ebb6f33c609e}\" Name=\"StartDate\" StaticName=\"StartDate\" DisplayName=\"Start date\" Type=\"DateTime\" Required=\"TRUE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{9106d884-cdd9-58f5-a1d6-2cc9cabc7a6d}\" Name=\"EndDate\" StaticName=\"EndDate\" DisplayName=\"End date\" Type=\"DateTime\" Required=\"TRUE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{8053e15c-d240-55ec-ba8f-efc3426b99f0}\" Name=\"ApprovedFteMilli\" StaticName=\"ApprovedFteMilli\" DisplayName=\"Approved FTE in thousandths\" Type=\"Number\" Required=\"TRUE\" Min=\"0\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{f2532100-cc23-51d2-861a-2cbed340c633}\" Name=\"FundedFteMilli\" StaticName=\"FundedFteMilli\" DisplayName=\"Funded FTE in thousandths\" Type=\"Number\" Required=\"FALSE\" Min=\"0\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{55d2c659-ad79-5012-8269-91e720698919}\" Name=\"ApprovalRef\" StaticName=\"ApprovalRef\" DisplayName=\"Authoritative approval reference\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4fb54698-5cba-5ffe-8b2c-43a3eaa211e1}\" Name=\"EstablishmentState\" StaticName=\"EstablishmentState\" DisplayName=\"Record state\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Draft</CHOICE><CHOICE>Approved</CHOICE><CHOICE>Superseded</CHOICE><CHOICE>Held</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Establishment by term",
+          "viewFields": [
+            "Title",
+            "ClinicalYear",
+            "Facility",
+            "Service",
+            "TermRef",
+            "ApprovedFteMilli",
+            "FundedFteMilli",
+            "EstablishmentState"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"Service\" Ascending=\"TRUE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Term Allocations",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Planned allocations, not released rosters. One record per term/placement segment. FTE in thousandths to match Dataverse."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{01e97904-7be6-5eb0-b9a9-b0c35bb4723d}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"Local stable key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" Description=\"Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{cff361a1-3ac2-53f3-9187-2c9e110f1b9e}\" Name=\"ApplicationKey\" StaticName=\"ApplicationKey\" DisplayName=\"Application key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" Description=\"Stable key of target record; application-level reference, not an enforced foreign key.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{edff3f7a-03a0-50fe-9e7d-81f92ee61865}\" Name=\"CandidateKey\" StaticName=\"CandidateKey\" DisplayName=\"Candidate key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" Description=\"Stable key of target record; application-level reference, not an enforced foreign key.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{567b3735-6371-507e-9992-1125b2af5846}\" Name=\"EstablishmentKey\" StaticName=\"EstablishmentKey\" DisplayName=\"Establishment key\" Type=\"Text\" Required=\"FALSE\" Indexed=\"TRUE\" Description=\"Stable key of target record; application-level reference, not an enforced foreign key.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{9eb12915-dda2-59a6-9a0a-745f685794e4}\" Name=\"Facility\" StaticName=\"Facility\" DisplayName=\"Facility\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{2fe5c43e-e623-55fe-b41c-00d61cd6354b}\" Name=\"Service\" StaticName=\"Service\" DisplayName=\"Service / unit\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{43190ef5-2285-5236-b89f-d52997fc93e5}\" Name=\"ClinicalYear\" StaticName=\"ClinicalYear\" DisplayName=\"Clinical year\" Type=\"Number\" Required=\"TRUE\" Indexed=\"TRUE\" Min=\"2000\" Max=\"2100\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{c34d223a-4d15-5416-ba2e-4e1c01f53568}\" Name=\"TermRef\" StaticName=\"TermRef\" DisplayName=\"Term / segment reference\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{3c23e518-8716-5508-bcfa-8c34f1fe30c1}\" Name=\"StartDate\" StaticName=\"StartDate\" DisplayName=\"Start date\" Type=\"DateTime\" Required=\"TRUE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{9be0f1a9-963e-53c3-8fb8-6e73365fd320}\" Name=\"EndDate\" StaticName=\"EndDate\" DisplayName=\"End date\" Type=\"DateTime\" Required=\"TRUE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{1fe45e9e-28b1-57ed-875b-25badf2c6535}\" Name=\"HoursPerFN\" StaticName=\"HoursPerFN\" DisplayName=\"Hours per fortnight\" Type=\"Number\" Required=\"TRUE\" Min=\"0\" Decimals=\"4\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{951a63f1-1c39-5550-9da9-27573a514973}\" Name=\"FullTimeHoursPerFN\" StaticName=\"FullTimeHoursPerFN\" DisplayName=\"Approved full-time hours per fortnight\" Type=\"Number\" Required=\"TRUE\" Min=\"0\" Decimals=\"4\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{ad65bcc7-3b77-52cc-baff-8195d82a7aa4}\" Name=\"FteMilli\" StaticName=\"FteMilli\" DisplayName=\"FTE in thousandths\" Type=\"Number\" Required=\"TRUE\" Min=\"0\" Max=\"2147483647\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{1f9f69dd-a618-569d-a4e0-6a30596383a8}\" Name=\"HoursBasisRef\" StaticName=\"HoursBasisRef\" DisplayName=\"Hours / award basis reference\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{35fb6620-7b91-5249-8126-7dcdbc47e879}\" Name=\"AllocationState\" StaticName=\"AllocationState\" DisplayName=\"Local allocation state\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Draft</CHOICE><CHOICE>Reviewed</CHOICE><CHOICE>Held</CHOICE><CHOICE>Superseded</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{30b2b56c-30ea-5722-b77a-8a8387fb1b1f}\" Name=\"SourceRef\" StaticName=\"SourceRef\" DisplayName=\"Source evidence reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Allocations by service",
+          "viewFields": [
+            "Title",
+            "ClinicalYear",
+            "Service",
+            "TermRef",
+            "StartDate",
+            "EndDate",
+            "FteMilli",
+            "AllocationState"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"Service\" Ascending=\"TRUE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        },
+        {
+          "verb": "addSPView",
+          "name": "Held allocations",
+          "viewFields": [
+            "Title",
+            "Service",
+            "TermRef",
+            "FteMilli"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"AllocationState\" /><Value Type=\"Choice\">Held</Value></Eq></Where>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": false
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

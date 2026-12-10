@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Dataverse Cases",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Restricted, read-only Dataverse projection. Sync identity alone writes. Source title, personal details and command fields excluded."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{75c5905e-f7d0-5d0c-8981-8ded2a77a1f1}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"jmow_key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{dbcdc09e-bead-501b-9eef-f71a81f98bdc}\" Name=\"ScopeKey\" StaticName=\"ScopeKey\" DisplayName=\"ScopeKey\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{843b2fee-cde4-502b-9209-f5e848ea385f}\" Name=\"Epoch\" StaticName=\"Epoch\" DisplayName=\"Epoch\" Type=\"Number\" Required=\"TRUE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{a75517da-e0e5-58fe-8125-d2fe54d07423}\" Name=\"Facility\" StaticName=\"Facility\" DisplayName=\"Facility\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{7ca1c17b-3ca6-591a-b63d-5735d2a76d1e}\" Name=\"Service\" StaticName=\"Service\" DisplayName=\"Service\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{2c6f544a-74c0-5703-9109-115749bef598}\" Name=\"SourceVersion\" StaticName=\"SourceVersion\" DisplayName=\"SourceVersion\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{ecf53e7f-dd45-5795-b6be-0505db401a43}\" Name=\"SourceModifiedUtc\" StaticName=\"SourceModifiedUtc\" DisplayName=\"SourceModifiedUtc\" Type=\"DateTime\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{8f83d3f8-6259-5ee7-b1d7-edacf756a540}\" Name=\"TermRef\" StaticName=\"TermRef\" DisplayName=\"TermRef\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{43d4a676-fef6-5213-b1d3-76bc459fdcb4}\" Name=\"StateText\" StaticName=\"StateText\" DisplayName=\"StateText\" Type=\"Text\" Required=\"FALSE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "All mirrored records",
+          "viewFields": [
+            "Title",
+            "Facility",
+            "Service",
+            "TermRef",
+            "StateText",
+            "SourceModifiedUtc"
+          ],
+          "query": "",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        },
+        {
+          "verb": "addSPView",
+          "name": "By state",
+          "viewFields": [
+            "Title",
+            "StateText",
+            "Service",
+            "TermRef",
+            "SourceModifiedUtc"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"StateText\"/><FieldRef Name=\"Service\"/></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": false
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

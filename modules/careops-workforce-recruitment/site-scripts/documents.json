@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Controlled Documents",
+      "templateType": 101,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Restricted library for approved templates and generated offers; not a repository for identity documents or sensitive evidence without separate approval."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{214ea6f4-e6fa-5688-862c-2858ee7ac3f8}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"Local stable key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" Description=\"Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{6342e120-4c54-5e4a-8081-e4cf3beff43b}\" Name=\"ApplicationKey\" StaticName=\"ApplicationKey\" DisplayName=\"Application key\" Type=\"Text\" Required=\"FALSE\" Indexed=\"TRUE\" Description=\"Stable key of target record; application-level reference, not an enforced foreign key.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{035dd150-74c0-52b8-b923-e769aa0c4e23}\" Name=\"OfferKey\" StaticName=\"OfferKey\" DisplayName=\"Offer key\" Type=\"Text\" Required=\"FALSE\" Indexed=\"TRUE\" Description=\"Stable key of target record; application-level reference, not an enforced foreign key.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{de28b892-6061-57d4-8f3f-9fb81df16923}\" Name=\"DocumentKind\" StaticName=\"DocumentKind\" DisplayName=\"Document type\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Template</CHOICE><CHOICE>Draft offer</CHOICE><CHOICE>Approved offer</CHOICE><CHOICE>Other</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{9b9becbf-3b86-5c62-bd08-4250185f84e1}\" Name=\"Edition\" StaticName=\"Edition\" DisplayName=\"Document edition\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{f772359e-be84-51d9-9510-6fb1bd7f39c8}\" Name=\"ContentDigest\" StaticName=\"ContentDigest\" DisplayName=\"SHA-256 of document\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{abea17d1-e99b-55f7-b232-4ef5f586c999}\" Name=\"ApprovalRef\" StaticName=\"ApprovalRef\" DisplayName=\"Approval reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Controlled documents",
+          "viewFields": [
+            "Title",
+            "FileLeafRef",
+            "DocumentKind",
+            "ApplicationKey",
+            "OfferKey",
+            "Edition",
+            "ApprovalRef"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"Modified\" Ascending=\"FALSE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        }
+      ]
+    }
+  ],
+  "version": 1
+}
