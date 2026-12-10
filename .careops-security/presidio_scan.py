@@ -17,6 +17,7 @@ from importlib import metadata
 from pathlib import Path
 
 OID = re.compile(r"[a-f0-9]{40}")
+CODE_OR_URL_RE = re.compile(r"```[\s\S]*?```|`[^`\n]+`|https?://\S+")
 CODE_EXTENSIONS = frozenset({
     ".py", ".js", ".mjs", ".ts", ".json", ".xml", ".yml", ".yaml",
     ".ps1", ".sh", ".cs", ".csproj", ".sql", ".pq", ".bpmn",
@@ -122,9 +123,10 @@ def iter_selected_text(root: Path, tip: str, bases: list[str], policy: dict):
             is_code = (
                 Path(name).suffix.lower() in CODE_EXTENSIONS
                 or name.startswith(("conductor/", "portfolio/"))
+                or "/conductor/" in name
             )
             for identity, content, code_flag in (
-                ("path:" + name + ":" + oid, raw, False),
+                ("path:" + name + ":" + oid, raw, True),
                 (name + ":" + oid, git(root, "cat-file", "blob", oid), is_code),
             ):
                 current = item(identity, content, is_code=code_flag)
@@ -258,6 +260,10 @@ def load_analyzer(policy: dict):
     return analyzer
 
 
+def _code_or_url_spans(text: str) -> list[tuple[int, int]]:
+    return [(m.start(), m.end()) for m in CODE_OR_URL_RE.finditer(text)]
+
+
 def analyze(
     items: list[dict], policy: dict, analyzer, reviews: dict | None = None
 ) -> dict:
@@ -281,6 +287,7 @@ def analyze(
         )
         if not item_entities:
             continue
+        ignored_spans = [] if item.get("is_code") else _code_or_url_spans(item["text"])
         for start in range(0, max(1, len(item["text"])), size - overlap):
             try:
                 result = analyzer.analyze(
@@ -304,6 +311,10 @@ def analyze(
                 ):
                     continue
                 left, right = start + value.start, start + value.end
+                if value.entity_type in NOISY_NER_ENTITIES and any(
+                    s < right and left < e for s, e in ignored_spans
+                ):
+                    continue
                 key = (value.entity_type, left, right)
                 matches[key] = {
                     "identity": item["identity"],
