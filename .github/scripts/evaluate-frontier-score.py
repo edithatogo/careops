@@ -5,13 +5,16 @@
 import argparse
 from collections import Counter
 from dataclasses import asdict, dataclass
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import runpy
 import shutil
 import subprocess
 import sys
+import tempfile
 from zipfile import BadZipFile, ZipFile
 
 WEIGHTS = {"Structure": 20, "Solution Checker": 35, "Canvas and Power Fx": 15,
@@ -25,6 +28,9 @@ CONNECTORS = "Custom connectors"
 STRUCTURE = "Structure"
 CHECKER = "Solution Checker"
 ID_PATTERN = re.compile(r"solution-[0-9]{3}(?:_managed)?\Z")
+COMMIT_PATTERN = re.compile(r"[a-f0-9]{40}\Z")
+DIGEST_PATTERN = re.compile(r"[a-f0-9]{64}\Z")
+VERSION_PATTERN = re.compile(r"[0-9]+(?:\.[0-9]+){3}\Z")
 UUID_LITERAL = re.compile(r"\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", re.I)
 URL_LITERAL = re.compile(r'https?://[^"\s]+', re.I)
 COLLECT = re.compile(r"\b(?:ClearCollect|Collect)\s*\(", re.I)
@@ -95,7 +101,7 @@ def tracked_files(root):
 
 def tracked_input(root, path):
     source = root / path
-    if not source.is_file() or source.resolve() != source:
+    if not source.is_file() or source.resolve() != root.resolve() / path:
         raise ValueError("Tracked input is missing or is a symlink")
     return source
 
@@ -125,8 +131,8 @@ def run_pac(args, log):
         raise ValueError("PAC returned a nonzero status; see the corresponding PAC log")
 
 
-def tree_components(folder):
-    components = set()
+def component_paths(folder):
+    components = {}
     for file in folder.rglob("*"):
         if not file.is_file() or (file.parent == folder and file.stem.casefold() in SOLUTION_DOCUMENT_NAMES):
             continue
@@ -136,11 +142,92 @@ def tree_components(folder):
             data = xml(read_small(file))
             if data.tag == "EntityRelationships" and not data.attrib and not len(data) and not (data.text or "").strip():
                 continue
-        components.add(relative)
+        if relative in components or file.is_symlink():
+            raise ValueError("Duplicate or symlinked component path")
+        components[relative] = file
     return components
 
 
-def pack_solution(root, folder, paths, output, number, pac, require_managed, findings):
+def tree_components(folder):
+    return set(component_paths(folder))
+
+
+def solution_manifest_shape(shape):
+    # The existing solution_metadata check treats the root list as unordered.
+    # Absence and an attribute-free empty MissingDependencies both declare zero.
+    if shape[0] != "ImportExportXml":
+        raise ValueError("Unexpected solution XML root")
+    children = []
+    for child in shape[4]:
+        if child[0] == "SolutionManifest":
+            fields = []
+            for field in child[4]:
+                if field[0] == "RootComponents":
+                    field = (*field[:4], tuple(sorted(field[4], key=repr)))
+                if field == ("MissingDependencies", (), None, None, ()):
+                    continue
+                fields.append(field)
+            child = (*child[:4], tuple(fields))
+        children.append(child)
+    return (*shape[:4], tuple(children))
+
+
+def xml_difference(left, right, path=""):
+    # Structural location only: never expose changed text or attribute values.
+    if left[0] != right[0]:
+        return path + " (child tag/order)"
+    path += "/" + left[0]
+    for index, label in ((1, "attributes"), (2, "text"), (3, "tail")):
+        if left[index] != right[index]:
+            return path + " (" + label + ")"
+    for a, b in zip(left[4], right[4]):
+        if a != b:
+            return xml_difference(a, b, path)
+    return path + " (child count)"
+
+
+def compare_component_contents(root, stage, unpack):
+    left, right = component_paths(stage), component_paths(unpack)
+    if left.keys() != right.keys():
+        raise ValueError("PAC round trip changed the component file inventory")
+    # Reuse Costing's qualified comparison, not a second XML normalizer.
+    helper = tracked_input(root, Path("modules/careops-costing/powerplatform/scripts/compare_solution_packages.py"))
+    xml_shape = runpy.run_path(str(helper)).get("xml_shape")
+    if not callable(xml_shape):
+        raise ValueError("Qualified XML comparator unavailable")
+
+    def payload(name, path):
+        if name.endswith(".xml"):
+            shape = xml_shape(read_small(path))
+            return solution_manifest_shape(shape) if name == "other/solution.xml" else shape
+        if name.endswith(".json"):
+            return json.dumps(load_json(path), sort_keys=True, allow_nan=False)
+        return read_small(path)
+
+    for name in sorted(left):
+        before, after = payload(name, left[name]), payload(name, right[name])
+        if before != after:
+            detail = ": " + xml_difference(before, after) if name == "other/solution.xml" else ""
+            raise ValueError("PAC round trip changed component content: " + name + detail)
+
+
+def validate_solution_roots(roots, profiles):
+    if (not isinstance(profiles, dict) or not profiles
+            or len(roots) != len(profiles) or set(profiles) != {folder.as_posix() for folder in roots}
+            or any(not isinstance(profile, dict) or set(profile) != {"mode", "scaffold"}
+                   or profile["mode"] not in ("0", "1", "2")
+                   or type(profile["scaffold"]) is not bool for profile in profiles.values())):
+        raise ValueError("Tracked solution roots differ from reviewed ALM profiles")
+
+
+def expected_package_ids(number, mode, require_managed):
+    prefix = f"solution-{number:03d}"
+    if mode == "2":
+        return [prefix + "_managed"] if require_managed else [prefix, prefix + "_managed"]
+    return [] if require_managed and mode == "0" else [prefix]
+
+
+def pack_solution(root, folder, paths, output, number, pac, require_managed, findings, profile):
     stage = output / "source" / str(number)
     for path in paths:
         if not path.is_relative_to(folder):
@@ -159,14 +246,19 @@ def pack_solution(root, folder, paths, output, number, pac, require_managed, fin
     original = solution_metadata(read_small(stage / "Other/Solution.xml"))
     xml(read_small(stage / "Other/Customizations.xml"))
     name, version, mode, components, missing = original
+    if mode != profile["mode"] or bool(components) == profile["scaffold"]:
+        raise ValueError("Solution package mode or scaffold classification changed")
+    if len(components) != len(set(components)):
+        raise ValueError("Duplicate solution root components")
     if missing:
         add(findings, STRUCTURE, "High", "solution-dependencies", folder,
             f"Export declares {missing} missing dependencies.")
     if require_managed and mode == "0":
         add(findings, STRUCTURE, "High", "unmanaged-release", folder,
             "A managed release was requested, and only an unmanaged source edition is present.")
-    if not components:
-        add(findings, STRUCTURE, "Informational", "empty-solution", folder, "The manifest declares no root components.")
+    if profile["scaffold"]:
+        add(findings, STRUCTURE, "Informational", "empty-solution", folder,
+            "Reviewed empty scaffold; not a deployable solution.")
 
     package_type = {"0": "Unmanaged", "1": "Managed", "2": "Both"}[mode]
     out_zip = output / "roundtrip-packages" / f"solution-{number:03d}.zip"
@@ -187,13 +279,228 @@ def pack_solution(root, folder, paths, output, number, pac, require_managed, fin
     if solution_metadata(read_small(unpack / "Other/Solution.xml")) != original:
         raise ValueError("Round-trip solution manifest changed")
     xml(read_small(unpack / "Other/Customizations.xml"))
-    if tree_components(stage) != tree_components(unpack):
-        raise ValueError("PAC round trip changed the component file inventory")
+    compare_component_contents(root, stage, unpack)
     eligible = [(archive, expected) for archive, expected in variants if not require_managed or expected == "1"]
     for archive, _ in eligible:
         shutil.copyfile(archive, output / "packs" / archive.name)
     return [{"id": archive.stem, "solution": name, "source": folder.as_posix(),
-             "type": "Managed" if expected == "1" else "Unmanaged"} for archive, expected in eligible], unpack
+             "type": "Managed" if expected == "1" else "Unmanaged", "version": version,
+             "componentCount": len(components), "scaffold": profile["scaffold"]}
+            for archive, expected in eligible], unpack
+
+
+def verify_release_digest(archive, expected):
+    if not DIGEST_PATTERN.fullmatch(expected) or archive.is_symlink() or not archive.is_file():
+        raise ValueError("Invalid package digest evidence")
+    with archive.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+            raise ValueError("Package digest mismatch")
+
+
+def package_release_receipt(root, archive, package, source_commit, created_epoch, sbom_path):
+    """Inventory the actual already-built ZIP; no export, repack or publication."""
+    helper = tracked_input(root, Path("portfolio-scripts/artifact_sbom.py"))
+    build = runpy.run_path(str(helper)).get("build")
+    if not callable(build):
+        raise ValueError("Qualified artifact inventory unavailable")
+    document = build(archive, package["id"], source_commit, created_epoch)
+    with ZipFile(archive) as zipped:
+        entry, = (entry for entry in zipped.infolist() if entry.filename.casefold() == "solution.xml")
+        if entry.file_size > MAX_INPUT:
+            raise ValueError("Packed manifest exceeds the inspection limit")
+        name, version, mode, components, missing = solution_metadata(zipped.read(entry))
+    if (archive.stem != package["id"] or name != package["solution"] or version != package["version"]
+            or not VERSION_PATTERN.fullmatch(version)
+            or mode != {"Managed": "1", "Unmanaged": "0"}.get(package["type"])
+            or len(components) != package["componentCount"] or bool(components) == package["scaffold"]
+            or missing):
+        raise ValueError("Package identity or component metadata mismatch")
+    try:
+        sbom_package, = document["packages"]
+        checksum, = sbom_package["checksums"]
+        digest = checksum["checksumValue"]
+        files = document["files"]
+        if (checksum["algorithm"] != "SHA256" or not isinstance(digest, str)
+                or not isinstance(files, list) or not files):
+            raise ValueError("Invalid artifact inventory")
+    except (KeyError, IndexError, TypeError, ValueError) as error:
+        raise ValueError("Incomplete artifact inventory evidence") from error
+    verify_release_digest(archive, digest)
+    write_json(sbom_path, document)
+    with sbom_path.open("rb") as stream:
+        sbom_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    return {"sourceCommit": source_commit, "createdEpoch": created_epoch,
+            "sha256": digest, "sbomSha256": sbom_digest, "fileCount": len(document["files"])}
+
+
+def declared_localized_text(node, field):
+    element = node.find(field)
+    if element is None:
+        return None
+    labels = {}
+    for label in element.findall("label"):
+        language = label.get("languagecode")
+        description = label.get("description")
+        if (not language or not language.isdecimal() or description is None
+                or language in labels):
+            raise ValueError("Invalid localized settings declaration")
+        labels[language] = description
+    return {"Default": element.get("default", ""), "ByLcid": labels}
+
+
+def declared_variable_metadata(node):
+    # Source metadata is not a deployment binding. Default values remain empty.
+    if (node.findtext("defaultvalue") or ""):
+        raise ValueError("Environment-variable source contains a nonempty default")
+    kind = node.findtext("type")
+    required = node.findtext("isrequired")
+    if kind is not None and not kind.isdecimal():
+        raise ValueError("Invalid variable type declaration")
+    if required not in (None, "0", "1"):
+        raise ValueError("Invalid variable required declaration")
+    return {"Name": declared_localized_text(node, "displayname"),
+            "Description": declared_localized_text(node, "description"),
+            "TypeId": int(kind) if kind is not None else None,
+            "IsRequired": required == "1" if required is not None else None}
+
+
+def settings_expectations(archive):
+    """Read declared logical identities from the actual qualified archive."""
+    variables, references = {}, {}
+    with ZipFile(archive) as zipped:
+        for entry in zipped.infolist():
+            name = entry.filename.removeprefix("./").casefold()
+            if not (name == "customizations.xml" or
+                    (name.endswith(".xml") and name.startswith(("environmentvariabledefinitions/", "connectionreferences/")))):
+                continue
+            if entry.file_size > MAX_INPUT:
+                raise ValueError("Settings declaration exceeds inspection limit")
+            document = xml(zipped.read(entry))
+            for tag, attribute, target in (
+                    ("environmentvariabledefinition", "schemaname", variables),
+                    ("connectionreference", "connectionreferencelogicalname", references)):
+                for node in document.iter(tag):
+                    identity = node.get(attribute)
+                    if not identity or not re.fullmatch(r"[A-Za-z0-9_]+", identity):
+                        raise ValueError("Invalid settings declaration identity")
+                    key = identity.casefold()
+                    value = ((node.findtext("connectorid") or "").strip() if tag == "connectionreference"
+                             else declared_variable_metadata(node))
+                    if tag == "connectionreference" and not re.fullmatch(
+                            r"/providers/Microsoft\.PowerApps/apis/[A-Za-z0-9_]+", value, re.I):
+                        raise ValueError("Unsupported connector declaration")
+                    if key in target and target[key] != value:
+                        raise ValueError("Conflicting settings declarations")
+                    target[key] = value
+    return variables, references
+
+
+def unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate settings property")
+        result[key] = value
+    return result
+
+
+def validate_neutral_settings(raw, expected):
+    settings = json.loads(raw, object_pairs_hook=unique_json_object)
+    required = {"EnvironmentVariables", "ConnectionReferences"}
+    if (not isinstance(settings, dict) or not required.issubset(settings)
+            or set(settings) - required - {"CopilotAgents"}
+            or settings.get("CopilotAgents", []) != []):
+        raise ValueError("Unsupported deployment settings schema")
+    variables, references = expected
+    for group, identity, binding, declared, fields in (
+            ("EnvironmentVariables", "SchemaName", "Value", variables, {"SchemaName", "Value"}),
+            ("ConnectionReferences", "LogicalName", "ConnectionId", references,
+             {"LogicalName", "ConnectionId", "ConnectorId"})):
+        items = settings[group]
+        if not isinstance(items, list):
+            raise ValueError("Invalid deployment settings collection")
+        seen = set()
+        for item in items:
+            if not isinstance(item, dict):
+                raise ValueError(group + " setting is not an object")
+            optional = ({"DefaultValue", "Name", "Description", "TypeId", "IsRequired"}
+                        if group == "EnvironmentVariables" else set())
+            if not fields.issubset(item) or set(item) - fields - optional:
+                missing = ",".join(sorted(fields - set(item))) or "none"
+                extra = len(set(item) - fields - optional)
+                raise ValueError(f"{group} setting fields differ: missing={missing}; extra_count={extra}")
+            if not isinstance(item[identity], str) or not item[identity]:
+                raise ValueError(group + " identity is missing or has an unsupported type")
+            if item[binding] not in (None, ""):
+                raise ValueError(group + " binding is not empty or has an unsupported type")
+            key = item[identity].casefold()
+            if key in seen or key not in declared:
+                raise ValueError("Duplicate or undeclared deployment setting")
+            if group == "ConnectionReferences" and item["ConnectorId"] != declared[key]:
+                raise ValueError("Connector declaration mismatch")
+            if group == "EnvironmentVariables":
+                if item.get("DefaultValue") not in (None, ""):
+                    raise ValueError("EnvironmentVariables default is not empty")
+                metadata = declared[key]
+                for field in ("Name", "Description", "TypeId", "IsRequired"):
+                    if field not in item:
+                        continue
+                    expected_value = metadata.get(field) if isinstance(metadata, dict) else None
+                    actual_value = item[field]
+                    if (type(actual_value) is not type(expected_value) or actual_value != expected_value):
+                        raise ValueError("EnvironmentVariables declared metadata mismatch: " + field)
+            seen.add(key)
+        if seen != set(declared):
+            raise ValueError("Missing declared deployment settings")
+    return {"environmentVariables": len(variables), "connectionReferences": len(references)}
+
+
+def generate_package_settings(pac, archive, destination, log):
+    expected = settings_expectations(archive)
+    if destination.exists() or destination.is_symlink():
+        raise ValueError("Preserve existing settings evidence")
+    with tempfile.TemporaryDirectory(prefix="neutral-settings-", dir=destination.parent) as temporary:
+        candidate = Path(temporary) / "settings.json"
+        run_pac([pac, "solution", "create-settings", "--solution-zip", str(archive),
+                 "--settings-file", str(candidate)], log)
+        if candidate.is_symlink() or not candidate.is_file():
+            raise ValueError("Generated settings file unavailable")
+        raw = read_small(candidate)
+        counts = validate_neutral_settings(raw, expected)
+        with destination.open("xb") as stream:
+            stream.write(raw)
+    return {"status": "qualified", "sha256": hashlib.sha256(raw).hexdigest(), **counts}
+
+
+def validate_release_receipt(package, source_commit):
+    receipt = package.get("release")
+    if (not isinstance(receipt, dict)
+            or set(receipt) != {"sourceCommit", "createdEpoch", "sha256", "sbomSha256", "fileCount", "settings"}
+            or receipt["sourceCommit"] != source_commit
+            or type(receipt["createdEpoch"]) is not int or receipt["createdEpoch"] < 0
+            or type(receipt["fileCount"]) is not int or receipt["fileCount"] < 1
+            or any(not isinstance(receipt[key], str) or not DIGEST_PATTERN.fullmatch(receipt[key])
+                   for key in ("sha256", "sbomSha256"))
+            or not isinstance(package.get("version"), str) or not VERSION_PATTERN.fullmatch(package["version"])
+            or package.get("type") not in ("Managed", "Unmanaged")
+            or not isinstance(package.get("solution"), str) or not package["solution"]
+            or type(package.get("componentCount")) is not int or package["componentCount"] < 0
+            or type(package.get("scaffold")) is not bool
+            or package["scaffold"] != (package["componentCount"] == 0)):
+        raise ValueError("Incomplete or unbound package release evidence")
+    settings = receipt["settings"]
+    if (not isinstance(settings, dict)
+            or set(settings) != {"status", "sha256", "environmentVariables", "connectionReferences"}
+            or any(type(settings[key]) is not int or settings[key] < 0
+                   for key in ("environmentVariables", "connectionReferences"))):
+        raise ValueError("Invalid deployment settings evidence")
+    if package["scaffold"]:
+        if (settings["status"] != "not-applicable-scaffold" or settings["sha256"] is not None
+                or settings["environmentVariables"] or settings["connectionReferences"]):
+            raise ValueError("Scaffold settings evidence is not deployable")
+    elif (settings["status"] != "qualified" or not isinstance(settings["sha256"], str)
+          or not DIGEST_PATTERN.fullmatch(settings["sha256"])):
+        raise ValueError("Qualified neutral settings evidence is required")
 
 
 def flow_definition(document):
@@ -382,7 +689,9 @@ def source_inspection(args):
     root = args.root.resolve()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    for name in ("logs", "packs", "roundtrip-packages"):
+    if not COMMIT_PATTERN.fullmatch(args.source_commit) or args.created_epoch < 0:
+        raise ValueError("An exact source revision and commit timestamp are required")
+    for name in ("logs", "packs", "roundtrip-packages", "release"):
         (output / name).mkdir()
     paths = tracked_files(root)
     findings = []
@@ -390,18 +699,46 @@ def source_inspection(args):
     counts = dict.fromkeys(WEIGHTS, 0)
     tracked = set(paths)
     roots = [p.parent.parent for p in paths if p.parts[-2:] == ("Other", "Solution.xml")]
+    counts[STRUCTURE] = len(roots)
+    profile_path = Path("portfolio/power-platform-alm.json")
+    try:
+        if profile_path not in tracked:
+            raise ValueError("ALM inventory not tracked")
+        profiles = load_json(tracked_input(root, profile_path))["offlineQualification"]
+        validate_solution_roots(roots, profiles)
+    except (OSError, ValueError, KeyError, TypeError):
+        add(findings, STRUCTURE, "High", "solution-inventory", profile_path,
+            "Reviewed ALM inventory missing, invalid or inconsistent with tracked roots.")
+        roots = []
+        profiles = {}
+    expected_ids = {}
     unpacked = []
     for number, folder in enumerate(roots, start=1):
-        counts[STRUCTURE] += 1
+        profile = profiles[folder.as_posix()]
+        expected_ids.update({package: folder.as_posix()
+                             for package in expected_package_ids(number, profile["mode"], args.require_managed)})
         try:
-            candidates, unpack = pack_solution(root, folder, paths, output, number, args.pac, args.require_managed, findings)
+            candidates, unpack = pack_solution(root, folder, paths, output, number, args.pac, args.require_managed, findings, profile)
+            for item in candidates:
+                item["release"] = package_release_receipt(
+                    root, output / "packs" / (item["id"] + ".zip"), item,
+                    args.source_commit, args.created_epoch,
+                    output / "release" / (item["id"] + ".spdx.json"))
+                if item["scaffold"]:
+                    item["release"]["settings"] = {
+                        "status": "not-applicable-scaffold", "sha256": None,
+                        "environmentVariables": 0, "connectionReferences": 0}
+                else:
+                    item["release"]["settings"] = generate_package_settings(
+                        args.pac, output / "packs" / (item["id"] + ".zip"),
+                        output / "release" / (item["id"] + ".settings.json"),
+                        output / "logs" / (item["id"] + "-settings.log"))
+                validate_release_receipt(item, args.source_commit)
             packages.extend(candidates)
             unpacked.append((folder, unpack))
-        except (OSError, ValueError, subprocess.SubprocessError, SyntaxError, BadZipFile) as error:
+        except (OSError, ValueError, AssertionError, KeyError, ImportError, subprocess.SubprocessError, SyntaxError, BadZipFile) as error:
             add(findings, STRUCTURE, "High", "solution-round-trip", folder,
                 str(error) if type(error) is ValueError else "Solution could not be parsed, packed or unpacked.")
-    if not roots:
-        add(findings, STRUCTURE, "High", "no-solution-source", ".", "No tracked solution manifest was found.")
 
     # The repository also contains WDL source outside the unpacked solution trees.
     # Keeping relative labels prevents duplicate findings for round-tripped files.
@@ -467,10 +804,13 @@ def source_inspection(args):
     if len(packages) > 256:
         add(findings, STRUCTURE, "High", "too-many-checker-packages", ".", "The selected package set exceeds the GitHub job matrix limit.")
     findings = sorted(set(findings), key=lambda row: (row.check, row.file, row.rule, row.detail))
-    evidence = {"counts": counts, "packages": packages, "findings": [asdict(row) for row in findings]}
+    evidence = {"counts": counts, "packages": packages, "expectedPackageSources": expected_ids,
+                "sourceCommit": args.source_commit, "findings": [asdict(row) for row in findings]}
     write_json(output / "source.json", evidence)
-    allowed = bool(packages) and len(packages) <= 256
-    matrix = {"include": [{"package": item["id"]} for item in packages] if allowed else []}
+    allowed = (complete_source_packages(evidence) and len(packages) <= 256
+               and not any(row.severity in BLOCKING for row in findings))
+    matrix = {"include": [{"package": item["id"], "digest": item["release"]["sha256"],
+                           "sourceCommit": item["release"]["sourceCommit"]} for item in packages] if allowed else []}
     github_output({"packages-ready": json.dumps(allowed), "matrix": json.dumps(matrix, separators=(",", ":"))})
     print(f"Inspected {counts[STRUCTURE]} solution roots and prepared {len(packages)} package variants.")
     print(f"Local findings {len(findings)}; evidence {output / 'source.json'}")
@@ -546,6 +886,86 @@ def github_output(values):
                 output.write(f"{key}={value}\n")
 
 
+def complete_source_packages(evidence):
+    packages = evidence.get("packages", [])
+    expected = evidence.get("expectedPackageSources", {})
+    roots = evidence.get("counts", {}).get(STRUCTURE, 0)
+    actual = {item["id"]: item["source"] for item in packages}
+    return (roots > 0 and bool(expected) and len(actual) == len(packages)
+            and actual == expected and len(set(actual.values())) == roots)
+
+
+def verify_release_bundle(root, bundle, package_id, expected_revision, stage):
+    """Verify an offline handoff against a separately established source revision."""
+    if stage not in ("dev", "test", "prod") or not ID_PATTERN.fullmatch(package_id):
+        raise ValueError("Invalid release package or stage")
+    if not COMMIT_PATTERN.fullmatch(expected_revision):
+        raise ValueError("An independently established source revision is required")
+    evidence = validated_source(tracked_input(bundle, Path("source.json")))
+    if evidence["sourceCommit"] != expected_revision:
+        raise ValueError("Release source revision mismatch")
+    # Refuse incomplete source qualification, including any blocking findings.
+    semantic_release_digest(evidence)
+    matches = [item for item in evidence["packages"] if item["id"] == package_id]
+    if len(matches) != 1:
+        raise ValueError("Release package unavailable or ambiguous")
+    package = matches[0]
+    if package["scaffold"]:
+        raise ValueError("An empty scaffold is not a deployment candidate")
+    if stage != "dev" and package["type"] != "Managed":
+        raise ValueError("Downstream stages require a managed package")
+    receipt = package["release"]
+    settings = receipt["settings"]
+    archive = tracked_input(bundle, Path("packs") / (package_id + ".zip"))
+    sbom = tracked_input(bundle, Path("release") / (package_id + ".spdx.json"))
+    settings_file = tracked_input(bundle, Path("release") / (package_id + ".settings.json"))
+    for file, digest in ((archive, receipt["sha256"]), (sbom, receipt["sbomSha256"]),
+                         (settings_file, settings["sha256"])):
+        verify_release_digest(file, digest)
+    # Reuse the same bounded real-file inventory; compare the stored receipt with
+    # an independent rebuild of its metadata, never with a second PAC package.
+    with tempfile.TemporaryDirectory(prefix="release-preflight-") as temporary:
+        actual = package_release_receipt(root, archive, package, expected_revision,
+                                         receipt["createdEpoch"], Path(temporary) / "artifact.spdx.json")
+    if actual != {key: value for key, value in receipt.items() if key != "settings"}:
+        raise ValueError("Release inventory does not match actual archive")
+    counts = validate_neutral_settings(read_small(settings_file), settings_expectations(archive))
+    if any(counts[key] != settings[key] for key in counts):
+        raise ValueError("Release settings coverage mismatch")
+    return {"status": "offline-package-verified", "nativeStatus": "unverified",
+            "deploymentAuthorized": False, "packageId": package_id,
+            "sourceCommit": expected_revision, "stage": stage, "type": package["type"],
+            "externalGates": ["owner-and-target-approval", "private-binding-validation",
+                              "dependency-and-layer-readback", "backup-and-recovery-test",
+                              "native-smoke-and-flow-state-tests", "delivery-approval"]}
+
+
+def semantic_release_digest(evidence):
+    """Compare independently qualified source semantics, not ZIP byte equality."""
+    if (not complete_source_packages(evidence)
+            or any(row["severity"] in BLOCKING for row in evidence["findings"])):
+        raise ValueError("Candidate comparison requires complete qualified source evidence")
+    packages = []
+    for package in evidence["packages"]:
+        validate_release_receipt(package, evidence["sourceCommit"])
+        receipt = package["release"]
+        settings = receipt["settings"]
+        packages.append({
+            **{key: package[key] for key in (
+                "id", "source", "solution", "version", "type", "componentCount", "scaffold")},
+            "createdEpoch": receipt["createdEpoch"], "fileCount": receipt["fileCount"],
+            "settings": {key: settings[key] for key in (
+                "status", "environmentVariables", "connectionReferences")},
+        })
+    projection = {"sourceCommit": evidence["sourceCommit"], "counts": evidence["counts"],
+                  "expectedPackageSources": evidence["expectedPackageSources"],
+                  "packages": sorted(packages, key=lambda item: item["id"]),
+                  "findings": sorted(evidence["findings"], key=lambda item: (
+                      item["check"], item["file"], item["rule"], item["severity"], item["detail"]))}
+    return hashlib.sha256(json.dumps(projection, sort_keys=True, separators=(",", ":"),
+                                    allow_nan=False).encode()).hexdigest()
+
+
 def scorecard_report(evidence, sarif_root, source_result, checker_result, *, checker_disabled=False):
     findings = [Finding(**item) for item in evidence.get("findings", [])]
     counts = evidence.get("counts", {})
@@ -572,7 +992,8 @@ def scorecard_report(evidence, sarif_root, source_result, checker_result, *, che
         severity = Counter(item.severity for item in findings if item.check == check)
         inspected = scanned if check == CHECKER else counts.get(check, 0)
         unavailable = (check == CHECKER and (not packages or scanned != len(packages) or checker_result == "skipped")
-                       or check != CHECKER and (source_result != "success" or not counts))
+                       or check != CHECKER and (source_result != "success" or not counts)
+                       or check == STRUCTURE and not complete_source_packages(evidence))
         failed = bool(BLOCKING.intersection(severity)) or (check == CHECKER and checker_result in {"failure", "cancelled"})
         if check == CHECKER and checker_off:
             status, earned = "Not applicable", None
@@ -612,13 +1033,22 @@ def markdown(result):
 
 def validated_source(path):
     evidence = load_json(path)
-    if set(evidence) != {"counts", "packages", "findings"} or set(evidence["counts"]) != set(WEIGHTS):
+    if (set(evidence) != {"counts", "packages", "expectedPackageSources", "sourceCommit", "findings"}
+            or set(evidence["counts"]) != set(WEIGHTS)
+            or not isinstance(evidence["sourceCommit"], str)
+            or not COMMIT_PATTERN.fullmatch(evidence["sourceCommit"])):
         raise ValueError("Invalid local evidence")
     if any(type(number) is not int or number < 0 for number in evidence["counts"].values()):
         raise ValueError("Invalid local check counts")
     ids = [item["id"] for item in evidence["packages"]]
-    if len(ids) != len(set(ids)) or any(not ID_PATTERN.fullmatch(package) for package in ids):
+    expected = evidence["expectedPackageSources"]
+    if (not isinstance(expected, dict) or len(ids) != len(set(ids))
+            or any(not ID_PATTERN.fullmatch(package) for package in ids + list(expected))
+            or any(not isinstance(source, str) or not source for source in expected.values())
+            or any(not isinstance(item["source"], str) or not item["source"] for item in evidence["packages"])):
         raise ValueError("Invalid analysis package inventory")
+    for package in evidence["packages"]:
+        validate_release_receipt(package, evidence["sourceCommit"])
     for row in evidence["findings"]:
         finding = Finding(**row)
         if finding.severity not in PENALTIES or finding.check not in WEIGHTS or finding.check == CHECKER:
@@ -659,8 +1089,18 @@ def main():
     inspect = sub.add_parser("inspect", help="Pack, unpack and inspect tracked source without tenant credentials")
     inspect.add_argument("--root", type=Path, default=Path("."))
     inspect.add_argument("--output", type=Path, required=True)
+    inspect.add_argument("--source-commit", required=True, help="Verified checkout revision")
+    inspect.add_argument("--created-epoch", type=int, required=True, help="Commit timestamp")
     inspect.add_argument("--pac", default="pac", help="Qualified PAC CLI executable")
     inspect.add_argument("--require-managed", action="store_true", help="Require a managed release variant for each solution")
+    verify = sub.add_parser("verify-release", help="Verify a private offline release handoff; never deploy")
+    verify.add_argument("--root", type=Path, default=Path("."))
+    verify.add_argument("--bundle", type=Path, required=True)
+    verify.add_argument("--package-id", required=True)
+    verify.add_argument("--expected-source-commit", required=True)
+    verify.add_argument("--stage", choices=("dev", "test", "prod"), required=True)
+    parity = sub.add_parser("parity", help="Digest complete offline release semantics")
+    parity.add_argument("--source", type=Path, required=True)
     score = sub.add_parser("score", help="Evaluate local findings and Microsoft Checker artifacts")
     score.add_argument("--source", type=Path, required=True)
     score.add_argument("--sarif-dir", type=Path, required=True)
@@ -672,6 +1112,12 @@ def main():
     args = parser.parse_args()
     if args.command == "inspect":
         source_inspection(args)
+    elif args.command == "verify-release":
+        print(json.dumps(verify_release_bundle(
+            args.root.resolve(), args.bundle.resolve(), args.package_id,
+            args.expected_source_commit, args.stage), sort_keys=True))
+    elif args.command == "parity":
+        print(semantic_release_digest(validated_source(args.source)))
     else:
         evaluate(args)
 

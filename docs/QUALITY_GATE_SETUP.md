@@ -1,6 +1,43 @@
 # Frontier Quality Gate
 
-The workflow runs on pull requests targeting `main` and on manual dispatch. It packs and round-trips solution source offline and reports a weighted score and a gate decision. Microsoft Solution Checker is optional. The workflow performs no deployment or flow activation.
+The workflow checks applicability on pull requests targeting `main`, main pushes and manual dispatch. Relevant source/tooling changes and manual dispatches run the full offline solution baseline; unrelated changes skip packing explicitly without dropping the workflow check identities. No deployment or flow activation occurs.
+
+Reviewed root/mode/scaffold profiles live in `portfolio/power-platform-alm.json`. Missing or unclassified roots and incomplete expected package variants fail closed, even when Checker is disabled. The round trip compares XML using the existing Costing comparator, parsed JSON, and exact other component bytes. The comparison admits XML formatting, the existing entity-collection and root-component ordering rules, and absence versus an exactly empty dependency or relationship declaration. It does not ignore nonempty dependency declarations, component attributes or content. Actual PAC serialization differences require narrow regression-tested qualification. An empty reviewed scaffold is not deployable.
+
+## Exact release evidence
+
+Every eligible package is inventoried once it has passed the existing manifest
+and semantic round-trip checks. The shared artifact inventory helper produces
+an SPDX file inventory for the actual ZIP, and source evidence binds its SHA256,
+inventory digest, version, type, component count, scaffold classification and
+checkout revision. The workflow verifies the checked-out commit and clean
+tracked state before inspecting. The caller of a local run must verify its
+revision and working state; supplied revision labels alone are not attestations.
+The Checker input is checked against the source job's exact ZIP digest before
+analysis. Public CI does not upload release packages, logs or SPDX documents;
+private retention remains restricted to an explicitly authorised Checker run.
+File inventory is not resolved-dependency, licensing or deployment acceptance.
+
+PAC generates deployment settings from each actual non-scaffold package with
+`pac solution create-settings --solution-zip ... --settings-file ...`. The
+validator uses the package's declared environment-variable and connection
+reference identities, requires complete unique coverage and exact connector
+identity, and refuses any nonempty binding or unsupported schema. For newer
+PAC output, optional declared display-name, description, type and required-status
+metadata must match the archive; source/generated defaults must remain empty.
+Unknown fields still fail closed. The official minimal settings schema and
+extended metadata shape reported in microsoft/powerplatform-build-tools
+issue 1041 inform this candidate; actual tool-version behavior must pass.
+Only
+validated neutral settings are retained in the local release evidence; the
+public workflow carries digest and counts, not the settings file. Scaffolds
+are explicitly not applicable. This applies the existing Process neutral
+settings boundary to the shared multi-solution release gate; it does not
+replace the Process-specific deployment preparation or its owner checks.
+
+Stacked PAC PRs receive the same offline Frontier tests against their immediate
+base. Retargeting after parent integration must still obtain all receiving-main
+checks; a stacked source result is not permission to merge into its parent.
 
 ## Source coverage
 
@@ -10,9 +47,59 @@ The workflow runs on pull requests targeting `main` and on manual dispatch. It p
 - Canvas checks read tracked YAML or unpack `.msapp` packages with PAC's `SourceCode` layout. They flag more than 500 controls, missing `App.OnError`, more than five collection calls in `App.OnStart`, literal URLs or GUIDs, and likely non-delegation. Confirm delegation in the Maker editor against the actual connector. [Canvas source format](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/power-apps-yaml)
 - The connector linter checks tracked `*.swagger.json` files for Swagger 2.0, HTTPS, local references, unique operation IDs, response definitions and declared authentication. The Microsoft certification process adds functional and submission checks. [Custom connector certification](https://learn.microsoft.com/en-us/connectors/custom-connectors/certification-submission)
 
+## Qualify a newer PAC independently
+
+The working PAC 2.13.1 and exact .NET SDK pin remain unchanged. The Frontier
+workflow runs PAC 2.16.1 on a separate hosted runner when its workflow or ALM
+inventory changes, or when explicitly requested through manual offline
+dispatch. It uses the same exact source revision, pinned action and scorer,
+and checks the actual installed candidate version. Its independent package,
+round-trip, settings and scorecard evidence must pass. The semantic projection
+compares revision, package identities and component/member counts, settings
+coverage, inspected counts and findings; archive, SBOM and settings byte
+digests remain individually verified but are not assumed reproducible across
+tool versions. Only a digest of the baseline projection crosses into the
+candidate job; no packages or detailed candidate artifacts are published.
+Both offline jobs explicitly select .NET SDK 10.0.403 in the disposable checkout
+and verify the installed PAC executable and tool version. The SDK selector is
+untracked, refuses symlinks and does not overwrite an existing selector. A
+preinstalled newer SDK is not evidence of the qualified pin.
+A requested candidate must succeed before the aggregate Frontier job passes;
+a failed or unexpectedly skipped candidate blocks that run. A failure is a
+candidate refusal, not permission to switch the working pin.
+Do not combine candidate qualification with authenticated Checker. PACX remains
+owned by the existing Approve fork toolchain and needs separate supported
+platform qualification.
+
+## Offline release handoff (not deployment)
+
+Reassemble only an authorised private run's matching evidence and package
+files under a local bundle directory: `source.json`, `packs/<id>.zip`,
+`release/<id>.spdx.json` and `release/<id>.settings.json`. Establish the
+source commit independently from the trusted run and check its qualification.
+The following command verifies the exact artifact, reconstructs the bounded
+SPDX inventory, revalidates neutral settings and checks source completeness:
+
+```bash
+.venv-careops-ci/bin/python -B .github/scripts/evaluate-frontier-score.py verify-release \
+  --bundle "$frontier_dir/source" --package-id solution-001 \
+  --expected-source-commit "$(git rev-parse HEAD)" --stage dev
+```
+
+Use an eligible non-scaffold package ID from the actual source evidence.
+The verification refuses scaffold packages and requires managed packages
+for test/prod; it does not permit a deployment. The CI preflight exercises
+each eligible package and an appropriate offline stage. Do not upload the
+bundle to public artifact storage or use local output as a signature or
+independent provenance attestation. Actual targets, settings bindings,
+dependency/layer readback, backup, recovery, native smoke/flow-state tests
+and operational/delivery approvals remain with authorised native owners.
+Reuse the existing Process preparation and N01/N10 rather than inventing
+a second import or promotion route. No automatic deployment is introduced.
+
 ## Enable Microsoft Solution Checker
 
-The gate runs offline by default. Set `FRONTIER_CHECKER_ON_PR=true` to opt in on pull requests, or select **Run Microsoft Solution Checker on main** when dispatching the workflow on `main`. Leave both off until the Checker identity is configured.
+The gate runs offline by default. Checker is a separately authorised private-infrastructure operation: only an explicit main-branch dispatch on a private repository is eligible. Public-repository or other-ref requests fail closed without uploading packages, raw logs or Checker results. Do not enable credentials or provision a new identity under source qualification.
 
 Register a dedicated single-tenant Queensland Health Entra application for Checker. Give it the **PowerApps-Advisor** application permission `Analysis.All` and obtain tenant admin consent. The action authenticates at tenant scope and retains analysis in run artifacts. Select the approved non-production Queensland Health Dataverse environment. [Checker authentication and permissions](https://learn.microsoft.com/en-us/powershell/powerapps/get-started-powerapps-checker?view=pa-ps-latest)
 
@@ -30,18 +117,17 @@ Microsoft's pinned `check-solution` action v1.9.2 authenticates with a client se
 | GitHub variable | Configuration |
 | --- | --- |
 | `FRONTIER_CHECKER_GEO` | Approved regional Checker instance. For example, `Australia` if approved for these packages. |
-| `FRONTIER_CHECKER_ON_PR` | Set to `true` to require Checker on PRs. Unset or `false` disables it. |
 | `FRONTIER_REQUIRE_MANAGED` | Set to `true` when qualifying managed releases. Unset allows unmanaged development packages. |
 | `FRONTIER_UPLOAD_SARIF` | Set to `true` only if the repository supports third-party code scanning uploads. |
-| `FRONTIER_RUNNER` | Optional isolated Ubuntu runner label for trusted jobs, including scorecard publication. Defaults to `ubuntu-latest`. |
+| `FRONTIER_RUNNER` | Optional qualified isolated Ubuntu runner for the authorised private Checker job only. Defaults to `ubuntu-latest`. |
 
-Enable PR credentials only if everyone who can push to a branch can be trusted with the Checker identity, or if the environment requires approval before releasing secrets for PR merge refs. Otherwise, restrict the Checker environment to protected `main` for manual dispatch. Use a fresh runner without shared PAC profiles because the action clears its PAC authentication after each run. Fork and Dependabot PRs receive only the offline checks and a job summary. If Checker is required on PRs, missing coverage fails the gate. [GitHub deployment environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
+PR source/scorecard jobs use hosted runners without Checker credentials. Restrict the separately qualified Checker environment to protected main with required approval. Use a fresh runner without shared PAC profiles because the action clears PAC authentication after each run.
 
-After configuring the environment, enable Checker for a manual test on `main` and test a same-repository PR if PR opt-in is enabled. Confirm that Checker returned evidence for every eligible package and that the `Frontier scorecard` job passed. Enable SARIF uploads only on an eligible private repository with GitHub Code Security. The workflow retains the Microsoft results as private run artifacts when upload is disabled. [GitHub SARIF upload requirements](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file)
+Only after separate approval and qualification, request Checker on protected main in private infrastructure. Confirm complete package evidence before relying on the result. SARIF and detailed artifacts remain private; the public source workflow must not submit them.
 
 ## Run locally
 
-Install PAC 2.13.1 and use the repository's Python 3.15.1 interpreter. The Linux CI jobs provision the .NET 10 SDK required by their PAC install. From the repository root, create the virtual environment if needed and install the locked dependencies. The source inspector uses Git's tracked inventory and reads the working copies of those files. Add new files to the index before inspecting them. [PAC installation](https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction)
+Install PAC 2.13.1 and use the repository's Python 3.15.1 interpreter. The Linux CI jobs provision the .NET 10 SDK required by their PAC install. From the repository root, create the virtual environment if needed and install the locked dependencies. The source inspector uses Git's tracked inventory and reads the working copies of those files. Commit reviewed source first for release evidence; do not label dirty working copies as an exact revision. [PAC installation](https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction)
 
 ```bash
 if [ ! -e .venv-careops-ci ]; then
@@ -50,8 +136,10 @@ fi
 .venv-careops-ci/bin/python --version
 uv pip install --python .venv-careops-ci/bin/python --require-hashes -r requirements-ci.lock
 pac help | sed -n '/^Version:/p'
+git diff --quiet HEAD -- || exit 1
 frontier_dir="$(mktemp -d)"
 .venv-careops-ci/bin/python .github/scripts/evaluate-frontier-score.py inspect \
+  --source-commit "$(git rev-parse HEAD)" --created-epoch "$(git show -s --format=%ct HEAD)" \
   --output "$frontier_dir/source"
 ```
 
