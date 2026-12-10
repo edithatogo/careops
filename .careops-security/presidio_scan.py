@@ -21,7 +21,7 @@ CODE_OR_URL_RE = re.compile(r"```[\s\S]*?```|`[^`\n]+`|https?://\S+")
 CODE_EXTENSIONS = frozenset({
     ".py", ".js", ".mjs", ".ts", ".json", ".xml", ".yml", ".yaml",
     ".ps1", ".sh", ".cs", ".csproj", ".sql", ".pq", ".bpmn",
-    ".html", ".css", ".toml", ".lock", ".ignore", ".txt",
+    ".html", ".css", ".toml", ".lock", ".ignore",
 })
 BOT_EMAIL_RE = re.compile(
     r"(?i)^(?:support@github\.com|noreply@github\.com|[^@\s]+@users\.noreply\.github\.com)$"
@@ -141,6 +141,7 @@ def iter_selected_text(root: Path, tip: str, bases: list[str], policy: dict):
                 or "/conductor/" in name
                 or "/docs/" in name
                 or name in {"CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md", "README.md"}
+                or (Path(name).name.startswith("requirements") and name.endswith(".txt"))
             )
             for identity, content, code_flag in (
                 ("path:" + name + ":" + oid, raw, True),
