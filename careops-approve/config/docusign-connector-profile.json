@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "status": "source-projection-candidate",
+  "provider": "Docusign certified Power Platform connector",
+  "upstreamRepository": "https://github.com/microsoft/PowerPlatformConnectors",
+  "upstreamCommit": "db1779318675bbe7e05dd41410a11d594381c492",
+  "upstreamPath": "certified-connectors/DocuSign/",
+  "upstreamLicense": "MIT",
+  "licenseBlob": "21071075c24599ee98254f702bcfc504cdc275a6",
+  "swaggerBlob": "f991b24815f2563d4aa8fb0bd9ff6021fb3dd062",
+  "apiPropertiesBlob": "84c3ee9faed185430aa1a86071689529a96e89b2",
+  "transformationScriptBlob": "d1f892a5da7549a76cf99d64251afe9f03973d3e",
+  "providerReference": {
+    "repository": "https://github.com/docusign/OpenAPI-Specifications",
+    "commit": "858a3ae59b0edbc8beea4fa3a6d7fe803833dd68",
+    "esignatureSwaggerBlob": "2161e5483484122e328c39e384fa2fd8b6e41297",
+    "connectSchemaBlob": "fda823e1ff2ecd833f933f8c0bab8681a123235b",
+    "qualification": "file-identities-only; full schema and rights review pending"
+  },
+  "operations": [
+    {
+      "id": "SearchListEnvelopes",
+      "method": "get",
+      "path": "/accounts/{accountId}/envelopes/SearchListEnvelopes",
+      "kind": "read",
+      "trigger": null,
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "recipientName",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "recipientEmailId",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "envelopeTitle",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "customFieldName",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "customFieldValue",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "search_text",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "envelopeStatus",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "folder_ids",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "order_by",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "top",
+          "in": "query",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "skip",
+          "in": "query",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "from_date",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "to_date",
+          "in": "query",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "successResponses": {
+        "200": "#/definitions/FilteredEnvelopeListResponse"
+      }
+    },
+    {
+      "id": "GetDocumentsV2",
+      "method": "get",
+      "path": "/accounts/{accountId}/envelopes/{envelopeId}/documents/{documentId}/documentsDownload",
+      "kind": "read",
+      "trigger": null,
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "envelopeId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "documentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "successResponses": {
+        "200": "#/definitions/GetDocumentsResponse"
+      }
+    },
+    {
+      "id": "ListEnvelopeDocuments",
+      "method": "get",
+      "path": "/accounts/{accountId}/envelopes/{envelopeId}/envelopeDocuments",
+      "kind": "read",
+      "trigger": null,
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "envelopeId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "successResponses": {
+        "200": "#/definitions/ListDocumentsResponse"
+      }
+    },
+    {
+      "id": "GetRecipientStatus",
+      "method": "get",
+      "path": "/accounts/{accountId}/envelopes/{envelopeId}/recipients",
+      "kind": "read",
+      "trigger": null,
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "envelopeId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "successResponses": {
+        "200": "#/definitions/ListRecipientsResponse"
+      }
+    },
+    {
+      "id": "GetAuditEvents",
+      "method": "get",
+      "path": "/accounts/{accountId}/envelopes/{envelopeId}/audit_events",
+      "kind": "read",
+      "trigger": null,
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "envelopeId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "successResponses": {
+        "200": "#/definitions/AuditResponse"
+      }
+    },
+    {
+      "id": "GetEnvelopeCustomField",
+      "method": "get",
+      "path": "/accounts/{accountId}/envelopes/{envelopeId}/custom_fields",
+      "kind": "read",
+      "trigger": null,
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "envelopeId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "fieldName",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "successResponses": {
+        "200": "#/definitions/EnvelopeCustomFieldResponse"
+      }
+    },
+    {
+      "id": "GetEnvelopeTemplates",
+      "method": "get",
+      "path": "/accounts/{accountId}/templates",
+      "kind": "read",
+      "trigger": null,
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "successResponses": {
+        "200": "#/definitions/ListTemplatesResponse"
+      }
+    },
+    {
+      "id": "CreateHookEnvelopeV4",
+      "method": "post",
+      "path": "/accounts/{accountId}/connectV4",
+      "kind": "subscribe",
+      "trigger": "single",
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "type": "#/definitions/WebhookRequestV4",
+          "required": true
+        }
+      ],
+      "successResponses": {
+        "201": "object"
+      }
+    },
+    {
+      "id": "CreateOrgHookEnvelope",
+      "method": "post",
+      "path": "/Management/v2/organizations/{organizationId}/connect",
+      "kind": "subscribe",
+      "trigger": "single",
+      "parameters": [
+        {
+          "name": "organizationId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "type": "#/definitions/WebhookRequestV4",
+          "required": true
+        }
+      ],
+      "successResponses": {
+        "201": "object"
+      }
+    }
+  ],
+  "limits": [
+    "Selected operation signatures only; not transitive schema validation.",
+    "Unreviewed source blob cannot pass even if selected signatures are unchanged.",
+    "Subscribe is a native mutation; offline intent validation does not authorize it.",
+    "No outbound envelope/template/reminder operations in this profile.",
+    "Standard licence classification and installed metadata require separate native qualification."
+  ]
+}

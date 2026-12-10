@@ -172,6 +172,24 @@
       "profile": ".careops/module.json",
       "nativeQualification": "not-established-by-catalog",
       "path": "modules/careops-improvement"
+    },
+    {
+      "module": "careops-workforce-recruitment",
+      "repository": "https://github.com/edithatogo/careops",
+      "sourceKind": "integrated-source",
+      "purpose": "Optional logical Workforce recruitment child: offline Lists provisioning, bounded reconciliation and draft flow source; existing approvals, credentialing and BI ownership remain separate.",
+      "profile": ".careops/module.json",
+      "nativeQualification": "not-established-by-catalog",
+      "path": "modules/careops-workforce-recruitment"
+    },
+    {
+      "module": "careops-jmo-workflows",
+      "repository": "https://github.com/edithatogo/careops",
+      "sourceKind": "integrated-source",
+      "purpose": "JMO Workforce intake, Canvas, Dataverse, clinician onboarding, selection-sheet and whole-workbook mirror source with Dataverse and Power BI bridges; deployment bindings live in careops-deployments.",
+      "profile": ".careops/module.json",
+      "nativeQualification": "not-established-by-catalog",
+      "path": "modules/careops-jmo-workflows"
     }
   ]
 }

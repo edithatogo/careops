@@ -31,7 +31,8 @@ OID, Refusal, git = SCAN.OID, SCAN.Refusal, SCAN.git
 iter_selected_text = SCAN.iter_selected_text
 ZERO = "0" * 40
 OBSERVATORY_REVIEWS = "presidio-reviewed-observatory.json"
-REVIEW_FILES = ("presidio-reviewed-findings.json", "presidio-reviewed-costing.json", "presidio-reviewed-decisions.json", "presidio-reviewed-rims.json", OBSERVATORY_REVIEWS)
+REGISTRY_REVIEWS = "presidio-reviewed-registry.json"
+REVIEW_FILES = ("presidio-reviewed-findings.json", "presidio-reviewed-costing.json", "presidio-reviewed-decisions.json", "presidio-reviewed-rims.json", OBSERVATORY_REVIEWS, REGISTRY_REVIEWS)
 REJECT_FILE = "presidio-rejected-source.json"
 SCAN_BATCH_ITEMS = 256
 SCAN_BATCH_BYTES = 1024 * 1024
@@ -281,11 +282,13 @@ def load_reviews(policy: dict) -> dict:
             raise Refusal("linked_review_control")
         raw = path.read_bytes()
         total += len(raw)
-        # The original partitions keep their combined budget. Only this final,
-        # explicitly named review file adds one bounded blob of receipt storage.
+        # The original partitions keep their combined budget. Each explicitly
+        # named additional control adds only one independently bounded blob.
         limit = policy["maxTotalBytes"]
         if name == OBSERVATORY_REVIEWS:
             limit += policy["maxBlobBytes"]
+        elif name == REGISTRY_REVIEWS:
+            limit += 2 * policy["maxBlobBytes"]
         if len(raw) > policy["maxBlobBytes"] or total > limit:
             raise Refusal("review_control_scope_limit")
         rows = _parse_review_rows(raw, policy_hash, policy["maxBlobBytes"], len(policy["entities"]))
@@ -667,7 +670,17 @@ def main() -> int:
             )
         elif not args.ci_tip:
             for tip, old in rows:
-                selection = tip if old == ZERO else old + ".." + tip
+                effective_base = None if old == ZERO else old
+                if effective_base is None and bases:
+                    try:
+                        main_oid = git(root, "rev-parse", "origin/main").decode().strip()
+                        effective_base = git(root, "merge-base", tip, main_oid).decode().strip()
+                    except Refusal:
+                        try:
+                            effective_base = git(root, "merge-base", tip, bases[0]).decode().strip()
+                        except Refusal:
+                            effective_base = None
+                selection = tip if not effective_base else effective_base + ".." + tip
                 run(
                     [
                         "gitleaks",
@@ -690,7 +703,7 @@ def main() -> int:
                     tip,
                 ]
                 run(
-                    command + (["--history"] if old == ZERO else ["--base", old]),
+                    command + (["--base", effective_base] if effective_base else ["--history"]),
                     timeout=LEGACY_AUDIT_TIMEOUT_SECONDS,
                 )
         if not args.ci_tip:

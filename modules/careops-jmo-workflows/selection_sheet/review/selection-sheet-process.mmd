@@ -1,0 +1,47 @@
+%% Projected pilot workflow. Workforce decisions are proposed for team review.
+flowchart TB
+  accTitle: Selection-sheet follow-up
+  accDescr: A one-way workbook refresh and the workforce receipt decision use the same restricted List.
+  subgraph refreshPool["Power Automate · Scheduled workbook refresh"]
+    direction LR
+    Run(("Scheduled<br/>refresh")):::refresh
+    Snapshot["Snapshot working<br/>workbook"]:::refresh
+    Validate["Check pilot rows<br/>and references"]:::refresh
+    Mode{"Run<br/>mode?"}:::choice
+    Update["Update source<br/>fields in List"]:::refresh
+    Audit["Save run<br/>receipt"]:::refresh
+    Logged(("Run<br/>complete")):::refresh
+    Run --> Snapshot
+    Snapshot --> Validate
+    Validate --> Mode
+    Mode -->|Apply| Update
+    Update --> Audit
+    Mode -->|Preview| Audit
+    Audit --> Logged
+  end
+  subgraph workforcePool["Workforce officer · Selection-sheet follow-up"]
+    direction LR
+    Open(("Review<br/>starts")):::workforce
+    Review["Check sheet and<br/>source status"]:::workforce
+    Known{"Sheet<br/>status?"}:::choice
+    Assign["Assign owner<br/>and due date"]:::workforce
+    Receive["Record<br/>receipt date"]:::workforce
+    Closed(("Task<br/>closed")):::workforce
+    Clarify["Clarify with<br/>source owner"]:::workforce
+    Open --> Review
+    Review --> Known
+    Known -->|Outstanding| Assign
+    Assign -->|Sheet arrives| Receive
+    Known -->|Already received| Receive
+    Known -->|Unclear| Clarify
+    Clarify --> Review
+    Receive --> Closed
+  end
+  SourceGuard["Unmatched references go to the run receipt.<br/>Missing rows are reviewed. Blank sheet status means Needs review."]:::note
+  Validate -.- SourceGuard
+  Ownership["Refreshes preserve the follow-up owner, due date, status and receipt date."]:::note
+  Closed -.- Ownership
+  classDef refresh fill:#e4f3ef,stroke:#32706b,color:#173c38
+  classDef workforce fill:#fff,stroke:#476461,color:#203834
+  classDef choice fill:#fff4d7,stroke:#9a6a22,color:#4c391b
+  classDef note fill:#f3f4ed,stroke:#81918a,color:#2e4842

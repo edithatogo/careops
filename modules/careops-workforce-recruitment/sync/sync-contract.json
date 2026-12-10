@@ -1,0 +1,66 @@
+{
+  "version": "0.2.0",
+  "default_mode": "Off",
+  "max_rows": 1000,
+  "projections": {
+    "mirror-cases": {
+      "authority": "Dataverse",
+      "source": "jmow_case",
+      "source_id": "jmow_caseid",
+      "mapping": {
+        "Facility": "jmow_facility",
+        "Service": "jmow_service",
+        "TermRef": "jmow_term",
+        "StateText": "jmow_state"
+      },
+      "source_version": "@odata.etag",
+      "source_modified": "modifiedon"
+    },
+    "mirror-allocations": {
+      "authority": "Dataverse",
+      "source": "jmow_assignment",
+      "source_id": "jmow_assignmentid",
+      "mapping": {
+        "Facility": "jmow_facility",
+        "Service": "jmow_service",
+        "TermRef": "jmow_term",
+        "StateText": "jmow_state",
+        "StartUtc": "jmow_start",
+        "EndUtc": "jmow_end",
+        "FteMilli": "jmow_fte"
+      },
+      "source_version": "@odata.etag",
+      "source_modified": "modifiedon"
+    },
+    "mirror-tasks": {
+      "authority": "Dataverse",
+      "source": "jmow_workitem",
+      "source_id": "jmow_workitemid",
+      "mapping": {
+        "Facility": "jmow_facility",
+        "Service": "jmow_service",
+        "TermRef": "jmow_term",
+        "StateText": "jmow_state",
+        "KindText": "jmow_kind",
+        "DueUtc": "jmow_end"
+      },
+      "source_version": "@odata.etag",
+      "source_modified": "modifiedon"
+    },
+    "migration-queue": {
+      "authority": "Lists",
+      "source": "applications",
+      "source_id": "jmow_key",
+      "mapping": {
+        "Facility": "Facility",
+        "Service": "Service",
+        "ClinicalYear": "ClinicalYear",
+        "CandidateKey": "CandidateKey",
+        "StageText": "RecruitmentStage",
+        "SourceListItemId": "ID"
+      },
+      "source_version": "etag",
+      "source_modified": "Modified"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Dataverse Allocations",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Restricted, read-only Dataverse projection. Sync identity alone writes. Source title, personal details and command fields excluded."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4e237219-8f7f-5547-b223-34475c81ea90}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"jmow_key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{f3a7a011-1a91-5692-8996-bec59018a44a}\" Name=\"ScopeKey\" StaticName=\"ScopeKey\" DisplayName=\"ScopeKey\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{b0d36296-f49c-5a10-bb94-6040136af0cd}\" Name=\"Epoch\" StaticName=\"Epoch\" DisplayName=\"Epoch\" Type=\"Number\" Required=\"TRUE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{dd1176ca-0077-5568-b217-a8df63a75d8b}\" Name=\"Facility\" StaticName=\"Facility\" DisplayName=\"Facility\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4cb99a27-dad8-5016-af4f-86908663b845}\" Name=\"Service\" StaticName=\"Service\" DisplayName=\"Service\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{258eb2db-d537-53fa-b83b-231fc42f227a}\" Name=\"SourceVersion\" StaticName=\"SourceVersion\" DisplayName=\"SourceVersion\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{800c1c93-6fea-5208-9bd5-9f882f024588}\" Name=\"SourceModifiedUtc\" StaticName=\"SourceModifiedUtc\" DisplayName=\"SourceModifiedUtc\" Type=\"DateTime\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{0c722a67-8d4f-5c60-878e-611e3dff7c28}\" Name=\"TermRef\" StaticName=\"TermRef\" DisplayName=\"TermRef\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{d0cac324-3185-506a-83a1-dc01d66be007}\" Name=\"StateText\" StaticName=\"StateText\" DisplayName=\"StateText\" Type=\"Text\" Required=\"FALSE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{a4dbd769-af20-5aaf-aceb-ecba05921129}\" Name=\"StartUtc\" StaticName=\"StartUtc\" DisplayName=\"StartUtc\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{30081407-8b6e-55f7-bccf-924f82bf3cea}\" Name=\"EndUtc\" StaticName=\"EndUtc\" DisplayName=\"EndUtc\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{8215edaa-fdea-5eda-83c2-97f7c7d61333}\" Name=\"FteMilli\" StaticName=\"FteMilli\" DisplayName=\"FteMilli\" Type=\"Number\" Required=\"FALSE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "All mirrored records",
+          "viewFields": [
+            "Title",
+            "Facility",
+            "Service",
+            "TermRef",
+            "StateText",
+            "StartUtc",
+            "EndUtc",
+            "FteMilli",
+            "SourceModifiedUtc"
+          ],
+          "query": "",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        },
+        {
+          "verb": "addSPView",
+          "name": "By state",
+          "viewFields": [
+            "Title",
+            "StateText",
+            "Service",
+            "TermRef",
+            "SourceModifiedUtc"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"StateText\"/><FieldRef Name=\"Service\"/></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": false
+        }
+      ]
+    }
+  ],
+  "version": 1
+}
