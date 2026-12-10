@@ -208,7 +208,7 @@ Use the [project workflow](../../workflow.md) for focused local checks and exact
 
 <a name="t04"></a>
 
-- [ ] **T04 Record delegation, substitution and signing rules**
+- [~] **T04 Record delegation, substitution and signing rules** *(Offline delegation engine, substitution, limit checks, and template register implemented in `intake/delegations.py`, `intake/delegation_rules.template.json`, and `tests/test_delegations.py`; HR instrument and people configuration remain open.)*
   - **Owner** HR delegation owner and workforce lead. **Prerequisites** The current applicable instrument and the release stage matrix from [T02](#t02). **Contracts** [JMO-C06](contracts.md#jmo-c06), [JMO-C07](contracts.md#jmo-c07), [JMO-C10](contracts.md#jmo-c10).
   - **Execute** Record role, service or appointment scope, effective dates, limits, permitted substitute and which actions require the manager, delegate, director or issuer. Reference the exact instrument and retain only the permitted packet.
   - **Pass** A fictional case resolves to a recorded, current decision route, including a return when the route is missing, expired or conflicting. **Hold** Leave decisions and issue pending when the applicable authority cannot be verified.

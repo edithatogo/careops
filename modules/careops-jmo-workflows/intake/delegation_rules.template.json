@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "ruleId": "RULE-MGR-REC",
+      "role": "manager",
+      "service": "*",
+      "appointmentScope": "*",
+      "actions": ["recommend"],
+      "instrumentRef": "INSTRUMENT-TBD",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-12-31",
+      "limits": {"maxFte": 1.0},
+      "primaryHolder": null,
+      "substitutes": []
+    },
+    {
+      "ruleId": "RULE-DEL-APP",
+      "role": "delegate",
+      "service": "*",
+      "appointmentScope": "*",
+      "actions": ["approve", "decline", "return"],
+      "instrumentRef": "INSTRUMENT-TBD",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-12-31",
+      "limits": {"maxFte": 1.0},
+      "primaryHolder": null,
+      "substitutes": []
+    },
+    {
+      "ruleId": "RULE-DIR-ESC",
+      "role": "director",
+      "service": "*",
+      "appointmentScope": "*",
+      "actions": ["escalate", "override"],
+      "instrumentRef": "INSTRUMENT-TBD",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-12-31",
+      "limits": {},
+      "primaryHolder": null,
+      "substitutes": []
+    },
+    {
+      "ruleId": "RULE-ISS-OFR",
+      "role": "issuer",
+      "service": "*",
+      "appointmentScope": "*",
+      "actions": ["issue-offer"],
+      "instrumentRef": "INSTRUMENT-TBD",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-12-31",
+      "limits": {},
+      "primaryHolder": null,
+      "substitutes": []
+    }
+  ]
+}
