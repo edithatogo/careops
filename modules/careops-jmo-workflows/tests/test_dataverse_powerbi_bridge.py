@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,6 +11,7 @@ from selection_sheet.dataverse_bridge import (
     METRICS_HEADERS,
     build_powerbi_metrics_csv,
     project_to_dataverse_cases,
+    write_snapshot_bundle,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -101,6 +103,30 @@ class DataversePowerBIBridgeTests(unittest.TestCase):
             self.assertEqual(len(cols), 14)
             self.assertEqual(cols[4], "Measured")
             self.assertNotEqual(cols[3], "")
+
+    def test_snapshot_bundle_writes_sha256_manifest(self):
+        projection = project_to_dataverse_cases(
+            [{"ApplicationRef": "DEMO-001", "FollowUpStatus": "Received"}],
+            facility="Fictional Hospital",
+            service="Medicine",
+            term="2027-T1",
+            mode="Preview",
+        )
+        csv_text = build_powerbi_metrics_csv(
+            projection,
+            facility="Fictional Hospital",
+            service="Medicine",
+            clinical_year=2027,
+            term_ref="2027-T1",
+            as_of_date="2026-12-10",
+            source_version="0.13.0.2",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest_path = write_snapshot_bundle(projection, csv_text, Path(tmp))
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(manifest["projectedCount"], 1)
+            self.assertEqual(set(manifest["files"]), {"jmow_cases.json", "recruitment-metrics.csv"})
+            self.assertEqual(len(manifest["files"]["jmow_cases.json"]), 64)
 
 
 if __name__ == "__main__":

@@ -150,3 +150,33 @@ def write_powerbi_metrics_csv(path: Path, csv_text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(csv_text, encoding="utf-8")
     return path
+
+
+def write_snapshot_bundle(
+    projection: dict[str, Any],
+    csv_text: str,
+    out_dir: Path,
+) -> Path:
+    """Write immutable Dataverse JSON, Power BI CSV, and SHA-256 MANIFEST.json."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cases_path = out_dir / "jmow_cases.json"
+    metrics_path = out_dir / "recruitment-metrics.csv"
+    cases_bytes = (json.dumps(projection, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    metrics_bytes = csv_text.encode("utf-8")
+    cases_path.write_bytes(cases_bytes)
+    metrics_path.write_bytes(metrics_bytes)
+    manifest = {
+        "schemaVersion": 1,
+        "table": projection["table"],
+        "mode": projection["mode"],
+        "projectedCount": projection["projectedCount"],
+        "heldCount": projection["heldCount"],
+        "recordsDigest": projection["recordsDigest"],
+        "files": {
+            "jmow_cases.json": hashlib.sha256(cases_bytes).hexdigest(),
+            "recruitment-metrics.csv": hashlib.sha256(metrics_bytes).hexdigest(),
+        },
+    }
+    manifest_path = out_dir / "MANIFEST.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return manifest_path

@@ -1,0 +1,47 @@
+name: JMO Workforce Tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'modules/careops-jmo-workflows/**'
+      - 'modules/careops-workforce-recruitment/**'
+      - '.github/workflows/jmo-workforce-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'modules/careops-jmo-workflows/**'
+      - 'modules/careops-workforce-recruitment/**'
+      - '.github/workflows/jmo-workforce-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  jmo-workforce:
+    name: JMO Workforce Python & Node tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Install JMO test dependencies
+        run: |
+          python -m venv .venv-jmo-ci
+          .venv-jmo-ci/bin/python -m pip install --no-cache-dir defusedxml==0.7.1 fastjsonschema==2.22.3
+      - name: Run careops-workforce-recruitment tests
+        working-directory: modules/careops-workforce-recruitment
+        env:
+          PYTHONPATH: .
+        run: ../../.venv-jmo-ci/bin/python -m unittest discover -s tests
+      - name: Run careops-jmo-workflows Python tests
+        working-directory: modules/careops-jmo-workflows
+        run: ../../.venv-jmo-ci/bin/python -m unittest discover -s tests -t .
+      - name: Run careops-jmo-workflows Node tests
+        working-directory: modules/careops-jmo-workflows
+        run: node --test tests/*.test.mjs
