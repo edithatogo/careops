@@ -168,8 +168,8 @@ jobs:
         with:
           pac-version-override: '2.13.1'
       - name: Analyze the packed solution
-        # v1.9.2 selects Solution Checker and HighIssueCount=0 in its implementation.
-        uses: microsoft/powerplatform-actions/check-solution@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
+        # v1.10.0 selects Solution Checker and HighIssueCount=0 in its implementation.
+        uses: microsoft/powerplatform-actions/check-solution@0e44beb5424af932af47250a2568eba4c259e3d8 # v1.10.0
         with:
           environment-url: ${{ secrets.ENVIRONMENT_URL }}
           app-id: ${{ secrets.CLIENT_ID }}

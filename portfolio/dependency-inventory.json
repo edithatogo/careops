@@ -61,7 +61,7 @@
         },
         {
           "path": ".github/workflows/credentialing-cross-module.yml",
-          "sha256": "a8a54d27ac920788d992c3d89b1f186e500e176ea2388237b7c80d4e4bc3a605",
+          "sha256": "56ed436962ff8d2a6e61db869739e18423f6a322369f71dce44661af6c1cd2e9",
           "kind": "workflow"
         },
         {
@@ -91,7 +91,7 @@
         },
         {
           "path": ".github/workflows/development-canary.yml",
-          "sha256": "1ef243da7368c10e3830e11c7c43524cc375ab1641074060ded7479045c7bbee",
+          "sha256": "6d2b44b521a42ea94f85e978a387c9e6f1694abfb27be578a56cb609af1ad7a0",
           "kind": "workflow"
         },
         {
@@ -101,7 +101,7 @@
         },
         {
           "path": ".github/workflows/fcd-source.yml",
-          "sha256": "dd4b6545712305c2e340bd698658df1a60622e909e422d81caf8ec208f962448",
+          "sha256": "683cde57364731af0334817bb368cce4fc9ba418c55010b003c8fa730f480f82",
           "kind": "workflow"
         },
         {
@@ -115,8 +115,18 @@
           "kind": "workflow"
         },
         {
+          "path": ".github/workflows/jmo-workforce-tests.yml",
+          "sha256": "eebda0bdfe07630a266a741401a183892c0b54483ab46ba06a1db1489ee24287",
+          "kind": "workflow"
+        },
+        {
           "path": ".github/workflows/lock-refresh.yml",
-          "sha256": "b19e7af7d0416ef014e16eadff474db4f34d2398507e85b4424559c2dc2c1127",
+          "sha256": "e7919f1a8de23f8a5bacb000bb4696fa5ccbb50cd73d90afa3e6b58f8b32d8b3",
+          "kind": "workflow"
+        },
+        {
+          "path": ".github/workflows/microsoft-alm-offline.yml",
+          "sha256": "a6d9a749377946adf9773dfa682a8e2ef49f1f66442fdd4c28585b24311c85a9",
           "kind": "workflow"
         },
         {
@@ -141,7 +151,7 @@
         },
         {
           "path": ".github/workflows/ppg-package.yml",
-          "sha256": "162677fdf88e885fdd7197ec7e301429ae06bf353604b07302044daef65040b5",
+          "sha256": "2f769342050137d55d84b8280cf8c4687fbb08eb9c67cd693a800d2d8b55ec02",
           "kind": "workflow"
         },
         {
@@ -151,12 +161,12 @@
         },
         {
           "path": ".github/workflows/process-package.yml",
-          "sha256": "edec6d4679a52b548408c4f98fdab8fdfad1352d23e7094c4cc331df98666138",
+          "sha256": "358ab339d62d25ca061d4435c702fb62fc57c59834344ba41b7ee1f2d7190364",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/process.yml",
-          "sha256": "804e54cf76a8efc5519f1ce03cc6819388ce981010462db499458fa75d4cdab0",
+          "sha256": "0f66e728cd6c93f758c874808d991161253230ae512ac336fb5b516a26335494",
           "kind": "workflow"
         },
         {
@@ -181,7 +191,7 @@
         },
         {
           "path": ".github/workflows/rims-platform-contracts.yml",
-          "sha256": "4357f53997d681c52df3fe9ac1ca12e1496b53476722eb4b3b04cf3cbc57178e",
+          "sha256": "be8ffc54f6d09f3d1b7a260a958316a4d2de73ec222ce24f67d1563ae9ec44d3",
           "kind": "workflow"
         },
         {
@@ -191,7 +201,7 @@
         },
         {
           "path": ".github/workflows/solution-quality-gate.yml",
-          "sha256": "5205a89507c8bb604138bacc4c558c017e980ff36072fef35936aea99eea30ac",
+          "sha256": "a5885b188d0454351d0a49f71d63a1dbd2f97356445bf9c3239c47bc6dafd856",
           "kind": "workflow"
         },
         {
@@ -361,12 +371,12 @@
         },
         {
           "path": "modules/careops-decisions/powerplatform/native/DataverseIdentity/CareOps.Decisions.DataverseIdentity.csproj",
-          "sha256": "037cd8fdac3db04fe8f2add8dddca37e24e295d96a7a04fab559b2b6bf5a7051",
+          "sha256": "511d5650ea6a37e341a5caaecfb99553cc3f6f97ea8880a38ad3e91323f3aa55",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-decisions/powerplatform/native/RegisterSchema/CareOps.Decisions.RegisterSchema.csproj",
-          "sha256": "83a83f19599f88a8db8f7810892ab23feb45a251cb808d3542ce569eb7b954d6",
+          "sha256": "88376a4d8ed3cb42f802f2fe582fce6307bb7ec8123c1dfbeae708f0e7873d09",
           "kind": "dependency-declaration"
         },
         {
@@ -427,6 +437,31 @@
         {
           "path": "modules/careops-improvement/pyproject.toml",
           "sha256": "c0d3197d6425591e9c9b11ab25d4cc50cab2ee88c4a8faa004d675edb634a7ad",
+          "kind": "dependency-declaration"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/.python-version",
+          "sha256": "fd81c059718aeb990462ccbf0282b57d9488a7213420e8cc637d3182b6fa7697",
+          "kind": "dependency-declaration"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/dataverse/Plugin/Jmo.Dataverse.csproj",
+          "sha256": "2d584ae0d9eb85f1fc40b24e2db1e5c76d1e345d827ecbee421f471fd90ce46d",
+          "kind": "dependency-declaration"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/dataverse/Rehearsal/Jmo.Rehearsal.csproj",
+          "sha256": "4e47b020b0912fef7353050adf07a37f264583116610faf1a097f192e36f274e",
+          "kind": "dependency-declaration"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/tests/canvas_powerfx/Offline.csproj",
+          "sha256": "3e8fe68098879acfe9fc7a6b13e528a940559687911a2715f87a7b39368fc056",
+          "kind": "dependency-declaration"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/tests/requirements.txt",
+          "sha256": "23e578f4dab3b3cba247a012bc8d12f33040c516cb6790389c3e66e5c130780d",
           "kind": "dependency-declaration"
         },
         {
@@ -561,12 +596,12 @@
         },
         {
           "path": "modules/careops-process/pyproject.toml",
-          "sha256": "79e2631db8e7db7857056882444876d91a3ec6b1c060f3211f315d0557edc1eb",
+          "sha256": "3e9984e4da895e0ad1f49a998849674010b7a0d798291d5f033217b7bd069403",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-process/uv.lock",
-          "sha256": "c80350862fc7788eae7d0f9ef96ad380afdadd5e95df2067392f5ed20260fde8",
+          "sha256": "c46a5cf7237a3f30ce740581db95693bf8db670d982b722c54ed3d7be1ddcd0d",
           "kind": "dependency-declaration"
         },
         {
@@ -646,22 +681,22 @@
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
-          "sha256": "d60b42e3b0fe641cff86b18f1f308a44e0fd51fc7456d13a2099d2aa95e92d45",
+          "sha256": "127496975eced138ceb688dcb0847d6225f7ab9f7477f04528d497ff8895d03d",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.txt",
-          "sha256": "2cd4243a9145f4df3b55e998a4519940b4067d28261a6aec7bc4585847c343ed",
+          "sha256": "17dd9ed4e7e16c9836c72730ecaacfc23d6ff4fb0e7789b2ed767da423172b81",
           "kind": "dependency-declaration"
         },
         {
           "path": "requirements-ci.lock",
-          "sha256": "68aa24b5ea9cf33486f9df8c3afa426a17513ce4d09276eeedb53fc574b5143c",
+          "sha256": "0efd25be65b34ab302c3ba60695fd1d498e8ab8c5ed39e57f246559e02e3695b",
           "kind": "dependency-declaration"
         },
         {
           "path": "requirements-ci.txt",
-          "sha256": "0acbf7e12933be748790814bbd558e294b225a5289a22a373d7f652131c6fb0f",
+          "sha256": "7de26aee00c1bbdefff9dcd2481f83865bacf4494ad27a2ee31d7845115bd7a3",
           "kind": "dependency-declaration"
         },
         {
@@ -4093,7 +4128,7 @@
         {
           "path": "modules/careops-decisions/powerplatform/native/DataverseIdentity/CareOps.Decisions.DataverseIdentity.csproj",
           "package": "System.Text.Json",
-          "version": "10.0.12",
+          "version": "10.0.16",
           "ecosystem": "nuget"
         },
         {
@@ -4123,7 +4158,7 @@
         {
           "path": "modules/careops-decisions/powerplatform/native/RegisterSchema/CareOps.Decisions.RegisterSchema.csproj",
           "package": "System.Text.Json",
-          "version": "10.0.12",
+          "version": "10.0.16",
           "ecosystem": "nuget"
         },
         {
@@ -5145,6 +5180,48 @@
           "package": "python",
           "version": "==3.15.2",
           "ecosystem": "runtime"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/.python-version",
+          "package": "python",
+          "version": "3.15.1",
+          "ecosystem": "runtime"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/dataverse/Plugin/Jmo.Dataverse.csproj",
+          "package": "dotnet-target",
+          "version": "net462",
+          "ecosystem": "runtime"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/dataverse/Plugin/Jmo.Dataverse.csproj",
+          "package": "Microsoft.CrmSdk.CoreAssemblies",
+          "version": "9.0.2.60",
+          "ecosystem": "nuget"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/dataverse/Plugin/Jmo.Dataverse.csproj",
+          "package": "Microsoft.NETFramework.ReferenceAssemblies.net462",
+          "version": "1.0.3",
+          "ecosystem": "nuget"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/dataverse/Rehearsal/Jmo.Rehearsal.csproj",
+          "package": "dotnet-target",
+          "version": "net11.0",
+          "ecosystem": "runtime"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/tests/canvas_powerfx/Offline.csproj",
+          "package": "dotnet-target",
+          "version": "net11.0",
+          "ecosystem": "runtime"
+        },
+        {
+          "path": "modules/careops-jmo-workflows/tests/requirements.txt",
+          "package": "fastjsonschema",
+          "version": "==2.22.3",
+          "ecosystem": "pypi"
         },
         {
           "path": "modules/careops-ppg/.careops-security/shared/5cf006bce6c37c0c15db5d35055e302701a500ad/requirements-ci.lock",
@@ -7525,7 +7602,7 @@
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "hypothesis",
-          "version": "==6.170.9",
+          "version": "==6.170.27",
           "ecosystem": "pypi"
         },
         {
@@ -8767,7 +8844,7 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "hypothesis",
-          "version": "==6.170.9",
+          "version": "==6.170.27",
           "ecosystem": "pypi"
         },
         {
@@ -8995,7 +9072,7 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.txt",
           "package": "hypothesis",
-          "version": "==6.170.9",
+          "version": "==6.170.27",
           "ecosystem": "pypi"
         },
         {
@@ -9049,7 +9126,7 @@
         {
           "path": "requirements-ci.lock",
           "package": "coverage",
-          "version": "==7.17.5",
+          "version": "==7.18.0",
           "ecosystem": "pypi"
         },
         {
@@ -9073,7 +9150,7 @@
         {
           "path": "requirements-ci.lock",
           "package": "hypothesis",
-          "version": "==6.170.17",
+          "version": "==6.170.27",
           "ecosystem": "pypi"
         },
         {
@@ -9277,7 +9354,7 @@
         {
           "path": "requirements-ci.txt",
           "package": "hypothesis",
-          "version": "==6.170.17",
+          "version": "==6.170.27",
           "ecosystem": "pypi"
         },
         {
@@ -9301,7 +9378,7 @@
         {
           "path": "requirements-ci.txt",
           "package": "coverage",
-          "version": "==7.17.5",
+          "version": "==7.18.0",
           "ecosystem": "pypi"
         },
         {
@@ -9561,7 +9638,7 @@
         {
           "path": ".github/workflows/credentialing-cross-module.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -9669,7 +9746,7 @@
         {
           "path": ".github/workflows/development-canary.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -9765,7 +9842,7 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -9795,7 +9872,7 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -9807,13 +9884,13 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -9897,7 +9974,7 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -9937,6 +10014,18 @@
           "immutable": true
         },
         {
+          "path": ".github/workflows/jmo-workforce-tests.yml",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/jmo-workforce-tests.yml",
+          "action": "actions/setup-python",
+          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "immutable": true
+        },
+        {
           "path": ".github/workflows/lock-refresh.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
@@ -9951,13 +10040,25 @@
         {
           "path": ".github/workflows/lock-refresh.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
           "path": ".github/workflows/lock-refresh.yml",
           "action": "actions/upload-artifact",
           "revision": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/microsoft-alm-offline.yml",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/microsoft-alm-offline.yml",
+          "action": "actions/setup-node",
+          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
           "immutable": true
         },
         {
@@ -10017,7 +10118,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -10065,7 +10166,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -10107,7 +10208,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -10137,7 +10238,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -10167,7 +10268,7 @@
         {
           "path": ".github/workflows/process-package.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10203,7 +10304,7 @@
         {
           "path": ".github/workflows/process-package.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10227,7 +10328,7 @@
         {
           "path": ".github/workflows/process.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10239,7 +10340,7 @@
         {
           "path": ".github/workflows/process.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10407,7 +10508,7 @@
         {
           "path": ".github/workflows/solution-quality-gate.yml",
           "action": "microsoft/powerplatform-actions/check-solution",
-          "revision": "59c0b2abadc26618ca914c689ab9dc399da4d6bb",
+          "revision": "0e44beb5424af932af47250a2568eba4c259e3d8",
           "immutable": true
         },
         {
