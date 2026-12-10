@@ -75,24 +75,36 @@ def resolve_authority(
 
     rule = active[0]
     limits = rule.get("limits") or {}
-    if limits.get("maxFte") is not None and case.get("fte") is not None and float(case["fte"]) > float(limits["maxFte"]):
-        return {
-            "status": "returned",
-            "reason": "authority-limit-exceeded",
-            "caseReference": case["caseReference"],
-            "action": action,
-        }
-    if (
-        limits.get("monetaryLimit") is not None
-        and case.get("amount") is not None
-        and float(case["amount"]) > float(limits["monetaryLimit"])
-    ):
-        return {
-            "status": "returned",
-            "reason": "authority-limit-exceeded",
-            "caseReference": case["caseReference"],
-            "action": action,
-        }
+    if limits.get("maxFte") is not None:
+        if case.get("fte") is None:
+            return {
+                "status": "returned",
+                "reason": "authority-limit-input-missing",
+                "caseReference": case["caseReference"],
+                "action": action,
+            }
+        if float(case["fte"]) > float(limits["maxFte"]):
+            return {
+                "status": "returned",
+                "reason": "authority-limit-exceeded",
+                "caseReference": case["caseReference"],
+                "action": action,
+            }
+    if limits.get("monetaryLimit") is not None:
+        if case.get("amount") is None:
+            return {
+                "status": "returned",
+                "reason": "authority-limit-input-missing",
+                "caseReference": case["caseReference"],
+                "action": action,
+            }
+        if float(case["amount"]) > float(limits["monetaryLimit"]):
+            return {
+                "status": "returned",
+                "reason": "authority-limit-exceeded",
+                "caseReference": case["caseReference"],
+                "action": action,
+            }
 
     assignee = rule.get("primaryHolder") or "UNASSIGNED"
     is_substitute = False
@@ -106,6 +118,13 @@ def resolve_authority(
             return {
                 "status": "returned",
                 "reason": "substitute-unavailable",
+                "caseReference": case["caseReference"],
+                "action": action,
+            }
+        if len(subs) > 1:
+            return {
+                "status": "returned",
+                "reason": "conflicting-substitute-authority",
                 "caseReference": case["caseReference"],
                 "action": action,
             }
