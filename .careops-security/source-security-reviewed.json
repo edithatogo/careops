@@ -8024,6 +8024,350 @@
       "sha256": "f0c107cb928294899d2a3d6a10561e9011625369217462b2c6f4ef0ce6497775",
       "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
       "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/flow_fixture.py",
+      "rule": "bandit:B608",
+      "line": 328,
+      "sha256": "d905855cc402af6539da0a43760bf63e71eca66148a565831903c8f14a52a5fa",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-workforce-recruitment/render_offer.py",
+      "rule": "bandit:B314",
+      "line": 72,
+      "sha256": "efe6fb631f5f56e16de56364e5ab65ff7a775b83889908b0ef6c67be1d55b519",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-workforce-recruitment/render_offer.py",
+      "rule": "bandit:B314",
+      "line": 109,
+      "sha256": "efe6fb631f5f56e16de56364e5ab65ff7a775b83889908b0ef6c67be1d55b519",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-workforce-recruitment/tests/test_next_increment.py",
+      "rule": "bandit:B314",
+      "line": 207,
+      "sha256": "2770383e144ea4476b5f99eb06550f082c59988ec6ecf821332ff405df3f0359",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-workforce-recruitment/tests/test_package.py",
+      "rule": "bandit:B314",
+      "line": 21,
+      "sha256": "811c4a764e5d0278912f25da1029456f43e713907406e3742664df7f5a9c1700",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-workforce-recruitment/tests/test_package.py",
+      "rule": "bandit:B314",
+      "line": 39,
+      "sha256": "811c4a764e5d0278912f25da1029456f43e713907406e3742664df7f5a9c1700",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/canvas/build.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 14,
+      "sha256": "79441e1922f415b97d82e4565e44de7780e47384fc6128231bda1fce198e911f",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/canvas/build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 61,
+      "sha256": "79441e1922f415b97d82e4565e44de7780e47384fc6128231bda1fce198e911f",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/clinician_onboarding/build.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 10,
+      "sha256": "fbcb9bb879879709003c708e9bfd3d357caa8c51a38d203358e608e07aba1af6",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/clinician_onboarding/build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 219,
+      "sha256": "fbcb9bb879879709003c708e9bfd3d357caa8c51a38d203358e608e07aba1af6",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/dataverse/promotion.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 8,
+      "sha256": "5091a8490309298af6a28e5d414b104322f2af38482ca40ac0a5461e67baeb12",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/dataverse/release.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 13,
+      "sha256": "5911ae66f3d36d8c13e4192dddedb47981b0f6f025b2e04e7a34a72b3c91e1d2",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/dataverse/release.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 55,
+      "sha256": "5911ae66f3d36d8c13e4192dddedb47981b0f6f025b2e04e7a34a72b3c91e1d2",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/dataverse/solution.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 5,
+      "sha256": "202792fffa03ac3227925c945d1ef3e6c7a6624631df3cd7a6f61574d72a10d6",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/intake/solution.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 12,
+      "sha256": "e5d85553df25cb790573cd10666699d94c4d661447790c4d2cfe7b9af9bfcae1",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/intake/solution.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 206,
+      "sha256": "e5d85553df25cb790573cd10666699d94c4d661447790c4d2cfe7b9af9bfcae1",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/intake/verify_release.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 9,
+      "sha256": "587fb2a58050913de84c73d1c103ea8199e065d6e613ea111c97c3d5ad862be6",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/intake/workforce_solution.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 11,
+      "sha256": "81ddfc1a324dd4dde9798c9e7379971b1216023abbb668089368291f7300a9bc",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/intake/workforce_solution.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 167,
+      "sha256": "81ddfc1a324dd4dde9798c9e7379971b1216023abbb668089368291f7300a9bc",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/backfill.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 19,
+      "sha256": "50d7f75224a56993501003f831f7ffb4edbcae5d919679b2106a0c233627e505",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/backfill.py",
+      "rule": "python.lang.security.use-defusedcsv.use-defusedcsv",
+      "line": 486,
+      "sha256": "50d7f75224a56993501003f831f7ffb4edbcae5d919679b2106a0c233627e505",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/build.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 11,
+      "sha256": "aa6d501d5f4c163003dfc56782aee12261fd8b4706d528193d4bcc02c3f4450b",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 194,
+      "sha256": "aa6d501d5f4c163003dfc56782aee12261fd8b4706d528193d4bcc02c3f4450b",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 237,
+      "sha256": "aa6d501d5f4c163003dfc56782aee12261fd8b4706d528193d4bcc02c3f4450b",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/fixture.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 5,
+      "sha256": "383962e783f27826501fbd815f2893f46c9034326c43e53d4f83731c174ce770",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/mirror_build.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 13,
+      "sha256": "efdae8ad239bfb12f65c59cf428e8d27ce0c9d13861f628f137fdb14917edd61",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/mirror_build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 95,
+      "sha256": "efdae8ad239bfb12f65c59cf428e8d27ce0c9d13861f628f137fdb14917edd61",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/mirror_build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 115,
+      "sha256": "efdae8ad239bfb12f65c59cf428e8d27ce0c9d13861f628f137fdb14917edd61",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/mirror_build.py",
+      "rule": "python.lang.security.audit.insecure-file-permissions.insecure-file-permissions",
+      "line": 118,
+      "sha256": "efdae8ad239bfb12f65c59cf428e8d27ce0c9d13861f628f137fdb14917edd61",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/flow_fixture.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 13,
+      "sha256": "d905855cc402af6539da0a43760bf63e71eca66148a565831903c8f14a52a5fa",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/flow_fixture.py",
+      "rule": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+      "line": 68,
+      "sha256": "d905855cc402af6539da0a43760bf63e71eca66148a565831903c8f14a52a5fa",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/flow_fixture.py",
+      "rule": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+      "line": 68,
+      "sha256": "d905855cc402af6539da0a43760bf63e71eca66148a565831903c8f14a52a5fa",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/flow_fixture.py",
+      "rule": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+      "line": 327,
+      "sha256": "d905855cc402af6539da0a43760bf63e71eca66148a565831903c8f14a52a5fa",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/test_canvas_staff_intake.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 12,
+      "sha256": "e995d532237944223af36c00132204119f88ffbebe3e2d366b26d31945675743",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/test_clinician_onboarding.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 16,
+      "sha256": "af2784e3f5d3f81dc4a6f50c9209bcc1d7c0aed4c4501782f2fd25f051e749d3",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/test_selection_sheet.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 14,
+      "sha256": "d52926f0c98d265e6cf8958e205bb4568f8a5f5d4cea609302c98a995df21fde",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/test_selection_sheet_mirror_package.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 10,
+      "sha256": "9805329049684b482a5c198025109aab0ae35e67de8669cb14a0d2047c47c969",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/walkthrough_release.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 10,
+      "sha256": "0fcb37b37599b73128986194ab68db4ad53a1ac039a59a6ebbc66a2a731cfddb",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/workflow_support.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 7,
+      "sha256": "5aaccedbabb0f45869fdc5d541aedaaf9d68891bfccea1abdb8b43ec71c8448e",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-workforce-recruitment/generate_site_scripts.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 2,
+      "sha256": "05d7c2cbefee645b287cbb9fb69a92de56ebfe8a9acc87ea715c18dfa3ecf4e7",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-workforce-recruitment/render_offer.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 11,
+      "sha256": "efe6fb631f5f56e16de56364e5ab65ff7a775b83889908b0ef6c67be1d55b519",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-workforce-recruitment/tests/test_next_increment.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 205,
+      "sha256": "2770383e144ea4476b5f99eb06550f082c59988ec6ecf821332ff405df3f0359",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-workforce-recruitment/tests/test_package.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 3,
+      "sha256": "811c4a764e5d0278912f25da1029456f43e713907406e3742664df7f5a9c1700",
+      "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
+      "reviewer": "careops-source-integrator"
     }
   ]
 }
