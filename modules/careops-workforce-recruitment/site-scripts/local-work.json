@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Local Work",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Local operational annotations only; no authoritative state or personal data by default. Never sync back. Restricted to same authorised audience as linked record."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{35ece1e3-1600-59b9-aea3-01e251fd2564}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"jmow_key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4485c39b-bcde-5763-a972-9b84425bf838}\" Name=\"ScopeKey\" StaticName=\"ScopeKey\" DisplayName=\"ScopeKey\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{7465cce9-4791-5922-9f33-0dad19c93ea9}\" Name=\"ProjectionKey\" StaticName=\"ProjectionKey\" DisplayName=\"ProjectionKey\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{d021d514-4db4-579d-a1e2-23a7135985a0}\" Name=\"ProjectionKind\" StaticName=\"ProjectionKind\" DisplayName=\"ProjectionKind\" Type=\"Choice\" Required=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Case</CHOICE><CHOICE>Allocation</CHOICE><CHOICE>Task</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{c604f43c-d0ee-54c9-aaf1-91923508da24}\" Name=\"LocalOwner\" StaticName=\"LocalOwner\" DisplayName=\"LocalOwner\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{3d604d9b-9eb1-5e9f-951e-2c044824a33a}\" Name=\"LocalStatus\" StaticName=\"LocalStatus\" DisplayName=\"LocalStatus\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Open</CHOICE><CHOICE>Waiting</CHOICE><CHOICE>Done</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{87f9de76-708d-5876-a18e-91fe1eb9bc63}\" Name=\"LocalDue\" StaticName=\"LocalDue\" DisplayName=\"LocalDue\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{a95a1905-f6c6-5296-bcc0-bbe5bb750268}\" Name=\"LocalNote\" StaticName=\"LocalNote\" DisplayName=\"LocalNote\" Type=\"Note\" Required=\"FALSE\" RichText=\"FALSE\" NumLines=\"8\" AppendOnly=\"FALSE\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Work queue",
+          "viewFields": [
+            "Title",
+            "ProjectionKind",
+            "LocalOwner",
+            "LocalStatus",
+            "LocalDue"
+          ],
+          "query": "",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Activity History",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Searchable local activity records; not tamper-proof. Retain SharePoint versioning and original evidence."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{76bf48c8-0aba-564a-b41d-807bf05a2562}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"Local stable key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" Description=\"Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{8b85179a-2a9a-562b-b069-8787a9f888a6}\" Name=\"ApplicationKey\" StaticName=\"ApplicationKey\" DisplayName=\"Application key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" Description=\"Stable key of target record; application-level reference, not an enforced foreign key.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{1cb9301e-2f7b-57e1-89f3-f36de91db5b1}\" Name=\"EventKind\" StaticName=\"EventKind\" DisplayName=\"Event type\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Note</CHOICE><CHOICE>Contact</CHOICE><CHOICE>Milestone</CHOICE><CHOICE>Correction</CHOICE><CHOICE>Import</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{80c99e20-2a65-54e9-8a85-c0b2e92cf6f2}\" Name=\"EventText\" StaticName=\"EventText\" DisplayName=\"Activity / note text\" Type=\"Note\" Required=\"TRUE\" Description=\"Plain multiline; review for minimum necessary content.\" RichText=\"FALSE\" NumLines=\"8\" AppendOnly=\"FALSE\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{5d77cac7-18d8-5b68-a7d6-6f037345a711}\" Name=\"OriginalAuthor\" StaticName=\"OriginalAuthor\" DisplayName=\"Original author if known\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{d6b3700d-be08-5d8b-bf7e-ce24754caa15}\" Name=\"OccurredAt\" StaticName=\"OccurredAt\" DisplayName=\"Original occurrence if known\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{38c536ec-6519-513a-9f25-6e2cf385377b}\" Name=\"SourceRef\" StaticName=\"SourceRef\" DisplayName=\"Source file / sheet / cell reference\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{607a3c94-c87d-5b4f-8db7-207cd9ce4746}\" Name=\"RecordedAt\" StaticName=\"RecordedAt\" DisplayName=\"Recorded at\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{142f061a-47c5-5162-910b-627dc8f58d3e}\" Name=\"RecordedByRef\" StaticName=\"RecordedByRef\" DisplayName=\"Recorded by reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Activity history",
+          "viewFields": [
+            "Title",
+            "ApplicationKey",
+            "EventKind",
+            "OccurredAt",
+            "OriginalAuthor",
+            "EventText",
+            "SourceRef"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"Created\" Ascending=\"FALSE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

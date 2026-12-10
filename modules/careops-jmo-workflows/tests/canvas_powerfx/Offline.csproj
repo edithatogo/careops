@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.PowerFx.Core" HintPath="$(PacAssemblyDir)/Microsoft.PowerFx.Core.dll" />
+    <Reference Include="Microsoft.PowerFx.Interpreter" HintPath="$(PacAssemblyDir)/Microsoft.PowerFx.Interpreter.dll" />
+    <Reference Include="Microsoft.PowerFx.Json" HintPath="$(PacAssemblyDir)/Microsoft.PowerFx.Json.dll" />
+  </ItemGroup>
+</Project>

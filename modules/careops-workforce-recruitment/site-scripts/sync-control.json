@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Sync Control",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Restricted configuration. No row is seeded; missing/duplicate/invalid control is Off or Hold. Only approved integration admins may edit."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{51cccf08-b54c-5c10-b96f-49ec8c5b4501}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"jmow_key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{bff3e5ec-b571-598c-9b2a-a84ba37bc700}\" Name=\"Authority\" StaticName=\"Authority\" DisplayName=\"Authority\" Type=\"Choice\" Required=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Lists</CHOICE><CHOICE>Dataverse</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{323e335e-bcff-5f31-bee2-d33a2b4fba7f}\" Name=\"Mode\" StaticName=\"Mode\" DisplayName=\"Mode\" Type=\"Choice\" Required=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Off</CHOICE><CHOICE>Observe</CHOICE><CHOICE>Publish</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{441beb95-1537-5658-9c01-253d5f046fa7}\" Name=\"Epoch\" StaticName=\"Epoch\" DisplayName=\"Epoch\" Type=\"Number\" Required=\"TRUE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{f31e5ab1-b203-5282-806a-8c099c8149ad}\" Name=\"Facility\" StaticName=\"Facility\" DisplayName=\"Facility\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{b53f9b0e-c282-5b61-af77-dfc9889c0232}\" Name=\"Service\" StaticName=\"Service\" DisplayName=\"Service\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{238edd8c-bb85-5190-90d4-65c37b80c965}\" Name=\"TermRef\" StaticName=\"TermRef\" DisplayName=\"TermRef\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{9d8f9eb2-d007-578c-a0c3-e4a94ccf6b5b}\" Name=\"ClinicalYear\" StaticName=\"ClinicalYear\" DisplayName=\"ClinicalYear\" Type=\"Number\" Required=\"TRUE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{980cfe50-b53d-5842-b468-3674343cba10}\" Name=\"ApprovalRef\" StaticName=\"ApprovalRef\" DisplayName=\"ApprovalRef\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{f763299b-cc88-5226-ad42-8b9a22cafc16}\" Name=\"RowCap\" StaticName=\"RowCap\" DisplayName=\"RowCap\" Type=\"Number\" Required=\"TRUE\" Min=\"1\" Max=\"1000\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{af8896b0-8489-5554-992a-6511f1ddb3e9}\" Name=\"EnvironmentRef\" StaticName=\"EnvironmentRef\" DisplayName=\"EnvironmentRef\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{a54c14d9-c2b9-56ef-9e4b-b92ecfa90740}\" Name=\"SourceSiteRef\" StaticName=\"SourceSiteRef\" DisplayName=\"SourceSiteRef\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{fb6c2e0e-3959-506c-8c38-ef603f33440c}\" Name=\"DestinationSiteRef\" StaticName=\"DestinationSiteRef\" DisplayName=\"DestinationSiteRef\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Control",
+          "viewFields": [
+            "Title",
+            "Authority",
+            "Mode",
+            "Epoch",
+            "Facility",
+            "Service",
+            "TermRef",
+            "ClinicalYear",
+            "ApprovalRef"
+          ],
+          "query": "",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

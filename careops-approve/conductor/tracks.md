@@ -1,5 +1,11 @@
 # Project Tracks
 
+- [~] **Track: SharePoint-first DocuSign reconciliation and recovery**
+  *Link: [./tracks/docusign_reconciliation_20261203/](./tracks/docusign_reconciliation_20261203/)*
+  Source-only candidate, qualification pending; [#376](https://github.com/edithatogo/careops/issues/376) and
+  [#377](https://github.com/edithatogo/careops/issues/377). Existing mailbox,
+  Process, native and shared harness owners retain their scope.
+
 This file tracks all major tracks for the project. Each track has its own detailed
 plan in its respective folder.
 

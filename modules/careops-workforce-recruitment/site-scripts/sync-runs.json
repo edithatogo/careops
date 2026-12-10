@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Sync Runs",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Restricted aggregate receipts; no names, source payloads, credentials or candidate identifiers in receipts."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{dbec5eb8-5012-55ee-a555-9dd303226b78}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"jmow_key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{3a585b74-3e4b-5a8a-8e34-bd5749748429}\" Name=\"ScopeKey\" StaticName=\"ScopeKey\" DisplayName=\"ScopeKey\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{97cde170-3be9-58f9-8547-f23a46acff88}\" Name=\"Epoch\" StaticName=\"Epoch\" DisplayName=\"Epoch\" Type=\"Number\" Required=\"TRUE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{e8bd3a65-930a-57f5-81da-97532901fffb}\" Name=\"RunMode\" StaticName=\"RunMode\" DisplayName=\"RunMode\" Type=\"Choice\" Required=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Off</CHOICE><CHOICE>Observe</CHOICE><CHOICE>Publish</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4f44482e-61a8-50c6-8cd6-f2a51f10e18c}\" Name=\"Projection\" StaticName=\"Projection\" DisplayName=\"Projection\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{bbeb9899-1ed2-57d1-9e90-c9cb1355a9dc}\" Name=\"RunState\" StaticName=\"RunState\" DisplayName=\"RunState\" Type=\"Choice\" Required=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Off</CHOICE><CHOICE>Observe</CHOICE><CHOICE>Complete</CHOICE><CHOICE>Hold</CHOICE><CHOICE>Partial</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{121d0056-2cc8-504b-808b-918537c91779}\" Name=\"SourceCount\" StaticName=\"SourceCount\" DisplayName=\"SourceCount\" Type=\"Number\" Required=\"FALSE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{097913ab-4539-59da-be47-0e9c2ee74b58}\" Name=\"TargetCount\" StaticName=\"TargetCount\" DisplayName=\"TargetCount\" Type=\"Number\" Required=\"FALSE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{fd80f006-695f-5ded-8f43-1c80363bdd28}\" Name=\"CreateCount\" StaticName=\"CreateCount\" DisplayName=\"CreateCount\" Type=\"Number\" Required=\"FALSE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{b9def44c-b776-5e6c-8dc9-f49816a011dd}\" Name=\"UpdateCount\" StaticName=\"UpdateCount\" DisplayName=\"UpdateCount\" Type=\"Number\" Required=\"FALSE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{38ffa608-9f38-5228-9fac-debf8bfa6e63}\" Name=\"UnchangedCount\" StaticName=\"UnchangedCount\" DisplayName=\"UnchangedCount\" Type=\"Number\" Required=\"FALSE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{c4603330-21f6-5fa2-bdba-c8104fcdae5f}\" Name=\"StartedUtc\" StaticName=\"StartedUtc\" DisplayName=\"StartedUtc\" Type=\"DateTime\" Required=\"TRUE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{40ef56a3-5e11-522d-891f-e401da0540e5}\" Name=\"CompletedUtc\" StaticName=\"CompletedUtc\" DisplayName=\"CompletedUtc\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{0b2ce5f1-7796-53fe-bccc-0bdd1c656f02}\" Name=\"ReasonCode\" StaticName=\"ReasonCode\" DisplayName=\"ReasonCode\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Recent runs",
+          "viewFields": [
+            "Title",
+            "Projection",
+            "RunMode",
+            "RunState",
+            "StartedUtc",
+            "CompletedUtc",
+            "ReasonCode"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"StartedUtc\" Ascending=\"FALSE\"/></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

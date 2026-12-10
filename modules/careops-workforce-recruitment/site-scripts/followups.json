@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Followup Queue",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Internal reminders prepared for review. No external dispatch in MVP."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{0b6da002-1846-5a66-afcb-6ef804df1355}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"Local stable key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" Description=\"Daily queue key R-&lt;canonical task UUID&gt;-&lt;yyyyMMdd&gt; for the standard Lists route. Immutable; never mix with a separate digest key scheme.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{994aa7f7-cbd5-5831-9ece-7166f6f1f304}\" Name=\"TaskKey\" StaticName=\"TaskKey\" DisplayName=\"Task key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" Description=\"Stable key of target record; application-level reference, not an enforced foreign key.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{1a096af6-5081-599f-9307-a0ba951b3e23}\" Name=\"ApplicationKey\" StaticName=\"ApplicationKey\" DisplayName=\"Application key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" Description=\"Stable key of target record; application-level reference, not an enforced foreign key.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{85d11870-cdfc-5751-b15d-045f00d47359}\" Name=\"ReminderCycle\" StaticName=\"ReminderCycle\" DisplayName=\"Reminder cycle (local date and kind)\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{c724e187-e727-5f5a-a99f-b324932b8672}\" Name=\"DueDate\" StaticName=\"DueDate\" DisplayName=\"Due date\" Type=\"DateTime\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{e8e0c3cb-4db2-5baf-80e2-0c8d5c255fdd}\" Name=\"ReviewOwner\" StaticName=\"ReviewOwner\" DisplayName=\"Review owner reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{d027b33f-b1d8-55f2-9da9-58cdf9fbcf9a}\" Name=\"ReviewState\" StaticName=\"ReviewState\" DisplayName=\"Review state\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Pending review</CHOICE><CHOICE>Dismissed</CHOICE><CHOICE>Completed manually</CHOICE><CHOICE>Held</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{4a6244b1-e4df-5752-a71d-d7e38c144417}\" Name=\"DraftText\" StaticName=\"DraftText\" DisplayName=\"Internal draft text\" Type=\"Note\" Required=\"TRUE\" RichText=\"FALSE\" NumLines=\"8\" AppendOnly=\"FALSE\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{0169bbd9-16a6-5bce-974f-4488b078086d}\" Name=\"EvidenceRef\" StaticName=\"EvidenceRef\" DisplayName=\"Resolution evidence reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Reminders awaiting review",
+          "viewFields": [
+            "Title",
+            "TaskKey",
+            "ApplicationKey",
+            "DueDate",
+            "ReviewOwner",
+            "DraftText"
+          ],
+          "query": "<Where><Eq><FieldRef Name=\"ReviewState\" /><Value Type=\"Choice\">Pending review</Value></Eq></Where><OrderBy><FieldRef Name=\"DueDate\" Ascending=\"TRUE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

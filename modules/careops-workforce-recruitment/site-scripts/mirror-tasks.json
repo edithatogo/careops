@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Dataverse Tasks",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Restricted, read-only Dataverse projection. Sync identity alone writes. Source title, personal details and command fields excluded."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{d967e397-4cab-5248-bd41-5a4d6c470af6}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"jmow_key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{438aa1e1-8666-5029-92c6-71bb5d0a6e5b}\" Name=\"ScopeKey\" StaticName=\"ScopeKey\" DisplayName=\"ScopeKey\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{c9f236a1-3144-5ab3-b068-f181612e994c}\" Name=\"Epoch\" StaticName=\"Epoch\" DisplayName=\"Epoch\" Type=\"Number\" Required=\"TRUE\" Decimals=\"0\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{442d9713-d8f4-5fd1-8c50-69de43b079f3}\" Name=\"Facility\" StaticName=\"Facility\" DisplayName=\"Facility\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{46119391-55cd-59c9-98e5-1ce3f9e7482d}\" Name=\"Service\" StaticName=\"Service\" DisplayName=\"Service\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{2d7d224c-e756-5083-9676-450ce3edcd71}\" Name=\"SourceVersion\" StaticName=\"SourceVersion\" DisplayName=\"SourceVersion\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{68abe82e-3834-5723-87c1-5100c4dfa381}\" Name=\"SourceModifiedUtc\" StaticName=\"SourceModifiedUtc\" DisplayName=\"SourceModifiedUtc\" Type=\"DateTime\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{9ace2130-9894-546d-bb06-fcaded44940b}\" Name=\"TermRef\" StaticName=\"TermRef\" DisplayName=\"TermRef\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{b5fdf7cc-e48f-5171-b8c5-4f4ad4025e57}\" Name=\"StateText\" StaticName=\"StateText\" DisplayName=\"StateText\" Type=\"Text\" Required=\"FALSE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{0b9fae89-f356-5a8f-9965-66014018da8e}\" Name=\"KindText\" StaticName=\"KindText\" DisplayName=\"KindText\" Type=\"Text\" Required=\"FALSE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{31a2ceb1-a51b-534d-9bca-56f8ade92cca}\" Name=\"DueUtc\" StaticName=\"DueUtc\" DisplayName=\"DueUtc\" Type=\"DateTime\" Required=\"FALSE\" Indexed=\"TRUE\" Format=\"DateTime\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "All mirrored records",
+          "viewFields": [
+            "Title",
+            "Facility",
+            "Service",
+            "TermRef",
+            "StateText",
+            "KindText",
+            "DueUtc",
+            "SourceModifiedUtc"
+          ],
+          "query": "",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        },
+        {
+          "verb": "addSPView",
+          "name": "By state",
+          "viewFields": [
+            "Title",
+            "StateText",
+            "Service",
+            "TermRef",
+            "SourceModifiedUtc"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"StateText\"/><FieldRef Name=\"Service\"/></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "By due date",
+          "viewFields": [
+            "Title",
+            "KindText",
+            "StateText",
+            "DueUtc",
+            "Service"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"DueUtc\"/></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": false
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

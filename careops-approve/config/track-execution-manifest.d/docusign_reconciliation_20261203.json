@@ -1,0 +1,52 @@
+{
+  "trackId": "docusign_reconciliation_20261203",
+  "firstPendingTask": "DS-00A: qualify authored scoped receipt and connector source candidate; coordinate historical backfill owner",
+  "startFiles": [
+    "conductor/tracks/docusign_reconciliation_20261203/spec.md",
+    "conductor/tracks/docusign_reconciliation_20261203/plan.md",
+    "flows/outlook-historical-backfill.contract.json",
+    "flows/outlook-historical-backfill.definition.json",
+    "flows/imported-source-record-review.contract.json",
+    "docs/sharepoint-data-contracts.md",
+    "docs/docusign-source-candidate.md",
+    "config/docusign-connector-profile.json",
+    "config/docusign-sharepoint.example.json",
+    "reference/docusign_reconciliation.py",
+    "reference/docusign_connector_contract.py"
+  ],
+  "writeScope": [
+    "conductor/tracks/docusign_reconciliation_20261203/",
+    "config/track-execution-manifest.d/docusign_reconciliation_20261203.json",
+    "contracts/docusign-observation.schema.json",
+    "contracts/docusign-capture-receipt.schema.json",
+    "config/docusign-connector-profile.json",
+    "config/docusign-sharepoint.example.json",
+    "reference/docusign_reconciliation.py",
+    "reference/docusign_connector_contract.py",
+    "tests/reference/test_docusign_reconciliation.py",
+    "tests/reference/test_docusign_connector_contract.py",
+    "docs/docusign-source-candidate.md",
+    "SOURCE_PROVENANCE.json"
+  ],
+  "validationCommands": [
+    "pwsh -NoProfile -File ./scripts/Test-TrackExecutionManifest.ps1",
+    "pwsh -NoProfile -File ./scripts/Test-OutlookHistoricalBackfill.ps1",
+    "pwsh -NoProfile -File ./scripts/Test-OutlookHistoricalBackfillDefinition.ps1",
+    "pwsh -NoProfile -File ./scripts/Test-OutlookHistoricalBackfillEvidence.ps1",
+    "\"$REPO_PYTHON\" ../portfolio-scripts/run_tests.py --runner unittest --mode focused --tests-root tests/reference test_docusign_reconciliation.py test_docusign_connector_contract.py"
+  ],
+  "prerequisites": [
+    "Coordinate #171/#172/#250 and existing shared frontier/PAC owners; use exact current main and qualified managed checkout",
+    "Provider operation documentation, approved synthetic fixture scope and exact connector metadata before native work"
+  ],
+  "tenantGate": true,
+  "stopConditions": [
+    "Guarded checkout unavailable or pre-push refuses",
+    "Overlap with existing owner or unqualified connector operation",
+    "Any live read/write, outbound send, template mutation or activation without applicable explicit scope",
+    "Any real source data, tenant bindings or credentials in Git"
+  ],
+  "issues": {
+    "github": "https://github.com/edithatogo/careops/issues/376"
+  }
+}
