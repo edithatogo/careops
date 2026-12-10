@@ -7,7 +7,8 @@ import shutil
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, canonicalize, register_namespace, tostring
 from zipfile import ZipFile
 
 TITLE = "CareOps Workforce"
@@ -49,8 +50,8 @@ def revised_casework(original, actions):
 
 
 def merge_sources(base, extras, actions):
-    manifest = ET.parse(base / "Other/Solution.xml")
-    custom = ET.parse(base / "Other/Customizations.xml")
+    manifest = SafeET.parse(base / "Other/Solution.xml")
+    custom = SafeET.parse(base / "Other/Customizations.xml")
     solution = manifest.find("SolutionManifest")
     solution.find("Version").text = REVIEWED_VERSION if actions else VERSION
     if actions:
@@ -61,11 +62,11 @@ def merge_sources(base, extras, actions):
         "description", "Workforce recruitment, selection-sheet receipts and clinician screening."
     )
     for extra in extras:
-        part = ET.parse(extra / "Other/Solution.xml").find("SolutionManifest")
+        part = SafeET.parse(extra / "Other/Solution.xml").find("SolutionManifest")
         if part.findtext("Publisher/UniqueName") != solution.findtext("Publisher/UniqueName"):
             raise ValueError("Publisher differs from the retained component owner")
         append_unique(solution.find("RootComponents"), part.find("RootComponents"), root_key)
-        refs = ET.parse(extra / "Other/Customizations.xml").find("connectionreferences")
+        refs = SafeET.parse(extra / "Other/Customizations.xml").find("connectionreferences")
         append_unique(custom.find("connectionreferences"), refs, lambda r: r.attrib["connectionreferencelogicalname"].casefold())
         for folder in ("Workflows", "environmentvariabledefinitions"):
             for item in (extra / folder).rglob("*"):
@@ -80,7 +81,7 @@ def merge_sources(base, extras, actions):
 
 
 def xml_signature(element):
-    return ET.canonicalize(ET.tostring(element), strip_text=True)
+    return canonicalize(tostring(element), strip_text=True)
 
 
 def verify(inputs, archive, readback, settings, actions=None):
@@ -90,7 +91,7 @@ def verify(inputs, archive, readback, settings, actions=None):
         assert packed.testzip() is None
         for filename in inputs:
             with ZipFile(filename) as part:
-                manifest = ET.fromstring(part.read("solution.xml")).find("SolutionManifest")
+                manifest = SafeET.fromstring(part.read("solution.xml")).find("SolutionManifest")
                 for root in manifest.find("RootComponents"):
                     key = root_key(root)
                     assert key not in roots, key
@@ -101,7 +102,7 @@ def verify(inputs, archive, readback, settings, actions=None):
                     if actions and member == CASEWORK_FILE:
                         content = revised_casework(content, actions)
                     payloads[member] = sha(content)
-                doc = ET.fromstring(part.read("customizations.xml"))
+                doc = SafeET.fromstring(part.read("customizations.xml"))
                 for tag in ("Workflows", "connectionreferences"):
                     section = doc.find(tag)
                     for item in section:
@@ -113,13 +114,13 @@ def verify(inputs, archive, readback, settings, actions=None):
                     base_custom = xml_signature(doc)
                     publisher = xml_signature(manifest.find("Publisher"))
         assert {m: sha(packed.read(m)) for m in set(packed.namelist()) - AGGREGATES} == payloads
-        manifest = ET.fromstring(packed.read("solution.xml")).find("SolutionManifest")
+        manifest = SafeET.fromstring(packed.read("solution.xml")).find("SolutionManifest")
         assert (manifest.findtext("UniqueName"), manifest.findtext("Version"), manifest.findtext("Managed")) == (SOLUTION, version, "0")
         assert manifest.find("LocalizedNames/LocalizedName[@languagecode='1033']").get("description") == TITLE
         assert xml_signature(manifest.find("Publisher")) == publisher
         packed_roots = manifest.find("RootComponents")
         assert len(packed_roots) == len(roots) and {root_key(e): e.attrib for e in packed_roots} == roots
-        doc = ET.fromstring(packed.read("customizations.xml"))
+        doc = SafeET.fromstring(packed.read("customizations.xml"))
         flows = doc.find("Workflows")
         assert len(flows) == 15 and all((e.findtext("StateCode"), e.findtext("StatusCode")) == ("0", "1") for e in flows)
         for flow in flows:

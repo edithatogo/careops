@@ -9,7 +9,8 @@ import sys
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZipFile
 
 from selection_sheet import build as base
@@ -43,7 +44,7 @@ def source(folder, headers=HEADERS):
                         PROFILES={"create-only": VERSION}, flow_payload=lambda profile: flow_payload(headers)):
         base.source(folder)
     manifest = folder / "Other/Solution.xml"
-    tree = ET.parse(manifest)
+    tree = SafeET.parse(manifest)
     tree.find(".//Descriptions/Description").set("description", "Offline source-only workbook mirror candidate.")
     save_xml(manifest, tree.getroot())
 
@@ -104,9 +105,9 @@ def build(out, pac, *, headers=HEADERS, private=False, header_hash=None):
             assert package.testzip() is None
             assert json.loads(package.read("Workflows/" + WF_FILENAME)) == payload
             assert package.read(VARIABLE_FILE).startswith(b"<environmentvariabledefinition ")
-            workflow = ET.fromstring(package.read("customizations.xml")).find(".//Workflow")
+            workflow = SafeET.fromstring(package.read("customizations.xml")).find(".//Workflow")
             assert (workflow.get("WorkflowId"), workflow.findtext("StateCode"), workflow.findtext("StatusCode")) == (bracket(FLOW_ID), "0", "1")
-            manifest = ET.fromstring(package.read("solution.xml")).find("SolutionManifest")
+            manifest = SafeET.fromstring(package.read("solution.xml")).find("SolutionManifest")
             assert manifest.findtext("UniqueName") == SOLUTION
             assert sorted(x.get("type") for x in manifest.findall("RootComponents/RootComponent")) == ["10039", "10039", "29", "380"]
         save_json(release / "flow-definition.json", payload["properties"]["definition"])

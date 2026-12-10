@@ -8,7 +8,8 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZipFile
 
 from canvas.intake_flow import FLOW_ID, PARAMETER, RECEIPT_COLUMNS, intake
@@ -83,7 +84,7 @@ class CanvasIntakeTests(unittest.TestCase):
         package = os.environ.get("JMO_STAFF_ZIP")
         if package:
             with ZipFile(package) as archive:
-                root = ET.fromstring(archive.read("customizations.xml"))
+                root = SafeET.fromstring(archive.read("customizations.xml"))
                 indexed = {
                     flow.attrib["WorkflowId"].strip("{}").lower(): flow
                     for flow in root.findall(".//Workflow")

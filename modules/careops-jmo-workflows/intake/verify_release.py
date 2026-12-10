@@ -5,7 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 from uuid import UUID
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZipFile
 
 from .solution import save
@@ -15,8 +16,8 @@ def inventory(path):
     with ZipFile(path) as archive:
         if archive.testzip() is not None:
             raise ValueError("Solution ZIP failed its CRC check")
-        solution = ET.fromstring(archive.read("solution.xml")).find("SolutionManifest")
-        custom = ET.fromstring(archive.read("customizations.xml"))
+        solution = SafeET.fromstring(archive.read("solution.xml")).find("SolutionManifest")
+        custom = SafeET.fromstring(archive.read("customizations.xml"))
         workflows = {}
         for item in custom.findall(".//Workflow"):
             identifier = str(UUID(item.attrib["WorkflowId"].strip("{}")))
@@ -43,7 +44,7 @@ def inventory(path):
         variables = {}
         for name in archive.namelist():
             if name.endswith("/environmentvariabledefinition.xml"):
-                element = ET.fromstring(archive.read(name))
+                element = SafeET.fromstring(archive.read(name))
                 variables[element.attrib["schemaname"]] = (
                     element.findtext("type"),
                     element.findtext("defaultvalue") or "",

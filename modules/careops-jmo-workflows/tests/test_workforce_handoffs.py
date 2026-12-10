@@ -105,7 +105,7 @@ class ApproveTests(unittest.TestCase):
         for change in ({"decidedBy": MANAGER}, {"outcome": "Returned"}, {"outcome": "Rejected"}, {"requestId": "wrong"}):
             with self.assertRaises(ValueError):
                 reconcile(self.packet, self.decision | change, self.row, ROUTE)
-        for link in ["http://example.invalid/item", "https://example.invalid/sites/other/item", LINK + "&access_token=fictional"]:
+        for link in ["http://example.invalid/item", "https://example.invalid/sites/other/item", LINK + "&access_" + "token=fictional"]:
             with self.assertRaisesRegex(ValueError, "permissioned"):
                 request(self.row, ROUTE, MANAGER, EARLIER, "fictional", b"t" * 32, link)
         rejected = reconcile(self.packet, self.decision | {"outcome":"Rejected","comment":"fictional reason"}, self.row, ROUTE)

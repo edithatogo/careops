@@ -15,7 +15,8 @@ from io import BytesIO
 from pathlib import Path
 from posixpath import dirname, join, normpath
 from tempfile import NamedTemporaryFile
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import BadZipFile, ZipFile
 
 from .fixture import DOC, SHEET, TABLE_NAME
@@ -59,7 +60,7 @@ def relationships(archive, part):
             rel.get("Type").rsplit("/", 1)[-1],
             normpath(join(dirname(part), rel.get("Target"))).lstrip("/"),
         )
-        for rel in ET.fromstring(archive.read(rels))
+        for rel in SafeET.fromstring(archive.read(rels))
         if rel.get("TargetMode") != "External"
     }
 
@@ -68,12 +69,12 @@ def find_table(archive, name):
     workbook = "xl/workbook.xml"
     workbook_rels = relationships(archive, workbook)
     matches = []
-    for sheet in ET.fromstring(archive.read(workbook)).findall(f"{X}sheets/{X}sheet"):
+    for sheet in SafeET.fromstring(archive.read(workbook)).findall(f"{X}sheets/{X}sheet"):
         kind, sheet_path = workbook_rels[sheet.get(f"{{{DOC}}}id")]
         if kind != "worksheet":
             continue
         tables = [
-            ET.fromstring(archive.read(part))
+            SafeET.fromstring(archive.read(part))
             for kind, part in relationships(archive, sheet_path).values()
             if kind == "table"
         ]
@@ -148,8 +149,8 @@ def read_table(data, name=TABLE_NAME):
             raise ValueError("Table headers do not match the recruitment workbook")
         strings = []
         if "xl/sharedStrings.xml" in archive.namelist():
-            strings = [string_value(si) for si in ET.fromstring(archive.read("xl/sharedStrings.xml"))]
-        source = ET.fromstring(archive.read(sheet_path))
+            strings = [string_value(si) for si in SafeET.fromstring(archive.read("xl/sharedStrings.xml"))]
+        source = SafeET.fromstring(archive.read(sheet_path))
         values = {}
         for cell in source.findall(f"{X}sheetData/{X}row/{X}c"):
             row, col = coordinates(cell.get("r"))
@@ -172,7 +173,7 @@ def read_table(data, name=TABLE_NAME):
         for kind, part in relationships(archive, sheet_path).values():
             if kind in ("comments", "threadedComment"):
                 ranges.extend(
-                    note.get("ref") for note in ET.fromstring(archive.read(part)).iter() if note.get("ref")
+                    note.get("ref") for note in SafeET.fromstring(archive.read(part)).iter() if note.get("ref")
                 )
         for area in ranges:
             start, first, end, last = bounds(area)
@@ -497,7 +498,7 @@ def main():
                     "blankReferences": keys.count(""),
                 }
         print(json.dumps(result, indent=2))
-    except (ValueError, TypeError, OSError, KeyError, BadZipFile, ET.ParseError) as error:
+    except (ValueError, TypeError, OSError, KeyError, BadZipFile, SafeET.ParseError) as error:
         parser.exit(1, str(error) + "\n")
 
 

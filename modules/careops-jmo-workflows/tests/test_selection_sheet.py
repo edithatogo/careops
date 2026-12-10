@@ -10,7 +10,8 @@ from datetime import UTC, datetime
 from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZipFile
 
 from selection_sheet.build import WF_FILENAME
@@ -46,9 +47,9 @@ def read_table(data, name):
     ns = {"x": SHEET}
     with ZipFile(BytesIO(data)) as archive:
         assert archive.testzip() is None
-        table = ET.fromstring(archive.read("xl/tables/table1.xml"))
+        table = SafeET.fromstring(archive.read("xl/tables/table1.xml"))
         assert table.get("name") == name
-        records = ET.fromstring(archive.read("xl/worksheets/sheet1.xml")).findall("x:sheetData/x:row", ns)
+        records = SafeET.fromstring(archive.read("xl/worksheets/sheet1.xml")).findall("x:sheetData/x:row", ns)
         cells = [[c.findtext("x:is/x:t", default="", namespaces=ns) for c in row] for row in records]
         assert [c.get("name") for c in table.findall("x:tableColumns/x:tableColumn", ns)] == cells[0]
         return [dict(zip(cells[0], row, strict=True)) for row in cells[1:]]

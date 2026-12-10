@@ -9,7 +9,8 @@ import tempfile
 from datetime import UTC, datetime
 from hashlib import sha256
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZipFile
 
 from .schema import (
@@ -68,7 +69,7 @@ def require(condition, reason):
 
 def verify_steps(customizations, roots, identity, version):
     source = registered_steps(version)
-    expected = {path.stem: ET.parse(path).getroot() for path in source}
+    expected = {path.stem: SafeET.parse(path).getroot() for path in source}
     steps = customizations.findall("SdkMessageProcessingSteps/SdkMessageProcessingStep")
     root_ids = [item.get("id") for item in roots if item.get("type") == "92"]
     require(
@@ -121,7 +122,7 @@ def verify_package(zip_path, unpacked, assembly, identity, version, managed):
             ),
             "Legacy runtime entries present",
         )
-        manifest = ET.fromstring(archive.read("solution.xml")).find("SolutionManifest")
+        manifest = SafeET.fromstring(archive.read("solution.xml")).find("SolutionManifest")
         require(
             manifest.findtext("UniqueName") == SOLUTION
             and manifest.findtext("Publisher/UniqueName") == PUBLISHER,
@@ -131,7 +132,7 @@ def verify_package(zip_path, unpacked, assembly, identity, version, managed):
             manifest.findtext("Version") == version and manifest.findtext("Managed") == str(int(managed)),
             "Incorrect solution version or mode",
         )
-        customizations = ET.fromstring(archive.read("customizations.xml"))
+        customizations = SafeET.fromstring(archive.read("customizations.xml"))
         require(not list(customizations.find("Workflows")), "Packaged workflows found")
         roots = manifest.findall("RootComponents/RootComponent")
         require(
@@ -208,7 +209,7 @@ def verify_package(zip_path, unpacked, assembly, identity, version, managed):
         )
         for name, api in COMMANDS.items():
             path = unpacked / "customapis" / api
-            action = ET.parse(path / "customapi.xml").getroot()
+            action = SafeET.parse(path / "customapi.xml").getroot()
             require(
                 action.get("uniquename") == api
                 and action.findtext("isfunction") == "0"
@@ -216,7 +217,7 @@ def verify_package(zip_path, unpacked, assembly, identity, version, managed):
                 and action.findtext("plugintypeid/plugintypeid") == identifier("plugin-type", PLUGIN),
                 f"Command binding changed for {api}",
             )
-            request = ET.parse(
+            request = SafeET.parse(
                 path / "customapirequestparameters/DraftId/customapirequestparameter.xml"
             ).getroot()
             require(
@@ -224,7 +225,7 @@ def verify_package(zip_path, unpacked, assembly, identity, version, managed):
                 f"Invalid {api} input",
             )
             responses = {
-                child.parent.name: ET.parse(child).getroot().findtext("type")
+                child.parent.name: SafeET.parse(child).getroot().findtext("type")
                 for child in path.glob("customapiresponseproperties/*/customapiresponseproperty.xml")
             }
             require(

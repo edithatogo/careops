@@ -6,7 +6,8 @@ import re
 import tempfile
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZipFile
 
 from walkthrough_editions import canonical, digest, editions, locked, read, write_json
@@ -40,7 +41,7 @@ def as_inventory(rows, key):
 
 def package_inventory(path):
     def xml(archive, name):
-        return ET.fromstring(archive.read(name))
+        return SafeET.fromstring(archive.read(name))
 
     with ZipFile(path) as archive:
         names = archive.namelist()

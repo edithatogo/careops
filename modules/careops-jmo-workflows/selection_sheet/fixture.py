@@ -1,7 +1,8 @@
 """Minimal synthetic Office Open XML named table for the connector rehearsal."""
 
 from io import BytesIO
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from .flow import FIELDS
@@ -49,9 +50,9 @@ def fictional_rows():
 
 
 def relationships(*links):
-    root = ET.Element("Relationships", xmlns=PACKAGE)
+    root = Element("Relationships", xmlns=PACKAGE)
     for number, (kind, target) in enumerate(links, 1):
-        ET.SubElement(root, "Relationship", Id=f"rId{number}", Type=f"{DOC}/{kind}", Target=target)
+        SubElement(root, "Relationship", Id=f"rId{number}", Type=f"{DOC}/{kind}", Target=target)
     return root
 
 
@@ -68,19 +69,19 @@ def workbook(rows, *, headings=FIELDS, heading_row=1, first_column=1):
 
     letters = [column(first_column + index) for index in range(len(headings))]
     extent = f"{letters[0]}{heading_row}:{letters[-1]}{heading_row + len(rows)}"
-    sheet = ET.Element("worksheet", {"xmlns": SHEET, "xmlns:r": DOC})
-    data = ET.SubElement(sheet, "sheetData")
+    sheet = Element("worksheet", {"xmlns": SHEET, "xmlns:r": DOC})
+    data = SubElement(sheet, "sheetData")
     for i, cells in enumerate(
         [headings, *([row.get(h, "") for h in headings] for row in rows)], heading_row
     ):
-        record = ET.SubElement(data, "row", r=str(i))
+        record = SubElement(data, "row", r=str(i))
         for letter, value in zip(letters, cells, strict=True):
-            cell = ET.SubElement(record, "c", r=f"{letter}{i}", t="inlineStr")
-            ET.SubElement(ET.SubElement(cell, "is"), "t").text = value
-    ET.SubElement(ET.SubElement(sheet, "tableParts", count="1"), "tablePart", {"r:id": "rId1"})
-    book = ET.Element("workbook", {"xmlns": SHEET, "xmlns:r": DOC})
-    ET.SubElement(ET.SubElement(book, "sheets"), "sheet", {"name": "Pilot", "sheetId": "1", "r:id": "rId1"})
-    table = ET.Element(
+            cell = SubElement(record, "c", r=f"{letter}{i}", t="inlineStr")
+            SubElement(SubElement(cell, "is"), "t").text = value
+    SubElement(SubElement(sheet, "tableParts", count="1"), "tablePart", {"r:id": "rId1"})
+    book = Element("workbook", {"xmlns": SHEET, "xmlns:r": DOC})
+    SubElement(SubElement(book, "sheets"), "sheet", {"name": "Pilot", "sheetId": "1", "r:id": "rId1"})
+    table = Element(
         "table",
         xmlns=SHEET,
         id="1",
@@ -89,11 +90,11 @@ def workbook(rows, *, headings=FIELDS, heading_row=1, first_column=1):
         ref=extent,
         totalsRowShown="0",
     )
-    ET.SubElement(table, "autoFilter", ref=extent)
-    columns = ET.SubElement(table, "tableColumns", count=str(len(headings)))
+    SubElement(table, "autoFilter", ref=extent)
+    columns = SubElement(table, "tableColumns", count=str(len(headings)))
     for pos, name in enumerate(headings, 1):
-        ET.SubElement(columns, "tableColumn", id=str(pos), name=name)
-    ET.SubElement(
+        SubElement(columns, "tableColumn", id=str(pos), name=name)
+    SubElement(
         table,
         "tableStyleInfo",
         name="TableStyleLight9",
@@ -102,20 +103,20 @@ def workbook(rows, *, headings=FIELDS, heading_row=1, first_column=1):
         showRowStripes="1",
         showColumnStripes="0",
     )
-    types = ET.Element("Types", xmlns=TYPES)
-    ET.SubElement(
+    types = Element("Types", xmlns=TYPES)
+    SubElement(
         types,
         "Default",
         Extension="rels",
         ContentType="application/vnd.openxmlformats-package.relationships+xml",
     )
-    ET.SubElement(types, "Default", Extension="xml", ContentType="application/xml")
+    SubElement(types, "Default", Extension="xml", ContentType="application/xml")
     for path, kind in (
         ("xl/workbook.xml", "sheet.main"),
         ("xl/worksheets/sheet1.xml", "worksheet"),
         ("xl/tables/table1.xml", "table"),
     ):
-        ET.SubElement(
+        SubElement(
             types,
             "Override",
             PartName="/" + path,
@@ -132,5 +133,5 @@ def workbook(rows, *, headings=FIELDS, heading_row=1, first_column=1):
             "xl/worksheets/_rels/sheet1.xml.rels": relationships(("table", "../tables/table1.xml")),
             "xl/tables/table1.xml": table,
         }.items():
-            archive.writestr(path, ET.tostring(element, encoding="utf-8", xml_declaration=True))
+            archive.writestr(path, tostring(element, encoding="utf-8", xml_declaration=True))
     return output.getvalue()

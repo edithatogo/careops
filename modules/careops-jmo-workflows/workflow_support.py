@@ -3,7 +3,8 @@
 import hashlib
 import json
 from uuid import UUID, uuid5
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, indent, register_namespace, tostring
 
 SP = "shared_sharepointonline"
 NAMESPACE = UUID("871aa68a-fc57-49ca-9907-71bb3fef4ecd")
@@ -75,7 +76,7 @@ def bracket(value):
 
 
 def node(parent, tag, content=None, **attributes):
-    child = ET.SubElement(parent, tag, attributes)
+    child = SubElement(parent, tag, attributes)
     if content is not None:
         child.text = str(content)
     return child
@@ -92,8 +93,8 @@ def localized(parent, value, container="LocalizedNames", item="LocalizedName"):
 
 def save_xml(path, root, *, xml_declaration=True):
     path.parent.mkdir(parents=True, exist_ok=True)
-    ET.indent(root)
-    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=xml_declaration)
+    indent(root)
+    ElementTree(root).write(path, encoding="utf-8", xml_declaration=xml_declaration)
 
 
 def save_json(path, value):

@@ -4,7 +4,8 @@ import argparse
 import json
 import os
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZipFile
 
 from .release import BASELINE, PRIVATE, ROOT, digest, require, write_json
@@ -16,7 +17,7 @@ TEST_BASELINE = ROOT / ".private/alm/v0.5.0.1/JMORecruitmentBootstrap_0_5_0_1_ma
 
 def inventory(path, version, managed):
     with ZipFile(path) as archive:
-        manifest = ET.fromstring(archive.read("solution.xml")).find("SolutionManifest")
+        manifest = SafeET.fromstring(archive.read("solution.xml")).find("SolutionManifest")
         require(
             manifest.findtext("UniqueName") == SOLUTION
             and manifest.findtext("Publisher/UniqueName") == PUBLISHER,
@@ -30,7 +31,7 @@ def inventory(path, version, managed):
             (int(item.get("type")), item.get("id", "").strip("{}").lower(), item.get("schemaName", ""))
             for item in manifest.findall("RootComponents/RootComponent")
         }
-        actual = ET.fromstring(archive.read("customizations.xml"))
+        actual = SafeET.fromstring(archive.read("customizations.xml"))
         flows = {
             item.get("WorkflowId", "").strip("{}").lower(): item.findtext("StateCode")
             for item in actual.findall("Workflows/Workflow")
@@ -50,7 +51,7 @@ def entries(components):
 
 
 def query(name, attributes):
-    fetch = ET.Element("fetch", mapping="logical")
+    fetch = Element("fetch", mapping="logical")
     entity = node(fetch, "entity", name=name)
     for attribute in attributes.split():
         node(entity, "attribute", name=attribute)

@@ -8,7 +8,8 @@ import sys
 import tempfile
 from pathlib import Path
 from uuid import NAMESPACE_URL, UUID, uuid5
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, indent, register_namespace, tostring
 from zipfile import ZipFile
 
 from workflow_support import digest
@@ -25,12 +26,12 @@ BASE_HASH = "1d5cbcb69bd705aa865b1f405aede1edbd16a4726688d4b57d1653366ac35a71"
 LOCAL_INTAKE_ID = "0EB804B5-FBA4-51EA-8710-85507F0E2CBB"
 CAMPAIGN_ID = uuid5(NAMESPACE_URL, "urn:jmo:recruitment:authorised-campaign-intake:1")
 CASEWORK_ID = uuid5(NAMESPACE_URL, "urn:jmo:recruitment:case-handoffs:1")
-ET.register_namespace("xsi", "http://www.w3.org/2001/XMLSchema-instance")
+register_namespace("xsi", "http://www.w3.org/2001/XMLSchema-instance")
 
 
 def xml(path, element, *, declaration=True):
-    ET.indent(element)
-    ET.ElementTree(element).write(path, encoding="utf-8", xml_declaration=declaration)
+    indent(element)
+    ElementTree(element).write(path, encoding="utf-8", xml_declaration=declaration)
 
 
 def workflow(src, baseline, meta, pos, identifier, title, definition):
@@ -55,7 +56,7 @@ def workflow(src, baseline, meta, pos, identifier, title, definition):
     wdl.update(actions=actions, triggers={"When_received": trigger})
     file = f"JMOFlow{pos:02d}-{str(identifier).upper()}.json"
     save(src / "Workflows" / file, flow)
-    meta = ET.fromstring(meta)
+    meta = SafeET.fromstring(meta)
     meta.set("WorkflowId", "{" + str(identifier) + "}")
     meta.set("Name", title)
     meta.find("JsonFileName").text = "/Workflows/" + file
@@ -101,7 +102,7 @@ def build(out, pac):
         original = next((src / "Workflows").glob("JMOFlow08-*.json"))
         payload = json.loads(original.read_bytes())
         metadata = Path(str(original) + ".data.xml").read_bytes()
-        forms_id = UUID(ET.fromstring(metadata).get("WorkflowId").strip("{}"))
+        forms_id = UUID(SafeET.fromstring(metadata).get("WorkflowId").strip("{}"))
         variables = workflow(
             src, payload, metadata, 8, forms_id, "JMO local application intake", flows.forms()
         )
@@ -120,12 +121,12 @@ def build(out, pac):
         for number, title in recruitment.TITLES.items():
             source = next((src / "Workflows").glob(f"JMOFlow{number:02}-*.json"))
             original_meta = Path(str(source) + ".data.xml").read_bytes()
-            identifier = UUID(ET.fromstring(original_meta).get("WorkflowId").strip("{}"))
+            identifier = UUID(SafeET.fromstring(original_meta).get("WorkflowId").strip("{}"))
             variables |= workflow(
                 src, payload, original_meta, number, identifier, title, recruitment.recruitment(number)
             )
         custom_file = src / "Other/Customizations.xml"
-        custom_tree = ET.parse(custom_file).getroot()
+        custom_tree = SafeET.parse(custom_file).getroot()
         references = custom_tree.find("connectionreferences")
         shared = {"jmow_flow08_sharepointonline", "jmow_flow08_microsoftforms"}
         for ref in list(references):
@@ -133,7 +134,7 @@ def build(out, pac):
                 references.remove(ref)
         xml(custom_file, custom_tree)
         solution = src / "Other/Solution.xml"
-        solution_tree = ET.parse(solution).getroot()
+        solution_tree = SafeET.parse(solution).getroot()
         sm = solution_tree.find("SolutionManifest")
         assert sm.findtext("UniqueName") == "JMORecruitmentBootstrap"
         sm.find("Version").text = VERSION
@@ -143,17 +144,17 @@ def build(out, pac):
         )
         roots = sm.find("RootComponents")
         for component in (CAMPAIGN_ID, CASEWORK_ID):
-            ET.SubElement(roots, "RootComponent", type="29", id="{" + str(component) + "}", behavior="0")
+            SubElement(roots, "RootComponent", type="29", id="{" + str(component) + "}", behavior="0")
         for ref in sorted(shared):
-            ET.SubElement(roots, "RootComponent", type="10039", schemaName=ref, behavior="0")
+            SubElement(roots, "RootComponent", type="10039", schemaName=ref, behavior="0")
         for name in sorted(variables):
             schema = "jmow_" + name
-            ET.SubElement(roots, "RootComponent", type="380", schemaName=schema, behavior="0")
+            SubElement(roots, "RootComponent", type="380", schemaName=schema, behavior="0")
             folder = src / "environmentvariabledefinitions" / schema
             folder.mkdir(parents=True)
-            env = ET.Element("environmentvariabledefinition", schemaname=schema)
-            ET.SubElement(
-                ET.SubElement(env, "displayname", default=name),
+            env = Element("environmentvariabledefinition", schemaname=schema)
+            SubElement(
+                SubElement(env, "displayname", default=name),
                 "label",
                 description=name,
                 languagecode="1033",
@@ -165,7 +166,7 @@ def build(out, pac):
                 ("secretstore", "0"),
                 ("type", "100000000"),
             ]:
-                ET.SubElement(env, k).text = v
+                SubElement(env, k).text = v
             xml(folder / "environmentvariabledefinition.xml", env, declaration=False)
         xml(solution, solution_tree)
         zipfile = stage / ZIP_NAME
@@ -219,7 +220,7 @@ def build(out, pac):
         off = []
         with ZipFile(zipfile) as packed, ZipFile(next(BASE.glob("*.zip"))) as old:
             assert packed.testzip() is None
-            custom = ET.fromstring(packed.read("customizations.xml"))
+            custom = SafeET.fromstring(packed.read("customizations.xml"))
             for item in custom.findall(".//Workflow"):
                 if item.findtext("StateCode") == "0" and item.findtext("StatusCode") == "1":
                     off.append(item.get("WorkflowId"))

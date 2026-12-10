@@ -12,7 +12,8 @@ from copy import deepcopy
 from io import BytesIO
 from pathlib import Path
 from threading import Barrier, Lock
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZipFile
 
 from clinician_onboarding.build import FLOW_IDS, load_package
@@ -301,17 +302,17 @@ class SharePointFixture:
 
 class PackageReadbackTests(unittest.TestCase):
     def test_follows_solution_metadata_for_native_export_names(self):
-        metadata = ET.Element("ImportExportXml")
-        workflows = ET.SubElement(metadata, "Workflows")
+        metadata = Element("ImportExportXml")
+        workflows = SubElement(metadata, "Workflows")
         expected = {kind: definition(kind) for kind in CHECKS}
         package = BytesIO()
         with ZipFile(package, "w") as archive:
             for kind, workflow_id in FLOW_IDS.items():
                 name = f"Workflows/Native{kind}-{workflow_id.upper()}.json"
-                item = ET.SubElement(workflows, "Workflow", WorkflowId="{" + workflow_id.upper() + "}")
-                ET.SubElement(item, "JsonFileName").text = "/" + name
+                item = SubElement(workflows, "Workflow", WorkflowId="{" + workflow_id.upper() + "}")
+                SubElement(item, "JsonFileName").text = "/" + name
                 archive.writestr(name, json.dumps({"properties": {"definition": expected[kind]}}))
-            archive.writestr("customizations.xml", ET.tostring(metadata))
+            archive.writestr("customizations.xml", tostring(metadata))
         self.assertEqual(load_package(package), expected)
 
 

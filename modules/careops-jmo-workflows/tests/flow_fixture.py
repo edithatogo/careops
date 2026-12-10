@@ -9,7 +9,8 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 from urllib.parse import urlsplit
 from uuid import NAMESPACE_URL, UUID, uuid5
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 
 from intake.contracts import KEY_FIELD, LIST_FIELDS, list_columns
 from intake.recruitment import TITLES
@@ -30,7 +31,7 @@ def packaged_flows(archive):
     """Read inactive definitions through their manifest entries in local and native packages."""
     numbers = {UUID(LOCAL_INTAKE_ID): 8, CAMPAIGN_ID: 10, CASEWORK_ID: 11}
     titles = {title: number for number, title in TITLES.items()}
-    root = ET.fromstring(archive.read("customizations.xml"))
+    root = SafeET.fromstring(archive.read("customizations.xml"))
     flows = {}
     for node in root.findall(".//Workflows/Workflow"):
         member = (node.findtext("JsonFileName") or "").lstrip("/")

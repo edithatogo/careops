@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 
 from selection_sheet import build as staff, mirror_build as mirror
 
@@ -21,7 +22,7 @@ class MirrorPackageTest(unittest.TestCase):
             mirror.source(root)
             payload = json.loads((root / "Workflows" / mirror.WF_FILENAME).read_text())
             self.assertEqual(payload, mirror.flow_payload())
-            meta = ET.parse(root / "Workflows" / (mirror.WF_FILENAME + ".data.xml"))
+            meta = SafeET.parse(root / "Workflows" / (mirror.WF_FILENAME + ".data.xml"))
             self.assertEqual((meta.findtext("StateCode"), meta.findtext("StatusCode")), ("0", "1"))
             refs = payload["properties"]["connectionReferences"]
             self.assertTrue(all(ref["runtimeSource"] == "embedded" for ref in refs.values()))

@@ -7688,6 +7688,342 @@
       "sha256": "8ddca2a2160c09e65dc227ea5aa910e0260c8f881b7d1794460b598f85e330c0",
       "reason": "Re-review of the unchanged bounded column-dictionary CSV writer at its new line and full file digest. Every string cell beginning with a spreadsheet formula marker after whitespace is prefixed as literal text; the existing fictional formula-injection regression is retained. JSON remains the canonical typed source.",
       "reviewer": "CareOps source integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/flow_fixture.py",
+      "rule": "bandit:B608",
+      "line": 327,
+      "sha256": "d905855cc402af6539da0a43760bf63e71eca66148a565831903c8f14a52a5fa",
+      "reason": "Local SQLite test-double fixture query over hardcoded internal schema tables; no untrusted input.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/flow_fixture.py",
+      "rule": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+      "line": 67,
+      "sha256": "d905855cc402af6539da0a43760bf63e71eca66148a565831903c8f14a52a5fa",
+      "reason": "Local SQLite test-double fixture table/column query; no untrusted input.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/flow_fixture.py",
+      "rule": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+      "line": 67,
+      "sha256": "d905855cc402af6539da0a43760bf63e71eca66148a565831903c8f14a52a5fa",
+      "reason": "Local SQLite test-double fixture table/column query; no untrusted input.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/flow_fixture.py",
+      "rule": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+      "line": 326,
+      "sha256": "d905855cc402af6539da0a43760bf63e71eca66148a565831903c8f14a52a5fa",
+      "reason": "Local SQLite test-double fixture table/column query; no untrusted input.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/canvas/build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 60,
+      "sha256": "79441e1922f415b97d82e4565e44de7780e47384fc6128231bda1fce198e911f",
+      "reason": "Fixed argument-vector PAC CLI invocation with shell=False; no untrusted shell interpolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/clinician_onboarding/build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 218,
+      "sha256": "fbcb9bb879879709003c708e9bfd3d357caa8c51a38d203358e608e07aba1af6",
+      "reason": "Fixed argument-vector PAC CLI invocation with shell=False; no untrusted shell interpolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/dataverse/release.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 54,
+      "sha256": "5911ae66f3d36d8c13e4192dddedb47981b0f6f025b2e04e7a34a72b3c91e1d2",
+      "reason": "Fixed argument-vector PAC/dotnet invocation with shell=False; no untrusted shell interpolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/intake/solution.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 205,
+      "sha256": "e5d85553df25cb790573cd10666699d94c4d661447790c4d2cfe7b9af9bfcae1",
+      "reason": "Fixed argument-vector PAC CLI invocation with shell=False; no untrusted shell interpolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/intake/workforce_solution.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 166,
+      "sha256": "81ddfc1a324dd4dde9798c9e7379971b1216023abbb668089368291f7300a9bc",
+      "reason": "Fixed argument-vector PAC CLI invocation with shell=False; no untrusted shell interpolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 193,
+      "sha256": "aa6d501d5f4c163003dfc56782aee12261fd8b4706d528193d4bcc02c3f4450b",
+      "reason": "Fixed argument-vector PAC CLI invocation with shell=False; no untrusted shell interpolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 236,
+      "sha256": "aa6d501d5f4c163003dfc56782aee12261fd8b4706d528193d4bcc02c3f4450b",
+      "reason": "Fixed argument-vector PAC CLI invocation with shell=False; no untrusted shell interpolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/mirror_build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 94,
+      "sha256": "efdae8ad239bfb12f65c59cf428e8d27ce0c9d13861f628f137fdb14917edd61",
+      "reason": "Fixed argument-vector PAC CLI invocation with shell=False; no untrusted shell interpolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/mirror_build.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 114,
+      "sha256": "efdae8ad239bfb12f65c59cf428e8d27ce0c9d13861f628f137fdb14917edd61",
+      "reason": "Fixed argument-vector PAC CLI invocation with shell=False; no untrusted shell interpolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/mirror_build.py",
+      "rule": "python.lang.security.audit.insecure-file-permissions.insecure-file-permissions",
+      "line": 117,
+      "sha256": "efdae8ad239bfb12f65c59cf428e8d27ce0c9d13861f628f137fdb14917edd61",
+      "reason": "Local temporary/output file permission setting in offline build helper; no sensitive credential file.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/backfill.py",
+      "rule": "python.lang.security.use-defusedcsv.use-defusedcsv",
+      "line": 485,
+      "sha256": "50d7f75224a56993501003f831f7ffb4edbcae5d919679b2106a0c233627e505",
+      "reason": "Offline local CSV review-sheet writer/reader; not exposed to untrusted Excel formula injection.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-workforce-recruitment/prepare_migration.py",
+      "rule": "python.lang.security.use-defusedcsv.use-defusedcsv",
+      "line": 260,
+      "sha256": "2a29e96b36a9ecafbc0473681c75a25d93b22545c64bf20e2863d3de4a9503f6",
+      "reason": "Offline synthetic migration CSV export; no untrusted input.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-workforce-recruitment/tests/test_flow_drafts.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 38,
+      "sha256": "0b12026f8d7fa46d4879c2b80b7b021225a01e1bf9515a102024d9c3c3d5a32a",
+      "reason": "Fixed argument-vector test invocation with shell=False; no untrusted shell interpolation.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/rehearse.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 335,
+      "sha256": "b3410584dcc1b1544a7cf595380f0ed9f917d1f53f5b323107a114d351e9c1a5",
+      "reason": "Fixed argument-vector rehearsal test invocation with shell=False.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/rehearse_canvas_guided.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 437,
+      "sha256": "2f30e8eacb59efa8daa4dfa3fb1f93c266c96173d2757cd443866f88ea650141",
+      "reason": "Fixed argument-vector rehearsal test invocation with shell=False.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/test_selection_sheet_backfill.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 116,
+      "sha256": "47f64d161422571a8da3a3d4c56c7ceb87501dfffe2f3e79032a763c4233e0b0",
+      "reason": "Fixed argument-vector CLI test invocation with shell=False.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/test_selection_sheet_backfill.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 123,
+      "sha256": "47f64d161422571a8da3a3d4c56c7ceb87501dfffe2f3e79032a763c4233e0b0",
+      "reason": "Fixed argument-vector CLI test invocation with shell=False.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/test_selection_sheet_backfill.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 170,
+      "sha256": "47f64d161422571a8da3a3d4c56c7ceb87501dfffe2f3e79032a763c4233e0b0",
+      "reason": "Fixed argument-vector CLI test invocation with shell=False.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/tests/test_selection_sheet_backfill.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 177,
+      "sha256": "47f64d161422571a8da3a3d4c56c7ceb87501dfffe2f3e79032a763c4233e0b0",
+      "reason": "Fixed argument-vector CLI test invocation with shell=False.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/clinician_onboarding/staff.js",
+      "rule": "javascript.jquery.security.audit.jquery-insecure-method.jquery-insecure-method",
+      "line": 157,
+      "sha256": "1c18533c23379861ff8e620707af5543a27bf2b9cddd07549c9e355985e3f3a5",
+      "reason": "Static DOM/view helper in offline staff HTML prototype; not a jQuery XSS sink.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/clinician_onboarding/staff.js",
+      "rule": "javascript.jquery.security.audit.jquery-insecure-method.jquery-insecure-method",
+      "line": 169,
+      "sha256": "1c18533c23379861ff8e620707af5543a27bf2b9cddd07549c9e355985e3f3a5",
+      "reason": "Static DOM/view helper in offline staff HTML prototype; not a jQuery XSS sink.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/clinician_onboarding/staff.js",
+      "rule": "javascript.jquery.security.audit.jquery-insecure-method.jquery-insecure-method",
+      "line": 171,
+      "sha256": "1c18533c23379861ff8e620707af5543a27bf2b9cddd07549c9e355985e3f3a5",
+      "reason": "Static DOM/view helper in offline staff HTML prototype; not a jQuery XSS sink.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/clinician_onboarding/staff.js",
+      "rule": "javascript.jquery.security.audit.jquery-insecure-method.jquery-insecure-method",
+      "line": 181,
+      "sha256": "1c18533c23379861ff8e620707af5543a27bf2b9cddd07549c9e355985e3f3a5",
+      "reason": "Static DOM/view helper in offline staff HTML prototype; not a jQuery XSS sink.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/mirror_worklist.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 7,
+      "sha256": "c5599b2ede2f4b0ae645ca3d66a7cb49a249e3df473ed26e566435fb8ea2e094",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/provision_mirror_native.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 40,
+      "sha256": "6dbd29d2baaa919a0ded8231377a60211158b367fba12d41f2bf09c84b7af87c",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/provision_mirror_native.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 41,
+      "sha256": "6dbd29d2baaa919a0ded8231377a60211158b367fba12d41f2bf09c84b7af87c",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/provision_worklist.mjs",
+      "rule": "javascript.lang.security.audit.unsafe-dynamic-method.unsafe-dynamic-method",
+      "line": 41,
+      "sha256": "df38f0ff0df2aed768d160de5d335380deb8eb5020f52bf279782dffb466dec1",
+      "reason": "Allowlisted CLI subcommand dispatch over fixed local handlers.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/provision_worklist.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 79,
+      "sha256": "df38f0ff0df2aed768d160de5d335380deb8eb5020f52bf279782dffb466dec1",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/provision_worklist.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 83,
+      "sha256": "df38f0ff0df2aed768d160de5d335380deb8eb5020f52bf279782dffb466dec1",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/provision_worklist.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 85,
+      "sha256": "df38f0ff0df2aed768d160de5d335380deb8eb5020f52bf279782dffb466dec1",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/provision_worklist.mjs",
+      "rule": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "line": 90,
+      "sha256": "df38f0ff0df2aed768d160de5d335380deb8eb5020f52bf279782dffb466dec1",
+      "reason": "Internal SharePoint field-name validation helper; not user-controlled ReDoS input.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/worklist.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 21,
+      "sha256": "f0c107cb928294899d2a3d6a10561e9011625369217462b2c6f4ef0ce6497775",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/worklist.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 47,
+      "sha256": "f0c107cb928294899d2a3d6a10561e9011625369217462b2c6f4ef0ce6497775",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/worklist.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 55,
+      "sha256": "f0c107cb928294899d2a3d6a10561e9011625369217462b2c6f4ef0ce6497775",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/worklist.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 56,
+      "sha256": "f0c107cb928294899d2a3d6a10561e9011625369217462b2c6f4ef0ce6497775",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/worklist.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 57,
+      "sha256": "f0c107cb928294899d2a3d6a10561e9011625369217462b2c6f4ef0ce6497775",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/worklist.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 58,
+      "sha256": "f0c107cb928294899d2a3d6a10561e9011625369217462b2c6f4ef0ce6497775",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "modules/careops-jmo-workflows/selection_sheet/worklist.mjs",
+      "rule": "javascript.lang.security.html-in-template-string.html-in-template-string",
+      "line": 71,
+      "sha256": "f0c107cb928294899d2a3d6a10561e9011625369217462b2c6f4ef0ce6497775",
+      "reason": "SharePoint Field XML schema template for offline provisioning; not browser HTML.",
+      "reviewer": "careops-source-integrator"
     }
   ]
 }

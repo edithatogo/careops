@@ -10,7 +10,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 from uuid import NAMESPACE_URL, UUID, uuid5
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZipFile
 
 from intake.casework import casework
@@ -351,9 +352,9 @@ def add_app(src, scratch, pac, logical, app, binding, retained, *, workforce=Fal
         "CdsDependencies": json.dumps({"cdsdependencies": deps}), "IsCustomizable": 1, "BackgroundImageUri": f"/CanvasApps/{icon.name}",
         "DocumentUri": f"/CanvasApps/{destination.name}",
     }
-    node = ET.Element("CanvasApp")
+    node = Element("CanvasApp")
     for key, value in attrs.items():
-        ET.SubElement(node, key).text = str(value)
+        SubElement(node, key).text = str(value)
     xml(canvas_dir / f"{logical}.meta.xml", node)
     return inspect_app(destination, logical, screens, repeats, sources.values() if binding else ())
 
@@ -405,17 +406,17 @@ def verify_control(saved, expected):
 def add_variable(src, roots, name, label, kind, parent=None):
     folder = src / "environmentvariabledefinitions" / name
     folder.mkdir()
-    body = ET.Element("environmentvariabledefinition", schemaname=name)
-    ET.SubElement(ET.SubElement(body, "displayname", default=label), "label", description=label, languagecode="1033")
+    body = Element("environmentvariabledefinition", schemaname=name)
+    SubElement(SubElement(body, "displayname", default=label), "label", description=label, languagecode="1033")
     for key, value in {
         "apiid": API, "introducedversion": VERSION, "iscustomizable": "1", "isrequired": "1",
         "parameterkey": kind, "secretstore": "0", "type": "100000004",
     }.items():
-        ET.SubElement(body, key).text = value
+        SubElement(body, key).text = value
     if parent:
-        ET.SubElement(ET.SubElement(body, "parentdefinitionid"), "schemaname").text = parent
+        SubElement(SubElement(body, "parentdefinitionid"), "schemaname").text = parent
     xml(folder / "environmentvariabledefinition.xml", body, declaration=False)
-    ET.SubElement(roots, "RootComponent", type="380", schemaName=name, behavior="0")
+    SubElement(roots, "RootComponent", type="380", schemaName=name, behavior="0")
 
 
 def manifest_node(node):
@@ -443,7 +444,7 @@ def verify_developer_baseline(before, packed, original, current, casework_member
     (old_intake,) = (node for node in original.findall(".//CanvasApp") if node.findtext("Name") != STAFF_APP)
     (new_intake,) = (node for node in current.findall(".//CanvasApp") if node.findtext("Name") != STAFF_APP)
     assert manifest_node(old_intake) == manifest_node(new_intake)
-    old, new = (ET.fromstring(z.read("solution.xml")).find("SolutionManifest") for z in (before, packed))
+    old, new = (SafeET.fromstring(z.read("solution.xml")).find("SolutionManifest") for z in (before, packed))
     assert old.findtext("UniqueName") == new.findtext("UniqueName") == "JMORecruitmentBootstrap"
     assert old.findtext("Managed") == new.findtext("Managed") == "0"
     assert new.findtext("Version") == DEVELOPER_VERSION
@@ -457,8 +458,8 @@ def verify_release(archive, reports, baseline, workforce=False, developer=False)
     casework_member = None
     with ZipFile(archive) as packed, ZipFile(baseline) as before:
         assert packed.testzip() is None
-        original_customs = ET.fromstring(before.read("customizations.xml"))
-        new_customs = ET.fromstring(packed.read("customizations.xml"))
+        original_customs = SafeET.fromstring(before.read("customizations.xml"))
+        new_customs = SafeET.fromstring(packed.read("customizations.xml"))
         def state(root):
             return {
                 flow.get("WorkflowId"): (flow.findtext("StateCode"), flow.findtext("StatusCode"))
@@ -506,25 +507,25 @@ def add_staff_intake(src, components, version):
         12, UUID(intake_flow.FLOW_ID), intake_flow.TITLE, intake_flow.intake(),
     )
     metadata = next((src / "Workflows").glob("JMOFlow12-*.data.xml"))
-    xml_root = ET.parse(metadata).getroot()
+    xml_root = SafeET.parse(metadata).getroot()
     xml_root.find("IntroducedVersion").text = version
     xml(metadata, xml_root)
-    ET.SubElement(components, "RootComponent", type="29", id="{" + intake_flow.FLOW_ID + "}", behavior="0")
+    SubElement(components, "RootComponent", type="29", id="{" + intake_flow.FLOW_ID + "}", behavior="0")
     name = "jmow_" + intake_flow.BINDING
     folder = src / "environmentvariabledefinitions" / name
     folder.mkdir()
-    definition = ET.Element("environmentvariabledefinition", schemaname=name)
-    ET.SubElement(
-        ET.SubElement(definition, "displayname", default=intake_flow.BINDING), "label",
+    definition = Element("environmentvariabledefinition", schemaname=name)
+    SubElement(
+        SubElement(definition, "displayname", default=intake_flow.BINDING), "label",
         description=intake_flow.BINDING, languagecode="1033",
     )
     for key, value in {
         "introducedversion": version, "iscustomizable": "1",
         "isrequired": "0", "secretstore": "0", "type": "100000000",
     }.items():
-        ET.SubElement(definition, key).text = value
+        SubElement(definition, key).text = value
     xml(folder / "environmentvariabledefinition.xml", definition, declaration=False)
-    ET.SubElement(components, "RootComponent", type="380", schemaName=name, behavior="0")
+    SubElement(components, "RootComponent", type="380", schemaName=name, behavior="0")
 
 
 def build(out, pac, target=None, connector_archive=None, *, workforce=False, developer_base=None):
@@ -552,7 +553,7 @@ def build(out, pac, target=None, connector_archive=None, *, workforce=False, dev
         assert digest(baseline.read_bytes()) == base_hash
         pac_run(pac, "solution", "unpack", "--zipfile", baseline, "--folder", src, "--packagetype", "Unmanaged")
         solution_file = src / "Other/Solution.xml"
-        solution = ET.parse(solution_file).getroot()
+        solution = SafeET.parse(solution_file).getroot()
         manifest = solution.find("SolutionManifest")
         assert manifest.findtext("UniqueName") == "JMORecruitmentBootstrap"
         version = DEVELOPER_VERSION if developer_base else STAFF_VERSION if workforce else VERSION
@@ -560,7 +561,7 @@ def build(out, pac, target=None, connector_archive=None, *, workforce=False, dev
         components = manifest.find("RootComponents")
         if not developer_base:
             for logical in APPS:
-                ET.SubElement(components, "RootComponent", type="300", schemaName=logical, behavior="0")
+                SubElement(components, "RootComponent", type="300", schemaName=logical, behavior="0")
         if binding:
             if not developer_base:
                 add_variable(src, components, SITE_VARIABLE, "JMO Canvas Pilot SharePoint Site", "dataset")
@@ -577,9 +578,9 @@ def build(out, pac, target=None, connector_archive=None, *, workforce=False, dev
             save(casework_path, casework_flow)
         xml(solution_file, solution)
         customs_file = src / "Other/Customizations.xml"
-        customs = ET.parse(customs_file).getroot()
+        customs = SafeET.parse(customs_file).getroot()
         if customs.find("CanvasApps") is None:
-            ET.SubElement(customs, "CanvasApps")
+            SubElement(customs, "CanvasApps")
         xml(customs_file, customs)
         apps = [
             add_app(src, work, pac, logical, app, binding, retained,

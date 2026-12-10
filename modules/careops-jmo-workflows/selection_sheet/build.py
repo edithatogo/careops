@@ -7,7 +7,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZipFile
 
 from workflow_support import (
@@ -57,7 +58,7 @@ def flow_payload(profile="create-only"):
 
 def source(folder, profile="create-only"):
     version = PROFILES[profile]
-    manifest = ET.Element(
+    manifest = Element(
         "ImportExportXml",
         version="9.1.0.643",
         SolutionPackageVersion="9.1",
@@ -89,7 +90,7 @@ def source(folder, profile="create-only"):
     node(solution, "MissingDependencies")
     save(folder / "Other/Solution.xml", manifest)
 
-    custom = ET.Element("ImportExportXml")
+    custom = Element("ImportExportXml")
     for part in (
         "Entities",
         "Roles",
@@ -121,7 +122,7 @@ def source(folder, profile="create-only"):
         )
     save(folder / "Other/Customizations.xml", custom)
 
-    env = ET.Element("environmentvariabledefinition", schemaname=VARIABLE)
+    env = Element("environmentvariabledefinition", schemaname=VARIABLE)
     node(
         node(env, "displayname", default="Selection sheet pilot"),
         "label",
@@ -140,7 +141,7 @@ def source(folder, profile="create-only"):
     )
     # Dataverse imports the first node in this component file as the definition.
     save(folder / VARIABLE_FILE, env, xml_declaration=False)
-    meta = ET.Element("Workflow", WorkflowId=bracket(FLOW_ID), Name=TITLE)
+    meta = Element("Workflow", WorkflowId=bracket(FLOW_ID), Name=TITLE)
     elements(
         meta,
         {
@@ -206,7 +207,7 @@ def build(out, pac, profile="create-only"):
         with ZipFile(zip_path) as archive:
             assert archive.testzip() is None
             assert archive.read(VARIABLE_FILE).startswith(b"<environmentvariabledefinition ")
-            meta = ET.fromstring(archive.read("customizations.xml")).findall(".//Workflow")
+            meta = SafeET.fromstring(archive.read("customizations.xml")).findall(".//Workflow")
             assert len(meta) == 1
             assert (
                 meta[0].get("WorkflowId"),
@@ -214,7 +215,7 @@ def build(out, pac, profile="create-only"):
                 meta[0].findtext("StatusCode"),
             ) == (bracket(FLOW_ID), "0", "1")
             assert json.loads(archive.read("Workflows/" + WF_FILENAME)) == payload
-            manifest = ET.fromstring(archive.read("solution.xml")).find("SolutionManifest")
+            manifest = SafeET.fromstring(archive.read("solution.xml")).find("SolutionManifest")
             assert manifest.findtext("UniqueName") == SOLUTION
             assert manifest.findtext("Version") == version
             assert sorted(x.get("type") for x in manifest.findall("RootComponents/RootComponent")) == [

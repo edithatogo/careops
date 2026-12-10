@@ -1,7 +1,8 @@
 """Render PAC source for the isolated Dataverse candidate, using the existing publisher."""
 
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 
 import workflow_support
 from workflow_support import LANGUAGE, bracket, elements, identifier, localized, node
@@ -134,7 +135,7 @@ def attribute(parent, name, version, *, key=False, system=False, secure=False):
 
 
 def entity_file(directory, spec, introduced, with_charts):
-    root = ET.Element("Entity")
+    root = Element("Entity")
     localized_entity = node(
         root, "Name", physical(spec.name), LocalizedName=spec.title, OriginalName=spec.title
     )
@@ -196,7 +197,7 @@ def entity_file(directory, spec, introduced, with_charts):
 
 def form_file(directory, spec, introduced, managed):
     fid = bracket(identifier("form", spec.name))
-    shell = ET.Element("forms")
+    shell = Element("forms")
     detail = node(shell, "systemform")
     elements(
         detail,
@@ -260,7 +261,7 @@ def form_file(directory, spec, introduced, managed):
 
 def saved_view(directory, spec, introduced, suffix="active", label_override=None, conditions=None):
     viewid = bracket(identifier("view", spec.name, suffix))
-    shell = ET.Element("savedqueries")
+    shell = Element("savedqueries")
     view = node(shell, "savedquery")
     elements(
         view,
@@ -313,7 +314,7 @@ def chart_file(directory, spec, field, metric):
         + " by "
         + field
     )
-    chart = ET.Element("visualization")
+    chart = Element("visualization")
     elements(
         chart,
         {
@@ -350,7 +351,7 @@ def chart_file(directory, spec, field, metric):
 
 def role_file(src, name, tables):
     roleid = bracket(identifier("role", name))
-    role = ET.Element("Role", {"id": roleid, "name": "JMO " + name})
+    role = Element("Role", {"id": roleid, "name": "JMO " + name})
     elements(
         role, {"IsCustomizable": 0, "IsAutoAssigned": 0, "Description": "Scoped " + name + " role for JMO"}
     )
@@ -380,7 +381,7 @@ def role_file(src, name, tables):
 
 
 def field_profiles(src, roots):
-    profiles = ET.Element("FieldSecurityProfiles")
+    profiles = Element("FieldSecurityProfiles")
     for name, fields in FIELD_PROFILES.items():
         profile_id = bracket(identifier("field-profile", name))
         profile = node(
@@ -409,7 +410,7 @@ def field_profiles(src, roots):
 
 def api_components(src, api, table):
     path = src / "customapis" / api
-    root = ET.Element("customapi", uniquename=api)
+    root = Element("customapi", uniquename=api)
     elements(root, {"allowedcustomprocessingsteptype": 0, "bindingtype": 0})
     for key in ("description", "displayname"):
         node(node(root, key, default=api), "label", description=api, languagecode=LANGUAGE)
@@ -434,7 +435,7 @@ def api_components(src, api, table):
         ("responseproperty", "responseproperties", "ReceiptId", 12),
         ("responseproperty", "responseproperties", "Reference", 10),
     ):
-        child = ET.Element("customapi" + kind, uniquename=name)
+        child = Element("customapi" + kind, uniquename=name)
         for key in ("description", "displayname"):
             node(node(child, key, default=name), "label", description=name, languagecode=LANGUAGE)
         node(child, "iscustomizable", 0)
@@ -453,7 +454,7 @@ def web_resource(src, version):
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(Path(__file__).with_name("commands.js").read_bytes())
     wid = identifier("webresource", RESOURCE)
-    root = ET.Element("WebResource")
+    root = Element("WebResource")
     elements(
         root,
         {
@@ -480,7 +481,7 @@ def plugin(src, assembly, assembly_identity, introduced):
     directory.mkdir(parents=True, exist_ok=True)
     target = directory / (ASSEMBLY + ".dll")
     target.write_bytes(assembly.read_bytes())
-    root = ET.Element(
+    root = Element(
         "PluginAssembly", FullName=assembly_identity, PluginAssemblyId=assetid, CustomizationLevel="1"
     )
     elements(
@@ -505,7 +506,7 @@ def plugin(src, assembly, assembly_identity, introduced):
 
 
 def app(src, tables, views, forms, charts, roles, managed):
-    document = ET.Element("AppModule")
+    document = Element("AppModule")
     elements(
         document,
         {
@@ -542,7 +543,7 @@ def app(src, tables, views, forms, charts, roles, managed):
     )
     suffix = "_managed.xml" if managed else ".xml"
     save(src / "AppModules" / APP / ("AppModule" + suffix), document)
-    site = ET.Element("AppModuleSiteMap")
+    site = Element("AppModuleSiteMap")
     elements(
         site,
         {
@@ -588,14 +589,14 @@ def build_source(src, baseline, assembly, assembly_identity, version, managed):
     from .schema import RELEASES
 
     src.mkdir(parents=True)
-    seed = ET.parse(baseline).getroot()
+    seed = SafeET.parse(baseline).getroot()
     manifest = seed.find("SolutionManifest")
     if (
         manifest.findtext("UniqueName") != SOLUTION
         or manifest.findtext("Publisher/UniqueName") != PUBLISHER
     ):
         raise ValueError("The saved baseline does not identify the approved JMO solution and publisher")
-    new = ET.Element(seed.tag, seed.attrib)
+    new = Element(seed.tag, seed.attrib)
     new.append(manifest)
     for chapter in ("RootComponents", "MissingDependencies"):
         original = manifest.find(chapter)
@@ -702,7 +703,7 @@ def build_source(src, baseline, assembly, assembly_identity, version, managed):
     node(roots, "RootComponent", type="80", schemaName=APP, behavior="0")
     node(manifest, "MissingDependencies")
     save(src / "Other" / "Solution.xml", new)
-    customs = ET.Element("ImportExportXml")
+    customs = Element("ImportExportXml")
     for part in PARTS:
         node(customs, part)
     node(node(customs, "Languages"), "Language", LANGUAGE)

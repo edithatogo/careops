@@ -6,7 +6,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as SafeET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, register_namespace, tostring
 from zipfile import ZipFile
 
 from dataverse.solution import bracket, elements, identifier, localized, node, save
@@ -45,7 +46,7 @@ def payload(kind):
 
 
 def solution_manifest(folder):
-    manifest = ET.Element(
+    manifest = Element(
         "ImportExportXml",
         version="9.1.0.643",
         SolutionPackageVersion="9.1",
@@ -74,7 +75,7 @@ def solution_manifest(folder):
 
 
 def solution_bindings(folder):
-    custom = ET.Element("ImportExportXml")
+    custom = Element("ImportExportXml")
     for part in (
         "Entities",
         "Roles",
@@ -106,7 +107,7 @@ def solution_bindings(folder):
         },
     )
     save(folder / "Other/Customizations.xml", custom)
-    environment = ET.Element("environmentvariabledefinition", schemaname=BINDING)
+    environment = Element("environmentvariabledefinition", schemaname=BINDING)
     node(node(environment, "displayname", default=TITLE), "label", description=TITLE, languagecode="1033")
     elements(
         environment,
@@ -126,7 +127,7 @@ def source(folder):
     solution_bindings(folder)
     for kind, file in FLOW_FILES.items():
         name = CHECKS[kind]["title"]
-        metadata = ET.Element("Workflow", WorkflowId=bracket(FLOW_IDS[kind]), Name=name)
+        metadata = Element("Workflow", WorkflowId=bracket(FLOW_IDS[kind]), Name=name)
         elements(
             metadata,
             {
@@ -158,7 +159,7 @@ def source(folder):
 
 def load_package(path):
     with ZipFile(path) as archive:
-        metadata = ET.fromstring(archive.read("customizations.xml"))
+        metadata = SafeET.fromstring(archive.read("customizations.xml"))
         workflow_ids = set(FLOW_IDS.values())
         paths = {}
         for workflow in metadata.findall("./Workflows/Workflow"):
@@ -188,13 +189,13 @@ def verify_package(path, readback, settings_path):
     with ZipFile(path) as archive:
         assert archive.testzip() is None
         assert archive.read(ENV_COMPONENT).startswith(b"<environmentvariabledefinition ")
-        xml = ET.fromstring(archive.read("customizations.xml"))
+        xml = SafeET.fromstring(archive.read("customizations.xml"))
         states = {
             x.get("WorkflowId"): (x.findtext("StateCode"), x.findtext("StatusCode"))
             for x in xml.findall(".//Workflow")
         }
         assert states == dict.fromkeys(map(bracket, FLOW_IDS.values()), ("0", "1"))
-        manifest = ET.fromstring(archive.read("solution.xml")).find("SolutionManifest")
+        manifest = SafeET.fromstring(archive.read("solution.xml")).find("SolutionManifest")
         assert (manifest.findtext("UniqueName"), manifest.findtext("Version")) == (SOLUTION, VERSION)
         components = {
             (x.get("type"), x.get("id") or x.get("schemaName"))
