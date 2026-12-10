@@ -8368,6 +8368,30 @@
       "sha256": "811c4a764e5d0278912f25da1029456f43e713907406e3742664df7f5a9c1700",
       "reason": "Inspected JMO Workflows / Workforce Recruitment source: XML serialization import (parsing uses defusedxml), fixed argument-vector subprocess, or local synthetic test fixture.",
       "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": ".careops-security/pre_push.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 45,
+      "sha256": "aa81c790d3e7db615d8daa19723ed3e35577206d447c9c82f78ead0f36786eda",
+      "reason": "Inspected argument-vector invocation of resolved Git, pinned local Python, qualified installed CLI or fixed repository workflow test code.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": ".careops-security/pre_push.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 210,
+      "sha256": "aa81c790d3e7db615d8daa19723ed3e35577206d447c9c82f78ead0f36786eda",
+      "reason": "Git blob object-ID calculation uses SHA-1 as required by the Git object format, not cryptographic signing.",
+      "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": "portfolio-scripts/preflight_jmo.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 18,
+      "sha256": "71e6ee14757193b4715cbe59083baef4c9fed03dbfcd739f2a4d3921730f26b4",
+      "reason": "Fixed argument-vector invocation of pinned Python and local Node test runners with shell=False.",
+      "reviewer": "careops-source-integrator"
     }
   ]
 }
