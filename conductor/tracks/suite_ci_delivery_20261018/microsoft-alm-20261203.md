@@ -221,3 +221,122 @@ The parent source-contract test refuses automatic triggers, unexpected
 tasks, credential persistence and non-temporary output locations. Four
 synthetic tests passed under the local older Python; actual repository tests
 and Azure DevOps execution remain unqualified.
+
+## PAC action consistency — MS-ALM-09.1/09.2
+
+The existing parent regression discovery now includes
+[test_pac_action_pins.py](../../../portfolio-scripts/checks/test_pac_action_pins.py).
+It reads the working PAC version from Approve's existing tooling manifest and
+checks the eight observed root and retained standalone workflow routes.
+Each observed official action must use the reviewed per-route SHA; installation
+must explicitly select the working PAC version before later action calls in
+that job. A floating or different revision, ambient PAC selection or previously
+unreviewed action kind refuses the contract. New root routes require explicit
+review. This is static source consistency, not workflow execution, conditional
+path analysis, native authorisation, or an effective version readback.
+
+Four isolated synthetic controls passed under Python 3.13.5 after the initial
+missing implementation failed. The actual repository test and full supported
+runtime acceptance remain pending. The working PAC 2.13.1 and existing two
+action revisions are unchanged. Consolidate only after PAC-02 is received and
+the exact new version is qualified under PAC-04. No duplicate solution scorer,
+native execution or new installer.
+
+## Power Query parser candidate — MS-ALM-05
+
+[Qualification entry point](../../../harness/powerquery/qualify.cjs) uses the
+official parser and language-service APIs from the published 5.0.0 release
+(tag v5.0.0, peeled commit `6359742ef49021ba7c24fc1c1245ec17f96deb06`).
+The newer inspected development source is 6.0.0; its published package was
+not established. Keep 5.0.0 as the initial candidate, not a promoted pin.
+
+Prepare a separate clean package directory with exact
+`@microsoft/powerquery-parser` and `@microsoft/powerquery-language-services`
+5.0.0 dependencies. Generate and independently review the complete npm lock,
+all resolved registry origins, SHA-512 integrities, licence notices and
+vulnerability results before installing with npm ci and ignored lifecycle
+scripts. Use a reviewed exact Node runtime (upstream consumer minimum 22).
+No lockfile was fabricated: registry access was unavailable during authoring.
+In a network-disabled process run
+`node harness/powerquery/qualify.cjs <reviewed-package-directory> <exact-node-version>`.
+The script verifies package-lock metadata and installed versions, not installed
+file integrity; the independent locked install receipt remains required.
+
+It reads the existing public source inventory, not operational query data.
+At the inspected tree 90 standalone documents in Finance and RIMS are selected,
+including native test expressions. The one Incidents multi-query paste guide is
+explicitly reported as excluded, not treated as parsed. Its queries need a
+separate reviewed document boundary. Embedded TMDL M expressions are not yet
+covered. Results contain path/status only, without expression text, AST or
+raw diagnostics. The real parser must pass a valid expression and reject a
+malformed one, and the language service must find a synthetic document symbol.
+No query is evaluated, refreshed or sent to a service. Cross-query names and
+library-aware diagnostics remain separate; do not treat a no-library result as
+a complete semantic-model check.
+
+Four synthetic Node 22.16.0 orchestration tests passed after a failing initial
+test run. Run `node --test harness/powerquery/qualify.test.cjs` independently.
+Actual upstream-package controls, all selected M parse results, supported
+runtime lock, source remediation and receiving-main checks remain pending.
+
+## TOM and TMDL round-trip candidate — MS-ALM-04
+
+[Source](../../../harness/tmdl/Program.cs) uses the official Tabular Object
+Model and TMDL serializer, not a custom grammar. The candidate direct package
+is [Microsoft.AnalysisServices 19.118.3](https://www.nuget.org/packages/Microsoft.AnalysisServices/19.118.3).
+Its project is a [template](../../../harness/tmdl/TmdlProbe.csproj.template),
+not an active unlocked project. Copy only these reviewed files to an isolated
+build directory, name the template TmdlProbe.csproj, and select an exact
+reviewed .NET 10 SDK. Generate the NuGet dependency lock as a separate
+candidate operation, review licence, origin, package integrity and OSV
+results, then restore in locked mode and build with no restore. No package
+lock has been fabricated or admitted. Execute the built application in an
+isolated network-disabled process with the absolute reviewed CareOps root.
+
+The candidate builds a fictional model, checks its serialization round trip
+and insists that malformed syntax and an unresolved metadata reference are
+refused. It selects seven complete model folders (including two Finance
+live-export snapshots) from the current reviewed inventory: 159 TMDL
+documents. Six RIMS partial configuration fragments are explicitly reported
+separately; they need their owning context, not a fake standalone database.
+A newly encountered fragment or unexpected source scope is refused. Files
+are copied to isolated temporary inputs; only tracked TMDL files are copied.
+Each complete model is deserialized, serialized, deserialized again and its
+TOM JSON compared, with no data-source connection, model refresh or DAX
+execution. Exact TOM JSON equality is a conservative candidate assertion;
+investigate legitimate serializer normalization if it fails, do not waive it.
+No raw model text or error line is emitted. A per-folder result does not
+establish native or operational readiness.
+
+The .NET runtime and NuGet registry were unavailable during authoring.
+The source and synthetic controls are uncompiled and unexecuted; full
+package lock, build, actual positive/negative controls, receiving models,
+review and hosted source qualification remain open. Coordinate #370 and
+retain Finance's existing export-contract tests.
+
+## Shared offline source CI — MS-ALM-02/05
+
+[The source-only workflow](../../../.github/workflows/microsoft-alm-offline.yml)
+reuses the four RIMS synthetic M365 guard suites already declared in its
+standalone quality workflow, which is retained source rather than an active
+parent workflow. Clinical Hub's existing parent workflow already runs its
+correspondence guard; the PPG package workflow already discovers the cited
+evidence reader tests. Do not duplicate those tests in this job or introduce
+another native authentication route.
+
+Only relevant ordinary pull requests trigger the new parent job, on a
+disposable hosted runner with read-only permissions, no persisted checkout
+credentials, no submodule fetch, no service credential or package installation.
+Reuse the exact Node 26.12.1 candidate and pinned setup action already used
+in PPG. The Power Query orchestration fixtures run without upstream packages;
+actual Microsoft parser and language-service qualification is still separate.
+The RIMS suites use fictional SDK bindings and injected transport; they are
+not live reads and do not qualify an installed M365 SDK version or permission.
+No new required check or protection change is made here.
+
+The two synthetic workflow-policy tests passed on local Python 3.13.5
+after the initial missing implementation failed. The committed profile check
+runs through existing parent discovery; actual Node CI evidence is pending.
+After source receipt, regenerate the existing dependency inventory through
+its owning process. Do not promote any package or modify operational
+configuration from this job.
