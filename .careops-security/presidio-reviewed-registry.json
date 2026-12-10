@@ -71999,6 +71999,536 @@
       "reviewer": "source-integrator",
       "start": 5052,
       "value_sha256": "972dcafa6fb4c2c88bce752fca4ab18c6bd88599330a4ad9813915b05bfbe76d"
+    },
+    {
+      "blob_sha256": "3cc509adc5ebc989eababd9c98c8a21de6e0eb2ee3a362c5e3929ca649e3cd53",
+      "end": 24,
+      "entity_index": 0,
+      "identity": "4dc483d677b93332a442d4b03d321ab0bfd1db2c8899e142e03396182de04d39",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 0,
+      "value_sha256": "3cc509adc5ebc989eababd9c98c8a21de6e0eb2ee3a362c5e3929ca649e3cd53"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 11,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 2,
+      "value_sha256": "1853eb2e9e5ed2bcc1d03b5a49cf407f2e43851363a8ffd0ce5ab7aa37ca8309"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 1071,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 1060,
+      "value_sha256": "13a8f29ba149c2a24b86b7773c1a3019595a5d9cece88aca54c8cfd23280d0f9"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 1828,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 1820,
+      "value_sha256": "6c27f2055d7a0ed9f0b0ac3b90e536451e7913c8523e456ec9448571ec4b3151"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 3330,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 3318,
+      "value_sha256": "57ee2ba081876ea8a3f835bef1b1892a1e0a11dc03d7cc4ad974a5f6d3efc966"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 4912,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 4899,
+      "value_sha256": "d4ba5c23fe310e597f591ac3dbbbfa53c3882b5d21b772efa238cb907dfac33c"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 5802,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 5785,
+      "value_sha256": "0e14399f36372fce73cfbbdab07fbff4c27820c7f1fef37c61bb053167483072"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 8966,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 8958,
+      "value_sha256": "b5dc58f19eec1daeddd5cfa73c9821c094bc8049b5ab428cc17ad4cd797b7fad"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 9742,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 9729,
+      "value_sha256": "23f59eae26b1ba4354187457bf245cec277e0d28cef477336ab2124226f7147a"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 14616,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 14602,
+      "value_sha256": "b1a591dedcb3cc6fe0395ae64608aa1d225200d668296cf1361d0295a735b872"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 15943,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 15936,
+      "value_sha256": "0228c6d48ecf92b90092974400dbf3907b57ad1ae7db8e7fd2ae0851e3ba8079"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 17124,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 17117,
+      "value_sha256": "1a4f630ac1b69fd00728fa8a672ded71d0eae8516cb23e78f94529113399b79b"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 23070,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 23062,
+      "value_sha256": "9ee5ad7cbee435eb14ce92d40b62446b6f0f6cf953b003ed16a323efbeaf6504"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 25396,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 25389,
+      "value_sha256": "1a4f630ac1b69fd00728fa8a672ded71d0eae8516cb23e78f94529113399b79b"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 27201,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 27194,
+      "value_sha256": "1a4f630ac1b69fd00728fa8a672ded71d0eae8516cb23e78f94529113399b79b"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 27677,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 27660,
+      "value_sha256": "b4a24999e774eb46dddaba9ff47ed819d6126befcc3a80ab26a59e42d0079366"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 28058,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 28051,
+      "value_sha256": "dc20b3d5d2cddf82fad332821ca5e9a4efdcede4a273aa193d2b495bdcc92825"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 28329,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 28312,
+      "value_sha256": "496706001d88ade5b049d462c2d851e0bc5782f3710de562b4a644f409ec8a18"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 28439,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 28429,
+      "value_sha256": "cf33e0cc2459ae635ec2854c54022f036f3825806aa37516f24efa098f7e444c"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 32839,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 32831,
+      "value_sha256": "85db431492aa2e8672e93f4ea7acf10c88b97b867b0d373107af63dc4880f041"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 33149,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 33139,
+      "value_sha256": "a64bb2b0834f2b53c5dd66db6c2a216a093b84388b7b2ac75fd1ad27b7e5692f"
+    },
+    {
+      "blob_sha256": "771300ec9d480875f476ee0655b97b162a022bfc9c0fe9d8991f1933ec762d12",
+      "end": 34811,
+      "entity_index": 0,
+      "identity": "68c32a1e3c8cc5c18d9febf3d6d944d4e9d5c7bd702f0fbfb6b3c54a2bd77d34",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 34801,
+      "value_sha256": "731732835cd76be60beb737ac8a4903b5bbc79388008bfc4ba5191d1edfa7073"
+    },
+    {
+      "blob_sha256": "3eb71477d600af1093d945177c82ee3aed3da48f7df832da75360287321468fa",
+      "end": 2133,
+      "entity_index": 0,
+      "identity": "1ef0be4bd0298b99db67713ca0a12df0c87613abc10b96a948111dbc57ae014d",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 2129,
+      "value_sha256": "d7cda0ca2c8586e512c425368fcb2bba62e81475bfceb4284f4906de8ec242bc"
+    },
+    {
+      "blob_sha256": "3eb71477d600af1093d945177c82ee3aed3da48f7df832da75360287321468fa",
+      "end": 2931,
+      "entity_index": 0,
+      "identity": "1ef0be4bd0298b99db67713ca0a12df0c87613abc10b96a948111dbc57ae014d",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 2924,
+      "value_sha256": "c93d34f3176d65652d6265daef9c7f30b5d2f743da06b0aea83d708278e27e6d"
+    },
+    {
+      "blob_sha256": "3eb71477d600af1093d945177c82ee3aed3da48f7df832da75360287321468fa",
+      "end": 6097,
+      "entity_index": 0,
+      "identity": "1ef0be4bd0298b99db67713ca0a12df0c87613abc10b96a948111dbc57ae014d",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 6090,
+      "value_sha256": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479"
+    },
+    {
+      "blob_sha256": "c5f4ed776bbbfa4bdd4cadc914761360f223da40a84d952e8d9ee772a49b7406",
+      "end": 308,
+      "entity_index": 0,
+      "identity": "3bd09d6dc6ac39b2db1dc13981c2280b304ffce3e34ac6c52ec7edce91ceabf6",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 305,
+      "value_sha256": "22ff86dbbe428ecf61cf5da62b7c6feb70e5fe286e1d3376b62e37e196f7e9dc"
+    },
+    {
+      "blob_sha256": "c5f4ed776bbbfa4bdd4cadc914761360f223da40a84d952e8d9ee772a49b7406",
+      "end": 938,
+      "entity_index": 0,
+      "identity": "3bd09d6dc6ac39b2db1dc13981c2280b304ffce3e34ac6c52ec7edce91ceabf6",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 933,
+      "value_sha256": "4ef27c4a09298a0462a69b21980b758684583606b8cd3e7e698b949577c192ab"
+    },
+    {
+      "blob_sha256": "c5f4ed776bbbfa4bdd4cadc914761360f223da40a84d952e8d9ee772a49b7406",
+      "end": 2326,
+      "entity_index": 0,
+      "identity": "3bd09d6dc6ac39b2db1dc13981c2280b304ffce3e34ac6c52ec7edce91ceabf6",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 2321,
+      "value_sha256": "4ef27c4a09298a0462a69b21980b758684583606b8cd3e7e698b949577c192ab"
+    },
+    {
+      "blob_sha256": "c5f4ed776bbbfa4bdd4cadc914761360f223da40a84d952e8d9ee772a49b7406",
+      "end": 3428,
+      "entity_index": 0,
+      "identity": "3bd09d6dc6ac39b2db1dc13981c2280b304ffce3e34ac6c52ec7edce91ceabf6",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 3423,
+      "value_sha256": "4ef27c4a09298a0462a69b21980b758684583606b8cd3e7e698b949577c192ab"
+    },
+    {
+      "blob_sha256": "c5f4ed776bbbfa4bdd4cadc914761360f223da40a84d952e8d9ee772a49b7406",
+      "end": 4598,
+      "entity_index": 0,
+      "identity": "3bd09d6dc6ac39b2db1dc13981c2280b304ffce3e34ac6c52ec7edce91ceabf6",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 4593,
+      "value_sha256": "4ef27c4a09298a0462a69b21980b758684583606b8cd3e7e698b949577c192ab"
+    },
+    {
+      "blob_sha256": "c5f4ed776bbbfa4bdd4cadc914761360f223da40a84d952e8d9ee772a49b7406",
+      "end": 5402,
+      "entity_index": 0,
+      "identity": "3bd09d6dc6ac39b2db1dc13981c2280b304ffce3e34ac6c52ec7edce91ceabf6",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 5396,
+      "value_sha256": "422b56331f7827e0f68e37702308220f3b6879a2acfff605a6e00bbdd475d271"
+    },
+    {
+      "blob_sha256": "9cf687e08411083ce6e5a3251446bbefe65d486d41f319c7708a16088f529e37",
+      "end": 170,
+      "entity_index": 0,
+      "identity": "cec2212f05b8edf1d3b332f4513f05716604503e1b3d0a3d7ce361575f280af4",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 158,
+      "value_sha256": "b34c8da5e778048956af9446fda985a827c65b93b1d72b900fe18363cdf6cd67"
+    },
+    {
+      "blob_sha256": "9cf687e08411083ce6e5a3251446bbefe65d486d41f319c7708a16088f529e37",
+      "end": 1125,
+      "entity_index": 0,
+      "identity": "cec2212f05b8edf1d3b332f4513f05716604503e1b3d0a3d7ce361575f280af4",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 1119,
+      "value_sha256": "f148224ae44fb843af83a04ca8ce59812e45afe345f05530b6f6d5058c5c6d3f"
+    },
+    {
+      "blob_sha256": "9cf687e08411083ce6e5a3251446bbefe65d486d41f319c7708a16088f529e37",
+      "end": 1770,
+      "entity_index": 0,
+      "identity": "cec2212f05b8edf1d3b332f4513f05716604503e1b3d0a3d7ce361575f280af4",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 1761,
+      "value_sha256": "1189aabbb85ab2eae845f447cce8e13987c68832fddd090651dba52745c533a0"
+    },
+    {
+      "blob_sha256": "9cf687e08411083ce6e5a3251446bbefe65d486d41f319c7708a16088f529e37",
+      "end": 2408,
+      "entity_index": 0,
+      "identity": "cec2212f05b8edf1d3b332f4513f05716604503e1b3d0a3d7ce361575f280af4",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 2401,
+      "value_sha256": "8b8b8871bbfba74456349e4af9341baeb31313a3dcf12745f30d2ededc1b9b39"
+    },
+    {
+      "blob_sha256": "9cf687e08411083ce6e5a3251446bbefe65d486d41f319c7708a16088f529e37",
+      "end": 9437,
+      "entity_index": 0,
+      "identity": "cec2212f05b8edf1d3b332f4513f05716604503e1b3d0a3d7ce361575f280af4",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 9434,
+      "value_sha256": "9313455e45aa22430a92fddbb70f21312d3c944ab590dfb1da845c1a96b664fe"
+    },
+    {
+      "blob_sha256": "9cf687e08411083ce6e5a3251446bbefe65d486d41f319c7708a16088f529e37",
+      "end": 10991,
+      "entity_index": 0,
+      "identity": "cec2212f05b8edf1d3b332f4513f05716604503e1b3d0a3d7ce361575f280af4",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 10975,
+      "value_sha256": "9c43a0f940de7ee7b3cbac4402d14df0d446455834c253b76a7b7ccb3325d4f1"
+    },
+    {
+      "blob_sha256": "9cf687e08411083ce6e5a3251446bbefe65d486d41f319c7708a16088f529e37",
+      "end": 12063,
+      "entity_index": 0,
+      "identity": "cec2212f05b8edf1d3b332f4513f05716604503e1b3d0a3d7ce361575f280af4",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 12047,
+      "value_sha256": "9c43a0f940de7ee7b3cbac4402d14df0d446455834c253b76a7b7ccb3325d4f1"
+    },
+    {
+      "blob_sha256": "2003fa5529789c94b63c740c975603709c9f85fd27e374c9efec1dcbb27ced32",
+      "end": 3280,
+      "entity_index": 1,
+      "identity": "9687f21f309a74cba492d95722317c7aee942831d75e0b8657446052021d5aa1",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 3266,
+      "value_sha256": "3de132cd98be7bf26b6f08e81c31c799a891bc32046b61f0b6fe3671ca2e44b5"
+    },
+    {
+      "blob_sha256": "2003fa5529789c94b63c740c975603709c9f85fd27e374c9efec1dcbb27ced32",
+      "end": 3314,
+      "entity_index": 1,
+      "identity": "9687f21f309a74cba492d95722317c7aee942831d75e0b8657446052021d5aa1",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 3300,
+      "value_sha256": "3de132cd98be7bf26b6f08e81c31c799a891bc32046b61f0b6fe3671ca2e44b5"
+    },
+    {
+      "blob_sha256": "3cc509adc5ebc989eababd9c98c8a21de6e0eb2ee3a362c5e3929ca649e3cd53",
+      "end": 24,
+      "entity_index": 0,
+      "identity": "6596e7600f9ae0da8ca348db72930453865c9d9ee6b3d11d60871b36b9268793",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 0,
+      "value_sha256": "3cc509adc5ebc989eababd9c98c8a21de6e0eb2ee3a362c5e3929ca649e3cd53"
+    },
+    {
+      "blob_sha256": "aa81c790d3e7db615d8daa19723ed3e35577206d447c9c82f78ead0f36786eda",
+      "end": 3280,
+      "entity_index": 1,
+      "identity": "273377c7d102f156a614bf7469ceb9ebbfe39c05151d4721012107d226945086",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 3266,
+      "value_sha256": "3de132cd98be7bf26b6f08e81c31c799a891bc32046b61f0b6fe3671ca2e44b5"
+    },
+    {
+      "blob_sha256": "aa81c790d3e7db615d8daa19723ed3e35577206d447c9c82f78ead0f36786eda",
+      "end": 3314,
+      "entity_index": 1,
+      "identity": "273377c7d102f156a614bf7469ceb9ebbfe39c05151d4721012107d226945086",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 3300,
+      "value_sha256": "3de132cd98be7bf26b6f08e81c31c799a891bc32046b61f0b6fe3671ca2e44b5"
+    },
+    {
+      "blob_sha256": "0f25d60bc44a0ef537728b0b7978c734e21316bae5bd133d2069ef38c9930357",
+      "end": 36,
+      "entity_index": 0,
+      "identity": "64ae0b6878cdc8508e53f1af62fb512552fe436c23eb99c641a8638897fe79cb",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 16,
+      "value_sha256": "3c628ae9b364e71944cb9ff4728609cfa1e9c52987edaae1434f2281b1742021"
+    },
+    {
+      "blob_sha256": "c4e6e0b1152ea59acf9820db84f5c3ab7ecec8eac68c84eb5cd0630a89ece18a",
+      "end": 40,
+      "entity_index": 0,
+      "identity": "f0abb3d137b7c49fed80021aea50c035f7d992ad16ac4ecea65a525945a6f796",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 0,
+      "value_sha256": "df5eff60e7f71ed342d49aadd8a994c386efa8ce6645585f4709197e48b5640a"
+    },
+    {
+      "blob_sha256": "cb89552fde3756d09fd001b017aa9b0b17fd072d4b7d316d442dfd32c6b6a13b",
+      "end": 1633,
+      "entity_index": 0,
+      "identity": "30df16f5d3a2f94655b8f1816d82606cd03fa4c3f6bda990d3ba7fbe4b46be80",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 1628,
+      "value_sha256": "9c21005014a9eea844541d4c798046faef3683b286eb18bed956b5c6bb41f4a3"
+    },
+    {
+      "blob_sha256": "cb89552fde3756d09fd001b017aa9b0b17fd072d4b7d316d442dfd32c6b6a13b",
+      "end": 2059,
+      "entity_index": 0,
+      "identity": "30df16f5d3a2f94655b8f1816d82606cd03fa4c3f6bda990d3ba7fbe4b46be80",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 2051,
+      "value_sha256": "49e49bb4401e67bd54ffe1e9ab6c2af87ddad0cdc8ca1c84ba1b4e94234438ba"
+    },
+    {
+      "blob_sha256": "cb89552fde3756d09fd001b017aa9b0b17fd072d4b7d316d442dfd32c6b6a13b",
+      "end": 3985,
+      "entity_index": 0,
+      "identity": "30df16f5d3a2f94655b8f1816d82606cd03fa4c3f6bda990d3ba7fbe4b46be80",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 3979,
+      "value_sha256": "f148224ae44fb843af83a04ca8ce59812e45afe345f05530b6f6d5058c5c6d3f"
+    },
+    {
+      "blob_sha256": "cb89552fde3756d09fd001b017aa9b0b17fd072d4b7d316d442dfd32c6b6a13b",
+      "end": 4223,
+      "entity_index": 0,
+      "identity": "30df16f5d3a2f94655b8f1816d82606cd03fa4c3f6bda990d3ba7fbe4b46be80",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 4213,
+      "value_sha256": "86f8a694159b712f78f3b3c032028b92786201c5eec04c1d2cc234464127a429"
+    },
+    {
+      "blob_sha256": "cb89552fde3756d09fd001b017aa9b0b17fd072d4b7d316d442dfd32c6b6a13b",
+      "end": 7879,
+      "entity_index": 0,
+      "identity": "30df16f5d3a2f94655b8f1816d82606cd03fa4c3f6bda990d3ba7fbe4b46be80",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 7869,
+      "value_sha256": "44c6d89c42e6d08634939546e6d5d3b32d5311b91d24aeaae2723f22fafb4779"
+    },
+    {
+      "blob_sha256": "cb89552fde3756d09fd001b017aa9b0b17fd072d4b7d316d442dfd32c6b6a13b",
+      "end": 11848,
+      "entity_index": 0,
+      "identity": "30df16f5d3a2f94655b8f1816d82606cd03fa4c3f6bda990d3ba7fbe4b46be80",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 11842,
+      "value_sha256": "f148224ae44fb843af83a04ca8ce59812e45afe345f05530b6f6d5058c5c6d3f"
+    },
+    {
+      "blob_sha256": "cb89552fde3756d09fd001b017aa9b0b17fd072d4b7d316d442dfd32c6b6a13b",
+      "end": 15214,
+      "entity_index": 0,
+      "identity": "30df16f5d3a2f94655b8f1816d82606cd03fa4c3f6bda990d3ba7fbe4b46be80",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 15212,
+      "value_sha256": "fe8ee15bb86d27a77f2a62bd71bc65936156c99fe5b58537b347cbad1761fd95"
+    },
+    {
+      "blob_sha256": "cb89552fde3756d09fd001b017aa9b0b17fd072d4b7d316d442dfd32c6b6a13b",
+      "end": 18140,
+      "entity_index": 0,
+      "identity": "30df16f5d3a2f94655b8f1816d82606cd03fa4c3f6bda990d3ba7fbe4b46be80",
+      "reason": "Inspected public source: technical identifier, synthetic fixture, or date string; no personal identity.",
+      "reviewer": "source-integrator",
+      "start": 18133,
+      "value_sha256": "49f5b0e488cfa66c69e6981896474e446daad70848f21cdd555e8c9d17ddae83"
     }
   ],
   "policy_sha256": "053b1a4c3c7b5b4d8ad0b2c5db440814c6823806f80dd37fde28dd900985fda1",

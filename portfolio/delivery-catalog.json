@@ -181,6 +181,15 @@
       "profile": ".careops/module.json",
       "nativeQualification": "not-established-by-catalog",
       "path": "modules/careops-workforce-recruitment"
+    },
+    {
+      "module": "careops-jmo-workflows",
+      "repository": "https://github.com/edithatogo/careops",
+      "sourceKind": "integrated-source",
+      "purpose": "JMO Workforce intake, Canvas, Dataverse, clinician onboarding, selection-sheet and whole-workbook mirror source with Dataverse and Power BI bridges; deployment bindings live in careops-deployments.",
+      "profile": ".careops/module.json",
+      "nativeQualification": "not-established-by-catalog",
+      "path": "modules/careops-jmo-workflows"
     }
   ]
 }

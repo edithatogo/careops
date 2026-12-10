@@ -119,7 +119,10 @@ def iter_selected_text(root: Path, tip: str, bases: list[str], policy: dict):
                 raise Refusal("blob_limit")
             if name.startswith(".careops-security/presidio-reviewed-") and name.endswith(".json"):
                 continue  # Schema-validated digest/offset control; avoid self-referential NER noise.
-            is_code = Path(name).suffix.lower() in CODE_EXTENSIONS
+            is_code = (
+                Path(name).suffix.lower() in CODE_EXTENSIONS
+                or name.startswith(("conductor/", "portfolio/"))
+            )
             for identity, content, code_flag in (
                 ("path:" + name + ":" + oid, raw, False),
                 (name + ":" + oid, git(root, "cat-file", "blob", oid), is_code),
