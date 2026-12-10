@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 877" width="1380" height="877" role="img" aria-labelledby="title desc">
+<title id="title">Selection-sheet follow-up</title><desc id="desc">Two related processes. A scheduled flow checks the workbook and in Apply mode refreshes source fields. A workforce officer confirms what is missing, records receipt and owns closure. Blank evidence goes back for clarification.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9 L3 5 Z" fill="#486560"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#203733}.title{font-size:36px;font-weight:700;letter-spacing:-1px}.subtitle{font-size:17px;fill:#465f59}.poolname{font-size:21px;font-weight:700}.small{font-size:14px;fill:#49665e}.node{font-size:16px;font-weight:600;text-anchor:middle}.gate{font-size:13px;font-weight:700;text-anchor:middle}.event,.edge{font-size:13px;text-anchor:middle;fill:#385750}.edge{font-weight:600}.footer{font-size:15px;fill:#405950}.foothead{font-size:16px;font-weight:700}.footcap{font-size:15px;font-weight:700}</style>
+<rect width="1380" height="877" fill="#f5f6f0"/><text x="39" y="55" class="title">Selection-sheet follow-up</text><text x="40" y="88" class="subtitle">The workbook supplies source details. Workforce manages each selection sheet in one restricted List.</text>
+<rect x="34" y="113" width="1312" height="237" rx="14" fill="#eff6f1" stroke="#c6d5c9"/>
+<text class="poolname" x="59" y="150">Power Automate</text>
+<text class="small" x="59" y="174">Scheduled workbook refresh</text>
+<rect x="34" y="367" width="1312" height="356" rx="14" fill="#ffffff" stroke="#c6d5c9"/>
+<text class="poolname" x="59" y="404">Workforce officer</text>
+<text class="small" x="59" y="428">Selection-sheet follow-up</text>
+<polyline points="110,235 160,235" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="342,235 396,235" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="588,235 643,235" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="729,235 782,235" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text class="edge" x="755" y="221">Apply</text>
+<polyline points="976,235 1043,235" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="686,273 686,310 1125,310 1125,270" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text class="edge" x="898" y="303">Preview</text>
+<polyline points="1207,235 1260,235" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="110,529 155,529" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="343,529 408,529" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="506,529 595,529" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text class="edge" x="550" y="517">Outstanding</text>
+<polyline points="783,529 905,529" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text class="edge" x="844" y="517">Sheet arrives</text>
+<polyline points="457,488 457,455 1001,455 1001,494" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text class="edge" x="726" y="447">Already received</text>
+<polyline points="457,570 457,619" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text class="edge" x="490" y="596">Unclear</text>
+<polyline points="368,648 249,648 249,564" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1097,529 1206,529" fill="none" stroke="#486560" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="93" cy="235" r="16" fill="#fcfdf8" stroke="#416353" stroke-width="2"/>
+<circle cx="93" cy="235" r="10.3" fill="none" stroke="#416353"/><path d="M93 228v7l5 3" fill="none" stroke="#416353" stroke-width="1.6"/>
+<text class="event" x="93" y="272"><tspan x="93" dy="0">Scheduled</tspan><tspan x="93" dy="16">refresh</tspan></text>
+<rect x="160" y="200" width="182" height="70" rx="9" fill="#e0efe7" stroke="#638877" stroke-width="1.5"/>
+<text class="node" x="251" y="232"><tspan x="251" dy="0">Snapshot working</tspan><tspan x="251" dy="20">workbook</tspan></text>
+<rect x="396" y="200" width="192" height="70" rx="9" fill="#e0efe7" stroke="#638877" stroke-width="1.5"/>
+<text class="node" x="492" y="232"><tspan x="492" dy="0">Check pilot rows</tspan><tspan x="492" dy="20">and references</tspan></text>
+<polygon points="686,197 729,235 686,273 643,235" fill="#fcf1d6" stroke="#9a783a" stroke-width="1.5"/>
+<text class="gate" x="686" y="232"><tspan x="686" dy="0">Run</tspan><tspan x="686" dy="15">mode?</tspan></text>
+<rect x="782" y="200" width="194" height="70" rx="9" fill="#e0efe7" stroke="#638877" stroke-width="1.5"/>
+<text class="node" x="879" y="232"><tspan x="879" dy="0">Update source</tspan><tspan x="879" dy="20">fields in List</tspan></text>
+<rect x="1043" y="200" width="164" height="70" rx="9" fill="#e0efe7" stroke="#638877" stroke-width="1.5"/>
+<text class="node" x="1125" y="232"><tspan x="1125" dy="0">Save run</tspan><tspan x="1125" dy="20">receipt</tspan></text>
+<circle cx="1277" cy="235" r="16" fill="#fcfdf8" stroke="#416353" stroke-width="4"/>
+<text class="event" x="1277" y="272"><tspan x="1277" dy="0">Run</tspan><tspan x="1277" dy="16">complete</tspan></text>
+<circle cx="93" cy="529" r="16" fill="#fcfdf8" stroke="#416353" stroke-width="2"/>
+<text class="event" x="93" y="566"><tspan x="93" dy="0">Review</tspan><tspan x="93" dy="16">starts</tspan></text>
+<rect x="155" y="494" width="188" height="70" rx="9" fill="#f1f5f0" stroke="#688277" stroke-width="1.5"/>
+<text class="node" x="249" y="526"><tspan x="249" dy="0">Check sheet and</tspan><tspan x="249" dy="20">source status</tspan></text>
+<polygon points="457,488 506,529 457,570 408,529" fill="#fcf1d6" stroke="#9a783a" stroke-width="1.5"/>
+<text class="gate" x="457" y="526"><tspan x="457" dy="0">Sheet</tspan><tspan x="457" dy="15">status?</tspan></text>
+<rect x="595" y="494" width="188" height="70" rx="9" fill="#f1f5f0" stroke="#688277" stroke-width="1.5"/>
+<text class="node" x="689" y="526"><tspan x="689" dy="0">Assign owner</tspan><tspan x="689" dy="20">and due date</tspan></text>
+<rect x="905" y="494" width="192" height="70" rx="9" fill="#f1f5f0" stroke="#688277" stroke-width="1.5"/>
+<text class="node" x="1001" y="526"><tspan x="1001" dy="0">Record</tspan><tspan x="1001" dy="20">receipt date</tspan></text>
+<circle cx="1223" cy="529" r="16" fill="#fcfdf8" stroke="#416353" stroke-width="4"/>
+<text class="event" x="1223" y="566"><tspan x="1223" dy="0">Task</tspan><tspan x="1223" dy="16">closed</tspan></text>
+<rect x="368" y="619" width="178" height="58" rx="9" fill="#f1f5f0" stroke="#688277" stroke-width="1.5"/>
+<text class="node" x="457" y="645"><tspan x="457" dy="0">Clarify with</tspan><tspan x="457" dy="20">source owner</tspan></text>
+<text x="40" y="762" class="footcap">Rules to validate with Workforce</text>
+<path d="M40 777H1340" stroke="#cad5c8"/>
+<text x="40" y="807" class="foothead">Blank or unfamiliar workbook value</text>
+<text class="footer" x="40" y="833"><tspan x="40" dy="0">Keep the source status as Needs review.</tspan><tspan x="40" dy="20">Workforce decides whether to chase a sheet.</tspan></text>
+<text x="492" y="807" class="foothead">Missing or repeated application reference</text>
+<text class="footer" x="492" y="833"><tspan x="492" dy="0">Hold that row. A case missing from a later</tspan><tspan x="492" dy="20">reconciled snapshot is flagged for review.</tspan></text>
+<text x="940" y="807" class="foothead">Receipt recorded by an officer</text>
+<text class="footer" x="940" y="833"><tspan x="940" dy="0">The next workbook refresh preserves the receipt,</tspan><tspan x="940" dy="20">follow-up status, owner and due date.</tspan></text>
+</svg>

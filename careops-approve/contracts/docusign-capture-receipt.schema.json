@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careops.example.invalid/contracts/docusign-capture-receipt/1",
+  "title": "Closed scoped capture receipt candidate (not native evidence)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "status", "scopeHash", "sourceSnapshotHash", "runKey", "includedPartitions", "excludedPartitions", "partitions", "replay"],
+  "properties": {
+    "schemaVersion": {"const": 1, "type": "integer"},
+    "status": {"const": "closed-candidate"},
+    "scopeHash": {"$ref": "#/$defs/key"},
+    "sourceSnapshotHash": {"$ref": "#/$defs/key"},
+    "runKey": {"$ref": "#/$defs/key"},
+    "includedPartitions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/key"}},
+    "excludedPartitions": {"type": "array", "uniqueItems": true, "items": {"type": "object", "additionalProperties": false, "required": ["partitionKey", "reason"], "properties": {"partitionKey": {"$ref": "#/$defs/key"}, "reason": {"enum": ["out-of-scope", "approved-exclusion"]}}}},
+    "partitions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/partition"}},
+    "replay": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runKey", "scopeHash", "sourceSnapshotHash", "newIdentities", "exhausted", "readErrors", "deadLetters", "accountedCandidates", "partitions"],
+      "properties": {
+        "runKey": {"$ref": "#/$defs/key"}, "scopeHash": {"$ref": "#/$defs/key"}, "sourceSnapshotHash": {"$ref": "#/$defs/key"},
+        "newIdentities": {"const": 0, "type": "integer"}, "exhausted": {"const": true},
+        "readErrors": {"const": 0, "type": "integer"}, "deadLetters": {"const": 0, "type": "integer"},
+        "accountedCandidates": {"$ref": "#/$defs/count"},
+        "partitions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/partition"}}
+      }
+    }
+  },
+  "$defs": {
+    "key": {"type": "string", "pattern": "^[0-9a-f]{64}$", "minLength": 64, "maxLength": 64},
+    "count": {"type": "integer", "minimum": 0},
+    "partition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["partitionKey", "pages", "candidates", "accepted", "duplicates", "excluded", "deadLetters", "exhausted", "readErrors"],
+      "properties": {
+        "partitionKey": {"$ref": "#/$defs/key"}, "pages": {"type": "integer", "minimum": 1},
+        "candidates": {"$ref": "#/$defs/count"}, "accepted": {"$ref": "#/$defs/count"}, "duplicates": {"$ref": "#/$defs/count"},
+        "excluded": {"$ref": "#/$defs/count"}, "deadLetters": {"const": 0, "type": "integer"},
+        "exhausted": {"const": true}, "readErrors": {"const": 0, "type": "integer"}
+      }
+    }
+  }
+}
