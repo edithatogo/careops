@@ -308,7 +308,7 @@ Use the [project workflow](../../workflow.md) for focused local checks and exact
 
 <a name="t17"></a>
 
-- [ ] **T17 Close historical intake archive, restore and target-switch checks**
+- [~] **T17 Close historical intake archive, restore and target-switch checks** *(Offline archive/restore, protected-key guard, and target-switch reconciliation verified in `intake/archive_recovery.py` and `tests/test_archive_recovery.py`; live tenant records-route migration remains open.)*
   - **Owner** Workforce records owner and release custodian. **Prerequisites** A01–A07, retained source keys and a supported fictional recovery or migration fixture. **Contracts** [JMO-C01](contracts.md#jmo-c01), [JMO-C09](contracts.md#jmo-c09), [JMO-C12](contracts.md#jmo-c12).
   - **Execute** Verify that protected keys survive withdrawal, archive and restore. Exercise a denied protected-key change or hard delete and reconcile both inventories during a fictional destination switch. Confirm the earlier writer is closed before accepting the replacement.
   - **Pass** Historical provenance, one application and its valid tasks survive restore and replay. **Hold** Quarantine unverifiable origins and keep the prior authorised restore route if a switch cannot be reconciled.
@@ -317,14 +317,14 @@ Use the [project workflow](../../workflow.md) for focused local checks and exact
 
 <a name="t18"></a>
 
-- [ ] **T18 Verify the selection and capacity packet**
+- [~] **T18 Verify the selection and capacity packet** *(Offline packet validation for position, capacity, Brisbane interview, panel conflicts, referees, and evidence verified in `intake/selection_packet.py` and `tests/test_selection_packet.py`; live service-manager walkthrough remains open.)*
   - **Owner** Service manager and panel chair. **Prerequisites** [T02](#t02), a fictional position and term, and the existing selection and reference fixtures. **Contracts** [JMO-C04](contracts.md#jmo-c04), [JMO-C06](contracts.md#jmo-c06).
   - **Execute** Reconcile the approved position, service, term, available capacity and supervision. Check the applicable interview occurrence and Brisbane time, panel conflict or recusal, both referee routes where required, and the current evidence. Exercise a superseded capacity confirmation and an incomplete panel packet.
   - **Pass** A complete packet advances to recommendation and each incomplete or superseded one returns with its reason and owner. **Hold** Keep the decision pending if position, capacity, conflicts or evidence are unresolved.
 
 <a name="t19"></a>
 
-- [ ] **T19 Rehearse recommendation, decision and revised resubmission**
+- [~] **T19 Rehearse recommendation, decision and revised resubmission** *(Offline manager recommendation, delegate return, revision, replay, and stale-response checks verified in `intake/casework.py` and `tests/test_casework.py`; live tenant role qualification remains open.)*
   - **Owner** Workforce lead and applicable delegate for the operating rules. **Prerequisites** [T04](#t04), [T18](#t18) and the joined fictional casework fixture. **Contracts** [JMO-C04](contracts.md#jmo-c04), [JMO-C06](contracts.md#jmo-c06).
   - **Execute** Record a manager recommendation, a delegate return and approval or decline under the correct new sequence and evidence edition. Exercise replay, unauthorised actor and a stale response. Use fictional role assignments with the sole custodian during the approved pilot.
   - **Pass** The saved trail identifies the actor, authority, reason and exact edition on every outcome, and the stale response leaves the active decision unchanged. **Hold** Return an unverified route or missing evidence to workforce. Ordinary-role evidence is tracked in [T25](#t25).
@@ -416,14 +416,14 @@ Use the [project workflow](../../workflow.md) for focused local checks and exact
 
 <a name="t31"></a>
 
-- [ ] **T31 Qualify term changes, split FTE and roster reconciliation**
+- [~] **T31 Qualify term changes, split FTE and roster reconciliation** *(Offline dated term change, split FTE, competing capacity, cancellation, and roster reconciliation verified in `intake/lifecycle.py` and `tests/test_lifecycle.py`; live roster-owner walkthrough remains open.)*
   - **Owner** Medical workforce and roster owner. **Prerequisites** Accepted case and assignment keys from [T20](#t20) and confirmed term and capacity rules. **Contract** [JMO-C11](contracts.md#jmo-c11).
   - **Execute** Rehearse a dated term change, split FTE, competing capacity and cancellation. Compare the resulting assignments and effective dates with the owning roster.
   - **Pass** The current assignment and retained revisions reconcile to approved capacity and actual roster status. **Hold** Route overlaps, funding or effective-date disagreements to their owner.
 
 <a name="t32"></a>
 
-- [ ] **T32 Qualify assessment and registration handoffs**
+- [~] **T32 Qualify assessment and registration handoffs** *(Offline assessment/supervisor revision, overdue tracking, and registration outcome reconciliation verified in `intake/lifecycle.py` and `tests/test_lifecycle.py`; live medical-admin/education qualification remains open.)*
   - **Owner** Medical education and medical administration. **Prerequisites** [T31](#t31), current program rules, applicable registration pathway and approved assessment or form editions. **Contract** [JMO-C11](contracts.md#jmo-c11).
   - **Execute** Route a fictional assessment or supervisor change and the applicable registration preparation or renewal. Carry the source edition, due date, revised assignment and acknowledgement. Verify signed history and the responsible system's outcome.
   - **Pass** Each task is linked to the applicable worker, assignment, authority and edition, with overdue and superseded work distinguishable. **Hold** Keep an uncertain pathway or official outcome with medical administration.
