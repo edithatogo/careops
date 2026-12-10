@@ -23,9 +23,6 @@ CODE_EXTENSIONS = frozenset({
     ".ps1", ".sh", ".cs", ".csproj", ".sql", ".pq", ".bpmn",
     ".html", ".css", ".toml", ".lock", ".ignore",
 })
-BOT_EMAIL_RE = re.compile(
-    r"(?i)^(?:support@github\.com|noreply@github\.com|[^@\s]+@users\.noreply\.github\.com)$"
-)
 NOISY_NER_ENTITIES = frozenset({"PERSON", "PHONE_NUMBER"})
 NER_PROSE_THRESHOLD = 0.70
 TECHNICAL_ALLOW_LIST = [
@@ -68,13 +65,7 @@ def iter_selected_text(root: Path, tip: str, bases: list[str], policy: dict):
         raise Refusal("commit_limit")
     seen = set()
 
-    def item(
-        identity: str,
-        blob: bytes,
-        *,
-        is_code: bool = False,
-        is_commit_message: bool = False,
-    ) -> dict | None:
+    def item(identity: str, blob: bytes, *, is_code: bool = False) -> dict | None:
         if len(blob) > policy["maxBlobBytes"]:
             raise Refusal("blob_limit")
         if b"\0" in blob:
@@ -90,17 +81,11 @@ def iter_selected_text(root: Path, tip: str, bases: list[str], policy: dict):
         }
         if is_code:
             entry["is_code"] = True
-        if is_commit_message:
-            entry["is_commit_message"] = True
         return entry
 
     for commit in commits:
         message = git(root, "show", "-s", "--format=%B", commit)
-        current = item(
-            "message:" + hashlib.sha256(message).hexdigest(),
-            message,
-            is_commit_message=True,
-        )
+        current = item("message:" + hashlib.sha256(message).hexdigest(), message)
         if current is not None:
             yield current
         paths = git(
@@ -137,11 +122,8 @@ def iter_selected_text(root: Path, tip: str, bases: list[str], policy: dict):
                 continue  # Schema-validated digest/offset control; avoid self-referential NER noise.
             is_code = (
                 Path(name).suffix.lower() in CODE_EXTENSIONS
-                or name.startswith(("conductor/", "portfolio/", ".github/", "docs/"))
+                or name.startswith(("conductor/", "portfolio/"))
                 or "/conductor/" in name
-                or "/docs/" in name
-                or name in {"CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md", "README.md"}
-                or (Path(name).name.startswith("requirements") and name.endswith(".txt"))
             )
             for identity, content, code_flag in (
                 ("path:" + name + ":" + oid, raw, True),
@@ -329,12 +311,6 @@ def analyze(
                 ):
                     continue
                 left, right = start + value.start, start + value.end
-                if (
-                    item.get("is_commit_message")
-                    and value.entity_type == "EMAIL_ADDRESS"
-                    and BOT_EMAIL_RE.fullmatch(item["text"][left:right])
-                ):
-                    continue
                 if value.entity_type in NOISY_NER_ENTITIES and any(
                     s < right and left < e for s, e in ignored_spans
                 ):
