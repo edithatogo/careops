@@ -475,3 +475,7 @@ Only well-defined source-only components currently have an implementation; no en
 ## External research intelligence observatory — 19 November 2026
 
 - [~] [Six-tier CHHHS external research observatory](tracks/chhhs_research_observatory_20261119/index.md): source consolidation, scientometric enrichment, annotated figures, funding/trial translation, population-health comparison and validation. Separate from private RIMS adjudication; source components implemented but independent acceptance and native credentials remain pending.
+
+## Workforce recruitment — 30 November 2026
+
+- [~] [Lists-first recruitment source admission](tracks/workforce_recruitment_20261130/index.md): optional logical Workforce child, with isolated source and native acceptance pending. Existing Approve, Process and Workforce BI owners retain their lanes.

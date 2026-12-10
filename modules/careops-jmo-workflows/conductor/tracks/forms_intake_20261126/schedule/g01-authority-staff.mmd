@@ -1,0 +1,20 @@
+gantt
+    title Authority and staff intake
+    dateFormat YYYY-MM-DD
+    axisFormat W%V
+    tickInterval 1week
+    weekday monday
+    todayMarker off
+    accTitle: Authority and staff intake
+    accDescr: Start policy reconciliation and app work together. Confirm the delegation after the role-specific gates. Use the custodian’s consented player for the connected queue, case and intake tests.
+    section Authority
+    T01 Reconcile concerns :t01, 2027-01-04, 14d
+    T02 Confirm stage gates :active, t02, 2027-01-04, 14d
+    T03 Agree campaign rules :t03, 2027-01-04, 21d
+    T04 Verify delegation :t04, after t02, 7d
+    section Staff Canvas
+    T05 App consent and save :active, t05, 2027-01-04, 14d
+    T06 Local adapter complete :done, milestone, t06, 2027-01-04, 0d
+    T07 Verify assigned queue :active, t07, after t05, 7d
+    T08 Verify case details :active, t08, 2027-01-18, 7d
+    T09 Replay and recovery :active, t09, after t07 t08, 14d

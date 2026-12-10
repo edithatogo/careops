@@ -148,6 +148,16 @@
       "sourceScope": "partial-synthetic-reference-logic-only",
       "promotionGate": "AHPRA source agreement/licence, native persistence, tenant security and clinical operational acceptance remain independent blockers",
       "sourceProvenance": "modules/careops-registration-assurance/SOURCE_PROVENANCE.json"
+    },
+    {
+      "name": "careops-workforce-recruitment",
+      "path": "modules/careops-workforce-recruitment",
+      "github": "https://github.com/edithatogo/careops.git",
+      "primaryBranch": "main",
+      "materialization": "integrated-source",
+      "sourceScope": "offline-source-candidate",
+      "promotionGate": "Reviewed reusable source only; managed privacy gate and protected source admission required; no native deployment or operational acceptance",
+      "sourceProvenance": "modules/careops-workforce-recruitment/SOURCE_PROVENANCE.json"
     }
   ],
   "sourceRepository": "https://github.com/edithatogo/careops"

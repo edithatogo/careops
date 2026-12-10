@@ -51,6 +51,7 @@ Each module keeps its supported build, licence/provenance, tests and deployment 
 | `careops-finance` | Governed finance reporting and semantic models | Aggregate reporting and reusable ALM patterns |
 | `careops-sim` | Independent Rust/Kairos simulation | Synthetic scenario/result interfaces; its own runtime |
 | `careops-workforce` | Workforce analytics and planning dashboard | Source-only report and model with separately supplied feeds |
+| `careops-workforce-recruitment` | Optional Workforce recruitment, allocations, tasks and offer-draft source | Lists-first source candidate; Approve decisions, Process events and Dataverse projections remain optional and separately qualified |
 | `careops-registration-assurance` | Synthetic-only registration source qualification, review, watch-coverage and job reference logic | Optional credentialing/Workforce references after separately qualified permissions; no live AHPRA, employee master or SoCP writes |
 | `careops-medical-job-planning` | Synthetic medical job-plan session validation and reference calculations | **Partial source only**; no native app, policy adoption or live interfaces |
 | `careops-catalogue` (offline setup available) | CKAN-inspired dataset/resource catalogue for clinical registries and CareOps datasets, implemented natively in SharePoint | Native commissioning pending; optional lineage/release references |
@@ -114,6 +115,7 @@ The following source forms are reconciled against `portfolio/repos.json` and `.g
 | `careops-rims` | `modules/careops-rims/` | Integrated source |
 | `careops-sim` | `modules/careops-sim/` | Optional pinned submodule |
 | `careops-workforce` | `modules/careops-workforce/` | Integrated source |
+| `careops-workforce-recruitment` | `modules/careops-workforce-recruitment/` | Integrated source candidate; native deployment unverified |
 | `careops-medical-job-planning` | `modules/careops-medical-job-planning/` | Integrated source — partial synthetic domain only |
 | `careops-registration-assurance` | `modules/careops-registration-assurance/` | Integrated source — partial synthetic assurance only; no live AHPRA or native tenant |
 

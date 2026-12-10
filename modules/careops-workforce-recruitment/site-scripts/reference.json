@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "createSPList",
+      "listName": "JMO Reference Data",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Versioned local reference data: service codes, award hours, classification and checklist definitions."
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{a99cdec9-4f4f-501c-9d94-c3adf127655c}\" Name=\"jmow_key\" StaticName=\"jmow_key\" DisplayName=\"Local stable key\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" Description=\"Opaque immutable UUID or approved deterministic SHA-256 key; not the SharePoint ID. Reconcile with existing Dataverse receipt-key rules before migration.\" MaxLength=\"64\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{fd27296d-eecd-5914-be3b-76e4a161c94c}\" Name=\"ReferenceKind\" StaticName=\"ReferenceKind\" DisplayName=\"Reference type\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Service</CHOICE><CHOICE>Classification</CHOICE><CHOICE>Hours basis</CHOICE><CHOICE>Checklist</CHOICE><CHOICE>Term calendar</CHOICE><CHOICE>Other</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{f0ddf6b7-a42d-55d7-9713-97483d925d13}\" Name=\"ReferenceCode\" StaticName=\"ReferenceCode\" DisplayName=\"Reference code\" Type=\"Text\" Required=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{cf4715a1-c0c8-5484-8c0f-3410615cc4f2}\" Name=\"Edition\" StaticName=\"Edition\" DisplayName=\"Edition\" Type=\"Text\" Required=\"TRUE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{b571047a-1a0d-5639-b401-6b4ac40e6065}\" Name=\"ReferenceValue\" StaticName=\"ReferenceValue\" DisplayName=\"Approved value or definition\" Type=\"Note\" Required=\"FALSE\" RichText=\"FALSE\" NumLines=\"8\" AppendOnly=\"FALSE\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{b920ca72-46b2-57e2-a9ab-f19ee3f0e407}\" Name=\"EffectiveFrom\" StaticName=\"EffectiveFrom\" DisplayName=\"Effective from\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{0882ba99-9e09-52f1-a5cf-d4a680942fe4}\" Name=\"EffectiveTo\" StaticName=\"EffectiveTo\" DisplayName=\"Effective to\" Type=\"DateTime\" Required=\"FALSE\" Format=\"DateOnly\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{41504022-76b6-5791-ae88-76bfa5c224e6}\" Name=\"ApprovalRef\" StaticName=\"ApprovalRef\" DisplayName=\"Approval reference\" Type=\"Text\" Required=\"FALSE\" MaxLength=\"254\" />",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{98b1861e-62aa-556d-b7d0-8d6a1af4006f}\" Name=\"ReferenceState\" StaticName=\"ReferenceState\" DisplayName=\"Record state\" Type=\"Choice\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Draft</CHOICE><CHOICE>Approved</CHOICE><CHOICE>Retired</CHOICE><CHOICE>Held</CHOICE></CHOICES></Field>",
+          "addToDefaultView": false
+        },
+        {
+          "verb": "addSPView",
+          "name": "Reference data",
+          "viewFields": [
+            "Title",
+            "ReferenceKind",
+            "ReferenceCode",
+            "Edition",
+            "ReferenceState",
+            "EffectiveFrom"
+          ],
+          "query": "<OrderBy><FieldRef Name=\"ReferenceCode\" Ascending=\"TRUE\" /></OrderBy>",
+          "rowLimit": 100,
+          "isPaged": true,
+          "makeDefault": true
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

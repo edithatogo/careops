@@ -1,0 +1,20 @@
+gantt
+    title Workbook, screening and recovery
+    dateFormat YYYY-MM-DD
+    axisFormat W%V
+    tickInterval 1week
+    weekday monday
+    todayMarker off
+    accTitle: Workbook, screening and recovery
+    accDescr: Verify the workbook and stable keys before Preview. Resolve the batch before create-only Apply. Treat the optional version-checked write and separate exception closure as independent permission checks.
+    section Workbook
+    T10 Verify mapping :active, t10, 2027-01-04, 14d
+    T11 Preview and reconcile :t11, after t10, 7d
+    T12 Create-only Apply :t12, after t11, 7d
+    T13 Optional update :t13, after t12, 7d
+    section Screening
+    T14 Qualify staff actions :active, t14, 2027-01-25, 14d
+    T15 PDF edition and receipt :active, t15, 2027-01-11, 14d
+    T16 Separate closure :active, t16, 2027-01-04, 21d
+    section Recovery
+    T17 Archive and restore :t17, 2027-01-18, 14d
