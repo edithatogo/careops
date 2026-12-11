@@ -634,7 +634,7 @@ essential scope is accepted; use the current handoff and track checkpoints.
 It does not re-enable cancelled Desktop routes, reopen ingestion acceptance or
 require fresh tests/native operations.
 
-Start with [the Power BI plugin handoff](../handoff/POWERBI_PLUGIN_START_HERE.md) and [AGY_HANDOVER.md](../AGY_HANDOVER.md). T08 has established the existing report/model, Antigravity (`agy`) capabilities and the web-first route. T09 supplies local contracts, export helpers and tests. T10–T15 implement and accept the web report. T16/T17 are conditional UTM/Desktop fallback tracks.
+Start with [the Power BI plugin handoff](../handoff/POWERBI_PLUGIN_START_HERE.md). T08 has established the existing report/model, Antigravity (`agy`) capabilities and the web-first route. T09 supplies local contracts, export helpers and tests. T10–T15 implement and accept the web report. T16/T17 are conditional UTM/Desktop fallback tracks.
 
 The v0.3 source archive was recovered and its release hash verified. Old claims of a working live report or an active replacement PBIX must not be relied on. The source baseline contains the defects in [the findings register](../docs/WEB_FIRST_FINDINGS.md).
 

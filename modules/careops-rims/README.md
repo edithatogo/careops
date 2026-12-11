@@ -2,7 +2,7 @@
 
 Portable Research Information Management System (RIMS) for publication registers,
 study registries, grant discovery, deduplication, crosswalks, exports, and flow
-support tools. Start with [setup and offline checks](START_HERE.md), then read
+support tools. Start with [Power BI plugin setup](handoff/POWERBI_PLUGIN_START_HERE.md), then read
 [scope](PUBLIC_SOURCE.md) and [security setup](SECURITY.md).
 
 The deployed runtime uses Microsoft platforms. Local Python prepares artefacts and

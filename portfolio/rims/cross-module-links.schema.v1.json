@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careops.invalid/schemas/rims-cross-module-links.v1.json",
+  "title": "RIMS Cross-Module Read-Only Link Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sourceModule", "readOnly", "governanceCommitteeLinks", "affiliationLookups"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "sourceModule": { "type": "string", "const": "careops-rims" },
+    "readOnly": { "type": "boolean", "const": true },
+    "governanceCommitteeLinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["studyId", "targetModule", "committeeId", "packetReference", "readOnly"],
+        "properties": {
+          "studyId": { "type": "string", "minLength": 1 },
+          "targetModule": { "type": "string", "enum": ["clinical-hub-core", "careops-decisions"] },
+          "committeeId": { "type": "string", "minLength": 1 },
+          "packetReference": { "type": "string", "minLength": 1 },
+          "readOnly": { "type": "boolean", "const": true }
+        }
+      }
+    },
+    "affiliationLookups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["researcherId", "targetModule", "affiliationCode", "readOnly"],
+        "properties": {
+          "researcherId": { "type": "string", "minLength": 1 },
+          "targetModule": { "type": "string", "const": "careops-workforce" },
+          "affiliationCode": { "type": "string", "minLength": 1 },
+          "readOnly": { "type": "boolean", "const": true }
+        }
+      }
+    }
+  }
+}

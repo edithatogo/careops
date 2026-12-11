@@ -103,6 +103,12 @@
       "kind": "inventory",
       "owner": "portfolio",
       "path": "portfolio/maturity-matrix.v1.json"
+    },
+    {
+      "id": "rims-cross-module-links-schema-v1",
+      "kind": "json-schema",
+      "owner": "careops-rims",
+      "path": "portfolio/rims/cross-module-links.schema.v1.json"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "sourceRepository": "edithatogo/careops-rims",
   "sourceCommit": "8fdc68f09a2bdbb9dc1ab0bc39743e810fef6714",
   "canonicalRepository": "edithatogo/careops",
-  "sourcePathCount": 1735,
+  "sourcePathCount": 1732,
   "scope": "Portable publications source snapshot, licences, notices, fixtures, powerquery, tools and workflow templates. CHHHS-specific operational files excluded.",
   "sourceFiles": {
     ".agents/skills/internal-browser-routing/SKILL.md": {
@@ -189,12 +189,6 @@
     "AGENTS.md": {
       "sha256": "2a92b44616648734ff6c6dfdb5991fb5b867b1a368604d29ed983e5ab206e278"
     },
-    "AGY_HANDOVER.md": {
-      "sha256": "f9873ae36ad1377a0193e15eac3ef47a6c885368bb200e8f971a53cc362bd6d1"
-    },
-    "CODEX_HANDOVER.md": {
-      "sha256": "1eee5358940f7c492c8506dc365d358ce05d00de5486c3af3e6c7c9de8f02f29"
-    },
     "LICENSE": {
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
@@ -209,9 +203,6 @@
     },
     "SECURITY.md": {
       "sha256": "351392a518bec075583fd1c0a0ac4833df6a16eb0c4ff119dce0f608ebd2eea4"
-    },
-    "START_HERE.md": {
-      "sha256": "c56d72e2609f3f878f2fe6766b64cb4a13a040edf89f49eaddc8daf55b61e08c"
     },
     "audit/AUDIT_REPORT.md": {
       "sha256": "6c8b85821b6245adc3339298b59aefbfb34c4af92d4b532ec3fbfdfee2301d94"
