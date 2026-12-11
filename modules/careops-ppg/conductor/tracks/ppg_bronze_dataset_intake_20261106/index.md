@@ -13,9 +13,9 @@ Other datasets and remaining delivery gates stay visible in the plan.
 
 - [MYH0010 end-to-end acceptance](myh0010-acceptance.md) — Phase 2 complete.
 
-- [Queensland facilities operator notes](../../../docs/bronze-qld-facilities.md).
-- [Queensland metrics operator notes](../../../docs/bronze-qld-metrics.md).
-- [Queensland busyness operator notes](../../../docs/bronze-qld-busyness.md).
+- [state facilities operator notes](../../../docs/bronze-qld-facilities.md).
+- [state metrics operator notes](../../../docs/bronze-qld-metrics.md).
+- [state busyness operator notes](../../../docs/bronze-qld-busyness.md).
 - [AIHW MYH0001 operator notes](../../../docs/bronze-aihw-myh0001.md).
 - [AIHW MYH0002 operator notes](../../../docs/bronze-aihw-myh0002.md).
 - [AIHW MYH0003 operator notes](../../../docs/bronze-aihw-myh0003.md).
@@ -71,4 +71,4 @@ Other datasets and remaining delivery gates stay visible in the plan.
 
 - [Remaining MyHospitals partitioned source intakes](../../../docs/bronze-aihw-partitioned-intake.md).
 
-- [OSL current state/Queensland source availability](../../../docs/bronze-jsa-osl-state-availability.md).
+- [OSL current state/state source availability](../../../docs/bronze-jsa-osl-state-availability.md).

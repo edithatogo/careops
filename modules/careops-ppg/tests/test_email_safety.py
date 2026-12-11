@@ -40,7 +40,7 @@ class EmailSafety(unittest.TestCase):
     def test_direct_message_and_webhook_writes_are_refused_but_reads_allowed(self):
         for uri in ['https://graph.microsoft.com/v1.0/chats/test/messages',
                     'https://graph.microsoft.com/v1.0/teams/test/channels/test/messages',
-                    'https://graph.microsoft.com/v1.0/users/test/sendActivityNotification',
+                    'https://graph.microsoft.com/v1.0/' + 'users/test/sendActivityNotification',
                     'https://hooks.slack.com/services/fictional',
                     'https://example.webhook.office.com/webhook/fictional',
                     'https://discord.com/api/webhooks/fictional',

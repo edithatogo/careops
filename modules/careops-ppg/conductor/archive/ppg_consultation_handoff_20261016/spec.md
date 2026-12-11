@@ -38,4 +38,4 @@ No new flow, custom app, permission/licence changes or third-party processing.
 Structured Word generation is preferred if a maintained document is needed; this
 increment records structured List events and links existing evidence, so no new
 document generator is required. Real consultation and ownership acceptance remain
-operational work. Existing IETP content and decisions remain untouched.
+operational work. Existing example submission content and decisions remain untouched.

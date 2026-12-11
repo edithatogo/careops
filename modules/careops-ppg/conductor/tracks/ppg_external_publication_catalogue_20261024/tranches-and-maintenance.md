@@ -24,8 +24,8 @@ page or silently omit hard-to-retrieve documents.
 | Order | Initial recommended tranche family | Selection reason |
 |---|---|---|
 | T1 | NSQHS standards editions, advisories and essential supporting resources | User-selected highest priority; reuse the existing framework/action records and complete missing source associations/captures |
-| T2 | Queensland Health HHS directives and linked implementation documents, starting with those referenced by local PPGs or supporting recorded governance/dependency candidates | Direct relevance to the local workbench and a structured official index |
-| T3 | Other relevant Queensland Health collections: HHS-scoped policies, CSCF, Chief Psychiatrist material, clinical guidelines; ICT, HR and other families where supported by scope or references | Broaden by documented service/profession relevance rather than treating all departmental documents as local obligations |
+| T2 | the state health department HHS directives and linked implementation documents, starting with those referenced by local PPGs or supporting recorded governance/dependency candidates | Direct relevance to the local workbench and a structured official index |
+| T3 | Other relevant the state health department collections: HHS-scoped policies, CSCF, Chief Psychiatrist material, clinical guidelines; ICT, HR and other families where supported by scope or references | Broaden by documented service/profession relevance rather than treating all departmental documents as local obligations |
 | T4 | Relevant Ahpra/National Board standards, codes and guidelines | Resolve actual issuing Board, shared adoption, profession and local references |
 | Backlog | Other issuers and peripheral resources discovered through references or governance hubs | Keep visible without unbounded collection or an implied comprehensive-universe commitment |
 
@@ -54,27 +54,27 @@ not safe work on independent eligible items. Preserve the repo's existing WIP li
 Existing qualified NSQHS captures are reused after identity/hash checks, not
 downloaded or recreated solely to fill a new tranche.
 
-## Supplied Queensland Health sources and discovery boundaries
+## Supplied the state health department sources and discovery boundaries
 
 The supplied pages have different roles:
 
-- [HHS directives](https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives): a concrete collection with document type, identifier, applicability and topic; suitable for the second tranche's baseline.
-- [Policies and standards](https://www.health.qld.gov.au/system-governance/policies-standards): collection directory for policy families; classify and select its branches.
-- [Health system and governance](https://www.health.qld.gov.au/system-governance): wider discovery hub. Its navigation is not a commission to ingest procurement, performance and every other linked resource.
-- [Department of Health policy index](https://www.health.qld.gov.au/system-governance/policies-standards/doh-policy): shows 338 entries in the public page observed on 24 October 2026, with scope/type/identifier columns. This is a discovery observation, not a verified imported denominator; inspect all pages and current counts at execution.
+- HHS directives (deployment source reference): a concrete collection with document type, identifier, applicability and topic; suitable for the second tranche's baseline.
+- Policies and standards (deployment source reference): collection directory for policy families; classify and select its branches.
+- Health system and governance (deployment source reference): wider discovery hub. Its navigation is not a commission to ingest procurement, performance and every other linked resource.
+- Department of Health policy index (deployment source reference): shows 338 entries in the public page observed on 24 October 2026, with scope/type/identifier columns. This is a discovery observation, not a verified imported denominator; inspect all pages and current counts at execution.
 
 ## Channel findings as of 24 October 2026
 
 | Source/channel | Evidence and current qualification | Recommended role |
 |---|---|---|
 | QH official collection/index pages | Supplied pages and departmental policy table inspected through public web reads; no policy-catalogue RSS endpoint or documented API verified in this bounded search | Baseline inventory and authoritative reconciliation fallback |
-| QH newsroom newsletter | [Official newsletter page](https://www.health.qld.gov.au/newsroom/newsletter) exists; policy coverage and usable ingestion not verified | Optional discovery lead only; do not assume it reports every policy change |
+| QH newsroom newsletter | Official newsletter page (deployment source reference) exists; policy coverage and usable ingestion not verified | Optional discovery lead only; do not assume it reports every policy change |
 | Commission newsletters | [Official newsletter page](https://www.safetyandquality.gov.au/news-and-media/newsletters) identifies NSQHS Standards News for standards/resources/advisories/consultations, plus broader eNews and On the Radar | Prefer targeted NSQHS news for leads; broad literature newsletters have a different scope |
 | Ahpra Employer Connect | [Official archive](https://www.ahpra.gov.au/News/Employer-connect-newsletter) describes employer-relevant Ahpra/National Board news, practitioner standards and resources | Candidate targeted signal; inspect relevant Board archives separately |
 | RSS/Atom or publication API | No exact policy-catalogue endpoint qualified for these selected source families | Discover and test when available; absence from this search does not prove none exists |
 
 An API elsewhere on a publisher's site is not evidence of a policy API. For
-example, the QH [API access page](https://www.health.qld.gov.au/system-governance/licences/request-access-to-api)
+example, the QH API access page (deployment source reference)
 concerns smoking-product supplier licences, not the policy catalogue. Do not
 create an application, seek access or infer policy coverage from that endpoint.
 

@@ -4,7 +4,7 @@
 
 > Latest user direction23October: all third-party review/testing and actual participant-dependent decisions are deferred to the [single final review track](../docs/final-third-party-review.md). Prior availability requests are superseded; no participant action is needed now. Technical/source-authority gates remain separate.
 
-> Current native solution checkpoint — 22 October: CHHHSPPGWorkbench / chppg 0.1.0.0 contains 17 maintained Default flows plus one Stopped recovery copy and three existing Standard connection references. Native preservation/export/unpack and copy membership removal/import recovery pass. Earlier unknown-membership entries are superseded for this exact Default set; Developer Word and cross-target/managed/deleted-target recovery remain separate. See [current commissioned status](remaining-work-20261022.md).
+> The deployment checkpoint is maintained with its deployment evidence.
 
 Post-lifecycle reconciliation: the reusable-routing track is complete at commit `3f72e6b` (2/2 fictional cycles;72 distinct native cycle runs/18,600 action records). The broad tracks below retain their own undelivered scope; they are not thirteen new blockers.
 RC-01–05 technical continuity/recovery is also complete; current nine-workstream scope is recorded in the 22 October closeout. Completed slices stay complete. Existing owners retain their objects. New RF-11/12

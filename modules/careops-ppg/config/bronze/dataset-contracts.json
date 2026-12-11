@@ -8530,7 +8530,7 @@
         "schema_read": true,
         "macro_present": false,
         "macros_executed": false,
-        "state_rating_coverage": "The selected 2026 workbook contains national ratings only. A separate current Queensland/state occupation-rating source remains unqualified.",
+        "state_rating_coverage": "The selected 2026 workbook contains national ratings only. A separate current state occupation-rating source remains unqualified.",
         "all_child_intakes_qualified": true,
         "parent_flow_deployed": false,
         "child_dataset_ids": [
@@ -8542,8 +8542,8 @@
           "source": "https://www.jobsandskills.gov.au/sites/default/files/2026-10/2026_osl_methodology.pdf",
           "printed_page": 17,
           "footnote": 22,
-          "finding": "Accepted state/territory ratings are consultation inputs to national results and cease publication from 2026. Do not infer Queensland ratings from national outcomes. Previous-year state ratings need separate historical source/year/classification qualification.",
-          "requirement_status": "Current state/Queensland source requirement remains unavailable; national native completion does not satisfy it."
+          "finding": "Accepted state/territory ratings are consultation inputs to national results and cease publication from 2026. Do not infer ratings for a particular state from national outcomes. Previous-year state ratings need separate historical source/year/classification qualification.",
+          "requirement_status": "Current state source requirement remains unavailable; national native completion does not satisfy it."
         }
       },
       "retention": {
@@ -8583,7 +8583,7 @@
             "route": "Dedicated annual CLI parser, typed source List, standard serial admission flow and independent LaunchAgent",
             "polling": "Daily source check after 07:00 Brisbane; independent five-minute admission/worker queues",
             "native_owner": "01a1af72-f065-78a2-b895-8d16b0c0d097",
-            "limitations": "Mac awake/logged in required. Next daily acquisition and directory remain open. National-only source; current state/Queensland occupation-rating coverage remains unqualified."
+            "limitations": "Mac awake/logged in required. Next daily acquisition and directory remain open. National-only source; current state occupation-rating coverage remains unqualified."
           },
           "source_key_policy": {
             "kind": "revision_scoped_source_table_record",
@@ -8648,7 +8648,7 @@
             "route": "Dedicated annual CLI parser, typed source List, standard serial admission flow and independent LaunchAgent",
             "polling": "Daily source check after 07:00 Brisbane; independent five-minute admission/worker queues",
             "native_owner": "01a1af72-f065-78a2-b895-8d16b0c0d097",
-            "limitations": "Mac awake/logged in required. Next daily acquisition and directory remain open. National-only source; current state/Queensland occupation-rating coverage remains unqualified."
+            "limitations": "Mac awake/logged in required. Next daily acquisition and directory remain open. National-only source; current state occupation-rating coverage remains unqualified."
           },
           "source_key_policy": {
             "kind": "revision_scoped_source_table_record",
@@ -8711,11 +8711,11 @@
         "concurrency": 1,
         "native_owner": null,
         "gate": "Exact target ownership, source terms/completeness, parser/runtime and source-grain destination scale must be qualified in its own implementation. No premium dependency.",
-        "limitations": "State/Queensland occupation ratings remain an explicit unqualified source dependency; no family-completion claim. Next daily acquisition/directory work remains open for both children."
+        "limitations": "State occupation ratings remain an explicit unqualified source dependency; no family-completion claim. Next daily acquisition/directory work remains open for both children."
       },
       "coverage_dependencies": [
         {
-          "requirement": "Queensland/state occupation shortage ratings",
+          "requirement": "state occupation shortage ratings",
           "status": "unqualified_source",
           "evidence": "No state-rating columns in the complete selected workbook; current landing links inspected but no separate state source qualified",
           "next_action": "Qualify any publisher state data/report/interactive export separately; do not infer ratings from national values or substitute older years"
@@ -12269,7 +12269,7 @@
     {
       "dataset_id": "phidu_pha_qld",
       "flow_name": "bronze_phidu_pha_qld_intake",
-      "title": "PHIDU Queensland PHA atlas",
+      "title": "PHIDU state PHA atlas",
       "delivery": "static_workbook",
       "source": {
         "landing_url": "https://phidu.torrens.edu.au/social-health-atlases/data",
@@ -12869,7 +12869,7 @@
     {
       "dataset_id": "phidu_lga_qld",
       "flow_name": "bronze_phidu_lga_qld_intake",
-      "title": "PHIDU Queensland LGA atlas",
+      "title": "PHIDU state LGA atlas",
       "delivery": "static_workbook",
       "source": {
         "landing_url": "https://phidu.torrens.edu.au/social-health-atlases/data",
@@ -13793,7 +13793,7 @@
     {
       "dataset_id": "qld_hospital_facilities",
       "flow_name": "bronze_qld_hospital_facilities_intake",
-      "title": "Queensland Hospital Performance \u2014 Facilities",
+      "title": "State hospital performance \u2014 Facilities",
       "delivery": "record_api",
       "source": {
         "metadata_url": "https://www.data.qld.gov.au/api/3/action/package_show?id=hospital-performance",
@@ -13981,7 +13981,7 @@
     {
       "dataset_id": "qld_hospital_metrics",
       "flow_name": "bronze_qld_hospital_metrics_intake",
-      "title": "Queensland Hospital Performance \u2014 Current Metrics",
+      "title": "State hospital performance \u2014 Current Metrics",
       "delivery": "record_api",
       "source": {
         "metadata_url": "https://www.data.qld.gov.au/api/3/action/package_show?id=hospital-performance",
@@ -14109,7 +14109,7 @@
     {
       "dataset_id": "qld_hospital_busyness",
       "flow_name": "bronze_qld_hospital_busyness_intake",
-      "title": "Queensland Hospital Performance \u2014 Busyness Trends",
+      "title": "State hospital performance \u2014 Busyness Trends",
       "delivery": "record_api",
       "source": {
         "metadata_url": "https://www.data.qld.gov.au/api/3/action/package_show?id=hospital-performance",
@@ -14248,7 +14248,7 @@
     {
       "dataset_id": "hwq_mds",
       "flow_name": "bronze_hwq_mds_intake",
-      "title": "Health Workforce Queensland minimum dataset published report",
+      "title": "State health workforce minimum dataset published report",
       "delivery": "static_pdf",
       "source": {
         "landing_url": "https://www.healthworkforce.com.au/workforce-planning-and-project/minimum-data-set",

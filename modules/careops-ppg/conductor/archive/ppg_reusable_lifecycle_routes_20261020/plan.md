@@ -1664,7 +1664,7 @@ expiry guard: no invocation intent, transport or outcome exists. Its original
 failure is retained. The latest verified counts are 21 cases / 117 assurance / 71
 consultation / 20 readiness; both-case verification remains incomplete.
 
-The supported same-client SharePoint renewal now reaches the actual Queensland
+The supported same-client SharePoint renewal now reaches the actual state
 Health federation password sign-in page. Human sign-in/MFA and browser handback
 are required; no new consent, permission, client or licence is sought. No native
 operation is in flight. After sign-in, run the private

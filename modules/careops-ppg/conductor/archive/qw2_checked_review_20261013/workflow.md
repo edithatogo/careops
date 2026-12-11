@@ -2,7 +2,7 @@
 
 This lane builds and demonstrates the template workflow. Actual reviewer
 acceptance, agreed dates, policy judgements and approval are later business work,
-not gates to technical completion. Preserve the IETP drafts and decision history.
+not gates to technical completion. Preserve the example submission drafts and decision history.
 
 ## Generate and edit a package
 
@@ -36,7 +36,7 @@ and link editable instrument drafts/change logs; original source stays unchanged
 
 QW1 owns rendering, library writes and case linkage. Supply candidate version/hash,
 existing case identity, source/draft links and link map. The current renderer is
-an IETP-specific example adapter, not an unattended multi-case service; additional
+an example submission-specific example adapter, not an unattended multi-case service; additional
 case wiring remains with its owner. This reusable template/population workflow
 does not need a new application or framework.
 

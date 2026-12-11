@@ -40,7 +40,7 @@ API access does not make a downloaded binary file a row-level API.
 | ihacpa_nep_{edition} | National Efficient Price publication/tables | R/P for tables; retain originals | Annual |
 | phidu_{atlas_module} | Social Health Atlas separately released modules | R/P | Module-specific/ad hoc |
 | qld_health_{resource} | Selected open hospital performance resources | R/P/L for API; R/P for files | Quarterly/annual by resource |
-| hwq_{product} | Health Workforce Queensland open summary products | R/P; L for published summaries only | Annual, verify availability |
+| hwq_{product} | Health Workforce state open summary products | R/P; L for published summaries only | Annual, verify availability |
 
 Flow naming: `bronze_<concrete_dataset_id>_intake`. Editions are separate stored
 revisions unless a new schema/product requires a distinct contract; avoid creating

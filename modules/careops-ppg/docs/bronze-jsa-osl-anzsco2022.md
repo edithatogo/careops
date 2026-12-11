@@ -13,7 +13,7 @@ execute. Filename year, worksheet/title and classification must agree. Compatibl
 future years follow the same flow; changed editions or ambiguous revisions hold
 completion. Rating year is explicit and release month remains null.
 
-This workbook publishes national ratings only. It cannot establish Queensland or
+This workbook publishes national ratings only. It cannot establish state or
 other state ratings. That source requirement remains recorded as unqualified;
 no state value is inferred and no older year substitutes for the current source.
 The other classification's rows are retained as context, not merged observations.

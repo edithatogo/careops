@@ -15,6 +15,8 @@ import sys
 import tempfile
 import tomllib
 import zipfile
+from importlib import import_module
+from importlib.metadata import PackageNotFoundError, version as distribution_version
 from pathlib import Path
 from ppg_atlas_adapter import AdapterError, ATLAS_COMMIT, CONTRACT_SHA256, capture, digest, encoded, supporting_files, query_parameters, capture_comparison, supporting_comparison_files
 
@@ -25,6 +27,25 @@ def require_atlas_runtime(metadata):
     expected = '>=3.15,<3.16'
     if metadata.get('project', {}).get('requires-python') != expected:
         raise AdapterError('consumer_runtime_constraint_unqualified')
+
+def require_atlas_json_provider():
+    """Check the locked serializer and its upstream import name before loading Atlas."""
+    try:
+        distribution_version('orjson')
+    except PackageNotFoundError:
+        pass
+    else:
+        raise AdapterError('atlas_original_json_distribution_present')
+
+    try:
+        distribution_version('meteorjson')
+        distribution_version('meteorjson-orjson')
+        provider = import_module('meteorjson')
+        alias = import_module('orjson')
+    except ImportError as exc:
+        raise AdapterError('atlas_json_provider_unqualified') from exc
+    if alias is not provider:
+        raise AdapterError('atlas_json_provider_unqualified')
 
 def require_repo_runtime(version=None, executable=None, *, atlas_profile=False):
     pin = '.python-version-atlas' if atlas_profile else '.python-version'
@@ -55,6 +76,7 @@ def main():
     require_atlas_runtime(tomllib.loads((atlas/'pyproject.toml').read_text()))
     if digest((atlas/'contracts/openapi-readonly-v1.json').read_bytes()) != CONTRACT_SHA256:
         raise AdapterError('consumer_contract_drift')
+    require_atlas_json_provider()
     sys.path[:0] = [str(atlas/'src'), str(atlas)]
     from fastapi.testclient import TestClient
     from global_medicines_atlas.api import create_app
@@ -63,7 +85,7 @@ def main():
     fixture_spec = importlib.util.spec_from_file_location('atlas_existing_fictional_fixture', atlas/'tests/test_query_service.py')
     fixture = importlib.util.module_from_spec(fixture_spec); fixture_spec.loader.exec_module(fixture)
     query = {'concept_id': 'rx:1', 'valid_at': '2026-07-29T00:00:00Z', 'observed_at': '2026-07-29T00:00:00Z'}
-    case = 'PPG-ATLAS-FICTIONAL-001'; checks = []
+    case = 'PPG-ATLAS-FICTIONAL-001'; checks = ['atlas_json_provider_verified']
     def adapt(raw):
         return supporting_files(raw, query, case, 'fictional-v1', EvidenceResponse, digest(raw))
     def refuse(raw, code):

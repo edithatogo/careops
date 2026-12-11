@@ -59,7 +59,7 @@ node scripts/ppg_bronze_worker.mjs --binding .local/bronze-native-20261106/bindi
 Install the pinned dependency only in an isolated, non-running environment:
 
 ```sh
-uv pip sync --python .venv/bin/python requirements-bronze.lock
+uv pip sync --python .venv/bin/python --require-hashes --only-binary :all: requirements-bronze-geography.lock
 ```
 
 `scripts/ppg_bronze_provision.mjs` provisions and reads back only the dedicated

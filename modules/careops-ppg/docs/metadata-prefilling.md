@@ -62,7 +62,7 @@ embeds it and the current `templates/review-package.md` into the same download.
 fields, identity checks, marker refusal and each structural defect. Existing
 submission-assembler checks also pass. ZIP/XML/hash checks and the macOS DOCX
 parser independently read the generated cover; all seven human fields are blank.
-Browser proof uses retained IETP metadata/source input. The generated ZIP passed;
+Browser proof uses retained example submission metadata/source input. The generated ZIP passed;
 a deliberately edited document exposed four independent defects. Private inputs,
 outputs and receipts are retained in `.local/metadata-prefill/`. Native hosting
 readback is separate from business acceptance, which remains unperformed.

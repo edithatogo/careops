@@ -1,16 +1,16 @@
-# CHHHS clinical registries register
+# local health service clinical registries register
 
 Specification v0.1 — 6 November 2026, Brisbane. Type: feature. Status: approved by the user on 6 November 2026 ("Approve"); implementation and native registration are not complete.
 
 ## Outcome and scope
 
-Provide one CHHHS-wide register through which a user can discover a clinical registry, understand CHHHS's involvement, identify accountable roles, and follow its applicable requirements to versioned evidence, findings and improvement actions. Include locally operated registries and CHHHS participation in external registries, with multiple services/sites and participation periods represented separately.
+Provide one service-wide register through which a user can discover a clinical registry, understand the local service's involvement, identify accountable roles, and follow its applicable requirements to versioned evidence, findings and improvement actions. Include locally operated registries and local health service participation in external registries, with multiple services/sites and participation periods represented separately.
 
 This is a register of registries and their assurance evidence. Patient-level registry databases remain in their authorised systems. A clinical registry is not automatically a clinical quality registry (CQR), research study, trial registration or publication. Record classification and its evidence, including Unknown, rather than excluding uncertain candidates or assigning CQR status from a name.
 
 ## Confirmed direction
 
-The user selected CHHHS-wide coverage on 6 November, requested examination of local and GitHub CareOps, PPG, research and Clinical Hub repositories and implemented Microsoft surfaces, and directed preparation of this specification. The Commission source belongs in the existing external standards/publication register. Its requirements and evidence must map to this register initiative. This instruction does not approve a clinical registry's operation, data sharing, evidence sufficiency or compliance.
+The user selected service-wide coverage on 6 November, requested examination of local and GitHub CareOps, PPG, research and Clinical Hub repositories and implemented Microsoft surfaces, and directed preparation of this specification. The Commission source belongs in the existing external standards/publication register. Its requirements and evidence must map to this register initiative. This instruction does not approve a clinical registry's operation, data sharing, evidence sufficiency or compliance.
 
 ## Canonical integration design
 
@@ -52,11 +52,11 @@ Keep the Commission's copyright and CC BY-NC-ND 4.0 notice with its unchanged or
 Registry records must support:
 
 - Persistent RegistryKey; name and former names; classification with evidence; purpose, clinical domain, intended outcomes and population/cohort definition; local/external operator; official external identifier/URL and national-register link if evidenced.
-- Operator and governing body; responsible CHHHS service and accountable role; data owner/custodian and operational contact references; appointment/acceptance evidence and effective dates. Proposed and accepted responsibility remain distinct; no person is assigned by generation.
+- Operator and governing body; responsible local health service service and accountable role; data owner/custodian and operational contact references; appointment/acceptance evidence and effective dates. Proposed and accepted responsibility remain distinct; no person is assigned by generation.
 - Operating status, start/end dates, source and verification date; funding/resource arrangement and known sustainability risk; source and human correction provenance. Unknown dates/status stay unknown, and source absence never retires a registry.
 - Platform/system reference, data dictionary/version, measure definitions and reporting purpose; links to privacy/security, ethics/governance and participant-information/consent evidence, including reasoned not-applicable findings.
 
-Participation records have their own ParticipationKey and link RegistryKey to a CHHHS site/service, participation role, cohort, period, local lead/custodian, agreement/version, submitted data scope and reporting arrangements. One registry may have many participations. A local participation approval does not approve the external operator, and an external operator's assurance does not establish CHHHS local compliance.
+Participation records have their own ParticipationKey and link RegistryKey to a local health service site/service, participation role, cohort, period, local lead/custodian, agreement/version, submitted data scope and reporting arrangements. One registry may have many participations. A local participation approval does not approve the external operator, and an external operator's assurance does not establish local health service local compliance.
 
 Names, row positions, URLs and platform item IDs are not permanent business identity. Maintain source-qualified aliases and reviewed merge/split history. Retain closed/inactive records and prior participation periods without deletion.
 
@@ -100,7 +100,7 @@ The retained 30 October PPG terminal receipt records solution PPGProductInstall2
 
 ## Acceptance criteria
 
-- AC1: Demonstrate one locally operated fictional registry and one fictional external registry with two CHHHS participations; distinct stable keys, no duplicate registry from multiple sites, and separate operator/local responsibilities.
+- AC1: Demonstrate one locally operated fictional registry and one fictional external registry with two local health service participations; distinct stable keys, no duplicate registry from multiple sites, and separate operator/local responsibilities.
 - AC2: Original framework and selected supporting sources resolve through existing publication/edition/capture records and verified retained bytes. No duplicate standard identity; source rights and exact page/version provenance are preserved.
 - AC3: Every selected in-scope requirement has a source locator and coverage disposition; requirements, local interpretations and proposed evidence expectations remain distinct. A published voluntary standard is not labelled mandatory solely because it is published.
 - AC4: From a registry/participation record, follow an exact requirement to a versioned evidence item, scoped human finding and next action; reverse navigation returns to the correct context. Unknown, restricted, missing and not-applicable cases display accurately.

@@ -393,7 +393,7 @@ preimages, postimages and readback remain under `.local/review-ad-20261103/`,
 
 ---
 
-- [~] **Track: CHHHS clinical registries — fictional owner CLI tranche delivered**
+- [~] **Track: local health service clinical registries — fictional owner CLI tranche delivered**
   *Link: [clinical_registries_20261106](tracks/clinical_registries_20261106/index.md)*
   Selected N01–N07, shared fictional navigation and the [owner CLI tranche](tracks/clinical_registries_20261106/remaining-owner-cli-tranche.md) are complete at their recorded owner-only scopes. Real registry population, operational-source collection and restricted-user testing remain deferred; clinical and operational acceptance are not inferred.
 

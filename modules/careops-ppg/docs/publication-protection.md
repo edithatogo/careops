@@ -132,9 +132,10 @@ After all findings have been resolved and the actual review is recorded, the
 existing publication route is:
 
 ```sh
-.venv/bin/python scripts/publish_github.py --repo edithatogo/chhhs-ppg-workbench --content-review .local/publication-review.json
+.venv/bin/python scripts/publish_github.py --repo example/fictional --content-review .local/publication-review.json
 ```
 
+Replace `example/fictional` with the exact destination in the reviewed receipt.
 For a verified existing matching origin use its documented `--resume` option.
 For an ordinary `git push`, the hook uses `.local/publication-review.json` by default;
 `PPG_CONTENT_REVIEW` can name another reviewed private receipt. Only supported
@@ -188,7 +189,7 @@ required. The hook receives the same visibility through
 The publisher does not silently change an existing repository's visibility.
 
 ```sh
-.venv/bin/python scripts/publish_github.py --resume --visibility public --content-review .local/publication-review.json
+.venv/bin/python scripts/publish_github.py --repo example/fictional --resume --visibility public --content-review .local/publication-review.json
 ```
 
 The visibility change applies only to the separate reviewed publication copy.
