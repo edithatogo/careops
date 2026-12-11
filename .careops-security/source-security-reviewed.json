@@ -8400,6 +8400,70 @@
       "sha256": "894ac22f6b575eb5c2dec782b4d647f7b496379b38b74a5af72e01a823f4eaa5",
       "reason": "Fixed argument-vector invocation of pinned PAC CLI with shell=False and explicit timeout.",
       "reviewer": "edithatogo"
+    },
+    {
+      "path": "scripts/local_ai_common.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 43,
+      "sha256": "36940a9b0cccc2270f4dc8bc0d034fbb1495ffd177d86ab295c2bd08e8ca8a86",
+      "reason": "Fixed argument-vector subprocess invocation with shell=False in local AI helper.",
+      "reviewer": "edithatogo"
+    },
+    {
+      "path": "scripts/local_ai_common.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 62,
+      "sha256": "36940a9b0cccc2270f4dc8bc0d034fbb1495ffd177d86ab295c2bd08e8ca8a86",
+      "reason": "Fixed argument-vector subprocess invocation with shell=False in local AI helper.",
+      "reviewer": "edithatogo"
+    },
+    {
+      "path": "scripts/local_ai_pr_ops.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 42,
+      "sha256": "7973990c8c3042c1ba3d265394ec84c3f50d125f912f839223b3f099d38bc64c",
+      "reason": "Fixed argument-vector subprocess invocation with shell=False in local AI PR ops.",
+      "reviewer": "edithatogo"
+    },
+    {
+      "path": "scripts/local_ai_pr_ops.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 100,
+      "sha256": "7973990c8c3042c1ba3d265394ec84c3f50d125f912f839223b3f099d38bc64c",
+      "reason": "Non-cryptographic Git/cache key digest, not security signing.",
+      "reviewer": "edithatogo"
+    },
+    {
+      "path": "scripts/repair_ci.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 46,
+      "sha256": "f3d69c9c8cc5f36d2c2fa076e082a938893b258737a690739dcb6ab555f36faf",
+      "reason": "Fixed argument-vector subprocess invocation with shell=False in bounded CI repair.",
+      "reviewer": "edithatogo"
+    },
+    {
+      "path": "tests/test_local_ai_policy.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 160,
+      "sha256": "010e49c293a24d179490a06223b4fadc54de18052ed61543b8e67f03ba181201",
+      "reason": "Unit test fixture subprocess invocation with shell=False.",
+      "reviewer": "edithatogo"
+    },
+    {
+      "path": "tests/test_local_ai_policy.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 166,
+      "sha256": "010e49c293a24d179490a06223b4fadc54de18052ed61543b8e67f03ba181201",
+      "reason": "Unit test fixture subprocess invocation with shell=False.",
+      "reviewer": "edithatogo"
+    },
+    {
+      "path": "tests/test_local_ai_policy.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 232,
+      "sha256": "010e49c293a24d179490a06223b4fadc54de18052ed61543b8e67f03ba181201",
+      "reason": "Unit test fixture for non-cryptographic SHA-1 digest.",
+      "reviewer": "edithatogo"
     }
   ]
 }
