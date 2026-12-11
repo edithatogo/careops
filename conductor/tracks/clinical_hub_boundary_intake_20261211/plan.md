@@ -14,8 +14,8 @@
 - [ ] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)
 
 ## Phase 3: Parser Gap & Regression Verification
-- [ ] Task: Assess and resolve the OpenGrep TypeScript parser gap on `modules/clinical-hub-core/scripts/f06_agenda_document.ts`
-  - [ ] Fix or simplify the construct causing the parser gap without changing behaviour
-- [ ] Task: Run `clinical-hub-core` and portfolio boundary checks
-  - [ ] Verify existing tests and `portfolio-scripts/validate_public_source.py` pass
-- [ ] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)
+- [x] Task: Assess and resolve the OpenGrep TypeScript parser gap on `modules/clinical-hub-core/scripts/f06_agenda_document.ts`
+  - [x] Fix or simplify the construct causing the parser gap without changing behaviour (replaced regex literal `/<!--F06_VALUE:...-->/g` with `new RegExp(...)`; verified 0 OpenGrep TS errors and `stripTypeScriptTypes` syntax OK)
+- [x] Task: Run `clinical-hub-core` and portfolio boundary checks
+  - [x] Verify existing tests and `portfolio-scripts/validate_public_source.py` pass
+- [x] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)

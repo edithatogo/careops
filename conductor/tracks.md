@@ -512,7 +512,7 @@ Only well-defined source-only components currently have an implementation; no en
 
 ---
 
-- [ ] **Track: Clinical Hub and Decisions boundary refinement and committee-packet intake contract**
+- [x] **Track: Clinical Hub and Decisions boundary refinement and committee-packet intake contract**
   *Link: [./tracks/clinical_hub_boundary_intake_20261211/index.md](./tracks/clinical_hub_boundary_intake_20261211/index.md)*
 
 ---

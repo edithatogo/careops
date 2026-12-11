@@ -438,7 +438,7 @@ function fullDocumentBytes(fullJson: string): number[] {
     }).join('')).join('<w:r><w:br/></w:r>');
   }
   function fill(xml: string, values: { [key: string]: string }): string {
-    return xml.replace(/<!--PPG_VALUE:([A-Za-z_0-9]+)-->/g,(_,name:string)=>{
+    return xml.replace(new RegExp('<!--PPG_VALUE:([A-Za-z_0-9]+)-->','g'),(_,name:string)=>{
       if (!(name in values) || !t.slots[name]) throw Error('full_slot_missing');
       const slot=t.slots[name], runs=textRuns(values[name]);
       return slot.block ? '<w:p>'+slot.paragraphProperties+runs+'</w:p>' : runs;
