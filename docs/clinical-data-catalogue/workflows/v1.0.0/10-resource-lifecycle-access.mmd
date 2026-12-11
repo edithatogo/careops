@@ -1,0 +1,24 @@
+%% Resource linkage, access, release and withdrawal
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Admitted dataset and source owner] --> B[Register resource with stable identity and revision]
+    B --> C{Reference or authorised copy?}
+    C -->|Reference preferred| D[Permission-checked source locator]
+    C -->|Copy separately approved| E[Approved classified storage and version evidence]
+    D --> F{User allowed metadata discovery?}
+    E --> F
+    F -->|No| G[Do not disclose protected metadata]
+    F -->|Yes| H{Underlying resource access verified?}
+    H -->|No| I[Deny access; no permission escalation]
+    H -->|Yes| J[Open permitted resource]
+    B --> K{Public release requested?}
+    K -->|Yes| L{Verified release decision and disclosure approval?}
+    L -->|No| M[Do not publish]
+    L -->|Yes| N[Record approved exact release reference]
+    K -->|No| O[Maintain restricted or internal lifecycle]
+    J --> P[Review source revision, stale links and expiry]
+    N --> P
+    O --> P
+    P --> Q{Withdrawn, stale or no longer permitted?}
+    Q -->|Yes| R[Withdraw discovery or mark unavailable; preserve governed history]
+    Q -->|No| S[Keep reviewed metadata current]

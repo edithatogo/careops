@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "1.0.0-proposed",
+  "status": "design-not-provisioned",
+  "product": "CareOps Catalogue: Registry participation extension",
+  "manifestKind": "Typed inventory consumed by standard bootstrap",
+  "scope": "One organisation-local registry participation relationship per row; aggregate metadata only",
+  "core": {
+    "lists": [
+      {
+        "name": "Catalogue_RegistryParticipation",
+        "purpose": "Clinical Registry Register: one row per registry, facility and service relationship; no identifiable patient-level data.",
+        "idColumn": "ParticipationID",
+        "indexed": [
+          "ParticipationID",
+          "ParticipationKey",
+          "RegistrySourceID",
+          "FacilityCode",
+          "ServiceCode",
+          "ClinicalDomainCode",
+          "ParticipationStatus",
+          "EvidenceStatus",
+          "AssuranceStatus",
+          "NextReviewDate",
+          "JoiningPriority"
+        ],
+        "columns": [
+          {
+            "name": "Title",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "ParticipationID",
+            "type": "Text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "name": "ParticipationKey",
+            "type": "Text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "name": "RegistrySourceID",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "DatasetID",
+            "type": "Text"
+          },
+          {
+            "name": "RegistryOperator",
+            "type": "Text"
+          },
+          {
+            "name": "RegistryWebsite",
+            "type": "URL"
+          },
+          {
+            "name": "ClinicalDomainCode",
+            "type": "Text"
+          },
+          {
+            "name": "RegistryScope",
+            "type": "Choice",
+            "options": [
+              "unclassified",
+              "anz",
+              "australia",
+              "new-zealand",
+              "state-territory",
+              "international",
+              "other"
+            ],
+            "required": true,
+            "default": "unclassified"
+          },
+          {
+            "name": "FacilityCode",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "ServiceCode",
+            "type": "Text",
+            "required": true
+          },
+          {
+            "name": "OwnerRole",
+            "type": "Text"
+          },
+          {
+            "name": "ParticipationStatus",
+            "type": "Choice",
+            "options": [
+              "unconfirmed",
+              "active",
+              "inactive",
+              "not-participating",
+              "not-applicable",
+              "ceased"
+            ],
+            "required": true,
+            "default": "unconfirmed"
+          },
+          {
+            "name": "EvidenceStatus",
+            "type": "Choice",
+            "options": [
+              "unreviewed",
+              "no-evidence-found",
+              "positive-confirmed",
+              "negative-confirmed",
+              "conflicting",
+              "applicability-confirmed"
+            ],
+            "required": true,
+            "default": "unreviewed"
+          },
+          {
+            "name": "EvidenceReference",
+            "type": "Text"
+          },
+          {
+            "name": "EvidenceURL",
+            "type": "URL"
+          },
+          {
+            "name": "LastVerifiedUTC",
+            "type": "DateTime"
+          },
+          {
+            "name": "JoiningPriority",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "high",
+              "medium",
+              "low"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          },
+          {
+            "name": "JoiningDecision",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "investigate",
+              "defer",
+              "approved",
+              "declined",
+              "not-required"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          },
+          {
+            "name": "DecisionReference",
+            "type": "Text"
+          },
+          {
+            "name": "EligiblePatients",
+            "type": "Number"
+          },
+          {
+            "name": "SubmittedPatients",
+            "type": "Number"
+          },
+          {
+            "name": "CapturePeriodStart",
+            "type": "DateTime"
+          },
+          {
+            "name": "CapturePeriodEnd",
+            "type": "DateTime"
+          },
+          {
+            "name": "DataQualityStatus",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "adequate",
+              "gap",
+              "not-applicable"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          },
+          {
+            "name": "DataTimeliness",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "current",
+              "overdue",
+              "not-applicable"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          },
+          {
+            "name": "ReportFrequency",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "monthly",
+              "quarterly",
+              "six-monthly",
+              "annual",
+              "other",
+              "not-applicable"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          },
+          {
+            "name": "LatestReportDate",
+            "type": "DateTime"
+          },
+          {
+            "name": "BenchmarkStatus",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "available",
+              "unavailable",
+              "not-applicable"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          },
+          {
+            "name": "OutcomeMeasures",
+            "type": "Note"
+          },
+          {
+            "name": "GovernanceStatus",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "in-review",
+              "current",
+              "gap",
+              "not-applicable"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          },
+          {
+            "name": "GovernanceReference",
+            "type": "Text"
+          },
+          {
+            "name": "VariationStatus",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "none-identified",
+              "under-review",
+              "warranted",
+              "unwarranted",
+              "closed-remeasured",
+              "not-applicable"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          },
+          {
+            "name": "ImprovementReference",
+            "type": "Text"
+          },
+          {
+            "name": "AssuranceStatus",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "green",
+              "amber",
+              "red",
+              "not-applicable"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          },
+          {
+            "name": "AssuranceReference",
+            "type": "Text"
+          },
+          {
+            "name": "LastReviewDate",
+            "type": "DateTime"
+          },
+          {
+            "name": "NextReviewDate",
+            "type": "DateTime"
+          },
+          {
+            "name": "AnnualFeeAUD",
+            "type": "Number"
+          },
+          {
+            "name": "AnnualDataHours",
+            "type": "Number"
+          },
+          {
+            "name": "IntegrationMode",
+            "type": "Choice",
+            "options": [
+              "not-assessed",
+              "manual",
+              "semi-automated",
+              "automated",
+              "not-applicable"
+            ],
+            "required": true,
+            "default": "not-assessed"
+          },
+          {
+            "name": "Notes",
+            "type": "Note"
+          }
+        ]
+      }
+    ],
+    "views": [
+      "Active participation",
+      "Evidence unconfirmed",
+      "Joining pipeline",
+      "Review due",
+      "Assurance exceptions",
+      "Material variation"
+    ],
+    "forms": [
+      "Native grouped registration and review form; privileged status changes steward-managed"
+    ],
+    "sitePage": []
+  },
+  "nativeQualification": {
+    "status": "not-executed",
+    "authoritativeSchema": "JSON manifest; native readback required",
+    "import": "Excel table for manual commissioning only; native field identities may differ",
+    "dependencies": "none; optional DatasetID link to Catalogue_Datasets",
+    "governance": "Existing decision/approval/incident authorities; links only"
+  }
+}

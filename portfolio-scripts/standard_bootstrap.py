@@ -16,6 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = 'https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json'
 MANIFESTS = {
     'careops-catalogue': 'portfolio/careops-catalogue-sharepoint.v1.json',
+    'careops-registry-participation': 'portfolio/registry-participation.sharepoint.v1.json',
+    'careops-registry-review': 'portfolio/clinical-registry/review.sharepoint.v1.json',
+    'careops-registry-rims-links': 'portfolio/clinical-registry/rims-links.sharepoint.v1.json',
     'clinical-hub-core': 'portfolio/careops-committees-sharepoint.v1.json',
     'careops-approve-docusign': 'careops-approve/config/docusign-sharepoint.example.json',
 }
@@ -104,6 +107,11 @@ def field(module: str, scope: str, source: dict, indexed: set[str]) -> tuple[dic
             SubElement(choices, 'CHOICE').text = option
     elif 'options' in source:
         raise ValueError('Only Choice fields may contain options')
+    if 'dateFormat' in source:
+        if kind != 'DateTime' or source['dateFormat'] not in {'DateOnly', 'DateTime'}:
+            raise ValueError('Date format requires a DateTime field and a supported value')
+        row['dateFormat'] = source['dateFormat']
+        node.set('Format', row['dateFormat'])
     if 'default' in source:
         default = text(source['default'], limit=255)
         if kind == 'Choice' and default not in row['options']:
@@ -147,6 +155,11 @@ def validate_existing(desired: dict, observed: dict | None) -> None:
             fields[column_key] = column
         actual[key] = (resource, fields)
     for resource in desired['resources']:
+        if resource.get('module') == 'careops-registry-participation' and any(
+            {'registrykey', 'participationkey', 'scopekey', 'predecessorparticipationkey'} <= columns.keys()
+            for _, columns in actual.values()
+        ):
+            raise ValueError('Existing episode register requires reconciliation with registry_episodes.py')
         current = actual.get(resource['name'].casefold())
         if current is None:
             continue
@@ -227,6 +240,40 @@ def compile_plan(modules: list[str], *, root: Path = ROOT, existing: dict | None
                 view = ['ID', 'Title'] + [c['name'] for c in columns if c['name'] != 'Title'][:6]
                 subs.append({'verb': 'addSPView', 'name': 'CareOps metadata', 'viewFields': view,
                              'query': '', 'rowLimit': 100, 'isPaged': True, 'makeDefault': False})
+                known = {c['name']: c for c in columns}
+                for custom in item.get('views', []):
+                    label = text(custom['name'], limit=128)
+                    selected = custom['fields']
+                    if (not isinstance(selected, list) or not selected or len(selected) != len(set(selected))
+                            or any(name not in known and name != 'ID' for name in selected)):
+                        raise ValueError('View fields must be distinct known columns')
+                    query = ''
+                    if 'filter' in custom:
+                        rule = custom['filter']
+                        if not isinstance(rule, dict) or set(rule) != {'field', 'anyOf'}:
+                            raise ValueError('Only an explicit choice filter is supported')
+                        column = known.get(rule['field'])
+                        values = rule['anyOf']
+                        if (not column or column['type'] != 'Choice' or not isinstance(values, list)
+                                or not values or len(values) > 8 or len(values) != len(set(values))
+                                or any(value not in column['options'] for value in values)):
+                            raise ValueError('View filter must use declared choices')
+                        terms = []
+                        for value in values:
+                            eq = Element('Eq')
+                            SubElement(eq, 'FieldRef', {'Name': column['name']})
+                            SubElement(eq, 'Value', {'Type': 'Choice'}).text = value
+                            terms.append(eq)
+                        combined = terms[0]
+                        for term in terms[1:]:
+                            outer = Element('Or')
+                            outer.extend([combined, term])
+                            combined = outer
+                        where = Element('Where')
+                        where.append(combined)
+                        query = tostring(where, encoding='unicode')
+                    subs.append({'verb': 'addSPView', 'name': label, 'viewFields': selected,
+                                 'query': query, 'rowLimit': 100, 'isPaged': True, 'makeDefault': False})
                 actions.append({'verb': 'createSPList', 'listName': name,
                                 'templateType': kind, 'subactions': subs})
                 resources.append({'module': module, 'name': name, 'templateType': kind, 'fields': columns})
@@ -254,17 +301,32 @@ def compile_plan(modules: list[str], *, root: Path = ROOT, existing: dict | None
     }
 
 
+def write_literal_csv(stream, header, rows):
+    """Write every string, including column names, as a spreadsheet literal."""
+    formula = re.compile(r'^[\s\ufeff]*[=+@-]')
+    writer = csv.writer(stream)
+    def write(row):
+        writer.writerow([
+            "'" + value if isinstance(value, str) and (
+                value.startswith(('\t', '\n', '\r')) or formula.match(value)
+            ) else value for value in row
+        ])
+    write(header)
+    for row in rows:
+        write(row)
+
+
 def csv_dictionary(inventory: dict) -> str:
     output = io.StringIO(newline='')
-    writer = csv.writer(output)
-    writer.writerow(['Resource', 'InternalName', 'Type', 'Required', 'Unique', 'Indexed', 'Choices', 'Default', 'FieldID'])
+    header = ['Resource', 'InternalName', 'Type', 'Required', 'Unique', 'Indexed', 'Choices', 'Default', 'FieldID']
+    rows = []
     for resource in inventory['resources']:
         for column in resource['fields']:
             cells = [resource['name'], column['name'], column['type'], column['required'],
                      column['unique'], column['indexed'], '|'.join(column.get('options', [])),
                      column.get('default', ''), column['id']]
-            # Dictionary exports may be opened in Excel; do not emit active formulas.
-            writer.writerow(["'" + v if isinstance(v, str) and v.lstrip().startswith(('=', '+', '-', '@')) else v for v in cells])
+            rows.append(cells)
+    write_literal_csv(output, header, rows)
     return output.getvalue()
 
 

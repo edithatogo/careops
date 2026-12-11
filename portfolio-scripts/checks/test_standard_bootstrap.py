@@ -75,6 +75,44 @@ class BootstrapTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 BOOT.compile_plan(modules)
 
+    def test_registry_review_storage_is_separate_and_has_replay_keys(self):
+        result = BOOT.compile_plan(['careops-registry-review'])
+        resources = {row['name']: row for row in result['inventory']['resources']}
+        self.assertEqual(set(resources), {'ClinicalRegistryReviewRequests', 'ClinicalRegistryReviewHistory'})
+        for resource, key in [('ClinicalRegistryReviewRequests', 'RequestKey'),
+                              ('ClinicalRegistryReviewHistory', 'ReviewEventKey')]:
+            fields = {row['name']: row for row in resources[resource]['fields']}
+            self.assertTrue(fields[key]['required'] and fields[key]['unique'] and fields[key]['indexed'])
+        fields = {row['name']: row for row in resources['ClinicalRegistryReviewHistory']['fields']}
+        self.assertEqual(fields['ReportLink']['type'], 'URL')
+        self.assertFalse(fields['CompletionDate']['required'])
+        self.assertEqual(fields['CompletionDate']['dateFormat'], 'DateOnly')
+        self.assertEqual(fields['ReportState']['default'], 'unknown')
+        self.assertEqual(set(fields['ReviewType']['options']), {'minor', 'major'})
+        actions = {row['listName']: row for row in result['siteScript']['actions']}
+        views = {row['name']: row for row in actions['ClinicalRegistryReviewHistory']['subactions']
+                 if row['verb'] == 'addSPView'}
+        self.assertEqual(set(views), {'CareOps metadata', 'Review history', 'Outstanding responses', 'Reports to check'})
+        query = fromstring(views['Outstanding responses']['query'])
+        self.assertEqual([v.text for v in query.findall('.//Value')], ['pending', 'no_response'])
+        self.assertEqual({x.get('Name') for x in query.findall('.//FieldRef')}, {'ResponseState'})
+        self.assertEqual(result['plan']['nativeExecution'], 'not-executed')
+
+    def test_research_links_are_a_registry_level_typed_relationship(self):
+        result = BOOT.compile_plan(['careops-registry-rims-links'])
+        self.assertEqual(len(result['inventory']['resources']), 1)
+        resource = result['inventory']['resources'][0]
+        self.assertEqual(resource['name'], 'ClinicalRegistryRIMSLinks')
+        fields = {row['name']: row for row in resource['fields']}
+        self.assertTrue(fields['LinkKey']['required'] and fields['LinkKey']['unique'] and fields['LinkKey']['indexed'])
+        self.assertTrue(fields['RegistrySourceID']['required'] and fields['RegistrySourceID']['indexed'])
+        self.assertEqual(fields['RIMSItemLink']['type'], 'URL')
+        self.assertEqual(fields['SourceLink']['type'], 'URL')
+        self.assertEqual(set(fields['SourceKind']['options']), {'dora', 'anzctr'})
+        self.assertEqual(set(fields['RecordState']['options']), {'source_reviewed', 'withdrawn'})
+        self.assertFalse(any('authoris' in name.lower() or 'approv' in name.lower() for name in fields))
+        self.assertEqual(result['plan']['nativeExecution'], 'not-executed')
+
     def test_observed_identity_type_and_choice_drift_are_refused(self):
         inventory = BOOT.compile_plan(['careops-catalogue'])['inventory']
         BOOT.compile_plan(['careops-catalogue'], existing=copy.deepcopy(inventory))
@@ -124,6 +162,8 @@ class BootstrapTests(unittest.TestCase):
             {'name': 'Good', 'type': 'Choice', 'options': ['one'], 'default': 'two'},
             {'name': 'Good', 'type': 'Choice', 'options': ['one', 'one']},
             {'name': 'Good', 'type': 'Note', 'unique': True},
+            {'name': 'Good', 'type': 'Text', 'dateFormat': 'DateOnly'},
+            {'name': 'Good', 'type': 'DateTime', 'dateFormat': 'invented'},
         ]
         for case in cases:
             with self.subTest(case=case), self.assertRaises(ValueError):

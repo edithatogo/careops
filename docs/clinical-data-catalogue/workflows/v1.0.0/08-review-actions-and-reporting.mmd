@@ -1,0 +1,21 @@
+%% Optional review workflow, actions and governance reporting
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Scheduled review or reviewed registry change] --> B[Read approved List metadata and check review rules]
+    B --> C{Measured need and approved standard workflow?}
+    C -->|No| D[Manual steward queue and existing governance meetings]
+    C -->|Yes| E[Check stable event and existing action reference]
+    E --> F{Action already exists?}
+    F -->|Yes| G[Reconcile status, do not duplicate]
+    F -->|No| H[Prepare bounded task in approved action system]
+    H --> I[Record link only after successful authorised write]
+    G --> J[Review overdue and unresolved items]
+    I --> J
+    D --> J
+    J --> K[Build approved aggregate assurance digest]
+    K --> L[Clinical Directors and executive review]
+    L --> M[Link formal decisions and actions to source owners]
+    M --> N[Track closure and annual review]
+    E -->|Uncertain response or error| O[Stop and reconcile before retry]
+    O --> E
+    Q[Email disabled; no automatic external circulation]

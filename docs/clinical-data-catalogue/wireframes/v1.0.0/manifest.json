@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "documentVersion": "1.0.0",
+  "status": "source-candidate-design-only",
+  "syntax": "wiremd-markdown",
+  "nativeDeployment": false,
+  "screens": [
+    {
+      "id": "01-registry-home",
+      "file": "01-registry-home.wireframe.md",
+      "title": "Clinical Registry Register",
+      "phase": "RA1.4 / RA2",
+      "status": "design-only",
+      "sha256": "8f42be6fcb3419460abe80d551684adb5d7989c848eeeaca383bdf61c7814bba",
+      "workflowReferences": [
+        "docs/clinical-data-catalogue/workflows/v1.0.0/01-portfolio-architecture.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/04-participation-verification.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/06-periodic-assurance.mmd"
+      ],
+      "authorityReferences": [
+        "portfolio/registry-participation.contract.v1.json",
+        "portfolio/registry-participation.sharepoint.v1.json",
+        "conductor/tracks/ckan_catalogue_20261106/registry-assurance.md"
+      ],
+      "registryFields": [
+        "Title",
+        "FacilityCode",
+        "ServiceCode",
+        "ParticipationStatus",
+        "EvidenceStatus",
+        "AssuranceStatus",
+        "NextReviewDate"
+      ]
+    },
+    {
+      "id": "02-create-participation",
+      "file": "02-create-participation.wireframe.md",
+      "title": "Register a participation relationship",
+      "phase": "RA1.4",
+      "status": "design-only",
+      "sha256": "6f09e2dda5a376e4254ad36cc9e09fda7019229c96488c5788169e31198adafc",
+      "workflowReferences": [
+        "docs/clinical-data-catalogue/workflows/v1.0.0/04-participation-verification.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/01-portfolio-architecture.mmd"
+      ],
+      "authorityReferences": [
+        "portfolio/registry-participation.contract.v1.json",
+        "portfolio/registry-participation.sharepoint.v1.json"
+      ],
+      "registryFields": [
+        "Title",
+        "ParticipationID",
+        "ParticipationKey",
+        "RegistrySourceID",
+        "FacilityCode",
+        "ServiceCode",
+        "RegistryOperator",
+        "RegistryWebsite",
+        "ClinicalDomainCode",
+        "RegistryScope",
+        "OwnerRole",
+        "DatasetID",
+        "ParticipationStatus",
+        "EvidenceStatus",
+        "Notes"
+      ]
+    },
+    {
+      "id": "03-participation-verification",
+      "file": "03-participation-verification.wireframe.md",
+      "title": "Participation evidence review",
+      "phase": "RA2.1",
+      "status": "design-only",
+      "sha256": "ee3fbe5cda989a2429f1ebfe653627e18c854d109562659fbbeef5cf8506d34c",
+      "workflowReferences": [
+        "docs/clinical-data-catalogue/workflows/v1.0.0/04-participation-verification.mmd"
+      ],
+      "authorityReferences": [
+        "portfolio/registry-participation.contract.v1.json",
+        "portfolio/registry-participation.sharepoint.v1.json"
+      ],
+      "registryFields": [
+        "Title",
+        "ParticipationStatus",
+        "EvidenceStatus",
+        "EvidenceReference",
+        "EvidenceURL",
+        "LastVerifiedUTC",
+        "Notes"
+      ]
+    },
+    {
+      "id": "04-joining-pipeline",
+      "file": "04-joining-pipeline.wireframe.md",
+      "title": "Registry joining pipeline",
+      "phase": "RA2.2 / RA3",
+      "status": "design-only",
+      "sha256": "5e8f3d3451e2be3c2255b34a52a7105e612e4d0249a140086e7374d671297401",
+      "workflowReferences": [
+        "docs/clinical-data-catalogue/workflows/v1.0.0/05-joining-decision.mmd"
+      ],
+      "authorityReferences": [
+        "portfolio/registry-participation.contract.v1.json",
+        "portfolio/registry-participation.sharepoint.v1.json"
+      ],
+      "registryFields": [
+        "Title",
+        "ParticipationStatus",
+        "EvidenceStatus",
+        "JoiningPriority",
+        "JoiningDecision",
+        "DecisionReference",
+        "OwnerRole",
+        "AnnualFeeAUD",
+        "AnnualDataHours",
+        "Notes"
+      ]
+    },
+    {
+      "id": "05-periodic-assurance",
+      "file": "05-periodic-assurance.wireframe.md",
+      "title": "Periodic registry assurance review",
+      "phase": "RA2.2 / RA4",
+      "status": "design-only",
+      "sha256": "88a5284c8a2eddb17e7db86f97d69af5e7b4eb048cb490054e455cc394b25366",
+      "workflowReferences": [
+        "docs/clinical-data-catalogue/workflows/v1.0.0/06-periodic-assurance.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/08-review-actions-and-reporting.mmd"
+      ],
+      "authorityReferences": [
+        "portfolio/registry-participation.contract.v1.json",
+        "portfolio/registry-participation.sharepoint.v1.json"
+      ],
+      "registryFields": [
+        "Title",
+        "EligiblePatients",
+        "SubmittedPatients",
+        "CapturePeriodStart",
+        "CapturePeriodEnd",
+        "DataQualityStatus",
+        "DataTimeliness",
+        "ReportFrequency",
+        "LatestReportDate",
+        "BenchmarkStatus",
+        "OutcomeMeasures",
+        "GovernanceStatus",
+        "GovernanceReference",
+        "VariationStatus",
+        "ImprovementReference",
+        "AssuranceStatus",
+        "AssuranceReference",
+        "LastReviewDate",
+        "NextReviewDate",
+        "IntegrationMode"
+      ]
+    },
+    {
+      "id": "06-variation-triage",
+      "file": "06-variation-triage.wireframe.md",
+      "title": "Variation and improvement follow-up",
+      "phase": "RA2.2 / RA3 / RA4",
+      "status": "design-only",
+      "sha256": "4bd7d2188edd50b1091c15355b55323e3ba504fd9b86e2a0ad9d8a9c5e3c1dc6",
+      "workflowReferences": [
+        "docs/clinical-data-catalogue/workflows/v1.0.0/07-variation-escalation.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/08-review-actions-and-reporting.mmd"
+      ],
+      "authorityReferences": [
+        "portfolio/registry-participation.contract.v1.json",
+        "portfolio/registry-participation.sharepoint.v1.json"
+      ],
+      "registryFields": [
+        "Title",
+        "VariationStatus",
+        "ImprovementReference",
+        "AssuranceStatus",
+        "AssuranceReference",
+        "Notes"
+      ]
+    },
+    {
+      "id": "07-catalogue-discovery",
+      "file": "07-catalogue-discovery.wireframe.md",
+      "title": "CareOps Catalogue discovery",
+      "phase": "Catalogue M1 / optional RA2.3",
+      "status": "design-only",
+      "sha256": "db566b59aabbf2af56293a64d601d4f4c0244f9b44251ec62de365e09b0ea7f7",
+      "workflowReferences": [
+        "docs/clinical-data-catalogue/workflows/v1.0.0/01-portfolio-architecture.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/09-catalogue-admission.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/10-resource-lifecycle-access.mmd"
+      ],
+      "authorityReferences": [
+        "portfolio/catalogue-admission-policy.v1.json",
+        "portfolio/registry-participation.contract.v1.json"
+      ],
+      "registryFields": []
+    },
+    {
+      "id": "08-catalogue-dataset",
+      "file": "08-catalogue-dataset.wireframe.md",
+      "title": "Dataset detail and resource discovery",
+      "phase": "Catalogue M1 / optional M2",
+      "status": "design-only",
+      "sha256": "ea8eedb337f86761cdcfbcc3119149d4d380e98ff5f95289777acb203294b905",
+      "workflowReferences": [
+        "docs/clinical-data-catalogue/workflows/v1.0.0/09-catalogue-admission.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/10-resource-lifecycle-access.mmd"
+      ],
+      "authorityReferences": [
+        "portfolio/catalogue-admission-policy.v1.json",
+        "portfolio/registry-participation.contract.v1.json"
+      ],
+      "registryFields": []
+    },
+    {
+      "id": "09-catalogue-admission",
+      "file": "09-catalogue-admission.wireframe.md",
+      "title": "Catalogue admission stewardship",
+      "phase": "Optional RA2.3 / Catalogue M2",
+      "status": "design-only",
+      "sha256": "7d1d278e8fa067932ebead0d6de94cd9767a2c615ea0714f874e52acc7a3b1d5",
+      "workflowReferences": [
+        "docs/clinical-data-catalogue/workflows/v1.0.0/09-catalogue-admission.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/10-resource-lifecycle-access.mmd"
+      ],
+      "authorityReferences": [
+        "portfolio/catalogue-admission-policy.v1.json",
+        "conductor/tracks/ckan_catalogue_20261106/typed-definitions.md"
+      ],
+      "registryFields": []
+    },
+    {
+      "id": "10-typed-definition-review",
+      "file": "10-typed-definition-review.wireframe.md",
+      "title": "Typed definition and field dictionary review",
+      "phase": "TD1–TD4",
+      "status": "design-only",
+      "sha256": "b9c0f3e9e5fbea02796bdab9b6f941054a32796bbc91e53e37a5ea81204d6e25",
+      "workflowReferences": [
+        "docs/clinical-data-catalogue/workflows/v1.0.0/11-typed-definition-reconciliation.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/12-format-generation-and-validation.mmd"
+      ],
+      "authorityReferences": [
+        "conductor/tracks/ckan_catalogue_20261106/typed-definitions.md",
+        "portfolio/typed-definition-inventory.v1.json",
+        "portfolio/typed-definition.schema.v1.json"
+      ],
+      "registryFields": []
+    },
+    {
+      "id": "11-commissioning",
+      "file": "11-commissioning.wireframe.md",
+      "title": "SharePoint commissioning checklist",
+      "phase": "RA1.1–RA1.4",
+      "status": "design-only",
+      "sha256": "fb6bc7643f3d8f84aad08a8e022371d1426d49b8dad67b8dad86d10741231780",
+      "workflowReferences": [
+        "docs/clinical-data-catalogue/workflows/v1.0.0/02-json-xlsx-provisioning.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/03-schema-reconciliation-recovery.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/14-conductor-delivery-gates.mmd",
+        "docs/clinical-data-catalogue/workflows/v1.0.0/15-portable-export-and-recovery.mmd"
+      ],
+      "authorityReferences": [
+        "portfolio/registry-participation.contract.v1.json",
+        "portfolio/registry-participation.sharepoint.v1.json",
+        "conductor/tracks/ckan_catalogue_20261106/registry-assurance.md"
+      ],
+      "registryFields": [
+        "ParticipationID",
+        "ParticipationKey",
+        "ParticipationStatus",
+        "EvidenceStatus",
+        "AssuranceStatus",
+        "FacilityCode",
+        "CapturePeriodStart",
+        "CapturePeriodEnd"
+      ]
+    }
+  ]
+}

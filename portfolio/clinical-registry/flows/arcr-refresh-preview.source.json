@@ -1,0 +1,182 @@
+{
+  "displayName": "Clinical registry - ARCR source refresh preview",
+  "sourceOnly": true,
+  "deployable": false,
+  "scope": "Fictional/manual preview only; no connector, native writes or schedule.",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "Button",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "PayloadJson"
+            ],
+            "properties": {
+              "PayloadJson": {
+                "type": "string",
+                "title": "Private preview JSON"
+              }
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "Read_Offline_Comparison": {
+        "type": "ParseJson",
+        "runAfter": {},
+        "inputs": {
+          "content": "@json(triggerBody()?['PayloadJson'])",
+          "schema": {
+            "type": "object",
+            "required": [
+              "schemaVersion",
+              "operation",
+              "native_write",
+              "source_sha256",
+              "target_sha256",
+              "source_observed_at",
+              "target_observed_at",
+              "groups",
+              "source_only_registry_ids"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "type": "integer",
+                "enum": [
+                  1
+                ]
+              },
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "offline-preview-only"
+                ]
+              },
+              "native_write": {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              "source_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "target_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "source_observed_at": {
+                "type": "string"
+              },
+              "target_observed_at": {
+                "type": "string"
+              },
+              "source_only_registry_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "groups": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "registry_id",
+                    "disposition",
+                    "reasons",
+                    "rows"
+                  ],
+                  "properties": {
+                    "registry_id": {
+                      "type": "string"
+                    },
+                    "disposition": {
+                      "type": "string",
+                      "enum": [
+                        "unchanged",
+                        "changed",
+                        "hold"
+                      ]
+                    },
+                    "reasons": {
+                      "type": "array"
+                    },
+                    "rows": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Find_Changed_Registries": {
+        "type": "Query",
+        "runAfter": {
+          "Read_Offline_Comparison": [
+            "Succeeded"
+          ]
+        },
+        "inputs": {
+          "from": "@body('Read_Offline_Comparison')?['groups']",
+          "where": "@equals(item()?['disposition'], 'changed')"
+        }
+      },
+      "Find_Held_Registries": {
+        "type": "Query",
+        "runAfter": {
+          "Read_Offline_Comparison": [
+            "Succeeded"
+          ]
+        },
+        "inputs": {
+          "from": "@body('Read_Offline_Comparison')?['groups']",
+          "where": "@equals(item()?['disposition'], 'hold')"
+        }
+      },
+      "Show_Refresh_Review": {
+        "type": "Compose",
+        "runAfter": {
+          "Find_Changed_Registries": [
+            "Succeeded"
+          ],
+          "Find_Held_Registries": [
+            "Succeeded"
+          ]
+        },
+        "inputs": {
+          "status": "Preview only - no SharePoint update",
+          "attribution": "Australian Commission on Safety and Quality in Health Care",
+          "source": "https://www.safetyandquality.gov.au/data-and-measurement/clinical-quality-registries/australian-register-clinical-registries",
+          "sourceObservedAt": "@body('Read_Offline_Comparison')?['source_observed_at']",
+          "targetObservedAt": "@body('Read_Offline_Comparison')?['target_observed_at']",
+          "changedRegistries": "@body('Find_Changed_Registries')",
+          "heldRegistries": "@body('Find_Held_Registries')",
+          "newSourceCandidates": "@body('Read_Offline_Comparison')?['source_only_registry_ids']",
+          "nextStep": "Generate and review the separate private proposal and its holds. Review site and website leads; do not alter local participation from a source match."
+        }
+      }
+    },
+    "outputs": {}
+  },
+  "connectionReferences": {}
+}

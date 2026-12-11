@@ -123,9 +123,9 @@ The profile-path guard also checks Windows drive paths, including spaced names, 
 The offline Presidio gate reads fixed exact-review files:
 `presidio-reviewed-findings.json`, `presidio-reviewed-costing.json` and
 `presidio-reviewed-decisions.json`, `presidio-reviewed-rims.json` and
-`presidio-reviewed-observatory.json`. The observatory file has one additional
-file's storage for exact receipts. The original files retain their combined
-storage limit. These partitions keep each control below the
+`presidio-reviewed-observatory.json` and `presidio-reviewed-registry.json`.
+Each of the last two files has one additional bounded file's storage for exact
+receipts. The original files retain their combined storage limit. These partitions keep each control below the
 unchanged file-size limit; their names grant no module-wide exemption. Every
 approval retains its policy, source identity, content hash, entity, span and value
 hash. Missing or malformed controls fail closed. Free-text review explanations

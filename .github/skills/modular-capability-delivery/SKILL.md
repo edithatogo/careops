@@ -100,3 +100,7 @@ Keep native owners, independent installation and existing authority/mirror mappi
 Use existing queues and evidence; one terminal result or changed blocker is enough.
 Update the shared lesson once after a demonstrated improvement, not after every
 status turn. Technical system setup does not require real content review or use.
+
+## SharePoint configuration as code
+
+For new SharePoint Lists or Libraries, use the [sharepoint-declarative-provisioning](../sharepoint-declarative-provisioning/SKILL.md) skill and the existing typed manifest/standard bootstrap compiler. JSON is the deployment authority; a typed XLSX named table is the preferred manual initial import, CSV/JSON the interchange formats. Preserve native field IDs, read back actual settings and qualify separate import/provisioning routes. Preserve CSV compatibility; reconcile typed definitions and generate XLSX/JSON companions from source-owner contracts. Unknown constraints remain unknown. Maintain versioned Mermaid workflow and WireMD screen documentation; check field mappings and source consistency without claiming rendering or native execution.

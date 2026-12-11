@@ -1,0 +1,16 @@
+%% Source-only design; no email or recurrence is activated.
+flowchart TD
+    A[Read registry relationships and explicit review history] --> B[Derive annual and three-yearly dates separately]
+    B --> C{Date and local routing known}
+    C -->|No| D[Keep the missing date or contact unresolved]
+    C -->|Yes| E[Group due relationships by area and exact contact set]
+    E --> F[Prepare a manual request with record links and roles]
+    F --> N[Include the separate system stewardship question]
+    N --> G{Major review due}
+    G -->|Yes| H[Include the annual and major questions]
+    G -->|No| I[Use annual review questions]
+    H --> J[Record each actual response and report status]
+    I --> J
+    J --> K[Retain report links and proposed contacts]
+    K --> L[Record an actual completion only when explicitly completed]
+    L --> M[Keep minor and major history separate]

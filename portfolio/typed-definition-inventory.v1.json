@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "82b8ec04ae32d36153d770a11d93c9794895dab3",
+  "inventoryScope": "tracked CSV files in inspected parent Git tree; excludes generated/private/native files and optional gitlinks",
+  "definitions": [
+    {
+      "id": "rims-FundingOpportunities",
+      "path": "portfolio/typed-definitions/rims-FundingOpportunities.definition.json",
+      "status": "declared-native-design"
+    },
+    {
+      "id": "rims-OrganisationRegistry",
+      "path": "portfolio/typed-definitions/rims-OrganisationRegistry.definition.json",
+      "status": "declared-native-design"
+    },
+    {
+      "id": "rims-PersonAffiliations",
+      "path": "portfolio/typed-definitions/rims-PersonAffiliations.definition.json",
+      "status": "declared-native-design"
+    },
+    {
+      "id": "rims-PublicationCandidates",
+      "path": "portfolio/typed-definitions/rims-PublicationCandidates.definition.json",
+      "status": "declared-native-design"
+    },
+    {
+      "id": "rims-ReportIssueLedger",
+      "path": "portfolio/typed-definitions/rims-ReportIssueLedger.definition.json",
+      "status": "declared-native-design"
+    },
+    {
+      "id": "rims-ReviewDecisions",
+      "path": "portfolio/typed-definitions/rims-ReviewDecisions.definition.json",
+      "status": "declared-native-design"
+    },
+    {
+      "id": "rims-StudyRegistry",
+      "path": "portfolio/typed-definitions/rims-StudyRegistry.definition.json",
+      "status": "declared-native-design"
+    },
+    {
+      "id": "approve-pilot-cases",
+      "path": "portfolio/typed-definitions/approve-pilot-cases.definition.json",
+      "status": "proposed-review-required"
+    },
+    {
+      "id": "improvement-initiatives-feed",
+      "path": "portfolio/typed-definitions/improvement-initiatives-feed.definition.json",
+      "status": "proposed-review-required"
+    },
+    {
+      "id": "ppg-source-field-map",
+      "path": "portfolio/typed-definitions/ppg-source-field-map.definition.json",
+      "status": "proposed-review-required"
+    },
+    {
+      "id": "ppg-roadmap-assessment",
+      "path": "portfolio/typed-definitions/ppg-roadmap-assessment.definition.json",
+      "status": "proposed-review-required"
+    },
+    {
+      "id": "ppg-roadmap-estimates",
+      "path": "portfolio/typed-definitions/ppg-roadmap-estimates.definition.json",
+      "status": "proposed-review-required"
+    },
+    {
+      "id": "ppg-autofill-fixture",
+      "path": "portfolio/typed-definitions/ppg-autofill-fixture.definition.json",
+      "status": "proposed-review-required"
+    },
+    {
+      "id": "ppg-operator-observation-basic",
+      "path": "portfolio/typed-definitions/ppg-operator-observation-basic.definition.json",
+      "status": "proposed-review-required"
+    },
+    {
+      "id": "ppg-operator-observation-extended",
+      "path": "portfolio/typed-definitions/ppg-operator-observation-extended.definition.json",
+      "status": "proposed-review-required"
+    },
+    {
+      "id": "rims-facility-query-config",
+      "path": "portfolio/typed-definitions/rims-facility-query-config.definition.json",
+      "status": "proposed-review-required"
+    },
+    {
+      "id": "rims-publication-export",
+      "path": "portfolio/typed-definitions/rims-publication-export.definition.json",
+      "status": "proposed-review-required"
+    },
+    {
+      "id": "rims-powerbi-field-remediation",
+      "path": "portfolio/typed-definitions/rims-powerbi-field-remediation.definition.json",
+      "status": "proposed-review-required"
+    }
+  ],
+  "csvInventory": [
+    {
+      "path": "careops-approve/pilot/m365/cases.csv",
+      "blobSHA": "739e0a1d82e1b7041bd2308f9191b0fc7e1a1f04",
+      "classification": "synthetic-fixture",
+      "definitionId": "approve-pilot-cases",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-improvement/examples/feeds/initiatives.csv",
+      "blobSHA": "360bbb8d8f972a90d6831ad47f71c8fa31e3cc96",
+      "classification": "synthetic-feed",
+      "definitionId": "improvement-initiatives-feed",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/config/source-field-map.csv",
+      "blobSHA": "1cd4106fefd318daf08b614ee884aee46783dc1b",
+      "classification": "mapping-definition",
+      "definitionId": "ppg-source-field-map",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/docs/roadmap-assessment-20261015.csv",
+      "blobSHA": "3e2ea813c1746243faad0fd49c15d353fdbaf855",
+      "classification": "planning-document",
+      "definitionId": "ppg-roadmap-assessment",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/docs/roadmap-estimates-current-approach-20261015.csv",
+      "blobSHA": "aa02617bf68f86e2e655dabe78481b66566ee218",
+      "classification": "planning-document",
+      "definitionId": "ppg-roadmap-estimates",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF01.csv",
+      "blobSHA": "2fe5ca566d2679273497513638a43ed28bc4aee0",
+      "classification": "hash-bound-fixture",
+      "definitionId": "ppg-autofill-fixture",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF02.csv",
+      "blobSHA": "e9755ce05e51eaba539206056194f3b2f4d6664d",
+      "classification": "hash-bound-fixture",
+      "definitionId": "ppg-autofill-fixture",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF03.csv",
+      "blobSHA": "c4a96bf95ca0cd94a45403012e60d572475112d7",
+      "classification": "hash-bound-fixture",
+      "definitionId": "ppg-autofill-fixture",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF04.csv",
+      "blobSHA": "4758d5822e1e43a5a23885115a52cb97a9f10c75",
+      "classification": "hash-bound-fixture",
+      "definitionId": "ppg-autofill-fixture",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF05.csv",
+      "blobSHA": "e3221e1fb5f85f18fe2980b9438944945e2245a8",
+      "classification": "hash-bound-fixture",
+      "definitionId": "ppg-autofill-fixture",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/templates/autofill/AF06.csv",
+      "blobSHA": "0d88c9b3da6bf67b71bda7efa5855ee4a0367341",
+      "classification": "hash-bound-fixture",
+      "definitionId": "ppg-autofill-fixture",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/templates/operator-usability/fictional-matched-observation.csv",
+      "blobSHA": "3a7394db8feade065a5b537490371800ff2fad33",
+      "classification": "observation-template",
+      "definitionId": "ppg-operator-observation-extended",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/templates/operator-usability/fictional-observation.csv",
+      "blobSHA": "33fd0344ac54cd8b879027b75e42b3a15b182748",
+      "classification": "observation-template",
+      "definitionId": "ppg-operator-observation-basic",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-ppg/templates/operator-usability/operator-observation.csv",
+      "blobSHA": "4d4a1922f15610b761595b9c30317668f978bdf5",
+      "classification": "observation-template",
+      "definitionId": "ppg-operator-observation-extended",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-rims/config/facility-queries.csv",
+      "blobSHA": "5c39966abd93c4ebaf7e1be94ae57b430e314704",
+      "classification": "configuration",
+      "definitionId": "rims-facility-query-config",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "modules/careops-rims/examples/webfirst-synthetic-export/publications.csv",
+      "blobSHA": "ae714e37d0e0cd48837337e842fedfa449841d86",
+      "classification": "synthetic-export-definition",
+      "definitionId": "rims-publication-export",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "portfolio/rims/powerbi/field-remediation.csv",
+      "blobSHA": "e25991144b4ad01a4004ee27d3c25aa044096345",
+      "classification": "mapping-definition",
+      "definitionId": "rims-powerbi-field-remediation",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-cairns-base-hospital-20261112/works.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-cairns-hospital-20261112/works.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-chhhs-citation-graph-20261112/additional-citing-coverage.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-chhhs-citation-graph-20261112/additional-citing-edges.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-chhhs-citation-graph-20261112/citing-coverage.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-chhhs-citation-graph-20261112/internal-edges.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-chhhs-discovery-union-20261112/works.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-chhhs-name-20261112/works.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-chhhs-normalised-impact-topics-20261113/works.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-chhhs-other-facilities-20261112/works.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-chhhs-rural-affiliation-QC-20261112/facility-assertion-review.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/openalex-chhhs-supplementary-facilities-20261113/candidate-works.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/pubmed-chhhs-affiliations-20261112/pmids.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/public-sources/pubmed-chhhs-affiliations-20261112/publications.csv",
+      "classification": "dated-research-output",
+      "definitionId": null,
+      "disposition": "retain original; catalogue coherent product at source-owner discretion; assess producer schema separately"
+    },
+    {
+      "path": "portfolio/rims/sharepoint/csv-headings/FundingOpportunities.csv",
+      "blobSHA": "8a6dfb7854d9af3e80faf5bd343ea0d4b2df75ae",
+      "classification": "sharepoint-list",
+      "definitionId": "rims-FundingOpportunities",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "portfolio/rims/sharepoint/csv-headings/OrganisationRegistry.csv",
+      "blobSHA": "d8565f8d65bed355a47fb473c2feda005ad80936",
+      "classification": "sharepoint-list",
+      "definitionId": "rims-OrganisationRegistry",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "portfolio/rims/sharepoint/csv-headings/PersonAffiliations.csv",
+      "blobSHA": "de294daa3f2dc8ded5d49f304fb15bf0abf3029c",
+      "classification": "sharepoint-list",
+      "definitionId": "rims-PersonAffiliations",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "portfolio/rims/sharepoint/csv-headings/PublicationCandidates.csv",
+      "blobSHA": "efea6552e22a2429c840780c3a2b86bcb40166b5",
+      "classification": "sharepoint-list",
+      "definitionId": "rims-PublicationCandidates",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "portfolio/rims/sharepoint/csv-headings/ReportIssueLedger.csv",
+      "blobSHA": "5500c8afc5976bcb74a24f8cb960a714f3747743",
+      "classification": "sharepoint-list",
+      "definitionId": "rims-ReportIssueLedger",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "portfolio/rims/sharepoint/csv-headings/ReviewDecisions.csv",
+      "blobSHA": "1d330228c0839a57132ad2da7e1cc3a198692d49",
+      "classification": "sharepoint-list",
+      "definitionId": "rims-ReviewDecisions",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "portfolio/rims/sharepoint/csv-headings/StudyRegistry.csv",
+      "blobSHA": "8b940e8d27e32b4934a322b755eb1bcdc207c1d6",
+      "classification": "sharepoint-list",
+      "definitionId": "rims-StudyRegistry",
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "conductor/tracks/clinical_dictation_20261211/cd00-native-tests.csv",
+      "classification": "planning-document",
+      "definitionId": null,
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "conductor/tracks/clinical_dictation_20261211/cd01/native-tests.csv",
+      "classification": "planning-document",
+      "definitionId": null,
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "conductor/tracks/clinical_dictation_20261211/cd02/native-tests.csv",
+      "classification": "planning-document",
+      "definitionId": null,
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "conductor/tracks/clinical_dictation_20261211/cd03/native-tests.csv",
+      "classification": "planning-document",
+      "definitionId": null,
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "conductor/tracks/clinical_dictation_20261211/cd04/native-tests.csv",
+      "classification": "planning-document",
+      "definitionId": null,
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "conductor/tracks/clinical_dictation_20261211/cd05/native-tests.csv",
+      "classification": "planning-document",
+      "definitionId": null,
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "conductor/tracks/clinical_dictation_20261211/cd06/native-tests.csv",
+      "classification": "planning-document",
+      "definitionId": null,
+      "disposition": "typed-companion; original retained"
+    },
+    {
+      "path": "conductor/tracks/clinical_dictation_20261211/cd07/native-tests.csv",
+      "classification": "planning-document",
+      "definitionId": null,
+      "disposition": "typed-companion; original retained"
+    }
+  ]
+}

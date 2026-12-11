@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "definitionId": "ppg-source-field-map",
+  "version": "1.0.0-proposed",
+  "ownerModule": "careops-ppg",
+  "category": "mapping-definition",
+  "sourceRevision": "82b8ec04ae32d36153d770a11d93c9794895dab3",
+  "sourceFiles": [
+    {
+      "path": "modules/careops-ppg/config/source-field-map.csv",
+      "blobSHA": "1cd4106fefd318daf08b614ee884aee46783dc1b"
+    }
+  ],
+  "authority": null,
+  "typeStatus": "proposed-review-required",
+  "sensitivity": null,
+  "recordGrain": "One source column mapping; retain existing CSV byte identity and consumers.",
+  "deploymentAuthorized": false,
+  "catalogueAdmission": "source-only-until-reviewed",
+  "fields": [
+    {
+      "name": "source_column",
+      "logicalType": "integer",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Original 1-based column ordinal; disambiguates duplicate display headers.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "source_header",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Preserve exact spelling, whitespace and embedded line breaks.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "mirror_field",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "write_owner",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "rule",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Preserve source assertion semantics; no overwrite of pilot decisions.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    }
+  ]
+}

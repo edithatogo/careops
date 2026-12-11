@@ -1,0 +1,15 @@
+{
+  "track_id": "clinical_registry_arcr_refresh_20261207",
+  "title": "Clinical registry ARCR source refresh and enrichment",
+  "type": "feature",
+  "status": "in_progress",
+  "created": "2026-12-07",
+  "updated": "2026-12-07",
+  "parent": "ckan_catalogue_20261106",
+  "arcr_fields": 15,
+  "owner_assignment_blocks_local_work": false,
+  "source_reuse": "User states selected internal reuse is within the applicable terms; retain attribution and source terms",
+  "native_flow_deployed": false,
+  "source_refresh_automated": false,
+  "task_ledger": "tasks.json"
+}

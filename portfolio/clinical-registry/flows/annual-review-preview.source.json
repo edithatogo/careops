@@ -1,0 +1,177 @@
+{
+  "displayName": "Clinical registry - annual and major review preview",
+  "sourceOnly": true,
+  "deployable": false,
+  "scope": "Fictional/manual preview only; no email, connector, native writes or schedule.",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "Button",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "PayloadJson"
+            ],
+            "properties": {
+              "PayloadJson": {
+                "type": "string",
+                "title": "Private preview JSON"
+              }
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "Read_Review_Preview": {
+        "type": "ParseJson",
+        "runAfter": {},
+        "inputs": {
+          "content": "@json(triggerBody()?['PayloadJson'])",
+          "schema": {
+            "type": "object",
+            "required": [
+              "schemaVersion",
+              "operation",
+              "asOf",
+              "native_write",
+              "email_send",
+              "input_sha256",
+              "groups",
+              "exceptions"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "type": "integer",
+                "enum": [
+                  1
+                ]
+              },
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "annual-review-preview-only"
+                ]
+              },
+              "asOf": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "native_write": {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              "email_send": {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              "input_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "exceptions": {
+                "type": "array"
+              },
+              "groups": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "areaKey",
+                    "contactRefs",
+                    "minorDue",
+                    "majorDue",
+                    "records"
+                  ],
+                  "properties": {
+                    "areaKey": {
+                      "type": "string"
+                    },
+                    "contactRefs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    },
+                    "minorDue": {
+                      "type": "boolean"
+                    },
+                    "majorDue": {
+                      "type": "boolean"
+                    },
+                    "records": {
+                      "type": "array",
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Find_Groups_With_Major_Review": {
+        "type": "Query",
+        "runAfter": {
+          "Read_Review_Preview": [
+            "Succeeded"
+          ]
+        },
+        "inputs": {
+          "from": "@body('Read_Review_Preview')?['groups']",
+          "where": "@equals(item()?['majorDue'], true)"
+        }
+      },
+      "Show_Review_Request_Preview": {
+        "type": "Compose",
+        "runAfter": {
+          "Find_Groups_With_Major_Review": [
+            "Succeeded"
+          ]
+        },
+        "inputs": {
+          "status": "Preview only - no email, draft or SharePoint update",
+          "asOf": "@body('Read_Review_Preview')?['asOf']",
+          "purpose": "Keep the clinical registry register accurate and support local oversight.",
+          "minorQuestions": [
+            "Confirm participation and the local site relationships.",
+            "Provide a link to the latest available registry report, or say if it is unavailable or unknown.",
+            "Identify changes, corrections and additional people who should be considered for future reviews.",
+            "Respond no change, changed or unknown; no response is not a completed review."
+          ],
+          "majorQuestions": [
+            "Review the registry scope, benefits, agreements and governance.",
+            "Review data quality, reporting and information security."
+          ],
+          "majorScope": "Use the major questions only for records flagged majorDue; include the minor questions for those records too.",
+          "systemQuestion": "Separately confirm who uses, maintains and is responsible for the register system.",
+          "roles": "Contact nominations do not grant access or assign formal ownership. Use verified record links and existing permissions.",
+          "dueGroups": "@body('Read_Review_Preview')?['groups']",
+          "groupsWithMajorQuestions": "@body('Find_Groups_With_Major_Review')",
+          "exceptions": "@body('Read_Review_Preview')?['exceptions']"
+        }
+      }
+    },
+    "outputs": {}
+  },
+  "connectionReferences": {}
+}

@@ -1,0 +1,18 @@
+%% Registry and catalogue authority map
+%% Design only; no native activation or authority granted.
+flowchart TD
+    P[Source module or external registry] --> R[Operational records remain at source]
+    P --> D[Independently useful data products]
+    D --> A{Owner approves metadata admission?}
+    A -->|No| S[Source-only]
+    A -->|Yes| C[CareOps Catalogue dataset metadata]
+    C --> U[Resource metadata and source-qualified links]
+    U --> Q{Separate underlying access authorised?}
+    Q -->|No| X[Access denied at source]
+    Q -->|Yes| O[Read approved resource at source]
+    E[External registry description] -->|Optional DatasetID| C
+    F[Local registry participation List] -->|Optional link only| E
+    F -->|Register-level metadata only| A
+    F --> L[Verified local aggregate product if eligible]
+    L --> A
+    G[CareOps Decisions and Approve] -->|Evidence references only| F

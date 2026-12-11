@@ -1,0 +1,54 @@
+{
+  "value": [
+    {
+      "Id": 1,
+      "RegistrySourceID": "acsqhc-arcr-999",
+      "ARCRFullRecord": "{\"Registry ID\": {\"text\": \"ACSQHC-ARCR-999\", \"links\": []}, \"Condition\": {\"text\": \"Fictional value 1\", \"links\": []}, \"Prioritised clinical domain\": {\"text\": \"Fictional value 2\", \"links\": []}, \"Name\": {\"text\": \"Fictional value 3\", \"links\": []}, \"Abbreviation\": {\"text\": \"Fictional value 4\", \"links\": []}, \"Weblink\": {\"text\": \"https://example.invalid/registry\", \"links\": [\"https://example.invalid/registry\"]}, \"Registry contact\": {\"text\": \"Fictional value 6\", \"links\": []}, \"Year established\": {\"text\": \"Fictional value 7\", \"links\": []}, \"Description\": {\"text\": \"Fictional value 8\", \"links\": []}, \"Lead organisation\": {\"text\": \"Fictional value 9\", \"links\": []}, \"Ethics approval reference\": {\"text\": \"Fictional value 10\", \"links\": []}, \"Reporting process\": {\"text\": \"Fictional value 11\", \"links\": []}, \"Patient Reported Outcome Measures (PROMs)\": {\"text\": \"Fictional value 12\", \"links\": []}, \"Patient Reported Experience Measures (PREMs)\": {\"text\": \"Fictional value 13\", \"links\": []}, \"Participating sites\": {\"text\": \"Fictional value 14\", \"links\": []}}",
+      "ARCRChecked": "2026-12-01T00:00:00Z",
+      "odata.etag": "\"1\"",
+      "ServiceCode": null,
+      "OwnerRole": null,
+      "RegistryWebsite": {
+        "Url": "https://example.invalid/local"
+      },
+      "ARCRCondition": "Fictional value 1",
+      "ARCRDomain": "Fictional value 2",
+      "ARCRName": "Fictional value 3",
+      "ARCRAbbreviation": "Fictional value 4",
+      "ARCRContact": "Fictional value 6",
+      "ARCRYear": "Fictional value 7",
+      "ARCRDescription": "Fictional value 8",
+      "ARCRLead": "Fictional value 9",
+      "ARCREthics": "Fictional value 10",
+      "ARCRReporting": "Fictional value 11",
+      "ARCRPROM": "Fictional value 12",
+      "ARCRPREM": "Fictional value 13",
+      "ARCRSites": "Fictional value 14"
+    },
+    {
+      "Id": 2,
+      "RegistrySourceID": "acsqhc-arcr-999",
+      "ARCRFullRecord": "{\"Registry ID\": {\"text\": \"ACSQHC-ARCR-999\", \"links\": []}, \"Condition\": {\"text\": \"Fictional value 1\", \"links\": []}, \"Prioritised clinical domain\": {\"text\": \"Fictional value 2\", \"links\": []}, \"Name\": {\"text\": \"Fictional value 3\", \"links\": []}, \"Abbreviation\": {\"text\": \"Fictional value 4\", \"links\": []}, \"Weblink\": {\"text\": \"https://example.invalid/registry\", \"links\": [\"https://example.invalid/registry\"]}, \"Registry contact\": {\"text\": \"Fictional value 6\", \"links\": []}, \"Year established\": {\"text\": \"Fictional value 7\", \"links\": []}, \"Description\": {\"text\": \"Fictional value 8\", \"links\": []}, \"Lead organisation\": {\"text\": \"Fictional value 9\", \"links\": []}, \"Ethics approval reference\": {\"text\": \"Fictional value 10\", \"links\": []}, \"Reporting process\": {\"text\": \"Fictional value 11\", \"links\": []}, \"Patient Reported Outcome Measures (PROMs)\": {\"text\": \"Fictional value 12\", \"links\": []}, \"Patient Reported Experience Measures (PREMs)\": {\"text\": \"Fictional value 13\", \"links\": []}, \"Participating sites\": {\"text\": \"Fictional value 14\", \"links\": []}}",
+      "ARCRChecked": "2026-12-01T00:00:00Z",
+      "odata.etag": "\"1\"",
+      "ServiceCode": null,
+      "OwnerRole": null,
+      "RegistryWebsite": {
+        "Url": "https://example.invalid/local"
+      },
+      "ARCRCondition": "Fictional value 1",
+      "ARCRDomain": "Fictional value 2",
+      "ARCRName": "Fictional value 3",
+      "ARCRAbbreviation": "Fictional value 4",
+      "ARCRContact": "Fictional value 6",
+      "ARCRYear": "Fictional value 7",
+      "ARCRDescription": "Fictional value 8",
+      "ARCRLead": "Fictional value 9",
+      "ARCREthics": "Fictional value 10",
+      "ARCRReporting": "Fictional value 11",
+      "ARCRPROM": "Fictional value 12",
+      "ARCRPREM": "Fictional value 13",
+      "ARCRSites": "Fictional value 14"
+    }
+  ]
+}
