@@ -45,10 +45,30 @@ class CanaryQualificationTests(unittest.TestCase):
         hook_path = ROOT / '.githooks/pre-commit'
         if not hook_path.exists():
             self.skipTest('Portable consumer packages intentionally omit repository-only Git hooks.')
-        hook = hook_path.read_text()
-        self.assertIn('repo_python=.venv/bin/python', hook)
-        self.assertIn('sys.version_info[:3] == (3, 15, 1)', hook)
-        self.assertNotIn('python3 ', hook)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(['git', 'init', '-q', '-b', 'main'], cwd=root, check=True)
+            (root / '.python-version').write_text('3.15.1\n')
+            (root / 'scripts').mkdir()
+            (root / 'scripts/check_publication.py').write_text(
+                'import pathlib, sys\npathlib.Path("called.txt").write_text(" ".join(sys.argv[1:]))\n')
+            def run_hook():
+                return subprocess.run(['/bin/sh', str(hook_path)], cwd=root, capture_output=True, text=True)
+            missing = run_hook()
+            self.assertNotEqual(missing.returncode, 0)
+            self.assertIn('repo-local-python-required', missing.stderr)
+            self.assertFalse((root / 'called.txt').exists())
+            (root / '.venv/bin').mkdir(parents=True)
+            (root / '.venv/bin/python').symlink_to(sys.executable)
+            (root / '.python-version').write_text('3.15.0\n')
+            mismatch = run_hook()
+            self.assertNotEqual(mismatch.returncode, 0)
+            self.assertIn('project-python-pin-mismatch', mismatch.stderr)
+            self.assertFalse((root / 'called.txt').exists())
+            (root / '.python-version').write_text('3.15.1\n')
+            accepted = run_hook()
+            self.assertEqual(accepted.returncode, 0, accepted.stderr)
+            self.assertEqual((root / 'called.txt').read_text(), '--mode staged')
 
     def test_actual_receipt_preserves_failures_and_requires_bound_runtime_evidence(self):
         workflow = (ROOT / '.github/workflows/development-canary.yml').read_text()

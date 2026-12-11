@@ -64,6 +64,19 @@ jobs:
     - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
       with:
         global-json-file: modules/careops-ppg/tools/native-document-template/global.json
+    - name: Install verified scanner and PDF renderer
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends poppler-utils
+        pdftoppm -v
+        curl --fail --silent --show-error --location https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/ppg-gitleaks.tar.gz"
+        echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  '"$RUNNER_TEMP/ppg-gitleaks.tar.gz" | sha256sum --check --strict
+        mkdir -p "$RUNNER_TEMP/ppg-bin"
+        tar -xzf "$RUNNER_TEMP/ppg-gitleaks.tar.gz" -C "$RUNNER_TEMP/ppg-bin" gitleaks
+        "$RUNNER_TEMP/ppg-bin/gitleaks" version
+        echo "$RUNNER_TEMP/ppg-bin" >> "$GITHUB_PATH"
     - name: Select repo-local Python and restore locked document tooling
       run: |
         python -m venv .venv
@@ -80,6 +93,7 @@ jobs:
         python -m venv .venv
         .venv/bin/python -VV
         .venv/bin/python -c 'import sys; assert sys.version_info[:3] == (3, 15, 1), sys.version'
+        .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-bronze-geography.lock -r requirements-external-catalogue.lock -r requirements-xlsb.lock
         (cd tools/native-document-template && dotnet restore --locked-mode)
         .venv/bin/python scripts/run_portable_tests.py
         .venv/bin/python scripts/build_submission_assembler.py --output rebuilt.html
@@ -305,6 +319,19 @@ jobs:
     - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
       with:
         global-json-file: modules/careops-ppg/tools/native-document-template/global.json
+    - name: Install verified scanner and PDF renderer
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends poppler-utils
+        pdftoppm -v
+        curl --fail --silent --show-error --location https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/ppg-gitleaks.tar.gz"
+        echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  '"$RUNNER_TEMP/ppg-gitleaks.tar.gz" | sha256sum --check --strict
+        mkdir -p "$RUNNER_TEMP/ppg-bin"
+        tar -xzf "$RUNNER_TEMP/ppg-gitleaks.tar.gz" -C "$RUNNER_TEMP/ppg-bin" gitleaks
+        "$RUNNER_TEMP/ppg-bin/gitleaks" version
+        echo "$RUNNER_TEMP/ppg-bin" >> "$GITHUB_PATH"
     - name: Select repo-local Python and restore locked document tooling
       run: |
         python -m venv .venv
@@ -321,6 +348,7 @@ jobs:
         python -m venv .venv
         .venv/bin/python -VV
         .venv/bin/python -c 'import sys; assert sys.version_info[:3] == (3, 15, 1), sys.version'
+        .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-bronze-geography.lock -r requirements-external-catalogue.lock -r requirements-xlsb.lock
         (cd tools/native-document-template && dotnet restore --locked-mode)
         .venv/bin/python scripts/run_portable_tests.py
         .venv/bin/python scripts/build_submission_assembler.py --output rebuilt.html
@@ -655,11 +683,25 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: modules/careops-ppg/tools/native-document-template/global.json
+      - name: Install verified scanner and PDF renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pdftoppm -v
+          curl --fail --silent --show-error --location https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/ppg-gitleaks.tar.gz"
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  '"$RUNNER_TEMP/ppg-gitleaks.tar.gz" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/ppg-bin"
+          tar -xzf "$RUNNER_TEMP/ppg-gitleaks.tar.gz" -C "$RUNNER_TEMP/ppg-bin" gitleaks
+          "$RUNNER_TEMP/ppg-bin/gitleaks" version
+          echo "$RUNNER_TEMP/ppg-bin" >> "$GITHUB_PATH"
       - name: Select repo-local Python and restore locked document tooling
         run: |
           python -m venv .venv
           .venv/bin/python -VV
           .venv/bin/python -c 'import sys; assert sys.version_info[:3] == (3, 15, 1), sys.version'
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-bronze-geography.lock -r requirements-external-catalogue.lock -r requirements-xlsb.lock
           (cd tools/native-document-template && dotnet restore --locked-mode)
       - run: .venv/bin/python scripts/run_portable_tests.py
       - run: .venv/bin/python scripts/build_submission_assembler.py

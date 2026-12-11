@@ -1,14 +1,14 @@
 import{stageAbsCapture}from '../tools/bronze/abs-capture-stage.mjs';
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
 import{deliverPreparedAbs}from '../tools/bronze/abs-prepared-delivery.mjs';import{absScope,canonical}from '../tools/bronze/abs-native-scope.mjs';import{sha}from '../tools/bronze/sharepoint-client.mjs';
 test('composed ABS delivery publishes all stores and Complete, then replays with zero writes',async t=>{
  const s=absScope('abs_lfs_monthly'),c=s.c,batch='a'.repeat(64),folder='/sites/fictional/files';
  const b={datasetId:c.dataset_id,dataRoot:s.dataRoot,artifactRoot:s.artifactRoot,titles:s.titles,objects:{files:{path:folder},rows:{id:'00000001-0000-0000-0000-000000000000'},batches:{id:'00000002-0000-0000-0000-000000000000'}}};
  const local=new Map(),capture={};
- for(const role of ['data','structure']){const body=Buffer.from('fictional '+role),checksum=sha(body),file=s.dataRoot+'/originals/'+checksum+'/'+role;local.set(file,body);capture[role]={path:file,http:{url:c[role==='data'?'data_url':'structure_url'],status:200,transport_complete:true,received_at:'2026-11-07T00:00:00Z',bytes:body.length,sha256:checksum}};}
+ for(const role of ['data','structure']){const body=Buffer.from('fictional '+role),checksum=sha(body),file=path.resolve(s.dataRoot,'originals',checksum,role);local.set(file,body);capture[role]={path:file,http:{url:c[role==='data'?'data_url':'structure_url'],status:200,transport_complete:true,received_at:'2026-11-07T00:00:00Z',bytes:body.length,sha256:checksum}};}
  const bytes=Buffer.from('fixture opaque part; decoder qualified separately'),checksum=sha(bytes),context=Buffer.from('{}');
- local.set(s.dataRoot+'/batches/'+batch+'/records-000000.parquet',bytes);local.set(s.dataRoot+'/batches/'+batch+'/schema-context.json',context);
+ local.set(path.resolve(s.dataRoot,'batches',batch,'records-000000.parquet'),bytes);local.set(path.resolve(s.dataRoot,'batches',batch,'schema-context.json'),context);
  const m={dataset_id:c.dataset_id,contract_sha256:sha(Buffer.from(canonical(c))),status:'prepared_local',native_verified:false,source_key_uniqueness_verified:true,batch_id:batch,row_count:1,primary_capture:capture,record_parts:[{name:'records-000000.parquet',rows:1,bytes:bytes.length,sha256:checksum,content_sha256:checksum}],artifacts:{'records-000000.parquet':checksum,'schema-context.json':sha(context)}};
  const source=Object.fromEntries(c.csv_columns.map(k=>[k,'0'])),desired=[{...source,BronzeDatasetId:c.dataset_id,BatchId:batch,SourceKey:'b'.repeat(64),ObservationKey:'c'.repeat(64),SourceRecordJson:canonical(source)}];
  let control={ID:1,SourceKey:'original:'+batch,BatchId:batch,CaptureSHA256:capture.data.http.sha256,StructureSHA256:capture.structure.http.sha256,CaptureFileId:'file-id',CapturePath:folder+'/original-data-'+capture.data.http.sha256+'.source',CaptureByteCount:capture.data.http.bytes,RecordCount:1,SourceLink:c.data_url,SourceContractSHA256:m.contract_sha256,ProcessingState:'CapturedAwaitingBronzeWorker',__metadata:{etag:'"1"'}};

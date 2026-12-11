@@ -57,11 +57,40 @@ def _outcome(records, is_jsonl, top_level=None):
     last = records[-1] if is_jsonl else (top_level or records[0])
     if _refusal_signal(last):
         return 'refused', 'explicit refusal/conflict/denial signal'
+    if is_jsonl and records[0].get('event') == 'created' and ('planSHA256' in records[0] or 'totalSteps' in records[0]):
+        total = records[0].get('totalSteps')
+        plan_hash = records[0].get('planSHA256')
+        if (type(total) is not int or total < 1 or len(records) != 1 + 2 * total
+                or not isinstance(plan_hash, str) or not re.fullmatch(r'[0-9a-f]{64}', plan_hash)):
+            return 'incomplete', 'plan receipt does not contain every declared step'
+        seen_paths = set()
+        for index in range(total):
+            started, completed = records[1 + 2 * index:3 + 2 * index]
+            paths, digests = started.get('outputs'), completed.get('outputs')
+            if (started.get('event') != 'started' or completed.get('event') != 'completed'
+                    or type(started.get('index')) is not int or started['index'] != index
+                    or type(completed.get('index')) is not int or completed['index'] != index
+                    or not isinstance(started.get('step'), str) or not started['step']
+                    or completed.get('step') != started['step']
+                    or any(key in record for record in (started, completed) for key in ('state', 'status', 'code', 'errorCode'))
+                    or not isinstance(paths, list) or not paths
+                    or not all(isinstance(path, str) and path for path in paths)
+                    or len(paths) != len(set(paths)) or seen_paths.intersection(paths) or not isinstance(digests, dict)
+                    or set(paths) != set(digests)
+                    or not all(isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value) for value in digests.values())):
+                return 'incomplete', 'plan receipt has an invalid step history'
+            seen_paths.update(paths)
+        return 'successful', 'all declared plan steps recorded in order'
     event = last.get('event')
     state = last.get('state')
     status = last.get('status')
-    if isinstance(event, str) and event.lower() == 'command-exited':
-        return ('successful', 'command exit 0') if last.get('exitCode') == 0 else ('incomplete', 'non-zero or missing exit code')
+    if any(isinstance(value, str) and value.lower() == 'command-exited' for value in (event, state)):
+        compatible_markers = {'command-exited', 'complete', 'completed', 'success', 'succeeded'}
+        if any(key in last and (not isinstance(last[key], str) or last[key].lower() not in compatible_markers)
+               for key in ('event', 'state', 'status')):
+            return 'incomplete', 'conflicting or unrecognised terminal status'
+        exit_code = last.get('exitCode')
+        return ('successful', 'command exit 0') if type(exit_code) is int and exit_code == 0 else ('incomplete', 'non-zero or missing exit code')
     if is_jsonl:
         if isinstance(event, str) and event.lower() in SUCCESS_EVENTS - {'command-exited'}:
             return 'successful', 'explicit terminal event: ' + event

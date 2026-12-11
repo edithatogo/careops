@@ -24,7 +24,7 @@ def package(output):
     archive = output / 'careops-ppg-portable.zip'
     security_paths = git('ls-tree', '--name-only', revision, '--',
                          'SOURCE_PROVENANCE.json', 'SECURITY.md', '.careops-security', '.githooks',
-                         '.gitleaks.toml', 'renovate.json').decode().splitlines()
+                         '.gitleaks.toml', '.gitleaksignore', 'renovate.json').decode().splitlines()
     prefix = git('rev-parse', '--show-prefix').decode().strip().rstrip('/')
     tree = f'{revision}:{prefix}' if prefix else revision
     repository = git('rev-parse', '--show-toplevel').decode().strip()
@@ -32,6 +32,7 @@ def package(output):
                     tree, 'README.md', 'LICENSE', 'NOTICE.md', 'AGENTS.md', '.gitattributes', '.gitignore', '.github', '.careops', 'conductor', 'docs',
                     '.python-version', '.python-version-atlas', '.node-version', 'requirements-xlsb.lock',
                     'requirements-atlas.lock', 'requirements-atlas-qualification.in',
+                    'requirements-bronze-geography.in', 'requirements-bronze-geography.lock',
                     'requirements-external-catalogue.in', 'requirements-external-catalogue.lock',
                     'requirements-external-catalogue-ci.in', 'requirements-external-catalogue-ci.lock', 'config', 'scripts', 'tools', 'templates', 'tests', *security_paths],
                    cwd=repository, check=True)

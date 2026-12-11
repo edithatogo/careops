@@ -162,7 +162,7 @@ console.log(vm.runInContext('JSON.stringify({headers:expectedHeaders,fields:fiel
             # projection is performed by the existing builder after amendment.
             projected={k:None for k in shape['allowed']};projected['sourceDocumentId']=row[1]
             snapshot['records'].append({'sourceRow':i+2,'fields':fields,'projectedFields':projected})
-        ledger={'sourceSystemId':'chhhs-ppg-psqu','aliases':[{'source':'chhhs-ppg-psqu','alias':'A','DocumentUID':uid1}]}
+        ledger={'sourceSystemId':'example-ppg-register','aliases':[{'source':'example-ppg-register','alias':'A','DocumentUID':uid1}]}
         report=inspect(snapshot,ledger['sourceSystemId'],ledger,set(shape['allowed']))
         p=proposal(report,report['exceptions'][0]['exceptionKey']);p.update(resolution='request_new_uid',rationale='Fictional distinct identity',evidenceReferences=['fictional://proof'])
         p=transition(p,'accepted','fictional://decision','Fictional operator')
@@ -200,6 +200,8 @@ const f=JSON.parse(fs.readFileSync(0,'utf8'));
 const run=(p=f.package,e=f.extraction)=>c.buildCandidate(e,f.raw,JSON.stringify(f.ledger),'2026-10-16T00:00:00Z','https://example.invalid/raw','https://example.invalid/records',JSON.stringify(p));
 const held=c.buildCandidate(f.extraction,f.raw,JSON.stringify(f.ledger),'2026-10-16T00:00:00Z','https://example.invalid/raw','https://example.invalid/records');
 if(held.candidate.exceptions.length!==1||held.candidate.operations.length!==1||held.candidate.inputCount!==2||held.candidate.rawRecords.length!==2)throw Error('unknown source not retained safely');
+const wrong={...f.ledger,sourceSystemId:'different-fictional-source'};
+try{c.buildCandidate(f.extraction,f.raw,JSON.stringify(wrong),'2026-10-16T00:00:00Z','https://example.invalid/raw','https://example.invalid/records');throw Error('wrong source accepted');}catch(e){if(e.message!=='identity_contract_invalid')throw e;}
 const r=run();if(r.candidate.inputCount!==2||r.candidate.contractHash!==f.package.resultContractHash||r.identityApplication.newUIDs.length!==1)throw Error('native contract mismatch');
 let checks=2;
 for(const mutate of [p=>p.expectedUIDs=[],p=>p.baseContractHash='x',p=>p.acceptedProposals[0].history=[]]){

@@ -72,6 +72,35 @@
   ],
   "unsupportedFormats": "PDF/Office/scanned/.captured sources require a separately qualified authenticated extraction; never claim archive-wide text coverage.",
   "runtimeBoundary": "Deployed assistant must run entirely in M365 and Power Platform. Codex is development/testing only and cannot satisfy native runtime acceptance.",
+  "powerAutomateReader": {
+    "builder": "scripts/ppg_cited_reader_flow.py",
+    "guide": "docs/power-automate-cited-reader.md",
+    "mode": "fixed-selected-source-read-backend",
+    "maximumFixedSourcesPerProfile": 1,
+    "qualification": "source behavior tested; actual native qualification and operational outcomes remain in private target-specific evidence",
+    "supportedFormats": ["UTF-8 TXT", "Markdown"],
+    "runtimeHashesComputed": false,
+    "textExtractionQualified": false,
+    "callerPermissionTrimmingQualified": false,
+    "nativeAssistantRuntimeQualified": false,
+    "resultStatus": "selected-source-read",
+    "requiresPremiumConnector": false,
+    "deploymentState": "generated-stopped; actual native state requires readback",
+    "originalStudioDraft": "preserve unchanged; no conversion or billing change",
+    "nativeQualificationRequirements": {
+      "evidenceLocation": "existing private target-specific evidence; do not commit receipts or operational summaries",
+      "requiredCases": [
+        "selected-source exact-byte read",
+        "unchanged read-only replay",
+        "pin-mismatch refusal before content and result",
+        "restoration of accepted graph and references"
+      ],
+      "expectedFinalState": "Stopped",
+      "representationBoundary": "UI-authored variants require explicit semantic review; do not infer byte equality or normalize unknown authentication",
+      "scopeBoundary": "qualification applies only to the selected source, format and tested principal; assistant, caller trimming and clinical or operational acceptance remain separate",
+      "preservationRequired": ["source bytes and native pins", "original Studio draft definition, references and state", "existing working routes"]
+    }
+  },
   "cliLookup": {
     "command": "scripts/ppg_evidence_cli.py",
     "mode": "deterministic-delegated-read-only",
