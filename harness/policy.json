@@ -159,6 +159,13 @@
         "password-assignment:1168:68"
       ],
       "reason": "Guard against credentials in URLs."
+    },
+    "scripts/pbi_service.py": {
+      "contentSha256": "812901554c6541611748358d3d297e540bbfa1f09296aeb24d055d2e5a12c5af",
+      "spans": [
+        "credential-assignment:862:92"
+      ],
+      "reason": "Reads AZURE_CLIENT_SECRET from environment via required() helper; no literal secret."
     }
   }
 }
