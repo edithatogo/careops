@@ -18,7 +18,7 @@ def normalized(scanner: str, raw: list[dict[str, Any]]) -> list[dict[str, str]]:
     if scanner not in SCANNER_NAMES:
         raise ValueError("Unknown scanner")
     results: list[dict[str, str]] = []
-    for row in raw[:200]:
+    for row in raw:
         # No raw Match, Secret, message, source excerpt or diagnostic text.
         rule = row.get("RuleID") or row.get("ident") or row.get("code") or row.get("rule")
         if not isinstance(rule, str) or not re.fullmatch(r"[A-Za-z0-9_.:/-]{1,100}", rule):
