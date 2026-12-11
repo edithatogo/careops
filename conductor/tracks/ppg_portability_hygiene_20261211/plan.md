@@ -19,6 +19,6 @@
 - [ ] Task: Consolidate redundant PPG lockfiles and repair Atlas integration
   - [ ] Merge or remove redundant lockfiles while keeping hash-pinned OSV-clean pins
   - [ ] Verify `Atlas pinned-source integration (Python 3.15.1)` passes (currently blocked upstream: `global-medicines-atlas` imports `orjson`, whose latest PyPI release `3.13.0` carries unpatched `CVE-2026-111182` / `PYSEC-2026-4403`)
-- [ ] Task: Inspect and resolve the 3 OpenGrep TypeScript parser gaps (`ppg_cloud_package.ts`, `case-intake.ts`, `full-review.ts`)
-  - [ ] Fix syntax/constructs causing parser gaps and verify with unit tests
+- [x] Task: Inspect and resolve the 3 OpenGrep TypeScript parser gaps (`ppg_cloud_package.ts`, `case-intake.ts`, `full-review.ts`)
+  - [x] Fix syntax/constructs causing parser gaps and verify with unit tests (replaced `/<!--PPG_VALUE:...-->/g` with `new RegExp(...)`; verified 0 OpenGrep TS errors and `stripTypeScriptTypes` syntax OK)
 - [ ] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)
