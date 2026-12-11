@@ -2,6 +2,13 @@
   "schemaVersion": 2,
   "reviewedOn": "2026-10-21",
   "scope": "Source-shape audit: githubWorkflowFiles counts GitHub Actions definitions, not cloud flows. Source counts do not establish native completeness, access or duplicate deletion authority. Archived/legacy entries require separate disposition.",
+  "offlineQualification": {
+    "careops-approve/src/solutions/CareOpsApprove": {"mode": "0", "scaffold": true},
+    "modules/careops-costing/powerplatform/solution_bootstrap/src": {"mode": "2", "scaffold": false},
+    "modules/careops-decisions/powerplatform/solutions/DecisionsWorkspace": {"mode": "0", "scaffold": false},
+    "modules/careops-improvement/platform/solution/src": {"mode": "0", "scaffold": false},
+    "modules/careops-process/powerplatform/solutions/CareOpsProcess": {"mode": "0", "scaffold": false}
+  },
   "modules": [
     {
       "module": "careops-workforce",
