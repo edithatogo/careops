@@ -30,8 +30,17 @@ logs/
 _scratch/
 outputs/
 /contracts/
-/tests/
-/scripts/
+/tests/*
+/scripts/*
+!/tests/dax-tests.json
+!/tests/test_pbi_lint.py
+!/tests/test_pbi_pipeline.py
+!/scripts/deploy.py
+!/scripts/pbi_project.py
+!/scripts/pbi_service.py
+!/scripts/run_dax_tests.py
+!/scripts/requirements-pbi.lock
+!/scripts/requirements-fabric-cicd.lock
 careops-system/
 error*.txt
 
