@@ -6885,7 +6885,7 @@
       "path": "scripts/local_ai_common.py",
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 43,
-      "sha256": "9ca60ae7cd143c5b57d604cf132e0d58e6bded165424584cbac9eae05c172c79",
+      "sha256": "e1dcb99c6a19862bb2e11346e0304e742f3d260996b7e50eea9ce9d1711503f8",
       "reason": "The bounded metadata launcher passes explicit argument vectors with no shell. Its current callers construct gh or git operations and validate PR identifiers, revisions and paths; mutation authorization remains separate.",
       "reviewer": "careops-source-integrator"
     },
@@ -6893,7 +6893,7 @@
       "path": "scripts/local_ai_common.py",
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 62,
-      "sha256": "9ca60ae7cd143c5b57d604cf132e0d58e6bded165424584cbac9eae05c172c79",
+      "sha256": "e1dcb99c6a19862bb2e11346e0304e742f3d260996b7e50eea9ce9d1711503f8",
       "reason": "The GitHub API call uses an argument vector without shell interpolation and supplies JSON on stdin under a timeout. Workflow permissions and any authorized mutations remain separate controls.",
       "reviewer": "careops-source-integrator"
     },
@@ -6965,7 +6965,7 @@
       "path": "scripts/local_ai_common.py",
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 43,
-      "sha256": "1f2d2f10b4fc41686790232b45da07596c88d2d6e4b779ae0052bd51edc3afcd",
+      "sha256": "e1dcb99c6a19862bb2e11346e0304e742f3d260996b7e50eea9ce9d1711503f8",
       "reason": "The bounded metadata launcher passes explicit argument vectors with no shell. Its current callers construct gh or git operations and validate PR identifiers, revisions and paths; mutation authorization remains separate.",
       "reviewer": "careops-source-integrator"
     },
@@ -6973,7 +6973,7 @@
       "path": "scripts/local_ai_common.py",
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 62,
-      "sha256": "1f2d2f10b4fc41686790232b45da07596c88d2d6e4b779ae0052bd51edc3afcd",
+      "sha256": "e1dcb99c6a19862bb2e11346e0304e742f3d260996b7e50eea9ce9d1711503f8",
       "reason": "The GitHub API call uses an argument vector without shell interpolation and supplies JSON on stdin under a timeout. Workflow permissions and any authorized mutations remain separate controls.",
       "reviewer": "careops-source-integrator"
     },
@@ -8405,7 +8405,7 @@
       "path": "scripts/local_ai_common.py",
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 43,
-      "sha256": "36940a9b0cccc2270f4dc8bc0d034fbb1495ffd177d86ab295c2bd08e8ca8a86",
+      "sha256": "e1dcb99c6a19862bb2e11346e0304e742f3d260996b7e50eea9ce9d1711503f8",
       "reason": "Fixed argument-vector subprocess invocation with shell=False in local AI helper.",
       "reviewer": "edithatogo"
     },
@@ -8413,7 +8413,7 @@
       "path": "scripts/local_ai_common.py",
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
       "line": 62,
-      "sha256": "36940a9b0cccc2270f4dc8bc0d034fbb1495ffd177d86ab295c2bd08e8ca8a86",
+      "sha256": "e1dcb99c6a19862bb2e11346e0304e742f3d260996b7e50eea9ce9d1711503f8",
       "reason": "Fixed argument-vector subprocess invocation with shell=False in local AI helper.",
       "reviewer": "edithatogo"
     },
@@ -8463,6 +8463,14 @@
       "line": 232,
       "sha256": "010e49c293a24d179490a06223b4fadc54de18052ed61543b8e67f03ba181201",
       "reason": "Unit test fixture for non-cryptographic SHA-1 digest.",
+      "reviewer": "edithatogo"
+    },
+    {
+      "path": "scripts/repo_audit.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 66,
+      "sha256": "3289b94df445ea1ed596bb4004154c7ed9c3d9efbb8bc0b0203c94db9d2ff5cf",
+      "reason": "Fixed argument-vector subprocess invocation with shell=False in repo audit helper.",
       "reviewer": "edithatogo"
     }
   ]
