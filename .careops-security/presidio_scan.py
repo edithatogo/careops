@@ -21,7 +21,7 @@ CODE_OR_URL_RE = re.compile(r"```[\s\S]*?```|`[^`\n]+`|https?://\S+")
 CODE_EXTENSIONS = frozenset({
     ".py", ".js", ".mjs", ".ts", ".json", ".xml", ".yml", ".yaml",
     ".ps1", ".sh", ".cs", ".csproj", ".sql", ".pq", ".bpmn",
-    ".html", ".css", ".toml", ".lock", ".ignore",
+    ".html", ".css", ".toml", ".lock", ".ignore", ".tmdl",
 })
 NOISY_NER_ENTITIES = frozenset({"PERSON", "PHONE_NUMBER"})
 NER_PROSE_THRESHOLD = 0.70
