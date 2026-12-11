@@ -1,0 +1,22 @@
+%% Declarative provisioning and manual import
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Versioned canonical JSON and fixed field identities] --> B[Offline bootstrap compiler]
+    B --> C[Site Script JSON and desired inventory]
+    A --> D[Generate typed fictional XLSX and column dictionary]
+    C --> E{Approved test site and admin route?}
+    D --> F{Approved separate empty site and owner route?}
+    E -->|Yes| G[Apply reviewed additive Site Script]
+    E -->|No| H[Record blocker and remain offline]
+    F -->|Yes| I[Create List from named Excel table and map types]
+    F -->|No| H
+    G --> J[Read actual IDs and schema]
+    I --> K[Read inferred IDs and schema]
+    J --> L{Exact match or approved mapping?}
+    K --> L
+    L -->|No| M[Stop and reconcile without deleting data]
+    L -->|Yes| N[Verify UTC dates, constraints, views and permissions]
+    N --> O{Access, duplicate, reapply and recovery tests pass?}
+    O -->|No| M
+    O -->|Yes| P[Steward and native owner acceptance]
+    P --> Q[Separately approved controlled pilot]

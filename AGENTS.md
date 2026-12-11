@@ -162,5 +162,18 @@ security and all applicable tests before protected merge.
 
 Review technical false positives only at exact blob/finding scope; no automatic
 historical baseline, directory exemption or fabricated approval. Follow
-[privacy setup and review](.careops-security/README.md); preserve current
-runtimes, legacy guards, owners, read-only email and native-operation boundaries.
+[privacy setup and review](.careops-security/README.md); preserve in-flight work,
+existing runtimes and the installed legacy chain. CI uses read-only credentials
+and is a backstop after upload, not proof of pre-transfer protection.
+
+## SharePoint declarative provisioning and import
+
+For new native Lists/Libraries, use versioned typed JSON manifests and generated supported Microsoft Site Scripts as the reusable deployment standard. Select the existing adapter in `portfolio-scripts/standard_bootstrap.py`; use the `sharepoint-declarative-provisioning` skill. Prefer typed XLSX with a named table for human-led Lists import, and CSV/JSON for interchange. Excel type inference and formatting do not preserve native field IDs, defaults, choice constraints, uniqueness, indexes, permissions or authority. Never apply generated identities over an existing inferred schema without actual readback and a reviewed mapping or migration. Keep private bindings, real records, native receipts and generated workbook binaries out of Git. Maintain the no-native-write and no-email defaults, exact-runtime source validation and managed pre-push gate. Apply the proposed Catalogue admission policy to reusable information products: source-qualified metadata by default, owner-approved audience, no replication of operational rows, and no mandatory Catalogue runtime.
+
+## Typed definitions and CSV compatibility
+
+Reconcile existing CSV definitions to the source-owner contract. Prefer versioned typed JSON descriptors and structural JSON Schema; generate XLSX/CSV field dictionaries with types, constraints, provenance and explicit unknowns. Preserve original CSV consumers and hash-bound fixtures. Review provisional logical types with the owner; never infer native types, field IDs, permissions or catalogue admission. Run the typed-definition reconciliation gate and document source-only or excluded paths. See docs/clinical-data-catalogue/typed-definitions.md.
+
+## Versioned workflow documents
+
+Maintain standalone Mermaid (.mmd) workflow source alongside authoritative contracts and Conductor work packets. Use the versioned workflow index and manifest under docs/clinical-data-catalogue/workflows/v1.0.0 for this extension. On material changes reconcile workflow semantics and source references, update the manifest and qualify rendering and native behaviour separately. No diagram establishes an active flow, authority or deployment. Preserve other module-owned workflow inventories. Maintain versioned WireMD .wireframe.md screen sources, manifest and workflow/field links. Source checks do not establish renderer or native UX acceptance.

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "definitionId": "rims-FundingOpportunities",
+  "version": "1.0.0-proposed",
+  "ownerModule": "careops-rims",
+  "category": "sharepoint-list",
+  "sourceRevision": "82b8ec04ae32d36153d770a11d93c9794895dab3",
+  "sourceFiles": [
+    {
+      "path": "portfolio/rims/sharepoint/csv-headings/FundingOpportunities.csv",
+      "blobSHA": "8a6dfb7854d9af3e80faf5bd343ea0d4b2df75ae"
+    }
+  ],
+  "authority": {
+    "path": "portfolio/rims/sharepoint/lists.recreation.json",
+    "blobSHA": "680f6f0bb3efb62418b9fafe3f85247c0fe60f5a",
+    "kind": "existing-native-design",
+    "nativeReadback": false
+  },
+  "typeStatus": "declared-native-design",
+  "sensitivity": "ordinary",
+  "recordGrain": "One source-defined FundingOpportunities row; preserve existing internal names and versioning.",
+  "deploymentAuthorized": false,
+  "catalogueAdmission": "source-only-until-reviewed",
+  "fields": [
+    {
+      "name": "OpportunityKey",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Identifier/reference remains literal text; do not infer numeric or URL type.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "FunderKey",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Identifier/reference remains literal text; do not infer numeric or URL type.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "Programme",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "OpenDate",
+      "logicalType": "date-time",
+      "nativeType": "DateTime",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Native design declares DateTime; date-only semantics and timezone require readback.",
+      "unit": null,
+      "format": "date-time",
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "CloseDate",
+      "logicalType": "date-time",
+      "nativeType": "DateTime",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Native design declares DateTime; date-only semantics and timezone require readback.",
+      "unit": null,
+      "format": "date-time",
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "Currency",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "AmountMin",
+      "logicalType": "number",
+      "nativeType": "Number",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Numeric amount; interpret using Currency. Do not infer precision or bounds.",
+      "unit": "Currency field",
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "AmountMax",
+      "logicalType": "number",
+      "nativeType": "Number",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Numeric amount; interpret using Currency. Do not infer precision or bounds.",
+      "unit": "Currency field",
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "SourceHash",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Identifier/reference remains literal text; do not infer numeric or URL type.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    }
+  ]
+}

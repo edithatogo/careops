@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "overlayId": "careops.registry-participation.arcr-source-overlay.v1",
+  "status": "comparison-only-not-provisioning",
+  "baseManifest": "portfolio/registry-participation.sharepoint.v1.json",
+  "baseContract": "portfolio/registry-participation.contract.v1.json",
+  "purpose": "Describe selected source-observed fields and the site-level service distinction without changing the original v1 manifest.",
+  "source": {
+    "name": "Australian Register of Clinical Registries",
+    "url": "https://www.safetyandquality.gov.au/data-and-measurement/clinical-quality-registries/australian-register-clinical-registries",
+    "attribution": "Australian Commission on Safety and Quality in Health Care",
+    "terms": "https://www.safetyandquality.gov.au/disclaimer-and-copyright",
+    "internalReuse": "User states the selected internal reuse is within the terms; retain original source text, links and attribution."
+  },
+  "serviceCode": {
+    "baseRequired": true,
+    "selectedPilotRequired": false,
+    "unassignedKeySuffix": "site-unassigned",
+    "note": "A key placeholder is not a service code. Existing keys and the original v1 contract remain unchanged until a tested migration is selected."
+  },
+  "ownerRole": "The existing v1 active-participation guard is retained. Assignment is not required for source comparison, enrichment preparation or review-cycle design.",
+  "fields": [
+    {"name":"FacilityName","type":"Text","required":false},
+    {"name":"SourceSite","type":"Note","required":false},
+    {"name":"SiteRole","type":"Choice","required":false,"choices":["Not determined","Primary","Secondary"],"default":"Not determined"},
+    {"name":"ARCRName","type":"Text","required":false},
+    {"name":"ARCRAbbreviation","type":"Text","required":false},
+    {"name":"ARCRCondition","type":"Note","required":false},
+    {"name":"ARCRDomain","type":"Note","required":false},
+    {"name":"ARCRLead","type":"Note","required":false},
+    {"name":"ARCRYear","type":"Text","required":false},
+    {"name":"ARCRDescription","type":"Note","required":false},
+    {"name":"ARCRContact","type":"Note","required":false},
+    {"name":"ARCREthics","type":"Note","required":false},
+    {"name":"ARCRReporting","type":"Note","required":false},
+    {"name":"ARCRPROM","type":"Note","required":false},
+    {"name":"ARCRPREM","type":"Note","required":false},
+    {"name":"ARCRSites","type":"Note","required":false},
+    {"name":"ARCRFullRecord","type":"Note","required":false},
+    {"name":"ARCRChecked","type":"DateTime","required":false},
+    {"name":"DoRAFindings","type":"Note","required":false},
+    {"name":"DoRARecords","type":"Note","required":false},
+    {"name":"DoRASource","type":"URL","required":false}
+  ],
+  "sourceFieldMap": {
+    "Registry ID":"RegistrySourceID",
+    "Condition":"ARCRCondition",
+    "Prioritised clinical domain":"ARCRDomain",
+    "Name":"ARCRName",
+    "Abbreviation":"ARCRAbbreviation",
+    "Weblink":"ARCRFullRecord",
+    "Registry contact":"ARCRContact",
+    "Year established":"ARCRYear",
+    "Description":"ARCRDescription",
+    "Lead organisation":"ARCRLead",
+    "Ethics approval reference":"ARCREthics",
+    "Reporting process":"ARCRReporting",
+    "Patient Reported Outcome Measures (PROMs)":"ARCRPROM",
+    "Patient Reported Experience Measures (PREMs)":"ARCRPREM",
+    "Participating sites":"ARCRSites"
+  },
+  "externalReferences": {
+    "completeSourceRecord":"ARCRFullRecord",
+    "sourceObservation":"ARCRChecked",
+    "website":"RegistryWebsite is independently maintained; source Weblink changes require review.",
+    "research":"DoRA and ANZCTR identities belong to existing RIMS contracts and are not inferred from source text."
+  }
+}

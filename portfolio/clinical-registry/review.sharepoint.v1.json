@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0-proposed",
+  "status": "design-not-provisioned",
+  "product": "Clinical registry review workflow",
+  "manifestKind": "Typed inventory consumed by standard bootstrap",
+  "scope": "Review requests and registry-site response history; no patient records or email delivery",
+  "core": {
+    "lists": [
+      {
+        "name": "ClinicalRegistryReviewRequests",
+        "purpose": "Manual review requests grouped by an explicitly verified area and contact set. Email and recurrence are disabled.",
+        "idColumn": "RequestKey",
+        "indexed": ["RequestKey", "RequestState", "AsOfDate", "ResponseDue"],
+        "columns": [
+          {"name": "Title", "type": "Text", "required": true},
+          {"name": "RequestKey", "type": "Text", "required": true, "unique": true},
+          {"name": "RequestState", "type": "Choice", "required": true, "options": ["draft", "open", "closed", "cancelled"], "default": "draft"},
+          {"name": "AsOfDate", "type": "DateTime", "dateFormat": "DateOnly", "required": true},
+          {"name": "ResponseDue", "type": "DateTime", "dateFormat": "DateOnly"},
+          {"name": "AreaKey", "type": "Text"},
+          {"name": "ContactRefs", "type": "Note"},
+          {"name": "SubjectRefs", "type": "Note"},
+          {"name": "Purpose", "type": "Note"},
+          {"name": "ReviewQuestions", "type": "Note"},
+          {"name": "SystemReview", "type": "Note"}
+        ],
+        "views": [
+          {"name": "Review requests", "fields": ["Title", "RequestState", "AsOfDate", "ResponseDue", "AreaKey"]},
+          {"name": "Open review requests", "fields": ["Title", "RequestState", "AsOfDate", "ResponseDue", "AreaKey"], "filter": {"field": "RequestState", "anyOf": ["draft", "open"]}}
+        ]
+      },
+      {
+        "name": "ClinicalRegistryReviewHistory",
+        "purpose": "Append review responses and actual completion evidence per registry-site relationship and review type.",
+        "idColumn": "ReviewEventKey",
+        "indexed": ["ReviewEventKey", "RequestKey", "ParticipationID", "ReviewType", "CompletionDate"],
+        "columns": [
+          {"name": "Title", "type": "Text", "required": true},
+          {"name": "ReviewEventKey", "type": "Text", "required": true, "unique": true},
+          {"name": "RequestKey", "type": "Text"},
+          {"name": "ParticipationID", "type": "Text", "required": true},
+          {"name": "RegistrySourceID", "type": "Text", "required": true},
+          {"name": "FacilityCode", "type": "Text", "required": true},
+          {"name": "ServiceCode", "type": "Text"},
+          {"name": "RegistryItemLink", "type": "URL"},
+          {"name": "ReviewType", "type": "Choice", "required": true, "options": ["minor", "major"]},
+          {"name": "ResponseState", "type": "Choice", "required": true, "options": ["pending", "no_change", "changed", "unknown", "no_response"], "default": "pending"},
+          {"name": "ResponseDue", "type": "DateTime", "dateFormat": "DateOnly"},
+          {"name": "ResponseDate", "type": "DateTime", "dateFormat": "DateOnly"},
+          {"name": "CompletionDate", "type": "DateTime", "dateFormat": "DateOnly"},
+          {"name": "ReviewerRef", "type": "Text"},
+          {"name": "ResponseSource", "type": "Text"},
+          {"name": "EvidenceLink", "type": "URL"},
+          {"name": "ReportState", "type": "Choice", "required": true, "options": ["unknown", "available", "none_available"], "default": "unknown"},
+          {"name": "ReportLink", "type": "URL"},
+          {"name": "ResponseSummary", "type": "Note"},
+          {"name": "MajorQuestions", "type": "Note"},
+          {"name": "ContactNominations", "type": "Note"}
+        ],
+        "views": [
+          {"name": "Review history", "fields": ["Title", "ParticipationID", "ReviewType", "ResponseState", "CompletionDate", "ReportState"]},
+          {"name": "Outstanding responses", "fields": ["Title", "ParticipationID", "ReviewType", "ResponseState", "ResponseDue", "ReportState"], "filter": {"field": "ResponseState", "anyOf": ["pending", "no_response"]}},
+          {"name": "Reports to check", "fields": ["Title", "ParticipationID", "ReviewType", "CompletionDate", "ReportState", "ReportLink"], "filter": {"field": "ReportState", "anyOf": ["unknown"]}}
+        ]
+      }
+    ],
+    "views": ["Open review requests", "Outstanding responses", "Review history", "Dates and report exceptions"],
+    "forms": ["Review request", "Registry-site response"],
+    "sitePage": []
+  }
+}

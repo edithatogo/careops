@@ -1,0 +1,90 @@
+{
+  "sourceUrl": "https://www.safetyandquality.gov.au/data-and-measurement/clinical-quality-registries/australian-register-clinical-registries",
+  "observedAtUtc": "2026-12-07T00:00:00Z",
+  "sourceColumns": [
+    "Registry ID",
+    "Condition",
+    "Prioritised clinical domain",
+    "Name",
+    "Abbreviation",
+    "Weblink",
+    "Registry contact",
+    "Year established",
+    "Description",
+    "Lead organisation",
+    "Ethics approval reference",
+    "Reporting process",
+    "Patient Reported Outcome Measures (PROMs)",
+    "Patient Reported Experience Measures (PREMs)",
+    "Participating sites"
+  ],
+  "registries": [
+    {
+      "registryId": "acsqhc-arcr-999",
+      "fields": {
+        "Registry ID": {
+          "text": "ACSQHC-ARCR-999",
+          "links": []
+        },
+        "Condition": {
+          "text": "Fictional value 1",
+          "links": []
+        },
+        "Prioritised clinical domain": {
+          "text": "Fictional value 2",
+          "links": []
+        },
+        "Name": {
+          "text": "Fictional value 3",
+          "links": []
+        },
+        "Abbreviation": {
+          "text": "Fictional value 4",
+          "links": []
+        },
+        "Weblink": {
+          "text": "https://example.invalid/registry",
+          "links": [
+            "https://example.invalid/registry"
+          ]
+        },
+        "Registry contact": {
+          "text": "Fictional value 6",
+          "links": []
+        },
+        "Year established": {
+          "text": "Fictional value 7",
+          "links": []
+        },
+        "Description": {
+          "text": "Fictional source description changed.",
+          "links": []
+        },
+        "Lead organisation": {
+          "text": "Fictional value 9",
+          "links": []
+        },
+        "Ethics approval reference": {
+          "text": "Fictional value 10",
+          "links": []
+        },
+        "Reporting process": {
+          "text": "Fictional value 11",
+          "links": []
+        },
+        "Patient Reported Outcome Measures (PROMs)": {
+          "text": "Fictional value 12",
+          "links": []
+        },
+        "Patient Reported Experience Measures (PREMs)": {
+          "text": "Fictional value 13",
+          "links": []
+        },
+        "Participating sites": {
+          "text": "Fictional source sites need review.",
+          "links": []
+        }
+      }
+    }
+  ]
+}

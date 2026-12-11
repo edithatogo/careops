@@ -4,6 +4,18 @@
 
 - [~] [Clinical dictation replacement programme](tracks/clinical_dictation_20261211/index.md): CD-00–CD-05 baseline feasibility through pilot; CD-06 conditional media/peripheral and CD-07 independent optional speech/exchange contracts. Offline reference-source candidate prepared and 273 combined Node checks passed; current-main receiving, native app/flows and operational gates remain open. See the track remaining-work record; G0–G5 and selected G6/G7 acceptance HOLD. No admitted module, native deployment or clinical acceptance. Preserve incumbent continuity and private deployment boundaries.
 
+## Near-term clinical registry work — 7 December 2026
+
+- [~] [Annual and three-yearly review, contact discovery and update workflow](tracks/clinical_registry_governance_20261207/index.md) — task-level review and delivery plan, including public/private/native separation and protected release; owner assignment is not a prerequisite for local preparation.
+- [~] [ARCR source refresh and field reconciliation](tracks/clinical_registry_arcr_refresh_20261207/index.md) — local-first source comparison and a standard-connector flow candidate; native operation is separate.
+
+These tracks extend the existing registry participation packet and PPG requirements work. The selected native pilot and the earlier fictional PPG records are separate scopes. Do not infer a full census, native source release or operational acceptance from either track.
+
+## Clinical registry assurance — Catalogue extension
+
+- [~] [RA0–RA4 registry participation work packet](tracks/ckan_catalogue_20261106/registry-assurance.md): source candidate, native qualification and clinical owner adoption pending. Existing Catalogue M1 remains separate.
+- [~] [TD typed-definition companions](tracks/ckan_catalogue_20261106/typed-definitions.md): 18 proposed definitions; owner review and qualification pending.
+
 ## AHPRA registration assurance integration — 13 November 2026
 
 - [~] [Registration assurance integration contract, reference source and Conductor plan](tracks/registration_assurance_20261113/index.md): optional registration evidence service, 1.0/1.1 machine contract, synthetic qualification/review/job/coverage source and RA-T01–RA-T26 track. **Partial source only**; no AHPRA verification rights, native deployment, alerts, SoCP writes or live PIE connection. Elaborates N09.04 without replacing Decisions-owned registration/SoCP authority.

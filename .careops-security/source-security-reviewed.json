@@ -8528,6 +8528,142 @@
       "sha256": "b6e9155c18b6db78a1f8937acd0c566c4913323a5dbf9634252c12a08ac42b8c",
       "reason": "Unit test invoking local build_release_candidate.py with fixed argument vector and shell=False.",
       "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_arcr_capture.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 80,
+      "sha256": "a86c744b93d81c2a629604c3adcaa8ee780c74a0ee729bc908ec11f61cda2fae",
+      "reason": "Unit test invoking local registry_arcr_capture CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_arcr_capture.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 81,
+      "sha256": "a86c744b93d81c2a629604c3adcaa8ee780c74a0ee729bc908ec11f61cda2fae",
+      "reason": "Unit test invoking local registry_arcr_capture CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_arcr_capture.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 84,
+      "sha256": "a86c744b93d81c2a629604c3adcaa8ee780c74a0ee729bc908ec11f61cda2fae",
+      "reason": "Unit test invoking local registry_arcr_capture CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_arcr_preview.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 111,
+      "sha256": "12af5811bc291821f3232c4c04abb470349fba90e6e42991931b208b5cec3289",
+      "reason": "Unit test invoking local registry_arcr_preview CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_arcr_preview.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 112,
+      "sha256": "12af5811bc291821f3232c4c04abb470349fba90e6e42991931b208b5cec3289",
+      "reason": "Unit test invoking local registry_arcr_preview CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_arcr_preview.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 115,
+      "sha256": "12af5811bc291821f3232c4c04abb470349fba90e6e42991931b208b5cec3289",
+      "reason": "Unit test invoking local registry_arcr_preview CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_arcr_proposal.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 79,
+      "sha256": "6967c4f09803f04c1faa9128569297d2366074d5dd05642371641ad9bf9c64c3",
+      "reason": "Unit test invoking local registry_arcr_proposal CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_arcr_proposal.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 80,
+      "sha256": "6967c4f09803f04c1faa9128569297d2366074d5dd05642371641ad9bf9c64c3",
+      "reason": "Unit test invoking local registry_arcr_proposal CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_arcr_proposal.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 83,
+      "sha256": "6967c4f09803f04c1faa9128569297d2366074d5dd05642371641ad9bf9c64c3",
+      "reason": "Unit test invoking local registry_arcr_proposal CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_review_preview.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 97,
+      "sha256": "151f6c52b35c21164d5a96b9a678c7216e3badadfa963637181bd55b941fbaf2",
+      "reason": "Unit test invoking local registry_review_preview CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_review_preview.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 98,
+      "sha256": "151f6c52b35c21164d5a96b9a678c7216e3badadfa963637181bd55b941fbaf2",
+      "reason": "Unit test invoking local registry_review_preview CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/checks/test_registry_review_preview.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 101,
+      "sha256": "151f6c52b35c21164d5a96b9a678c7216e3badadfa963637181bd55b941fbaf2",
+      "reason": "Unit test invoking local registry_review_preview CLI with fixed argument vector.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/registry_import.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 15,
+      "sha256": "fc5255d18704a45cf6d9a7b9357d9b0f4f69808bc60aa33befd2e065a53d6aeb",
+      "reason": "Writer-only Element/SubElement/tostring import; no XML input is parsed.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/standard_bootstrap.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 13,
+      "sha256": "e2c5ebbabac96890ca8d4a1bd165f81bce407598be0e16256b69d5f7171627bc",
+      "reason": "Writer-only Element/SubElement/tostring import; no XML input is parsed (test parser uses defusedxml).",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/standard_bootstrap.py",
+      "rule": "python.lang.security.use-defusedcsv.use-defusedcsv",
+      "line": 307,
+      "sha256": "e2c5ebbabac96890ca8d4a1bd165f81bce407598be0e16256b69d5f7171627bc",
+      "reason": "Formula-escaping literal CSV writer in write_literal_csv; no untrusted formula injection.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio-scripts/typed_definitions.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "line": 52,
+      "sha256": "7c87ee121effa286c8eeb69f93dc09a9506fa8ee669f99da7fdf0cd434105765",
+      "reason": "Non-cryptographic Git blob SHA1 content-address check with usedforsecurity=False.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "portfolio/clinical-registry/flows/validate_local.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 41,
+      "sha256": "c41ec6dbbe58e115dd83676b7efa1ce48c57f8534ba8f5f5ad3bb057465f79b0",
+      "reason": "Offline validation script invoking local power-automate-cli with fixed argument vector and dry-run.",
+      "reviewer": "codex"
     }
   ],
   "reviewed": []

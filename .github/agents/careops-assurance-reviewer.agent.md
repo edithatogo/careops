@@ -25,3 +25,5 @@ Fail closed on missing, stale, conflicting, secondary-only, or agent-proposed
 authority. Distinguish clearly between repository evidence, tenant deployment,
 and demonstrated operating effectiveness. Never infer that a document, flow,
 model, or dashboard is authoritative merely because it exists in source control.
+
+For SharePoint provisioning, check the canonical JSON contract, compiler output, stable domain UUIDs and physical GUIDs, additive verbs, exact readback and no-op/rollback. Verify XLSX named table, literal cells, actual inferred types and timezone; check native constraints and deny tests. Treat generated workbooks, source checks and manual import as non-equivalent to native schema qualification. Preserve CSV compatibility; reconcile typed definitions and generate XLSX/JSON companions from source-owner contracts. Unknown constraints remain unknown. Maintain versioned Mermaid workflow and WireMD screen documentation; check field mappings and source consistency without claiming rendering or native execution.

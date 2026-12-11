@@ -1,0 +1,18 @@
+%% Registry owner periodic assurance review
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Review due or new material evidence] --> B[Named owner verifies current participation and agreements]
+    B --> C[Confirm same-period eligible and submitted counts]
+    C --> D{Valid explicit cohort and denominator?}
+    D -->|No| E[Record unknown or invalid counts and remediation]
+    D -->|Yes| F[Calculate capture only if eligible count is positive]
+    E --> G[Check reporting timeliness, benchmark and variation]
+    F --> G
+    G --> H[Review quality, resourcing, consumer and governance issues]
+    H --> I{Accountable steward assessment documented?}
+    I -->|No| J[Not assessed, not green]
+    I -->|Yes| K[Record justified assurance and review evidence]
+    J --> L[Link actions to existing action authority]
+    K --> L
+    L --> M[Set next review and retain prior review evidence privately]
+    M --> N[Periodic service and executive assurance]

@@ -80,3 +80,9 @@ SharePoint/Power Platform preview/development features must have exact published
 ## Agent execution discipline
 
 Implement one milestone at a time; complete actual acceptance evidence before progressing. Run local source checks and retain exact dependency pins, clean-history/privacy/public-inventory checks, idempotent fixtures and negative security scenarios. Any missing site admin/Entra delegated client/consent is a blocked cloud prerequisite, **not** authority to bypass it. Do not create patient/practitioner records or production exports in Git. Commit reviewed changes and reconcile Conductor/portfolio indexes after each accepted increment. Do not close the parent track on source-only tests.
+
+## Registry participation vertical slice
+
+Implement the [RA0–RA4 registry assurance work packet](registry-assurance.md) as a separately selectable CareOps Catalogue extension. Preserve the two-List/one-Library M1 acceptance criteria and existing field identities. Complete RA0 source validation and RA1 native qualification independently; no tenant permission, live records or operating effectiveness are implied.
+
+The [TD typed-definition packet](typed-definitions.md) coordinates definition formats and source review without changing Catalogue M1 or RA1. See the [workflow document index](../../../docs/clinical-data-catalogue/workflows/v1.0.0/README.md).

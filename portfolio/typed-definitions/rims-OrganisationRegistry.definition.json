@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "definitionId": "rims-OrganisationRegistry",
+  "version": "1.0.0-proposed",
+  "ownerModule": "careops-rims",
+  "category": "sharepoint-list",
+  "sourceRevision": "82b8ec04ae32d36153d770a11d93c9794895dab3",
+  "sourceFiles": [
+    {
+      "path": "portfolio/rims/sharepoint/csv-headings/OrganisationRegistry.csv",
+      "blobSHA": "d8565f8d65bed355a47fb473c2feda005ad80936"
+    }
+  ],
+  "authority": {
+    "path": "portfolio/rims/sharepoint/lists.recreation.json",
+    "blobSHA": "680f6f0bb3efb62418b9fafe3f85247c0fe60f5a",
+    "kind": "existing-native-design",
+    "nativeReadback": false
+  },
+  "typeStatus": "declared-native-design",
+  "sensitivity": "ordinary",
+  "recordGrain": "One source-defined OrganisationRegistry row; preserve existing internal names and versioning.",
+  "deploymentAuthorized": false,
+  "catalogueAdmission": "source-only-until-reviewed",
+  "fields": [
+    {
+      "name": "OrganisationKey",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Identifier/reference remains literal text; do not infer numeric or URL type.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "ROR",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Identifier/reference remains literal text; do not infer numeric or URL type.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "PreferredName",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "AliasesJSON",
+      "logicalType": "string",
+      "nativeType": "Note",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "JSON-encoded aliases in the existing Note field; do not silently change native type.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "SourceHash",
+      "logicalType": "string",
+      "nativeType": "Text",
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Identifier/reference remains literal text; do not infer numeric or URL type.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    }
+  ]
+}

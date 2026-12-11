@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0-proposed",
+  "status": "design-not-provisioned",
+  "product": "Clinical registry links to RIMS research evidence",
+  "manifestKind": "Typed inventory consumed by standard bootstrap",
+  "scope": "Registry-level source-reviewed links to existing RIMS items; site authorisation is not assessed",
+  "core": {
+    "lists": [
+      {
+        "name": "ClinicalRegistryRIMSLinks",
+        "purpose": "Link a clinical registry to a source-reviewed existing RIMS research item. A link does not establish local participation or site authorisation.",
+        "idColumn": "LinkKey",
+        "indexed": ["LinkKey", "RegistrySourceID", "SourceKind", "RecordState"],
+        "columns": [
+          {"name": "Title", "type": "Text", "required": true},
+          {"name": "LinkKey", "type": "Text", "required": true, "unique": true},
+          {"name": "RegistrySourceID", "type": "Text", "required": true},
+          {"name": "SourceKind", "type": "Choice", "required": true, "options": ["dora", "anzctr"]},
+          {"name": "RIMSKey", "type": "Text", "required": true},
+          {"name": "RIMSItemLink", "type": "URL", "required": true},
+          {"name": "SourceLink", "type": "URL", "required": true},
+          {"name": "Relationship", "type": "Choice", "required": true, "options": ["registry_itself", "programme_includes_registry", "study_uses_registry_data", "registry_study"]},
+          {"name": "ReviewBasis", "type": "Note", "required": true},
+          {"name": "ReviewAt", "type": "DateTime", "required": true},
+          {"name": "ReviewBy", "type": "Text", "required": true},
+          {"name": "EvidenceSHA256", "type": "Text", "required": true},
+          {"name": "RecordState", "type": "Choice", "required": true, "options": ["source_reviewed", "withdrawn"], "default": "source_reviewed"}
+        ],
+        "views": [
+          {"name": "Research links by registry", "fields": ["Title", "RegistrySourceID", "SourceKind", "Relationship", "RIMSItemLink", "SourceLink", "ReviewAt", "RecordState"]},
+          {"name": "Current research links", "fields": ["Title", "RegistrySourceID", "SourceKind", "Relationship", "RIMSItemLink", "ReviewAt"], "filter": {"field": "RecordState", "anyOf": ["source_reviewed"]}}
+        ]
+      }
+    ],
+    "views": ["Research links by registry", "Current research links"],
+    "forms": [],
+    "sitePage": []
+  }
+}

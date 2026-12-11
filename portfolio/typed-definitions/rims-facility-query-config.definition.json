@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "definitionId": "rims-facility-query-config",
+  "version": "1.0.0-proposed",
+  "ownerModule": "careops-rims",
+  "category": "configuration",
+  "sourceRevision": "82b8ec04ae32d36153d770a11d93c9794895dab3",
+  "sourceFiles": [
+    {
+      "path": "modules/careops-rims/config/facility-queries.csv",
+      "blobSHA": "5c39966abd93c4ebaf7e1be94ae57b430e314704"
+    }
+  ],
+  "authority": null,
+  "typeStatus": "proposed-review-required",
+  "sensitivity": null,
+  "recordGrain": "One source query configuration row.",
+  "deploymentAuthorized": false,
+  "catalogueAdmission": "source-only-until-reviewed",
+  "fields": [
+    {
+      "name": "FacilityKey",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "FacilityName",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "FacilityGroup",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "PubMedQuery",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": "Preserve exact query syntax and quotes; not executable workbook content.",
+      "unit": null,
+      "format": null,
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "Active",
+      "logicalType": "boolean",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": "True/False source lexemes",
+      "constraintStatus": "not-declared"
+    },
+    {
+      "name": "SourceURL",
+      "logicalType": "string",
+      "nativeType": null,
+      "choices": null,
+      "required": null,
+      "unique": null,
+      "indexed": null,
+      "default": null,
+      "description": null,
+      "unit": null,
+      "format": "uri",
+      "constraintStatus": "not-declared"
+    }
+  ]
+}

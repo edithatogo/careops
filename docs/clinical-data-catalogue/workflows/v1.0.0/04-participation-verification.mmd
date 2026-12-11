@@ -1,0 +1,20 @@
+%% Registry discovery and participation verification
+%% Design only; no native activation or authority granted.
+flowchart TD
+    A[Approved candidate registry inventory] --> B[Identify registry, facility and service]
+    B --> C[Allocate stable ParticipationID and canonical key]
+    C --> D{Existing relationship?}
+    D -->|Yes| E[Review existing record and preserve identity]
+    D -->|No| F[Create unconfirmed relationship]
+    E --> G[Review dated registry and service-owner evidence]
+    F --> G
+    G --> H{Evidence conclusion?}
+    H -->|Positive confirmed| I[Active or evidenced inactive or ceased]
+    H -->|Negative confirmed| J[Not participating]
+    H -->|Applicability confirmed| K[Not applicable]
+    H -->|Conflicting or insufficient| L[Unconfirmed, never infer nonparticipation]
+    I --> M[Steward records evidence, scope and observation date]
+    J --> M
+    K --> M
+    L --> M
+    M --> N[Set review date and accountable owner]

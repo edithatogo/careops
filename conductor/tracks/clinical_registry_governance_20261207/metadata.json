@@ -1,0 +1,15 @@
+{
+  "track_id": "clinical_registry_governance_20261207",
+  "title": "Clinical registry annual and three-yearly review workflow",
+  "type": "feature",
+  "status": "in_progress",
+  "created": "2026-12-07",
+  "updated": "2026-12-07",
+  "parent": "ckan_catalogue_20261106",
+  "minor_review_months": 12,
+  "major_review_months": 36,
+  "owner_assignment_blocks_local_work": false,
+  "native_flow_deployed": false,
+  "email_send_permitted": false,
+  "task_ledger": "tasks.json"
+}

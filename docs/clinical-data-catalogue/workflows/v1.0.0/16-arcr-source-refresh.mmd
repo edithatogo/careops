@@ -1,0 +1,15 @@
+%% Source-only design; no native flow or schedule is established.
+flowchart TD
+    A[Read a complete registry snapshot and capture the public source] --> B[Check freshness count hashes and source shape]
+    B --> C[Keep a private versioned staging bundle]
+    C --> D{Source and baseline valid}
+    D -->|No| E[Hold affected registry and retain last good data]
+    D -->|Yes| F[Compare source cells and show site review leads]
+    F --> G{Any local conflict}
+    G -->|Yes| E
+    G -->|No| H[Prepare source-only changes with exact versions]
+    H --> I[Verify the bundle and simulate conditional updates]
+    I --> J{Native adapter and flow qualified}
+    J -->|No| K[Keep the proposal local]
+    J -->|Yes| L[Apply conditional updates and verify readback]
+    L --> M[Retain the journal and conditional recovery evidence]

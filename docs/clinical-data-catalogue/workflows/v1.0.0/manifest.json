@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "documentVersion": "1.0.0",
+  "status": "source-candidate-design-only",
+  "scope": "Registry assurance, Catalogue admission and typed-definition companion workflows; not a replacement for existing module-native flow inventories",
+  "workflows": [
+    {
+      "id": "01-portfolio-architecture",
+      "title": "Registry and catalogue authority map",
+      "file": "01-portfolio-architecture.mmd",
+      "conductorScope": "RA0.4a, RA2.3, TD3",
+      "authorityReferences": [
+        "portfolio/catalogue-admission-policy.v1.json",
+        "portfolio/registry-participation.contract.v1.json",
+        "docs/clinical-data-catalogue/dataset-admission.md"
+      ],
+      "status": "design-only",
+      "sha256": "59ff00d268a0dcf4609fac6558b69988d01aae94b3d81fdf96a74101648cac75"
+    },
+    {
+      "id": "02-json-xlsx-provisioning",
+      "title": "Declarative provisioning and manual import",
+      "file": "02-json-xlsx-provisioning.mmd",
+      "conductorScope": "RA0.2-RA1.4, TD5",
+      "authorityReferences": [
+        "portfolio/registry-participation.sharepoint.v1.json",
+        "portfolio/registry-participation.contract.v1.json",
+        "docs/sharepoint-bootstrap.md"
+      ],
+      "status": "design-only",
+      "sha256": "64c9a49f49c0982d7d3d6108ae81c0c54625659a0e0382636a9e0a13f3c322c3"
+    },
+    {
+      "id": "03-schema-reconciliation-recovery",
+      "title": "Schema drift, partial application and recovery",
+      "file": "03-schema-reconciliation-recovery.mmd",
+      "conductorScope": "RA0.3, RA1.3, TD5",
+      "authorityReferences": [
+        "docs/sharepoint-bootstrap.md",
+        "portfolio/registry-participation.sharepoint.v1.json",
+        "docs/clinical-data-catalogue/registry-participation.md",
+        "portfolio-scripts/registry_episodes.py"
+      ],
+      "status": "design-only",
+      "sha256": "c2861098c78658f4630ddeb1598bdb4a074035a89386994eac4e5ebac97967a0"
+    },
+    {
+      "id": "04-participation-verification",
+      "title": "Registry discovery and participation verification",
+      "file": "04-participation-verification.mmd",
+      "conductorScope": "RA2.1; REG-01, REG-02",
+      "authorityReferences": [
+        "portfolio/registry-participation.contract.v1.json",
+        "docs/clinical-data-catalogue/registry-participation.md"
+      ],
+      "status": "design-only",
+      "sha256": "edf9dede2ab6370e62de94288d367f9646bfcbe3ee3917274066bc5834a89bb0"
+    },
+    {
+      "id": "05-joining-decision",
+      "title": "Registry joining, expansion or withdrawal decision",
+      "file": "05-joining-decision.mmd",
+      "conductorScope": "RA2.2, RA3; REG-03, REG-09",
+      "authorityReferences": [
+        "portfolio/registry-participation.contract.v1.json",
+        "docs/clinical-data-catalogue/registry-participation.md"
+      ],
+      "status": "design-only",
+      "sha256": "f216bb1b876cbb243085a5f5707e78cc017828d9af47dfe7b7c99d27c4c43ae5"
+    },
+    {
+      "id": "06-periodic-assurance",
+      "title": "Registry owner periodic assurance review",
+      "file": "06-periodic-assurance.mmd",
+      "conductorScope": "RA2.2, RA4; REG-04, REG-06",
+      "authorityReferences": [
+        "portfolio/registry-participation.contract.v1.json",
+        "docs/clinical-data-catalogue/registry-participation.md"
+      ],
+      "status": "design-only",
+      "sha256": "c8aaaf4de773e4219758ede90fe996958f606d9289dac181424379587f64b2b9"
+    },
+    {
+      "id": "07-variation-escalation",
+      "title": "Clinical variation, safety escalation and remeasurement",
+      "file": "07-variation-escalation.mmd",
+      "conductorScope": "RA2.2, RA3, RA4; REG-07, NSQHS 1.28",
+      "authorityReferences": [
+        "portfolio/registry-participation.contract.v1.json",
+        "docs/clinical-data-catalogue/registry-participation.md"
+      ],
+      "status": "design-only",
+      "sha256": "883609def14ca3a72e3aa2184bf7b930905a9fa8b6278ddc3cb08430a37b63f8"
+    },
+    {
+      "id": "08-review-actions-and-reporting",
+      "title": "Optional review workflow, actions and governance reporting",
+      "file": "08-review-actions-and-reporting.mmd",
+      "conductorScope": "RA3, RA4; NSQHS 1.08 and 1.09",
+      "authorityReferences": [
+        "docs/clinical-data-catalogue/registry-participation.md",
+        "portfolio/registry-participation.contract.v1.json"
+      ],
+      "status": "design-only",
+      "sha256": "6583d06dad63142be5827988659be8df80ac6c02fecf86c55d3fbfb0ab1ae27c"
+    },
+    {
+      "id": "09-catalogue-admission",
+      "title": "Dataset and resource admission decision",
+      "file": "09-catalogue-admission.mmd",
+      "conductorScope": "RA0.4a, RA2.3, TD3-4",
+      "authorityReferences": [
+        "portfolio/catalogue-admission-policy.v1.json",
+        "docs/clinical-data-catalogue/dataset-admission.md"
+      ],
+      "status": "design-only",
+      "sha256": "768c3400004c9407639b62c1ce155403eec58487139e2e4ba96e79461dc8eb31"
+    },
+    {
+      "id": "10-resource-lifecycle-access",
+      "title": "Resource linkage, access, release and withdrawal",
+      "file": "10-resource-lifecycle-access.mmd",
+      "conductorScope": "RA2.3, RA4; Catalogue M1 and optional M2-M3",
+      "authorityReferences": [
+        "portfolio/catalogue-admission-policy.v1.json",
+        "docs/clinical-data-catalogue/dataset-admission.md",
+        "portfolio/careops-catalogue-contract.v1.json"
+      ],
+      "status": "design-only",
+      "sha256": "f28f1e0a6a307c240523961f5b0f0cc6ffac0007385952d21aea113573d0a983"
+    },
+    {
+      "id": "11-typed-definition-reconciliation",
+      "title": "CSV inventory and typed definition reconciliation",
+      "file": "11-typed-definition-reconciliation.mmd",
+      "conductorScope": "TD0-TD4",
+      "authorityReferences": [
+        "portfolio/typed-definition-inventory.v1.json",
+        "portfolio/typed-definition.schema.v1.json",
+        "docs/clinical-data-catalogue/typed-definitions.md"
+      ],
+      "status": "design-only",
+      "sha256": "a3a41405a73de86ea9309c1be92c262476a8b42cac4b0d55783d93d3d70d03b0"
+    },
+    {
+      "id": "12-format-generation-and-validation",
+      "title": "JSON, XLSX and CSV companion generation",
+      "file": "12-format-generation-and-validation.mmd",
+      "conductorScope": "TD1-TD3, RA0.4",
+      "authorityReferences": [
+        "portfolio/typed-definition.schema.v1.json",
+        "portfolio/registry-participation.sharepoint.v1.json",
+        "docs/clinical-data-catalogue/typed-definitions.md"
+      ],
+      "status": "design-only",
+      "sha256": "ba2f9f9a7f94414afdd056f546b405d08c91751c784aaa115ecca8bd90c205c4"
+    },
+    {
+      "id": "13-source-release-and-ci",
+      "title": "CareOps source release and workflow documentation assurance",
+      "file": "13-source-release-and-ci.mmd",
+      "conductorScope": "RA0.5, TD3; source qualification only",
+      "authorityReferences": [
+        "AGENTS.md",
+        "docs/sharepoint-bootstrap.md",
+        "docs/clinical-data-catalogue/typed-definitions.md"
+      ],
+      "status": "design-only",
+      "sha256": "13cfd50c831bcb9f1b0791e264422f8c0f92e0b4fe276e36b3548e520759e9ad"
+    },
+    {
+      "id": "14-conductor-delivery-gates",
+      "title": "Registry, catalogue and typed-definition delivery gates",
+      "file": "14-conductor-delivery-gates.mmd",
+      "conductorScope": "RA0-RA4, TD0-TD5; existing Catalogue M1 preserved",
+      "authorityReferences": [
+        "conductor/tracks/ckan_catalogue_20261106/registry-assurance.md",
+        "conductor/tracks/ckan_catalogue_20261106/typed-definitions.md",
+        "conductor/tracks/ckan_catalogue_20261106/plan.md"
+      ],
+      "status": "design-only",
+      "sha256": "21eb621c74722c36c66d8fded4d27b7681ca23b5cff16a8dbcb8fe12a05dd8e0"
+    },
+    {
+      "id": "15-portable-export-and-recovery",
+      "title": "Snapshot, portable recovery and future provider migration",
+      "file": "15-portable-export-and-recovery.mmd",
+      "conductorScope": "RA1.3, RA4; Catalogue M1 portability",
+      "authorityReferences": [
+        "docs/sharepoint-bootstrap.md",
+        "portfolio/registry-participation.contract.v1.json",
+        "portfolio/careops-catalogue-contract.v1.json"
+      ],
+      "status": "design-only",
+      "sha256": "9fd7fc4e7b213cf11bbe70825de5875f1fed76e4ddbef7f978788428f2102cdc"
+    },
+    {
+      "id": "16-arcr-source-refresh",
+      "title": "ARCR source comparison and refresh",
+      "file": "16-arcr-source-refresh.mmd",
+      "conductorScope": "ARCR-01-10",
+      "authorityReferences": [
+        "portfolio/registry-participation.arcr-overlay.v1.json",
+        "conductor/tracks/clinical_registry_arcr_refresh_20261207/spec.md",
+        "portfolio-scripts/registry_arcr_preview.py",
+        "portfolio-scripts/registry_arcr_stage.py",
+        "portfolio-scripts/registry_arcr_apply.py",
+        "portfolio-scripts/registry_arcr_normalize.py"
+      ],
+      "status": "design-only",
+      "sha256": "9b981df54aa4a127ef125543709d42a5b41add17a5a141a0964656a55ba96542"
+    },
+    {
+      "id": "17-annual-major-registry-review",
+      "title": "Annual minor and three-yearly major review",
+      "file": "17-annual-major-registry-review.mmd",
+      "conductorScope": "GOV-01-08",
+      "authorityReferences": [
+        "conductor/tracks/clinical_registry_governance_20261207/spec.md",
+        "conductor/tracks/clinical_registry_governance_20261207/plan.md",
+        "portfolio/registry-participation.contract.v1.json",
+        "portfolio/clinical-registry/review.sharepoint.v1.json",
+        "portfolio-scripts/registry_review_history.py"
+      ],
+      "status": "design-only",
+      "sha256": "8ac7443cdd7df5c8fce08613262c36a78a476d799e2b0d21b03a0aebd9688366"
+    }
+  ]
+}

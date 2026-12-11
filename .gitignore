@@ -47,6 +47,21 @@ error*.txt
 # Historical workspace material is retained locally but is not portfolio-safe.
 conductor/archive/
 conductor/tracks/*
+!conductor/tracks/clinical_registry_governance_20261207/
+conductor/tracks/clinical_registry_governance_20261207/*
+!conductor/tracks/clinical_registry_governance_20261207/index.md
+!conductor/tracks/clinical_registry_governance_20261207/spec.md
+!conductor/tracks/clinical_registry_governance_20261207/plan.md
+!conductor/tracks/clinical_registry_governance_20261207/metadata.json
+!conductor/tracks/clinical_registry_governance_20261207/tasks.json
+!conductor/tracks/clinical_registry_arcr_refresh_20261207/
+conductor/tracks/clinical_registry_arcr_refresh_20261207/*
+!conductor/tracks/clinical_registry_arcr_refresh_20261207/index.md
+!conductor/tracks/clinical_registry_arcr_refresh_20261207/spec.md
+!conductor/tracks/clinical_registry_arcr_refresh_20261207/plan.md
+!conductor/tracks/clinical_registry_arcr_refresh_20261207/metadata.json
+!conductor/tracks/clinical_registry_arcr_refresh_20261207/tasks.json
+!conductor/tracks/clinical_registry_arcr_refresh_20261207/reconciliation.md
 !conductor/tracks/power_automate_exclusions_20260711/
 !conductor/tracks/portfolio_maximal_governance_20260711/
 !conductor/tracks/fix-flow-corruption/

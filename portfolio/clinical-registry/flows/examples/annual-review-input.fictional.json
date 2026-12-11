@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-07",
+  "records": [
+    {
+      "registryKey": "fictional-registry-a",
+      "siteKey": "fictional-site-1",
+      "areaKey": "fictional-service-a",
+      "contactRefs": [
+        "fictional-person-1",
+        "fictional-person-2"
+      ],
+      "lastMinorCompleted": "2025-12-01",
+      "lastMajorCompleted": "2023-12-01"
+    },
+    {
+      "registryKey": "fictional-registry-a",
+      "siteKey": "fictional-site-2",
+      "areaKey": "fictional-service-a",
+      "contactRefs": [
+        "fictional-person-2",
+        "fictional-person-1"
+      ],
+      "lastMinorCompleted": "2025-12-01",
+      "lastMajorCompleted": "2023-12-01"
+    },
+    {
+      "registryKey": "fictional-registry-b",
+      "siteKey": "fictional-site-1",
+      "areaKey": "fictional-service-a",
+      "contactRefs": [
+        "fictional-person-1"
+      ],
+      "lastMinorCompleted": "2025-10-01",
+      "lastMajorCompleted": null
+    },
+    {
+      "registryKey": "fictional-registry-c",
+      "siteKey": "fictional-site-3",
+      "areaKey": null,
+      "contactRefs": [],
+      "lastMinorCompleted": "2025-01-01",
+      "lastMajorCompleted": null
+    }
+  ]
+}

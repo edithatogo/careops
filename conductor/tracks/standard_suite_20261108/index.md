@@ -12,3 +12,6 @@ qualification remain separate. No tenant changes or source syndication performed
 
 This coordinates existing module/source tracks without replacing native owners,
 restarting completed migrations or including the simulation module.
+
+- [Clinical registry participation bootstrap extension](../ckan_catalogue_20261106/registry-assurance.md) — reusable JSON and typed XLSX commissioning pattern; catalogue-owned and independently selectable.
+- [TD typed-definition companions](../ckan_catalogue_20261106/typed-definitions.md) — preserve CSV consumers and producer authority.
