@@ -15,7 +15,7 @@ from pathlib import PurePosixPath
 
 
 CONTRACT_VERSION = 1
-SIM_SOURCE_COMMIT = "e013dcbfff4fa5ac2c0e60d03b06d3a11f75afc1"
+SIM_SOURCE_COMMIT = "b858a6fe70f3f1e69e14357242c8794470cb7ee1"
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 
