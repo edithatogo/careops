@@ -514,3 +514,18 @@ Only well-defined source-only components currently have an implementation; no en
 
 - [ ] **Track: Clinical Hub and Decisions boundary refinement and committee-packet intake contract**
   *Link: [./tracks/clinical_hub_boundary_intake_20261211/index.md](./tracks/clinical_hub_boundary_intake_20261211/index.md)*
+
+---
+
+- [ ] **Track (P1): Portfolio manifest reconciliation and per-module M2-M7 maturity matrix**
+  *Link: [./tracks/portfolio_manifest_maturity_20261211/index.md](./tracks/portfolio_manifest_maturity_20261211/index.md)*
+
+---
+
+- [ ] **Track (P2): careops-legacy-migration source admission and cutover helper contract**
+  *Link: [./tracks/legacy_migration_admission_20261211/index.md](./tracks/legacy_migration_admission_20261211/index.md)*
+
+---
+
+- [ ] **Track (P3): careops-interests declarations, management plans and committee recusal links**
+  *Link: [./tracks/interests_declarations_20261211/index.md](./tracks/interests_declarations_20261211/index.md)*

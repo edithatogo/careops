@@ -1,0 +1,14 @@
+{
+  "track_id": "legacy_migration_admission_20261211",
+  "title": "careops-legacy-migration source admission and cutover helper contract",
+  "type": "feature",
+  "priority": "P2",
+  "status": "new",
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "module": "careops-legacy-migration",
+  "related_tracks": [
+    "native_11_cutover_20260923",
+    "portfolio_manifest_maturity_20261211"
+  ]
+}
