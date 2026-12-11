@@ -20,7 +20,7 @@ logic, then add the smallest useful test proving the intended behavior.
 Run the repository's focused tests from its root:
 
 ```sh
-python .local/ci-env/bin/python portfolio-scripts/run_tests.py --runner unittest --mode focused --tests-root portfolio-scripts/checks test_test_selection.py
+.local/ci-env/bin/python portfolio-scripts/run_tests.py --runner unittest --mode focused --tests-root portfolio-scripts/checks test_test_selection.py
 ```
 
 That command checks the test-selection component only; it is not a full-suite

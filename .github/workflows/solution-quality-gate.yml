@@ -149,7 +149,7 @@ jobs:
             exit 1
           fi
           echo 'Selected offline .NET SDK 10.0.403.'
-      - uses: microsoft/powerplatform-actions/actions-install@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
+      - uses: microsoft/powerplatform-actions/actions-install@0e44beb5424af932af47250a2568eba4c259e3d8 # v1.10.0
         with:
           add-tools-to-path: true
           pac-version-override: '2.13.1'
@@ -292,7 +292,7 @@ jobs:
             exit 1
           fi
           echo 'Selected offline .NET SDK 10.0.403.'
-      - uses: microsoft/powerplatform-actions/actions-install@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
+      - uses: microsoft/powerplatform-actions/actions-install@0e44beb5424af932af47250a2568eba4c259e3d8 # v1.10.0
         with:
           add-tools-to-path: true
           pac-version-override: '2.13.1'
@@ -392,12 +392,12 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '10.0.403'
-      - uses: microsoft/powerplatform-actions/actions-install@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
+      - uses: microsoft/powerplatform-actions/actions-install@0e44beb5424af932af47250a2568eba4c259e3d8 # v1.10.0
         with:
           pac-version-override: '2.13.1'
       - name: Analyze the packed solution
-        # v1.9.2 selects Solution Checker and HighIssueCount=0 in its implementation.
-        uses: microsoft/powerplatform-actions/check-solution@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
+        # v1.10.0 selects Solution Checker and HighIssueCount=0 in its implementation.
+        uses: microsoft/powerplatform-actions/check-solution@0e44beb5424af932af47250a2568eba4c259e3d8 # v1.10.0
         with:
           environment-url: ${{ secrets.ENVIRONMENT_URL }}
           app-id: ${{ secrets.CLIENT_ID }}

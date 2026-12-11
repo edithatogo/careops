@@ -10,10 +10,11 @@ ROOT = Path(__file__).resolve().parents[2]
 PREFIX = 'microsoft/powerplatform-actions/'
 CURRENT = '6e91314a9c6e694ea5c894fe8c40e09d73aa892b'
 RELEASE = '59c0b2abadc26618ca914c689ab9dc399da4d6bb'
+SOLUTION_GATE = '0e44beb5424af932af47250a2568eba4c259e3d8'
 ROUTES = {
     '.github/workflows/approve.yml': CURRENT,
     '.github/workflows/fcd-source.yml': CURRENT,
-    '.github/workflows/solution-quality-gate.yml': RELEASE,
+    '.github/workflows/solution-quality-gate.yml': SOLUTION_GATE,
     'careops-approve/.github/workflows/validate.yml': CURRENT,
     'careops-approve/.github/workflows/deploy-pilot.yml': CURRENT,
     'modules/careops-decisions/.github/workflows/validate.yml': CURRENT,
@@ -37,6 +38,13 @@ class PinControls(unittest.TestCase):
         for pin, version in [('main', '2.13.1'), (RELEASE, '2.13.1'), (CURRENT, '2.16.1')]:
             with self.subTest(pin=pin, version=version), self.assertRaises(ValueError):
                 verify(self.workflow(pin, version), CURRENT, '2.13.1')
+
+    def test_solution_gate_rejects_mixed_action_revisions(self):
+        value = self.workflow(SOLUTION_GATE)
+        self.assertEqual(2, verify(value, SOLUTION_GATE, '2.13.1'))
+        value['jobs']['fixture']['steps'][0]['uses'] = PREFIX + 'actions-install@' + RELEASE
+        with self.assertRaises(ValueError):
+            verify(value, SOLUTION_GATE, '2.13.1')
 
     def test_missing_or_late_install_refused(self):
         value = self.workflow()
