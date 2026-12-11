@@ -38,13 +38,13 @@ Deliver one usable dataset before expanding, but retain all requested families.
   - [ ] Remaining AIHW MyHospitals products; MMM, DPA, DWS and selected ASGS products.
   - [ ] NHWDS profession products and MET products.
   - [ ] JSA IVI, TNV, OSL and published employment projections.
-  - [ ] Qualify current OSL state/Queensland occupation ratings separately; the selected 2026 tables contain national ratings only.
+  - [ ] Qualify current OSL state/state occupation ratings separately; the selected 2026 tables contain national ratings only.
   - [ ] MBS and PBS utilisation products separately.
     - [x] Acquire and losslessly prepare every selected resource: 34 files per product, retaining originals, preambles, unlabelled measure rows, independent revisions and real conditional replay.
     - [x] Deliver native original/Parquet stores, separate admission flows and recurring workers; qualify hosted recovery/readback and timer acceptance for both selected 34-resource products.
     - [ ] Qualify broader SA3/PHN/postcode and age/sex source products separately; current state/item files do not establish these grains.
   - [ ] IHACPA NHCDC, NWAU weights and NEP products separately.
-  - [ ] PHIDU modules, Queensland Health resources and HWQ open products separately.
+  - [ ] PHIDU modules, the state health department resources and HWQ open products separately.
     - [x] Qualify the three PHIDU workbook-cell contracts, including both observed PHA variants, full original/context retention and real conditional replay.
     - [x] Deploy separate PHIDU stores, flows/jobs and every qualified observed revision; prove hosted output, recovery and timer behavior.
   - [ ] For every dataset repeat source/output/replay/recovery checks appropriate to its route; qualify API List mirrors and static workbook/geospatial fidelity.
@@ -115,7 +115,7 @@ and normal publication hooks passed. Directory registration replay created zero
 entries. The full track, daily-cadence acceptance and main integration remain open.
 
 
-## Independent Queensland expansion checkpoint
+## Independent state expansion checkpoint
 
 Facilities and metrics have separate qualified ongoing jobs with timer evidence.
 Busyness now has full native original/Parquet/List delivery, actual admission and
@@ -125,7 +125,7 @@ These source-specific increments do not complete the remaining dataset families.
 PHIDU's retained NC-SA scope decision remains explicit in the contracts.
 
 Remaining Phase 3 work includes the next daily acquisition evidence; directory
-registration for the three Queensland resources; every other product's dedicated
+registration for the three state resources; every other product's dedicated
 acquisition, original/Parquet output, API List mirror where applicable, independent
 flow/state and native acceptance. Portal/rights/source limitations remain visible
 in the [contract audit](contracts-and-runtime.md). Phase 4 needs the final per-family
@@ -237,7 +237,7 @@ full List + original/Parquet/context intakes for all 915 and 1,021 source rows.
 Automatic delivery, full native source/identity/Notes readback, paged views and
 fresh-source zero-create replay passed. No 800-row cap or classification union
 was used. Twenty-two runtimes are qualified (fifteen top-level plus seven children).
-The state/Queensland rating requirement remains explicit and unqualified; selected
+The state/state rating requirement remains explicit and unqualified; selected
 publication completion does not close that family scope. Other datasets, MYH0006,
 daily/directory evidence and Phase 4 integration/closeout remain open.
 
@@ -288,8 +288,8 @@ files stay separate and no HHS join, aggregate, forecast or notification was add
 
 ## PHIDU complete local workbook-cell preparation — 7 November
 
-All explicit cells and context are prepared for Queensland LGA (568,577 cells),
-Australian PHN/component-PHA (6,081,359), and two independently observed Queensland
+All explicit cells and context are prepared for state LGA (568,577 cells),
+Australian PHN/component-PHA (6,081,359), and two independently observed state
 PHA bodies (1,685,366 cells/102 sheets; 1,792,402 cells/103 sheets). The same PHA
 URL returned both packages; both originals and qualified schema variants remain
 separate. Retrieval order is not treated as publisher release order, and removed/
@@ -553,7 +553,7 @@ remain. Six focused checks passed, including literal CLI scope and split-volume 
 15 real batches subsequently passed full cached source/Parquet/List replay.
 
 The OSL 2026 methodology page 17, Table 6 note/footnote 22, confirms accepted
-state inputs cease publication from 2026. The current state/Queensland source
+state inputs cease publication from 2026. The current state/state source
 gap is now supported by explicit publisher policy, not merely a missing file.
 National OSL native output remains unchanged; no state ratings are inferred
 and no historical edition is substituted as current. Full source reports and

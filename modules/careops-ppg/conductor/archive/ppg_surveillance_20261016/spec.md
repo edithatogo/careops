@@ -19,7 +19,7 @@ readback are necessary for native pilot delivery; local tests alone cannot close
 
 ## Selected native qualification — 16 October 2026
 
-Conductor supplied a bounded two-page public Queensland Health family for the
+Conductor supplied a bounded two-page public the state health department family for the
 existing technical capture/comparison task. Public source reads need no source
 sign-in; the evidence-library destination and saved artifact retrieval separately
 require and have exact-target authenticated access proof. Do not describe public

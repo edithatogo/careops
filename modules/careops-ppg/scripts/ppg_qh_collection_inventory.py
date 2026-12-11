@@ -5,8 +5,11 @@ import hashlib
 import json
 import re
 
-ROOT = 'https://www.health.qld.gov.au/system-governance/policies-standards'
-INDEX = ROOT + '/doh-policy'
+if __package__:
+    from .ppg_external_source_urls import policy_directory_url
+else:
+    from ppg_external_source_urls import policy_directory_url
+
 HEADERS = ['Domain', 'Sub-domain', 'Document Type', 'Scope', 'Document Title', 'Document ID']
 FIELDS = ['domain', 'subdomain', 'documentType', 'publisherScope', 'title', 'documentIdentifier']
 DEFAULTS = {'Select Domain', 'Select Sub-domain', 'Select Document Type', 'Select Scope'}
@@ -29,8 +32,9 @@ def evidence(raw, expected_hash, url, kind, title):
     return data
 
 
-def policy_inventory(raw, expected_hash):
-    data = evidence(raw, expected_hash, INDEX, 'browser-visible-DOM-index-not-HTTP-body',
+def policy_inventory(raw, expected_hash, *, directory_url=None):
+    index = policy_directory_url(directory_url) + '/doh-policy'
+    data = evidence(raw, expected_hash, index, 'browser-visible-DOM-index-not-HTTP-body',
                     'Department of Health policies')
     if data.get('headers') != HEADERS:
         raise ValueError('Changed policy-index columns')
@@ -61,7 +65,7 @@ def policy_inventory(raw, expected_hash):
             'disposition': ('selected-HHS-labelled-metadata-candidate' if selected else
                             'held-reference-or-scope-evidence-needed'),
             'selectionEvidence': 'Literal publisher Scope cell only; not local applicability',
-            'fieldEvidence': {name: {'value': value, 'sourceURL': INDEX,
+            'fieldEvidence': {name: {'value': value, 'sourceURL': index,
                                    'evidenceKind': data['evidenceKind'], 'evidenceSHA256': expected_hash,
                                    'observedAt': data['observedAt'],
                                    'locator': f'visible-table/tr[{ordinal}]/td[{column}]'}
@@ -75,7 +79,7 @@ def policy_inventory(raw, expected_hash):
         identifier = observation['observedFields']['documentIdentifier']
         if identifier is None or identifiers[identifier] > 1:
             observation['disposition'] = 'held-missing-or-duplicate-identifier'
-    return {'sourceURL': INDEX, 'evidenceKind': data['evidenceKind'], 'evidenceSHA256': expected_hash,
+    return {'sourceURL': index, 'evidenceKind': data['evidenceKind'], 'evidenceSHA256': expected_hash,
             'observedAt': data['observedAt'], 'observations': observations,
             'counts': dict(Counter(o['disposition'] for o in observations)),
             'publisherScopeCounts': dict(Counter(o['observedFields']['publisherScope'] for o in observations)),
@@ -84,8 +88,10 @@ def policy_inventory(raw, expected_hash):
             'rawHTTPBodySHA256': None, 'HTTPStatus': None, 'policyOriginalRequests': 0, 'nativeWrites': 0}
 
 
-def directory_inventory(raw, expected_hash):
-    data = evidence(raw, expected_hash, ROOT, 'browser-visible-DOM-directory-not-HTTP-body',
+def directory_inventory(raw, expected_hash, *, directory_url=None):
+    root = policy_directory_url(directory_url)
+    index = root + '/doh-policy'
+    data = evidence(raw, expected_hash, root, 'browser-visible-DOM-directory-not-HTTP-body',
                     'Policies and standards')
     rows, seen = [], set()
     for ordinal, entry in enumerate(data['entries'], 1):
@@ -94,33 +100,35 @@ def directory_inventory(raw, expected_hash):
         seen.add(entry['url'])
         alternatives = [v['url'] for v in data['navigationLinks']
                         if normalized(v['label']) == normalized(entry['label']) and v['url'] != entry['url']]
-        state = ('selected-bounded-index-metadata' if entry['url'] == INDEX else
-                 'represented-by-T2-do-not-duplicate' if entry['url'] == ROOT + '/health-service-directives' else
-                 'directory-framework-control' if entry['url'] == ROOT + '/framework' else
+        state = ('selected-bounded-index-metadata' if entry['url'] == index else
+                 'represented-by-T2-do-not-duplicate' if entry['url'] == root + '/health-service-directives' else
+                 'directory-framework-control' if entry['url'] == root + '/framework' else
                  'held-membership-and-relevance-needed')
         rows.append({**entry, 'ordinal': ordinal, 'disposition': state,
                      'observedAlternativeNavigationURLs': sorted(set(alternatives)),
                      'alternativeURLIdentityAccepted': False, 'publicationKey': None, 'editionKey': None})
     if not rows or sum(r['disposition'] == 'selected-bounded-index-metadata' for r in rows) != 1:
         raise ValueError('Selected index missing from captured directory')
-    return {'sourceURL': ROOT, 'evidenceKind': data['evidenceKind'], 'evidenceSHA256': expected_hash,
+    return {'sourceURL': root, 'evidenceKind': data['evidenceKind'], 'evidenceSHA256': expected_hash,
             'observedAt': data['observedAt'], 'entries': rows, 'directoryEntries': len(rows),
             'completeT3SourceUniverse': False, 'rawHTTPBodySHA256': None, 'HTTPStatus': None}
 
 
 def reconcile_policy_tables(before_raw, before_hash, *, after_raw=None, after_hash=None,
-                            retrieval_failure=None):
+                            retrieval_failure=None, directory_url=None):
     """Prepare dated review leads; never advance a baseline or alter native state."""
-    before = policy_inventory(before_raw, before_hash)
+    directory_url = policy_directory_url(directory_url)
+    index = directory_url + '/doh-policy'
+    before = policy_inventory(before_raw, before_hash, directory_url=directory_url)
     result = {'baselineEvidenceSHA256': before_hash, 'baselineAdvanced': False,
               'reviewLeads': [], 'nativeWrites': 0, 'catalogueStatusChanges': 0}
     if retrieval_failure is not None:
         if (after_raw is not None or after_hash is not None
-                or retrieval_failure.get('requestedURL') != INDEX):
+                or retrieval_failure.get('requestedURL') != index):
             raise ValueError('One exact failed index poll without success evidence required')
         return {**result, 'state': 'held-retrieval-failure', 'failure': retrieval_failure}
     try:
-        after = policy_inventory(after_raw, after_hash)
+        after = policy_inventory(after_raw, after_hash, directory_url=directory_url)
     except (ValueError, TypeError, KeyError) as error:
         return {**result, 'state': 'held-invalid-or-incomplete-snapshot', 'reason': str(error)}
     if datetime.fromisoformat(after['observedAt'].replace('Z', '+00:00')) < datetime.fromisoformat(before['observedAt'].replace('Z', '+00:00')):

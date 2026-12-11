@@ -14,13 +14,13 @@ the exact clean Atlas source checkout:
 .venv/bin/python -V
 uv venv --python .venv/bin/python .venv-atlas
 .venv-atlas/bin/python -VV
-uv pip install --python .venv-atlas/bin/python --require-hashes --only-binary=:all: -r requirements-atlas.lock
+uv pip sync --python .venv-atlas/bin/python --require-hashes --only-binary=:all: requirements-atlas.lock
 .venv-atlas/bin/python scripts/qualify_atlas_adapter.py --atlas-root /path/to/atlas --atlas-profile
 ```
 
-The helper refuses runtime, source/fixture or contract drift before executing
-Atlas. Both local profiles require Python 3.15.1; it never selects Atlas's external
-environment implicitly. Existing native bindings and working outputs are unchanged.
+The helper checks the runtime, serializer, source and contract before executing
+Atlas. Both local profiles require Python 3.15.1. Use the isolated profile above
+to install the [patched serializer](../README.md#run-locally) through the Atlas lock.
 
 The actual FastAPI TestClient invokes two existing GET-only routes on the qualified
 in-process origin. `/api/v1/evidence` supplies status-bearing assertions for an

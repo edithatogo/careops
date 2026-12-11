@@ -15,7 +15,7 @@ backlog resolution or measured savings.
 ## Business work and boundaries
 
 User direction: build systems, not perform policy work.
-Use the retained unapproved IETP example or fictional cases; preserve existing work. Actual assessment,
+Use the retained unapproved example submission example or fictional cases; preserve existing work. Actual assessment,
 consultation, accepted reviewer/capacity/date, currency, readiness, approval and
 implementation remain operational decisions. Existing document-control roles retain
 authority. Technical completion never authorises publication, contact or transfer.

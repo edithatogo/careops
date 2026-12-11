@@ -25,7 +25,7 @@ As of the completed public recovery on 17 October 2026, native readback records
 SHA-256 set matches native readback. All 105 distinct document byte streams in the
 retained inventories of the two named archives are represented. Those 105 streams
 are a subset of the 637-document collection, not a count of the expanded corpus.
-All 44 previously missing streams were recovered from their original public CHHHS
+All 44 previously missing streams were recovered from their original public local health service
 URLs, matched to archived hashes and sizes, and uploaded/read back successfully.
 No known document-byte gap remains in those retained inventories.
 
@@ -137,7 +137,7 @@ The 613-capture counts and policy-view counts above are historical readbacks.
 ## Public website recovery — 17 October 2026
 
 All44known missing document byte streams were downloaded from their original public
-CHHHS URLs and match the retained archive SHA-256 and size exactly (40,583,077bytes).
+local health service URLs and match the retained archive SHA-256 and size exactly (40,583,077bytes).
 These are exact recoveries, not newer substitutes. Downloads retain HTTP final URL,
 ETag/Last-Modified when supplied, retrieval time and original archive occurrences.
 They include governance terms of reference, privacy/service plans, research forms,

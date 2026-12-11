@@ -1,4 +1,4 @@
-# Queensland hospital metrics bronze intake
+# state hospital metrics bronze intake
 
 `qld_hospital_metrics` is independent of facilities and MYH0010: dedicated
 observation/control Lists, original/Parquet library, admission flow and LaunchAgent

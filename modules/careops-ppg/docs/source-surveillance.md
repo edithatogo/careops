@@ -128,7 +128,7 @@ fictional checks are separate from the actual native pilot evidence below.
 
 ## Qualified two-source pilot — 16 October 2026
 
-Conductor resolved source selection with one Queensland Health public directive/
+Conductor resolved source selection with one the state health department public directive/
 guideline family and the named technical task: capture exact selected sources,
 retain immutable baseline/candidate evidence, compare bytes/version references and
 handle unavailable acquisition without losing the baseline. Public pages require
@@ -312,7 +312,7 @@ qualification audit: `.local/source-surveillance/current-20261022/`.
 
 ### Fresh on-demand comparison and replay — 23 October 2026
 
-The already selected Queensland Health patient-safety directive and clinical-
+The already selected the state health department patient-safety directive and clinical-
 incident guideline were captured again through the existing same-origin BrowserOS
 helper, one URL per call. Both exact raw captures match the immutable 16 October
 baseline byte-for-byte. The existing CLI captured the pair and produced an

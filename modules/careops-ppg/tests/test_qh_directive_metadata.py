@@ -1,8 +1,14 @@
 """Fictional index-only metadata checks. No live source, auth or native writes."""
+from functools import partial
 import hashlib
 import unittest
 
-from scripts.ppg_qh_directive_metadata import HEADERS, INDEX, parse_index
+from scripts.ppg_qh_directive_metadata import HEADERS, parse_index as read_index, reconcile_index as reconcile
+
+ROOT = 'https://policy.example/system-governance/policies-standards'
+INDEX = ROOT + '/health-service-directives'
+parse_index = partial(read_index, directory_url=ROOT)
+reconcile_index = partial(reconcile, directory_url=ROOT)
 
 
 def row(identifier='qh-hsd-fictional', link='/fictional', title='Fictional directive'):
@@ -62,7 +68,7 @@ class DirectiveMetadata(unittest.TestCase):
         self.assertEqual(candidate['linkState'], 'missing-or-ambiguous-index-links')
 
     def test_foreign_or_credentialed_links_are_not_qualified(self):
-        for link in ['https://unrelated.example/file', 'https://user' + '@' + 'www.health.qld.gov.au/file']:
+        for link in ['https://unrelated.example/file', 'https://user' + '@' + 'policy.example/file']:
             with self.subTest(link=link):
                 self.assertEqual(self.parse(row(link=link))['entries'][0]['linkState'], 'held-unqualified-link')
 
@@ -110,7 +116,6 @@ class DirectiveMetadata(unittest.TestCase):
 
 class IndexRefresh(unittest.TestCase):
     def compare(self, current, **kwargs):
-        from scripts.ppg_qh_directive_metadata import reconcile_index
         before=fixture();raw,receipt=current
         return reconcile_index(*before,raw=raw,receipt=receipt,**kwargs)
 
@@ -119,7 +124,6 @@ class IndexRefresh(unittest.TestCase):
         self.assertEqual(a,b);self.assertEqual(a['state'],'unchanged');self.assertFalse(a['baselineAdvanced'])
 
     def test_failure_and_truncated_or_missing_pages_hold_baseline(self):
-        from scripts.ppg_qh_directive_metadata import reconcile_index
         failed=reconcile_index(*fixture(),failure={'requestedURL':INDEX,'status':403})
         self.assertEqual(failed['state'],'held-retrieval-failure')
         for current in [(None,None),(b'truncated',fixture()[1])]:

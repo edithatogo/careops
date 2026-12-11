@@ -13,7 +13,7 @@ or unassociated unappraised assets remain discovery leads. No catalogue identity
 accepted from a title match, and requested V7 comparison coverage remains zero.
 
 The external-reference companion contributes two selected-passage advisory questions.
-Its captured national guideline, denied Queensland CLI capture and conflicting date
+Its captured national guideline, denied state CLI capture and conflicting date
 signals retain their limitations. There is no new full-guideline appraisal, accepted
 applicability, official-change detection or automatic baseline promotion.
 

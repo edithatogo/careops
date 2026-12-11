@@ -1,4 +1,4 @@
-# Queensland facilities bronze intake
+# state facilities bronze intake
 
 `qld_hospital_facilities` has its own observation List, capture-control List,
 file library, `bronze_qld_hospital_facilities_intake` flow and local LaunchAgent
@@ -59,9 +59,9 @@ or Complete control records, not an unfiltered union. The resource currently fit
 in one complete response; the flow refuses declared totals above its qualified
 single-response bound. Larger live resources require separate qualification.
 
-The source is the public Queensland hospital-performance CKAN facilities resource,
+The source is the public state hospital-performance CKAN facilities resource,
 with publisher CC BY 4.0 attribution retained. No premium connector, paid runtime,
 HHS join, calculated benchmark, clinical interpretation or notification to people
-was introduced. MYH0010 and existing operational Queensland imports retain their
+was introduced. MYH0010 and existing operational state imports retain their
 own bindings and state. Directory registration and remaining resource/family
 expansion stay visible in the full track rather than being implied complete here.

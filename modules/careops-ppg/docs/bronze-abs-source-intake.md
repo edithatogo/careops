@@ -15,7 +15,7 @@ No native completion or qualified ABS runtime is claimed.
 
 The ERP identifier is retained for compatibility; its selection includes all
 published region types: AUS, STE, GCCSA, SA2, SA3 and SA4. Both selected Census
-dataflows also include these source region types. No SA2-only reduction, Queensland
+dataflows also include these source region types. No SA2-only reduction, state
 filter, shortened time range or observation cap has been introduced. Exact periods,
 classification/vintage, source codes, values and attributes remain in the originals.
 

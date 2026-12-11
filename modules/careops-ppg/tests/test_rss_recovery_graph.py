@@ -12,7 +12,7 @@ from tests.test_cloud_observation import evaluate
 
 
 def shared():
-    b=destination(); b.update(site='https://fictional.sharepoint.com/teams/review',
+    b=destination(); b.update(site='https://example.sharepoint.com/teams/review',
         libraryRoot='/teams/review/Evidence',folder='/teams/review/Evidence/rss',
         scriptFolder='/Fictional RSS snapshots')
     return b
@@ -60,7 +60,7 @@ class RSSRecoveryGraphTests(unittest.TestCase):
         a=result['properties']['definition']['actions']['Fingerprint_feed']['inputs']['parameters']
         before=original['properties']['definition']['actions']['Fingerprint_feed']['inputs']['parameters']
         self.assertEqual(a,{**before,'source':site,'drive':wb['driveId'],'file':wb['fileId']})
-        for key,value in [('quietEffectsReadAfterCreate',False),('source','https://other.sharepoint.com/sites/pilot')]:
+        for key,value in [('quietEffectsReadAfterCreate',False),('source','https://contoso.sharepoint.com/sites/pilot')]:
             bad=copy.deepcopy(wb);bad[key]=value
             with self.subTest(key=key),self.assertRaises(ValueError):bind_rss_workbook(flow,bad,old,site)
         bad=copy.deepcopy(flow);bad['properties']['definition']['actions']['extra']=copy.deepcopy(bad['properties']['definition']['actions']['Fingerprint_feed'])

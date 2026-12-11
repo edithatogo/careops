@@ -16,7 +16,10 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
-INDEX = 'https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives'
+if __package__:
+    from .ppg_external_source_urls import policy_directory_url
+else:
+    from ppg_external_source_urls import policy_directory_url
 HEADERS = ['Title', 'Document type', 'Document number', 'Applies to', 'Topic']
 FIELDS = ['title', 'documentType', 'documentNumber', 'publisherStatedAppliesTo', 'topic']
 
@@ -25,9 +28,10 @@ def text(node):
     return ' '.join(node.get_text(' ', strip=True).split())
 
 
-def parse_index(raw, receipt):
+def parse_index(raw, receipt, *, directory_url=None):
     """Account for every selected table row; do not infer missing metadata."""
-    if receipt.get('requestedURL') != INDEX or receipt.get('finalURL') != INDEX or receipt.get('status') != 200:
+    index = policy_directory_url(directory_url) + '/health-service-directives'
+    if receipt.get('requestedURL') != index or receipt.get('finalURL') != index or receipt.get('status') != 200:
         raise ValueError('Exact successful QH index receipt required')
     if not isinstance(raw, bytes) or not 0 < len(raw) <= 8 * 1024 * 1024:
         raise ValueError('Bounded nonempty index bytes required')
@@ -55,7 +59,7 @@ def parse_index(raw, receipt):
         if len(cells) != len(FIELDS) or any(c.has_attr('rowspan') or c.has_attr('colspan') for c in cells):
             raise ValueError('Changed directive table row layout')
         values = {name: text(cell) or None for name, cell in zip(FIELDS, cells)}
-        links = [{'rawHref': a['href'], 'observedURL': urljoin(INDEX, a['href']),
+        links = [{'rawHref': a['href'], 'observedURL': urljoin(index, a['href']),
                   'label': text(a)} for a in cells[0].find_all('a', href=True)]
         identifier = values['documentNumber']
         # Source-entry keys are observation identities, never PublicationKeys.
@@ -63,12 +67,12 @@ def parse_index(raw, receipt):
         candidates.append({
             'sourceEntryKey': key, 'ordinal': ordinal, 'observedFields': values,
             'fieldEvidence': {name: {'value': value, 'state': 'observed' if value is not None else 'not-stated-in-index',
-                                      'sourceURL': INDEX, 'sourceSHA256': digest,
+                                      'sourceURL': index, 'sourceSHA256': digest,
                                       'observedAt': receipt['observedAt'],
                                       'locator': f'table/tbody/tr[{ordinal}]/td[{position}]'}
                               for position, (name, value) in enumerate(values.items(), 1)},
             'observedLinks': links,
-            'linkEvidence': {'sourceURL': INDEX, 'sourceSHA256': digest,
+            'linkEvidence': {'sourceURL': index, 'sourceSHA256': digest,
                              'observedAt': receipt['observedAt'], 'locator': f'table/tbody/tr[{ordinal}]/td[1]/a'},
             'publicationKey': None, 'editionKey': None, 'issuerIdentity': None,
             'edition': None, 'publicationDate': None, 'effectiveDate': None,
@@ -93,17 +97,17 @@ def parse_index(raw, receipt):
         else:
             u = urlsplit(row['observedLinks'][0]['observedURL'])
             row['linkState'] = ('official-QH-link-observation-only' if u.scheme == 'https'
-                                and u.hostname == 'www.health.qld.gov.au' and not u.username
+                                and u.hostname == urlsplit(index).hostname and not u.username
                                 and not u.password and u.port in (None, 443) else 'held-unqualified-link')
     pagination = []
     for a in main.find_all('a', href=True):
-        url = urljoin(INDEX, a['href'])
+        url = urljoin(index, a['href'])
         if (set(parse_qs(urlsplit(url).query)) & {'page', 'pagenum', 'offset', 'cursor'}
                 or set(a.get('rel', [])) & {'next', 'prev'}):
             pagination.append(url)
     pagers = main.select('.pagination, .pager, [data-drupal-views-infinite-scroll-pager]')
     return {
-        'version': 1, 'sourceURL': INDEX, 'sourceSHA256': digest, 'observedAt': receipt['observedAt'],
+        'version': 1, 'sourceURL': index, 'sourceSHA256': digest, 'observedAt': receipt['observedAt'],
         'scope': 'All rows in the captured official HHS-directive table, including linked implementation rows',
         'entries': candidates, 'entryCount': len(candidates),
         'documentTypes': dict(Counter(r['observedFields']['documentType'] for r in candidates)),
@@ -117,22 +121,24 @@ def parse_index(raw, receipt):
     }
 
 
-def reconcile_index(baseline_raw, baseline_receipt, *, raw=None, receipt=None, failure=None):
+def reconcile_index(baseline_raw, baseline_receipt, *, raw=None, receipt=None, failure=None, directory_url=None):
     """Prepare review leads only; failed/incomplete/older polls hold the baseline."""
-    baseline = parse_index(baseline_raw, baseline_receipt)
+    directory_url = policy_directory_url(directory_url)
+    index = directory_url + '/health-service-directives'
+    baseline = parse_index(baseline_raw, baseline_receipt, directory_url=directory_url)
     if not baseline['capturedTableEnumerationComplete']:
         raise ValueError('Complete qualified baseline required')
     result = {'baselineSHA256': baseline['sourceSHA256'], 'baselineAdvanced': False,
               'candidateSnapshotSHA256': None, 'reviewLeads': [], 'nativeWrites': 0,
               'catalogueStatusChanges': 0, 'identityEditionApplicabilityAccepted': False}
     if failure is not None:
-        if raw is not None or receipt is not None or failure.get('requestedURL') != INDEX:
+        if raw is not None or receipt is not None or failure.get('requestedURL') != index:
             raise ValueError('One exact failed poll without success bytes required')
         return {**result, 'state': 'held-retrieval-failure', 'failure': failure}
     if not isinstance(raw, bytes) or not isinstance(receipt, dict):
         return {**result, 'state': 'held-invalid-snapshot', 'reason': 'Missing bytes or receipt'}
     try:
-        current = parse_index(raw, receipt)
+        current = parse_index(raw, receipt, directory_url=directory_url)
     except (ValueError, KeyError, TypeError) as error:
         return {**result, 'state': 'held-invalid-snapshot', 'reason': str(error)}
     if not current['capturedTableEnumerationComplete']:

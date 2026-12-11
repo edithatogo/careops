@@ -7,7 +7,7 @@ SharePoint registers/libraries and standard-only Power Automate capabilities.
 First deliver a complete source-bound NSQHS requirement hierarchy, then one usable
 cycle/scope evidence and assessment workflow. Broaden NSQHS evidence coverage as
 operational work, not invented compliance. One Clinical Care Standard is the second example, demonstrating quality improvement
-without an accreditation cycle. Queensland PMAQ PGY1 follows as the first
+without an accreditation cycle. state PMAQ PGY1 follows as the first
 education scheme and third example; a full live
 PMAQ accreditation rollout is a subsequent increment.
 
@@ -58,10 +58,10 @@ No trainee-specific personal evidence is required for initial PMAQ fixtures.
 ## Source basis and portability
 
 The [Commission](https://www.safetyandquality.gov.au/national-standards/nsqhs-standards)
-is the NSQHS standards source. [PMAQ](https://www.health.qld.gov.au/clinical-practice/engagement/prevocational-medical-accreditation-queensland)
-administers Queensland prevocational accreditation; its
-[national framework resources](https://www.health.qld.gov.au/clinical-practice/engagement/prevocational-medical-accreditation-queensland/national-framework-for-prevocational-medical-training)
-link AMC standards, Queensland guides and application tools. Refresh exact editions
+is the NSQHS standards source. PMAQ (deployment source reference)
+administers state prevocational accreditation; its
+national framework resources (deployment source reference)
+link AMC standards, state guides and application tools. Refresh exact editions
 at ingestion. Scheme configuration carries vocabulary, hierarchy, rating rules,
 source boundaries and scope types; the shared core carries identity/evidence/history.
 No generic plugin engine, universal compliance score or Dataverse migration.

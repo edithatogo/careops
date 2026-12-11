@@ -1,3 +1,5 @@
-# Combine with the exact pinned Atlas pyproject.toml; runtime dependencies stay upstream.
+# Combine with the pinned Atlas pyproject.toml and exclude the original orjson distribution.
 pytest>=9.1
 hypothesis>=6.151
+meteorjson==3.13.0
+meteorjson-orjson==0.1.0

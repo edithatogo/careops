@@ -64,16 +64,29 @@ Use a clean Atlas checkout at `21f7721a8971ca6c9e704924503eebdd75356dce`:
 ```sh
 uv venv --python 3.15.1 .venv-atlas
 .venv-atlas/bin/python -VV
-uv pip install --python .venv-atlas/bin/python --require-hashes --only-binary=:all: -r requirements-atlas.lock
+uv pip sync --python .venv-atlas/bin/python --require-hashes --only-binary=:all: requirements-atlas.lock
 .venv-atlas/bin/python scripts/qualify_atlas_adapter.py --atlas-root .local/atlas-python315-pin --atlas-profile
 ```
 
 Regenerate the optional universal lock from that checkout's `pyproject.toml` and
-`requirements-atlas-qualification.in` using explicitly selected Python 3.15.1;
-the lock header records the command. The existing evidence API supplies assertion
-rows; the comparison API supplies actual unknown/not-covered conclusions with
-null statuses. Preserve those responses separately, without inventing missing
-cells or changing Atlas's schema. See [the adapter guide](docs/atlas-supporting-evidence.md).
+`requirements-atlas-qualification.in` using explicitly selected Python 3.15.1.
+The [Trail of Bits security fork](https://github.com/trailofbits/meteorjson/releases/tag/v3.13.0)
+supplies the existing `orjson` import through its compatibility package. Syncing
+the lock also removes any original `orjson` distribution from the isolated profile.
+Requalify the serializer before the fork's planned maintenance end on 31 May 2027.
+
+```sh
+printf '%s\n' orjson | uv pip compile .local/atlas-python315-pin/pyproject.toml \
+  requirements-atlas-qualification.in --excludes - --python .venv-atlas/bin/python \
+  --no-python-downloads --universal --generate-hashes --only-binary :all: \
+  --output-file requirements-atlas.lock \
+  --custom-compile-command 'See the Atlas lock command in README.md.'
+```
+
+The existing evidence API supplies assertion rows. The comparison API supplies
+actual unknown/not-covered conclusions with null statuses. Preserve those
+responses separately, without inventing missing cells or changing Atlas's schema.
+See [the adapter guide](docs/atlas-supporting-evidence.md).
 The fictional API/package check does not establish hosted/native deployment,
 real-source integrity or clinical acceptance.
 
@@ -141,7 +154,52 @@ Project-owned code uses [Apache-2.0](LICENSE). [Notices and exclusions](NOTICE.m
 preserve upstream terms and exclude external documents, private data and history.
 
 
+## Deployment source settings
+
+The portable toolkit includes national public source origins and fictional
+fixtures. Put installation-specific URLs, approved publisher aliases and exact
+historical evidence in the deployment's private working directory. Supply the
+installation's version 1 source profile through `PPG_OFFICIAL_SOURCE_PROFILE`:
+
+```json
+{
+  "schemaVersion": 1,
+  "officialHosts": ["policy.example", "careers.policy.example"],
+  "policyDirectoryUrl": "https://policy.example/system-governance/policies-standards"
+}
+```
+
+Use the same profile with the Python external catalogue commands and the Node
+catalogue planner. Each validates exact HTTPS hosts. The offline policy
+directory and directive parsers compare captured evidence with the configured
+directory URL. A caller of `citation_cues` can supply `publisher_aliases` for
+the installation's exact citation prefixes. Preserve the original source
+observations and the agreed terms for the specific edition.
+
+For source update flows, pass the deployment catalogue with `--catalogue`
+and choose the exact `--source-key`. For an installation's sealed solution
+source, run `scripts/ppg_release_source.py --source` with the path to that
+source. The portable publication workflow exercises the verifier with
+fictional round-trip and refusal tests. A deployment workflow can specify the
+exact source path with `PPG_RELEASE_SOURCE`.
+
+Installations retain exact historical evidence and configuration under the
+relative paths recorded before the portability migration. Operative plans,
+source contracts and reusable tooling are in the portable tree.
+
+
 ## Source CI and updates
+
+The integrated CareOps workflow assigns package builds, Atlas qualification,
+content checks and both test lanes to disposable local Linux ARM64 or x64 runners.
+Use the sole label `careops-ppg-linux-<run-id>-<attempt>` and register one runner
+per job with default labels disabled. The operator verifies the queued job,
+commit and event before registration. The runner's pre-job hook checks the same
+inputs before writing `CAREOPS_PPG_ADMITTED_RUN=<run-id>:<attempt>` to `GITHUB_ENV`.
+Prepare Poppler and the pinned toolchain in the guest and audit outbound calls
+locally. Retire each guest after its job. The workflow admits same-repository
+pull requests to `main` and protected `main` runs. Formal private signing still
+requires a GitHub-hosted signer under its existing verification policy.
 
 Security calls the shared CareOps source checks at the immutable revision pinned
 in [the Security workflow](.github/workflows/security.yml), with read-only

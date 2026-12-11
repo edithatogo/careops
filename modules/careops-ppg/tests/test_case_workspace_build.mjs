@@ -1,7 +1,7 @@
 // Copyright 2026 PPG Workbench contributors
 // SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';import assert from 'node:assert/strict';import {buildPanels,simplifyForm}from '../tools/case-workspace/build.mjs';
-const site='https://fictional.sharepoint.com/sites/workbench';
+const site='https://example.sharepoint.com/sites/workbench';
 function snapshots(){return Object.fromEntries(Object.entries({cases:'Connected case selector',readiness:'Connected case history',assurance:'Connected case history',consultation:'Connected case history'}).map(([k,t])=>[k,{meta:{Id:k,Title:k,DefaultViewUrl:'/sites/workbench/Lists/'+k+'/AllItems.aspx'},folder:{ServerRelativeUrl:'/sites/workbench/Lists/'+k},fields:[{InternalName:'CaseUID',TypeAsString:'Text'}],views:[{Title:t,Id:k+'-view',ViewFields:{Items:['Title','CaseUID']}}]}]));}
 test('all histories directly reference one selector and exact field',()=>{const p=buildPanels(site,snapshots());assert.equal(p.length,4);for(const x of p.slice(1)){assert.equal(x.properties.selectedTargetFieldId,'CaseUID');assert.ok(x.dynamicDataPaths.filterBy.includes(p[0].instanceId+':selectedItems:CaseUID'));}assert.deepEqual(p,buildPanels(site,snapshots()));});
 test('missing key and duplicate view refused',()=>{const s=snapshots();s.readiness.views[0].ViewFields.Items=[];assert.throws(()=>buildPanels(site,s));const q=snapshots();q.cases.views.push(q.cases.views[0]);assert.throws(()=>buildPanels(site,q));});

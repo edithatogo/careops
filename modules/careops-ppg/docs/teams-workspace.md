@@ -32,7 +32,7 @@ live. Planned and pilot records must not be presented as working services.
 - Review Queue and Catalogue: existing Lists, using Teams' supported native UI.
 - Evidence & Templates: existing library, preserved examples, manual tools and archive.
 - PPG monthly reporting workflow: the adopted existing Loop Page tab in
-  Clinical Leadership (CHHHS) / Policy (PPG) Management. It displays the rendered
+  the clinical leadership site / Policy (PPG) Management. It displays the rendered
   Mermaid diagram and six operator steps. Use the tab overflow menu if hidden;
   see [viewing and maintenance](monthly-reporting.md#channel-walkthrough-and-mermaid-diagram).
 

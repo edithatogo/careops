@@ -108,7 +108,7 @@ Measure reviewer effort, useful accepted suggestions, false positives, unresolve
 
 - [NSQHS second edition](https://www.safetyandquality.gov.au/resources/national-safety-and-quality-health-service-standards-second-edition)
 - [NSQHS third-edition draft and development status](https://www.safetyandquality.gov.au/national-standards/third-edition-engagement-hub)
-- [Queensland departmental management standard and scope](https://www.health.qld.gov.au/__data/assets/pdf_file/0027/396720/qh-imp-042.pdf)
+- state departmental management standard and scope (deployment source reference)
 - [NHMRC guideline requirements](https://www.nhmrc.gov.au/about-us/publications/procedures-and-requirements-meeting-nhmrc-standards-clinical-practice-guidelines)
 - [SharePoint structured generation](https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-structured-document-generation)
 - [Existing exact-route evidence](../docs/operating-context.md), [generation eligibility](../docs/native-document-generation.md), [native AI qualification](../docs/cited-evidence-native-qualification.md).

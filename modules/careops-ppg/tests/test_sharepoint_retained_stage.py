@@ -108,7 +108,7 @@ class SharePointHashWorkbook(unittest.TestCase):
 
     def test_unqualified_or_other_site_workbook_refuses(self):
         from scripts.ppg_sharepoint_retained_stage import bind_hash_workbook
-        for field,value in [('source','https://other.sharepoint.com/sites/x'),
+        for field,value in [('source','https://contoso.sharepoint.com/sites/x'),
                             ('nativeEmptyWorkbookPackageQualified',False),('quietEffectsReadAfterCreate',False)]:
             with self.subTest(field=field):
                 f,b,old,site=self.fixture();b[field]=value

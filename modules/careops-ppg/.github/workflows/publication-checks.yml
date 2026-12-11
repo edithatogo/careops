@@ -55,6 +55,10 @@ jobs:
 
       - name: Verify release source and recovery controls
         if: always()
+        env:
+          PPG_RELEASE_SOURCE: ${{ vars.PPG_RELEASE_SOURCE }}
         run: |
-          .venv/bin/python scripts/ppg_release_source.py --source solutions/CHHHSPPGWorkbench/v0.1.0.0
           .venv/bin/python -m unittest tests.test_release_source tests.test_email_safety tests.test_artefact_inventory
+          if [ -n "$PPG_RELEASE_SOURCE" ]; then
+            .venv/bin/python scripts/ppg_release_source.py --source "$PPG_RELEASE_SOURCE"
+          fi

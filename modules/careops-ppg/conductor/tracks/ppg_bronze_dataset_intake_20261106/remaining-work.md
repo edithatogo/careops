@@ -97,7 +97,7 @@ recovery/replay and scheduled-worker acceptance is complete.
   [source availability evidence](../../../docs/bronze-met-current-availability.md).
   Historical MET cannot substitute for current data. Keep unsupported/manual
   routes explicit rather than claiming automation.
-- OSL 2026 state/Queensland ratings are not published: methodology page 17,
+- OSL 2026 state/state ratings are not published: methodology page 17,
   footnote 22 confirms accepted state inputs cease publication from 2026. Keep
   this source gap explicit; historical state ratings need separate source/year
   qualification and cannot stand in for current ratings. Broader MBS/PBS
@@ -106,7 +106,7 @@ recovery/replay and scheduled-worker acceptance is complete.
   recovery for each applicable route; commissioning is not daily operation proof.
 
 JSA IVI/TNV, selected national OSL and published employment-projection tables,
-selected 34-resource MBS and PBS products, and the qualified Queensland/AIHW
+selected 34-resource MBS and PBS products, and the qualified state/AIHW
 products retain their existing evidence. Do not rerun unchanged acceptance.
 PHIDU remains in scope under CC BY-NC-SA 3.0 AU, with attribution and its
 non-commercial/share-alike limits retained in contracts and output manifests.

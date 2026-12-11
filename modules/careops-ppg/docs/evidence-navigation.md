@@ -8,7 +8,7 @@ channel. The maintained guide links all four existing canonical resources:
 | Task | What opens | Meaning |
 |---|---|---|
 | Find a captured policy | All captured policies view | Preserved reference copies; current authority unconfirmed |
-| Open the IETP example package — DRAFT | Existing submission-example ZIP | Worked preparation example with missing evidence and human checks |
+| Open the example submission example package — DRAFT | Existing submission-example ZIP | Worked preparation example with missing evidence and human checks |
 | Download the reusable review template — DRAFT | Maintained review-package Markdown template | Local/manual preparation; no content approval |
 | Inspect source-sync evidence | Filtered native library view | Technical source-check, reconciliation and recovery evidence |
 

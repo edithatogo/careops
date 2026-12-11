@@ -260,7 +260,7 @@ class CaptureReceipts(unittest.TestCase):
     def test_native_target_and_clock_validation(self):
         from scripts.ppg_external_acquisition import validate_capture_receipts
         m,r,records=self.fixture()
-        for options in [{'native_site':'https://different.sharepoint.com/sites/test'},{'native_folder':'/sites/test/Other'}]:
+        for options in [{'native_site':'https://contoso.sharepoint.com/sites/test'},{'native_folder':'/sites/test/Other'}]:
             with self.assertRaises(ValueError):validate_capture_receipts(m,r,records,**options)
         for clock in ['verifiedAt','sourceCapturedAt']:
             bad=copy.deepcopy(r);bad[0][clock]='2026-10-28'

@@ -1,10 +1,13 @@
-"""Bound the comparison request before any supporting-evidence lookup."""
+"""Check the Atlas adapter runtime and read-only comparison requests."""
+from importlib.metadata import PackageNotFoundError
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from ppg_atlas_adapter import AdapterError, capture_comparison, comparison_parameters, MAX_BYTES
+from qualify_atlas_adapter import require_atlas_json_provider
 
 
 def query():
@@ -66,6 +69,41 @@ class AtlasComparisonTests(unittest.TestCase):
         client = Client(); client.content = b'x' * (MAX_BYTES + 1)
         with self.assertRaisesRegex(AdapterError, 'response_oversize'):
             capture_comparison(client, query())
+
+
+class AtlasJsonProviderTests(unittest.TestCase):
+    def test_atlas_json_provider_requires_its_compatibility_alias(self):
+        provider = object()
+
+        def version(name):
+            if name == 'orjson':
+                raise PackageNotFoundError(name)
+            return 'installed'
+
+        with patch('qualify_atlas_adapter.distribution_version', side_effect=version):
+            with patch('qualify_atlas_adapter.import_module', side_effect=[provider, provider]):
+                require_atlas_json_provider()
+            for alias in (object(), ModuleNotFoundError('orjson')):
+                with self.subTest(alias=alias):
+                    with patch('qualify_atlas_adapter.import_module', side_effect=[provider, alias]):
+                        with self.assertRaisesRegex(AdapterError, 'atlas_json_provider_unqualified'):
+                            require_atlas_json_provider()
+
+    def test_atlas_rejects_original_orjson_before_importing(self):
+        with patch('qualify_atlas_adapter.distribution_version', return_value='3.13.0') as version:
+            with patch('qualify_atlas_adapter.import_module') as load:
+                with self.assertRaisesRegex(AdapterError, 'atlas_original_json_distribution_present'):
+                    require_atlas_json_provider()
+        version.assert_called_once_with('orjson')
+        load.assert_not_called()
+
+    def test_atlas_requires_installed_compatibility_distribution(self):
+        missing = [PackageNotFoundError('orjson'), '3.13.0', PackageNotFoundError('meteorjson-orjson')]
+        with patch('qualify_atlas_adapter.distribution_version', side_effect=missing):
+            with patch('qualify_atlas_adapter.import_module') as load:
+                with self.assertRaisesRegex(AdapterError, 'atlas_json_provider_unqualified'):
+                    require_atlas_json_provider()
+        load.assert_not_called()
 
 
 if __name__ == '__main__': unittest.main()

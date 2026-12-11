@@ -62,7 +62,7 @@ Sources: `tools/submission-package/page.html` and `assembler.js`.
 Build: `python3 scripts/build_submission_assembler.py` (maintainer only).
 Focused checks: `node tests/test_submission_assembler.cjs`; independent Python
 `zipfile` readback checks member CRC, every hash/size, Unicode and binary bytes.
-Browser verification uses the retained IETP example, without changing its facts
+Browser verification uses the retained example submission example, without changing its facts
 or claiming substantive acceptance. The browser-generated example retains six
 missing evidence categories. Detailed inputs, ZIPs and receipts stay private under
 `.local/submission-package/`. Hosted tool/guide readback is distinct from browser

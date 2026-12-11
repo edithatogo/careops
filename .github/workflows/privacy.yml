@@ -18,14 +18,36 @@ jobs:
   privacy:
     name: Privacy and secrets
     runs-on: >-
-      ${{ github.repository == 'edithatogo/careops' &&
+      ${{ (github.repository == 'edithatogo/careops' &&
+          github.event_name == 'pull_request' && github.event.repository.private == false &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.base.repo.full_name == github.repository &&
+          github.event.pull_request.base.ref == 'main' &&
+          github.event.pull_request.head.ref == 'codex/fix-ppg-atlas-qualification-lock' &&
+          format('careops-ppg-privacy-{0}-{1}', github.run_id, github.run_attempt)) ||
+          (github.repository == 'edithatogo/careops' &&
           github.event_name == 'pull_request' && github.event.repository.private == true &&
           github.event.pull_request.head.repo.full_name == github.repository &&
           github.event.pull_request.base.repo.full_name == github.repository &&
           vars.CAREOPS_PRIVACY_LOCAL_PR == format('{0}', github.event.number) &&
-          format('careops-privacy-pr-{0}-{1}', github.event.number, github.event.pull_request.head.sha) || 'ubuntu-latest' }}
+          format('careops-privacy-pr-{0}-{1}', github.event.number, github.event.pull_request.head.sha)) || 'ubuntu-latest' }}
     timeout-minutes: 75
     steps:
+      - name: Verify local privacy runner admission
+        if: >-
+          ${{ github.repository == 'edithatogo/careops' &&
+              github.event_name == 'pull_request' && github.event.repository.private == false &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.base.repo.full_name == github.repository &&
+              github.event.pull_request.base.ref == 'main' &&
+              github.event.pull_request.head.ref == 'codex/fix-ppg-atlas-qualification-lock' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = self-hosted
+          test "$RUNNER_OS" = Linux
+          case "$RUNNER_ARCH" in X64|ARM64) ;; *) exit 1 ;; esac
+          test "${CAREOPS_PPG_ADMITTED_RUN:-}" = "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
         with:

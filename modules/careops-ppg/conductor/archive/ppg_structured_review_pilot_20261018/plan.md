@@ -71,7 +71,7 @@ made from copies. [Six-track review](../../../docs/lane-track-blocker-review-202
 
 ## Historical publication evidence — 29 October 2026
 
-- [x] Verify an independent Queensland Government response recording publication
+- [x] Verify an independent the state government response recording publication
   of the named procedure on 18 August 2023, matching the retained V7 approval
   date. Retain the public document and hash receipt separately.
 - [~] Verify the retained bytes against the controlled publisher and establish

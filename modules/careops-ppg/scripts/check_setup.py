@@ -43,10 +43,20 @@ def startup_word_count(root: Path) -> int:
 
 def sensitive_text_paths(root: Path, tracked: list[str]) -> list[str]:
     """Return affected paths only; never include matched content in diagnostics."""
-    patterns = re.compile(r'gh[pousr]_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]{25,}|https://healthqld\.sharepoint\.com', re.I)
-    return [name for name in tracked
-            if name != 'scripts/check_setup.py' and (root / name).is_file()
-            and patterns.search((root / name).read_text(encoding='utf-8'))]
+    from check_portable_content import SAFE_SHAREPOINT_HOSTS, SHAREPOINT
+
+    secrets = re.compile(r'gh[pousr]_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]{25,}', re.I)
+    affected = []
+    for name in tracked:
+        source = root / name
+        if name == 'scripts/check_setup.py' or not source.is_file():
+            continue
+        text = source.read_text(encoding='utf-8')
+        if secrets.search(text) or any(match[1].lower() not in SAFE_SHAREPOINT_HOSTS
+                                       for match in SHAREPOINT.finditer(text)):
+            affected.append(name)
+    return affected
+
 
 def git(*args: str) -> str:
     result = subprocess.run(['git', *args], cwd=ROOT, text=True, capture_output=True, check=True)

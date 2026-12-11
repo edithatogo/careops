@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "configVersion": "1.1.0",
+  "configVersion": "1.2.0",
   "product": "PPG",
   "rss": [
     {
@@ -102,37 +102,7 @@
       ]
     }
   ],
-  "newsletter": [
-    {
-      "key": "qh-safety-spotlight",
-      "publisher": "Queensland Health",
-      "name": "Safety Spotlight",
-      "fallbackUrl": "https://www.cairns-hinterland.health.qld.gov.au/",
-      "linkDomains": [
-        "qheps.health.qld.gov.au",
-        "www.health.qld.gov.au"
-      ]
-    },
-    {
-      "key": "qh-cio",
-      "publisher": "Queensland Health",
-      "name": "CIO newsletter",
-      "fallbackUrl": "https://www.cairns-hinterland.health.qld.gov.au/",
-      "linkDomains": [
-        "qheps.health.qld.gov.au",
-        "www.health.qld.gov.au"
-      ]
-    },
-    {
-      "key": "qh-cairns-public-health",
-      "publisher": "Queensland Health",
-      "name": "Public Health Surveillance",
-      "fallbackUrl": "https://www.cairns-hinterland.health.qld.gov.au/for-health-professionals/cairns-public-health-unit",
-      "linkDomains": [
-        "comms.health.qld.gov.au"
-      ]
-    }
-  ],
+  "newsletter": [],
   "activationDefault": "Stopped",
   "privateBindingFields": [
     "site",
@@ -144,5 +114,5 @@
     "senders",
     "subjectContains"
   ],
-  "unresolved": "Newsletter domains are candidate hosts; verify exact original-message links before activation. Senders, folders and samples are private. RSS endpoints require native qualification."
+  "unresolved": "Supply deployment-specific newsletter profiles with --catalogue. Verify exact original-message links before activation. Senders, folders and samples stay with the deployment. RSS endpoints require native qualification."
 }

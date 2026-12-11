@@ -8,7 +8,7 @@
 
 **Why this example:** it is the latest published standard shown in the current Commission catalogue, and its official resource page exposes the full standard as both PDF and DOCX. It provides a useful structural contrast with NSQHS: eight numbered quality statements, audience-specific explanation for patients, clinicians and healthcare services, plus quality-improvement indicators whose applicability is differentiated by setting. It has a defined clinical scope and explicitly says not every statement applies to every service. This makes it a suitable test of scheme-specific hierarchy and applicability without inventing an accreditation cycle.
 
-The Commission describes Clinical Care Standards as quality-improvement guidance, distinguishes them from the minimum performance expectations in NSQHS, and says its indicators have no benchmarks and need not all be used. Therefore this example will not translate indicators into mandatory requirements, targets, ratings, or accreditation outcomes. The official page identifies the adult stroke care scope and exclusions; any later example remains fictional/non-personal and does not assert Cairns applicability.
+The Commission describes Clinical Care Standards as quality-improvement guidance, distinguishes them from the minimum performance expectations in NSQHS, and says its indicators have no benchmarks and need not all be used. Therefore this example will not translate indicators into mandatory requirements, targets, ratings, or accreditation outcomes. The official page identifies the adult stroke care scope and exclusions; any later example remains fictional/non-personal and does not assert the local site applicability.
 
 ## Source and capture manifest
 

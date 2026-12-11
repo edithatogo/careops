@@ -375,4 +375,4 @@ These are planned outputs/reference locations, not created files or a claim of n
 
 ## Future population scope
 
-By explicit user direction on 7 November, operational registry-source discovery/collection O01–O05, real registry/participation population and CHHHS-wide census/coverage are deferred to the [roadmap](roadmap/operational-registry-population.md). They are excluded from the active task queue and technical completion criteria. No existing technical task gains a dependency on real population. Earlier population references are historical limits, not instructions to collect data.
+By explicit user direction on 7 November, operational registry-source discovery/collection O01–O05, real registry/participation population and service-wide census and coverage are deferred to the [roadmap](roadmap/operational-registry-population.md). They are excluded from the active task queue and technical completion criteria. No existing technical task gains a dependency on real population. Earlier population references are historical limits, not instructions to collect data.

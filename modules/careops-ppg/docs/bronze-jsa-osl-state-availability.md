@@ -1,4 +1,4 @@
-# OSL state and Queensland source availability
+# OSL state and state source availability
 
 The 2026 OSL does not publish the accepted state/territory ratings used as
 consultation inputs to its national results. This is an explicit publisher
@@ -13,7 +13,7 @@ describes the final 2026 output as national ratings informed by consultation.
 
 The existing 2026 national ANZSCO/OSCA and unit-group source contracts and
 qualified native intakes remain unchanged. A national shortage rating must not
-be relabelled as a Queensland rating. No state result is inferred, reconstructed
+be relabelled as a state rating. No state result is inferred, reconstructed
 or joined from national data, vacancies, employment or publisher examples.
 
 Previous-year state ratings are historical products and would need independently
@@ -25,5 +25,5 @@ Original 2026 methodology/key-findings DOCX files, their HTTP receipts and
 source-only text inspections are retained privately in
 `.local/bronze-jsa-osl-state-20261107`. The publisher PDF was also checked. No
 external contact, portal access, source write or native OSL mutation was sent.
-The requested current state/Queensland coverage remains an explicit source gap
+The requested current state/state coverage remains an explicit source gap
 within the larger bronze track; national completion does not close that gap.

@@ -57,7 +57,7 @@ software-build or policy-review gate.
 
 ## Monthly reporting walkthrough in Teams
 
-Open **Clinical Leadership (CHHHS) → Policy (PPG) Management → PPG monthly
+Open **the clinical leadership site → Policy (PPG) Management → PPG monthly
 reporting workflow**; use the channel’s tab overflow menu if hidden. The existing
 Loop tab contains the Mermaid visualisation and six operator steps, including
 the human handoff. Follow [monthly reporting operation](monthly-reporting.md)

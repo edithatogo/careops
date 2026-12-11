@@ -46,7 +46,7 @@ comparison is asserted by rendering it in Word.
 
 ## Example workflow and technical completion
 
-The existing IETP case demonstrates persistent identity, linked source records,
+The existing example submission case demonstrates persistent identity, linked source records,
 proposed role, outcome, next action, target date/status and draft/evidence navigation.
 Fresh bounded native audit confirms catalogue 985 items, queue one retained case,
 versioned library, required indexed unique identities, default views and workflow

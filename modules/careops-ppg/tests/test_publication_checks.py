@@ -97,7 +97,7 @@ class PublicationChecks(unittest.TestCase):
         self.assert_refused('secret-or-binding-findings', mode='staged')
 
     def test_operational_binding_in_deleted_history_is_rejected(self):
-        value = 'https://' + 'healthqld' + '.sharepoint.com/teams/FICTIONAL'
+        value = 'https://' + 'fictional-workspace.sharepoint.com/teams/FICTIONAL'
         self.write('sample.txt', value)
         self.git('add', 'sample.txt'); self.commit()
         self.git('rm', '-q', 'sample.txt'); self.commit()
@@ -151,7 +151,7 @@ class PublicationChecks(unittest.TestCase):
         gate.check(self.root, mode='staged')
 
     def test_operational_email_is_rejected(self):
-        self.write('sample.txt', 'fictional.person@' + 'health.qld.gov.au')
+        self.write('sample.txt', 'fictional.person@' + 'fictional.gov.au')
         self.git('add', 'sample.txt')
         self.assert_refused('secret-or-binding-findings', mode='staged')
 
@@ -481,9 +481,18 @@ class PublicationChecks(unittest.TestCase):
             return ''
         with patch.object(publisher, 'ROOT', self.root), patch.object(publisher, 'run', local_only), \
              patch.object(publisher, 'check', side_effect=gate.PublicationError('gitleaks-missing')), \
-             patch.object(sys, 'argv', ['publish_github.py', '--dry-run']):
+             patch.object(sys, 'argv', ['publish_github.py', '--repo', 'example/fictional', '--dry-run']):
             with self.assertRaisesRegex(gate.PublicationError, 'gitleaks-missing'):
                 publisher.main()
+
+    def test_publisher_requires_an_explicit_repository(self):
+        with patch.object(sys, 'argv', ['publish_github.py', '--dry-run']), \
+             patch.object(sys, 'stderr', io.StringIO()) as diagnostic, \
+             patch.object(publisher, 'run') as run, self.assertRaises(SystemExit) as refusal:
+            publisher.main()
+        self.assertEqual(refusal.exception.code, 2)
+        self.assertIn('--repo', diagnostic.getvalue())
+        run.assert_not_called()
 
     def test_publisher_requires_review_before_any_github_call(self):
         def local_only(*args, **kwargs):
@@ -494,7 +503,7 @@ class PublicationChecks(unittest.TestCase):
             return ''
         with patch.object(publisher, 'ROOT', self.root), patch.object(publisher, 'run', local_only), \
              patch.object(publisher, 'check', return_value={}), \
-             patch.object(sys, 'argv', ['publish_github.py']):
+             patch.object(sys, 'argv', ['publish_github.py', '--repo', 'example/fictional']):
             with self.assertRaisesRegex(gate.PublicationError, 'review-required'):
                 publisher.main()
 
