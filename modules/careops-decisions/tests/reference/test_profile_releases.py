@@ -2,6 +2,7 @@
 import unittest
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta, timezone
+from typing import override
 
 from reference.delegations import Context, Grant, Profile
 from reference.profile_releases import (
@@ -13,6 +14,7 @@ from reference.profile_releases import (
 
 
 class ReleaseTest(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         self.at = datetime(2026, 9, 22, tzinfo=UTC)
         self.before = self.at - timedelta(days=1)

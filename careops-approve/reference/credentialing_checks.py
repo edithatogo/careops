@@ -75,12 +75,17 @@ def _unavailable(check: Check, revision: str, reason: str) -> Result:
     return Result(check.identifier, check.version, revision, Colour.UNAVAILABLE, reason)
 
 
+def _has_runtime_type(value: object, expected: type[object]) -> bool:
+    # Worker and definition inputs can violate their declared annotations.
+    return isinstance(value, expected)
+
+
 def _validate(check: Check, result: Result, revision: str) -> Result:
     if (result.check_id, result.check_version, result.revision) != (
         check.identifier, check.version, revision,
     ):
         return _unavailable(check, revision, "stale-or-mismatched-response")
-    if not isinstance(result.colour, Colour) or not result.reason.strip():
+    if not _has_runtime_type(result.colour, Colour) or not result.reason.strip():
         return _unavailable(check, revision, "invalid-response")
     if any(not ref.strip() or ref not in check.evidence_manifest for ref in result.evidence):
         return _unavailable(check, revision, "invalid-evidence-reference")
@@ -110,7 +115,7 @@ def assess(
         raise ValueError("A case revision and nonempty, unique check definitions are required")
     if any(not check.identifier.strip() or not check.version.strip() for check in checks):
         raise ValueError("Each check requires an identifier and version")
-    if any(not isinstance(check.kind, Kind) for check in checks):
+    if any(not _has_runtime_type(check.kind, Kind) for check in checks):
         raise ValueError("Each check requires a supported kind")
     results: list[Result] = []
     requests: list[str] = []

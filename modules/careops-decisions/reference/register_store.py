@@ -6,7 +6,7 @@ protected host may provide verified decisions, viewer grants and currentness.
 import hashlib
 import os
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import closing, contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -52,7 +52,7 @@ class SQLiteRegisterStore:
         return store
 
     @contextmanager
-    def _transaction(self, *, write: bool) -> Iterator[sqlite3.Connection]:
+    def _transaction(self, *, write: bool) -> Generator[sqlite3.Connection]:
         with closing(sqlite3.connect(self._uri, uri=True, autocommit=True, timeout=0)) as connection:
             connection.execute("PRAGMA synchronous=FULL")
             connection.execute("BEGIN IMMEDIATE" if write else "BEGIN")

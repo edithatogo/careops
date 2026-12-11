@@ -8,7 +8,7 @@ from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from threading import Event
-from typing import cast
+from typing import cast, override
 from unittest.mock import patch
 
 from reference.credentialing_register import DecisionState, Register, Revision, Viewer, ViewRole
@@ -32,6 +32,7 @@ def decision(number: int = 1) -> Revision:
 
 
 class StoreTests(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
