@@ -104,7 +104,7 @@ class SemanticWorkflowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify(value)
         value = copy.deepcopy(self.workflow)
-        value['jobs']['privacy']['steps'][0]['with']['persist-credentials'] = True
+        next(s for s in value['jobs']['privacy']['steps'] if s.get('uses', '').startswith('actions/checkout@'))['with']['persist-credentials'] = True
         with self.assertRaises(ValueError):
             verify(value)
 
