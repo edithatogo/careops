@@ -2,7 +2,7 @@
 import unittest
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
-from typing import cast
+from typing import cast, override
 
 from reference.credentialing_register import (
     DecisionState,
@@ -14,7 +14,17 @@ from reference.credentialing_register import (
 )
 
 
+# Malformed external values intentionally exercise the unchanged runtime guard.
+def malformed_state(value: object) -> DecisionState:
+    return cast(DecisionState, value)
+
+
+def malformed_role(value: object) -> ViewRole:
+    return cast(ViewRole, value)
+
+
 class RegisterTest(unittest.TestCase):
+    @override
     def setUp(self) -> None:
         self.at = datetime(2026, 9, 22, tzinfo=UTC)
         self.before = self.at - timedelta(days=1)
@@ -77,7 +87,7 @@ class RegisterTest(unittest.TestCase):
 
     def test_unverified_or_malformed_input_is_not_registered(self) -> None:
         for revision in [replace(self.revision, human_confirmed=False), replace(self.revision, authority_reference=""),
-                         replace(self.revision, state=cast(DecisionState, "green")),
+                         replace(self.revision, state=malformed_state("green")),
                          replace(self.revision, valid_until=self.before), replace(self.revision, recorded_at=self.at.replace(tzinfo=None))]:
             with self.assertRaises(ValueError):
                 Register().append(revision, expected_version=0)
@@ -114,7 +124,7 @@ class RegisterTest(unittest.TestCase):
         self.assertEqual(project(self.register, self.viewer, self.at, current_until=self.at).rows[0].status, "currentness-unverified")
 
     def test_unauthenticated_or_unknown_roles_and_naive_query_are_rejected(self) -> None:
-        for viewer in [replace(self.viewer, principal=""), replace(self.viewer, role=cast(ViewRole, "admin"))]:
+        for viewer in [replace(self.viewer, principal=""), replace(self.viewer, role=malformed_role("admin"))]:
             with self.assertRaises(PermissionError):
                 self.rows(viewer=viewer)
         with self.assertRaises(ValueError):
