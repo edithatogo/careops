@@ -82989,6 +82989,26 @@
       "value_sha256": "45447b7afbd5e544f7d0f1df0fccd26014d9850130abd3f020b89ff96b82079f",
       "reason": "False positive technical/structural term in P1-P3 deliverables.",
       "reviewer": "codex"
+    },
+    {
+      "identity": "699d2faed0df0b07b26bffd9ce3b2154191de58333e538b1138afcf8871a13a7",
+      "blob_sha256": "f61396dd7a2fdff298cfaf23dbc5b1e172c7a5d040eb4e2859be028768e2ebd5",
+      "entity_index": 0,
+      "start": 17,
+      "end": 25,
+      "value_sha256": "9b0e3cb6d4f0fc2c67106aaaf0ca924ac23beb8bb47d40ce2a7c29863b7c0850",
+      "reason": "False positive technical/structural term in PPG portability optimization.",
+      "reviewer": "codex"
+    },
+    {
+      "identity": "a88b29e2ea5b495280dd7d89ef3119847f60dfe6e7e22d92a83e67a257513ddf",
+      "blob_sha256": "efa6d298197e162461a3643d76fb780899087c21836a6b84a3746fbc0c8b83de",
+      "entity_index": 1,
+      "start": 847,
+      "end": 874,
+      "value_sha256": "8bcfbc9554ef417a6370fd39a90250ce713a36595b3f7a7fddf1238712271810",
+      "reason": "False positive technical/structural term in PPG portability optimization.",
+      "reviewer": "codex"
     }
   ],
   "policy_sha256": "053b1a4c3c7b5b4d8ad0b2c5db440814c6823806f80dd37fde28dd900985fda1",
