@@ -90,3 +90,122 @@ A clinical scientist can fork *code* and definitions without forking an EMR feed
 Source acceptance: synthetic datasets, schema validation, pipeline unit/property tests, SQL/Power BI role matrix, deterministic replay and security-negative tests. Tenant acceptance: QH-approved environment, read-only connectivity, measured freshness, access verification, logs and permitted export behavior. Clinical acceptance: expert-adjudicated ascertainment, cohort definitions, approved use, documented limitations, quality outcomes. Each gate remains independently open until evidenced.
 
 See [requirements](requirements.md), the [existing CareOps catalogue design](../clinical-data-catalogue/architecture.md) and [Conductor track](../../conductor/tracks/virtual_clinical_registry_20261113/index.md).
+
+## Reference pilot: toxicology and toxinology learning-health-system diagrams
+
+**Design only.** Generic, non-sensitive reference models for an acute toxic-exposure registry, aligned to the 2024 Australian CQR Framework, its logical design and security guidelines, and the 2026 prioritisation methodology. These are not clinical protocols, deployment bindings, approvals or evidence of live compliance. Keep institutional names, personnel, research submissions, sample records, and actual data-access decisions in approved private systems. Reuse the existing registry definition, source-data-product, transformation-run and consumption-policy contracts above. No protected data or samples travel through Git.
+
+### Programme boundaries
+
+```mermaid
+flowchart TB
+  A["Governed clinical registry programme"] --> C["Core quality registry: usual care"]
+  A --> E["Population cohort: approved routine-data research"]
+  A --> P["Opt-in prospective cohort: questionnaires and follow-up"]
+  P --> B["Separately consented biospecimen and omics studies"]
+  C --> Q["Clinical feedback and improvement"]
+  E --> T["Epidemiology, equity and health economics"]
+  B --> M["Clinical-laboratory translation"]
+  Q --> R["Evidence-informed care and prevention"]
+  T --> R
+  M --> R
+```
+
+### Eligibility and purpose-specific permission
+
+```mermaid
+flowchart TD
+  A["Screen usual-care exposure episodes"] --> B{"Meets defined clinical eligibility?"}
+  B -->|No| X["Not in clinical denominator"]
+  B -->|Yes| C{"Core use and access authorised?"}
+  C -->|No| U["No unauthorised capture; permitted aggregate gap reporting only"]
+  C -->|Yes| D["Minimum clinical data and quality outcomes"]
+  D --> E{"Specific routine-data research covered by approvals?"}
+  E -->|Yes| F["Controlled purpose-limited research extract"]
+  E -->|No| G["Seek applicable new approval"]
+  D --> H{"Permission to approach under approved recruitment pathway?"}
+  H -->|No| I["No research contact"]
+  H -->|Yes| J{"Valid prospective consent?"}
+  J -->|No| I
+  J -->|Yes| K["Authorised questionnaire and follow-up"]
+  K --> L{"Specific specimen and analysis permissions?"}
+  L -->|No| N["No additional research collection"]
+  L -->|Yes| O["Qualified collection and approved analyses"]
+```
+
+### Hybrid information architecture
+
+```mermaid
+flowchart LR
+  S["Existing clinical records and administrative sources"] --> G["Approved source integration and curated data products"]
+  H["Legacy collection"] --> V["Authorised migration and validation"]
+  V --> R["REDCap: specialist clinical fields and outcomes"]
+  G --> R
+  R --> C["Purpose-separated clinical registry"]
+  R --> P["Restricted consent and contact records"]
+  P --> F["Consented survey and follow-up"]
+  P --> B["Specimen metadata and permissions"]
+  B -.-> M["Approved biobank and molecular environment"]
+  C --> Q["Quality reporting and outlier review"]
+  C --> A{"Approved research purpose and custodian access?"}
+  F --> A
+  M --> A
+  A -->|Yes| E["Minimised study extract or controlled workspace"]
+  A -->|No| D["Deny access"]
+  Q --> I["Clinical improvement and remeasurement"]
+```
+
+### Clinical-scientific translation
+
+```mermaid
+flowchart LR
+  P["Clinical phenotype, severity, treatment and outcome"] --> A["Approved linked analysis"]
+  S["Consented human specimens and timed host-response assays"] --> A
+  V["Independently authorised toxin or venom characterisation"] --> A
+  E["Exposure context and species certainty"] --> A
+  A --> H["Mechanistic and biomarker hypotheses"]
+  H --> L["Independent laboratory and clinical validation"]
+  L --> C["Prospective evaluation and clinical governance"]
+  C --> R["Assessment, treatment and prevention improvements"]
+  R --> P
+```
+
+### Learning health system and outliers
+
+```mermaid
+flowchart LR
+  A["Measure: defined denominator and valid outcomes"] --> B["Analyse: case mix, missingness and uncertainty"]
+  B --> C["Verify: quality audit and clinical peer review"]
+  C --> D["Report: appropriate confidential or public output"]
+  D --> E["Act: named improvement owner and review date"]
+  E --> A
+  C --> F{"Urgent safety concern?"}
+  F -->|Yes| G["Use existing authorised safety escalation pathway"]
+  F -->|No| D
+```
+
+### Implementation and assurance
+
+```mermaid
+flowchart TD
+  A["Define scope, regional need and readiness"] --> B["Map CQR principles and clinical outcomes"]
+  B --> C["Confirm legal, ethical, custodian and site authority"]
+  C --> D["Qualify hosting, access, migration and data quality"]
+  D --> E["Activate bounded clinical pilot"]
+  E --> F["Validate population capture and feedback loop"]
+  F --> G["Extend prospective modules and approved partnerships"]
+  G --> H["Evaluate impact, costs, equity and sustainability"]
+  H --> A
+```
+
+### Qualification checklist
+
+- Confirm evidence-based care pathways, measurable variation, population capture, systematic case definitions, foundational information infrastructure and clinical/organisational readiness (2026 CQR prioritisation threshold criteria).
+- Keep person, exposure episode, encounter, exposure agent and observation distinct; reconcile transfers rather than counting them as new exposures.
+- Use source-specific authorised access and explicit module permissions; neither CQR enrolment nor a catalogue record grants external research access. Separately verify sample and molecular data release permissions, transfer terms and recipient environment. A partner scientific role does not itself grant access.
+- Validate case capture against approved independent sources, distinguish eligibility from permitted inclusion and report missingness and response bias. Avoid unsupported estimates of population incidence or comparisons of low-volume services.
+- Complete the Commission's CQR self-assessment and business-operations and applicable system-hosting security assessment; qualify the local environment before migration or enrolment.
+- Record current protocol/definition version, approved purpose, source lineage, assay timing and batch, analysis code and outputs in approved systems. Reconcile with existing registry and research workflows; prefer shared definitions over duplicate collections.
+- Reuse existing clinical review, research governance and data custody functions. Establish the approved response to questionnaire distress and urgent safety findings before contact.
+
+Reference documents: [Australian CQR Framework](https://www.safetyandquality.gov.au/data-and-measurement/clinical-quality-registries) and [logical design and infrastructure guideline](https://www.safetyandquality.gov.au/resources/australian-framework-national-clinical-quality-registries-2024-attachment-1-australian-cqr-logical-design-and-infrastructure-guideline).
