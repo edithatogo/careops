@@ -8,6 +8,16 @@ The optional Sim source pin is now `e013dcbfff4fa5ac2c0e60d03b06d3a11f75afc1`.
 The receiving adapter accepted a fresh fictional scenario run produced by that
 revision on Rust 1.99.1. The earlier source pins below record their original checkpoints.
 
+### Portfolio MoSCoW summary
+
+| Priority | Scope | Gate / Authority |
+| --- | --- | --- |
+| Must | Privacy, secrets, public source boundary, OSV, OpenGrep, Security gate | Required PR checks on `main` |
+| Must | Core standard-connector modules (`Approve`, `Decisions`, `Clinical Hub`, `PPG`, `Process`, `Incidents`, `Costing`, `Finance`) | `M0-M7` in `native-m365-roadmap.md` + `portfolio_manifest_maturity_20261211` |
+| Should | `careops-rims` reconciliation, `careops-legacy-migration` admission, `careops-catalogue`, `workforce-recruitment` | `rims_boundary_reconciliation_20261211`, `legacy_migration_admission_20261211` |
+| Could | `careops-interests`, optional AI/Fabric/Power BI adapters, `careops-sim` | `interests_declarations_20261211`, optional feature packs |
+| Won't (public repo) | Live tenant bindings, confidential operational data, credentials, unapproved sends | `careops-deployments` & `.careops-security/` |
+
 ## Selected implemented-service continuation — 2 November 2026
 
 [Executable portfolio ordering](implemented-service-gap-plan-20261102.md) records the completed bounded RIMS repair/recovery and documentation, pending RMD-05 natural qualification, completed selected PPG PG-01/04/05 and remaining PG-02/03. Clinical Hub CHG-01/02 packaging is closed against retained maker/PAC export evidence; CHG-03/04 remain deferred unless an actual defect is selected. This user-selected planning increment does not reopen accepted fictional software or confer native activation/send authority. Planning ownership and exact worktree/paths/next operation are in that plan; existing integrators and native owners retain their lanes.
