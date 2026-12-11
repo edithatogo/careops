@@ -1,0 +1,63 @@
+{
+  "track": "CD-02",
+  "status": "partial-source-only",
+  "baseInspected": {
+    "commit": "e24c536aec30cfa5d7f6ec3adc450e121be55b45",
+    "trackIndexBlob": "4f70d563f8463483bb0c8699e86bbaea929ef117",
+    "inventoryBlob": "246a9a1a3f7e0dc910fa21c1a46464ede233f638",
+    "agentInstructionsBlob": "cb637bddb2fe7c9fe1886b9eaa3c686c318622c9"
+  },
+  "execution": {
+    "command": "node --test cd01/submission.test.mjs cd02/worklist.test.mjs",
+    "node": "v22.16.0",
+    "newCD02Tests": 22,
+    "cd01RegressionTests": 34,
+    "tests": 56,
+    "passed": 56,
+    "failed": 0,
+    "skipped": 0,
+    "tdd": "Initial missing-module RED; additional playback scope RED (unassigned allowed); fixed and combined GREEN.",
+    "testScope": "Synthetic in-memory oracle, synchronous CAS analogue, not real HTTP concurrency or native application."
+  },
+  "checks": {
+    "nativeTestsPlanned": 24,
+    "nativeTestsExecuted": 0,
+    "repositoryExactRuntime": "not available",
+    "fullCI": "not executed",
+    "managedPrePush": "not executed",
+    "githubPublication": "not performed",
+    "matchingOpenPR": "not found in 20 open CareOps PRs or owner-scoped dictation/WinScribe searches",
+    "G0": "hold",
+    "G1": "hold",
+    "G2": "hold"
+  },
+  "sourceFileSha256": {
+    "cd00-feasibility.md": "bc3dad6a80117053a7233751943632b12b3b34ba5bd0894e445af22c8d8b4aa5",
+    "cd00-media-probe-result.json": "b4925a7231a37ac4f230900e24a398fd0db0c2295534c3571320b94b0d799efc",
+    "cd00-media-probe.py": "76afada96065275c461acdcf78364ca0fdb4f018f59ce4f1394b8197748bb766",
+    "cd00-native-tests.csv": "894b739fca07a12213fa015ae9e9577c39e05dd3829f11df3068b4d4505eab87",
+    "cd01/native-authoring.md": "c66b441acdd91a00d7b145fde9b96c5e6599ec18ae7c31e3c3e69772f6f3fb68",
+    "cd01/native-tests.csv": "6ceaeac98307e04540219c5dde17291cc00a298e952e35fd06a5e2613409122d",
+    "cd01/storage-contract.json": "82495fe0feb5b3fae395394bc256b8cc85ae4923b6ce62a80c033cf879c0dbe6",
+    "cd01/submission.mjs": "1c8486f980e72058e8cb654ab3f640e1c78ebea067bae960c964e3a7eeefba4a",
+    "cd01/submission.test.mjs": "530eb6ab93f73e394725d4fb4c40485f45ca8bcfb311b35bfdd4b397d62b1f01",
+    "cd02/native-authoring.md": "98ef33c5a4fc82a8711d8b71edd836deed9ac5e20b4474d241bd3898c101faf4",
+    "cd02/native-tests.csv": "8bd54c884c3a3c73f0decc838411141bc263e0d08c26a92e608247570fd172b2",
+    "cd02/worklist.mjs": "f056cf8848c7f3676ea5b69da64306556f0b487633723edb1bd35aa7f56cd9a2",
+    "cd02/worklist.test.mjs": "8f91e20bc8de85d93a01d3e008f55d9d2fb502db00ddd6ad6deb0eb000c072b2",
+    "index.md": "b89237926a284148928317e221223731680b5cbf45546c9f480523b348b28f98",
+    "metadata.json": "69d0f9b622447269eaef4df11be3b2dd915d6c80bd239633d1055fafc26fb498",
+    "plan.md": "e1258cf6daa098139022ae239cb10d2b40407f36898aa1ac58e4067a4320b7c2",
+    "spec.md": "66a261d846961c48053a67d59579d5091b7399a7ff6c50e994579201803f5b23",
+    "cd01/evidence.json": "30cbd973b7482c3a5bd18596bcd8691e0655b71a084f1a7a3d359d461a5a1867"
+  },
+  "limitations": [
+    "Historical CD-01 receipt is retained and its changed files are superseded by this exact regression receipt.",
+    "Native ETag is opaque; offline integer version and synchronous write do not prove actual CAS or authorization race handling.",
+    "Latest-operation reconciliation only, not indefinite replay receipt lookup; stale inputs are never rebased.",
+    "Draft history and actor attribution depend on qualified native version retention and restricted access.",
+    "Playback requires current authorized assignee or original authorized clinician; former assignee cannot make new reads, previously retrieved data cannot be recalled.",
+    "No notification is needed or sent. No application import, tenant mutations, operational records, module admission, or PR write.",
+    "Actual queue pagination, playback formats, role mapping, access controls, limits and exact managed pre-push and CI remain unqualified."
+  ]
+}

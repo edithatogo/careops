@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Keep the shared offline ALM job limited to existing synthetic controls."""
 import copy
+import fnmatch
 import unittest
 from pathlib import Path
 
@@ -19,6 +20,8 @@ FIXTURE = {
         {'run': 'node --test harness/powerquery/qualify.test.cjs'},
         {'working-directory': 'modules/careops-rims',
          'run': 'node --test tests/test_m365_qualified.mjs tests/test_m365_workload_lock.mjs tests/test_sharepoint_change_log_read.mjs tests/test_grants_monitor_compatibility.mjs'},
+        {'working-directory': 'conductor/tracks/clinical_dictation_20261211',
+         'run': 'node --test cd01/submission.test.mjs cd02/worklist.test.mjs cd03/review.test.mjs cd04/assurance.test.mjs cd05/pilot.test.mjs cd06/media.test.mjs cd07/transcription.test.mjs cd07/exchange.test.mjs'},
     ]}},
 }
 
@@ -45,6 +48,14 @@ class OfflineWorkflowControls(unittest.TestCase):
 class RepositoryOfflineWorkflow(unittest.TestCase):
     def test_committed_profile(self):
         verify(yaml.safe_load((ROOT / WORKFLOW).read_text()))
+
+    def test_dictation_source_and_tests_trigger_validation(self):
+        value = yaml.safe_load((ROOT / WORKFLOW).read_text())
+        paths = value.get('on', value.get(True))['pull_request']['paths']
+        for path in ('cd01/submission.mjs', 'cd03/review.test.mjs', 'cd07/transcription.mjs', 'cd07/exchange.test.mjs'):
+            source = 'conductor/tracks/clinical_dictation_20261211/' + path
+            with self.subTest(source=source):
+                self.assertTrue(any(fnmatch.fnmatch(source, pattern) for pattern in paths))
 
 
 def verify(document):

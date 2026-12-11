@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/microsoft-alm-offline.yml'
       - 'harness/powerquery/**'
+      - 'conductor/tracks/clinical_dictation_20261211/**'
       - 'portfolio-scripts/checks/test_microsoft_alm_offline_workflow.py'
       - 'modules/careops-rims/scripts/**'
       - 'modules/careops-rims/tests/test_m365*.mjs'
@@ -33,3 +34,6 @@ jobs:
       - name: Existing RIMS fictional SDK and workload guards
         working-directory: modules/careops-rims
         run: node --test tests/test_m365_qualified.mjs tests/test_m365_workload_lock.mjs tests/test_sharepoint_change_log_read.mjs tests/test_grants_monitor_compatibility.mjs
+      - name: Clinical dictation source contracts and optional interfaces
+        working-directory: conductor/tracks/clinical_dictation_20261211
+        run: node --test cd01/submission.test.mjs cd02/worklist.test.mjs cd03/review.test.mjs cd04/assurance.test.mjs cd05/pilot.test.mjs cd06/media.test.mjs cd07/transcription.test.mjs cd07/exchange.test.mjs

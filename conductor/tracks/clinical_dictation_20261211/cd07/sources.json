@@ -1,0 +1,38 @@
+{
+  "reviewedOn": "2026-12-11",
+  "scope": "Primary public references only; target service, deployment and protocol remain unselected.",
+  "sources": [
+    {
+      "id": "speech-evaluation",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-custom-speech-evaluate-data"
+    },
+    {
+      "id": "speech-privacy",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security"
+    },
+    {
+      "id": "speech-logging",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/logging-audio-transcription"
+    },
+    {
+      "id": "speech-batch-submit",
+      "url": "https://learn.microsoft.com/en-us/rest/api/speechtotext/transcriptions/submit?view=rest-speechtotext-2025-10-15"
+    },
+    {
+      "id": "fhir-capability",
+      "url": "https://hl7.org/fhir/R4/capabilitystatement.html"
+    },
+    {
+      "id": "fhir-document-reference",
+      "url": "https://hl7.org/fhir/R4/documentreference.html"
+    },
+    {
+      "id": "fhir-documents",
+      "url": "https://hl7.org/fhir/R4/documents.html"
+    },
+    {
+      "id": "fhir-http",
+      "url": "https://hl7.org/fhir/R4/http.html"
+    }
+  ]
+}

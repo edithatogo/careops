@@ -1,5 +1,9 @@
 # Portfolio tracks
 
+## Clinical dictation — Teams-first replacement — 11 December 2026
+
+- [~] [Clinical dictation replacement programme](tracks/clinical_dictation_20261211/index.md): CD-00–CD-05 baseline feasibility through pilot; CD-06 conditional media/peripheral and CD-07 independent optional speech/exchange contracts. Offline reference-source candidate prepared and 273 combined Node checks passed; current-main receiving, native app/flows and operational gates remain open. See the track remaining-work record; G0–G5 and selected G6/G7 acceptance HOLD. No admitted module, native deployment or clinical acceptance. Preserve incumbent continuity and private deployment boundaries.
+
 ## AHPRA registration assurance integration — 13 November 2026
 
 - [~] [Registration assurance integration contract, reference source and Conductor plan](tracks/registration_assurance_20261113/index.md): optional registration evidence service, 1.0/1.1 machine contract, synthetic qualification/review/job/coverage source and RA-T01–RA-T26 track. **Partial source only**; no AHPRA verification rights, native deployment, alerts, SoCP writes or live PIE connection. Elaborates N09.04 without replacing Decisions-owned registration/SoCP authority.

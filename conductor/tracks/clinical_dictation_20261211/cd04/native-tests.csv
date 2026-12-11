@@ -1,0 +1,41 @@
+test_id,case,expected,status
+CD04-N01,Predecessor gates,Actual G0 G1 G2 G3 native evidence and fictional environment approval,not_run
+CD04-N02,Clinical safety owner review,Hazard register and local risk acceptance with named owners,not_run
+CD04-N03,Privacy review,Approved information flows and minimum fields plus clinical records retention,not_run
+CD04-N04,Region and environment,Actual approved residency and private environment bindings verified,not_run
+CD04-N05,DLP and connection restrictions,Effective policies and destination controls independently verified,not_run
+CD04-N06,Ordinary clinician isolation,Other clinician rows files history search and direct API denied,not_run
+CD04-N07,Transcriptionist service isolation,Other service rows and recordings denied via UI and direct paths,not_run
+CD04-N08,Current assignment isolation,Unassigned and former assigned private reads denied including direct URL,not_run
+CD04-N09,Supervisor isolation,Only authorised service summary without patient narrative or audio,not_run
+CD04-N10,Unauthorised and guest actors,All protected commands and direct access denied,not_run
+CD04-N11,Writer and role spoof,Client identities rejected and writer privileges cannot be borrowed,not_run
+CD04-N12,Revocation during invocation,Recheck native access and document race limitations,not_run
+CD04-N13,Flow run history,Secure inputs and outputs verified across trigger actions errors and retries,not_run
+CD04-N14,Notification and telemetry,No raw command identifiers narrative or audio in outputs logs and alerts,not_run
+CD04-N15,File and list retention,Actual version history limits and holds preserve required recovery evidence,not_run
+CD04-N16,Submission replay,Same key and exact original immutable file returns original receipt,not_run
+CD04-N17,Network loss after staging,Incomplete row visible and safe retry with original key,not_run
+CD04-N18,Lost upload acknowledgement,Independently compare same stored bytes before commit,not_run
+CD04-N19,Lost commit response,Accepted job reconciled once and never resubmitted under new key,not_run
+CD04-N20,Concurrent claims,Exactly one assignment winner with real ETags,not_run
+CD04-N21,Stale draft and approval,No stale write or reapproval after revision changes,not_run
+CD04-N22,Reassignment and revoked user,Draft preserved and former recipient subsequent access refused,not_run
+CD04-N23,Corrupted or missing original audio,Hold and no playback receipt mutation or automatic recreation,not_run
+CD04-N24,Missing or inconsistent item history,Hold and verify actual version identity/completeness rather than integer assumptions,not_run
+CD04-N25,Tampered approval and identity,Independent retained approval binding mismatch held,not_run
+CD04-N26,Pending transfer recovery,Attempt remains locked and external presence or absence manually reconciled,not_run
+CD04-N27,Complete queue pagination,Counts reconcile across all rows including staging and held jobs,not_run
+CD04-N28,Incomplete or changing queue snapshot,Incomplete or incoherent counts refused or flagged,not_run
+CD04-N29,Age and timing,UTC age and separate local thresholds plus missing/invalid timing,not_run
+CD04-N30,Completion duration,Window denominator and n/p50/p95 verified against known fictional rows,not_run
+CD04-N31,Attempt coverage,Retries and ambiguous non-success counted distinctly from jobs; missing coverage unknown,not_run
+CD04-N32,Aggregate ACL and minimisation,Service supervisor only and no identifiers narrative or unrestricted export,not_run
+CD04-N33,Notification outage,Worklist and approved escalation continue without message dependency,not_run
+CD04-N34,Independent checkpoint,Retained approved complete pre-fault manifest and post-cut accepted receipt reconciliation,not_run
+CD04-N35,Missing and orphaned artifacts,All missing unexpected or changed objects detected with no automatic delete,not_run
+CD04-N36,Isolated restoration,Exact retained audio and approved version recovery plus preserved history,not_run
+CD04-N37,Recovery authorization,Current roles and destination bindings requalified without restoring obsolete grants,not_run
+CD04-N38,Outage and fallback,Actual recovery time and data loss against approved local objectives and incumbent fallback,not_run
+CD04-N39,Native package round-trip,Exact qualified PAC/CLI and affected solution pack unpack compare and approved import/readback,not_run
+CD04-N40,Protected release,Managed privacy source inventory applicable CI current-head merge and receiving-main checks,not_run
