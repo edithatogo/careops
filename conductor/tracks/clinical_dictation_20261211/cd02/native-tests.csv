@@ -1,0 +1,25 @@
+test_id,case,expected,status
+CD02-N01,G0/G1 predecessor,Actual qualified predecessor evidence and isolated private target; no live data,not_run
+CD02-N02,Schema version history,All expected types and indices read back; old versions retained; no direct ordinary user writes,not_run
+CD02-N03,Identity and role spoof,Actual run-only identity and server mapping; spoofed actor/service/role rejected,not_run
+CD02-N04,Queue eligibility and sort,Only eligible unassigned and own active jobs; urgent then age then key; no Staging,not_run
+CD02-N05,Queue paging and scale,Complete across pages and approved peak; incomplete fails visibly; no silent truncation,not_run
+CD02-N06,Two-user simultaneous claim,Both see same ETag; exactly one CAS succeeds; loser conflict with readback,not_run
+CD02-N07,Retry after response loss,Same operation and ETag reconciles latest receipt without another change,not_run
+CD02-N08,Stale command after intervening update,No rebase or duplicate; conflict or unknown and refresh,not_run
+CD02-N09,Same operation altered input,Reject changed actor or command; no overwrite,not_run
+CD02-N10,Unauthorized cross-service detail and API,No metadata/narrative or existence leak; denied direct list and search,not_run
+CD02-N11,Unassigned recipient audio denied,Current assignee and originating authorized clinician only; direct URL and connector denial,not_run
+CD02-N12,Representative authenticated playback,"Actual qualified recording formats, keyboard controls and acceptable seek/rewind; no unsafe cache",not_run
+CD02-N13,Reassignment and access revocation,Preserve saved draft/question; old recipient blocked on subsequent reads and writes; verify direct ACL route if used,not_run
+CD02-N14,Supervisor least privilege,May reassign eligible recipient only; no draft writes or narrative on supervisor-only route,not_run
+CD02-N15,Draft save/reopen/history,Exact plain text and revision across reopen; previous versions and actual actor recorded,not_run
+CD02-N16,Concurrent stale draft save,Older ETag cannot overwrite new revision; unsaved text reconciliation visible,not_run
+CD02-N17,Malformed or overlong text,Reject invalid input without truncation or partial state change; approved fallback,not_run
+CD02-N18,Clarification request and response,"Current assignee and original clinician only; preserve question, response, draft and assignment",not_run
+CD02-N19,Return and pending clarification,No empty/unsaved/pending/stale revision return; immutable returned revision and AwaitingReview only,not_run
+CD02-N20,Missing or mismatched audio,Hold; no recreation or successful draft mutation; support reconciliation,not_run
+CD02-N21,Submission replay after return,Original receipt unchanged; no reset of later status or audio overwrite,not_run
+CD02-N22,Notification absent and refresh failure,Both roles discover current work without notification; incomplete/stale queue marked unusable,not_run
+CD02-N23,Run history and cache/privacy,"Secure input/output verified on real success/failure; no PHI in logs, errors or notifications; shared workstation cleared",not_run
+CD02-N24,Recovery and native acceptance,Actual list version readback/controlled restore and partial failure rehearsal; approved operational review,not_run

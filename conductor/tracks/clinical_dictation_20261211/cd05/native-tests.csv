@@ -1,0 +1,34 @@
+id,phase,test,acceptance,status
+CD05-N01,Release,Refresh exact source and protected receiving main,"Exact commit, current checks and approved private release profile verified; no unrelated module change",not_executed
+CD05-N02,Release,Actual native Canvas/flow source and affected solution pack,Qualified authoring and pack/unpack semantic parity; no guessed connectors or unsupported components,not_executed
+CD05-N03,Release,Private deployment settings and connections,Actual authorised connection/owner/profile readback; no PHI or bindings in public Git,not_executed
+CD05-N04,Release,Licence and environment,"Approved environment, standard core entitlement and no unselected premium feature",not_executed
+CD05-N05,Release,Native G0–G4 evidence,"Exact release and profile, all preceding mandatory checks passed; missing/unverified holds pilot",not_executed
+CD05-N06,Release,Isolated installation and rollback,Fictional native install/restore exact configuration and readback; no earlier clinical state overwritten,not_executed
+CD05-N07,Release,Ordinary-role permission smoke,Direct link/API/search and command denial with distinct authorised accounts; no broad data access,not_executed
+CD05-N08,Release,Security and retention readback,"Effective DLP, run-history security, versioning, records/legal hold and private evidence verified",not_executed
+CD05-N09,Pilot prep,Separate accountable pilot approvals,"Clinical, transcription, platform/privacy, records and support authorities evidenced before real work",not_executed
+CD05-N10,Pilot prep,Incumbent baseline and local criteria,"Comparable definitions; approved thresholds, cohort, observation window, clients, urgency and fallback",not_executed
+CD05-N11,Pilot prep,Fictional end-to-end rehearsal,"Native capture, receipt, claim, draft, clinical approval and mock external readback complete",not_executed
+CD05-N12,Pilot prep,Clinician training,"Fictional record/preview/submit, lost receipt reconciliation, review, correct patient and handoff competency",not_executed
+CD05-N13,Pilot prep,Transcriptionist training,"Queue claim, playback, revision, clarification and return competency; actual peripherals",not_executed
+CD05-N14,Pilot prep,Supervisor and support rehearsal,"Escalation, role revocation, outage and restore tested; actual help route and owners",not_executed
+CD05-N15,Pilot,Bounded operational scope,"Approved staff/services/clients only, one authoritative intake route, actual device and workload representation",not_executed
+CD05-N16,Pilot,Durable intake roster completeness,Independent census includes expected accepted and ambiguous attempts; compare native receipt coverage,not_executed
+CD05-N17,Pilot,Unique case coverage,Duplicate/missing/extra observation fails; do not condition on completed cases,not_executed
+CD05-N18,Pilot,Clinical-record handoff accuracy,Authoritative external readback and narrative/identifier review; wrong/unknown holds,not_executed
+CD05-N19,Pilot,Safety and privacy surveillance,"Critical events, access breaches or unknown safety pause; include incidents outside accepted roster",not_executed
+CD05-N20,Pilot,Metrics and denominator,"Completion/backlog, p95, usability and role/client coverage verified against approved baseline/criteria",not_executed
+CD05-N21,Pilot,Outage/urgent fallback,Actual staffed fallback and unique registration; no re-entry of uncertain work,not_executed
+CD05-N22,Pilot,Native monitoring,CD-04 completeness/holds/escalation and native support response; unknown not zero,not_executed
+CD05-N23,Cutover,Freeze and coherent source cut,"Both routes and independent ledger complete, same snapshot, changes reconciled; urgent contingency staffed",not_executed
+CD05-N24,Cutover,Cross-system identity reconciliation,One opaque job per authoritative route; missing/unexpected/duplicate/changed holds; no MRN as job key,not_executed
+CD05-N25,Cutover,Pilot cross-reconciliation,"All accepted pilot cases on replacement, completed still complete; no earlier snapshot",not_executed
+CD05-N26,Cutover,Pending/held work,"Formal cutover held for uncertain transfer, receipt or integrity; preserve all locked attempts",not_executed
+CD05-N27,Cutover,Owner decision and legacy drain,"Exact evidence, explicit go/no-go, parallel window, assigned old work and preserved fallback",not_executed
+CD05-N28,Cutover,Receiving routing verification,Only genuinely new eligible work moves; both queues reconciled and permissions independently checked,not_executed
+CD05-N29,Rollback,Freeze new affected intake,Preserve jobs/audio/history and external handoff locks; independent current readback,not_executed
+CD05-N30,Rollback,Fallback new work only,Owner-approved route; no replay/dual entry; urgent care handled through approved downtime procedure,not_executed
+CD05-N31,Rollback,Reopening and restore,"Restore approved configuration only; verify actual state/history, permissions, pending handoffs and accepted later work",not_executed
+CD05-N32,Retirement,Legacy no open work and archive,No unresolved/old open jobs; approved read-only records access and independent archive retrieval/restore,not_executed
+CD05-N33,Retirement,Separate decision and replacement fallback,"Accepted cutover, legal/retention sign-off, tested replacement contingency and separate retirement authority",not_executed

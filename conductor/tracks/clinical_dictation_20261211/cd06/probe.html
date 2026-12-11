@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Fictional audio qualification</title></head>
+<body><main><h1>CD-06: fictional audio qualification only</h1><p>Generates a short synthetic tone. No microphone, uploaded files, clinical data, network transfer or saved recordings. Not a clinical dictation application.</p>
+<button id="run">Run synthetic recording probe</button> <button id="clear" disabled>Clear recording</button>
+<p id="status" role="status" aria-live="polite">Ready.</p>
+<audio id="player" controls preload="metadata" aria-label="Synthetic audio playback"></audio>
+<p><button id="back" disabled>Back five seconds</button> <button id="forward" disabled>Forward five seconds</button> <label for="rate">Speed</label> <select id="rate" disabled><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></p>
+<p id="transport" tabindex="0" aria-label="Playback keyboard test area">Focus here to test Space (play/pause), Left (rewind), Right (forward). Key repeat and modified keys are ignored. Moving focus pauses playback. Physical pedals require separate qualification.</p>
+<label for="draft">Fictional text entry (keyboard isolation test)</label><input id="draft" type="text" autocomplete="off">
+<pre id="result" aria-label="Synthetic capability results"></pre>
+</main><script type="module" src="probe.mjs"></script></body></html>

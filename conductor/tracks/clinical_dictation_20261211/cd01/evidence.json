@@ -1,0 +1,51 @@
+{
+  "track": "CD-01",
+  "status": "partial-source-only",
+  "baseInspected": {
+    "commit": "bda0f808a35413b24de591a0e23b59ff4355afcc",
+    "trackIndexBlob": "4f70d563f8463483bb0c8699e86bbaea929ef117",
+    "inventoryBlob": "246a9a1a3f7e0dc910fa21c1a46464ede233f638",
+    "agentInstructionsBlob": "cb637bddb2fe7c9fe1886b9eaa3c686c318622c9"
+  },
+  "execution": {
+    "command": "node --test submission.test.mjs",
+    "node": "v22.16.0",
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "tests": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "actualSyntheticRoundtripFormats": [
+      "OGG/Opus",
+      "MP4/AAC",
+      "3GP/AAC"
+    ],
+    "tdd": "Missing module RED; one fixture mismatch corrected; corrupted staging status RED then fixed; final GREEN.",
+    "testScope": "In-memory oracle; short synthetic audio only. Not actual persistence, Studio, connector or tenant qualification."
+  },
+  "checks": {
+    "nativeTestsPlanned": 22,
+    "nativeTestsExecuted": 0,
+    "repositoryExactRuntime": "not available",
+    "fullCI": "not executed",
+    "managedPrePush": "not executed",
+    "githubPublication": "not performed",
+    "matchingOpenPR": "not found at inspection",
+    "G0": "hold",
+    "G1": "hold"
+  },
+  "sourceFileSha256": {
+    "submission.mjs": "5a9f082e2e745805637a1a88df9b39865cc0c6ce223e20abe88efbf13876880f",
+    "submission.test.mjs": "530eb6ab93f73e394725d4fb4c40485f45ca8bcfb311b35bfdd4b397d62b1f01",
+    "storage-contract.json": "6f8425c43bcdb8f1de0681777209757eb8356589a1c3eadfee3163cdca2c5b0c",
+    "native-authoring.md": "1d4bcf06de79b16d42bc14631d6ac5b866cc0f85b65dcb3e6775ae89d0fbef92",
+    "native-tests.csv": "6ceaeac98307e04540219c5dde17291cc00a298e952e35fd06a5e2613409122d"
+  },
+  "limitations": [
+    "First audio file write establishes byte binding; before that metadata, format and size only. Same-size substitution before write needs native qualification.",
+    "Digest is an offline test-store check, not a standard connector feature.",
+    "Native data-source access, no-overwrite, CAS, byte readback and authenticated playback not tested.",
+    "Short container header fixtures are not audio decoding evidence; actual FFmpeg tests separately exercise three encoded synthetic clips.",
+    "No existing PR found for dictation; no new PR or source admission."
+  ]
+}

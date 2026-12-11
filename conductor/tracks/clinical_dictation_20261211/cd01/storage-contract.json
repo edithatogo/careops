@@ -1,0 +1,590 @@
+{
+  "contractVersion": "0.3.0-candidate",
+  "deploymentState": "unqualified",
+  "runtime": "Power Apps Canvas + standard SharePoint and Power Automate",
+  "sourceOnly": true,
+  "lists": [
+    {
+      "logicalName": "DictationJobs",
+      "versioning": true,
+      "defaultAccess": "restricted-custodians-and-command-writer",
+      "fields": [
+        {
+          "name": "JobKey",
+          "type": "Text",
+          "required": true,
+          "unique": true,
+          "indexed": true
+        },
+        {
+          "name": "OwnerObjectId",
+          "type": "Text",
+          "required": true,
+          "serverDerived": true,
+          "indexed": true
+        },
+        {
+          "name": "ServiceCode",
+          "type": "Text",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "name": "SubjectRef",
+          "type": "Text",
+          "required": true
+        },
+        {
+          "name": "EncounterRef",
+          "type": "Text",
+          "required": true
+        },
+        {
+          "name": "DocumentType",
+          "type": "Choice",
+          "choices": [
+            "letter",
+            "discharge",
+            "note",
+            "other"
+          ],
+          "required": true
+        },
+        {
+          "name": "Priority",
+          "type": "Choice",
+          "choices": [
+            "routine",
+            "urgent"
+          ],
+          "required": true
+        },
+        {
+          "name": "JobState",
+          "type": "Choice",
+          "choices": [
+            "Staging",
+            "Submitted",
+            "Transcribing",
+            "ClarificationRequested",
+            "AwaitingReview",
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ],
+          "required": true,
+          "indexed": true,
+          "default": "Staging",
+          "serverDerived": true
+        },
+        {
+          "name": "MediaMime",
+          "type": "Text",
+          "required": true
+        },
+        {
+          "name": "MediaBytes",
+          "type": "Number",
+          "integer": true,
+          "required": true
+        },
+        {
+          "name": "AudioFileName",
+          "type": "Text",
+          "required": true,
+          "serverDerived": true
+        },
+        {
+          "name": "AudioUniqueId",
+          "type": "Text",
+          "requiredAt": [
+            "Submitted",
+            "Transcribing",
+            "ClarificationRequested",
+            "AwaitingReview",
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ],
+          "serverDerived": true
+        },
+        {
+          "name": "AudioVersion",
+          "type": "Text",
+          "requiredAt": [
+            "Submitted",
+            "Transcribing",
+            "ClarificationRequested",
+            "AwaitingReview",
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ],
+          "serverDerived": true
+        },
+        {
+          "name": "SubmittedAt",
+          "type": "DateTime",
+          "requiredAt": [
+            "Submitted",
+            "Transcribing",
+            "ClarificationRequested",
+            "AwaitingReview",
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ],
+          "serverDerived": true
+        },
+        {
+          "name": "AssigneeObjectId",
+          "type": "Text",
+          "serverDerived": true,
+          "indexed": true,
+          "requiredAt": [
+            "Transcribing",
+            "ClarificationRequested",
+            "AwaitingReview",
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "DraftText",
+          "type": "Note",
+          "format": "plain-text",
+          "maxCandidateCharacters": 20000,
+          "serverDerived": true
+        },
+        {
+          "name": "DraftRevision",
+          "type": "Number",
+          "integer": true,
+          "default": 0,
+          "serverDerived": true
+        },
+        {
+          "name": "ClarificationQuestion",
+          "type": "Note",
+          "format": "plain-text",
+          "maxCandidateCharacters": 2000,
+          "serverDerived": true
+        },
+        {
+          "name": "ClarificationAnswer",
+          "type": "Note",
+          "format": "plain-text",
+          "maxCandidateCharacters": 2000,
+          "serverDerived": true
+        },
+        {
+          "name": "ReturnedRevision",
+          "type": "Number",
+          "integer": true,
+          "requiredAt": [
+            "AwaitingReview",
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ],
+          "serverDerived": true
+        },
+        {
+          "name": "ReturnedAt",
+          "type": "DateTime",
+          "requiredAt": [
+            "AwaitingReview",
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ],
+          "serverDerived": true
+        },
+        {
+          "name": "LastOperationKey",
+          "type": "Text",
+          "serverDerived": true
+        },
+        {
+          "name": "LastCommand",
+          "type": "Note",
+          "format": "plain-text",
+          "serverDerived": true,
+          "private": true,
+          "note": "bounded exact command fields for latest-operation reconciliation; qualify encoded length, no public output"
+        },
+        {
+          "name": "LastActorObjectId",
+          "type": "Text",
+          "serverDerived": true
+        },
+        {
+          "name": "LastAction",
+          "type": "Text",
+          "serverDerived": true
+        },
+        {
+          "name": "LastTransitionAt",
+          "type": "DateTime",
+          "serverDerived": true
+        },
+        {
+          "name": "ReviewNote",
+          "type": "Note",
+          "serverDerived": true,
+          "private": true,
+          "format": "plain-text",
+          "maxCandidateCharacters": 2000
+        },
+        {
+          "name": "CorrectionRequiredAfter",
+          "type": "Number",
+          "serverDerived": true,
+          "private": true,
+          "integer": true,
+          "default": 0
+        },
+        {
+          "name": "ApprovedRevision",
+          "type": "Number",
+          "serverDerived": true,
+          "private": true,
+          "integer": true,
+          "requiredAt": [
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "ApprovedText",
+          "type": "Note",
+          "serverDerived": true,
+          "private": true,
+          "format": "plain-text",
+          "maxCandidateCharacters": 20000,
+          "requiredAt": [
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "ApprovedByObjectId",
+          "type": "Text",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "ApprovedAt",
+          "type": "DateTime",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "ApprovedSubjectRef",
+          "type": "Text",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "ApprovedEncounterRef",
+          "type": "Text",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "Verified",
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "HandoffAttempt",
+          "type": "Number",
+          "serverDerived": true,
+          "private": true,
+          "integer": true,
+          "default": 0,
+          "note": "monotonically increment; never reset after absence"
+        },
+        {
+          "name": "HandoffKey",
+          "type": "Text",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "HandoffRevision",
+          "type": "Number",
+          "serverDerived": true,
+          "private": true,
+          "integer": true,
+          "requiredAt": [
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "HandoffSubjectRef",
+          "type": "Text",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "HandoffEncounterRef",
+          "type": "Text",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "HandoffDestinationCode",
+          "type": "Text",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "HandoffStartedByObjectId",
+          "type": "Text",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "HandoffStartedAt",
+          "type": "DateTime",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "TransferPending",
+            "Transferred"
+          ]
+        },
+        {
+          "name": "HandoffRecordRef",
+          "type": "Text",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "Transferred"
+          ]
+        },
+        {
+          "name": "HandoffConfirmedByObjectId",
+          "type": "Text",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "Transferred"
+          ]
+        },
+        {
+          "name": "HandoffConfirmedAt",
+          "type": "DateTime",
+          "serverDerived": true,
+          "private": true,
+          "requiredAt": [
+            "Transferred"
+          ]
+        },
+        {
+          "name": "AbsenceEvidenceRef",
+          "type": "Text",
+          "serverDerived": true,
+          "private": true,
+          "note": "private evidence reference when confirmed absence resets current attempt; prior version preserves attempt key"
+        }
+      ]
+    }
+  ],
+  "libraries": [
+    {
+      "logicalName": "DictationAudio",
+      "versioning": true,
+      "defaultAccess": "restricted-custodians-and-command-writer",
+      "fileName": "<jobKey>.<qualified-extension>",
+      "createIfAbsent": true,
+      "ordinaryUserWrite": false
+    }
+  ],
+  "commands": {
+    "SubmitDictation": {
+      "inputs": [
+        "jobKey",
+        "service",
+        "subjectRef",
+        "encounterRef",
+        "documentType",
+        "priority",
+        "audioJson"
+      ],
+      "success": "Submitted",
+      "receipt": [
+        "jobKey",
+        "outcome",
+        "submittedAt"
+      ]
+    },
+    "GetDictationStatus": {
+      "inputs": [
+        "jobKey"
+      ],
+      "outcomes": [
+        "Submitted",
+        "Pending",
+        "Hold",
+        "Unavailable"
+      ],
+      "meaning": "immutable original submission receipt; use own-work query for current state"
+    },
+    "ReadDictationAudio": {
+      "inputs": [
+        "jobKey"
+      ],
+      "outcome": "Committed and original authorized clinician or current authorized assigned recipient; only original authorized clinician at Verified, TransferPending and Transferred; hold on integrity mismatch"
+    },
+    "GetDictationWorklist": {
+      "inputs": [],
+      "outcome": "eligible unassigned and own active jobs, or service supervisor summaries; explicit completeness or unavailable"
+    },
+    "GetOwnDictations": {
+      "inputs": [],
+      "outcome": "own committed job summaries; explicit completeness or unavailable"
+    },
+    "GetDictationDetail": {
+      "inputs": [
+        "jobKey"
+      ],
+      "outcome": "authorized role-minimized projection; final private approval/handoff only original authorized clinician; supervisor summary only"
+    },
+    "ChangeDictationWork": {
+      "inputs": [
+        "jobKey",
+        "operationKey",
+        "expectedETag",
+        "action",
+        "value"
+      ],
+      "actions": {
+        "claim": "none",
+        "saveDraft": "text",
+        "requestClarification": "text",
+        "respondClarification": "text",
+        "return": "none; saved draftRevision must exceed correctionRequiredAfter",
+        "reassign": "eligible target ID"
+      },
+      "outcome": "verified current state and draft revision or conflict/hold/unavailable/unknown; no approval or transfer",
+      "concurrency": "exact native ETag; version integer only in offline oracle",
+      "replay": "latest exact command returns existing receipt; stale commands never rebased"
+    },
+    "ChangeDictationReview": {
+      "inputs": [
+        "jobKey",
+        "operationKey",
+        "expectedETag",
+        "expectedRevision",
+        "action",
+        "valueJson"
+      ],
+      "scope": "original currently authorized clinician; fixed private destination mapping; no write to clinical record",
+      "actions": {
+        "correct": {
+          "text": "plain text"
+        },
+        "returnForCorrection": {
+          "reason": "plain text"
+        },
+        "reopen": {
+          "reason": "plain text"
+        },
+        "approve": {
+          "subjectRef": "observed subject",
+          "encounterRef": "observed encounter",
+          "reviewedText": "exact saved text",
+          "audioReviewed": true
+        },
+        "beginTransfer": {
+          "subjectRef": "observed subject",
+          "encounterRef": "observed encounter",
+          "destination": "approved logical code"
+        },
+        "confirmTransfer": {
+          "subjectRef": "observed subject",
+          "encounterRef": "observed encounter",
+          "destination": "approved logical code",
+          "handoffKey": "current attempt key",
+          "recordRef": "observed stable document/version reference",
+          "readBackMatches": true
+        },
+        "resolveAbsent": {
+          "subjectRef": "observed subject",
+          "encounterRef": "observed encounter",
+          "destination": "approved logical code",
+          "handoffKey": "current attempt key",
+          "evidenceRef": "private confirmed-absence evidence reference",
+          "confirmedAbsent": true
+        }
+      },
+      "receipt": [
+        "jobKey",
+        "outcome",
+        "exactETag",
+        "state",
+        "draftRevision",
+        "approvedRevision",
+        "handoffKey"
+      ],
+      "concurrency": "one exact native ETag conditional update; integer version in offline oracle only",
+      "replay": "same latest exact private command and actor with matching readback; no stale rebase or external write replay",
+      "handoff": "server-derived job key plus monotonic attempt number; pending held until observed confirmation or positive absence; no exactly-once guarantee outside app"
+    }
+  },
+  "mediaCandidates": {
+    "audio/ogg": "ogg",
+    "audio/mp4": "mp4",
+    "audio/3gpp": "3gp"
+  },
+  "deploymentBindings": "private profile; actual field identities and Title requirement read back before promotion",
+  "sizeLimit": "approved native test ceiling required; 1 MiB is offline fixture only",
+  "roles": "server-controlled service and job scope; no role inferred from app or request",
+  "integrity": "immutable metadata, no-overwrite file create, byte readback before exact-ETag state commit, version/size readback before receipt; native verification held",
+  "draftPersistence": "plain-text fields on the same restricted versioned job item; no second draft artifact or cross-object transaction; approved retention and actual version readback required",
+  "routing": "service-scoped query of committed jobs; urgent before routine then SubmittedAt then JobKey; no notifications required",
+  "notifications": "off; no email or Teams message emitted; optional separately authorized generic prompt only",
+  "approvalPersistence": "exact approved text and revision and patient/encounter binding on same restricted versioned job item; history retained; no automatic record writes",
+  "handoffPersistence": "versioned attempt and human attestation receipt on same item; preserve counter, old attempts and approvals in restricted version history; no new document store"
+}

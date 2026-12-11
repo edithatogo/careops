@@ -1,0 +1,25 @@
+id,phase,test,acceptance,status
+CD06-N01,Discovery,Observe incumbent work,"Named authorised owners, actual workflow, device/client inventory and essential vs optional feature decisions",not_executed
+CD06-N02,Discovery,Baseline with no extension,"Native capture, authenticated playback, review and submission succeed or specific gap recorded",not_executed
+CD06-N03,Capture,Microphone permission,Grant/deny/revoke per client/session; no capture before explicit consent,not_executed
+CD06-N04,Capture,Headset selection,"Correct selected input, output, mute and audible preview with actual approved device",not_executed
+CD06-N05,Capture,Device interruption,"Unplug/mute/disconnect/reconnect; clear hold, no truncated silent success",not_executed
+CD06-N06,Capture,Pause/resume fidelity,Actual audio before/after pause preserved; paused audio excluded; explicit event/indicator state,not_executed
+CD06-N07,Capture,Stop while paused,Actual final blob complete/previewed or held; no stale prior audio,not_executed
+CD06-N08,Capture,Duration and bytes,Test approved boundaries including Teams Mobile ten-minute limit; no silent truncation,not_executed
+CD06-N09,Capture,Long recording transport,Complete recording decoded and durable receipt; interruption retry same bytes/key,not_executed
+CD06-N10,Capture,Format negotiation,"Actual MIME, codec and headers verified, supported by authenticated playback; unknown held",not_executed
+CD06-N11,Capture,Lifecycle interruption,"Navigation, lock, signout, window/background/suspend; no invisible recording or false receipt",not_executed
+CD06-N12,Capture,Pre-submit replacement,Explicit discard/re-record only before commit; no accidental overwrite of submitted audio,not_executed
+CD06-N13,Playback,Secure playback,Ordinary-role authenticated playback; direct URL/API denied for unauthorised roles,not_executed
+CD06-N14,Playback,Revocation and job switch,"No wrong-job audio, stale playback or new access after reassignment/revocation",not_executed
+CD06-N15,Playback,Seek and rewind,"Accurate bounded seek, beginning/end and missing duration handled on actual player",not_executed
+CD06-N16,Playback,Speed and intelligibility,Supported speeds; pitch/intelligibility clinical owner review; reset on job change,not_executed
+CD06-N17,Peripheral,Existing pedal inventory and driver,"Approved exact device, firmware/driver, key protocol and scope verified",not_executed
+CD06-N18,Peripheral,Pedal mapping,Actual press/release/repeat and disconnect semantics; no uncontrolled playback or wrong-job action,not_executed
+CD06-N19,Peripheral,Keyboard and editor isolation,"No accidental commands while typing, modifying or changing focus; required hands-free workflow qualified separately",not_executed
+CD06-N20,Accessibility,Keyboard and assistive technology,"Visible focus, labels, tab order, screen-reader states and usable controls on actual devices",not_executed
+CD06-N21,Security,No unapproved persistence or disclosure,"DLP, logs, caches, network, managed devices and permissions independently checked; no new PHI route",not_executed
+CD06-N22,Release,Exact extension selection and packaging,"Only proven gap, exact version/source/client matrix, security review, native authoring and private ALM binding",not_executed
+CD06-N23,Release,Extension absent and rollback,Native baseline with extension Off/removed; no job/ACL/receipt/handoff changes; fallback rehearsed,not_executed
+CD06-N24,Release,Owner decision and gate reconciliation,Mandatory gaps reflected in G0/G5; G6 accepted only for selected independently qualified feature; no automatic activation,not_executed

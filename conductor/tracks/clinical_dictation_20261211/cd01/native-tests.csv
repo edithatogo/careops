@@ -1,0 +1,23 @@
+test_id,case,expected,status
+CD01-N01,Approved environment and roles,Qualified G0 and private bindings plus exact deployed role matrix,not_run
+CD01-N02,Provisioned schema readback,Unique indexed job key and versioned library and restricted default ACLs,not_run
+CD01-N03,Canvas Studio compile,Actual generated flow signature and control formulas accepted,not_run
+CD01-N04,Desktop and web record review,Complete preview and actual MIME and explicit confirmation,not_run
+CD01-N05,Valid durable submit,Exact original bytes and metadata confirmed and matching receipt,not_run
+CD01-N06,Duplicate requests simultaneous and serial,One row and one immutable file and original receipt,not_run
+CD01-N07,Fault after staging,Pending and original frozen data remain recoverable,not_run
+CD01-N08,Fault after upload,No overwrite and same original file recovered on retry,not_run
+CD01-N09,Fault after readback,No premature acknowledgement and successful reconciliation,not_run
+CD01-N10,Lost response after commit,Status returns same matching receipt,not_run
+CD01-N11,Altered data for existing key,Metadata or committed audio conflict blocks state change,not_run
+CD01-N12,Stale exact ETag,HTTP 412 and readback without wildcard overwrite,not_run
+CD01-N13,Malformed payload and over-limit,Reject before unsafe write and no success,not_run
+CD01-N14,Missing or altered committed file,Hold and preserve evidence without automatic replacement,not_run
+CD01-N15,Untrusted identity and direct flow invocation,Other actor or service cannot submit or read,not_run
+CD01-N16,Direct API and link and search,No access outside exact authorized scope and no broad sharing links,not_run
+CD01-N17,Recipient authenticated replay,Original complete file playable on supported client without unapproved downloads,not_run
+CD01-N18,Secure run history and log review,No accessible sensitive payload or narrative in telemetry,not_run
+CD01-N19,Interrupted UI and navigation,Busy reset and frozen data retained in session and recovery boundary explicit,not_run
+CD01-N20,Keyboard and accessibility,Recording review retry status and playback work with supported devices,not_run
+CD01-N21,Recording size and duration,Actual approved limits and no silent truncation or unreliable receipt,not_run
+CD01-N22,Pack and receiving validation,Studio-authoritative native export and qualified pack and unpack parity and required checks,not_run

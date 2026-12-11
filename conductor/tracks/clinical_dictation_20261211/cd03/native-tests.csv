@@ -1,0 +1,37 @@
+test_id,case,expected,status
+CD03-N01,Predecessors and approved simulation,Actual G0 G1 G2 evidence and restricted fictional clinical-record destination,not_run
+CD03-N02,Schema and version retention,Exact flat fields types indices history retention and bounded plain-text round-trip,not_run
+CD03-N03,Role and invoker validation,Only original current authorised clinician verifies; spoofed actor and service refused,not_run
+CD03-N04,Ordinary direct write denial,Direct list library history API search and flow inputs cannot bypass command validation,not_run
+CD03-N05,Audio and patient comparison,Correct encounter and audio available for independently checked review,not_run
+CD03-N06,Wrong patient or encounter,Approval and transfer held; no reassociation or external entry,not_run
+CD03-N07,Unsaved or changed draft,Exact saved text and current revision required; unchecked attestation refused,not_run
+CD03-N08,Competing approval and correction,One exact ETag update wins and stale action does not rebase,not_run
+CD03-N09,Clinician correction,New revision invalidates current approval; old approved snapshot retained,not_run
+CD03-N10,Return for correction,Reason and history retained; newly saved revision needed before return,not_run
+CD03-N11,Former assignee ineligible,Requeue safely with draft retained; new eligible recipient claims exclusively,not_run
+CD03-N12,Explicit reopen,New review revision and fresh approval required,not_run
+CD03-N13,Permission revoked after approval,Old session direct link and API cannot read or start transfer,not_run
+CD03-N14,Review command response lost,Matching postimage and exact replay only; no duplicate mutation,not_run
+CD03-N15,Integrity mismatch,Missing or changed original audio or approved snapshot yields Hold,not_run
+CD03-N16,Configured destination validation,Unknown or changed destination rejected; no arbitrary URL,not_run
+CD03-N17,Begin without approval,No new handoff lock and no external-entry action,not_run
+CD03-N18,Concurrent transfer attempts,One exact ETag winner; persisted unique attempt and new readback before manual action,not_run
+CD03-N19,Lost begin response,Pending or unknown displayed; no repeat external paste; reconcile first,not_run
+CD03-N20,Multiple windows and stale screen,Pending locks edits and duplicate starts; reopening shows reconciliation only,not_run
+CD03-N21,Pending interruption and application closure,No timeout release; retained attempt and private support path,not_run
+CD03-N22,External destination draft or in-flight write,Uncertain remains pending; no confirmed-absence reset,not_run
+CD03-N23,External record readback and rendering,Independent correct patient encounter document type and exact approved text verified,not_run
+CD03-N24,Confirmation mismatch or missing record ref,Hold or refuse; no false transferred state,not_run
+CD03-N25,Confirmed transfer and duplicate confirmation,One human-confirmed receipt bound to exact approval; no second external action,not_run
+CD03-N26,Lost confirm response,Reconcile existing record and same operation key without repeating entry,not_run
+CD03-N27,Confirmed absence and new attempt,Approved absence evidence preserved; new attempt differs and stale confirmation refused,not_run
+CD03-N28,Wrong external record or duplicate evidence,Escalation and authorised correction path; no silent reset or resubmit,not_run
+CD03-N29,Terminal amendment,No in-app second transfer or edit; authoritative record amendment route,not_run
+CD03-N30,Permission or destination revoked during pending,Hold with authorised clinical records escalation; no bypass,not_run
+CD03-N31,Role-minimised detail and audio,Supervisor summary only and former recipient denied in final stages,not_run
+CD03-N32,History and receipt restoration,Retained approvals and attempts reconstructed privately without duplicate external action,not_run
+CD03-N33,Clinical-record document reference,Stable approved document-level identity and duplicate check available across jobs and sessions,not_run
+CD03-N34,Secure inputs outputs and approved clipboard,No confidential narrative or identifiers in logs notifications telemetry or unmanaged copies,not_run
+CD03-N35,Accessible UI and approved templates,Independent attestation keyboard screen reader rendering and supported long text; no truncation,not_run
+CD03-N36,End-to-end synthetic workflow,Record submit claim transcribe return correct approve manually transfer and verify observed receipt,not_run

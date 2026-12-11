@@ -1,0 +1,88 @@
+{
+  "browser": "144.0.7559.96",
+  "python": "3.13.5",
+  "scope": "local Chromium; exact source bodies injected as test instrumentation; no module hosting/CSP, microphone, pedal or Teams qualification",
+  "result": {
+    "support": {
+      "audio/ogg": false,
+      "audio/ogg;codecs=opus": false,
+      "audio/mp4": true,
+      "audio/mp4;codecs=mp4a.40.2": false,
+      "audio/mp4;codecs=opus": true,
+      "audio/3gpp": false,
+      "audio/webm;codecs=opus": true
+    },
+    "requestedMime": "audio/mp4",
+    "actualMime": "audio/mp4;codecs=opus",
+    "events": [
+      "start",
+      "pause",
+      "resume",
+      "stop"
+    ],
+    "bytes": 17180,
+    "decodedSeconds": 0.9399773242630386,
+    "tones": {
+      "recordedBefore": 0.10042430029202018,
+      "pausedOnly": 0.0006830766058505694,
+      "recordedAfter": 0.10089691121161354
+    },
+    "playerDuration": 0.979917,
+    "acceptedMime": null,
+    "syntheticOnly": true
+  },
+  "checks": [
+    {
+      "name": "recording event sequence",
+      "passed": true
+    },
+    {
+      "name": "nonempty decoded synthetic media",
+      "passed": true
+    },
+    {
+      "name": "accepted container/codec accurately held or mapped",
+      "passed": true
+    },
+    {
+      "name": "both recorded tones retained and paused tone suppressed",
+      "passed": true
+    },
+    {
+      "name": "native media metadata loaded",
+      "passed": true
+    },
+    {
+      "name": "speed control",
+      "passed": true
+    },
+    {
+      "name": "rewind clamps",
+      "passed": true
+    },
+    {
+      "name": "forward bounded or held for unknown duration",
+      "passed": true
+    },
+    {
+      "name": "focused keyboard starts playback",
+      "passed": true
+    },
+    {
+      "name": "focus change pauses playback",
+      "passed": true
+    },
+    {
+      "name": "typing cannot start playback",
+      "passed": true
+    },
+    {
+      "name": "cleared source and disabled controls",
+      "passed": true
+    },
+    {
+      "name": "no unexpected network requests or JS errors",
+      "passed": true
+    }
+  ]
+}

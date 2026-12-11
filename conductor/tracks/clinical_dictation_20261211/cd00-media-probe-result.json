@@ -1,0 +1,43 @@
+{
+  "scope": "offline synthetic media transport only",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffprobe": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+  "results": [
+    {
+      "container": "ogg",
+      "codec": "opus",
+      "requested_seconds": 10,
+      "actual_seconds": 10.007,
+      "binary_bytes": 39349,
+      "base64_uri_bytes": 52490,
+      "sha256": "d02356f944cb3ab593ec14fad600aafdd1026b077c3f93bfd7ffab6872d55303",
+      "roundtrip_equal": true,
+      "decoded": true
+    },
+    {
+      "container": "mp4",
+      "codec": "aac",
+      "requested_seconds": 10,
+      "actual_seconds": 10.0,
+      "binary_bytes": 51202,
+      "base64_uri_bytes": 68294,
+      "sha256": "a73adcd880f18d70b4ecaecbe380da7ec7962d42aca2fe0360b1648b8ce8cc89",
+      "roundtrip_equal": true,
+      "decoded": true
+    },
+    {
+      "container": "3gp",
+      "codec": "aac",
+      "requested_seconds": 10,
+      "actual_seconds": 10.0,
+      "binary_bytes": 51085,
+      "base64_uri_bytes": 68139,
+      "sha256": "55a7261a79edc6c21c53286a669f11088c674ca547127221513906e05f82d3df",
+      "roundtrip_equal": true,
+      "decoded": true
+    }
+  ],
+  "invalid_media_rejected": true,
+  "invalid_base64_rejected": true,
+  "native_tests_executed": 0
+}

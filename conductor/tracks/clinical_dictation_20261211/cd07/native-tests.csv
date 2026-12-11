@@ -1,0 +1,33 @@
+id,phase,test,acceptance,status
+CD07-N01,Speech,Select approved exact service,Actual resource/model/API/locale/settings and accountable service owner; no inferred licence or endpoint,not_executed
+CD07-N02,Speech,Authorise benchmark cohort,Fictional or separately consented material; independent references and hold-out cohort; complete roster,not_executed
+CD07-N03,Speech,Region privacy and access,"Actual approved processing region, DLP, storage, least privilege and terms read back",not_executed
+CD07-N04,Speech,Logging controls,Actual session and endpoint logging including override verified; private application/support logs reviewed,not_executed
+CD07-N05,Speech,Retention and deletion,"Original audio, service metadata, destination output, logs and backups separately reconciled with retention/legal holds",not_executed
+CD07-N06,Speech,Licence and cost,Actual entitlement and bounded cost approved before execution; no automatic subscription or billing change,not_executed
+CD07-N07,Speech,Representative material,"Supported clients, accents, specialties, noise, silence, identifiers, numbers/units and long dictations represented",not_executed
+CD07-N08,Speech,Actual service benchmark,All attempted cases including failure/timeout retained; exact source/model/settings and audio/reference provenance,not_executed
+CD07-N09,Speech,Independent clinical adjudication,"Terminology, medication/dose/unit, identifier, negation, omissions/additions and critical errors independently reviewed",not_executed
+CD07-N10,Speech,Acceptance and correction workload,"Pre-agreed thresholds, latency, correction burden and cost evaluated; WER alone never clinical clearance",not_executed
+CD07-N11,Speech,Wrong or stale provider output,"Wrong job/audio/reference/model, incomplete output and revoked access cannot import a draft",not_executed
+CD07-N12,Speech,Human draft import,"Assigned transcriber checks suggestion/audio, saves current revision and returns; originating clinician verifies",not_executed
+CD07-N13,Speech,Provider failure and timeout,Manual transcription continues; uncertain attempts reconciled without duplicate drafts or approval,not_executed
+CD07-N14,Speech,Removal and rollback,Speech option removed without core dependency; retained records and approved deletion/access policy preserved,not_executed
+CD07-N15,Exchange,Select actual receiving profile,Target owner and instance capabilities verified; supported resource/content/profile mapping and namespace selected,not_executed
+CD07-N16,Exchange,Least privilege and operator authority,Actual service identity plus ordinary originator permissions; direct/forged calls and revoked access rejected,not_executed
+CD07-N17,Exchange,Patient encounter and destination matching,Authoritative unambiguous context; wrong or ambiguous matches hold,not_executed
+CD07-N18,Exchange,Approved document revision,Only exact currently approved text/type/revision/context accepted; no draft or unattended sign-off,not_executed
+CD07-N19,Exchange,Atomic preparation,Existing job row commits pending attempt and profile binding together; two users cannot obtain separate lanes,not_executed
+CD07-N20,Exchange,Stable identity and duplicates,"Same document identity across retry; reused target record is verified, multiple matches/conflicts hold",not_executed
+CD07-N21,Exchange,Asynchronous acceptance,202 or job receipt remains pending until actual final target outcome and clinical readback,not_executed
+CD07-N22,Exchange,Selected response semantics,Actual FHIR or other protocol response validated; transaction entry completeness/atomicity and batch distinction where applicable,not_executed
+CD07-N23,Exchange,Lost response reconciliation,Loss before/after target commit retains same attempt; safe readback without blind resend or duplicate manual entry,not_executed
+CD07-N24,Exchange,Confirmed absence,Complete authoritative search with paging/consistency rules before explicit absence recovery; partial empty result held,not_executed
+CD07-N25,Exchange,Actual clinical readback,Record is accepted and visible with exact patient/encounter/content/type/version; metadata creation alone insufficient,not_executed
+CD07-N26,Exchange,Change or revocation while pending,"Profile, namespace, owner or destination changes hold electronic operation and preserve pending work",not_executed
+CD07-N27,Exchange,Receipt authenticity and replay,"Authenticated complete single-match evidence, private reference and exact revision; stale/altered replay rejected",not_executed
+CD07-N28,Exchange,Manual reconciliation and rollback,Optional removal preserves pending locks and explicit owner manual recovery; no second intake/publication lane,not_executed
+CD07-N29,Options,Each option absent,"Manual transcription and manual transfer each work without speech/exchange credentials, licence or runtime package",not_executed
+CD07-N30,Options,Independent and combined failure,"Speech and exchange failures remain isolated; source of truth, audit and fallback preserved",not_executed
+CD07-N31,Options,Release-specific acceptance,Each selected option independently approved and exact-release/profile qualified; baseline G5 before operational use,not_executed
+CD07-N32,Options,Private evidence and monitoring,"Logs/reports exclude clinical narrative and credentials; actual access, support, retention and rollback evidence private",not_executed

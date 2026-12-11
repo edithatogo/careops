@@ -1,0 +1,71 @@
+{
+  "track": "CD-03",
+  "status": "partial-source-only",
+  "baseInspected": {
+    "commit": "9af45eb2f6e1af6c142b3997443dfaacc79b5f93",
+    "trackIndexBlob": "4f70d563f8463483bb0c8699e86bbaea929ef117",
+    "inventoryBlob": "541594206ad896ae5a451d0b9ab1f3ad77c54997",
+    "agentInstructionsBlob": "cb637bddb2fe7c9fe1886b9eaa3c686c318622c9"
+  },
+  "execution": {
+    "command": "node --test cd01/submission.test.mjs cd02/worklist.test.mjs cd03/review.test.mjs",
+    "node": "v22.16.0",
+    "newCD03Tests": 36,
+    "cd01RegressionTests": 34,
+    "cd02RegressionTests": 22,
+    "tests": 92,
+    "passed": 92,
+    "failed": 0,
+    "skipped": 0,
+    "tdd": "Initial missing-module RED, 30 GREEN; added 6 edge cases, stale-returned-revision regression RED, fixed correction-floor guard, 92 combined GREEN.",
+    "schemaCheck": "logical unique fields and required-state references; seven review actions and 36 native matrix cases, passed",
+    "testScope": "Synthetic in-memory CAS analogue and existing CD-01 synthetic audio codec round trips; no actual Teams/SharePoint/clinical-record runtime."
+  },
+  "checks": {
+    "nativeTestsPlanned": 36,
+    "nativeTestsExecuted": 0,
+    "repositoryExactRuntime": "not qualified",
+    "fullCI": "not executed",
+    "managedPrePush": "not executed",
+    "githubPublication": "not performed",
+    "matchingOpenPR": "not found in seven open CareOps PRs including changed-file lists or owner-scoped dictation/WinScribe PR searches; no matching branch or track on main",
+    "G0": "hold",
+    "G1": "hold",
+    "G2": "hold",
+    "G3": "hold"
+  },
+  "sourceFileSha256": {
+    "cd00-feasibility.md": "bc3dad6a80117053a7233751943632b12b3b34ba5bd0894e445af22c8d8b4aa5",
+    "cd00-media-probe-result.json": "b4925a7231a37ac4f230900e24a398fd0db0c2295534c3571320b94b0d799efc",
+    "cd00-media-probe.py": "76afada96065275c461acdcf78364ca0fdb4f018f59ce4f1394b8197748bb766",
+    "cd00-native-tests.csv": "894b739fca07a12213fa015ae9e9577c39e05dd3829f11df3068b4d4505eab87",
+    "cd01/evidence.json": "30cbd973b7482c3a5bd18596bcd8691e0655b71a084f1a7a3d359d461a5a1867",
+    "cd01/native-authoring.md": "54db36e4e821ba117b658be33b97866af1bbf8d26e9067865dae867400e3126a",
+    "cd01/native-tests.csv": "6ceaeac98307e04540219c5dde17291cc00a298e952e35fd06a5e2613409122d",
+    "cd01/storage-contract.json": "8eea16d98befa5490a7fdfb35910ecbe90b828e6e0beb5d8ef388ab56d658347",
+    "cd01/submission.mjs": "9b4ed0b6bc8a858bcbf028257fcb5795a3380cfb579753fd1d7f9da348a571ae",
+    "cd01/submission.test.mjs": "530eb6ab93f73e394725d4fb4c40485f45ca8bcfb311b35bfdd4b397d62b1f01",
+    "cd02/evidence.json": "d9de6e204617901c6a551ffde6a42764e48a0ab41c9ce497b46a0e8b99877bc4",
+    "cd02/native-authoring.md": "7151558f94c669ee07245641932acefd8d191f469b47c6514e176071883ff950",
+    "cd02/native-tests.csv": "8bd54c884c3a3c73f0decc838411141bc263e0d08c26a92e608247570fd172b2",
+    "cd02/worklist.mjs": "7fe630dba104bd06ccd6d5ea1f971714d9f95b9e8d48c952c19bba2775dddf26",
+    "cd02/worklist.test.mjs": "8f91e20bc8de85d93a01d3e008f55d9d2fb502db00ddd6ad6deb0eb000c072b2",
+    "cd03/native-authoring.md": "cff64646ee1421102a4730969ecde10a0b21a8585ac30c277b8231c96fdde344",
+    "cd03/native-tests.csv": "4973b27ff35b04922083d9c063f1467844daac9813b96e9fb9345c2c649748e8",
+    "cd03/review.mjs": "244643e5afba95411af740b9ce27a86a295235dbe4ebb90d49a53b174070a8fd",
+    "cd03/review.test.mjs": "414d4b05f4be225b59b35ba8fd58b49c2b0576ad00b0ba67a2f3499c07251e09",
+    "index.md": "9a4bf76d94ed536d43391e61f0858dd5ca5d3d0f896cdbb3a2942970e6f7842e",
+    "metadata.json": "4a3a572cb7f06aab296a81ad9756c1ffbfd2a5b89d5ab1624da3c9c3cff9aca5",
+    "plan.md": "68cec2a33de2c4d819af3cabc043e8fe8dd36e2423a536a6d9027eb87dc21db7",
+    "spec.md": "bcedc45cbc71ff310346a4b8b50afa7f7c8e90fd7e2d35eb36fc384f00b4d1c4"
+  },
+  "limitations": [
+    "CD-01 and CD-02 receipts retained as historical evidence; changed files superseded by this combined receipt.",
+    "No native authoring, role, ETag, tenant, playback, clinical record simulation, clinical acceptance, module admission or PR write.",
+    "Offline caller attestations are not independently verified audio review or external record readback; no exactly-once guarantee outside app.",
+    "Originating clinician only; delegation and unavailable-operator reconciliation require separately authorised continuity route.",
+    "Latest-operation replay only; new server-derived attempt number prevents reuse of old transfer keys. A pending attempt cannot be automatically cleared.",
+    "Native fields, text size, identifier formats, retention, supported destination identity/readback, clinical templates, permissions and actual authorization races must be qualified.",
+    "No real patient records, tenant bindings, messages, clinical-system access or deployment."
+  ]
+}
