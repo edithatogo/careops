@@ -1,0 +1,13 @@
+{
+  "track_id": "clinical_hub_boundary_intake_20261211",
+  "title": "Clinical Hub and Decisions boundary refinement and committee-packet intake contract",
+  "type": "refactor",
+  "status": "new",
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "module": "clinical-hub-core",
+  "related_tracks": [
+    "decisions_clinical_hub_reporting_20261111",
+    "modules/clinical-hub-core/conductor/h2-native-implementation.md"
+  ]
+}

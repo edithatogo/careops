@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "fictional": true,
+  "readOnly": true,
+  "nativeWrites": false,
+  "targetForumId": "SYN-FORUM-NSQHS-01",
+  "consumerModule": "clinical-hub-core",
+  "authorityRegisterModule": "careops-decisions",
+  "items": [
+    {
+      "itemId": "SYN-PKT-001",
+      "producerModule": "careops-ppg",
+      "sourceRecordId": "SYN-POL-2026-01",
+      "itemKind": "policy-review",
+      "summary": "Synthetic policy scheduled for periodic committee endorsement.",
+      "requestedAction": "endorsement",
+      "sourceUrl": "https://fictional-example.sharepoint.com/sites/fictional/ppg/SYN-POL-2026-01"
+    },
+    {
+      "itemId": "SYN-PKT-002",
+      "producerModule": "careops-incidents",
+      "sourceRecordId": "SYN-INC-2026-04",
+      "itemKind": "incident-review",
+      "summary": "Synthetic clinical incident trend summary for committee noting.",
+      "requestedAction": "noting"
+    },
+    {
+      "itemId": "SYN-PKT-003",
+      "producerModule": "careops-improvement",
+      "sourceRecordId": "SYN-IMP-2026-02",
+      "itemKind": "improvement-brief",
+      "summary": "Synthetic quality improvement action awaiting decision register referral.",
+      "requestedAction": "decision-referral"
+    },
+    {
+      "itemId": "SYN-PKT-004",
+      "producerModule": "clinical-registry",
+      "sourceRecordId": "SYN-REG-2026-09",
+      "itemKind": "registry-assurance",
+      "summary": "Synthetic clinical registry periodic assurance summary.",
+      "requestedAction": "assurance-review"
+    },
+    {
+      "itemId": "SYN-PKT-005",
+      "producerModule": "careops-rims",
+      "sourceRecordId": "SYN-RIMS-2026-03",
+      "itemKind": "research-governance",
+      "summary": "Synthetic research governance ethics and publication summary.",
+      "requestedAction": "noting"
+    }
+  ]
+}

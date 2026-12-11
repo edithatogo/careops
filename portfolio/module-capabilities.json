@@ -66,7 +66,7 @@
       "id": "careops-decisions",
       "path": "modules/careops-decisions",
       "state": "integrated-source",
-      "purpose": "Governance bodies, recommendations, decisions, interests at meetings and actions",
+      "purpose": "Authoritative governance register: bodies, recommendations, decisions, delegations, interests at meetings and actions",
       "standardRoute": "SharePoint registers, maintained Word templates and manual decision capture",
       "extensions": [
         "dataverse",
@@ -84,7 +84,7 @@
       "path": "modules/clinical-hub-core",
       "state": "integrated-source",
       "parent": "careops-decisions",
-      "purpose": "Reusable optional Decisions workspace; Clinical Hub and eight NSQHS second-edition starter designs",
+      "purpose": "Committees workspace: forum sessions, agenda packets, minutes and eight NSQHS second-edition starter designs",
       "standardRoute": "SharePoint Lists, Libraries and columns; existing review-only forum and maintained Word routes; optional Basic Planner",
       "extensions": [
         "copilot-document-generation",
@@ -120,8 +120,8 @@
     },
     {
       "id": "ppg-standards",
-      "path": null,
-      "state": "planned-capability",
+      "path": "modules/careops-ppg",
+      "state": "integrated-source",
       "parent": "careops-ppg",
       "purpose": "Versioned standards and policy-to-clause mappings",
       "standardRoute": "Exportable structured mappings; links to existing policy versions",
@@ -132,12 +132,12 @@
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
-      "standardImplementation": "planned or awaiting source/profile reconciliation; not claimed installed"
+      "standardImplementation": "portable source contracts and offline validators present in modules/careops-ppg; native tenant acceptance separate"
     },
     {
       "id": "ppg-accreditation",
-      "path": null,
-      "state": "planned-capability",
+      "path": "modules/careops-ppg",
+      "state": "integrated-source",
       "parent": "careops-ppg",
       "purpose": "Evidence-to-standard mapping and accreditation submissions",
       "standardRoute": "SharePoint evidence references and maintained submission templates",
@@ -148,7 +148,7 @@
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
-      "standardImplementation": "planned or awaiting source/profile reconciliation; not claimed installed"
+      "standardImplementation": "portable source contracts and offline validators present in modules/careops-ppg; external authority and native acceptance separate"
     },
     {
       "id": "careops-process",

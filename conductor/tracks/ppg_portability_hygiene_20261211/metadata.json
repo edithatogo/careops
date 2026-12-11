@@ -1,0 +1,13 @@
+{
+  "track_id": "ppg_portability_hygiene_20261211",
+  "title": "PPG portability boundary, lockfile consolidation and capability metadata",
+  "type": "chore",
+  "status": "new",
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "module": "careops-ppg",
+  "related_tracks": [
+    "suite_ppg_direct_source_20261029",
+    "modules/careops-ppg/conductor/tracks/policy_accreditation_20261111"
+  ]
+}

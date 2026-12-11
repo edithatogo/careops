@@ -1,0 +1,16 @@
+{
+  "track_id": "rims_boundary_reconciliation_20261211",
+  "title": "RIMS boundary consolidation and cross-module reconciliation",
+  "type": "refactor",
+  "status": "new",
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "module": "careops-rims",
+  "related_tracks": [
+    "suite_rims_direct_source_20261029",
+    "rims_full_data_utilisation_20261110",
+    "rims_native_flow_quality_20261110",
+    "rims_medallion_verticals_20261110",
+    "rims_relationship_assurance_20261111"
+  ]
+}

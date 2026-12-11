@@ -499,3 +499,18 @@ Only well-defined source-only components currently have an implementation; no en
 ## Workforce recruitment — 30 November 2026
 
 - [~] [Lists-first recruitment source admission](tracks/workforce_recruitment_20261130/index.md): optional logical Workforce child, with isolated source and native acceptance pending. Existing Approve, Process and Workforce BI owners retain their lanes.
+
+---
+
+- [ ] **Track: RIMS boundary consolidation and cross-module reconciliation**
+  *Link: [./tracks/rims_boundary_reconciliation_20261211/index.md](./tracks/rims_boundary_reconciliation_20261211/index.md)*
+
+---
+
+- [ ] **Track: PPG portability boundary, lockfile consolidation and capability metadata**
+  *Link: [./tracks/ppg_portability_hygiene_20261211/index.md](./tracks/ppg_portability_hygiene_20261211/index.md)*
+
+---
+
+- [ ] **Track: Clinical Hub and Decisions boundary refinement and committee-packet intake contract**
+  *Link: [./tracks/clinical_hub_boundary_intake_20261211/index.md](./tracks/clinical_hub_boundary_intake_20261211/index.md)*
