@@ -73139,6 +73139,56 @@
       "value_sha256": "cad482c3ca3021209bc3e143461cc68f0e888bafe4509422cd5301edb79e76ba",
       "reviewer": "edithatogo",
       "reason": "Reviewed technical/community-doc PERSON NER false positive"
+    },
+    {
+      "blob_sha256": "2d916734986ccc24dd939e474473204985b43ff805ee9bfa1384a7576871bc03",
+      "end": 3488,
+      "entity_index": 0,
+      "identity": "8d84367a2737a15e9927b94557691de120f445655f2695195f5b0b99115b8ae3",
+      "reason": "technical software/documentation term; not a person.",
+      "reviewer": "edithatogo",
+      "start": 3469,
+      "value_sha256": "4dda1fbaeea8a9ef1302d8dae4571b492bc34e3a2adeca9d29eee5d922320d0e"
+    },
+    {
+      "blob_sha256": "2d916734986ccc24dd939e474473204985b43ff805ee9bfa1384a7576871bc03",
+      "end": 9617,
+      "entity_index": 0,
+      "identity": "8d84367a2737a15e9927b94557691de120f445655f2695195f5b0b99115b8ae3",
+      "reason": "technical software/documentation term; not a person.",
+      "reviewer": "edithatogo",
+      "start": 9608,
+      "value_sha256": "c8f84c3c5378b920b0ec2702cd9963a470098638b0c8aae249f74ec1a857633a"
+    },
+    {
+      "blob_sha256": "2d916734986ccc24dd939e474473204985b43ff805ee9bfa1384a7576871bc03",
+      "end": 11483,
+      "entity_index": 0,
+      "identity": "8d84367a2737a15e9927b94557691de120f445655f2695195f5b0b99115b8ae3",
+      "reason": "technical software/documentation term; not a person.",
+      "reviewer": "edithatogo",
+      "start": 11475,
+      "value_sha256": "e7594bb07b578b9c93c3a07bb45c89586e7c76451c3debff9be3282260f631a8"
+    },
+    {
+      "blob_sha256": "2d916734986ccc24dd939e474473204985b43ff805ee9bfa1384a7576871bc03",
+      "end": 13757,
+      "entity_index": 0,
+      "identity": "8d84367a2737a15e9927b94557691de120f445655f2695195f5b0b99115b8ae3",
+      "reason": "technical software/documentation term; not a person.",
+      "reviewer": "edithatogo",
+      "start": 13741,
+      "value_sha256": "2609e3d4a41a2ad9465d24e7728a5e236de6d39332ec9aa8ad9b4f5114a6210f"
+    },
+    {
+      "blob_sha256": "2d916734986ccc24dd939e474473204985b43ff805ee9bfa1384a7576871bc03",
+      "end": 15904,
+      "entity_index": 0,
+      "identity": "8d84367a2737a15e9927b94557691de120f445655f2695195f5b0b99115b8ae3",
+      "reason": "technical software/documentation term; not a person.",
+      "reviewer": "edithatogo",
+      "start": 15889,
+      "value_sha256": "ccdfba33996c45daf34dbab514f285bfe6f0ae909bf12403a08182489189e6d3"
     }
   ],
   "policy_sha256": "053b1a4c3c7b5b4d8ad0b2c5db440814c6823806f80dd37fde28dd900985fda1",

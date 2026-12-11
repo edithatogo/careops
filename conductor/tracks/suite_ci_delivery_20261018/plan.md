@@ -2,6 +2,59 @@
 
 Status: in progress. Existing user goal retains the full suite scope.
 
+## Power Platform ALM continuation
+
+Reuse the Frontier Quality Gate received through PR #383 (superseding #369);
+the tested and receiving trees matched at main 28d03a7. Retain module-specific
+checks, Costing SDK parity and separate native authority. The source inventory
+is `portfolio/power-platform-alm.json` (`offlineQualification`).
+
+- [~] PAC-01 Source integration received; domain review and historical review
+  disposition remain with existing owners. Do not restore old approvals.
+- [~] PAC-02 Qualify reviewed roots and variants, semantic component comparison,
+  fail-closed evidence, targeted workflow applicability and receiving-main
+  replay. Focused and hosted real-PAC tests must pass before closeout.
+  Approve remains an offline scaffold, not a native release.
+- [~] PAC-03 Bind package bytes, settings and SBOM to the exact source revision.
+  Stacked release-evidence candidate reuses the existing artifact SPDX builder;
+  actual archive identity, digest and member inventory are checked before
+  Checker input is admitted. Keep packages/SPDX/logs off public artifact storage.
+  The settings child adds native PAC neutral-template generation, matching
+  declared logical identities and exact connector type, with strict binding
+  refusal. Scaffolds remain non-deployable; unknown schemas require a qualified
+  adapter. Actual hosted settings and receiving evidence remain required;
+  no deployment or signing claim.
+- [~] PAC-04 Qualify exact PAC/PACX candidates; authenticated Checker requires
+  separately approved private infrastructure. No public artifact uploads.
+  Isolated PAC 2.16.1 candidate uses the same source, pinned action and full
+  offline checks against working PAC 2.13.1; no automatic promotion.
+  An enabled candidate must pass the aggregate Frontier gate.
+  Qualify actual hosted parity and resolve differences before changing pins.
+  PACX remains an independent Approve fork/Windows toolchain candidate.
+- [~] PAC-05 Native deployment, smoke tests, drift and recovery stay with N01/N10
+  and the existing module owners; no new credentials or tenant actions implied.
+  Offline handoff verifier rechecks actual ZIP, reconstructed SPDX and neutral
+  settings against independently established revision and stage policy.
+  It refuses scaffold and unmanaged downstream handoffs and explicitly
+  denies deployment authority. Actual private target, backup/restore and
+  native runtime qualification remain outstanding.
+- [ ] PAC-06 Protected merge, receiving-main verification and evidence-based
+  pruning; preserve standalone and recovery evidence.
+  Receive #384 then #386, #395, #397, #399 and the preflight child in serial.
+  Retarget children after parent receiving commits, reconcile current trees,
+  obtain all exact-head checks and independent review, verify receiving main
+  and record actual offline/native boundaries before closing tasks.
+  Retain active/standalone workflows; prune only superseded, merged branches
+  and demonstrably equivalent duplicate jobs after receiving qualification.
+
+Frontier run 47065086227 passed offline before this continuation; Checker was
+not executed. FCD run 47066501834 passed the Costing and Decisions packaging
+checks. The stricter PAC-02 comparator requires fresh evidence. Keep an
+unfiltered workflow with a cheap applicability check; full offline packing on
+relevant changes/manual integration is the current bounded baseline. Narrow to
+individual affected roots when shared-input dependencies and cost justify it.
+Power BI PR #370 remains a separate delivery lane.
+
 ## 1. Contract and ownership
 - [x] CI1.1 Refresh current heads, workflow/dependency inventory and check protection.
 - [x] CI1.2 Assign RIMS/PPG/Clinical Hub CI to existing chats; parent retains shared workflows and remaining modules. No new chats or acknowledgement polling.

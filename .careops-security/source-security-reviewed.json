@@ -8392,6 +8392,14 @@
       "sha256": "71e6ee14757193b4715cbe59083baef4c9fed03dbfcd739f2a4d3921730f26b4",
       "reason": "Fixed argument-vector invocation of pinned Python and local Node test runners with shell=False.",
       "reviewer": "careops-source-integrator"
+    },
+    {
+      "path": ".github/scripts/evaluate-frontier-score.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 129,
+      "sha256": "894ac22f6b575eb5c2dec782b4d647f7b496379b38b74a5af72e01a823f4eaa5",
+      "reason": "Fixed argument-vector invocation of pinned PAC CLI with shell=False and explicit timeout.",
+      "reviewer": "edithatogo"
     }
   ]
 }
