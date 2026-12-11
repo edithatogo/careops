@@ -3,7 +3,15 @@ import {readFileSync} from 'node:fs';
 
 const officialHosts = ['www.safetyandquality.gov.au', 'www.ahpra.gov.au',
     'www.medicalboard.gov.au', 'meteor.aihw.gov.au'];
-const dnsHost = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+const dnsLabel = /^[a-z0-9][a-z0-9-]{0,62}$/;
+const dnsSuffix = /^[a-z]{2,63}$/;
+
+function exactDNSHost(host) {
+    if (typeof host !== 'string' || host.length > 253 || host !== host.trim()) return false;
+    const labels = host.split('.');
+    return labels.length > 1 && dnsSuffix.test(labels.pop())
+        && labels.every(label => dnsLabel.test(label) && !label.endsWith('-'));
+}
 
 function deploymentHosts() {
     const file = process.env.PPG_OFFICIAL_SOURCE_PROFILE;
@@ -15,8 +23,7 @@ function deploymentHosts() {
     }
     const hosts = profile.officialHosts;
     if (!Array.isArray(hosts) || !hosts.length || hosts.length > 64 || new Set(hosts).size !== hosts.length
-            || hosts.some(host => typeof host !== 'string' || host.length > 253
-                || host !== host.trim() || !dnsHost.test(host))) {
+            || hosts.some(host => !exactDNSHost(host))) {
         throw Error('EXACT_OFFICIAL_SOURCE_HOSTS_REQUIRED');
     }
     return hosts;

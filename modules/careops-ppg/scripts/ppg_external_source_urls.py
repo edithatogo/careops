@@ -8,7 +8,16 @@ from urllib.parse import urlsplit
 OFFICIAL_HOSTS = frozenset({'www.safetyandquality.gov.au', 'www.ahpra.gov.au',
                             'www.medicalboard.gov.au', 'meteor.aihw.gov.au'})
 PROFILE_ENV = 'PPG_OFFICIAL_SOURCE_PROFILE'
-DNS_HOST = re.compile(r'(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}')
+DNS_LABEL = re.compile(r'[a-z0-9][a-z0-9-]{0,62}')
+DNS_SUFFIX = re.compile(r'[a-z]{2,63}')
+
+
+def exact_dns_host(host):
+    if not isinstance(host, str) or len(host) > 253:
+        return False
+    labels = host.split('.')
+    return (len(labels) > 1 and DNS_SUFFIX.fullmatch(labels[-1]) is not None
+            and all(DNS_LABEL.fullmatch(label) and not label.endswith('-') for label in labels[:-1]))
 
 
 def source_profile():
@@ -21,8 +30,7 @@ def source_profile():
         raise ValueError('Version 1 official source profile required')
     hosts = profile.get('officialHosts')
     if (not isinstance(hosts, list) or not hosts or len(hosts) > 64
-            or any(not isinstance(host, str) or len(host) > 253 or not DNS_HOST.fullmatch(host)
-                   for host in hosts) or len(set(hosts)) != len(hosts)):
+            or any(not exact_dns_host(host) for host in hosts) or len(set(hosts)) != len(hosts)):
         raise ValueError('Exact unique DNS hosts required in the official source profile')
     return profile
 
@@ -33,7 +41,7 @@ def https_source(value):
             or value != value.strip()):
         raise ValueError('Official HTTPS source URL required')
     parsed = urlsplit(value)
-    if (parsed.scheme != 'https' or not DNS_HOST.fullmatch(parsed.hostname or '')
+    if (parsed.scheme != 'https' or not exact_dns_host(parsed.hostname)
             or '@' in parsed.netloc or parsed.port not in (None, 443)):
         raise ValueError('Official HTTPS source URL required')
     return parsed
