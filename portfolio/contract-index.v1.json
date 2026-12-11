@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "description": "Lightweight central index of existing CareOps portfolio and module contract surfaces. Authoritative schemas and files remain in their existing locations.",
+  "contracts": [
+    {
+      "id": "standalone-module-contract",
+      "kind": "documentation",
+      "owner": "portfolio",
+      "path": "docs/standalone-module-contract.md"
+    },
+    {
+      "id": "alm-capability-contract",
+      "kind": "documentation",
+      "owner": "portfolio",
+      "path": "docs/alm-capability-contract.md"
+    },
+    {
+      "id": "ci-delivery-contract",
+      "kind": "documentation",
+      "owner": "portfolio",
+      "path": "docs/ci-delivery-contract.md"
+    },
+    {
+      "id": "deployment-profile-schema",
+      "kind": "json-schema",
+      "owner": "portfolio",
+      "path": "portfolio/deployment-profile.schema.json"
+    },
+    {
+      "id": "typed-definition-schema-v1",
+      "kind": "json-schema",
+      "owner": "portfolio",
+      "path": "portfolio/typed-definition.schema.v1.json"
+    },
+    {
+      "id": "typed-definition-inventory-v1",
+      "kind": "inventory",
+      "owner": "portfolio",
+      "path": "portfolio/typed-definition-inventory.v1.json"
+    },
+    {
+      "id": "catalogue-contract-v1",
+      "kind": "contract",
+      "owner": "careops-catalogue",
+      "path": "portfolio/careops-catalogue-contract.v1.json"
+    },
+    {
+      "id": "registry-participation-contract-v1",
+      "kind": "contract",
+      "owner": "clinical-registry",
+      "path": "portfolio/registry-participation.contract.v1.json"
+    },
+    {
+      "id": "credentialing-contract-matrix",
+      "kind": "matrix",
+      "owner": "careops-approve",
+      "path": "portfolio/credentialing-contract-matrix.json"
+    },
+    {
+      "id": "rims-review-lists-schema",
+      "kind": "json-schema",
+      "owner": "careops-rims",
+      "path": "portfolio/rims-review-lists.schema.json"
+    },
+    {
+      "id": "costing-contracts",
+      "kind": "directory",
+      "owner": "careops-costing",
+      "path": "modules/careops-costing/contracts"
+    },
+    {
+      "id": "process-contracts",
+      "kind": "directory",
+      "owner": "careops-process",
+      "path": "modules/careops-process/contracts"
+    },
+    {
+      "id": "registration-assurance-contracts",
+      "kind": "directory",
+      "owner": "careops-registration-assurance",
+      "path": "modules/careops-registration-assurance/contracts"
+    },
+    {
+      "id": "rims-contracts",
+      "kind": "directory",
+      "owner": "careops-rims",
+      "path": "modules/careops-rims/contracts"
+    },
+    {
+      "id": "committee-packet-intake-schema-v1",
+      "kind": "json-schema",
+      "owner": "clinical-hub-core",
+      "path": "portfolio/committee-packet-intake.schema.v1.json"
+    },
+    {
+      "id": "interests-declarations-schema-v1",
+      "kind": "json-schema",
+      "owner": "careops-interests",
+      "path": "portfolio/interests-declarations.schema.v1.json"
+    },
+    {
+      "id": "maturity-matrix-v1",
+      "kind": "inventory",
+      "owner": "portfolio",
+      "path": "portfolio/maturity-matrix.v1.json"
+    }
+  ]
+}

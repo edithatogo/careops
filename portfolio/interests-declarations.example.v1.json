@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "fictional": true,
+  "restrictedList": true,
+  "nativeWrites": false,
+  "executiveReviewerRole": "Executive Delegate",
+  "decisionsRegisterModule": "careops-decisions",
+  "committeesModule": "clinical-hub-core",
+  "declarations": [
+    {
+      "declarationId": "SYN-COI-2026-01",
+      "cycle": "annual",
+      "hasConflict": true,
+      "managementPlan": "Member recuses from procurement and vendor scoring items.",
+      "reviewDueDate": "2027-06-30",
+      "recusalForumIds": ["SYN-FORUM-NSQHS-01"]
+    }
+  ]
+}

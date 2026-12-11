@@ -6,4 +6,4 @@
 2. Preserve human approval and auditable delegation for consequential decisions.
 3. Keep source control tenant-neutral and free of confidential information.
 4. Design for continuity if organisational access is withdrawn.
-5. Treat GHE as current authority and private GitHub as a continuity mirror.
+5. Treat public GitHub (edithatogo/careops) as current source authority and private deployment profiles as separate.

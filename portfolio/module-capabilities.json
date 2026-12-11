@@ -234,8 +234,8 @@
     },
     {
       "id": "careops-improvement",
-      "path": null,
-      "state": "proposed-in-pr-243",
+      "path": "modules/careops-improvement",
+      "state": "integrated-source",
       "purpose": "Improvement initiatives, measures, interventions and benefits",
       "standardRoute": "Planned SharePoint register; proposed offline SQLite is a local harness or export tool",
       "extensions": [
@@ -246,7 +246,7 @@
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
-      "standardImplementation": "planned or awaiting source/profile reconciliation; not claimed installed"
+      "standardImplementation": "integrated source present in modules/careops-improvement; native tenant acceptance separate"
     },
     {
       "id": "careops-catalogue",
@@ -269,8 +269,8 @@
     },
     {
       "id": "careops-legacy-migration",
-      "path": null,
-      "state": "external-source-pending-admission",
+      "path": "portfolio-scripts/legacy_migration_check.py",
+      "state": "local-minimal-helper",
       "purpose": "Optional source migration, mapping and cutover helpers",
       "standardRoute": "Offline source mapping and native-owner runbooks",
       "extensions": [
@@ -281,12 +281,12 @@
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
-      "standardImplementation": "planned or awaiting source/profile reconciliation; not claimed installed"
+      "standardImplementation": "offline dry-run mapping/reconciliation helper in portfolio-scripts/legacy_migration_check.py; N11 cutover separate"
     },
     {
       "id": "careops-interests",
-      "path": null,
-      "state": "planned-capability",
+      "path": "portfolio/interests-declarations.schema.v1.json",
+      "state": "source-contract-ready",
       "purpose": "Statements, declarations, management plans, reviews and recusals for interests; COO term unresolved",
       "standardRoute": "Native forms and restricted Lists with versioned management plans",
       "extensions": [
@@ -297,12 +297,12 @@
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
-      "standardImplementation": "planned or awaiting source/profile reconciliation; not claimed installed"
+      "standardImplementation": "restricted-list declaration/recusal schema present; native SharePoint list provisioning separate"
     },
     {
       "id": "careops-workforce",
-      "path": null,
-      "state": "planned-capability",
+      "path": "modules/careops-workforce",
+      "state": "integrated-source",
       "purpose": "CGov-inspired credentialing administration, onboarding, job planning and outside work workflows",
       "standardRoute": "Forms, restricted Lists and maintained documents for administrative workflows; authoritative credentialing register not qualified",
       "extensions": [
@@ -318,7 +318,7 @@
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
-      "standardImplementation": "planned or awaiting source/profile reconciliation; not claimed installed"
+      "standardImplementation": "integrated source present in modules/careops-workforce; native tenant acceptance separate"
     },
     {
       "id": "workforce-recruitment",
@@ -336,6 +336,85 @@
       "enabledByDefault": false,
       "requiredModules": [],
       "standardImplementation": "Offline source candidate; native permissions, connector behaviour and acceptance remain unqualified"
+    },
+    {
+      "id": "careops-jmo-workflows",
+      "path": "modules/careops-jmo-workflows",
+      "state": "integrated-source",
+      "purpose": "Junior medical onboarding, forms intake, Canvas, and workbook mirror",
+      "standardRoute": "SharePoint Lists/Libraries, standard connectors and offline contracts",
+      "extensions": [
+        "parquet-projection"
+      ],
+      "optional": true,
+      "standalone": true,
+      "enabledByDefault": false,
+      "requiredModules": [],
+      "standardImplementation": "source present on main; native deployment and acceptance separate",
+      "parent": "careops-workforce"
+    },
+    {
+      "id": "careops-medical-job-planning",
+      "path": "modules/careops-medical-job-planning",
+      "state": "integrated-source",
+      "purpose": "Medical job planning contract, schema, and synthetic validation",
+      "standardRoute": "SharePoint Lists/Libraries, standard connectors and offline contracts",
+      "extensions": [
+        "parquet-projection"
+      ],
+      "optional": true,
+      "standalone": true,
+      "enabledByDefault": false,
+      "requiredModules": [],
+      "standardImplementation": "source present on main; native deployment and acceptance separate",
+      "parent": "careops-workforce"
+    },
+    {
+      "id": "careops-registration-assurance",
+      "path": "modules/careops-registration-assurance",
+      "state": "source-candidate-native-unverified",
+      "purpose": "Optional registration assurance evidence service and contract",
+      "standardRoute": "SharePoint Lists/Libraries, standard connectors and offline contracts",
+      "extensions": [
+        "parquet-projection"
+      ],
+      "optional": true,
+      "standalone": true,
+      "enabledByDefault": false,
+      "requiredModules": [],
+      "standardImplementation": "source present on main; native deployment and acceptance separate",
+      "parent": "careops-decisions"
+    },
+    {
+      "id": "careops-sim",
+      "path": "modules/careops-sim",
+      "state": "pinned-source-reconciled",
+      "purpose": "Optional simulation engine and interop packet adapter",
+      "standardRoute": "SharePoint Lists/Libraries, standard connectors and offline contracts",
+      "extensions": [
+        "parquet-projection"
+      ],
+      "optional": true,
+      "standalone": true,
+      "enabledByDefault": false,
+      "requiredModules": [],
+      "standardImplementation": "source present on main; native deployment and acceptance separate"
+    },
+    {
+      "id": "careops-workforce-app",
+      "path": "modules/careops-workforce-app",
+      "state": "integrated-source",
+      "purpose": "Workforce application workspace and UI assets",
+      "standardRoute": "SharePoint Lists/Libraries, standard connectors and offline contracts",
+      "extensions": [
+        "parquet-projection"
+      ],
+      "optional": true,
+      "standalone": true,
+      "enabledByDefault": false,
+      "requiredModules": [],
+      "standardImplementation": "source present on main; native deployment and acceptance separate",
+      "parent": "careops-workforce"
     }
   ],
   "contracts": {

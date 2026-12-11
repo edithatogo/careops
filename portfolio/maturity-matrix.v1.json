@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "authority": "conductor/native-m365-roadmap.md",
+  "description": "Compact per-module M0-M7 maturity ledger linking the seven core roadmap modules to N01-N12 and suite source tracks. M2-M7 remain open until standalone native sandbox, pilot, and production acceptance evidence are recorded.",
+  "modules": [
+    {
+      "id": "careops-approve",
+      "sourceTrack": "conductor/tracks/suite_approve_migration_20261018/index.md",
+      "gates": {
+        "M0": "complete",
+        "M1": "complete",
+        "M2": "open",
+        "M3": "open",
+        "M4": "open",
+        "M5": "open",
+        "M6": "open",
+        "M7": "open"
+      }
+    },
+    {
+      "id": "careops-decisions",
+      "sourceTrack": "conductor/tracks/suite_decisions_migration_20261018/index.md",
+      "gates": {
+        "M0": "complete",
+        "M1": "complete",
+        "M2": "open",
+        "M3": "open",
+        "M4": "open",
+        "M5": "open",
+        "M6": "open",
+        "M7": "open"
+      }
+    },
+    {
+      "id": "careops-process",
+      "sourceTrack": "conductor/tracks/suite_process_migration_20261018/index.md",
+      "gates": {
+        "M0": "complete",
+        "M1": "complete",
+        "M2": "open",
+        "M3": "open",
+        "M4": "open",
+        "M5": "open",
+        "M6": "open",
+        "M7": "open"
+      }
+    },
+    {
+      "id": "careops-incidents",
+      "sourceTrack": "conductor/tracks/suite_incidents_migration_20261018/index.md",
+      "gates": {
+        "M0": "complete",
+        "M1": "complete",
+        "M2": "open",
+        "M3": "open",
+        "M4": "open",
+        "M5": "open",
+        "M6": "open",
+        "M7": "open"
+      }
+    },
+    {
+      "id": "careops-costing",
+      "sourceTrack": "conductor/tracks/suite_costing_migration_20261018/index.md",
+      "gates": {
+        "M0": "complete",
+        "M1": "complete",
+        "M2": "open",
+        "M3": "open",
+        "M4": "open",
+        "M5": "open",
+        "M6": "open",
+        "M7": "open"
+      }
+    },
+    {
+      "id": "careops-finance",
+      "sourceTrack": "conductor/tracks/suite_finance_migration_20261018/index.md",
+      "gates": {
+        "M0": "complete",
+        "M1": "complete",
+        "M2": "open",
+        "M3": "open",
+        "M4": "open",
+        "M5": "open",
+        "M6": "open",
+        "M7": "open"
+      }
+    },
+    {
+      "id": "careops-legacy-migration",
+      "sourceTrack": "conductor/tracks/legacy_migration_admission_20261211/index.md",
+      "gates": {
+        "M0": "complete",
+        "M1": "complete",
+        "M2": "open",
+        "M3": "open",
+        "M4": "open",
+        "M5": "open",
+        "M6": "open",
+        "M7": "open"
+      }
+    }
+  ]
+}
