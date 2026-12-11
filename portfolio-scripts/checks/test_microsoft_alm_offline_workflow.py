@@ -20,6 +20,7 @@ FIXTURE = {
         {'run': 'node --test harness/powerquery/qualify.test.cjs'},
         {'working-directory': 'modules/careops-rims',
          'run': 'node --test tests/test_m365_qualified.mjs tests/test_m365_workload_lock.mjs tests/test_sharepoint_change_log_read.mjs tests/test_grants_monitor_compatibility.mjs'},
+        {'run': 'sudo apt-get update\nsudo apt-get install -y --no-install-recommends ffmpeg\n'},
         {'working-directory': 'conductor/tracks/clinical_dictation_20261211',
          'run': 'node --test cd01/submission.test.mjs cd02/worklist.test.mjs cd03/review.test.mjs cd04/assurance.test.mjs cd05/pilot.test.mjs cd06/media.test.mjs cd07/transcription.test.mjs cd07/exchange.test.mjs'},
     ]}},

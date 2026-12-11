@@ -11,7 +11,7 @@ import hashlib
 import io
 import json
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import datetime, timedelta
 from functools import cache
 from pathlib import Path
@@ -247,7 +247,7 @@ def snapshot_projection(observations: Iterable[dict[str, object]]) -> dict[str, 
     return members
 
 
-def restore_projection(members: dict[str, bytes]) -> list[dict[str, object]]:
+def restore_projection(members: Mapping[str, object]) -> list[dict[str, object]]:
     """Verify canonical bytes and rederive the projection; never write to a tenant.
 
     The package must be obtained from a trusted recovery location. Internal
@@ -256,10 +256,11 @@ def restore_projection(members: dict[str, bytes]) -> list[dict[str, object]]:
     names = {"observations.json", "agreements.json", "agreements.csv", "manifest.json"}
     if set(members) != names or any(not isinstance(data, bytes) for data in members.values()):
         raise ValueError("Incomplete projection snapshot")
+    verified = cast(Mapping[str, bytes], members)
     # ponytail: this is a bounded in-memory reference, not a streaming backup service.
-    if sum(map(len, members.values())) > MAX_SNAPSHOT_BYTES:
+    if sum(map(len, verified.values())) > MAX_SNAPSHOT_BYTES:
         raise ValueError("Projection snapshot exceeds reference size bound")
-    rows = json.loads(members["observations.json"])
+    rows = json.loads(verified["observations.json"])
     if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
         raise ValueError("Snapshot observations must be objects")
     candidate = cast(list[dict[str, object]], rows)
