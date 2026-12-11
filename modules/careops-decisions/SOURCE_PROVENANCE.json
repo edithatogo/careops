@@ -3353,7 +3353,9 @@
     "powerplatform/native/DataverseIdentity/CallerResolver.cs": {
       "sha256": "9506474afe743e28a7ffe9d1806f8f836aaec0e92dcbd18a63ab7e94919d9291"
     },
-    "powerplatform/native/DataverseIdentity/CareOps.Decisions.DataverseIdentity.csproj": "511d5650ea6a37e341a5caaecfb99553cc3f6f97ea8880a38ad3e91323f3aa55",
+    "powerplatform/native/DataverseIdentity/CareOps.Decisions.DataverseIdentity.csproj": {
+      "sha256": "511d5650ea6a37e341a5caaecfb99553cc3f6f97ea8880a38ad3e91323f3aa55"
+    },
     "powerplatform/native/DataverseIdentity/ConfirmationSourceSchema.cs": {
       "sha256": "53064bb1d4d392d13d8f5a70ffd122bf0304208f36dccbec314f915798ff66a8"
     },
@@ -3417,7 +3419,9 @@
     "powerplatform/native/DataverseIdentity/own-decision-receipt.md": {
       "sha256": "772395d0ca8f0711bd19f21a8edf7f00b8e433371e73cf66e1caf547c3f7ba51"
     },
-    "powerplatform/native/DataverseIdentity/packages.lock.json": "5753a58b91312b9e9df169af056c515fcd36e4f4c01bd99799719eed62bd3767",
+    "powerplatform/native/DataverseIdentity/packages.lock.json": {
+      "sha256": "a5a17d6f4c6be744e08040c2420d2b94d0cc54366c6b8d6612965974f12fb927"
+    },
     "powerplatform/native/DataverseIdentity/qualification.md": {
       "sha256": "19a9f4bf2ebd3718aa8555fe5b0fe87062021d8a1cab1d07fbcb647bba0e0116"
     },
@@ -3427,7 +3431,9 @@
     "powerplatform/native/DataverseIdentity/register-read.md": {
       "sha256": "aa96e45fcc347882542aac434a885182e7186f03f7c1d7d7ed03e6b63375724a"
     },
-    "powerplatform/native/RegisterSchema/CareOps.Decisions.RegisterSchema.csproj": "88376a4d8ed3cb42f802f2fe582fce6307bb7ec8123c1dfbeae708f0e7873d09",
+    "powerplatform/native/RegisterSchema/CareOps.Decisions.RegisterSchema.csproj": {
+      "sha256": "88376a4d8ed3cb42f802f2fe582fce6307bb7ec8123c1dfbeae708f0e7873d09"
+    },
     "powerplatform/native/RegisterSchema/DecisionAppend.Ownership.cs": {
       "sha256": "14bf8e95d26549b6a478389ba047ca15584cf71bb7ab89fff146e9e32a0ce7c3"
     },
@@ -3500,7 +3506,9 @@
     "powerplatform/native/RegisterSchema/owned-decision-confirmation.md": {
       "sha256": "45977259f8281cee7b9123bf6c6c5d6c0447583ed5dcd7b4c3b26ad8b245de9d"
     },
-    "powerplatform/native/RegisterSchema/packages.lock.json": "0484b3b8d3ce424a6c4b9430e07dfc71220a42307ae71f2ab4cdd42785eec808",
+    "powerplatform/native/RegisterSchema/packages.lock.json": {
+      "sha256": "0484b3b8d3ce424a6c4b9430e07dfc71220a42307ae71f2ab4cdd42785eec808"
+    },
     "powerplatform/native/RegisterSchema/recorded-scope-projection.md": {
       "sha256": "ddf67fde35f2e264b7e3d2dafaad337a674ab396e9e4880014a92c056dbb035a"
     },
@@ -5106,7 +5114,9 @@
     "tests/native_identity/ResolverTests.cs": {
       "sha256": "8a3d6041a37048998af0eba6a80d941bbc325c4dd22eed787b26f9d6d1027931"
     },
-    "tests/native_identity/packages.lock.json": "1cb352249f88dd8c6db5929ba749377b30c90a2f3c683f02ba979e640bc34a41",
+    "tests/native_identity/packages.lock.json": {
+      "sha256": "93e10eadbf7d5de9c48f74578a663e76704a08d7555f7eb13abfac15420844ab"
+    },
     "tests/native_register_schema/DecisionAppendTests.cs": {
       "sha256": "b550f4b3df4572145ee6e5db2d6e3c4cece3dfe4401d29c4485b1c619a771a7a"
     },
@@ -5164,7 +5174,9 @@
     "tests/native_register_schema/VersionedScopeReaderTests.cs": {
       "sha256": "704db1a6cf7dfc1e775af97041fb5d5b00c5ccfc7f80ca38ce3aa773e91e2ae1"
     },
-    "tests/native_register_schema/packages.lock.json": "793149a63a2bac7ab99a6cffc8cf07382ea005e1f631a10dd25b4f70d3b76315",
+    "tests/native_register_schema/packages.lock.json": {
+      "sha256": "3973f1d7b644dbbae1929f525f79234e990308beebe8ec6000f756997a0c80d2"
+    },
     "tests/powerapps/DecisionsWorkspace.testplan.yaml": {
       "sha256": "b6a6ab523536f611baf0fb15406d2083ab70ffe02a70b91327a8d793b137ee17"
     },

@@ -24,7 +24,8 @@ def observation(letter: str, *, source: str = "platform", subject: str = "envelo
                 identity: str = "verified-origin") -> dict[str, object]:
     return {
         "schemaVersion": 1, "source": source, "sourceScope": key("b"),
-        "observationKey": key(letter), "accountKey": key(account) if account else None,
+        "observationKey": key(letter),
+        "accountKey": key(account) if account is not None and account != "" else None,
         "envelopeKey": key("e"), "identityBasis": identity, "subjectKind": subject,
         "status": status, "eventAt": f"2026-01-{day:02d}T00:00:00Z",
         "observedAt": "2026-01-05T00:00:00Z",
@@ -239,7 +240,7 @@ class ProjectionSnapshotTests(unittest.TestCase):
 
     def test_restore_rejects_bad_types_nonobject_rows_and_oversized_package(self) -> None:
         snapshot = snapshot_projection([observation("1")])
-        wrong_type = cast(dict[str, bytes], {**snapshot, "manifest.json": "not bytes"})
+        wrong_type = {**snapshot, "manifest.json": "not bytes"}
         with self.assertRaises(ValueError):
             restore_projection(wrong_type)
         for raw in (b"{}", b"[1]"):
