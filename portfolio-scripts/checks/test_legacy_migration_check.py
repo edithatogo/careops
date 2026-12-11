@@ -42,6 +42,10 @@ class LegacyMigrationCheckTests(unittest.TestCase):
             lambda p: p.__setitem__('dryRun', False),
             lambda p: p['fieldMapping'].pop('ReviewDueDate'),
             lambda p: p.__setitem__('reconciledCount', 11),
+            lambda p: (p.pop('sourceCount'), p.pop('reconciledCount')),
+            lambda p: (p.__setitem__('sourceCount', -1), p.__setitem__('reconciledCount', -1)),
+            lambda p: (p.__setitem__('sourceCount', '12'), p.__setitem__('reconciledCount', '12')),
+            lambda p: (p.__setitem__('sourceCount', True), p.__setitem__('reconciledCount', True)),
         ):
             bad = copy.deepcopy(VALID_PACKET)
             mutator(bad)

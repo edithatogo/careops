@@ -18,6 +18,13 @@ def validate_packet(packet: dict[str, Any]) -> dict[str, Any]:
         raise ValueError('All sourceFields must be explicitly mapped')
     if not set(mapping.values()).issubset(target_fields):
         raise ValueError('Mapped target fields must exist in targetFields')
-    if packet.get('sourceCount') != packet.get('reconciledCount'):
-        raise ValueError('Source and reconciled record counts must match')
+    source_count = packet.get('sourceCount')
+    reconciled_count = packet.get('reconciledCount')
+    if (
+        type(source_count) is not int
+        or type(reconciled_count) is not int
+        or source_count < 0
+        or source_count != reconciled_count
+    ):
+        raise ValueError('Source and reconciled counts must be equal non-negative integers')
     return {'passed': True, 'mappedCount': len(mapping)}
