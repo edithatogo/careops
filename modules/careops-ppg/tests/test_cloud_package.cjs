@@ -1,6 +1,9 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),cp=require('node:child_process');
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),cp=require('node:child_process'),path=require('node:path');
 const {stripTypeScriptTypes}=require('node:module');
+const python=path.resolve('.venv/bin/python');
+const qualified=cp.spawnSync(python,['-I','-c',"import pathlib,sys; assert sys.version_info[:3] == (3,15,1); assert pathlib.Path(sys.prefix).resolve() == pathlib.Path('.venv').resolve()"],{encoding:'utf8',timeout:5000});
+assert.equal(qualified.status,0,qualified.stderr || String(qualified.error));
 const source=fs.readFileSync('scripts/ppg_cloud_package.ts','utf8');
 const ctx={};vm.createContext(ctx);vm.runInContext(stripTypeScriptTypes(source),ctx);
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -12,7 +15,7 @@ for(const items of [[],members]){
  assert.equal(JSON.stringify(ctx.main(null,JSON.stringify(job),JSON.stringify(items.map(m=>({path:m.path,base64:m.bytes.toString('base64')}))))),JSON.stringify(first));
  assert.equal(first.zipBase64,again.zipBase64);assert.equal(first.packageSHA256,hash(Buffer.from(first.zipBase64,'base64')));
  assert.equal(first.memberCount,items.length+1);assert.equal(first.sent,false);assert.equal(first.sourceWrites,false);
- const independent=cp.spawnSync('python3',['-c',`
+ const independent=cp.spawnSync(python,['-c',`
 import sys,json,base64,zipfile,io,hashlib
 x=json.load(sys.stdin);raw=base64.b64decode(x['result']['zipBase64']);z=zipfile.ZipFile(io.BytesIO(raw))
 assert z.testzip() is None
@@ -24,7 +27,7 @@ for name,data in expected.items():
 p=json.loads(z.read('package-provenance.json'))
 assert p['job']==x['job'] and p['policyApproved'] is False
 print('independent ZIP CRC, exact membership, bytes and provenance passed')
-`],{input:JSON.stringify({result:first,job,members:items.map(m=>({path:m.path,base64:m.bytes.toString('base64')}))}),encoding:'utf8'});
+`],{input:JSON.stringify({result:first,job,members:items.map(m=>({path:m.path,base64:m.bytes.toString('base64')}))}),encoding:'utf8',timeout:30000});
  assert.equal(independent.status,0,independent.stderr);
 }
 for(const name of ['../escape','/absolute','a/../b','a\\b','a//b','a:stream','tail.','dir/space ','package-provenance.json']){
@@ -49,7 +52,7 @@ existingJob.authoringProvenance={status:'unknown',generationReceipt:null};
 existingJob.members.forEach((m,i)=>m.role=format.archive.requiredMemberRoles[i]);
 const existingResult=pack(existingJob,existingItems);
 assert.equal(existingResult.schemaVersion,2);assert.equal(existingResult.wordGenerationPerformed,false);
-const existingReadback=cp.spawnSync('python3',['-c',`
+const existingReadback=cp.spawnSync(python,['-c',`
 import sys,json,base64,zipfile,io
 x=json.load(sys.stdin);z=zipfile.ZipFile(io.BytesIO(base64.b64decode(x['result']['zipBase64'])))
 assert z.testzip() is None
@@ -61,7 +64,7 @@ assert p['job']['assemblyTemplateSHA256']==x['formatSHA256']
 assert 'templateVersion' not in p['job'] and 'templateSHA256' not in p['job']
 assert p['policyApproved'] is False
 `],{input:JSON.stringify({result:existingResult,formatSHA256:hash(formatBytes),
- members:existingItems.map(m=>({path:m.path,base64:m.bytes.toString('base64')}))}),encoding:'utf8'});
+ members:existingItems.map(m=>({path:m.path,base64:m.bytes.toString('base64')}))}),encoding:'utf8',timeout:30000});
 assert.equal(existingReadback.status,0,existingReadback.stderr);
 for(const mutate of [j=>delete j.assemblyTemplateVersion,j=>delete j.assemblyTemplateSHA256,
  j=>j.assemblyTemplateSHA256='0'.repeat(64),j=>j.provenanceMode='word-generation',
@@ -90,14 +93,14 @@ assert.throws(()=>pack(make(nearLimit),nearLimit),/complete_package_oversize/);
 const acceptedLarge=[{path:'large.bin',bytes:Buffer.alloc(1995000,0xa5)}];
 const acceptedLargeResult=pack(make(acceptedLarge),acceptedLarge);
 assert.equal(acceptedLargeResult.packageSHA256,hash(Buffer.from(acceptedLargeResult.zipBase64,'base64')));
-const largeReadback=cp.spawnSync('python3',['-c',`
+const largeReadback=cp.spawnSync(python,['-c',`
 import sys,json,base64,zipfile,io
 r=json.load(sys.stdin);z=zipfile.ZipFile(io.BytesIO(base64.b64decode(r['zipBase64'])))
 assert z.testzip() is None
 assert z.read('large.bin') == bytes([0xa5])*1995000
 assert set(z.namelist()) == {'large.bin','package-provenance.json'}
 assert json.loads(z.read('package-provenance.json'))['status'] == 'DRAFT / HUMAN CHECK REQUIRED'
-`],{input:JSON.stringify(acceptedLargeResult),encoding:'utf8'});
+`],{input:JSON.stringify(acceptedLargeResult),encoding:'utf8',timeout:30000});
 assert.equal(largeReadback.status,0,largeReadback.stderr);
 console.log('Passed: deterministic cloud ZIP, independent CRC/membership/byte/hash readback, empty/multiple/Unicode/binary members, malformed content, path/collision, identity, UTC and bounded envelopes. Native Office Script execution not claimed.');
 // Cover envelope uses the existing two-parameter native connector contract.

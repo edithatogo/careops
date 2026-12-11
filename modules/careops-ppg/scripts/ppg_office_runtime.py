@@ -19,7 +19,10 @@ def build(output,source_system='example-ppg-register'):
     for profile in manifest['profiles']:
         body=(ROOT/profile['source']).read_text()
         if hashlib.sha256(body.encode()).hexdigest()!=profile['sourceSHA256']:raise ValueError('Script source changed: '+profile['key'])
-        if profile['key']=='catalogue':body=body.replace('"example-ppg-register"',json.dumps(source_system))
+        if profile['key']=='catalogue':
+            placeholder='ledger.sourceSystemId !== "example-ppg-register"'
+            if body.count(placeholder)!=1:raise ValueError('Catalogue source identity placeholder must occur exactly once')
+            body=body.replace(placeholder,'ledger.sourceSystemId !== '+json.dumps(source_system),1)
         package=json.loads((ROOT/profile['metadata']).read_text());package['body']=body
         name='ppg-'+profile['key']+'.osts';(output/name).write_text(json.dumps(package))
         row={**profile,'script':name,'bodySHA256':hashlib.sha256(body.encode()).hexdigest()}

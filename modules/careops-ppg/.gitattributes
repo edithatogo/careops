@@ -5,3 +5,6 @@
 
 # Preserve the hash-pinned Office Script source byte-for-byte.
 tools/roles/role_projection.ts whitespace=-blank-at-eof
+
+# Preserve the previously issued, hash-pinned workflow guide byte-for-byte.
+docs/workflows/v1.0.0/operator-guide-download.md whitespace=-blank-at-eof

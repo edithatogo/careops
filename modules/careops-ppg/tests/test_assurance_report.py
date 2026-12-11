@@ -11,6 +11,57 @@ report=importlib.util.module_from_spec(spec);spec.loader.exec_module(report)
 
 
 class AssuranceReport(unittest.TestCase):
+    def test_plan_receipts_need_all_declared_steps_in_order(self):
+        created = {'event': 'created', 'planSHA256': 'a' * 64, 'totalSteps': 2}
+        first = [{'event': 'started', 'index': 0, 'step': 'prepare', 'outputs': ['first']},
+                 {'event': 'completed', 'index': 0, 'step': 'prepare', 'outputs': {'first': 'b' * 64}}]
+        second = [{'event': 'started', 'index': 1, 'step': 'report', 'outputs': ['second']},
+                  {'event': 'completed', 'index': 1, 'step': 'report', 'outputs': {'second': 'c' * 64}}]
+        cases = [
+            ([created, *first, *second], 'successful'),
+            ([created, *first], 'incomplete'),
+            ([{**created, 'totalSteps': True}, *first, *second], 'incomplete'),
+            ([{k: v for k, v in created.items() if k != 'totalSteps'}, *first, *second], 'incomplete'),
+            ([{k: v for k, v in created.items() if k != 'planSHA256'}, *first, *second], 'incomplete'),
+            ([{**created, 'planSHA256': 'invalid'}, *first, *second], 'incomplete'),
+            ([created, *second, *first], 'incomplete'),
+            ([created, *first, *second, *second], 'incomplete'),
+            ([created, *first, second[0], {**second[1], 'outputs': {}}], 'incomplete'),
+            ([created, *first, {**second[0], 'outputs': ['first']}, {**second[1], 'outputs': {'first': 'b' * 64}}], 'incomplete'),
+            ([created, *first, second[0], {**second[1], 'step': 'different'}], 'incomplete'),
+            ([created, *first, second[0], {**second[1], 'status': 'failed'}], 'incomplete'),
+            ([created, *first, {'event': 'refused', 'index': 1}], 'refused'),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            for index, (records, expected) in enumerate(cases):
+                with self.subTest(records=records):
+                    path = Path(tmp) / f'plan-{index}.jsonl'
+                    path.write_text(''.join(json.dumps(row) + '\n' for row in records))
+                    self.assertEqual(report.inspect_input(path)['outcome'], expected)
+
+    def test_command_exit_receipts_require_an_unambiguous_integer_zero(self):
+        cases = [
+            ({'state': 'command-exited', 'exitCode': 0}, 'successful'),
+            ({'state': 'command-exited', 'exitCode': 1}, 'incomplete'),
+            ({'state': 'command-exited', 'exitCode': False}, 'incomplete'),
+            ({'state': 'command-exited'}, 'incomplete'),
+            ({'event': 'command-exited', 'exitCode': 0}, 'successful'),
+            ({'event': 'command-exited', 'exitCode': False}, 'incomplete'),
+            ({'event': 'failed', 'state': 'command-exited', 'exitCode': 0}, 'incomplete'),
+            ({'event': 'command-exited', 'state': 'failed', 'exitCode': 0}, 'incomplete'),
+            ({'state': 'command-exited', 'exitCode': 0, 'status': 'cancelled'}, 'incomplete'),
+            ({'state': 'command-exited', 'exitCode': 0, 'status': 'unknown'}, 'incomplete'),
+            ({'state': 'command-exited', 'exitCode': 0, 'status': 'REFUSED'}, 'refused'),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            for index, (terminal, expected) in enumerate(cases):
+                with self.subTest(terminal=terminal):
+                    path = Path(tmp) / f'{index}.jsonl'
+                    path.write_text(json.dumps({'state': 'started'}) + '\n' + json.dumps(terminal) + '\n')
+                    item = report.inspect_input(path)
+                    self.assertEqual(item['outcome'], expected)
+                    self.assertEqual(item['humanAcceptance'], 'not assessed by CLI receipts')
+
     def test_success_refusal_and_incomplete_are_separate(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)

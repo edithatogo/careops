@@ -3,18 +3,46 @@ title = "careops-ppg secret scanning"
 [extend]
 useDefault = true
 
-# Deterministic identity-exception hash in two fictional fixtures; not a credential.
-[[allowlists]]
-description = "Exact fictional exception fingerprint"
-condition = "AND"
-paths = ['''^templates/identity-resolution/(proposal|report)\.json$''']
-regexTarget = "line"
-regexes = ['''"exceptionKey": "4835789178d9658ad7ac55fabbecb44dc3cd125e122b656af4d66e1108b1cb2e"''']
+[[rules]]
+id = "generic-api-key"
 
-# Public semantic edition key shared by the source vocabulary and fictional example.
-[[allowlists]]
-description = "Reviewed AMC PGY1 framework edition identifier"
-condition = "AND"
-paths = ['''^config/accreditation-scheme-vocabularies-v1\.json$''', '''^tests/fixtures/accreditation/pmaq-pgy1\.json$''']
-regexTarget = "line"
-regexes = ['''^\s*"[Ff]rameworkKey": "amc-prevocational-pgy1-s2-2022",?\s*$''']
+  [[rules.allowlists]]
+  description = "Exact fictional exception fingerprint"
+  condition = "AND"
+  paths = ['''^templates/identity-resolution/(proposal|report)\.json$''']
+  regexTarget = "secret"
+  regexes = ['''^4835789178d9658ad7ac55fabbecb44dc3cd125e122b656af4d66e1108b1cb2e$''']
+
+  [[rules.allowlists]]
+  description = "Public semantic edition key in its two source fixtures"
+  condition = "AND"
+  paths = ['''^config/accreditation-scheme-vocabularies-v1\.json$''', '''^tests/fixtures/accreditation/pmaq-pgy1\.json$''']
+  regexTarget = "secret"
+  regexes = ['''^amc-prevocational-pgy1-s2-2022$''']
+
+[[rules]]
+id = "ppg-sharepoint-binding"
+description = "SharePoint site binding"
+regex = '''(?i)\b[a-z0-9-]+\.sharepoint\.com/(?:sites|teams)/[a-z0-9_-]+'''
+
+[[rules]]
+id = "ppg-dataverse-binding"
+description = "Dataverse tenant binding"
+regex = '''(?i)\b[a-z0-9-]+\.crm[0-9]*\.dynamics\.com\b'''
+
+[[rules]]
+id = "ppg-operational-email"
+description = "Government operational email address"
+regex = '''(?i)\b[a-z0-9._%+-]+@[a-z0-9.-]+\.gov\.au\b'''
+
+[[rules]]
+id = "ppg-native-binding-id"
+description = "Identifier in native binding context"
+regex = '''(?i)\b(?:[a-z0-9_]*environment_?id|native_?(?:action|flow)_?id|native_?unique_?id|unique_?id|etag)\s*[:=]\s*["']?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'''
+
+  [[rules.allowlists]]
+  description = "One fictional UUID in four named test fixtures"
+  condition = "AND"
+  paths = ['''^tests/test_ai_evaluation\.py$''', '''^tests/test_native_cover_request\.cjs$''', '''^tests/test_saved_body_package\.cjs$''', '''^tests/test_versioned_publication\.py$''']
+  regexTarget = "match"
+  regexes = ['''(?i)^nativeUniqueId\s*=\s*['"]11111111-1111-4111-8111-111111111111$''']

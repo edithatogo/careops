@@ -1,6 +1,6 @@
 """Fictional tests for read-only Standard SharePoint page admission."""
 from copy import deepcopy
-from scripts.sharepoint_decisions_reader import qualify_pages
+from scripts.sharepoint_decisions_reader import qualify_meeting_pages, qualify_pages
 
 SITE = 'https://fictional-example.sharepoint.com/sites/governance'
 LIST = '11111111-1111-4111-8111-111111111111'
@@ -68,3 +68,45 @@ def test_malformed_page_list_id_fails_closed():
 
 def test_duplicate_native_item_id_across_forums_refused():
     assert qualify_pages([page([row('medication', 'a1'), row('quality', 'a1')], complete=True)], site_url=SITE, list_id=LIST, scope_ref='authorized-source-inventory')['state'] == 'blocked'
+
+
+def test_meeting_candidate_matches_every_frozen_field_without_asserting_authority():
+    frozen = {
+        'forum_ref': 'quality', 'record_id': 'a1', 'occurrence_ref': 'meeting-1',
+        'kind': 'action', 'status': 'open', 'version': '1.0',
+        'source_ref': 'minutes-1', 'source_revision': 'v1', 'owner_ref': None,
+        'due_date': None, 'completion_evidence_ref': None, 'native_item_id': 17, 'native_etag': '"1"',
+    }
+    params = {'site_url': SITE, 'list_id': LIST, 'scope_ref': 'authorized-source-inventory',
+              'forum_ref': 'quality', 'occurrence_ref': 'meeting-1', 'frozen_records': [frozen]}
+    original = deepcopy(params)
+    candidate = qualify_meeting_pages([page([row('quality')], complete=True)], **params)
+    assert candidate['state'] == 'read_candidate'
+    assert candidate['records'] == [frozen]
+    assert candidate['frozen_selection_matched'] is True
+    assert candidate['native_write_authorised'] is False
+    assert candidate['permissions_verified'] is False
+    assert candidate['source_authenticated'] is False
+    assert candidate['snapshot_freshness_verified'] is False
+    assert params == original
+
+    cases = [
+        ([page([row('quality'), row('quality')], complete=True)], 'DUPLICATE_REGISTER_IDENTITY'),
+        ([page([row('quality')], next_cursor='next')], 'INCOMPLETE_PAGES'),
+        ([page([], complete=True)], 'MISSING_FROZEN_ACTIONS'),
+        ([page([row('medication')], complete=True)], 'WRONG_OCCURRENCE_SCOPE'),
+        ([page([dict(row('quality'), OccurrenceRef='meeting-2')], complete=True)], 'WRONG_OCCURRENCE_SCOPE'),
+        ([page([dict(row('quality'), SourceRevision='v2')], complete=True)], 'STALE_SOURCE'),
+        ([page([row('quality', etag='"2"')], complete=True)], 'STALE_SOURCE'),
+        ([page([dict(row('quality'), Status='held')], complete=True)], 'SOURCE_FIELDS_CHANGED'),
+    ]
+    for pages, reason in cases:
+        assert qualify_meeting_pages(pages, **params) == {
+            'state': 'blocked', 'reason': reason, 'native_write_authorised': False,
+        }
+    assert qualify_meeting_pages([page([row('quality')], complete=True)],
+                                 **{**params, 'frozen_records': [frozen, frozen]})['reason'] == 'INVALID_FROZEN_RECORDS'
+    empty = qualify_meeting_pages([page([], complete=True)], **{**params, 'frozen_records': []})
+    assert empty['state'] == 'read_candidate'
+    assert empty['records'] == []
+    assert empty['permissions_verified'] is False

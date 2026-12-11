@@ -27,6 +27,7 @@ class ReleaseCandidateTests(unittest.TestCase):
             root.mkdir(parents=True, exist_ok=True)
             for name in ['README.md', 'NOTICE.md', 'AGENTS.md', 'requirements-xlsb.lock',
                          'requirements-atlas.lock', 'requirements-atlas-qualification.in',
+                         'requirements-bronze-geography.in', 'requirements-bronze-geography.lock',
                          'requirements-external-catalogue.in', 'requirements-external-catalogue.lock',
                          'requirements-external-catalogue-ci.in', 'requirements-external-catalogue-ci.lock']:
                 (root / name).write_text('Fictional project source fixture.\n')
@@ -48,6 +49,7 @@ class ReleaseCandidateTests(unittest.TestCase):
                 '.careops-security/LICENSE': b'Fictional retained licence\n',
                 '.githooks/pre-push': b'#!/bin/sh\nexit 0\n',
                 '.gitleaks.toml': b'title = \"Fictional source scan\"\n',
+                '.gitleaksignore': b'',
                 'renovate.json': b'{}\n',
             }
             for name, data in security_files.items():
@@ -90,6 +92,8 @@ class ReleaseCandidateTests(unittest.TestCase):
                 self.assertEqual(bundle.read('NOTICE.md'), (root / 'NOTICE.md').read_bytes())
                 self.assertEqual(bundle.read('requirements-xlsb.lock'), (root / 'requirements-xlsb.lock').read_bytes())
                 for name in ['requirements-atlas.lock', 'requirements-atlas-qualification.in', '.python-version-atlas']:
+                    self.assertEqual(bundle.read(name), (root / name).read_bytes())
+                for name in ['requirements-bronze-geography.in', 'requirements-bronze-geography.lock']:
                     self.assertEqual(bundle.read(name), (root / name).read_bytes())
                 self.assertEqual(bundle.read('templates/review-package.md'), (root / 'templates/review-package.md').read_bytes())
                 for name in ['.careops/module.json', 'conductor/index.md', 'conductor/suite-delivery.md', '.python-version', '.node-version']:

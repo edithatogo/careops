@@ -10,7 +10,7 @@ import json
 import re
 from urllib.parse import urlsplit
 from uuid import UUID
-from scripts.meeting_register_projection import project_register
+from scripts.meeting_register_projection import FIELDS as PROJECT_FIELDS, project_register
 
 PAGE = frozenset({'site_url', 'list_id', 'scope_ref', 'cursor', 'next_cursor', 'complete', 'items'})
 FIELDS = frozenset({'ForumRef', 'RecordRef', 'OccurrenceRef', 'Kind', 'Status',
@@ -130,3 +130,39 @@ def qualify_pages(pages, *, site_url, list_id, scope_ref):
             'native_write_authorised': False, 'permissions_verified': False,
             'source_authenticated': False, 'snapshot_freshness_verified': False,
             'governance_authority_verified': False}
+
+
+def qualify_meeting_pages(pages, *, site_url, list_id, scope_ref, forum_ref, occurrence_ref, frozen_records):
+    """Compare one meeting with caller-supplied frozen records.
+
+    The caller must independently establish the frozen records' provenance and
+    native access. This comparison does not establish either.
+    """
+    frozen_fields = PROJECT_FIELDS | {'native_item_id', 'native_etag'}
+    if (not _ref(forum_ref) or not _ref(occurrence_ref)
+            or not isinstance(frozen_records, list) or len(frozen_records) > MAX_ITEMS):
+        return _blocked('INVALID_MEETING_BINDING')
+    expected = {}
+    for record in frozen_records:
+        if (not isinstance(record, dict) or set(record) != frozen_fields
+                or not _ref(record['record_id']) or record['record_id'] in expected
+                or record['forum_ref'] != forum_ref or record['occurrence_ref'] != occurrence_ref):
+            return _blocked('INVALID_FROZEN_RECORDS')
+        expected[record['record_id']] = record
+
+    candidate = qualify_pages(pages, site_url=site_url, list_id=list_id, scope_ref=scope_ref)
+    if candidate['state'] != 'read_candidate':
+        return candidate
+    records = candidate['records']
+    if any(row['forum_ref'] != forum_ref or row['occurrence_ref'] != occurrence_ref for row in records):
+        return _blocked('WRONG_OCCURRENCE_SCOPE')
+    if {row['record_id'] for row in records} != set(expected):
+        return _blocked('MISSING_FROZEN_ACTIONS')
+    edition_fields = ('source_ref', 'source_revision', 'version', 'native_item_id', 'native_etag')
+    for row in records:
+        original = expected[row['record_id']]
+        if any(row[field] != original[field] for field in edition_fields):
+            return _blocked('STALE_SOURCE')
+        if row != original:
+            return _blocked('SOURCE_FIELDS_CHANGED')
+    return {**candidate, 'frozen_selection_matched': True}

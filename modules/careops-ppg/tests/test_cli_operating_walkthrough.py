@@ -61,6 +61,14 @@ class OperatingWalkthrough(unittest.TestCase):
                               '--output', root / 'partial-status.md')
             self.assertEqual(status.returncode, 0, status.stderr)
             self.assertIn('| Incomplete | 1 |', (root / 'partial-status.md').read_text())
+            tampered = root / 'tampered.jsonl'
+            tampered.write_text(''.join(json.dumps({**row, 'totalSteps': 1} if i == 0 else row) + '\n'
+                                        for i, row in enumerate(events)))
+            tampered_before = tampered.read_bytes()
+            rejected = self.cli('--plan', plan_path, '--state', tampered, '--resume')
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertIn('step count', rejected.stderr)
+            self.assertEqual(tampered.read_bytes(), tampered_before)
             copy.write_bytes(b'FICTIONAL deliberate edit\n')
             edited_hash = hashlib.sha256(copy.read_bytes()).hexdigest()
             refused = self.cli('--plan', plan_path, '--state', journal, '--resume')

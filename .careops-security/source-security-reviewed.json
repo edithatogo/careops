@@ -8488,6 +8488,47 @@
       "sha256": "785349e63d0a499638bc86e1600bd70cc1c2ab447868bf38b5643d9108b7dad0",
       "reason": "The workflow sets the tool variables only after release archive checksum verification. Project data supplies an absolute item path while the item kind determines the argument flags.",
       "reviewer": "Codex independent source review"
+    },
+    {
+      "path": "modules/careops-ppg/scripts/ppg_workbench.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 157,
+      "sha256": "ece3dcec5f4edea5a75d8f80c99f2e827e68b84da2e7d091253cacb7755283a8",
+      "reason": "Inspected argument-vector invocation (shell=False) of fixed step commands from STEPS mapping.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "modules/careops-ppg/scripts/ppg_workbench.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 159,
+      "sha256": "ece3dcec5f4edea5a75d8f80c99f2e827e68b84da2e7d091253cacb7755283a8",
+      "reason": "Inspected argument-vector invocation (shell=False) of fixed step commands from STEPS mapping.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "modules/careops-ppg/scripts/ppg_workbench.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 223,
+      "sha256": "ece3dcec5f4edea5a75d8f80c99f2e827e68b84da2e7d091253cacb7755283a8",
+      "reason": "Inspected argument-vector invocation (shell=False) of fixed step commands from STEPS mapping.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "modules/careops-ppg/tests/test_cli_operating_walkthrough.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 16,
+      "sha256": "e258fadaeaea2d8b6b4c53f6812337c2fb783cff0dd0b3a19af74e59fab8b707",
+      "reason": "Unit test invoking local ppg_workbench.py with fixed argument vector and shell=False.",
+      "reviewer": "codex"
+    },
+    {
+      "path": "modules/careops-ppg/tests/test_release_candidate.py",
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "line": 73,
+      "sha256": "b6e9155c18b6db78a1f8937acd0c566c4913323a5dbf9634252c12a08ac42b8c",
+      "reason": "Unit test invoking local build_release_candidate.py with fixed argument vector and shell=False.",
+      "reviewer": "codex"
     }
-  ]
+  ],
+  "reviewed": []
 }

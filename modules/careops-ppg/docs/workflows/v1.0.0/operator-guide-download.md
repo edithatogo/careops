@@ -688,3 +688,4 @@ Detailed instructions (repository reference) · [Editable diagram](unattended-pa
 - **atlas-adapter:** Fictional local adapter; hosted/real-data integration unqualified. Evidence (repository reference).
 
 For historical qualification precedence and release maintenance, see documentation baseline (repository reference).
+

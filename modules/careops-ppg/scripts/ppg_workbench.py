@@ -93,7 +93,7 @@ def _open_state(path, plan, plan_hash, resume):
     if not resume:
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, 'wb') as receipt:
-            receipt.write(_json_line({'schemaVersion': 1, 'planSHA256': plan_hash, 'cwd': str(Path.cwd()), 'event': 'created', 'utc': datetime.now(timezone.utc).isoformat()}))
+            receipt.write(_json_line({'schemaVersion': 1, 'planSHA256': plan_hash, 'totalSteps': len(plan['steps']), 'cwd': str(Path.cwd()), 'event': 'created', 'utc': datetime.now(timezone.utc).isoformat()}))
             receipt.flush()
             os.fsync(receipt.fileno())
         return path, 0
@@ -101,6 +101,8 @@ def _open_state(path, plan, plan_hash, resume):
     events = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
     if not events or events[0].get('schemaVersion') != 1 or events[0].get('planSHA256') != plan_hash:
         raise ValueError('Resume state is empty or belongs to a different plan')
+    if 'totalSteps' in events[0] and (type(events[0]['totalSteps']) is not int or events[0]['totalSteps'] != len(plan['steps'])):
+        raise ValueError('Resume receipt step count does not match the original plan')
     if events[0].get('cwd') != str(Path.cwd()):
         raise ValueError('Resume must use the same working directory as the original run')
     if events[-1].get('event') == 'started':
@@ -132,6 +134,9 @@ def run_plan(plan_path, state_path, resume=False):
     plan, plan_hash = _load_plan(plan_path)
     state_path, start = _open_state(state_path, plan, plan_hash, resume)
     total = len(plan['steps'])
+    if start == total:
+        print(f'Plan: {plan_path}\nRun receipt: {state_path}\nResume point: all {total} stages already complete', file=sys.stderr)
+        return 0
     print(f'Plan: {plan_path}\nRun receipt: {state_path}\nResume point: stage {start + 1} of {total}', file=sys.stderr)
     for index in range(start, total):
         item = plan['steps'][index]

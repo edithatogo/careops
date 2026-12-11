@@ -15,6 +15,27 @@ class OfficeInstallation(unittest.TestCase):
   with tempfile.TemporaryDirectory() as t:
    p=Path(t)/'.local/assets';m=build(p,'fictional-source');self.assertEqual(len(m['profiles']),7);self.assertEqual(len(m['assets']),13);j=json.loads((p/'ppg-catalogue.osts').read_text());self.assertIn('ledger.sourceSystemId !== "fictional-source"',j['body']);self.assertNotIn('example-ppg-register',j['body'])
 
+ def test_catalogue_binding_requires_one_identity_guard(self):
+  import hashlib
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as t:
+   root=Path(t);(root/'config').mkdir();(root/'metadata.json').write_text('{}')
+   guard='ledger.sourceSystemId !== "example-ppg-register"'
+   for index,body in enumerate(('missing',guard+'\n'+guard,guard+'\nconst label = "example-ppg-register";')):
+    (root/'source.ts').write_text(body)
+    profile={'key':'catalogue','source':'source.ts','metadata':'metadata.json','sourceSHA256':hashlib.sha256(body.encode()).hexdigest(),'host':'isolated-source-copy'}
+    (root/'config/product-office-scripts.json').write_text(json.dumps({'profiles':[profile]}))
+    output=root/'.local'/str(index)
+    with patch('scripts.ppg_office_runtime.ROOT',root):
+     if index<2:
+      with self.assertRaisesRegex(ValueError,'placeholder must occur exactly once'):build(output,'fictional-source')
+      self.assertFalse((output/'runtime.json').exists())
+     else:
+      build(output,'fictional-source')
+      result=json.loads((output/'ppg-catalogue.osts').read_text())['body']
+      self.assertIn('ledger.sourceSystemId !== "fictional-source"',result)
+      self.assertIn('const label = "example-ppg-register";',result)
+
  def test_scratch_host_rejects_added_cells(self):
   import io,zipfile
   from scripts.ppg_office_runtime import blank_workbook

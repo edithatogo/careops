@@ -11,9 +11,11 @@ none is a universal, tenant-qualified installer for the whole suite.
 
 `portfolio-scripts/standard_bootstrap.py` now compiles the catalogue design into
 a Microsoft site script, a desired inventory, a human-readable CSV column
-dictionary and a plan of remaining native checks. It is offline and standard
-library only. The catalogue is the first supported adapter. Other modules are
-not silently installed or falsely marked provisionable.
+dictionary and a plan of remaining native checks. It runs offline and uses the
+locked `defusedcsv` package to protect spreadsheet exports. The catalogue is the
+first supported adapter. Other modules are not silently installed or falsely
+marked provisionable. CSV escaping does not guarantee safety across every
+spreadsheet import or save workflow.
 
 ## Generate the package
 
@@ -22,6 +24,7 @@ From the repository root, select the exact Python pin and one module:
 ```sh
 uv venv --python 3.15.1 .venv-careops
 .venv-careops/bin/python --version
+uv pip install --python .venv-careops/bin/python --require-hashes -r requirements-ci.lock
 .venv-careops/bin/python portfolio-scripts/standard_bootstrap.py \
   --module careops-catalogue --output .local/catalogue-setup-001
 ```
