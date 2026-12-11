@@ -91,6 +91,18 @@
       "kind": "json-schema",
       "owner": "clinical-hub-core",
       "path": "portfolio/committee-packet-intake.schema.v1.json"
+    },
+    {
+      "id": "interests-declarations-schema-v1",
+      "kind": "json-schema",
+      "owner": "careops-interests",
+      "path": "portfolio/interests-declarations.schema.v1.json"
+    },
+    {
+      "id": "maturity-matrix-v1",
+      "kind": "inventory",
+      "owner": "portfolio",
+      "path": "portfolio/maturity-matrix.v1.json"
     }
   ]
 }
