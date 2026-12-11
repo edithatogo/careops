@@ -192,7 +192,8 @@ class SecurityGate(unittest.TestCase):
         workflow = yaml.safe_load((ROOT / '.github/workflows/security.yml').read_text())
         gate = workflow['jobs']['gate']
         self.assertEqual(set(gate['needs']), {'security', 'fuzz', 'source-security'})
-        script = next(step['run'] for step in gate['steps'] if 'run' in step)
+        script = next(step['run'] for step in gate['steps']
+                      if step.get('name') == 'Require all security jobs to succeed')
         for results, success in [('success,success,success', True), ('success,failure,success', False), ('skipped,success,success', False), ('success,success,cancelled', False)]:
             with self.subTest(results=results):
                 result = subprocess.run(['bash', '-euc', script], env={**os.environ, 'RESULTS': results}, capture_output=True)
