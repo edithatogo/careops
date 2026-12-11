@@ -8472,6 +8472,22 @@
       "sha256": "3289b94df445ea1ed596bb4004154c7ed9c3d9efbb8bc0b0203c94db9d2ff5cf",
       "reason": "Fixed argument-vector subprocess invocation with shell=False in repo audit helper.",
       "reviewer": "edithatogo"
+    },
+    {
+      "path": "scripts/pbi_project.py",
+      "line": 162,
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
+      "sha256": "785349e63d0a499638bc86e1600bd70cc1c2ab447868bf38b5643d9108b7dad0",
+      "reason": "The rule engine uses a resolved executable and fixed typed arguments with shell execution disabled. Its working directory is the qualified tool directory.",
+      "reviewer": "Codex independent source review"
+    },
+    {
+      "path": "scripts/pbi_project.py",
+      "line": 163,
+      "rule": "python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args",
+      "sha256": "785349e63d0a499638bc86e1600bd70cc1c2ab447868bf38b5643d9108b7dad0",
+      "reason": "The workflow sets the tool variables only after release archive checksum verification. Project data supplies an absolute item path while the item kind determines the argument flags.",
+      "reviewer": "Codex independent source review"
     }
   ]
 }

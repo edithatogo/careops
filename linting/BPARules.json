@@ -1,0 +1,74 @@
+[
+  {
+    "ID": "HIDE_RELATIONSHIP_KEYS",
+    "Name": "Hide keys on both ends of relationships",
+    "Category": "Model design",
+    "Description": "Hide relationship endpoints, declared keys and columns explicitly annotated ForeignKey=true.",
+    "Severity": 3,
+    "Scope": "DataColumn, CalculatedColumn, CalculatedTableColumn",
+    "Expression": "not IsHidden and (UsedInRelationships.Any() or IsKey or GetAnnotation(\"ForeignKey\") = \"true\")"
+  },
+  {
+    "ID": "MEASURE_FORMAT",
+    "Name": "Give every measure an explicit format",
+    "Category": "Measures",
+    "Description": "Supply a static or dynamic format string.",
+    "Severity": 3,
+    "Scope": "Measure",
+    "Expression": "String.IsNullOrWhiteSpace(FormatString) and String.IsNullOrWhiteSpace(FormatStringExpression)"
+  },
+  {
+    "ID": "MEASURE_DESCRIPTION",
+    "Name": "Describe every measure",
+    "Category": "Measures",
+    "Description": "Describe what the measure counts or calculates.",
+    "Severity": 3,
+    "Scope": "Measure",
+    "Expression": "String.IsNullOrWhiteSpace(Description)"
+  },
+  {
+    "ID": "AVOID_EARLIER",
+    "Name": "Replace EARLIER with an explicit variable",
+    "Category": "DAX",
+    "Description": "Capture the outer row value in a variable.",
+    "Severity": 3,
+    "Scope": "Measure, CalculatedColumn, CalculatedTable, CalculationItem",
+    "Expression": "Tokenize(false).Any(Type = EARLIER and Next != null and Next.Type = OPEN_PARENS)"
+  },
+  {
+    "ID": "FILTER_COLUMNS",
+    "Name": "Filter the required columns",
+    "Category": "DAX",
+    "Description": "Detect a physical table or ALL-family whole-table argument to FILTER. Prefer a column predicate or filter a column set.",
+    "Severity": 3,
+    "Scope": "Measure, CalculatedColumn, CalculatedTable, CalculationItem",
+    "Expression": "Model.Tables.Any(RegEx.IsMatch(RegEx.Replace(current.Expression, \"\\x22(?:[^\\x22]|\\x22\\x22)*\\x22|//[^\\r\\n]*|--[^\\r\\n]*|/\\*[\\s\\S]*?\\*/\", \" \"), \"(?i)\\bFILTER\\s*\\(\\s*(?:(?:ALL|ALLSELECTED|ALLNOBLANKROW)\\s*\\(\\s*)?(?:'\" + RegEx.Escape(Name.Replace(\"'\", \"''\")) + \"'|\" + RegEx.Escape(Name) + \")\\s*\\)?\\s*,\"))"
+  },
+  {
+    "ID": "DISCOURAGE_IMPLICIT_MEASURES",
+    "Name": "Discourage implicit measures",
+    "Category": "Model design",
+    "Description": "Enable the model setting so report authors use explicit measures.",
+    "Severity": 3,
+    "Scope": "Model",
+    "Expression": "not DiscourageImplicitMeasures"
+  },
+  {
+    "ID": "NO_DEFAULT_NUMERIC_AGGREGATION",
+    "Name": "Disable implicit aggregation on visible numeric columns",
+    "Category": "Model design",
+    "Description": "Set SummarizeBy to None and expose an explicit measure.",
+    "Severity": 3,
+    "Scope": "DataColumn, CalculatedColumn, CalculatedTableColumn",
+    "Expression": "not (IsHidden or Table.IsHidden) and (DataType = \"Int64\" or DataType = \"Decimal\" or DataType = \"Double\") and SummarizeBy <> \"None\""
+  },
+  {
+    "ID": "FIXED_DECIMAL_METRICS",
+    "Name": "Use fixed decimal for financial metrics",
+    "Category": "Data types",
+    "Description": "Use fixed decimal for monetary and fixed-precision quantities. Mark other fixed-precision metrics with the NumericKind=FixedDecimal annotation.",
+    "Severity": 3,
+    "Scope": "DataColumn, CalculatedColumn, CalculatedTableColumn, Measure",
+    "Expression": "DataType = \"Double\" and (RegEx.IsMatch(Name, \"(?i)(amount|price|cost|budget|revenue|expense|salary|payment|spend|turnover|balance|currency|profit|decimal|money)\") or (not String.IsNullOrEmpty(FormatString) and RegEx.IsMatch(FormatString, \"(?i)(\\p{Sc}|currency|\\b(?:AUD|USD|EUR|GBP|CAD|NZD)\\b)\")) or GetAnnotation(\"NumericKind\") = \"FixedDecimal\")"
+  }
+]

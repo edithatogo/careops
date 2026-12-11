@@ -1,0 +1,137 @@
+name: Power BI validation
+
+'on':
+  pull_request:
+  merge_group:
+  workflow_call:
+    inputs:
+      require_projects:
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pbip-validation-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  rules:
+    name: PBIP rules
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        id: runtime
+        with:
+          python-version: '3.15.1'
+      - name: Select verified repository-local Python
+        shell: pwsh
+        env:
+          SELECTED_PYTHON: ${{ steps.runtime.outputs.python-path }}
+          EXPECTED_PYTHON: '3.15.1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((Get-Content -Raw -LiteralPath .python-version).Trim() -ne $env:EXPECTED_PYTHON) {
+            throw 'Workflow Python version differs from the repository pin.'
+          }
+          $venv = Join-Path $env:GITHUB_WORKSPACE '.venv'
+          if (Get-Item -LiteralPath $venv -Force -ErrorAction SilentlyContinue) {
+            throw 'Refusing a pre-existing Python environment.'
+          }
+          & $env:SELECTED_PYTHON -I -m venv $venv
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & (Join-Path $venv 'Scripts/python.exe') -I -c @'
+          import os, platform, sys
+          from pathlib import Path
+          expected = Path(os.environ["GITHUB_WORKSPACE"]) / ".venv"
+          if platform.python_version() != os.environ["EXPECTED_PYTHON"] or sys.prefix == sys.base_prefix or Path(sys.prefix).resolve() != expected.resolve():
+              raise SystemExit("Expected the verified repository-local Python environment.")
+          print(sys.version)
+          '@
+          exit $LASTEXITCODE
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '10.0.404'
+      - name: Install verified CLI releases and run rule controls
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $python = Resolve-Path .venv/Scripts/python.exe
+          function Install-Tool($name, $uri, $hash, $executable) {
+            $zip = Join-Path $env:RUNNER_TEMP "$name.zip"
+            $dest = Join-Path $env:RUNNER_TEMP $name
+            Invoke-WebRequest -Uri $uri -OutFile $zip
+            if ((Get-FileHash -Algorithm SHA256 $zip).Hash -ne $hash) { throw "Invalid digest for $name" }
+            Expand-Archive -LiteralPath $zip -DestinationPath $dest
+            $matchesFound = @(Get-ChildItem -Path $dest -Recurse -File -Filter $executable)
+            if ($matchesFound.Count -ne 1) { throw "Expected one $executable" }
+            return $matchesFound[0].FullName
+          }
+          $env:PBI_TABULAR_EDITOR = Install-Tool TE2 'https://github.com/TabularEditor/TabularEditor/releases/download/2.29.0/TabularEditor.Portable.zip' 'c0d3a7abda4572baaf3aeedf9cb342ce7ad4d9840e6438d6b13df02267d308a4' 'TabularEditor.exe'
+          $env:PBI_INSPECTOR = Install-Tool Inspector 'https://github.com/NatVanG/fab-inspector/releases/download/v4.0.1/win-x64-CLI.zip' '00172e66599d83294ed3f6e2e9f042ba23079185dc338e493eef27d6ae96cb4e' 'PBIRInspectorCLI.exe'
+          "PBI_TABULAR_EDITOR=$env:PBI_TABULAR_EDITOR" >> $env:GITHUB_ENV
+          "PBI_INSPECTOR=$env:PBI_INSPECTOR" >> $env:GITHUB_ENV
+          & $python portfolio-scripts/run_tests.py --runner unittest --mode focused test_pbi_lint.py
+          exit $LASTEXITCODE
+      - name: Lint every release item
+        shell: pwsh
+        env:
+          REQUIRE_PROJECTS: ${{ inputs.require_projects || false }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!(Test-Path -LiteralPath src) -and $env:REQUIRE_PROJECTS -ne 'true' -and $env:BASE_SHA) {
+            $before = git ls-tree --name-only $env:BASE_SHA -- src
+            if ($LASTEXITCODE) { throw 'Could not inspect the base revision' }
+            if (!$before) {
+              Write-Output '::notice::Scaffold controls passed. Neither revision contains a src release.'
+              exit 0
+            }
+          }
+          & ./.venv/Scripts/python.exe scripts/pbi_project.py --lint
+          exit $LASTEXITCODE
+
+  tests:
+    name: PBIP pipeline tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        id: runtime
+        with:
+          python-version: '3.15.1'
+      - name: Select verified repository-local Python
+        shell: bash
+        env:
+          SELECTED_PYTHON: ${{ steps.runtime.outputs.python-path }}
+          EXPECTED_PYTHON: '3.15.1'
+        run: |
+          set -euo pipefail
+          test "$(cat .python-version)" = "$EXPECTED_PYTHON"
+          test ! -e .venv
+          test ! -L .venv
+          "$SELECTED_PYTHON" -I -m venv .venv
+          .venv/bin/python -I - <<'PYCODE'
+          import os, platform, sys
+          from pathlib import Path
+          expected = Path(os.environ["GITHUB_WORKSPACE"]) / ".venv"
+          if platform.python_version() != os.environ["EXPECTED_PYTHON"] or sys.prefix == sys.base_prefix or Path(sys.prefix).resolve() != expected.resolve():
+              raise SystemExit("Expected the verified repository-local Python environment.")
+          print(sys.version)
+          PYCODE
+      - name: Test discovery, parameters, refresh and DAX assertions
+        shell: bash
+        run: |
+          set -euo pipefail
+          .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r scripts/requirements-pbi.lock
+          .venv/bin/python portfolio-scripts/run_tests.py --runner unittest --mode focused test_pbi_pipeline.py
