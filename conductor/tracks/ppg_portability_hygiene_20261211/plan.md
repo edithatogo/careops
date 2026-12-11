@@ -1,9 +1,9 @@
 # Implementation Plan: PPG portability boundary, lockfile consolidation and capability metadata
 
 ## Phase 1: Capability Metadata & Portability Triage
-- [ ] Task: Reconcile `portfolio/module-capabilities.json` for `ppg-standards` and `ppg-accreditation`
-  - [ ] Verify existing source paths under `modules/careops-ppg/` against `policy_accreditation_20261111`
-  - [ ] Update capability metadata and run portfolio capability checks
+- [x] Task: Reconcile `portfolio/module-capabilities.json` for `ppg-standards` and `ppg-accreditation`
+  - [x] Verify existing source paths under `modules/careops-ppg/` against `policy_accreditation_20261111`
+  - [x] Update capability metadata and run portfolio capability checks
 - [ ] Task: Classify every `check_portable_content.py` finding into parameterize vs move to `careops-deployments`
   - [ ] Run `check_portable_content.py` and record the exact disposition for each flagged file
 - [ ] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)

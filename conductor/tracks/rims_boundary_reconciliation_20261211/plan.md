@@ -4,8 +4,8 @@
 - [ ] Task: Inventory `modules/careops-rims/` vs `portfolio/rims/` and cross-references
   - [ ] List all RIMS schemas, contracts, scripts, and typed definitions across both locations
   - [ ] Document the canonical ownership boundary (module-internal vs cross-module portfolio contract)
-- [ ] Task: Write failing/regression boundary test for RIMS ownership and references
-  - [ ] Add a focused check verifying no orphaned or conflicting RIMS contract paths
+- [x] Task: Write failing/regression boundary test for RIMS ownership and references
+  - [x] Add a focused check verifying no orphaned or conflicting RIMS contract paths
 - [ ] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)
 
 ## Phase 2: Source Consolidation & Handover Pruning
