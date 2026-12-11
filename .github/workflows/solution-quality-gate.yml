@@ -295,7 +295,7 @@ jobs:
       - uses: microsoft/powerplatform-actions/actions-install@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
         with:
           add-tools-to-path: true
-          pac-version-override: '2.16.1'
+          pac-version-override: '2.13.1'
       - name: Verify the installed offline PAC tool
         shell: bash
         run: |
