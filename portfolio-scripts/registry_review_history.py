@@ -80,6 +80,7 @@ def append_event(history, event, as_of):
         raise ValueError('Review history must be a list')
     checked = validate_event(event, as_of)
     seen = set()
+    replay = False
     for prior in history:
         validate_event(prior, as_of)
         if prior['eventKey'] in seen:
@@ -88,7 +89,9 @@ def append_event(history, event, as_of):
         if prior.get('eventKey') == checked['eventKey']:
             if prior != checked:
                 raise ValueError('Review event identity already has different content')
-            return deepcopy(history), False
+            replay = True
+    if replay:
+        return deepcopy(history), False
     return [*deepcopy(history), checked], True
 
 
