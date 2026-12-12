@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import io,json,sys,tempfile,unittest
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo, ZIP_STORED
 import polars as pl
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from ppg_bronze_jsa_osl_anzsco2022 import prepare as anzsco
@@ -20,6 +20,11 @@ def workbook():
   for number,code in [(9,'001111'),(10,'111111')]:
    values=[code,'Fictional occupation','NS',['Clear','Mixed'][i],'1','1'];rows+=f'<row r="{number}">'+''.join(text(f'{chr(65+j)}{number}',v) for j,v in enumerate(values))+'</row>'
   return f'<worksheet xmlns="{M}"><sheetData>{rows}</sheetData></worksheet>'.encode()
+ def _fixed_zipinfo(name):
+     zi = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+     zi.compress_type = ZIP_STORED
+     return zi
+
  output=io.BytesIO()
  with ZipFile(io.BytesIO(unit_workbook())) as source,ZipFile(output,'w') as target:
   for name in source.namelist():
@@ -27,8 +32,8 @@ def workbook():
    if name=='xl/workbook.xml':data=data.replace(b'2026 Unit group Shortage List',b'2026 OSL (ANZSCO 2022)').replace(b'</sheets>',b'<sheet name="2026 OSL (OSCA 2024)" sheetId="3" r:id="r3"/></sheets>')
    if name=='xl/_rels/workbook.xml.rels':data=data.replace(b'</Relationships>',b'<Relationship Id="r3" Target="worksheets/sheet3.xml"/></Relationships>')
    if name=='xl/worksheets/sheet2.xml':data=sheet(0)
-   target.writestr(name,data)
-  target.writestr('xl/worksheets/sheet3.xml',sheet(1))
+   target.writestr(_fixed_zipinfo(name),data)
+  target.writestr(_fixed_zipinfo('xl/worksheets/sheet3.xml'),sheet(1))
  return output.getvalue()
 
 class SixTests(unittest.TestCase):
