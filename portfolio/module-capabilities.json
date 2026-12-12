@@ -219,7 +219,7 @@
     {
       "id": "careops-rims",
       "path": "modules/careops-rims",
-      "state": "pinned-source-pending-reconciliation",
+      "state": "integrated-source",
       "purpose": "Research/publication records, attribution and reporting",
       "standardRoute": "Existing source/file contracts; native standard profile requires qualification",
       "extensions": [
@@ -230,7 +230,7 @@
       "standalone": true,
       "enabledByDefault": false,
       "requiredModules": [],
-      "standardImplementation": "planned or awaiting source/profile reconciliation; not claimed installed"
+      "standardImplementation": "integrated source present in modules/careops-rims; native tenant acceptance separate"
     },
     {
       "id": "careops-improvement",

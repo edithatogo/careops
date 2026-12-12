@@ -19,6 +19,6 @@
 - [x] Task: Define minimal read-only contract for committee and workforce links
   - [x] Write positive/negative synthetic contract tests first
   - [x] Add minimal read-only link contract for `clinical-hub-core`/`careops-decisions` and `careops-workforce`
-- [ ] Task: Reconcile `portfolio/module-capabilities.json` state once `suite_rims_direct_source_20261029` gates are met (blocked on `suite_rims_direct_source_20261029` private archival)
+- [x] Task: Reconcile `portfolio/module-capabilities.json` state once `suite_rims_direct_source_20261029` gates are met (verified `edithatogo/careops-rims` private & archived; `careops-rims` promoted to `integrated-source`)
   - [x] Verify `harness/Test-Harness.ps1` and `portfolio-scripts/validate_public_source.py` pass
 - [x] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)
