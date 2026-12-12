@@ -502,12 +502,12 @@ Only well-defined source-only components currently have an implementation; no en
 
 ---
 
-- [ ] **Track: RIMS boundary consolidation and cross-module reconciliation**
+- [~] **Track: RIMS boundary consolidation and cross-module reconciliation**
   *Link: [./tracks/rims_boundary_reconciliation_20261211/index.md](./tracks/rims_boundary_reconciliation_20261211/index.md)*
 
 ---
 
-- [ ] **Track: PPG portability boundary, lockfile consolidation and capability metadata**
+- [~] **Track: PPG portability boundary, lockfile consolidation and capability metadata**
   *Link: [./tracks/ppg_portability_hygiene_20261211/index.md](./tracks/ppg_portability_hygiene_20261211/index.md)*
 
 ---
