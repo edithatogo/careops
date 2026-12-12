@@ -54,7 +54,7 @@ These tracks extend the existing registry participation packet and PPG requireme
 
 ## Optional local-model qualification (proposed, 8 November 2026)
 
-- [ ] [Local-model optional adapters and clinical-governance gates](tracks/local-model-optional-adapters_20261108/index.md) — source contract only; no tenant activation, confidential processing or delegated authority. Reuse N06/N09 and preserve module native owners.
+- [~] [Local-model optional adapters and clinical-governance gates](tracks/local-model-optional-adapters_20261108/index.md) — source schema (`portfolio/local-model-adapter.schema.v1.json`) and synthetic contract tests added; no tenant activation, confidential processing or delegated authority (live deployment and clinical safety gates remain open). Reuse N06/N09 and preserve module native owners.
 
 ---
 
