@@ -54,6 +54,10 @@ if (Test-Path -LiteralPath (Join-Path $solutionSourceRoot 'Other/Solution.xml'))
         $failures.Add("Solution publisher prefix must be dft.")
     }
 
+    if ($null -eq $manifest.SelectSingleNode('MissingDependencies')) {
+        $failures.Add("Solution manifest must include a MissingDependencies element.")
+    }
+
     if (Test-Path -LiteralPath $versionFile) {
         $repoVersion = (Get-Content -LiteralPath $versionFile -Raw).Trim()
         $solutionVersion = [string]$manifest.Version
