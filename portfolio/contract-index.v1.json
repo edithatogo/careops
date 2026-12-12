@@ -115,6 +115,18 @@
       "kind": "json-schema",
       "owner": "portfolio",
       "path": "portfolio/local-model-adapter.schema.v1.json"
+    },
+    {
+      "id": "medical-job-planning-envelope-schema-v1",
+      "kind": "json-schema",
+      "owner": "careops-medical-job-planning",
+      "path": "conductor/tracks/medical_job_planning_20261113/contracts/envelope.schema.json"
+    },
+    {
+      "id": "medical-job-planning-storage-contract",
+      "kind": "contract",
+      "owner": "careops-medical-job-planning",
+      "path": "modules/careops-medical-job-planning/storage-contract.json"
     }
   ]
 }

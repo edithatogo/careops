@@ -24,7 +24,7 @@ These tracks extend the existing registry participation packet and PPG requireme
 
 ## Medical Job Planning integration programme — 13 November 2026
 
-- [ ] [Independent Medical Job Planning module, Power Platform native implementation and optional CareOps integrations](tracks/medical_job_planning_20261113/index.md): source ZIP v0.4.2 assessed; 72 granular tasks (10 W-1 pre-implementation decisions and 62 W0–W6 implementation work packages), MoSCoW business requirements, [normative integration contract](tracks/medical_job_planning_20261113/integration-contract.md), v1 JSON Schema, typed session input, metric dictionary, semantic validation, and positive/negative synthetic fixtures. **Planning only.** No source admission, native deployment, policy adoption, module activation or operational acceptance is claimed. Existing Workforce BI is an independent read-only consumer with its original feed/model authority.
+- [~] [Independent Medical Job Planning module, Power Platform native implementation and optional CareOps integrations](tracks/medical_job_planning_20261113/index.md): source ZIP v0.4.2 assessed; bounded source slices merged via PRs #321, #323, and #324 (`modules/careops-medical-job-planning/`), 72 granular tasks (10 W-1 pre-implementation decisions and 62 W0–W6 implementation work packages), MoSCoW business requirements, [normative integration contract](tracks/medical_job_planning_20261113/integration-contract.md), v1 JSON Schema, typed session input, metric dictionary, semantic validation, and positive/negative synthetic fixtures. Full v0.4.2 source admission, native deployment, policy adoption, module activation and operational acceptance remain open. Existing Workforce BI is an independent read-only consumer with its original feed/model authority.
 
 ## Virtual clinical registry design and Conductor setup — 13 November 2026
 
@@ -507,7 +507,7 @@ Only well-defined source-only components currently have an implementation; no en
 
 ---
 
-- [~] **Track: PPG portability boundary, lockfile consolidation and capability metadata**
+- [x] **Track: PPG portability boundary, lockfile consolidation and capability metadata**
   *Link: [./tracks/ppg_portability_hygiene_20261211/index.md](./tracks/ppg_portability_hygiene_20261211/index.md)*
 
 ---
