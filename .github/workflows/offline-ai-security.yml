@@ -36,14 +36,36 @@ jobs:
           submodules: false
           path: policy
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        id: python_runtime
         with:
-          python-version: "3.15.2"
+          python-version: "3.15.1"
+      - name: Select verified repository-local Python
+        env:
+          SELECTED_PYTHON: ${{ steps.python_runtime.outputs.python-path }}
+          EXPECTED_PYTHON: "3.15.1"
+        run: |
+          set -euo pipefail
+          test "$(git -C consumer show HEAD:.python-version)" = "$EXPECTED_PYTHON"
+          helper="$GITHUB_WORKSPACE/.venv-careops-ci"
+          test ! -e "$helper" && test ! -L "$helper" || exit 1
+          "$SELECTED_PYTHON" -I -m venv --without-pip "$helper"
+          "$helper/bin/python" -I - "$helper" <<'PY'
+          import os, platform, sys
+          from pathlib import Path
+          if (platform.python_version() != os.environ["EXPECTED_PYTHON"]
+                  or sys.prefix == sys.base_prefix
+                  or Path(sys.prefix).resolve() != Path(sys.argv[1]).resolve()):
+              raise SystemExit("CareOps helper environment mismatch")
+          PY
+          echo "$helper/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: "24.22.3"
-      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.13.8"
+          require-checksums: true
+          checksum: 5acfd9177cfecf0bf87578f059728215ccc884388988f55f7a65041b57387d91
           enable-cache: false
       - name: Verify source and select the reviewed policy
         id: source
@@ -66,11 +88,20 @@ jobs:
             *) exit 2 ;;
           esac
           test "$(git -C policy rev-parse HEAD)" = 1b455b4ec8ba66554a1269ae495a1efd17e7dd00
-          uv venv --python 3.15.2 "$GITHUB_WORKSPACE/.venv"
-          export PATH="$GITHUB_WORKSPACE/.venv/bin:$PATH"
-          python -I -c 'import sys; assert sys.version_info[:3] == (3, 15, 2) and sys.prefix != sys.base_prefix'
+          # The separately pinned policy runs in its own environment.
+          scanner="$GITHUB_WORKSPACE/.venv-offline-policy"
+          test ! -e "$scanner" && test ! -L "$scanner" || exit 1
+          uv --no-config venv --managed-python --python 3.15.2 "$scanner"
+          export PATH="$scanner/bin:$PATH"
+          python -I - "$scanner" <<'PY'
+          import sys
+          from pathlib import Path
+          if (sys.version_info[:3] != (3, 15, 2) or sys.prefix == sys.base_prefix
+                  or Path(sys.prefix).resolve() != Path(sys.argv[1]).resolve()):
+              raise SystemExit("Policy environment mismatch")
+          PY
           python -I -m ensurepip
-          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          echo "$scanner/bin" >> "$GITHUB_PATH"
           python -I policy/security/offline-ai/provision/select_policy.py "$GITHUB_WORKSPACE/policy" "$RUNNER_TEMP" "$GITHUB_OUTPUT"
       - name: Build and qualify the disposable image
         id: image
@@ -123,14 +154,23 @@ jobs:
             python -I -B /work/security/test_agent_security_adapter.py
             promptfoo eval -c promptfooconfig.integration.yaml --no-cache --no-progress-bar
           ' >/dev/null 2>&1 || { echo "::error::Issue triage integration failed"; failed=1; }
-          offline -euo pipefail -c '
-            cd /work
+          analysis=$(cat <<'SCAN'
+            cd /work || exit 1
             export PYTHONPATH=/policy/security/offline-ai
             python -m security.verify_container
             python -m security.verify_network
             python -m security.verify_assets
             git config --global --add safe.directory /work
-            opengrep scan --strict --disable-nosem --taint-intrafile --timeout 30 --config /policy/security/offline-ai/.opengrep/rules.yaml --error --exclude .git .
-          ' >/dev/null 2>&1 || { echo "::error::Source analysis failed"; failed=1; }
+            scan=(opengrep scan --strict --disable-nosem --taint-intrafile --timeout 30 --config /policy/security/offline-ai/.opengrep/rules.yaml --error --exclude .git)
+            result=0
+            "${scan[@]}" . || result=1
+            # Include tracked test directories skipped by recursive discovery.
+            git ls-files -z -- "*.py" "*.js" "*.ts" "*.tsx" "*.jsx" "*.mjs" "*.cjs" "*.rs" "*.mts" "*.cts" > /tmp/targets
+            test -s /tmp/targets
+            xargs -0 "${scan[@]}" -- < /tmp/targets || result=1
+            exit "$result"
+          SCAN
+          )
+          offline -euo pipefail -c "$analysis" >/dev/null 2>&1 || { echo "::error::Source analysis failed"; failed=1; }
           offline /policy/security/offline-ai/run.sh || { echo "::error::Offline policy failed"; failed=1; }
           if ((failed)); then exit 1; fi
