@@ -103769,6 +103769,16 @@
       "reviewer": "careops-source-integrator",
       "start": 600127,
       "value_sha256": "be4bd89121ff62bf6a414295e39b2445a15c1f998ca13969874ad92eb33501a7"
+    },
+    {
+      "blob_sha256": "24a9b66f23b5b95a13ca1fdf41bf74a5d44820e75faf172a184eb3a375f417ef",
+      "end": 38,
+      "entity_index": 0,
+      "identity": "86452c5f49678dc7a6039eae218d850efc4b2c4b547da2c5fb0c9f42fc343958",
+      "reason": "Atlas refers to the software dependency in the generated release title.",
+      "reviewer": "careops-source-integrator",
+      "start": 33,
+      "value_sha256": "9dee1c0ed39ef4e2686f974b5d574531fa5091be91e7ea72875e763278293ad4"
     }
   ],
   "policy_sha256": "053b1a4c3c7b5b4d8ad0b2c5db440814c6823806f80dd37fde28dd900985fda1",
