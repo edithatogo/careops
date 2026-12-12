@@ -432,7 +432,7 @@ The existing track ID is retained solely for provenance. **M0** source/auth/perm
 
 ## Technical engineering frontier — 11 November 2026
 
-- [ ] **Track: executable agent harness, context engineering, privacy, quality, security, automation and reproducibility**
+- [~] **Track: executable agent harness, context engineering, privacy, quality, security, automation and reproducibility**
   *Link: [./tracks/engineering_frontier_20261111/](./tracks/engineering_frontier_20261111/)*
 
 This coordinates missing cross-cutting engineering acceptance, not a new mandatory runtime or governance layer. Existing suite CI, native N01–N12, module-specific tracks and PR owners retain their work. Start with hosted CI restoration (#301), technical baseline and deterministic task/context/tool contracts. The full requirements, design, acceptance contracts and granular implementation plan are in the linked track. Nothing in this planning entry establishes implementation, hosted CI success, native qualification or a production deployment.
@@ -477,9 +477,9 @@ Parent scope is source/workflow coordination only. The PPG module owns the imple
 - [~] [10 Thematic evolution and co-occurrence](tracks/chhhs_public_bibliometrics_20261112/10_thematic_evolution/index.md)
 - [~] [11 Multilayer citation/coauthorship networks](tracks/chhhs_public_bibliometrics_20261112/11_multilayer_networks/index.md)
 - [~] [12 Forecast validation and prospective models](tracks/chhhs_public_bibliometrics_20261112/12_forecasting_validation/index.md)
-- [ ] [13 Population-health research priority alignment](tracks/chhhs_public_bibliometrics_20261112/13_need_alignment/index.md)
-- [ ] [14 Research translation and health-economic impact](tracks/chhhs_public_bibliometrics_20261112/14_translation_value/index.md)
-- [ ] [15 Scientometric reproducibility and external validation](tracks/chhhs_public_bibliometrics_20261112/15_reproducibility/index.md)
+- [~] [13 Population-health research priority alignment](tracks/chhhs_public_bibliometrics_20261112/13_need_alignment/index.md)
+- [~] [14 Research translation and health-economic impact](tracks/chhhs_public_bibliometrics_20261112/14_translation_value/index.md)
+- [~] [15 Scientometric reproducibility and external validation](tracks/chhhs_public_bibliometrics_20261112/15_reproducibility/index.md)
 
 Only well-defined source-only components currently have an implementation; no entire frontier track is archived before independent acceptance.
 
