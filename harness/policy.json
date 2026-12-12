@@ -46,21 +46,21 @@
       "reason": "Boolean command-line switches."
     },
     "modules/careops-ppg/tests/test_cited_evidence_cli_read.mjs": {
-      "contentSha256": "d481b1012e7160b8f011ebeb93d9eaadf953bf66bc83cd7d74b559a4e81ba173",
+      "contentSha256": "3f556588ec454ea1094d1d11518cb95f85bb7ee51eab7e3ee8f003b581c8c3af",
       "spans": [
         "credential-assignment:588:755"
       ],
       "reason": "Synthetic authentication fixture."
     },
     "modules/careops-ppg/tests/test_publication_checks.py": {
-      "contentSha256": "1602b6c9ddd96c8dab903d9487ec70d206423cbc663c525d7ff4fc65a127dfbc",
+      "contentSha256": "5e94d779304c4e1e19b1ff2844558426dfe39eb46231146c6e02d84a213c8c10",
       "spans": [
         "credential-assignment:2214:37",
         "credential-assignment:2523:37",
         "credential-assignment:3573:59",
-        "credential-assignment:9500:37",
-        "credential-assignment:9900:37",
-        "credential-assignment:16739:37"
+        "credential-assignment:9504:37",
+        "credential-assignment:9904:37",
+        "credential-assignment:16743:37"
       ],
       "reason": "Synthetic secret detection fixtures."
     },
