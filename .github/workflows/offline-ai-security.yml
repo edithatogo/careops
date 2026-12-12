@@ -12,8 +12,125 @@ concurrency:
 
 jobs:
   offline-ai-security:
-    uses: edithatogo/repository-standards/.github/workflows/reusable-ai-sec-pipeline.yml@36362fa872e4ce747266a6e795fcefa3dd343f67
-    permissions:
-      contents: read
-    with:
-      enforce_ai: false
+    name: offline-ai-security / offline-security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      UV_NO_CACHE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          path: consumer
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 1b455b4ec8ba66554a1269ae495a1efd17e7dd00
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          path: policy
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.15.2"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24.22.3"
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: "0.13.8"
+          enable-cache: false
+      - name: Verify source and select the reviewed policy
+        id: source
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = edithatogo/careops
+          [[ "$HEAD_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git -C consumer rev-parse HEAD)" = "$HEAD_SHA"
+          test "$(git -C consumer rev-parse --is-shallow-repository)" = false
+          case "$GITHUB_EVENT_NAME" in
+            push|pull_request)
+              [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]]
+              if [[ "$GITHUB_EVENT_NAME" != push || ! "$BASE_SHA" =~ ^0{40}$ ]]; then
+                git -C consumer cat-file -e "$BASE_SHA^{commit}"
+              fi ;;
+            workflow_dispatch) test -z "$BASE_SHA" ;;
+            *) exit 2 ;;
+          esac
+          test "$(git -C policy rev-parse HEAD)" = 1b455b4ec8ba66554a1269ae495a1efd17e7dd00
+          uv venv --python 3.15.2 "$GITHUB_WORKSPACE/.venv"
+          export PATH="$GITHUB_WORKSPACE/.venv/bin:$PATH"
+          python -I -c 'import sys; assert sys.version_info[:3] == (3, 15, 2) and sys.prefix != sys.base_prefix'
+          python -I -m ensurepip
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          python -I policy/security/offline-ai/provision/select_policy.py "$GITHUB_WORKSPACE/policy" "$RUNNER_TEMP" "$GITHUB_OUTPUT"
+      - name: Build and qualify the disposable image
+        id: image
+        env:
+          POLICY: ${{ steps.source.outputs.path }}
+        run: |
+          set -euo pipefail
+          test "$(git -C "$POLICY" rev-parse HEAD)" = fa9b15ccae117b03b8c82de28db6838442d5ac15
+          bash "$POLICY/security/offline-ai/provision/qualify_hosted.sh" "$POLICY" "$RUNNER_TEMP/qualification"
+      - name: Enforce offline checks in separate read-only containers
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          POLICY: ${{ steps.source.outputs.path }}
+          VERIFIED: ${{ steps.image.outputs.policy_sha }}
+          IMAGE: ${{ steps.image.outputs.image }}
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE" =~ ^localhost/offline-ai-security@sha256:[0-9a-f]{64}$ ]]
+          test "$VERIFIED" = fa9b15ccae117b03b8c82de28db6838442d5ac15
+          test "$(git -C "$POLICY" rev-parse HEAD)" = "$VERIFIED"
+          test -z "$(git -C "$POLICY" status --porcelain)"
+          mkdir -m 755 "$RUNNER_TEMP/snapshot"
+          git -C "$POLICY" archive "$VERIFIED" | tar -xf - -C "$RUNNER_TEMP/snapshot"
+          offline() {
+            docker run --rm --pull=never --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+              --user 65534:65534 --pids-limit 256 --memory 8g --cpus 4 --entrypoint bash \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              --mount "type=bind,src=$GITHUB_WORKSPACE/consumer,dst=/work,readonly" \
+              --mount "type=bind,src=$RUNNER_TEMP/snapshot,dst=/policy,readonly" \
+              -e ENFORCE_AI=true -e EVENT_NAME="$GITHUB_EVENT_NAME" -e BASE_SHA -e HOME=/tmp \
+              -e SECURITY_ASSET_MANIFEST=/opt/offline-ai/manifest.json -e GLINER_MODEL_DIR=/opt/models/gliner-pii \
+              -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e HF_DATASETS_OFFLINE=1 \
+              -e HF_HOME=/opt/models -e XDG_CACHE_HOME=/tmp/cache -e TMPDIR=/tmp \
+              -e HF_HUB_DISABLE_TELEMETRY=1 -e PIP_NO_INDEX=1 -e npm_config_offline=true \
+              -e PROMPTFOO_CONFIG_DIR=/tmp/promptfoo -e PROMPTFOO_DISABLE_TELEMETRY=1 -e PROMPTFOO_DISABLE_UPDATE=1 \
+              -e PROMPTFOO_DISABLE_REMOTE_GENERATION=true -e PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION=true \
+              -e PROMPTFOO_DISABLE_SHARING=1 -e PROMPTFOO_SELF_HOSTED=1 -e PYTHONDONTWRITEBYTECODE=1 \
+              -e PYTHONSAFEPATH=1 -e PYTEST_ADDOPTS="-p no:cacheprovider" "$IMAGE" "$@"
+          }
+          failed=0
+          # Keep the integration result observable even when the history scan stops early.
+          offline -euo pipefail -c '
+            cd /policy/security/offline-ai
+            export PYTHONPATH=/policy/security/offline-ai
+            python -m security.verify_container
+            python -m security.verify_network
+            python -m security.verify_assets
+            export SECURITY_AGENT_WORKSPACE=/work SECURITY_AGENT_ADAPTER=/work/security/agent_security_adapter.py
+            python -I -B /work/security/test_agent_security_adapter.py
+            promptfoo eval -c promptfooconfig.integration.yaml --no-cache --no-progress-bar
+          ' >/dev/null 2>&1 || { echo "::error::Issue triage integration failed"; failed=1; }
+          offline -euo pipefail -c '
+            cd /work
+            export PYTHONPATH=/policy/security/offline-ai
+            python -m security.verify_container
+            python -m security.verify_network
+            python -m security.verify_assets
+            git config --global --add safe.directory /work
+            opengrep scan --strict --disable-nosem --taint-intrafile --timeout 30 --config /policy/security/offline-ai/.opengrep/rules.yaml --error --exclude .git .
+          ' >/dev/null 2>&1 || { echo "::error::Source analysis failed"; failed=1; }
+          offline /policy/security/offline-ai/run.sh || { echo "::error::Offline policy failed"; failed=1; }
+          if ((failed)); then exit 1; fi
