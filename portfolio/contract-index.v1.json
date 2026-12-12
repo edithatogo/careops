@@ -109,6 +109,12 @@
       "kind": "json-schema",
       "owner": "careops-rims",
       "path": "portfolio/rims/cross-module-links.schema.v1.json"
+    },
+    {
+      "id": "local-model-adapter-schema-v1",
+      "kind": "json-schema",
+      "owner": "portfolio",
+      "path": "portfolio/local-model-adapter.schema.v1.json"
     }
   ]
 }

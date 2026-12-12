@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careops.invalid/schemas/local-model-adapter.v1.json",
+  "title": "Optional Local-Model Adapter Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "disabledByDefault", "qualificationRef", "request", "evidence"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "disabledByDefault": { "type": "boolean", "const": true },
+    "qualificationRef": { "$ref": "#/$defs/ModelQualificationRef" },
+    "request": { "$ref": "#/$defs/InferenceRequest" },
+    "evidence": { "$ref": "#/$defs/InferenceEvidence" }
+  },
+  "$defs": {
+    "ModelQualificationRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modelId",
+        "revision",
+        "quantisation",
+        "runtimeId",
+        "deviceId",
+        "benchmarkVersion",
+        "licenceDecision",
+        "expiresAt",
+        "productApproval"
+      ],
+      "properties": {
+        "modelId": { "type": "string", "minLength": 1 },
+        "revision": {
+          "type": "string",
+          "pattern": "^(?:sha256:[0-9a-f]{64}|[0-9a-f]{40})$"
+        },
+        "quantisation": { "type": "string", "minLength": 1 },
+        "runtimeId": { "type": "string", "minLength": 1 },
+        "deviceId": { "type": "string", "minLength": 1 },
+        "benchmarkVersion": { "type": "string", "minLength": 1 },
+        "licenceDecision": { "type": "string", "minLength": 1 },
+        "expiresAt": { "type": "string", "minLength": 1 },
+        "productApproval": { "type": "string", "minLength": 1 }
+      }
+    },
+    "InferenceRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "traceId",
+        "qualificationRef",
+        "enabledByDefault",
+        "allowExternalFallback",
+        "noEgressEnforced",
+        "purpose",
+        "sensitivity",
+        "jurisdiction",
+        "timeoutSeconds",
+        "pseudonymousSpans"
+      ],
+      "properties": {
+        "traceId": { "type": "string", "minLength": 1 },
+        "qualificationRef": { "$ref": "#/$defs/ModelQualificationRef" },
+        "enabledByDefault": { "type": "boolean", "const": false },
+        "allowExternalFallback": { "type": "boolean", "const": false },
+        "noEgressEnforced": { "type": "boolean", "const": true },
+        "purpose": { "type": "string", "enum": ["incident-signal-triage", "committee-paper-draft"] },
+        "sensitivity": { "type": "string", "minLength": 1 },
+        "jurisdiction": { "type": "string", "minLength": 1 },
+        "timeoutSeconds": { "type": "integer", "minimum": 1, "maximum": 300 },
+        "pseudonymousSpans": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["spanId", "text"],
+            "properties": {
+              "spanId": { "type": "string", "minLength": 1 },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "InferenceEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "traceId",
+        "modelRevision",
+        "draftOnly",
+        "humanReviewStatus",
+        "sourceSpanRefs",
+        "missingOrConflictingFacts",
+        "uncertainty"
+      ],
+      "properties": {
+        "traceId": { "type": "string", "minLength": 1 },
+        "modelRevision": { "type": "string", "minLength": 1 },
+        "draftOnly": { "type": "boolean", "const": true },
+        "humanReviewStatus": {
+          "type": "string",
+          "enum": ["pending_human_review", "reviewed_accepted", "reviewed_rejected"]
+        },
+        "sourceSpanRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "missingOrConflictingFacts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "uncertainty": { "type": "string", "minLength": 1 },
+        "score": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}
