@@ -68,7 +68,7 @@ never manufacture a universal compliance score. Scheme rules are versioned data 
 small tested adapters, not hard-coded NSQHS numbering or separate lists per standard.
 
 After one Clinical Care Standard proves non-accreditation use, PMAQ PGY1 is the third-example contract test: program and term scope, AMC standards,
-Queensland guidance, application/condition documents and accreditation outcomes.
+state guidance, application/condition documents and accreditation outcomes.
 Allow future PGY2 without importing it into the initial operational scope. A later
 scheme onboarding checklist verifies source authority, edition, hierarchy, ratings,
 scope, access, evidence types, counts, replay and recovery. Only extend the core for

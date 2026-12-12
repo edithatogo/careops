@@ -28,7 +28,7 @@ def verify_push_url(repo: str) -> None:
 
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--repo',default='edithatogo/chhhs-ppg-workbench')
+    parser.add_argument('--repo', required=True, help='Exact owner/repository to publish.')
     parser.add_argument('--visibility',choices=('private','public'),default='private')
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--content-review',type=Path,help='Private exact-commit confidential-content review receipt required for publication.')

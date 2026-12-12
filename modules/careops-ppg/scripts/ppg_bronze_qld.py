@@ -1,4 +1,4 @@
-"""Independent, bronze-only Queensland hospital resource capture/preparation.
+"""Independent, bronze-only state hospital resource capture/preparation.
 
 SPDX-License-Identifier: Apache-2.0
 Local preparation is not native delivery or ongoing-flow acceptance.
@@ -33,7 +33,7 @@ def digest(value):
 def acquire(contract, output, captured=None):
     ident = contract['dataset_id']
     if ident not in {'qld_hospital_facilities', 'qld_hospital_metrics', 'qld_hospital_busyness'}:
-        raise ValueError('Exact Queensland resource contract required')
+        raise ValueError('Exact hospital performance resource contract required')
     resource = contract['source']['resource_id']
     root = Path(output) / ident
     capture = root / 'captures' / uuid4().hex

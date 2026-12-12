@@ -92,7 +92,7 @@ class RecoveryBindings(unittest.TestCase):
         import copy
         from scripts.ppg_external_recovery import rebind_capture_record
         r,b,url=self.fixture()
-        for bad in [[],b+b,[{**b[0],'sha256':'b'*64}],[{**b[0],'restoredURL':'https://elsewhere.sharepoint.com/sites/test/file'}]]:
+        for bad in [[],b+b,[{**b[0],'sha256':'b'*64}],[{**b[0],'restoredURL':'https://contoso.sharepoint.com/sites/test/file'}]]:
             with self.assertRaises(ValueError):rebind_capture_record(r,bad,url)
 
     def test_inventory_includes_fileless_and_other_collection_evidence(self):

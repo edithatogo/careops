@@ -48,6 +48,8 @@ class SetupLifecycle(unittest.TestCase):
             secret = 'ghp_' + 'x' * 30
             (root / 'unsafe.md').write_text('example ' + secret)
             (root / 'safe.md').write_text('No sensitive binding')
-            result = sensitive_text_paths(root, ['unsafe.md', 'safe.md', 'absent.md'])
-            self.assertEqual(result, ['unsafe.md'])
+            (root / 'native.md').write_text('https://example-owned' + '.sharepoint.com')
+            (root / 'example.md').write_text('https://example.sharepoint.com/sites/test')
+            result = sensitive_text_paths(root, ['unsafe.md', 'safe.md', 'absent.md', 'native.md', 'example.md'])
+            self.assertEqual(result, ['unsafe.md', 'native.md'])
             self.assertNotIn(secret, repr(result))

@@ -1,4 +1,4 @@
-# CHHHS clinical registries — current execution plan
+# local health service clinical registries — current execution plan
 
 15 November 2026, Brisbane. The user-selected mapping, design, source registration, source-bound assurance packet and fictional domain capability are complete at their recorded scopes. N06 and N07 are complete for the selected fictional, owner-only technical scope. Real registry population and restricted-user testing remain deferred; clinical and operational acceptance remain separate.
 
@@ -137,7 +137,7 @@ N06/N07 progress is partial. Required checks, full branch protection and N04 nat
 
 ## Future roadmap — population deferred
 
-Operational registry-source discovery/collection (O01–O05), real registry/participation population and CHHHS-wide census/coverage completion are deferred by the user's 7 November instruction. See [future population roadmap](roadmap/operational-registry-population.md). These are not active tasks, next actions or current completion blockers; do not collect or populate without explicit reselection.
+Operational registry-source discovery/collection (O01–O05), real registry/participation population and service-wide census and coverage completion are deferred by the user's 7 November instruction. See [future population roadmap](roadmap/operational-registry-population.md). These are not active tasks, next actions or current completion blockers; do not collect or populate without explicit reselection.
 
 Current delivery retains the completed standards/supporting-source bronze batch, fictional register capability, N04 assurance packet and owner-only N07 handoff. The CQR-specific fictional N06 shared-evidence version scenario is complete at its recorded scope. No operational population is required for the owner-only handoff. PR302 was admitted under the recorded one-time exception, with hosted checks unperformed and protection restored.
 

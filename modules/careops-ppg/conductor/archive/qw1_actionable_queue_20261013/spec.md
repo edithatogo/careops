@@ -4,7 +4,7 @@
 
 Set up a usable source-linked workbench in the existing workspace: two Lists,
 evidence library, source/local separation, stable identities, case views and
-navigation. Demonstrate the workflow using the retained IETP example. QW3 remains
+navigation. Demonstrate the workflow using the retained example submission example. QW3 remains
 an independent source-sync lane; no new enterprise register or custom app.
 
 ## Technical deliverable and completion

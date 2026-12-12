@@ -52,7 +52,7 @@ require the existing owner's qualification before real application. The attempte
 owner handoff found the former source-sync chat archived; it was not unarchived.
 The real hold and last-good baseline remain untouched.
 
-Browser session changed and SharePoint now requires Queensland Health sign-in.
+Browser session changed and SharePoint now requires the state health department sign-in.
 Native tool upload, Start Here link/readback, repeat check and manifest deployment
 remain pending; human-help request issued. Capability is local/manual pilot only.
 Private proof: `.local/identity-triage/guided-local-qualification.json`.

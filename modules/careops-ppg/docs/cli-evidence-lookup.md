@@ -24,7 +24,7 @@ Reuse the saved account/client and existing site/library access. A private confi
 
 ```json
 {
-  "siteUrl": "https://TENANT.sharepoint.com/teams/SITE",
+  "siteUrl": "https://example.sharepoint.com/teams/SITE",
   "folder": "/teams/SITE/EXISTING_LIBRARY/SELECTED_FOLDER",
   "connectionName": "EXISTING_SAVED_CONNECTION",
   "sdkDirectory": "/absolute/path/to/qualified/cli-microsoft365/dist",

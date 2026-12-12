@@ -1,6 +1,6 @@
 # PHIDU workbook-cell bronze intake
 
-Three separate products are selected: Queensland PHA, Queensland LGA, and the
+Three separate products are selected: state PHA, state LGA, and the
 Australian PHN/component-PHA workbook. Each retains the entire publisher workbook
 and every explicit cell, including styled blanks, totals, cached formulas,
 multirow headers, notes and hidden sheets. This is worksheet/cell grain, not a

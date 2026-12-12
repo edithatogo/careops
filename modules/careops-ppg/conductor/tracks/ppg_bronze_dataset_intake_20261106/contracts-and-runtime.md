@@ -67,7 +67,7 @@ check is not evidence of source completeness, parser fidelity or native delivery
 | MBS / PBS | Separate CKAN item-data resources; bounded CSV reads verified state/item headers and descriptive preambles. | Each release's full schema/keys and complete acquisition. Historical half-year and monthly files overlap: retain file/revision identity and do not concatenate into a double-counted series. These resources do not prove SA3/postcode/age/sex coverage. |
 | IHACPA | Exact NHCDC appendix, price-weight workbook and determination PDF assets returned 200. Workbook tables and terms inspected; XLSM macros never executed. | Separate table parsers/keys, source classification versions and output checks. Supporting PDF alone does not qualify observation Parquet. Landing-page challenge did not imply asset denial. |
 | PHIDU | Three workbooks passed integrity/worksheet inspection, including the 61.5 MB PHN/PHA file. Multirow headers, source totals and indicator sheets retained in the source-cell contract. | Lossless cell/header/formula/context parsing and output checks. User retained PHIDU explicitly under CC BY-NC-SA 3.0 AU; those limits and attribution remain mandatory. |
-| Queensland Health | Three exact CKAN resources returned 200 with 40 facilities, 40 current-status rows and 6,720 busyness rows in declared totals; fields inspected. | Full pagination/snapshot stability, source keys, new bronze targets and runtime. Existing operational importer is separately owned and unchanged. |
+| the state health department | Three exact CKAN resources returned 200 with 40 facilities, 40 current-status rows and 6,720 busyness rows in declared totals; fields inspected. | Full pagination/snapshot stability, source keys, new bronze targets and runtime. Existing operational importer is separately owned and unchanged. |
 | HWQ | Publisher PDF cover confirms the 30 November 2024 snapshot despite its 2025 filename. | Open machine-readable data and reuse terms remain unqualified. No assumed November release or survey microdata intake. |
 
 All counts and resource choices are the observed 6 November snapshot, not future
@@ -141,7 +141,7 @@ current register flags distinguish full capture and actual observation supply.
 
 OSL 2026 state/territory inputs are explicitly not published, according to the
 [methodology](https://www.jobsandskills.gov.au/sites/default/files/2026-10/2026_osl_methodology.pdf),
-printed page 17/Table 6 note and footnote 22. The current Queensland/state
+printed page 17/Table 6 note and footnote 22. The current state/state
 requirement remains a source gap; national ratings cannot stand in for it.
 Native runtime count remains 33. See [MyHospitals source commands](../../../docs/bronze-aihw-partitioned-intake.md)
 and [state availability](../../../docs/bronze-jsa-osl-state-availability.md).

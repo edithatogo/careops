@@ -5,7 +5,7 @@ Business policy work is outside this build. Follow [specification](./spec.md).
 
 - [x] 1. **Bind workspace and snapshot.** Existing destination qualified; untouched raw source and all extracted columns retained with provenance.
 - [x] 2. **Create the persistent workbench.** Two Lists/library, versioning, required indexed unique identities and useful views read back; all 985 source records reconciled without duplicate creation.
-- [x] 3. **Demonstrate an example case.** Existing IETP case exposes role, outcome, next action, date/status and evidence fields. Editable proposed/pending values demonstrate workflow states; actual reviewer assignment, currency judgement and business acceptance are not required.
+- [x] 3. **Demonstrate an example case.** Existing example submission case exposes role, outcome, next action, date/status and evidence fields. Editable proposed/pending values demonstrate workflow states; actual reviewer assignment, currency judgement and business acceptance are not required.
 - [x] 4. **Verify and hand off the system.** Native case/navigation, draft/evidence links and operator status/failure/ownership guidance verified. Handoff explicitly separates technical readiness from later business use.
 
 ## Technical completion — 15 October 2026

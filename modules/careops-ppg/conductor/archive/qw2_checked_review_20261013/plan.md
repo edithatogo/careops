@@ -50,7 +50,7 @@ actual business events. No responsible-review input is requested for build closu
 - [x] Preserve draft/human-check status; reject identity gaps, duplicate names,
   unsafe paths and invalid N/A bypass; flag empty evidence and unsuitable draft formats.
 - [x] Verify ZIP members independently and an actual browser download using
-  retained IETP example files. Both original attachments remain byte-identical;
+  retained example submission example files. Both original attachments remain byte-identical;
   six missing categories stay visible. No substantive review or approval inferred.
 - [x] Host the reusable HTML tool, guide and labelled example in the existing
   Evidence & Templates library with exact byte readback.

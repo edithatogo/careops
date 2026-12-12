@@ -7,7 +7,7 @@ from tests.test_url_acquisition_qualification import nodes
 
 
 def destination():
-    return {'site':'https://fictional.sharepoint.com/personal/fictional',
+    return {'site':'https://example.sharepoint.com/personal/fictional',
             'folder':'/personal/fictional/Documents/Fictional RSS snapshots',
             'connectionReference':{'id':SP,'connectionName':'fictional-sp','source':'Embedded'},
             'oneDriveReference':{'id':OD,'connectionName':'fictional-od','source':'Embedded'},
@@ -60,7 +60,7 @@ class RSSPersistenceTests(unittest.TestCase):
             with self.subTest(kind=kind):self.assertTrue(validate(f,REF,r,b))
 
     def test_sharepoint_library_and_separate_script_folder_are_explicit(self):
-        b=destination();b.update(site='https://fictional.sharepoint.com/teams/review',
+        b=destination();b.update(site='https://example.sharepoint.com/teams/review',
             libraryRoot='/teams/review/Evidence', folder='/teams/review/Evidence/rss',
             scriptFolder='/Fictional RSS snapshots')
         f=build(REF,runtime(),b);a=f['properties']['definition']['actions']
@@ -72,7 +72,7 @@ class RSSPersistenceTests(unittest.TestCase):
         for key,value in [('libraryRoot','/teams/review/Other'),('folder','/teams/review/Evidence2/rss'),
                           ('scriptFolder','/Other'),('scriptPath','/Other/projection.osts'),
                           ('libraryRoot','/teams/review/Evidence/../Other'),('folder','/teams/review/Evidence/./rss'),
-                          ('site','https://fictional.sharepoint.com/teams/%2e%2e')]:
+                          ('site','https://example.sharepoint.com/teams/%2e%2e')]:
             invalid=copy.deepcopy(b);invalid[key]=value
             with self.subTest(key=key,value=value),self.assertRaises(ValueError):build(REF,runtime(),invalid)
         invalid=copy.deepcopy(b);del invalid['scriptFolder']

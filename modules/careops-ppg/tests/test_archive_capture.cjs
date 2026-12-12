@@ -50,7 +50,7 @@ test('new metadata uses exact ETag and preserves business status', async()=>{
 
 async function editionTrial({catalogueDrift=false,manualEdit=false,alreadyLinked=false}={}) {
   const bytes=Buffer.from('original'),sha=createHash('sha256').update(bytes).digest('hex');
-  const row={path:'/site/archive/a.pdf',sha256:sha,bytes:8,sourceAlias:'CHHHS-Proc-1-V2-01/26',sourceEdition:'2.0',existingDocumentUID:'11111111-1111-4111-8111-111111111111',catalogueItemId:7,headerTextSHA256:'header-proof'};
+  const row={path:'/site/archive/a.pdf',sha256:sha,bytes:8,sourceAlias:'CHH-Example-Proc-1-V2-01/26',sourceEdition:'2.0',existingDocumentUID:'11111111-1111-4111-8111-111111111111',catalogueItemId:7,headerTextSHA256:'header-proof'};
   const evidence=JSON.stringify({sourceAlias:row.sourceAlias,sourceEdition:row.sourceEdition,existingDocumentUID:row.existingDocumentUID,catalogueItemId:7,headerTextSHA256:row.headerTextSHA256,sourceSHA256:sha,method:'Fresh first-page Document Number and printed Version; exact unique native catalogue alias; not currency verification'});
   const item={Id:1,PPGCaptureSHA256:sha,PPGCurrency:'Unconfirmed',PPGDocumentUID:manualEdit?'human identity':alreadyLinked?row.existingDocumentUID:null,PPGPolicyEdition:alreadyLinked?'2.0':null,PPGCaptureEditionEvidence:alreadyLinked?evidence:null};
   const writes=[];

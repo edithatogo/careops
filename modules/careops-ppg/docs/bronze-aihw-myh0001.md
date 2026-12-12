@@ -3,7 +3,7 @@
 `aihw_myh0001` retains the complete “Number of surgeries for malignant cancer”
 measure response, with no geography or period filtering. Its observation List,
 control List, file library, standard SharePoint admission flow and LaunchAgent
-`au.gov.health.ppg.bronze.myh0001` are separate from MYH0010 and Queensland sources.
+`au.gov.health.ppg.bronze.myh0001` are separate from MYH0010 and state sources.
 
 The first actual cloud-admitted capture completed with 625 records. Original JSON
 and Parquet passed checksum readback; every observation field/key and record count

@@ -19,7 +19,7 @@ workbench owner; scoped changes were implemented by the existing file/object own
 ## Source and document integrity
 
 Relevant captured policy/procedure/approval evidence and editable drafts are stored
-in the existing evidence library. Archived IETP and control-policy PDF bytes match
+in the existing evidence library. Archived example submission and control-policy PDF bytes match
 retained hashes. The archived review-source ZIP also matches exactly and preserves
 all original cited source artifacts. Office source copies may change bytes during
 SharePoint ingestion and are labelled reading/working copies; the immutable source

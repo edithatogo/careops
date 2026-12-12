@@ -25,11 +25,11 @@ inventory or authority for relabelling draft editions as effective requirements.
 
 NSQHS is the first priority by explicit user direction on 24 October 2026.
 Deliver T1 metadata, required captures and maintenance qualification before
-routine expansion to Queensland Health and Ahpra/National Board tranches.
+routine expansion to the state health department and Ahpra/National Board tranches.
 
 Start with external publications actually referenced in local PPGs, supplemented
 by bounded official collections from the Australian Commission on Safety and
-Quality in Health Care, Queensland Health, and Ahpra/relevant National Boards.
+Quality in Health Care, the state health department, and Ahpra/relevant National Boards.
 Record the exact selected collections, dates, inclusion rules and excluded scope
 before collection. Follow references to other issuers as visible leads; do not
 silently expand this into a comprehensive legislation or literature database.
@@ -40,7 +40,7 @@ Record priority reasons; frequency alone must not exclude a rare but important
 dependency. Do not infer a clinical risk classification without supporting input.
 
 Treat NSQHS editions, requirements and implementation resources separately.
-For Queensland Health, preserve document family, official identifier and stated
+For the state health department, preserve document family, official identifier and stated
 applicability; departmental documents and HHS directives are not interchangeable.
 For Ahpra material, record the actual National Board/issuer, profession and
 shared/adopted scope; the hosting website need not be the issuing authority.
@@ -262,8 +262,8 @@ clinical decisions or wholesale acquisition of every publisher's content.
 Official discovery sources checked during this conversation; refresh them during
 implementation rather than treating this plan as a current source snapshot:
 
-- [Queensland Health policy families](https://www.health.qld.gov.au/system-governance/policies-standards)
-- [Queensland Health HHS directive index](https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives)
+- the state health department policy families (deployment source reference)
+- the state health department HHS directive index (deployment source reference)
 - [Ahpra registration standards and National Board context](https://www.ahpra.gov.au/Registration/Registration-Standards)
 - [NSQHS standards](https://www.safetyandquality.gov.au/national-standards/nsqhs-standards)
 - [NSQHS edition development](https://www.safetyandquality.gov.au/national-standards/third-edition-engagement-hub)

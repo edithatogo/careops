@@ -84,7 +84,7 @@ and unchanged replay; read destination records before switching to the daily
 07:00 Brisbane recurrence or qualified newsletter arrival. Keep unqualified flows
 off. No test emails, subscriptions, notification actions or automatic decisions.
 
-The eleven new collectors were adopted into the existing CHHHSPPGWorkbench
+The eleven new collectors were adopted into the existing the deployment's PPG solution
 solution through its supported Add existing / Outside Dataverse operation. PAC
 confirmed their workflow rows and exported all eleven definitions with solution
 connection references. Native flow identities, definitions, enabled/stopped states

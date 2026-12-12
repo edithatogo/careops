@@ -6,7 +6,7 @@ Completed 6 November 2026 for the user-selected design task. [Open the complete 
 
 | Requested area | Design outcome |
 | --- | --- |
-| CHHHS-operated and external registries | One stable RegistryKey per registry; separate ParticipationKey for each service/cohort/role/episode. Local/shared/external/unknown models and uncertain classification retained. |
+| [retained deployment reference] and external registries | One stable RegistryKey per registry; separate ParticipationKey for each service/cohort/role/episode. Local/shared/external/unknown models and uncertain classification retained. |
 | Ownership | Operating organisation, governing entity, shared roles, data owner, custodian, local participation responsibility, catalogue steward and technical writer are distinct; actual identities/effectivity remain unverified. |
 | Purpose | Registry quality/outcome purpose and local participation purpose are separate, source-qualified facts. Research/other uses and uncertain classification do not imply approval. |
 | Approvals | Repeatable exact-version authority/agreement references with explicit subjects, issuer/basis, need, recorded decision, conditions, scope, dates and unresolved facts. No blanket approval flag or automatic external-to-local inheritance. |

@@ -116,7 +116,7 @@ class ReleaseSourceTests(unittest.TestCase):
     def test_git_clean_checkout_preserves_template_bytes(self):
         import subprocess
         repo = self.root / 'git-source'; repo.mkdir()
-        source = repo / 'solutions/CHHHSPPGWorkbench/v0.1.0.0'; source.mkdir(parents=True)
+        source = repo / 'solutions/ExamplePPGWorkbench/v0.1.0.0'; source.mkdir(parents=True)
         (repo / '.gitattributes').write_bytes((Path(__file__).resolve().parents[1] / '.gitattributes').read_bytes())
         (source / 'member.xml.in').write_bytes(self.raw)
         (source / 'release.json').write_text(json.dumps(self.manifest))
@@ -126,7 +126,7 @@ class ReleaseSourceTests(unittest.TestCase):
             '-c', 'user.email=fictional@example.invalid', 'commit', '-qm', 'fixture')
         clone = self.root / 'clean-clone'
         subprocess.run(['git', 'clone', '-q', str(repo), str(clone)], check=True, capture_output=True)
-        recovered = clone / 'solutions/CHHHSPPGWorkbench/v0.1.0.0'
+        recovered = clone / 'solutions/ExamplePPGWorkbench/v0.1.0.0'
         self.assertEqual((recovered / 'member.xml.in').read_bytes(), self.raw)
         materialise(recovered, self.settings, self.output)
         self.assertEqual((self.output / 'member.xml').read_bytes(), b'<Root>fictional</Root>\r\n')

@@ -59,7 +59,7 @@ under acceptance-audit-v1; the public audit contains no operational IDs/bindings
 
 Following the user's direction, the existing qualified M365 CLI searched Microsoft
 Search `driveItem` across accessible OneDrive/SharePoint, with personal-drive,
-regional CHHHS, executive and filename/title/identifier scopes. Direct Graph reads
+regional local health service, executive and filename/title/identifier scopes. Direct Graph reads
 completed the37-entry OneDrive root and377-entry Downloads listings, inspected
 Custom Office Templates (empty) and two additional template-named folders (PNG
 reading aids). Selected regional template folders had no direct files; a legacy

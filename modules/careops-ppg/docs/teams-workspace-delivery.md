@@ -61,7 +61,7 @@ read-only evidence is private in `.local/workspace/verification-followup-2026101
 ## Loop visualisation and channel integration — 15 October 2026
 
 The retained Page tab was adopted as **PPG monthly reporting workflow**, directly
-in **Clinical Leadership (CHHHS) → Policy (PPG) Management**. Its Mermaid diagram
+in **the clinical leadership site → Policy (PPG) Management**. Its Mermaid diagram
 is saved in Preview mode with six operator steps; rendering and persistence were
 verified by reopening. A subsequent web check confirmed the named tab remains
 available in the channel’s overflow menu, observed as “6 more tabs”. This adds

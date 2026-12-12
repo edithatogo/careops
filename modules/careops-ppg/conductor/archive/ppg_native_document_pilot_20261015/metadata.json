@@ -4,7 +4,7 @@
   "status": "completed",
   "created_at": "2026-10-15T05:39:55.050951Z",
   "updated_at": "2026-10-27",
-  "description": "Native form-to-Word generation \u2014 conditional pilot",
+  "description": "Native form-to-Word generation — conditional pilot",
   "capability_key": "native-document-generation",
   "phase": "follow_on",
   "execution_eligibility": "eligibility_required",
@@ -34,7 +34,7 @@
   },
   "developer_packaging_20261022": {
     "status": "qualified_custom_packaging_only",
-    "custom_solution": "CHHHSPPGWorkbench",
+    "custom_solution": "the deployment's PPG solution",
     "publisher_prefix": "chppg",
     "version": "0.1.0.0",
     "workflow_count": 1,

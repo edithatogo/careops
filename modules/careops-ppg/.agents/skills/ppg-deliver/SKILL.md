@@ -1,6 +1,6 @@
 ---
 name: ppg-deliver
-description: Resume one authorised CHHHS PPG registered track without setup interviews or platform-wide dependencies.
+description: Resume one authorised PPG registered track without setup interviews or platform-wide dependencies.
 ---
 Read `AGENTS.md`, `conductor/index.md`, `conductor/workflow.md`, and
 `conductor/tracks.md`. Select an eligible existing track, then read only its index,

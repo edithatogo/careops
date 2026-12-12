@@ -47,7 +47,7 @@ created=await writeGroups(missing,async records=>{
 },count=>console.log(JSON.stringify({phase:'list-write',created:count,required:missing.length})));
 const after=await read(),verified=validate(after);
 if(desired.some(r=>!verified.has(r.ObservationKey))||after.filter(r=>r.BatchId===m.batch_id).length!==m.row_count||before.some(r=>{const now=verified.get(r.ObservationKey);return !now||now.ID!==r.ID||now.Notes!==r.Notes;}))throw Error('INCOMPLETE_OR_ANNOTATION_DRIFT');
-const complete={dataset_id:b.datasetId,batch_id:m.batch_id,status:'complete',native_verified:true,row_count:m.row_count,source_fields:m.source_fields,original_pages:original,parquet,sharepoint_list:{id:b.objects.rows.id,verified_rows:desired.length},source_licence:'CC BY 4.0; Queensland publisher terms retained',source_metadata_url:'https://www.data.qld.gov.au/api/3/action/package_show?id=hospital-performance'};
+const complete={dataset_id:b.datasetId,batch_id:m.batch_id,status:'complete',native_verified:true,row_count:m.row_count,source_fields:m.source_fields,original_pages:original,parquet,sharepoint_list:{id:b.objects.rows.id,verified_rows:desired.length},source_licence:'CC BY 4.0; publisher terms retained',source_metadata_url:'https://www.data.qld.gov.au/api/3/action/package_show?id=hospital-performance'};
 const manifestRoute="GetFileByServerRelativePath(decodedurl='"+quote(folder+'/'+m.batch_id+'.manifest.json')+"')/$value";
 let priorManifest;try{priorManifest=JSON.parse(await c.get(manifestRoute,{binary:true}));}catch(e){if(e.details?.status!==404)throw e;}
 if(priorManifest){

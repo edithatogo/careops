@@ -22,21 +22,38 @@ def verify(document):
     if job['name'] != 'Privacy and secrets' or job.get('continue-on-error') or job.get('if'):
         raise ValueError('Required context must execute and fail closed')
     runner = job.get('runs-on')
-    expected_runner = " ".join("""${{ github.repository == 'edithatogo/careops' &&
+    selected_ppg = """github.repository == 'edithatogo/careops' &&
+        github.event_name == 'pull_request' && github.event.repository.private == false &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.base.repo.full_name == github.repository &&
+        github.event.pull_request.base.ref == 'main' &&
+        github.event.pull_request.head.ref == 'codex/fix-ppg-atlas-qualification-lock'"""
+    private = """github.repository == 'edithatogo/careops' &&
         github.event_name == 'pull_request' && github.event.repository.private == true &&
         github.event.pull_request.head.repo.full_name == github.repository &&
         github.event.pull_request.base.repo.full_name == github.repository &&
         vars.CAREOPS_PRIVACY_LOCAL_PR == format('{0}', github.event.number) &&
-        format('careops-privacy-pr-{0}-{1}', github.event.number, github.event.pull_request.head.sha) || 'ubuntu-latest' }}""".split())
+        format('careops-privacy-pr-{0}-{1}', github.event.number, github.event.pull_request.head.sha)"""
+    local_label = "format('careops-ppg-privacy-{0}-{1}', github.run_id, github.run_attempt)"
+    expected_runner = " ".join(("${{ (" + selected_ppg + " && " + local_label + ") || ("
+                                + private + ") || 'ubuntu-latest' }}").split())
     if not isinstance(runner, str) or " ".join(runner.split()) != expected_runner:
-        raise ValueError('Local privacy runner must be scoped to a selected private PR and exact head')
+        raise ValueError('Local privacy runner scope or run identity changed')
     steps = job['steps']
+    admission = steps[0]
+    expected_admission = " ".join(("${{ " + selected_ppg + " }}").split())
+    if (admission.get('name') != 'Verify local privacy runner admission'
+            or " ".join(admission.get('if', '').split()) != expected_admission
+            or admission.get('shell') != 'bash' or admission.get('continue-on-error')
+            or 'test "${CAREOPS_PPG_ADMITTED_RUN:-}" = "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"'
+                not in admission.get('run', '').splitlines()):
+        raise ValueError('Selected public PPG runs require fail-closed runner admission')
     always_steps = {
         'Test redacted Gitleaks diagnostics',
         'Scan complete history with verified Gitleaks',
     }
     diagnostic = 'Diagnose fixed public policy candidate'
-    for step in steps:
+    for step in steps[1:]:
         condition = step.get('if')
         if step.get('continue-on-error'):
             raise ValueError('Required privacy stages must not be ignored')
@@ -76,6 +93,9 @@ class SemanticWorkflowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify(value)
         for clause in ('github.event.repository.private == true &&',
+                       'github.event.repository.private == false &&',
+                       "github.event.pull_request.head.ref == 'codex/fix-ppg-atlas-qualification-lock' &&",
+                       'github.run_attempt',
                        'github.event.pull_request.head.repo.full_name == github.repository &&',
                        'github.event.pull_request.base.repo.full_name == github.repository &&',
                        'github.event.pull_request.head.sha'):

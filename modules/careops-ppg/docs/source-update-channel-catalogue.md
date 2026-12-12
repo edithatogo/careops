@@ -47,44 +47,17 @@ does not establish delivery to the work mailbox. The latest bounded native check
 did not identify a suitable original Commission newsletter message;
 newsletter arrival remains unproved. Public policy-update API: not verified.
 
-## Queensland Health channels
+## Deployment-specific channels
 
-| Catalogue key | Channel and official location | Cadence / purpose | Unresolved before future integration |
-|---|---|---|---|
-| `qh-qcg` | [Queensland Clinical Guidelines mailing list](https://www.health.qld.gov.au/qcg/contact) | Guideline news and consultations; event-driven | Subscription status, sender/sample, selected guideline families, issue/resource identity |
-| `qh-chq-developments` | [CHQ Developments](https://www.childrens.health.qld.gov.au/for-health-professionals/gp-support/sign-up-for-our-gp-newsletter) | Every few months; clinical/referral resources and service updates | Sender/sample, subscription status, separate resource changes from service announcements |
-| `qh-cq-pulse` | [CQ Pulse / health-professional page](https://www.cq.health.qld.gov.au/for-health-professionals) | Clinical news, education and services | Reconfirm subscription option and cadence, sender/sample, geographical relevance |
-| `qh-hospital-facilities` | [Hospital Performance dataset: Facilities API](https://www.data.qld.gov.au/dataset/hospital-performance) | Public operational/facility context | Exact resource endpoint, schema, facility keys, authentication requirements and rate limits |
-| `qh-hospital-metrics` | [Hospital Performance dataset: Current Metrics API](https://www.data.qld.gov.au/dataset/hospital-performance) | Near-real-time operational metrics | Exact endpoint, filters, pagination, facility binding, source timestamps, denominator and missing-data semantics |
-| `qh-hospital-busyness` | [Hospital Performance dataset: Busyness Trends API](https://www.data.qld.gov.au/dataset/hospital-performance) | Operational trends | Exact endpoint, period/timezone, facility keys, schema and revision semantics |
+Supply a separate catalogue with a stable key, publisher, channel name, exact
+link hosts and fallback URL for each selected newsletter or state source. Keep
+candidate and restricted channels in the deployment records. Verify the original
+message or capture, and retain its evidence and terms for each source before
+using it. The public catalogue contains the national RSS profiles. Pass a
+deployment catalogue with `--catalogue` and select exactly one `--source-key`.
+The offline builder creates a stopped definition and preserves its existing
+requirements for sender verification and source boundaries.
 
-
-Additional Queensland Health channels identified during the bounded source review:
-
-| Catalogue key | Channel / source | Automatable route and unresolved detail |
-|---|---|---|
-| `qh-safety-spotlight` | Safety Spotlight | Genuine original collected and unchanged replay verified. Publisher links and receipt time retained. Narrow sender-and-subject folder routing verified; arrival trigger enabled. Natural arrival remains unproven. |
-| `qh-cio` | CIO newsletter | Genuine original collected and unchanged replay verified; replies excluded. Private sender/subject/link bindings qualified. Dedicated-folder routing verified and arrival trigger enabled; natural arrival remains pending. |
-| `qh-health-up-north` | [Health Up North](https://www.cairns-hinterland.health.qld.gov.au/) | Newsletter subscription available; retained invitation is not an issue or proof of subscription. Exact sender/sample and routing unknown. |
-| `qh-cairns-public-health` | [Cairns Public Health Unit](https://www.cairns-hinterland.health.qld.gov.au/for-health-professionals/cairns-public-health-unit) | Newsletter subscription route; sender, sample, cadence and existing subscription unknown. |
-| `qh-immunisation` | [Queensland Immunisation Program updates](https://www.health.qld.gov.au/asides/clinical-practice-asides-navigation/asides/immunisation-program-updates) | Subscription and issue links; sender, sample, existing delivery and link hosts unknown. |
-| `qh-qscript` | [QScript Connect](https://www.health.qld.gov.au/clinical-practice/guidelines-procedures/medicines/qscript/resources-for-health-practitioners) | Newsletter archive identified; current email delivery or simple structured internal source must be verified. No archive scraping. |
-| `qh-community-pharmacy` | [Community Pharmacy Pilot newsletters](https://www.health.qld.gov.au/clinical-practice/guidelines-procedures/community-pharmacy-pilots/resources/clinical/newsletters) | Archive identified; delivery method, eligibility and current cadence unknown. Reference-only until a simple automated route is found. |
-| `qh-trauma-network` | [Trauma network newsletter, July 2024](https://clinicalexcellence.qld.gov.au/sites/default/files/docs/priority-area/clinical-engagement/networks/Trauma/QTCN%20Newsletter%20July%202024.pdf) | Historical issue only; current subscription/activity unverified. Do not chase static PDFs. |
-| `qh-excellence-matters` | [Excellence Matters historical first issue](https://www.health.qld.gov.au/__data/assets/pdf_file/0038/657974/excellence-matters-e01.pdf) | Historical publication, not a verified current channel. Reference-only. |
-| `hwq-professional-news` | [Health and Wellbeing Queensland newsletters](https://hw.qld.gov.au/about-us/newsletters/) | Adjacent Queensland statutory agency, not assumed to be Queensland Health. Professional newsletter candidate; sender/sample/subscription unknown. |
-
-Patient-safety notices and medication-safety resources are internal search terms,
-not established RSS/API channels. Promote an internal list/library only after an
-exact accessible structured source and supported connector operation are verified.
-Keep internal and public versions distinct, including source/version provenance.
-Do not replace public source authority with an unverified internal copy.
-
-The dataset lists JSON resources and a CC BY 4.0 licence. Exact resource endpoints
-and responses have not been qualified here; the dataset landing page presented a
-browser verification challenge during the public-source check. These operational
-APIs are not policy-update feeds. No Queensland Health policy-update RSS/API was
-verified. Do not assume intranet alerts or QHEPS content have a public interface.
 
 ## Ahpra and National Board channels
 
@@ -186,7 +159,7 @@ are currently Commission-specific. They are not already general configuration.
 | TGA RSS feeds | Commission RSS trigger, serial loop, append-only leads, replay and failure handling | Feed URL, publisher/source namespace, display name, fallback/error links and exact field mapping; qualify each feed's IDs/dates |
 | Commission newsletters | Existing normal newsletter collector in generator | Verified sender/folder/subscription and issue/link mapping; the saved stopped live flow currently contains a sender guard and is not a working collector to clone unchanged |
 | QCG, CHQ, CQ Pulse, Ahpra/Board and TGA newsletters | Same Outlook arrival and lead-persistence structure | Exact sender/folder and delivery; publisher-specific link allowlist/parser and fallback links; namespaced identities and overlap rules |
-| Queensland JSON APIs | Serial schedule, lead schema and failure handling only | New qualified retrieval action/runtime, API schema, parameters/pagination and observation semantics; not a URL-only duplicate |
+| state JSON APIs | Serial schedule, lead schema and failure handling only | New qualified retrieval action/runtime, API schema, parameters/pagination and observation semantics; not a URL-only duplicate |
 | Ahpra data exchange | Some downstream persistence concepts | Interface/access agreement unresolved; no qualified API template established |
 | AusUDID downloads | Some persistence/recovery concepts | Download discovery, full/incremental parsing, keys and relationships; separate bounded adapter required |
 
@@ -238,7 +211,7 @@ subscription enrolment was performed. Existing channel history above is retained
 
 | Candidate | Current result | Exact remaining dependency |
 |---|---|---|
-| Cairns Public Health surveillance updates | Delivered: two original issues identified; one manually collected into PPG Source Update Leads; exact sender/subject routing and arrival trigger enabled | None for bounded collection; attachment extraction and clinical interpretation are not claimed |
+| the local site Public Health surveillance updates | Delivered: two original issues identified; one manually collected into PPG Source Update Leads; exact sender/subject routing and arrival trigger enabled | None for bounded collection; attachment extraction and clinical interpretation are not claimed |
 | Hospital facilities | Delivered: 40 records captured through standard OneDrive URL download and indexed in PPG Hospital Dataset Captures | Normalised analysis/UI is future work, not collection scope |
 | Current hospital metrics | Delivered: 40 records captured, preserving source timestamps, DataStatus and nulls | No interpretation of wait-time denominators or clinical decisions |
 | Busyness trends | Delivered: 6,720 records captured with original day/time-band/facility fields | Same bounded capture scope; no inferred timezone or missing-value substitution |
@@ -246,19 +219,19 @@ subscription enrolment was performed. Existing channel history above is retained
 | Health Up North | Blocked | Only a subscription invitation was found; it is not an issue or proof of enrolment |
 | Commission newsletters, Ahpra Report/Employer Connect, Medical Board Update, listed TGA newsletters | Blocked | No qualifying original publisher newsletter identified in the bounded searches; internal Ahpra correspondence and administrative notifications are excluded |
 | Other National Board newsletters | Blocked | Relevant Boards and genuine received issues/senders are not selected/verified |
-| QScript, Community Pharmacy Pilot, Trauma, Excellence Matters, Health and Wellbeing Queensland | Reference/candidate only | No verified current simple delivery route plus original newsletter sample; static/historical archives are not scraped |
+| QScript, Community Pharmacy Pilot, Trauma, Excellence Matters, Health and Wellbeing state | Reference/candidate only | No verified current simple delivery route plus original newsletter sample; static/historical archives are not scraped |
 | METEOR | Blocked; existing preparation stays stopped | Approved API access/credentials, secure HMAC operation and allowed connector route are not established |
 | AusUDID | Blocked for automated ingestion | Official full/delta downloads exist; exact stable release/file manifest, incremental contract and simple supported unattended download route remain unqualified. Publisher describes read APIs as possible future development |
 | Ahpra data exchange | Blocked | Eligibility/agreement, credentials, documented interface and allowed connector route remain unverified; internal mentions of an API are not access proof |
 
-The Queensland CKAN API works despite resource-page browser challenges. Verified
+The state CKAN API works despite resource-page browser challenges. Verified
 resource IDs: facilities `ee37a52f-0874-4023-91f5-6a640f4f3712`; metrics
 `a5c8bddb-3ff5-442e-8cab-21729ab0390e`; trends
 `1cc1494d-1df3-4428-a6b7-16853a347e51`. Requests use
 `https://www.data.qld.gov.au/api/3/action/datastore_search?resource_id=RESOURCE_ID&limit=10000`.
 The native collector validates success and records.length == total; a larger or
 partial result fails visibly rather than silently truncating. The dataset is
-published by Queensland Health under CC BY 4.0; retain attribution when reusing it.
+published by the state health department under CC BY 4.0; retain attribution when reusing it.
 
 These are immutable dataset snapshots, not individual analytical staging rows.
 Each run retains a new capture even if source data is unchanged; it does not claim

@@ -1,13 +1,23 @@
 """Fictional visible metadata only; no policy/network/native operations."""
 import copy
+from functools import partial
 import hashlib
 import json
 import unittest
-from scripts.ppg_qh_collection_inventory import DEFAULTS, HEADERS, INDEX, ROOT, directory_inventory, policy_inventory
+from scripts.ppg_qh_collection_inventory import (
+    DEFAULTS, HEADERS, directory_inventory as read_directory, policy_inventory as read_policy,
+    reconcile_policy_tables as reconcile_tables,
+)
+
+ROOT = 'https://policy.example/system-governance/policies-standards'
+INDEX = ROOT + '/doh-policy'
+directory_inventory = partial(read_directory, directory_url=ROOT)
+policy_inventory = partial(read_policy, directory_url=ROOT)
+reconcile_policy_tables = partial(reconcile_tables, directory_url=ROOT)
 
 
 def table(scopes=('HHS', 'DoH')):
-    return {'url':INDEX,'title':'Department of Health policies','evidenceKind':'browser-visible-DOM-index-not-HTTP-body','observedAt':'2026-10-28T00:00:00Z','headers':HEADERS,'pageLength':'-1','tableSearch':'','displayedCount':f'Showing: 1-{len(scopes)} of {len(scopes)} entries','visibleSelects':[{'id':'','selectedLabel':k,'value':''} for k in sorted(DEFAULTS)]+[{'id':'dt-length-0','value':'-1','selectedLabel':'All'}],'rows':[{'cells':['Fictional domain','Fictional subdomain','Policy',s,'Same fictional title','QH-FIX-'+str(i)],'links':[{'label':'Fictional','url':'https://www.health.qld.gov.au/fictional-not-retrieved','rawHref':'/fictional-not-retrieved'}]} for i,s in enumerate(scopes)]}
+    return {'url':INDEX,'title':'Department of Health policies','evidenceKind':'browser-visible-DOM-index-not-HTTP-body','observedAt':'2026-10-28T00:00:00Z','headers':HEADERS,'pageLength':'-1','tableSearch':'','displayedCount':f'Showing: 1-{len(scopes)} of {len(scopes)} entries','visibleSelects':[{'id':'','selectedLabel':k,'value':''} for k in sorted(DEFAULTS)]+[{'id':'dt-length-0','value':'-1','selectedLabel':'All'}],'rows':[{'cells':['Fictional domain','Fictional subdomain','Policy',s,'Same fictional title','QH-FIX-'+str(i)],'links':[{'label':'Fictional','url':'https://policy.example/fictional-not-retrieved','rawHref':'/fictional-not-retrieved'}]} for i,s in enumerate(scopes)]}
 
 
 def parse(data, function=policy_inventory):
@@ -57,7 +67,6 @@ class PolicyCollection(unittest.TestCase):
         with self.assertRaises(ValueError):policy_inventory(json.dumps(table()).encode(),'0'*64)
 
     def test_337_is_not_treated_as_one_known_removal_from_an_old_338_count(self):
-        from scripts.ppg_qh_collection_inventory import reconcile_policy_tables
         aggregate=json.dumps({'publisherDeclaredTotal':338}).encode()
         current=json.dumps(table()).encode()
         with self.assertRaises(ValueError):
@@ -67,7 +76,7 @@ class PolicyCollection(unittest.TestCase):
 
 class Directory(unittest.TestCase):
     def data(self):
-        return {'url':ROOT,'title':'Policies and standards','evidenceKind':'browser-visible-DOM-directory-not-HTTP-body','observedAt':'2026-10-28T00:00:00Z','entries':[{'label':'Policies','url':INDEX},{'label':'CSCF','url':'https://www.health.qld.gov.au/clinical-practice/fictional-cscf'},{'label':'Directives','url':ROOT+'/health-service-directives'}],'navigationLinks':[{'label':'CSCF','url':ROOT+'/fictional-cscf-alias'}]}
+        return {'url':ROOT,'title':'Policies and standards','evidenceKind':'browser-visible-DOM-directory-not-HTTP-body','observedAt':'2026-10-28T00:00:00Z','entries':[{'label':'Policies','url':INDEX},{'label':'CSCF','url':'https://policy.example/clinical-practice/fictional-cscf'},{'label':'Directives','url':ROOT+'/health-service-directives'}],'navigationLinks':[{'label':'CSCF','url':ROOT+'/fictional-cscf-alias'}]}
 
     def test_observed_alias_and_T2_link_do_not_become_new_T3_identities(self):
         d=self.data();before=copy.deepcopy(d);r=parse(d,directory_inventory)
@@ -84,7 +93,6 @@ class Directory(unittest.TestCase):
 
 class Reconciliation(unittest.TestCase):
     def compare(self, after):
-        from scripts.ppg_qh_collection_inventory import reconcile_policy_tables
         before_raw=json.dumps(table()).encode();after_raw=json.dumps(after).encode()
         return reconcile_policy_tables(before_raw,hashlib.sha256(before_raw).hexdigest(),after_raw=after_raw,after_hash=hashlib.sha256(after_raw).hexdigest())
 
@@ -93,7 +101,6 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual(r,self.compare(d));self.assertEqual(r['state'],'unchanged-visible-observations');self.assertFalse(r['baselineAdvanced'])
 
     def test_failure_missing_and_truncated_snapshots_hold_baseline(self):
-        from scripts.ppg_qh_collection_inventory import reconcile_policy_tables
         raw=json.dumps(table()).encode();digest=hashlib.sha256(raw).hexdigest()
         r=reconcile_policy_tables(raw,digest,retrieval_failure={'requestedURL':INDEX,'status':403})
         self.assertEqual(r['state'],'held-retrieval-failure')
@@ -111,11 +118,10 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual(r['reviewLeads'][0]['kind'],'missing-or-changed-observation-not-withdrawal');self.assertEqual(r['catalogueStatusChanges'],0)
 
     def test_changed_link_at_same_index_URL_is_not_an_edition_or_canonical_rewrite(self):
-        d=table();d['rows'][0]['links'][0]['url']='https://www.health.qld.gov.au/changed-fictional';r=self.compare(d)
+        d=table();d['rows'][0]['links'][0]['url']='https://policy.example/changed-fictional';r=self.compare(d)
         self.assertEqual(r['state'],'changed-observations-review-only');self.assertEqual(len(r['reviewLeads']),2);self.assertFalse(r['baselineAdvanced']);self.assertEqual(r['nativeWrites'],0)
 
     def test_identical_duplicate_occurrences_do_not_disappear_in_set_comparison(self):
-        from scripts.ppg_qh_collection_inventory import reconcile_policy_tables
         before=table(('HHS','HHS'));before['rows'][1]=copy.deepcopy(before['rows'][0]);after=table(('HHS',))
         raw=json.dumps(before).encode();current=json.dumps(after).encode()
         r=reconcile_policy_tables(raw,hashlib.sha256(raw).hexdigest(),after_raw=current,after_hash=hashlib.sha256(current).hexdigest())

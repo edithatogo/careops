@@ -16,7 +16,7 @@ The earlier business-review objective is superseded for system completion;
 2. An offline generation workflow demonstrates populated editable output,
    input/source preservation, protection of existing edits and explicit pending
    business fields. No new case, notification or native write is introduced.
-3. The preserved IETP example demonstrates editable instruments, source fidelity,
+3. The preserved example submission example demonstrates editable instruments, source fidelity,
    native package navigation and distinct direction/review/approval states using
    retained file/case readback evidence. Recorded native evidence is labelled;
    local generation alone is not a deployment claim.

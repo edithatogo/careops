@@ -69,7 +69,7 @@ client and destination records; do not introduce a new authentication client.
 
 ```json
 {
-  "siteUrl": "https://TENANT.sharepoint.com/teams/SITE",
+  "siteUrl": "https://example.sharepoint.com/teams/SITE",
   "folder": "/teams/SITE/EXISTING_LIBRARY/EXISTING_FOLDER",
   "sdkDirectory": "/absolute/path/to/@pnp/cli-microsoft365/dist",
   "connectionName": "EXISTING_SAVED_CONNECTION",

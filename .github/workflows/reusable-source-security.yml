@@ -12,7 +12,15 @@ jobs:
   baseline:
     name: Shared source security
     runs-on: >-
-      ${{ github.repository == 'edithatogo/careops' &&
+        ${{ (github.repository == 'edithatogo/careops' &&
+        github.event_name == 'pull_request' &&
+        github.event.repository.private == false &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.base.repo.full_name == github.repository &&
+        github.event.pull_request.base.ref == 'main' &&
+        github.event.pull_request.head.ref == 'codex/fix-ppg-atlas-qualification-lock' &&
+        format('careops-ppg-security-{0}-{1}', github.run_id, github.run_attempt)) ||
+        (github.repository == 'edithatogo/careops' &&
           (
             (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
               github.ref_protected && 'careops-private-main') ||
@@ -21,9 +29,25 @@ jobs:
               github.event.pull_request.base.ref == 'main' &&
               vars.CAREOPS_PRIVATE_CI_PR == format('{0}', github.event.number) &&
               format('careops-private-pr-{0}', github.event.number))
-          ) || 'ubuntu-latest' }}
+          )) || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
+      - name: Verify release Linux runner admission
+        if: >-
+          ${{ github.repository == 'edithatogo/careops' &&
+          github.event_name == 'pull_request' &&
+          github.event.repository.private == false &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.base.repo.full_name == github.repository &&
+          github.event.pull_request.base.ref == 'main' &&
+          github.event.pull_request.head.ref == 'codex/fix-ppg-atlas-qualification-lock' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = self-hosted
+          test "$RUNNER_OS" = Linux
+          case "$RUNNER_ARCH" in X64|ARM64) ;; *) exit 1 ;; esac
+          test "$CAREOPS_PPG_ADMITTED_RUN" = "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
         with:

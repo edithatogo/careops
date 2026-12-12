@@ -15,7 +15,7 @@ permissions, document references, forms, reporting and recovery.
 
 ## Current discovery refresh — 22 October 2026
 
-Supported PAC enumeration now succeeds under the existing Queensland Health profile and returns the organisation and existing Developer candidates. The default environment solution inventory is accessible. No profile, permission or environment was changed. This supersedes the earlier enumeration-expiry observation below; those earlier details remain dated evidence. No PPG target/solution is selected, and no demonstrated Lists limitation currently justifies migration or cutover. Retain the functioning SharePoint system and this proposal. Exact region/capacity/licensing/security and isolated solution qualification remain necessary if an actual migration driver is established. Discovery is not production entitlement or migration acceptance. Private current receipts are in `.local/artefact-recovery/20261021-native/pac-*`.
+Supported PAC enumeration now succeeds under the existing the state health department profile and returns the organisation and existing Developer candidates. The default environment solution inventory is accessible. No profile, permission or environment was changed. This supersedes the earlier enumeration-expiry observation below; those earlier details remain dated evidence. No PPG target/solution is selected, and no demonstrated Lists limitation currently justifies migration or cutover. Retain the functioning SharePoint system and this proposal. Exact region/capacity/licensing/security and isolated solution qualification remain necessary if an actual migration driver is established. Discovery is not production entitlement or migration acceptance. Private current receipts are in `.local/artefact-recovery/20261021-native/pac-*`.
 
 ## Decision and expected value
 
@@ -35,7 +35,7 @@ the prepared migration path without cutover.
 
 ## Destination discovery and solution decision
 
-The local PAC auth inventory has two cached Queensland Health profiles: an
+The local PAC auth inventory has two cached the state health department profiles: an
 organisation environment and a separately named Power Pages developer environment.
 These are discovery candidates only. The authenticated environment enumeration
 failed with AADSTS70043 (Conditional Access sign-in-frequency expiry), and device
@@ -64,8 +64,8 @@ reuse another workload's publisher or modify the existing Word flow. No purchase
 role grant, environment creation or production cutover is implied.
 
 Conductor recommends one distinct container proposal: solution unique name
-`CHHHSPPGWorkbenchPilot`, display name `CHHHS PPG Workbench — fictional migration pilot`,
-and dedicated publisher proposal `CHHHSPPGWorkbench` with proposed prefix `chppg`.
+`the deployment's PPG solution`, display name `local health service PPG Workbench — fictional migration pilot`,
+and dedicated publisher proposal `the deployment's PPG solution` with proposed prefix `chppg`.
 These are proposed names, not existing IDs or qualified physical names. Check exact
 solution/publisher unique-name and prefix collisions, then verify actual publisher
 creation/readback before deriving table names. Use solution-first SDK/PAC operations

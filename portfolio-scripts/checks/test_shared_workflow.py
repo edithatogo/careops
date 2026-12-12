@@ -41,20 +41,36 @@ class PackageDestination(unittest.TestCase):
                 document = yaml.safe_load((ROOT / f'.github/workflows/{workflow}.yml').read_text())
                 self.assertEqual(document['permissions'], {'contents': 'read'})
                 jobs = document['jobs']
+                expected_build = read_only
+                expected_retain = retain
+                expected_attest = attest
+                if workflow == 'ppg-package':
+                    expected_build = (
+                        "github.repository == 'edithatogo/careops' && "
+                        "((github.event_name == 'pull_request' && "
+                        "github.event.pull_request.head.repo.full_name == github.repository && "
+                        "github.event.pull_request.base.repo.full_name == github.repository && "
+                        "github.event.pull_request.base.ref == 'main') || "
+                        "((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && "
+                        "github.ref == 'refs/heads/main' && github.ref_protected && "
+                        "github.event.repository.private == false))"
+                    )
+                    expected_retain = retain.replace("'refs/heads/main' && ", "'refs/heads/main' && github.ref_protected && ")
+                    expected_attest = attest.replace("'refs/heads/main' && ", "'refs/heads/main' && github.ref_protected && ")
                 self.assertEqual(
                     {name for name, job in jobs.items() if job.get('permissions', {}).get('contents') == 'write'},
                     set(private_jobs),
                 )
                 for name in build_jobs:
                     job = jobs[name]
-                    self.assertEqual(job['if'], read_only)
+                    self.assertEqual(' '.join(job['if'].split()), expected_build)
                     self.assertEqual(job.get('permissions', document['permissions']), {'contents': 'read'})
                     for step in job['steps']:
                         self.assertNotIn('gh release ', step.get('run', ''))
                         self.assertNotIn('actions/upload-artifact@', step.get('uses', ''))
                 for name in private_jobs:
                     job = jobs[name]
-                    self.assertEqual(job['if'], attest if name == 'attest-package' else retain)
+                    self.assertEqual(job['if'], expected_attest if name == 'attest-package' else expected_retain)
                     if name == 'attest-package':
                         self.assertIn('deliver-main', job['needs'])
                 if workflow == 'fcd-package':
@@ -63,6 +79,48 @@ class PackageDestination(unittest.TestCase):
 
 
 class PolicyIdentity(unittest.TestCase):
+    def test_ppg_runtime_jobs_require_a_runner_for_this_attempt(self):
+        workflow = yaml.safe_load((ROOT / '.github/workflows/ppg-package.yml').read_text())
+        jobs = workflow['jobs']
+        signed = jobs['attest-package']
+        self.assertEqual(signed['runs-on'], 'ubuntu-latest')
+        self.assertIn("github.event.repository.private == true", signed['if'])
+        self.assertIn('inputs.native-attestation == true', signed['if'])
+        self.assertEqual(sum('--deny-self-hosted-runners' in step.get('run', '') for step in signed['steps']), 1)
+        label = 'careops-ppg-linux-${{ github.run_id }}-${{ github.run_attempt }}'
+        preflight = jobs['build']['steps'][0]
+        for name, job in jobs.items():
+            if name != 'attest-package':
+                with self.subTest(job=name):
+                    self.assertEqual(job['runs-on'], label)
+                    self.assertEqual(job['steps'][0], preflight)
+                    self.assertTrue(all('sudo ' not in step.get('run', '') for step in job['steps']))
+        admitted = {
+            'RUNNER_ENVIRONMENT': 'self-hosted', 'RUNNER_OS': 'Linux', 'RUNNER_ARCH': 'X64',
+            'GITHUB_RUN_ID': '8', 'GITHUB_RUN_ATTEMPT': '2', 'CAREOPS_PPG_ADMITTED_RUN': '8:2',
+        }
+        for changes, expected in [({}, 0), ({'RUNNER_ENVIRONMENT': 'github-hosted'}, 1),
+                                  ({'RUNNER_ARCH': 'ARM64'}, 0), ({'RUNNER_ARCH': 'ARM'}, 1),
+                                  ({'CAREOPS_PPG_ADMITTED_RUN': '8:1'}, 1),
+                                  ({'CAREOPS_PPG_ADMITTED_RUN': ''}, 1)]:
+            with self.subTest(changes=changes):
+                result = subprocess.run(
+                    ['bash', '-s'], input=preflight['run'], text=True,
+                    env=admitted | changes, timeout=5, check=False,
+                )
+                self.assertEqual(result.returncode, expected)
+        reviewed_event = (
+            "github.repository == 'edithatogo/careops' && "
+            "((github.event_name == 'pull_request' && "
+            "github.event.pull_request.head.repo.full_name == github.repository && "
+            "github.event.pull_request.base.repo.full_name == github.repository && "
+            "github.event.pull_request.base.ref == 'main') || "
+            "((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && "
+            "github.ref == 'refs/heads/main' && github.ref_protected))"
+        )
+        for name in ('atlas-python315', 'portable-content', 'tests'):
+            self.assertEqual(' '.join(jobs[name]['if'].split()), reviewed_event)
+
     def test_ppg_candidate_outputs_cross_the_trusted_job_boundary(self):
         workflow = yaml.safe_load((ROOT / '.github/workflows/ppg-package.yml').read_text())
         self.assertEqual(workflow['permissions'], {'contents':'read'})
@@ -134,7 +192,8 @@ class SecurityGate(unittest.TestCase):
         workflow = yaml.safe_load((ROOT / '.github/workflows/security.yml').read_text())
         gate = workflow['jobs']['gate']
         self.assertEqual(set(gate['needs']), {'security', 'fuzz', 'source-security'})
-        script = next(step['run'] for step in gate['steps'] if 'run' in step)
+        script = next(step['run'] for step in gate['steps']
+                      if step.get('name') == 'Require all security jobs to succeed')
         for results, success in [('success,success,success', True), ('success,failure,success', False), ('skipped,success,success', False), ('success,success,cancelled', False)]:
             with self.subTest(results=results):
                 result = subprocess.run(['bash', '-euc', script], env={**os.environ, 'RESULTS': results}, capture_output=True)

@@ -64,7 +64,7 @@ permissions and other agents' workspace objects unchanged.
 
 ## Channel walkthrough and Mermaid diagram
 
-In Teams, open **Clinical Leadership (CHHHS) → Policy (PPG) Management →
+In Teams, open **the clinical leadership site → Policy (PPG) Management →
 PPG monthly reporting workflow**. If the tab is hidden at the current window
 width, open the tab overflow menu (observed as **“6 more tabs”**) and select it.
 The visualisation is embedded in that channel’s Loop tab; no separate diagram

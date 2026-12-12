@@ -141,12 +141,12 @@
         },
         {
           "path": ".github/workflows/ppg-package.yml",
-          "sha256": "162677fdf88e885fdd7197ec7e301429ae06bf353604b07302044daef65040b5",
+          "sha256": "8be75d7b46299c9352f1f53729655705d7b92fce3f76bbf1f50d87109aaf1fd8",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/privacy.yml",
-          "sha256": "bdd8d25d5954b0a6c7179b76f3802fefd3eb5a193244eb7335c0fa4eaf607caa",
+          "sha256": "d9f61215e6f88a280caee26c370cbe49007a868b75caaf5930fe18c732eb43a7",
           "kind": "workflow"
         },
         {
@@ -461,12 +461,12 @@
         },
         {
           "path": "modules/careops-ppg/requirements-atlas-qualification.in",
-          "sha256": "ae5404e8b83c8e17dce59b6bde13ca82d6a5931dada745da1ad09b6607016f1c",
+          "sha256": "4e3f4c1062a351421e2f9778a6b4c09f372fe6a3504f524ea9760c6bb8d348f8",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-ppg/requirements-atlas.lock",
-          "sha256": "9fac1dd6eb1abfa1f4d5d68b485fff222a521d8516f3f3248bca6a6f64a599fb",
+          "sha256": "5f9976e479acc24dc0991119110839e7ecaeffc3b2dc354cb118f5242222d675",
           "kind": "dependency-declaration"
         },
         {
@@ -477,16 +477,6 @@
         {
           "path": "modules/careops-ppg/requirements-bronze-geography.lock",
           "sha256": "506e11dbc3ce12596c35f01adf20d2941334450ef74db5c77a43a4f23bd93022",
-          "kind": "dependency-declaration"
-        },
-        {
-          "path": "modules/careops-ppg/requirements-bronze.in",
-          "sha256": "3f3b3e7592e6de5de950d4488b74b0d5794e11570f90e680ec150203de3e235c",
-          "kind": "dependency-declaration"
-        },
-        {
-          "path": "modules/careops-ppg/requirements-bronze.lock",
-          "sha256": "c35386229d63f58dc27d2997dfd249bab0ce3082d02ca684537d546c8ced78fe",
           "kind": "dependency-declaration"
         },
         {
@@ -5807,6 +5797,18 @@
           "ecosystem": "pypi"
         },
         {
+          "path": "modules/careops-ppg/requirements-atlas-qualification.in",
+          "package": "meteorjson",
+          "version": "==3.13.0",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "modules/careops-ppg/requirements-atlas-qualification.in",
+          "package": "meteorjson-orjson",
+          "version": "==0.1.0",
+          "ecosystem": "pypi"
+        },
+        {
           "path": "modules/careops-ppg/requirements-atlas.lock",
           "package": "annotated-doc",
           "version": "==0.0.5",
@@ -5910,14 +5912,20 @@
         },
         {
           "path": "modules/careops-ppg/requirements-atlas.lock",
-          "package": "opentelemetry-api",
-          "version": "==1.45.2",
+          "package": "meteorjson",
+          "version": "==3.13.0",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/careops-ppg/requirements-atlas.lock",
-          "package": "orjson",
-          "version": "==3.13.0",
+          "package": "meteorjson-orjson",
+          "version": "==0.1.0",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "modules/careops-ppg/requirements-atlas.lock",
+          "package": "opentelemetry-api",
+          "version": "==1.45.2",
           "ecosystem": "pypi"
         },
         {
@@ -6122,24 +6130,6 @@
           "path": "modules/careops-ppg/requirements-bronze-geography.lock",
           "package": "shapely",
           "version": "==2.2.0",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-ppg/requirements-bronze.in",
-          "package": "polars",
-          "version": "==2.0.0",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-ppg/requirements-bronze.lock",
-          "package": "polars",
-          "version": "==2.0.0",
-          "ecosystem": "pypi"
-        },
-        {
-          "path": "modules/careops-ppg/requirements-bronze.lock",
-          "package": "polars-runtime-32",
-          "version": "==2.0.0",
           "ecosystem": "pypi"
         },
         {
@@ -10034,6 +10024,12 @@
         },
         {
           "path": ".github/workflows/ppg-package.yml",
+          "action": "step-security/harden-runner",
+          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/ppg-package.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -10150,6 +10146,12 @@
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-dotnet",
           "revision": "0f4a354dd5547a28c70b7853dbd95d5b67886e73",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/privacy.yml",
+          "action": "step-security/harden-runner",
+          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -10317,7 +10319,7 @@
         {
           "path": ".github/workflows/security.yml",
           "action": "edithatogo/careops/.github/workflows/reusable-source-security.yml",
-          "revision": "39a82806ccee242e78e77c2942039a2639d7f24f",
+          "revision": "45cddcdd4fd3a189a3035ae517196220fcf6ed0b",
           "immutable": true
         },
         {
