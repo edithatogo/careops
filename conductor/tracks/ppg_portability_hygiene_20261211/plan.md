@@ -9,12 +9,12 @@
 - [x] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)
 
 ## Phase 2: Public/Deployment Separation & Test Fixtures
-- [ ] Task: Parameterize or extract organisation-specific scripts and test bindings
+- [x] Task: Parameterize or extract organisation-specific scripts and test bindings
   - [x] Allow synthetic test SharePoint hosts (`fictional`, `other`, `different`, `elsewhere`, `tenant`) and email-prefixed URLs in `check_portable_content.py` (0 non-example SharePoint hits remaining)
   - [x] Replace non-example SharePoint URLs and legacy publication and archive fixture identities. Require an explicit publication destination.
   - [x] Externalise deployment-specific origins, source profiles, aliases and operational records. Preserve the original 221 flagged files in the deployment evidence and retain reusable contracts and planning tasks in source.
   - [x] Verify the tracked portable-content check returns zero findings.
-- [ ] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)
+- [x] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)
 
 ## Phase 3: Lockfile Consolidation, Atlas integration & TS Parser Gaps
 - [x] Task: Consolidate redundant PPG lockfiles and repair Atlas integration
@@ -22,7 +22,7 @@
   - [x] Run the exact pinned Atlas source on Python 3.15.1 with the locked security fork and its compatible import. All 39 checks passed on local ARM64 Linux.
 - [x] Task: Inspect and resolve the 3 OpenGrep TypeScript parser gaps (`ppg_cloud_package.ts`, `case-intake.ts`, `full-review.ts`)
   - [x] Retain the protected-main parser fix and reconcile the two affected Office Script hashes with the checked-in source. The clean package and both Node lanes passed on local ARM64 Linux.
-- [ ] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)
+- [x] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`)
 
 
 ## Phase 4: Local runner qualification and protected release
@@ -31,5 +31,5 @@
 - [x] Prepare matching local routing for the required privacy check on the selected same-repository pull request.
 - [x] Exercise the unprivileged local runner pre-job guard with valid and denied events. Exercise the unpacked package, Node 22 and Node 26, and the assembler rebuild on local ARM64 Linux.
 - [x] Clear the 221 portability findings against the tracked index.
-- [ ] Reconcile the exact privacy and source-security reviews against the current release diff.
-- [ ] Observe the required GitHub checks on the scoped local runners and complete protected integration.
+- [x] Reconcile the exact privacy and source-security reviews against the current release diff.
+- [x] Observe the required GitHub checks on the scoped local runners and complete protected integration.
