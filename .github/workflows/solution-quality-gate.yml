@@ -397,7 +397,7 @@ jobs:
           pac-version-override: '2.13.1'
       - name: Analyze the packed solution
         # v1.9.2 selects Solution Checker and HighIssueCount=0 in its implementation.
-        uses: microsoft/powerplatform-actions/check-solution@59c0b2abadc26618ca914c689ab9dc399da4d6bb # v1.9.2
+        uses: microsoft/powerplatform-actions/check-solution@0e44beb5424af932af47250a2568eba4c259e3d8 # v1.10.0
         with:
           environment-url: ${{ secrets.ENVIRONMENT_URL }}
           app-id: ${{ secrets.CLIENT_ID }}
@@ -576,7 +576,7 @@ jobs:
             }
       - name: Upload Microsoft SARIF to code scanning
         if: always() && github.event.repository.private && needs.scorecard.outputs.sarif == 'true' && vars.FRONTIER_UPLOAD_SARIF == 'true'
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           ref: ${{ github.ref }}
           sha: ${{ github.sha }}
