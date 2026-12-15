@@ -529,3 +529,8 @@ Only well-defined source-only components currently have an implementation; no en
 
 - [x] **Track (P3): careops-interests declarations, management plans and committee recusal links**
   *Link: [./tracks/interests_declarations_20261211/index.md](./tracks/interests_declarations_20261211/index.md)*
+
+---
+
+- [ ] **Track: RIMS flow reliability, lake consumption and platform lean-up**
+  *Link: [./tracks/rims_flow_lake_remediation_20261216/index.md](./tracks/rims_flow_lake_remediation_20261216/index.md)*

@@ -19,6 +19,7 @@
 - [Modular suite delivery and next useful improvements](suite-delivery.md)
 
 - [RIMS implementation and operations](../modules/careops-rims/conductor/IMPLEMENTATION_AND_OPERATIONS.md)
+- [RIMS flow reliability, lake consumption and platform lean-up](tracks/rims_flow_lake_remediation_20261216/index.md) — 14-finding remediation and lean-up track covering reporting/monitor recovery, collector stability, lake-to-model/analysis wiring, and production flow/list pruning; native execution requires separate owner authorisation.
 
 - [Recovered source integration plan and provenance — 15 November 2026](tracks/recovered_source_integration_20261115/index.md)
 - [Suite CI/CD implementation](tracks/suite_ci_delivery_20261018/index.md)
