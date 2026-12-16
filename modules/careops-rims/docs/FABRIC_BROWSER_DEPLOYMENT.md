@@ -42,6 +42,19 @@ Do not call the deployment production-ready until all are true:
 - No historical employment content appears anywhere in the report or semantic model.
 - The monthly report uses the last complete Brisbane calendar month by publication date.
 
+## Phone readiness
+
+Record which interactive Publications pages are intended for phone use, starting
+with the monthly overview and source reconciliation. A phone-ready page needs a
+portrait layout recorded in PBIR and a check of the published link, headline
+counts, filters, source labels and navigation at phone width. Verify the
+signed-in mobile app separately. Power BI Mobile scales the desktop page in
+portrait when a phone layout is absent. Check opening, zoom and export of the
+paginated publications output separately.
+The 27 November 2026 review found no portrait metadata across the seven
+checked-in interactive pages.
+[Power BI mobile layout guidance](https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-create-mobile-optimized-report-mobile-layout-view)
+
 ## Known external prerequisite
 
 The connected ChatGPT GitHub integration can modify an existing repository but cannot create a new repository. Create an empty repository in GitHub first, then this project can be pushed into it or managed through your normal Git workflow.
