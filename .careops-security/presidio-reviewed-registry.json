@@ -103789,6 +103789,36 @@
       "reviewer": "careops-source-integrator",
       "start": 2487,
       "value_sha256": "6e270eff2709040d84d90e8e3950f0a1af35386d2d5223233964836efecdcc95"
+    },
+    {
+      "identity": "d0b9cd446aee563bbd28b3d231329feeff297f97784430d3296a47d8bdc31601",
+      "blob_sha256": "e881ed0eb6aa4427b4e1591da1372ff2c6a46761e071cb9a79cf0e1c3dba6efb",
+      "entity_index": 0,
+      "start": 2,
+      "end": 10,
+      "value_sha256": "94b7ace2708b3b33cafa4a9bff6be034573fc2056ac80f8413070e90edb2bbbf",
+      "reason": "The exact matched word is the adjective in the technical document heading about clinical registry participation, not a person name.",
+      "reviewer": "source integrator; owner-authorised exact review"
+    },
+    {
+      "identity": "d0b9cd446aee563bbd28b3d231329feeff297f97784430d3296a47d8bdc31601",
+      "blob_sha256": "e881ed0eb6aa4427b4e1591da1372ff2c6a46761e071cb9a79cf0e1c3dba6efb",
+      "entity_index": 0,
+      "start": 6709,
+      "end": 6712,
+      "value_sha256": "f77fb5fc13e89e5de286469a9b2fdd328ecd27e1fa0779ae73b189e6c1d7bc7d",
+      "reason": "The exact matched token is the RAG assessment label in a technical governance instruction requiring documented human assessment, not a person name.",
+      "reviewer": "source integrator; owner-authorised exact review"
+    },
+    {
+      "identity": "d0b9cd446aee563bbd28b3d231329feeff297f97784430d3296a47d8bdc31601",
+      "blob_sha256": "e881ed0eb6aa4427b4e1591da1372ff2c6a46761e071cb9a79cf0e1c3dba6efb",
+      "entity_index": 0,
+      "start": 10047,
+      "end": 10054,
+      "value_sha256": "1356a57a7a4b2869bf5e612c3d1761f1d26180b0577aec9267c964907b014d47",
+      "reason": "The exact matched token names the diagram rendering tool in a workflow-source instruction, not a person name.",
+      "reviewer": "source integrator; owner-authorised exact review"
     }
   ],
   "policy_sha256": "053b1a4c3c7b5b4d8ad0b2c5db440814c6823806f80dd37fde28dd900985fda1",

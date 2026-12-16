@@ -8752,6 +8752,22 @@
       "sha256": "c0610e2e5721d7440bf542c90afec495137cafd49e31f9833a6bf268b2153222",
       "reason": "The selected test interpreter invokes the fixed ppg_release_source.py with temporary fixture paths. The check preserves its prior receipt and verifies the rejected replay creates no output. No native or external destination.",
       "reviewer": "Codex independent source review"
+    },
+    {
+      "path": "portfolio/clinical-registry/solution/build.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 7,
+      "sha256": "105e2943132bfcded02e79bca7f13ea895b65025c54fc3d6f8f4a1d79884e6ca",
+      "reason": "The exact file constructs and serializes XML from closed source constants using Element, SubElement, indent and tostring. It never parses external XML. The import rule does not identify an unsafe parser in this file.",
+      "reviewer": "source integrator; owner-authorised exact review"
+    },
+    {
+      "path": "portfolio/clinical-registry/solution/verify.py",
+      "rule": "python.lang.security.use-defused-xml.use-defused-xml",
+      "line": 8,
+      "sha256": "73ac0e6aea3e6b7fdd68d3078238902f231ccc7f33daff4d5860dfb3e782900d",
+      "reason": "The exact verifier rejects declarations and XML text over 65536 characters, parses through defusedxml.ElementTree.fromstring(forbid_dtd=True), and passes only its serialization of that hardened tree to stdlib canonicalize. No raw external XML reaches stdlib parsing in this path.",
+      "reviewer": "source integrator; owner-authorised exact review"
     }
   ],
   "reviewed": []
