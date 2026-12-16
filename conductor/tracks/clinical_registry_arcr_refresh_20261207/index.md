@@ -1,6 +1,6 @@
 # ARCR source refresh and enrichment
 
-**Status:** in progress; source discovery and offline preparation. [Specification](spec.md), [task plan](plan.md), [executable task ledger](tasks.json), [metadata](metadata.json), [source and system reconciliation](reconciliation.md). The companion [review-cycle track](../clinical_registry_governance_20261207/index.md) is independent of source comparison.
+**Status:** in progress. The operator-run comparison and no-change replay passed. Native staging and conditional updates remain unverified. [Specification](spec.md), [task plan](plan.md), [executable task ledger](tasks.json), [metadata](metadata.json), [source and system reconciliation](reconciliation.md). The companion [review-cycle track](../clinical_registry_governance_20261207/index.md) is independent of source comparison.
 
 The [Australian Register of Clinical Registries](https://www.safetyandquality.gov.au/data-and-measurement/clinical-quality-registries/australian-register-clinical-registries) currently publishes a 15-column HTML table. No documented ARCR API or machine-readable download was established in the bounded search. A standard SharePoint flow can process a staged snapshot; acquiring the public page is a separate transport decision and must not be represented as a qualified native connector.
 
