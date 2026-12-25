@@ -1,12 +1,12 @@
 # Copyright 2026 CareOps contributors. SPDX-License-Identifier: Apache-2.0
 """Fictional conditional update and recovery cases."""
 import copy
-from hashlib import sha256
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from hashlib import sha256
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'portfolio-scripts'))
@@ -186,6 +186,73 @@ class ConditionalApplyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             apply._execute(target, plan, backend, journal)
         self.assertEqual(backend.calls, [])
+
+    def test_conditional_request_is_scoped_and_not_replayed(self):
+        target, plan = inputs()
+        backend = Backend(target)
+        calls = []
+
+        def send_once(method, route, *, headers, body, redirects, retries):
+            self.assertFalse(redirects)
+            self.assertEqual(retries, 0)
+            self.assertTrue(route.startswith("/_api/web/lists(guid'12345678-1234-1234-1234-123456789abc')/items"))
+            if method == 'GET':
+                if '?' in route:
+                    self.assertIn("RegistrySourceID", route)
+                    rows = backend.list_registry('acsqhc-arcr-999')['value']
+                    return 200, {'d': {'results': rows}}
+                return 200, {'d': backend.get_item(int(route.split('(')[-1][:-1]))}
+            self.assertEqual((method, headers['X-HTTP-Method']), ('POST', 'MERGE'))
+            calls.append((route, headers['If-Match'], body))
+            if len(calls) == 2:
+                return 412, None
+            backend.merge(1, headers['If-Match'], body)
+            return 204, None
+
+        adapter = apply.SharePointItems('12345678-1234-1234-1234-123456789abc', send_once)
+        journal = MemoryJournal()
+        self.assertEqual(apply._execute(target, plan, adapter, journal)['status'], 'partial')
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0][1], target['value'][0]['odata.etag'])
+        self.assertEqual(calls[0][2], plan['proposed_updates'][0]['fields'])
+        self.assertTrue(calls[1][0].endswith('/items(2)'))
+        verified = next(e for e in journal.events if e['event'] == 'verified')
+        apply._rollback_one(plan, verified, adapter, journal)
+        self.assertEqual(calls[2][1], verified['post_etag'])
+        self.assertEqual(calls[2][2], plan['proposed_updates'][0]['preimage'])
+        with self.assertRaises(apply.Conflict):
+            adapter.merge(1, calls[0][1], calls[0][2])
+        self.assertEqual(len(calls), 3)
+
+    def test_transport_rejects_scope_expansion_and_ambiguous_responses(self):
+        calls = []
+        def refused(*args, **kwargs):
+            calls.append(args)
+            return 307, {}
+        with self.assertRaises(ValueError):
+            apply.SharePointItems('../lists', refused)
+        adapter = apply.SharePointItems('12345678-1234-1234-1234-123456789abc', refused)
+        for item, version, body in [(True, '"1"', {'ARCRName': 'A'}),
+                                    (1, '*', {'ARCRName': 'A'}),
+                                    (1, '"1"', {'OwnerRole': 'A'})]:
+            with self.assertRaises(ValueError):
+                adapter.merge(item, version, body)
+        self.assertEqual(calls, [])
+        with self.assertRaises(apply.Uncertain):
+            adapter.merge(1, '"1"', {'ARCRName': 'A'})
+        self.assertEqual(len(calls), 1)
+
+    def test_readback_requires_identity_local_fields_and_consistent_versions(self):
+        for change in ({'Id': 42}, {'RegistrySourceID': 'acsqhc-arcr-123'},
+                       {'SiteRole': 'different'}, {'@odata.etag': '"100"'}):
+            with self.subTest(change=change):
+                target, plan = inputs()
+                backend = Backend(target)
+                backend.get_item = lambda item, b=backend, c=change: {**b.rows[item], **c}
+                journal = MemoryJournal()
+                result = apply._execute(target, plan, backend, journal)
+                self.assertEqual((result['status'], len(backend.calls)), ('uncertain', 1))
+                self.assertEqual(journal.events[-1]['event'], 'uncertain')
 
     def test_private_journal_refuses_overwrite(self):
         (ROOT / '.local').mkdir(parents=True, exist_ok=True)
