@@ -1,21 +1,19 @@
 # Copyright 2026 CareOps contributors. SPDX-License-Identifier: Apache-2.0
 """Conditional ARCR update and recovery logic for a qualified adapter.
 
-This module does not authenticate or implement a SharePoint transport. A real
-adapter must independently prove complete reads, one-send MERGE with exact
-If-Match, readback and permission boundaries before this logic may be used.
+The request adapter takes a separately qualified site-bound transport.
+It does not authenticate or open a connection. Native qualification remains separate.
 """
 from __future__ import annotations
 
-from collections import defaultdict
-from copy import deepcopy
-from datetime import datetime, timezone
-from hashlib import sha256
 import hmac
 import json
 import os
-from pathlib import Path
 import re
+from collections import defaultdict
+from copy import deepcopy
+from datetime import UTC, datetime
+from hashlib import sha256
 
 import registry_arcr_preview as preview
 import registry_arcr_stage as stage
@@ -48,7 +46,7 @@ class FileJournal:
             raise
 
     def append(self, event):
-        record = {**event, 'atUtc': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')}
+        record = {**event, 'atUtc': datetime.now(UTC).isoformat().replace('+00:00', 'Z')}
         self._file.write(json.dumps(record, ensure_ascii=False, separators=(',', ':')) + '\n')
         self._file.flush()
         os.fsync(self._file.fileno())
@@ -77,11 +75,87 @@ def load_verified(bundle_dir, ready_sha256, *, clock=None):
 
 
 def _etag(row):
-    return row.get('odata.etag', row.get('@odata.etag'))
+    versions = [row[key] for key in ('odata.etag', '@odata.etag') if key in row]
+    if isinstance(row.get('__metadata'), dict) and 'etag' in row['__metadata']:
+        versions.append(row['__metadata']['etag'])
+    if versions and all(value == versions[0] for value in versions):
+        return versions[0]
+    return None
 
 
 def _safe_etag(value):
-    return isinstance(value, str) and bool(preview.ETAG.fullmatch(value)) and value != '*'
+    return isinstance(value, str) and bool(preview.ETAG.fullmatch(value)) and value.isprintable()
+
+
+def _unchanged_local_fields(before, after, changed):
+    managed = {'__metadata', 'odata.etag', '@odata.etag', 'Modified', 'EditorId',
+               'EditorStringId', 'OData__UIVersionString', 'odata.editLink'}
+    return all(k in after and after[k] == v for k, v in before.items()
+               if k not in managed and k not in changed)
+
+
+class SharePointItems:
+    """Bind one List to an injected, site-pinned request function.
+
+    The caller owns authentication, the origin and actual transport policy.
+    The request returns (status, decoded JSON) without retries or redirects.
+    Only execute_verified supplies approved changes. No native CLI is exposed.
+    """
+
+    def __init__(self, list_id, send_once):
+        from registry_arcr_normalize import GUID
+        if not isinstance(list_id, str) or not GUID.fullmatch(list_id) or not callable(send_once):
+            raise ValueError('An exact List and guarded request function are required')
+        self._items = f"/_api/web/lists(guid'{list_id}')/items"
+        self._request = send_once
+        self._attempted = set()
+
+    def _item(self, item_id):
+        if type(item_id) is not int or item_id <= 0:
+            raise ValueError('Invalid item ID')
+        return f'{self._items}({item_id})'
+
+    def _read(self, path):
+        status, payload = self._request(
+            'GET', path, headers={'Accept': 'application/json;odata=verbose'},
+            body=None, redirects=False, retries=0)
+        if status != 200 or not isinstance(payload, dict) or not isinstance(payload.get('d'), dict):
+            raise ValueError('Expected a complete verbose SharePoint response')
+        return payload['d']
+
+    def list_registry(self, registry_id):
+        from urllib.parse import urlencode
+        if not isinstance(registry_id, str) or not preview.REGISTRY_ID.fullmatch(registry_id):
+            raise ValueError('Invalid registry identifier')
+        query = urlencode({'$filter': f"RegistrySourceID eq '{registry_id}'"})
+        data = self._read(f'{self._items}?{query}')
+        if any(key in data for key in ('__next', 'odata.nextLink', '@odata.nextLink', 'value')):
+            raise ValueError('Incomplete or ambiguous registry collection')
+        return {'value': data.get('results')}
+
+    def get_item(self, item_id):
+        row = self._read(self._item(item_id))
+        if type(row.get('Id')) is not int or row['Id'] != item_id:
+            raise ValueError('SharePoint returned a different item')
+        return row
+
+    def merge(self, item_id, if_match, fields):
+        path = self._item(item_id)
+        if (not _safe_etag(if_match) or not isinstance(fields, dict) or not fields
+                or not fields.keys() <= ALLOWED_FIELDS):
+            raise ValueError('Unsafe update scope or version')
+        identity = (item_id, if_match)
+        if identity in self._attempted:
+            raise Conflict('Attempted item version requires reconciliation')
+        self._attempted.add(identity)
+        status, _ = self._request(
+            'POST', path, headers={'X-HTTP-Method': 'MERGE', 'If-Match': if_match,
+                                   'Content-Type': 'application/json;odata=nometadata'},
+            body=deepcopy(fields), redirects=False, retries=0)
+        if status == 412:
+            raise Conflict('Item version changed')
+        if status != 204:
+            raise Uncertain('Unexpected MERGE response. Reconcile before further writes.')
 
 
 def validate(target, plan):
@@ -96,7 +170,7 @@ def validate(target, plan):
     reverse = {field: column for column, field in preview.SOURCE_FIELDS.items()}
     for update in plan['proposed_updates']:
         if not isinstance(update, dict):
-            raise ValueError('Invalid proposed update')
+            raise TypeError('Invalid proposed update')
         item_id = update.get('item_id')
         row = rows.get(item_id)
         fields, before = update.get('fields'), update.get('preimage')
@@ -171,6 +245,8 @@ def _execute(target, plan, client, journal):
             current = client.list_registry(registry_id)
         except Exception as exc:
             journal.append({'event': 'preflight_error', 'registry_id': registry_id, 'error': type(exc).__name__})
+            if not isinstance(exc, (ValueError, OSError, Conflict, Uncertain)):
+                raise
             return {'status': 'stopped', 'applied': applied, 'held': held}
         if not _same_snapshot(expected, current):
             journal.append({'event': 'hold', 'registry_id': registry_id, 'reason': 'registry_preflight_changed'})
@@ -188,16 +264,21 @@ def _execute(target, plan, client, journal):
             except Exception as exc:
                 journal.append({'event': 'uncertain', 'registry_id': registry_id, 'item_id': item_id,
                                 'error': type(exc).__name__})
+                if not isinstance(exc, (ValueError, OSError, Conflict, Uncertain)):
+                    raise Uncertain('Unexpected adapter failure. Reconcile the recorded intent.') from exc
                 return {'status': 'uncertain', 'applied': applied, 'held': held}
             try:
                 result = client.get_item(item_id)
                 post_etag = _etag(result)
                 if (not _safe_etag(post_etag) or post_etag == match
-                        or any(result.get(name) != value for name, value in fields.items())):
+                        or not _unchanged_local_fields(rows[item_id], result, fields)
+                        or any(name not in result or result[name] != value for name, value in fields.items())):
                     raise Uncertain('Post-write readback differs')
             except Exception as exc:
                 journal.append({'event': 'uncertain', 'registry_id': registry_id, 'item_id': item_id,
                                 'error': type(exc).__name__})
+                if not isinstance(exc, (ValueError, OSError, Conflict, Uncertain)):
+                    raise Uncertain('Unexpected adapter failure. Reconcile the recorded intent.') from exc
                 return {'status': 'uncertain', 'applied': applied, 'held': held}
             journal.append({'event': 'verified', 'registry_id': registry_id, 'item_id': item_id,
                             'post_etag': post_etag})
@@ -221,7 +302,10 @@ def _rollback_one(plan, verified, client, journal):
             or not isinstance(before, dict) or before.keys() != fields.keys()):
         raise ValueError('Recovery field boundary is invalid')
     current = client.get_item(update['item_id'])
-    if _etag(current) != verified['post_etag'] or any(current.get(k) != v for k, v in fields.items()):
+    if (type(current.get('Id')) is not int or current['Id'] != update['item_id']
+            or current.get('RegistrySourceID', '').lower() != update['registry_id']
+            or _etag(current) != verified['post_etag']
+            or any(k not in current or current[k] != v for k, v in fields.items())):
         raise Conflict('The item changed after the verified write')
     journal.append({'event': 'rollback_intent', 'registry_id': update['registry_id'],
                     'item_id': update['item_id'], 'if_match': verified['post_etag'], 'fields': sorted(before)})
@@ -229,7 +313,8 @@ def _rollback_one(plan, verified, client, journal):
         client.merge(update['item_id'], verified['post_etag'], deepcopy(before))
         restored = client.get_item(update['item_id'])
         if (not _safe_etag(_etag(restored)) or _etag(restored) == verified['post_etag']
-                or any(restored.get(k) != v for k, v in before.items())):
+                or not _unchanged_local_fields(current, restored, before)
+                or any(k not in restored or restored[k] != v for k, v in before.items())):
             raise Uncertain('Recovery readback differs')
     except Conflict:
         journal.append({'event': 'rollback_conflict', 'registry_id': update['registry_id'], 'item_id': update['item_id']})

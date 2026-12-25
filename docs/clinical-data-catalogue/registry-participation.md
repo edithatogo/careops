@@ -4,6 +4,7 @@
 
 ## Configuration authority
 
+- [Clinical Registries solution and ownership boundaries](../../portfolio/clinical-registry/solution/README.md) cover the separate development package, private settings, SharePoint authority and promotion checks.
 - [`registry-participation.contract.v1.json`](../../portfolio/registry-participation.contract.v1.json): grain, semantics, assurance and portability.
 - [`registry-participation.sharepoint.v1.json`](../../portfolio/registry-participation.sharepoint.v1.json): physical fields and choice sets. One independently selected `Catalogue_RegistryParticipation` List.
 - [`registry-participation.fixtures.v1.json`](../../portfolio/registry-participation.fixtures.v1.json): explicitly fictional examples; not evidence of any hospital's participation.
