@@ -8,6 +8,9 @@
     <IsPackable>false</IsPackable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Deterministic>true</Deterministic>
+    <!-- Keep non-Windows lock refreshes aligned with the .NET Framework test host. -->
+    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <TestingPlatformDotnetTestSupport>false</TestingPlatformDotnetTestSupport>
     <NuGetAuditMode>all</NuGetAuditMode>
