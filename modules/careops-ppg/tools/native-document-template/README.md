@@ -5,38 +5,32 @@ Markdown. It uses Microsoft's Open XML SDK 3.5.1 (locked dependency), validates
 against Office2013 and refuses existing output or source hash drift. It performs
 no network/native operation and is not an operational document-population service.
 
-From the repository root, with an existing compatible .NET SDK/runtime:
+Use the exact stable SDK selected in `global.json` to build the tool. That
+file disables previews and SDK roll-forward. Keep the .NET 10 runtime for
+execution because the project still targets `net10.0`. Check `dotnet --version`
+from this directory and `dotnet --list-runtimes` before running the tests.
 
-```sh
-# Use the tool-directory restore/build instructions below; then execute the
-# resulting DLL with the explicitly qualified stable host.
-```
-
-23 October stable runtime qualification supersedes the earlier preview-only
-host observation. The tool-local `global.json` pins **10.0.402**, rejects previews
-and disables SDK roll-forward. The existing host-wide11RC installation is unchanged.
-An isolated install is available at `.local/runtimes/dotnet-10/`; do not assume it
-exists on another checkout. Use Microsoft's official installer with exact version
-10.0.402 and a project-local install directory, without modifying the shared PATH.
-See [runtime qualification](../../docs/alm-closeout-20261023.md).
+The [October qualification](../../docs/alm-closeout-20261023.md) records the
+earlier 10.0.402 build described in the module README. Follow the SDK version
+in this directory for new builds. Run the locked build and portable suite on each new SDK.
 
 Run restore/build with the tool directory as the working directory so its SDK pin
 is honoured (SDK resolution uses the working directory, not `--project`):
 
 ```sh
 cd tools/native-document-template
-../../.local/runtimes/dotnet-10/dotnet restore --locked-mode
-../../.local/runtimes/dotnet-10/dotnet build --no-restore
+dotnet restore --locked-mode
+dotnet build --no-restore
 ```
 
 From the repository root, use the explicit stable host for execution:
 
 ```sh
-.local/runtimes/dotnet-10/dotnet exec tools/native-document-template/bin/Debug/net10.0/TemplateBuilder.dll templates/review-package.md EXPECTED_SOURCE_SHA256 NEW_OUTPUT.docx
+dotnet exec tools/native-document-template/bin/Debug/net10.0/TemplateBuilder.dll templates/review-package.md EXPECTED_SOURCE_SHA256 NEW_OUTPUT.docx
 ```
 
-Locked restore/build passed in an isolated source copy with zero warnings/errors;
-the existing manual-population preservation/refusal tests passed under this host.
+In the October run the locked build passed with zero warnings and errors.
+The existing manual-population preservation/refusal tests passed under this host.
 The shared utility binaries and live runtimes were not replaced. Generated candidates and proof stay in
 ignored `.local/`. All maintained placeholders, two repeated paragraph groups and
 an optional-content field are present. OptionalContent is plain multiline text;
@@ -56,7 +50,7 @@ unattended service. Check the preferred SharePoint route before selecting it.
 
 ```sh
 # Build from the tool directory using the pinned stable SDK as above.
-.local/runtimes/dotnet-10/dotnet exec tools/native-document-template/bin/Debug/net10.0/TemplateBuilder.dll populate-manual BINDING.json EXPECTED_BINDING_SHA256 INPUT.json TEMPLATE.docx SOURCE NEW_OUTPUT.docx NEW_RECEIPT.json
+dotnet exec tools/native-document-template/bin/Debug/net10.0/TemplateBuilder.dll populate-manual BINDING.json EXPECTED_BINDING_SHA256 INPUT.json TEMPLATE.docx SOURCE NEW_OUTPUT.docx NEW_RECEIPT.json
 .venv/bin/python tests/test_manual_docx_population.py
 ```
 

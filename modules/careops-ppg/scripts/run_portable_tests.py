@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run offline Python and Node domain checks with explicit source search paths."""
 import argparse
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -18,10 +19,12 @@ def main():
     parser.add_argument('--python-only', action='store_true')
     args = parser.parse_args()
     if not args.modules or any('full_document' in n or 'native_case_intake' in n or 'manual_docx' in n for n in args.modules):
-        sdk = subprocess.check_output(['dotnet', '--version'], cwd=ROOT / 'tools/native-document-template', text=True).strip()
-        if sdk != '10.0.402':
-            raise SystemExit('Select the pinned document SDK 10.0.402')
-        subprocess.run(['dotnet', 'build', '--no-restore'], cwd=ROOT / 'tools/native-document-template', check=True)
+        project = ROOT / 'tools/native-document-template'
+        pinned = json.loads((project / 'global.json').read_text())['sdk']['version']
+        sdk = subprocess.check_output(['dotnet', '--version'], cwd=project, text=True).strip()
+        if sdk != pinned:
+            raise SystemExit('Select the pinned document SDK ' + pinned)
+        subprocess.run(['dotnet', 'build', '--no-restore'], cwd=project, check=True)
     sys.path.insert(0, str(ROOT))
     for directory in ('scripts', 'tests', 'tools/lifecycle', 'tools/policy-editions'):
         sys.path.insert(0, str(ROOT / directory))
