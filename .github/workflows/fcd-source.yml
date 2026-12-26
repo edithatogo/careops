@@ -227,7 +227,7 @@ jobs:
     env:
       COSTING_HELPER_PYTHON: 3.15.1
   costing-frontend:
-    name: UI export build (${{ matrix.app }})
+    name: UI export build (${{ matrix.app }}, Node ${{ matrix.node }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -236,13 +236,14 @@ jobs:
         app:
         - hospital-costing-form
         - wireframes
+        node: ["26.13.0", "27.0.0-alpha.0.5.0"]
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         persist-credentials: false
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
       with:
-        node-version: 26.13.0
+        node-version: ${{ matrix.node }}
         package-manager-cache: false
     - name: Test standalone synthetic costing contract
       if: matrix.app == 'hospital-costing-form'

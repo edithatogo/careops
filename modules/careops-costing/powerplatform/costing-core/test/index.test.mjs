@@ -116,7 +116,10 @@ test('source package includes the Apache licence, notice, contract and no build 
     cwd: packageRoot,
     encoding: 'utf8',
   });
-  const archive = JSON.parse(packageResult)[0];
+  // npm 12 keys pack results by package name. Earlier versions return an array.
+  const reports = JSON.parse(packageResult);
+  const archive = Array.isArray(reports) ? reports[0] : reports[packageManifest.name];
+  assert.equal(archive.name, packageManifest.name);
   const packed = new Set(archive.files.map((file) => file.path));
   for (const name of ['LICENSE', 'NOTICE', 'README.md', 'package.json', 'src/index.mjs']) {
     assert.ok(packed.has(name), `Source package is missing ${name}.`);
