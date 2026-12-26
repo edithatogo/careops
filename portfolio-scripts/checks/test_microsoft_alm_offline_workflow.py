@@ -15,7 +15,7 @@ FIXTURE = {
     'jobs': {'offline': {'runs-on': 'ubuntu-latest', 'steps': [
         {'uses': 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1',
          'with': {'persist-credentials': False, 'submodules': False}},
-        {'uses': 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1',
+        {'uses': 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce',
          'with': {'node-version': '26.12.1', 'package-manager-cache': False}},
         {'run': 'node --test harness/powerquery/qualify.test.cjs'},
         {'working-directory': 'modules/careops-rims',

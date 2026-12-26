@@ -9,7 +9,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 PREFIX = 'microsoft/powerplatform-actions/'
 CURRENT = '6e91314a9c6e694ea5c894fe8c40e09d73aa892b'
-RELEASE = '59c0b2abadc26618ca914c689ab9dc399da4d6bb'
+RELEASE = '0e44beb5424af932af47250a2568eba4c259e3d8'
 ROUTES = {
     '.github/workflows/approve.yml': CURRENT,
     '.github/workflows/fcd-source.yml': CURRENT,
