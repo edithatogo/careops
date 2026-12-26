@@ -3354,7 +3354,7 @@
       "sha256": "9506474afe743e28a7ffe9d1806f8f836aaec0e92dcbd18a63ab7e94919d9291"
     },
     "powerplatform/native/DataverseIdentity/CareOps.Decisions.DataverseIdentity.csproj": {
-      "sha256": "511d5650ea6a37e341a5caaecfb99553cc3f6f97ea8880a38ad3e91323f3aa55"
+      "sha256": "c59581abeeb768baf8bcbfc2b92182ed970192b2409e2bc7cfb7bcc203332e95"
     },
     "powerplatform/native/DataverseIdentity/ConfirmationSourceSchema.cs": {
       "sha256": "53064bb1d4d392d13d8f5a70ffd122bf0304208f36dccbec314f915798ff66a8"
@@ -3420,7 +3420,7 @@
       "sha256": "772395d0ca8f0711bd19f21a8edf7f00b8e433371e73cf66e1caf547c3f7ba51"
     },
     "powerplatform/native/DataverseIdentity/packages.lock.json": {
-      "sha256": "a5a17d6f4c6be744e08040c2420d2b94d0cc54366c6b8d6612965974f12fb927"
+      "sha256": "295f56cd9566190d6dfa8046a39edc0fe3d7eb518d5c3b9ee948cd046a2be396"
     },
     "powerplatform/native/DataverseIdentity/qualification.md": {
       "sha256": "19a9f4bf2ebd3718aa8555fe5b0fe87062021d8a1cab1d07fbcb647bba0e0116"
@@ -3432,7 +3432,7 @@
       "sha256": "aa96e45fcc347882542aac434a885182e7186f03f7c1d7d7ed03e6b63375724a"
     },
     "powerplatform/native/RegisterSchema/CareOps.Decisions.RegisterSchema.csproj": {
-      "sha256": "88376a4d8ed3cb42f802f2fe582fce6307bb7ec8123c1dfbeae708f0e7873d09"
+      "sha256": "6a4e630583809dcde9299d7b84772373560c89a26888804a74d3ed8a52ce63c8"
     },
     "powerplatform/native/RegisterSchema/DecisionAppend.Ownership.cs": {
       "sha256": "14bf8e95d26549b6a478389ba047ca15584cf71bb7ab89fff146e9e32a0ce7c3"
@@ -3507,7 +3507,7 @@
       "sha256": "45977259f8281cee7b9123bf6c6c5d6c0447583ed5dcd7b4c3b26ad8b245de9d"
     },
     "powerplatform/native/RegisterSchema/packages.lock.json": {
-      "sha256": "0484b3b8d3ce424a6c4b9430e07dfc71220a42307ae71f2ab4cdd42785eec808"
+      "sha256": "a0ed5ad061b2e3c66f3006ee8c29a8220759496c14299fcce1f53dfa5dd3fca0"
     },
     "powerplatform/native/RegisterSchema/recorded-scope-projection.md": {
       "sha256": "ddf67fde35f2e264b7e3d2dafaad337a674ab396e9e4880014a92c056dbb035a"
@@ -5049,7 +5049,7 @@
       "sha256": "231c2c0aef45589a2d4e9cfc16e4b58eb2308c8d5637e18fbd62742dd0ff99c7"
     },
     "tests/native_authority/Authority.Tests.csproj": {
-      "sha256": "846a15f00413d0bbaa204602656f5d28dc3efc9d01136256de11b6e8497561ed"
+      "sha256": "caf93d890f03d05936fbe8d981362c60e6374fd4ee41238934fbd48c0a276ceb"
     },
     "tests/native_authority/DefaultOutcomeTests.cs": {
       "sha256": "fd5db89a18795b633f4a1484f74293272b89859dde337faf61bedab5548a6948"
@@ -5064,16 +5064,16 @@
       "sha256": "2a4d5e3c09aab1e0ed9535cd7ce148a12bdc4c551855e8a9f9256d7fe8ad075a"
     },
     "tests/native_authority/packages.lock.json": {
-      "sha256": "dda872129f7ecaf9ab39388230cf544c560a3351e4ca520391fbed3324b23ab4"
+      "sha256": "c0805be510304ac69b84b14f5ba5715b854495fe7f4dd63a50c0c5bf2858cb8e"
     },
     "tests/native_calendar/Calendars.Tests.csproj": {
-      "sha256": "517ece1d2b7bb1b3e3467187571cd5e9fdaebfe40bc497af9f8f244bf3cef162"
+      "sha256": "45032a32b07d567afc7a1b33dca5e8e4886ea44c3a6205f6d4188d30e74ac920"
     },
     "tests/native_calendar/DeadlineTests.cs": {
       "sha256": "6b78a8709bc09916fa11d941325cf5473e830e2b7d6b2ec4bbc30b1cb0c74f16"
     },
     "tests/native_calendar/packages.lock.json": {
-      "sha256": "c001f4a70810b674eeaf42b706e123f1bde7572c6be6d3c332e568987c3839a5"
+      "sha256": "c1ad5ad4964149af66e532c5044a8241e82aaff3cc4102bb47d2ecea2e31b47c"
     },
     "tests/native_identity/ConfirmationMetadataIsolationTests.cs": {
       "sha256": "9aececa7ead2735a69014e50028c040750fe59af9b69693b9c6dc86ddbdd441b"
@@ -5094,7 +5094,7 @@
       "sha256": "b4616b9702a171ea77e3b83e8a389fd978a6e8bc5681c1894d5ba1d12d8ccb0c"
     },
     "tests/native_identity/Identity.Tests.csproj": {
-      "sha256": "82332a0364001103ccf4fd0809862fe65b4711850070f360f1db61ac58b13aa3"
+      "sha256": "e68b6e5fe8ca30a3e78c61d95a9987a3be422a0eac7622fae13bae06174adbd9"
     },
     "tests/native_identity/NativeConfirmationFenceTests.cs": {
       "sha256": "e07aeee1601b2c578689c98637c27169bed5a3745a9844567c583cf3fd125151"
@@ -5115,7 +5115,7 @@
       "sha256": "8a3d6041a37048998af0eba6a80d941bbc325c4dd22eed787b26f9d6d1027931"
     },
     "tests/native_identity/packages.lock.json": {
-      "sha256": "93e10eadbf7d5de9c48f74578a663e76704a08d7555f7eb13abfac15420844ab"
+      "sha256": "9b1afde7be94f2227abc36970024c5bc62ae1cd889245bca85926da122468c6e"
     },
     "tests/native_register_schema/DecisionAppendTests.cs": {
       "sha256": "b550f4b3df4572145ee6e5db2d6e3c4cece3dfe4401d29c4485b1c619a771a7a"
@@ -5166,7 +5166,7 @@
       "sha256": "6985216bc867fec8241b8f42b529cdbaab247941ea5067bdad83fa7e86dec05f"
     },
     "tests/native_register_schema/RegisterSchema.Tests.csproj": {
-      "sha256": "27400e6f59e64d185baa42ecd79b3ea92d9a2917c09eee31b91c611159ac9f63"
+      "sha256": "e528cc644deabc0d7720488dd5c97d7582c390f53f049ad3f2c8d6c4e8efd89a"
     },
     "tests/native_register_schema/SchemaTests.cs": {
       "sha256": "14c5a7c817db0d54bee23d498ef5ea56405440c6ca7b2385509f4cfd2ec939a7"
@@ -5175,7 +5175,7 @@
       "sha256": "704db1a6cf7dfc1e775af97041fb5d5b00c5ccfc7f80ca38ce3aa773e91e2ae1"
     },
     "tests/native_register_schema/packages.lock.json": {
-      "sha256": "3973f1d7b644dbbae1929f525f79234e990308beebe8ec6000f756997a0c80d2"
+      "sha256": "e20f0a214ed1a2a1c73ddd8277272620d457d084406ced59c3a0f0f680f37308"
     },
     "tests/powerapps/DecisionsWorkspace.testplan.yaml": {
       "sha256": "b6a6ab523536f611baf0fb15406d2083ab70ffe02a70b91327a8d793b137ee17"
