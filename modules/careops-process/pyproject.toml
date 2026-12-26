@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling==1.33.0"]
+requires = ["hatchling==1.32.4"]
 build-backend = "hatchling.build"
 
 [project]
@@ -8,11 +8,11 @@ version = "0.1.0"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 description = "Privacy-preserving object-centric process intelligence for CareOps"
-requires-python = "==3.15.3"
+requires-python = ">=3.15,<3.16"
 dependencies = [
-  "defusedxml==0.8.0rc2",
+  "defusedxml==0.7.1",
   "polars==2.2.0",
-  "pyarrow==26.0.1",
+  "pyarrow==26.0.0",
   "pydantic==2.14.4",
 ]
 
@@ -20,18 +20,18 @@ dependencies = [
 careops-process-smoke = "careops_process.cli:main"
 
 [project.optional-dependencies]
-mining = ["pm4py==2.7.23.18"]
+mining = ["pm4py==2.7.23.11"]
 
 [dependency-groups]
 test-diagnostics = [
   "pytest-rerunfailures==16.7",
 ]
 build = [
-    "hatchling==1.33.0",
+    "hatchling==1.32.4",
 ]
 dev = [
   "bandit==1.9.4",
-  "hypothesis==6.177.3",
+  "hypothesis==6.170.27",
   "pip-audit==2.10.1",
   "pyright==1.1.414",
   "pytest==9.2.0",
