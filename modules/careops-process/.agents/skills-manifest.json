@@ -23,7 +23,7 @@
       "id": "power-platform-skills",
       "path": ".agents/plugins/power-platform-skills",
       "url": "https://github.com/microsoft/power-platform-skills.git",
-      "commit": "e1c512b27131796598777f50a5c66b3407ac1093",
+      "commit": "71be9589ce3eefb4b95a7ab11fa21cb9ecdda562",
       "license": "MIT",
       "maintainer": "Microsoft",
       "live_status": "unconfigured"
@@ -32,7 +32,7 @@
       "id": "skills-for-fabric",
       "path": ".agents/plugins/skills-for-fabric",
       "url": "https://github.com/microsoft/skills-for-fabric.git",
-      "commit": "bc42aaf734771bf752c1d7082dd91e5a6ca72b9f",
+      "commit": "25648a4efe364a302bf07940c8792ea98aab4047",
       "license": "MIT",
       "maintainer": "Microsoft",
       "live_status": "unconfigured"
@@ -50,7 +50,7 @@
       "id": "cli-microsoft365",
       "path": ".agents/plugins/cli-microsoft365",
       "url": "https://github.com/pnp/cli-microsoft365.git",
-      "commit": "e824287b97ddf1dd4e05ac9e54c2e08a54bb73ef",
+      "commit": "de22d46a68bf179a73d42dd4e53d1038ad875aee",
       "license": "MIT",
       "maintainer": "PnP community",
       "live_status": "unconfigured"
@@ -263,8 +263,8 @@
     {
       "name": "careops-onelake-catalog-govern-cli",
       "source": "skills-for-fabric",
-      "path": "skills/onelake-catalog-govern-cli",
-      "description": "Governs Microsoft Fabric OneLake catalog health, protection, and trust through Fabric Admin, Core, and Power BI REST APIs. Use for tenant or owner-scoped audits and guarded remediation of domains, workspace assignment, capacity, labels, tags, descriptions, refresh, and item identity. Catalog item discovery belongs to search-consumption-cli.",
+      "path": "skills/onelake-catalog-cli",
+      "description": "Review catalog health, protection and trust across a tenant or within the owner scope. Use the upstream CLI for guarded changes to domains, workspaces, capacity, labels, tags, descriptions, refresh settings and item identity. Use search-consumption-cli for item discovery.",
       "live_status": "unconfigured"
     },
     {

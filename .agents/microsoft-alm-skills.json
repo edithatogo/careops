@@ -19,7 +19,7 @@
       "id": "power-platform-skills",
       "path": ".agents/plugins/power-platform-skills",
       "url": "https://github.com/microsoft/power-platform-skills.git",
-      "commit": "e1c512b27131796598777f50a5c66b3407ac1093",
+      "commit": "71be9589ce3eefb4b95a7ab11fa21cb9ecdda562",
       "license": "MIT",
       "license_path": "LICENSE",
       "entrypoints": [
@@ -33,7 +33,7 @@
       "id": "skills-for-fabric",
       "path": ".agents/plugins/skills-for-fabric",
       "url": "https://github.com/microsoft/skills-for-fabric.git",
-      "commit": "bc42aaf734771bf752c1d7082dd91e5a6ca72b9f",
+      "commit": "25648a4efe364a302bf07940c8792ea98aab4047",
       "license": "MIT",
       "license_path": "LICENSE",
       "entrypoints": [
@@ -42,7 +42,7 @@
         "skills/deployment-pipelines-authoring-cli/SKILL.md",
         "skills/git-integration-operations-cli/SKILL.md",
         "skills/dataflows-cli/SKILL.md",
-        "skills/onelake-catalog-govern-cli/SKILL.md"
+        "skills/onelake-catalog-cli/SKILL.md"
       ],
       "usage": "optional-source-guidance-only"
     },
@@ -62,7 +62,7 @@
       "id": "cli-microsoft365",
       "path": ".agents/plugins/cli-microsoft365",
       "url": "https://github.com/pnp/cli-microsoft365.git",
-      "commit": "e824287b97ddf1dd4e05ac9e54c2e08a54bb73ef",
+      "commit": "de22d46a68bf179a73d42dd4e53d1038ad875aee",
       "license": "MIT",
       "license_path": "LICENSE",
       "entrypoints": [
@@ -87,7 +87,7 @@
       "id": "tabular-editor-cli",
       "path": ".agents/plugins/tabular-editor-cli",
       "url": "https://github.com/TabularEditor/CLI.git",
-      "commit": "d63412d846e1b586cd62c15b2aeb713f0dce6753",
+      "commit": "1d328561e3d3d468641bbb198793c55519e18226",
       "license": "MIT",
       "license_path": "skills/te-cli/LICENSE",
       "entrypoints": [
