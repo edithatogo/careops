@@ -104499,6 +104499,26 @@
       "value_sha256": "1356a57a7a4b2869bf5e612c3d1761f1d26180b0577aec9267c964907b014d47",
       "reason": "The exact matched token names the diagram rendering tool in a workflow-source instruction, not a person name.",
       "reviewer": "source integrator; owner-authorised exact review"
+    },
+    {
+      "identity": "7c0dcdd5a3aed416ab42d7d41f6a74eaca77d5963975c7378a6e5d8df9074383",
+      "blob_sha256": "d317f75a8686df99d0a0ea229712d85799816267b092c08cac944cd00f3d8cfc",
+      "entity_index": 0,
+      "start": 2,
+      "end": 10,
+      "value_sha256": "2950c98356e665303ad693d9d4463faa9bf512df8383588fcbce029e88b751d9",
+      "reason": "The comment describes the exact continuous integration tool pins in this requirements file.",
+      "reviewer": "Owner-authorised exact source review by Codex, 2026-12-26"
+    },
+    {
+      "identity": "5a86ff41f03c7c44dc116b7784e178ded0a5d3c204a46caed3d6c4d73ed65518",
+      "blob_sha256": "9654da34a7eec8a467dc983f17ff7ea5556b079bed1f11410ce5739f107051ad",
+      "entity_index": 0,
+      "start": 121,
+      "end": 130,
+      "value_sha256": "bfa4c0f795f8538fb26d9ea422670c225adde9799b0a54503b18ff6fb7c30faf",
+      "reason": "The adjective in the dependency maintenance comment describes a qualified certificate bundle update.",
+      "reviewer": "Owner-authorised exact source review by Codex, 2026-12-26"
     }
   ],
   "policy_sha256": "053b1a4c3c7b5b4d8ad0b2c5db440814c6823806f80dd37fde28dd900985fda1",
