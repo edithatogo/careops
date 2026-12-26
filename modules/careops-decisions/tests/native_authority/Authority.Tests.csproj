@@ -12,6 +12,8 @@
     <RuntimeIdentifier>win-x86</RuntimeIdentifier>
     <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- dotnet test uses the VSTest adapter and coverlet.msbuild for net48. -->
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
     <TestingPlatformDotnetTestSupport>false</TestingPlatformDotnetTestSupport>
   </PropertyGroup>
   <ItemGroup>
