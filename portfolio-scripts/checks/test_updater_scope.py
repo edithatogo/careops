@@ -1,5 +1,4 @@
 """Keep parent dependency updates inside the parent publication boundary."""
-import fnmatch
 import configparser
 import subprocess
 import tempfile
@@ -9,23 +8,24 @@ import json
 import unittest
 from pathlib import Path
 
-import yaml
-
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class UpdaterScope(unittest.TestCase):
     def test_all_gitlinks_are_excluded_from_parent_python_updates(self):
-        config = yaml.safe_load((ROOT / '.github/dependabot.yml').read_text())
-        pip = next(x for x in config['updates'] if x['package-ecosystem'] == 'pip')
-        patterns = pip['exclude-paths']
+        config = json.loads((ROOT / 'renovate.json').read_text())
+        self.assertFalse((ROOT / '.github/dependabot.yml').exists())
+        self.assertIs(config['pip_requirements']['enabled'], False)
         links = json.loads((ROOT / 'PUBLIC_SOURCE_FILES.json').read_text())['gitlinks']
+        # Renovate sees the tracked parent tree, not the contents of gitlinks.
+        tracked = subprocess.check_output(['git', '-C', str(ROOT), 'ls-files', '-z'], text=True).split('\0')
         for path in links:
             with self.subTest(module=path):
-                self.assertTrue(any(fnmatch.fnmatchcase(path + '/requirements.txt', p) for p in patterns))
+                self.assertIn(path, tracked)
+                self.assertFalse(any(name.startswith(path + '/') for name in tracked))
         for name in ['requirements-ci.txt', 'requirements-ci.lock']:
             with self.subTest(parent=name):
-                self.assertFalse(any(fnmatch.fnmatchcase(name, p) for p in patterns))
+                self.assertIn(name, tracked)
 
     def test_recursive_clone_does_not_fetch_optional_children(self):
         config = configparser.RawConfigParser()
