@@ -67,7 +67,8 @@ class StudioHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy", "default-src 'self'; connect-src 'self'; "
                          "object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
         if etag:
-            self.send_header("ETag", etag)
+            safe_etag = etag.replace("\r", "").replace("\n", "")
+            self.send_header("ETag", safe_etag)
         self.end_headers()
         self.wfile.write(body)
 
