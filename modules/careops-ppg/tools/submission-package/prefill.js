@@ -17,7 +17,7 @@ function importSource(meta,record){
  }
  return {metadata:result,sourceFacts:facts,conflicts,notice:'Source assertions retained separately. Existing local values, version, official ID, roles and decisions are not overwritten.'};
 }
-function tableCell(v){return str(v).replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');}
+function tableCell(v){return str(v).replace(/\\/g,'\\\\').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');}
 function mapping(meta,sourceFacts={}){
  if(!meta||typeof meta!=='object'||Array.isArray(meta))throw Error('Metadata must be an object');
  for(const[k,v]of Object.entries(meta))if(!metadataKeys.includes(k)||typeof v!=='string')throw Error('Unsupported metadata field/value: '+k);
