@@ -81,11 +81,12 @@ class PackageDestination(unittest.TestCase):
 class PolicyIdentity(unittest.TestCase):
     def test_conflict_observer_only_follows_the_unfiltered_harness(self):
         workflows = ROOT / ".github/workflows"
-        harness = yaml.load((workflows / "harness.yml").read_text(), Loader=yaml.BaseLoader)
-        observer = yaml.load((workflows / "merge-conflict-reconcile.yml").read_text(), Loader=yaml.BaseLoader)
-        self.assertIn("pull_request", harness["on"])
-        self.assertFalse(harness["on"]["pull_request"])
-        events = observer["on"]
+        harness = yaml.safe_load((workflows / "harness.yml").read_text())
+        observer = yaml.safe_load((workflows / "merge-conflict-reconcile.yml").read_text())
+        harness_events = harness.get("on", harness.get(True))
+        self.assertIn("pull_request", harness_events)
+        self.assertFalse(harness_events["pull_request"])
+        events = observer.get("on", observer.get(True))
         self.assertEqual(set(events), {"push", "workflow_run", "schedule", "workflow_dispatch"})
         self.assertEqual(events["workflow_run"], {"workflows": [harness["name"]], "types": ["completed"]})
         self.assertEqual(events["push"], {"branches": ["main"]})
