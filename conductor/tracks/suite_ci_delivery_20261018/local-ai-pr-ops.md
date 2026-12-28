@@ -270,3 +270,20 @@ assertions, type guards and original provenance. Re-run both the broader
 static gate and strict typing matrix at the next head. The shared filelock,
 privacy and offline runner gates remain separate; no checker removal or
 receiving-main claim is established by this correction.
+
+### Public maintenance proposals and conflict observation, 28 December 2026
+
+At `246cc2e44c3b908bcb3898829b45ef150ac37754`, the conflict observer listened
+to all workflow completions, including its own. The main revision recorded
+26 startup failures for that event. Restrict completion events to the
+unfiltered Harness gate. Keep main pushes, the daily schedule and manual
+dispatch. The read-only observer uses the same pinned code for its workflow
+and tools. No PR code runs in the observer.
+
+Use the [local proposal procedure](../../../docs/local-maintenance-proposals.md)
+for assigned edits. The hosted AI jobs stay advisory. The shared workflow
+regression failed on the old routing and passed with all 11 focused checks
+on the proposed routing. The PR records validation and any outstanding checks. No native release or model qualification is implied.
+
+To roll back, revert the change through review. If the previous observer
+would resume listening to itself, keep the bounded trigger while investigating.

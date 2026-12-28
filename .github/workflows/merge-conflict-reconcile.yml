@@ -1,12 +1,11 @@
 name: Merge conflict reconciliation
 
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers] Read-only observer; central source only; no PR execution or inherited secrets.
-    types: [opened, reopened, synchronize, edited, closed, ready_for_review, converted_to_draft, labeled, unlabeled]
+  # The unfiltered harness reports PR completion without running PR code here.
   push:
     branches: [main]
   workflow_run: # zizmor: ignore[dangerous-triggers] Wakeup only; no triggering-run artifacts, code or success-based authority.
-    workflows: ['*']
+    workflows: ["Harness gate"]
     types: [completed]
   workflow_dispatch:
   schedule:
@@ -27,6 +26,6 @@ jobs:
       (github.event.workflow_run.name != 'Merge conflict reconciliation' &&
        github.event.workflow_run.name != 'Estate merge conflict reconciliation' &&
        github.event.workflow_run.name != 'Reusable merge conflict reconciliation')
-    uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@0a8f11480cd01efcc80ec8d39b633dbda8fea39a
+    uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@06cbb4d763719f0ef00ea22b519c9f496482b8de
     with:
-      standards_revision: '0a8f11480cd01efcc80ec8d39b633dbda8fea39a'
+      standards_revision: '06cbb4d763719f0ef00ea22b519c9f496482b8de'
