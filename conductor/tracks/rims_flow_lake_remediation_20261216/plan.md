@@ -32,10 +32,10 @@
 - [~] Task: Enforce consume-or-pause audit across all active Bronze collectors (#8) — local audit helper (`audit_consume_or_pause`) complete; live pause/enable awaits owner sign-off
   - [x] For each active Bronze source (`DoRA source`, `NHMRC`, `MRFF`, `ARC`, `QGIP`, `DataCite`, `ROR`, `ARDC`, `Open-access paper archive`), implement consume-or-pause audit contract (`audit_consume_or_pause`); live bridge activation/pause pending owner sign-off
   - [ ] Replace static pinned filenames and inline base64 snapshot tables in the live semantic model with dynamic committed-manifest readers
-  - [ ] Wire `portfolio-scripts/rims_*.py` and `portfolio-scripts/research_observatory/` entrypoints to reproducible committed lake exports
+  - [x] Wire `portfolio-scripts/rims_*.py` and `portfolio-scripts/research_observatory/` entrypoints to reproducible committed lake exports (reproducible committed-manifest reader in `portfolio-scripts/rims_lake_export_reader.py` with 5 unit tests in `portfolio-scripts/checks/test_rims_lake_export_reader.py`)
 - [~] Task: Reconcile checked-in Git PBIP (`modules/careops-rims/powerbi/`) with live semantic model (#9) — local binding validator (`validate_portable_pbip_bindings`) complete; live model export awaits owner sign-off
   - [x] Write local validation/schema checks covering parameterised bindings and rejecting personal/local/base64 paths (`validate_portable_pbip_bindings`)
-  - [ ] Export/sync live semantic model structure into Git with parameterised site/lake URLs (no personal paths), populate `Clinical Analytics` fields, and wire or prune orphaned `modules/careops-rims/config/*.m` queries
+  - [ ] Export/sync live semantic model structure into Git with parameterised site/lake URLs (no personal paths), populate `Clinical Analytics` fields, and wire or prune orphaned `modules/careops-rims/config/*.m` queries (audited all 18 `modules/careops-rims/config/*.m` files: 18/18 actively referenced, 0 orphans; live semantic model export awaits owner sign-off)
 - [~] Task: Phase Verification & Checkpoint (see `conductor/workflow.md`) — local unit tests passing; live tenant updates await owner sign-off
 
 ## Phase 4: Lean-Up, Retention & Flow Deduplication (Findings #10–#14)

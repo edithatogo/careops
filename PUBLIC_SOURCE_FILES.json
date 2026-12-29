@@ -10186,6 +10186,7 @@
     "portfolio-scripts/checks/test_rims_frontier_diversity.py",
     "portfolio-scripts/checks/test_rims_generate_flow_specs.py",
     "portfolio-scripts/checks/test_rims_json_occurrences.py",
+    "portfolio-scripts/checks/test_rims_lake_export_reader.py",
     "portfolio-scripts/checks/test_rims_medallion_contracts.py",
     "portfolio-scripts/checks/test_rims_medallion_pipeline.py",
     "portfolio-scripts/checks/test_rims_native_preflight.py",
@@ -10285,6 +10286,7 @@
     "portfolio-scripts/rims_frontier_diversity.py",
     "portfolio-scripts/rims_generate_flow_specs.py",
     "portfolio-scripts/rims_json_occurrences.py",
+    "portfolio-scripts/rims_lake_export_reader.py",
     "portfolio-scripts/rims_medallion_pipeline.py",
     "portfolio-scripts/rims_native_preflight.py",
     "portfolio-scripts/rims_normalised_impact.py",
@@ -10824,10 +10826,10 @@
     "tests/test_pbi_pipeline.py"
   ],
   "gitlinks": {
-    ".agents/plugins/cli-microsoft365": "de22d46a68bf179a73d42dd4e53d1038ad875aee",
+    ".agents/plugins/cli-microsoft365": "4b3e6621b88cfecbd2d5a232f8ac0a844a152d7c",
     ".agents/plugins/conductor": "6e8f9a860bcdd6a2c423473c12e745200688c633",
     ".agents/plugins/dataverse-skills": "d4c596ab8607fe4d2093365ff5e260562fa70a62",
-    ".agents/plugins/fabric-cli": "92c24be45739c5578a54a9d80e52687c57e33458",
+    ".agents/plugins/fabric-cli": "1ad6439ae130225f08f3982d187880cc69665c6f",
     ".agents/plugins/microsoft-skills": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
     ".agents/plugins/pnp-powershell": "928edb67fe6a2ac03d20c9d57beebbe97ea15dcc",
     ".agents/plugins/power-platform-skills": "0d81f031a58b778a07e185dd66a0ada2cd526ff2",
