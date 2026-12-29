@@ -352,6 +352,197 @@ def build(exporter, writer, *, reporting_month=None, period_policy=None, revisio
     return candidate
 
 
+def paged_rows_query(page_size=100):
+    """Keyset-paged DAX query over Publication[CanonicalKey] matching full-register-page.dax."""
+    if type(page_size) is not int or not (1 <= page_size <= 500):
+        raise ValueError('page_size must be an integer between 1 and 500')
+    columns = ','.join(f'"{f}",Publication[{f}]' for f in EXPORT_FIELDS)
+    return (
+        f'EVALUATE VAR AfterKey="__RIMS_AFTER_KEY__" VAR PageSize={page_size} '
+        f'RETURN SELECTCOLUMNS(TOPN(PageSize,FILTER(Publication,Publication[CanonicalKey]>AfterKey),'
+        f'Publication[CanonicalKey],ASC),{columns}) ORDER BY [CanonicalKey]'
+    )
+
+
+def _query_guard(action_name):
+    result = f"first(body('{action_name}')?['results'])"
+    table = f"first({result}?['tables'])"
+    return (
+        f"and(empty(body('{action_name}')?['error']),empty(body('{action_name}')?['errors']),"
+        f"equals(coalesce(body('{action_name}')?['truncated'],false),false),"
+        f"equals(coalesce(body('{action_name}')?['partial'],false),false),"
+        f"equals(length(body('{action_name}')?['results']),1),"
+        f"empty({result}?['error']),empty({result}?['errors']),"
+        f"equals(coalesce({result}?['truncated'],false),false),"
+        f"equals(coalesce({result}?['partial'],false),false),"
+        f"equals(length({result}?['tables']),1),"
+        f"empty({table}?['error']),empty({table}?['errors']),"
+        f"equals(coalesce({table}?['truncated'],false),false),"
+        f"equals(coalesce({table}?['partial'],false),false),"
+        f"contains({table},'rows'))"
+    )
+
+
+def _assert_acyclic(actions):
+    indegree = {name: 0 for name in actions}
+    adj = {name: [] for name in actions}
+    for name, action in actions.items():
+        for dep in (action.get('runAfter') or {}):
+            if dep not in actions:
+                raise ValueError(f'Missing dependency {dep} for action {name}')
+            adj[dep].append(name)
+            indegree[name] += 1
+    queue = [name for name, deg in indegree.items() if deg == 0]
+    visited = 0
+    while queue:
+        cur = queue.pop(0)
+        visited += 1
+        for nxt in adj[cur]:
+            indegree[nxt] -= 1
+            if indegree[nxt] == 0:
+                queue.append(nxt)
+    if visited != len(actions):
+        raise ValueError('Cycle detected in Export_Run action graph')
+
+
+def repair_paged_export(exporter, *, page_size=100, max_pages=100):
+    """Replace unpaged Canonical_Query_Rows with bounded keyset paging and atomic manifest order."""
+    if type(page_size) is not int or not (1 <= page_size <= 500):
+        raise ValueError('page_size must be an integer between 1 and 500')
+    if type(max_pages) is not int or not (1 <= max_pages <= 500):
+        raise ValueError('max_pages must be an integer between 1 and 500')
+    candidate = unpack(exporter)
+    top_actions = candidate.get('properties', {}).get('definition', {}).get('actions')
+    if not isinstance(top_actions, dict) or not {'Export_Run', 'Monitor_Success_receipt', 'Monitor_Retain_failed_status'} <= top_actions.keys():
+        raise ValueError('Existing monitored exporter required')
+    if 'Canonical_Init_rows' in top_actions:
+        raise ValueError('Paged export variables already present')
+    target = top_actions['Export_Run'].get('actions')
+    if not isinstance(target, dict) or not {'Canonical_Period', 'Canonical_Query_Rows', 'Canonical_Check_Rows', 'Canonical_Raw_Rows', 'Canonical_Store_manifest'} <= target.keys():
+        raise ValueError('Existing canonical export actions required')
+    if 'Canonical_Query_Rows_Pages' in target:
+        raise ValueError('Paged canonical query loop already present')
+
+    query_template = copy.deepcopy(target['Canonical_Query_Rows'])
+    query_template.pop('metadata', None)
+    paged_query = paged_rows_query(page_size)
+
+    # InitializeVariable must live at top level (Power Automate forbids it inside Scope).
+    init_actions = {
+        'Canonical_Init_rows': {'type': 'InitializeVariable', 'inputs': {'variables': [{'name': 'CanonicalRows', 'type': 'array', 'value': []}]}, 'runAfter': {}},
+        'Canonical_Init_cursor': {'type': 'InitializeVariable', 'inputs': {'variables': [{'name': 'CanonicalCursor', 'type': 'string', 'value': ''}]}, 'runAfter': {'Canonical_Init_rows': ['Succeeded']}},
+        'Canonical_Init_done': {'type': 'InitializeVariable', 'inputs': {'variables': [{'name': 'CanonicalDone', 'type': 'boolean', 'value': False}]}, 'runAfter': {'Canonical_Init_cursor': ['Succeeded']}},
+        'Canonical_Init_pages': {'type': 'InitializeVariable', 'inputs': {'variables': [{'name': 'CanonicalPages', 'type': 'integer', 'value': 0}]}, 'runAfter': {'Canonical_Init_done': ['Succeeded']}},
+    }
+    export_run = top_actions['Export_Run']
+    export_run_after = copy.deepcopy(export_run.get('runAfter') or {})
+    export_run_after['Canonical_Init_pages'] = ['Succeeded']
+    export_run['runAfter'] = export_run_after
+    rebuilt_top = dict(init_actions)
+    for k, v in top_actions.items():
+        rebuilt_top[k] = v
+    candidate['properties']['definition']['actions'] = rebuilt_top
+
+    paged_action = copy.deepcopy(query_template)
+    paged_action['runAfter'] = {}
+    paged_action['inputs']['parameters']['specification/query'] = (
+        "@replace('" + paged_query.replace("'", "''") + "','__RIMS_AFTER_KEY__',replace(variables('CanonicalCursor'),'\"','\"\"'))"
+    )
+    paged_action['inputs']['parameters']['specification/serializerSettings/includeNulls'] = True
+    paged_action['inputs']['retryPolicy'] = {'type': 'none'}
+
+    loop_actions = {
+        'Canonical_Query_Rows': paged_action,
+        'Canonical_Check_Rows': {
+            'type': 'Compose',
+            'inputs': f"@if({_query_guard('Canonical_Query_Rows')},true,int('CANONICAL_QUERY_ERROR'))",
+            'runAfter': {'Canonical_Query_Rows': ['Succeeded']},
+        },
+        'Canonical_Page_rows': compose("@first(first(body('Canonical_Query_Rows')?['results'])?['tables'])?['rows']", 'Canonical_Check_Rows'),
+        'Canonical_Check_cursor': gate(
+            "or(empty(outputs('Canonical_Page_rows')),greater(first(outputs('Canonical_Page_rows'))?['[CanonicalKey]'],variables('CanonicalCursor')))",
+            'Canonical_Page_rows',
+            'CANONICAL_CURSOR_NOT_ADVANCING',
+        ),
+        'Canonical_Append_rows': {
+            'type': 'SetVariable',
+            'inputs': {'name': 'CanonicalRows', 'value': "@union(variables('CanonicalRows'),outputs('Canonical_Page_rows'))"},
+            'runAfter': {'Canonical_Check_cursor': ['Succeeded']},
+        },
+        'Canonical_Increment_pages': {
+            'type': 'IncrementVariable',
+            'inputs': {'name': 'CanonicalPages', 'value': 1},
+            'runAfter': {'Canonical_Append_rows': ['Succeeded']},
+        },
+        'Canonical_Next_state': {
+            'type': 'If',
+            'expression': f"@less(length(outputs('Canonical_Page_rows')),{page_size})",
+            'runAfter': {'Canonical_Increment_pages': ['Succeeded']},
+            'actions': {
+                'Canonical_Mark_done': {
+                    'type': 'SetVariable',
+                    'inputs': {'name': 'CanonicalDone', 'value': True},
+                    'runAfter': {},
+                },
+            },
+            'else': {
+                'actions': {
+                    'Canonical_Check_last_key': {
+                        'type': 'Compose',
+                        'inputs': "@if(greater(last(outputs('Canonical_Page_rows'))?['[CanonicalKey]'],variables('CanonicalCursor')),true,int('CANONICAL_CURSOR_NOT_ADVANCING'))",
+                        'runAfter': {},
+                    },
+                    'Canonical_Advance_cursor': {
+                        'type': 'SetVariable',
+                        'inputs': {'name': 'CanonicalCursor', 'value': "@last(outputs('Canonical_Page_rows'))?['[CanonicalKey]']"},
+                        'runAfter': {'Canonical_Check_last_key': ['Succeeded']},
+                    },
+                },
+            },
+        },
+    }
+
+    del target['Canonical_Query_Rows']
+    del target['Canonical_Check_Rows']
+    target['Canonical_Query_Rows_Pages'] = {
+        'type': 'Until',
+        'expression': "@equals(variables('CanonicalDone'),true)",
+        'limit': {'count': max_pages, 'timeout': 'PT30M'},
+        'actions': loop_actions,
+        'runAfter': {'Canonical_Period': ['Succeeded']},
+    }
+    target['Canonical_Require_all_pages'] = gate(
+        "equals(variables('CanonicalDone'),true)",
+        'Canonical_Query_Rows_Pages',
+        'CANONICAL_PAGINATION_INCOMPLETE',
+    )
+    target['Canonical_Raw_Rows'] = compose("@variables('CanonicalRows')", 'Canonical_Require_all_pages')
+    if 'Canonical_Query_Keys' in target:
+        target['Canonical_Query_Keys']['runAfter'] = {'Canonical_Raw_Rows': ['Succeeded']}
+
+    # Ensure completion manifest is written strictly after all canonical queries and manifest succeed.
+    if ('Printable_Save_completion_manifest' in target
+            and 'Printable_Verify_manifest' in (target['Canonical_Period'].get('runAfter') or {})):
+        target['Canonical_Period']['runAfter'] = copy.deepcopy(target['Printable_Save_completion_manifest'].get('runAfter') or {})
+        target['Printable_Save_completion_manifest']['runAfter'] = {'Canonical_Store_manifest': ['Succeeded']}
+
+    if 'Canonical_Manifest' in target and isinstance(target['Canonical_Manifest'].get('inputs'), dict):
+        manifest_inputs = target['Canonical_Manifest']['inputs']
+        manifest_inputs['rows_page_size'] = page_size
+        manifest_inputs['rows_max_pages'] = max_pages
+        contract_queries = {'Rows': paged_query}
+        for label in ('Keys', 'Month_keys', 'Counts'):
+            act = target.get('Canonical_Query_' + label)
+            if act:
+                contract_queries[label] = act['inputs']['parameters'].get('specification/query', '')
+        manifest_inputs['query_contract_sha256'] = hashlib.sha256(
+            json.dumps(contract_queries, sort_keys=True).encode()
+        ).hexdigest()
+
+    _assert_acyclic(target)
+    return candidate
+
+
 def deployment_plan(exporter, candidate):
     """Pin an additive source delta. This is not a native permission/read receipt."""
     original = unpack(exporter)

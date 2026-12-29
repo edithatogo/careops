@@ -63,6 +63,68 @@ def prepare_schedule_repair(exporter, observer, *, as_of):
     return result
 
 
+ATTENTION_STATUSES = (
+    'LATE_DELIVERY_TRIGGER_ORIGIN_UNVERIFIED',
+    'EXPORT_FAILURE_RECEIPT_PRESENT',
+    'MISSING_DELIVERY_EVIDENCE',
+    'MULTIPLE_DELIVERY_RECEIPTS',
+)
+
+RECORDED_OBSERVATION_STATUSES = (
+    'PENDING',
+    'COMMISSIONING_CONTENT_VERIFIED',
+    'DELIVERED_TRIGGER_ORIGIN_UNVERIFIED',
+    *ATTENTION_STATUSES,
+)
+
+
+def repair_observer_resilience(observer, *, as_of):
+    """Remove hardcoded dates and prevent Power Automate auto-suspension on classified observations."""
+    if not isinstance(as_of, datetime) or as_of.utcoffset() is None:
+        raise ValueError('Explicit timezone-aware observation clock required')
+    props = observer.get('properties', {})
+    if set(props.get('connectionReferences', {})) != {'shared_sharepointonline'}:
+        raise ValueError('Reconcile the selected SharePoint-only source binding')
+    definition = props.get('definition', {})
+    recurrence = definition.get('triggers', {}).get('Recurrence', {}).get('recurrence', {})
+    if (recurrence.get('frequency') != 'Day' or recurrence.get('interval') != 1
+            or recurrence.get('timeZone') != 'E. Australia Standard Time'):
+        raise ValueError('Existing daily observer identity/policy required')
+    trigger = definition['triggers']['Recurrence']
+    if 'evaluatedRecurrence' in trigger and trigger['evaluatedRecurrence'] != trigger['recurrence']:
+        raise ValueError('Evaluated recurrence differs; refuse ambiguous schedule')
+    actions = definition.get('actions', {})
+    required = {'Expected_at', 'Deadline', 'Due', 'Observation_receipt', 'Verify_observation', 'Retain_non_success'}
+    if not required.issubset(actions):
+        raise ValueError('Expected existing delivery monitor actions')
+
+    local = as_of.astimezone(ZoneInfo('Australia/Brisbane'))
+    previous_month = local.replace(day=1, hour=0, minute=0, second=0, microsecond=0) - timedelta(days=1)
+    anchor = previous_month.replace(day=1)
+
+    result = copy.deepcopy(observer)
+    r_def = result['properties']['definition']
+    r_trig = r_def['triggers']['Recurrence']
+    r_trig['recurrence']['startTime'] = anchor.replace(hour=10, minute=5).strftime('%Y-%m-%dT%H:%M:%S')
+    r_trig['recurrence']['schedule'] = {'hours': [10], 'minutes': [5]}
+    if 'evaluatedRecurrence' in r_trig:
+        r_trig['evaluatedRecurrence'] = copy.deepcopy(r_trig['recurrence'])
+
+    r_acts = r_def['actions']
+    r_acts['Expected_at']['inputs'] = (
+        "@convertToUtc(concat(formatDateTime(convertTimeZone(outputs('Observed_at'),'UTC',"
+        "'E. Australia Standard Time'),'yyyy-MM'),'-01T07:00:00'),'E. Australia Standard Time')"
+    )
+    r_acts['Deadline']['inputs'] = "@addHours(outputs('Expected_at'),3)"
+    r_acts['Due']['expression'] = "@greaterOrEquals(ticks(outputs('Observed_at')),ticks(outputs('Deadline')))"
+
+    attn_array = ','.join(f"'{status}'" for status in ATTENTION_STATUSES)
+    recorded_array = ','.join(f"'{status}'" for status in RECORDED_OBSERVATION_STATUSES)
+    r_acts['Observation_receipt']['inputs']['needs_attention'] = f"@contains(createArray({attn_array}),variables('DeliveryStatus'))"
+    r_acts['Retain_non_success']['expression'] = f"@not(contains(createArray({recorded_array}),variables('DeliveryStatus')))"
+    return result
+
+
 def prepare(source, runtime_flow_id, *, commissioning_run=None):
     try:
         exact_id = str(UUID(runtime_flow_id))

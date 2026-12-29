@@ -22,6 +22,169 @@ ROLES = {
     'donutChart': {'Category','Y','Series','Tooltips'}, 'textbox': set(),
 }
 
+def _unquote_tmdl(token: str) -> str:
+    token = token.strip()
+    if len(token) >= 2 and token[0] == "'" and token[-1] == "'":
+        return token[1:-1].replace("''", "'")
+    return token
+
+
+def _parse_tmdl_model(tmdl_dir: Path) -> dict[str, Any]:
+    """Parse Fabric TMDL files into the snapshot schema used by local validators."""
+    db_name, compat = 'CHHHS Research Publications', 1600
+    db_file = tmdl_dir / 'database.tmdl'
+    if db_file.is_file():
+        for line in db_file.read_text(encoding='utf-8').splitlines():
+            if line.startswith('database '):
+                db_name = _unquote_tmdl(line[len('database '):])
+            elif line.startswith('\tcompatibilityLevel:'):
+                compat = int(line.split(':', 1)[1].strip())
+
+    expressions: list[dict[str, Any]] = []
+    model_file = tmdl_dir / 'model.tmdl'
+    if model_file.is_file():
+        lines = model_file.read_text(encoding='utf-8').splitlines()
+        i = 0
+        while i < len(lines):
+            line = lines[i]
+            if line.startswith('expression '):
+                lhs, rhs = line[len('expression '):].split('=', 1)
+                name = _unquote_tmdl(lhs)
+                expr_lines = [rhs.lstrip()] if rhs.strip() else []
+                lineage = None
+                i += 1
+                while i < len(lines):
+                    cur = lines[i]
+                    if cur.startswith('\tlineageTag:'):
+                        lineage = cur.split(':', 1)[1].strip()
+                        i += 1
+                        break
+                    if cur and not cur.startswith('\t'):
+                        break
+                    if not rhs.strip() and cur.startswith('\t'):
+                        expr_lines.append(cur[1:])
+                    elif not rhs.strip() and cur == '':
+                        expr_lines.append('')
+                    i += 1
+                while expr_lines and expr_lines[-1] == '':
+                    expr_lines.pop()
+                entry: dict[str, Any] = {'name': name, 'kind': 'm', 'expression': expr_lines}
+                if lineage:
+                    entry['lineageTag'] = lineage
+                expressions.append(entry)
+                continue
+            i += 1
+
+    relationships: list[dict[str, Any]] = []
+    rel_file = tmdl_dir / 'relationships.tmdl'
+    if rel_file.is_file():
+        cur_rel: dict[str, Any] | None = None
+        for line in rel_file.read_text(encoding='utf-8').splitlines():
+            if line.startswith('relationship '):
+                cur_rel = {'name': _unquote_tmdl(line[len('relationship '):]), 'crossFilteringBehavior': 'oneDirection', 'isActive': True}
+                relationships.append(cur_rel)
+            elif cur_rel is not None and line.startswith('\t'):
+                stripped = line.strip()
+                if stripped == 'isActive: false':
+                    cur_rel['isActive'] = False
+                elif stripped.startswith('fromColumn:'):
+                    tbl, col = stripped.split(':', 1)[1].strip().split('.', 1)
+                    cur_rel['fromTable'], cur_rel['fromColumn'] = _unquote_tmdl(tbl), _unquote_tmdl(col)
+                elif stripped.startswith('toColumn:'):
+                    tbl, col = stripped.split(':', 1)[1].strip().split('.', 1)
+                    cur_rel['toTable'], cur_rel['toColumn'] = _unquote_tmdl(tbl), _unquote_tmdl(col)
+                elif stripped.startswith('crossFilteringBehavior:'):
+                    cur_rel['crossFilteringBehavior'] = stripped.split(':', 1)[1].strip()
+
+    tables: list[dict[str, Any]] = []
+    for tbl_file in sorted((tmdl_dir / 'tables').glob('*.tmdl')):
+        lines = tbl_file.read_text(encoding='utf-8').splitlines()
+        table_obj: dict[str, Any] = {'name': tbl_file.stem, 'columns': [], 'measures': [], 'partitions': []}
+        i = 0
+        while i < len(lines):
+            line = lines[i]
+            if line.startswith('table '):
+                table_obj['name'] = _unquote_tmdl(line[len('table '):])
+                i += 1
+            elif line.startswith('\tdescription:'):
+                raw_desc = line.split(':', 1)[1].strip()
+                try:
+                    table_obj['description'] = json.loads(raw_desc)
+                except ValueError:
+                    table_obj['description'] = raw_desc
+                i += 1
+            elif line.startswith('\tcolumn '):
+                col: dict[str, Any] = {'name': _unquote_tmdl(line[len('\tcolumn '):])}
+                table_obj['columns'].append(col)
+                i += 1
+                while i < len(lines) and (lines[i].startswith('\t\t') or lines[i] == ''):
+                    if lines[i].startswith('\t\t'):
+                        s = lines[i].strip()
+                        if ':' in s:
+                            k, v = s.split(':', 1)
+                            col[k.strip()] = _unquote_tmdl(v) if k.strip() in ('sourceColumn', 'sortByColumn') else v.strip()
+                        elif s in ('isHidden', 'isKey'):
+                            col[s] = True
+                    i += 1
+            elif line.startswith('\tmeasure '):
+                lhs, rhs = line[len('\tmeasure '):].split('=', 1)
+                meas: dict[str, Any] = {'name': _unquote_tmdl(lhs), 'expression': rhs.lstrip()}
+                expr_lines = [rhs.lstrip()] if rhs.strip() else []
+                i += 1
+                while i < len(lines):
+                    cur = lines[i]
+                    if cur.startswith('\t') and not cur.startswith('\t\t'):
+                        break
+                    if cur.startswith('\t\tformatString:') or cur.startswith('\t\tlineageTag:'):
+                        k, v = cur.strip().split(':', 1)
+                        meas[k.strip()] = v.strip()
+                    elif not rhs.strip() and cur.startswith('\t\t'):
+                        expr_lines.append(cur[2:])
+                    elif not rhs.strip() and cur == '':
+                        expr_lines.append('')
+                    i += 1
+                while expr_lines and expr_lines[-1] == '':
+                    expr_lines.pop()
+                meas['expression'] = '\n'.join(expr_lines)
+                table_obj['measures'].append(meas)
+            elif line.startswith('\tpartition '):
+                lhs, rhs = line[len('\tpartition '):].split('=', 1)
+                part_name, part_type = _unquote_tmdl(lhs), rhs.strip()
+                part_lines: list[str] = []
+                in_source = False
+                i += 1
+                while i < len(lines):
+                    cur = lines[i]
+                    if cur.startswith('\t') and not cur.startswith('\t\t'):
+                        break
+                    if cur.strip() == 'source =':
+                        in_source = True
+                    elif in_source and cur.startswith('\t\t\t'):
+                        part_lines.append(cur[3:])
+                    elif in_source and cur == '':
+                        part_lines.append('')
+                    i += 1
+                while part_lines and part_lines[-1] == '':
+                    part_lines.pop()
+                table_obj['partitions'].append({'name': part_name, 'source': {'type': part_type, 'expression': part_lines}})
+            else:
+                i += 1
+        tables.append(table_obj)
+
+    return {'name': db_name, 'compatibilityLevel': compat, 'model': {'tables': tables, 'relationships': relationships, 'expressions': expressions}}
+
+
+def load_model_snapshot(root: Path = ROOT) -> dict[str, Any]:
+    """Load audit/model.snapshot.json when present, or reconstruct it from Fabric TMDL."""
+    snap = root / 'audit/model.snapshot.json'
+    if snap.is_file():
+        return load(snap)
+    tmdl_dir = root / 'powerbi/CHHHS Research Publications.SemanticModel/definition'
+    if not tmdl_dir.is_dir():
+        raise FileNotFoundError(f'Neither {snap} nor {tmdl_dir} exists')
+    return _parse_tmdl_model(tmdl_dir)
+
+
 def load(path: Path) -> Any:
     return json.loads(path.read_text(encoding='utf-8'))
 
@@ -95,7 +258,7 @@ def validate(root: Path=ROOT) -> dict:
         pbir=load(report/'definition.pbir')
         modeldir=(report/pbir['datasetReference']['byPath']['path']).resolve()
         definition=load(modeldir/'definition.pbism')
-        fullmodel=load(root/'audit/model.snapshot.json');model=fullmodel['model']
+        fullmodel=load_model_snapshot(root);model=fullmodel['model']
         tmdl=modeldir/'definition'
         expected_tmdl={'database.tmdl','model.tmdl','relationships.tmdl'}
         table_tmdl={f'{name}.tmdl' for name in ['Publication','PublicationFacility','Facility','Date','SearchAudit','ReportingWindow','ReleaseMetadata','GrantsRegistry']}
