@@ -1555,7 +1555,7 @@
   "scope": "integrated-reviewed-source; private history retained externally",
   "maintainedFiles": {
     ".agents/skills-manifest.json": {
-      "sha256": "740eea9279deaeb2252048188a5928c2b540057740da66f10f177cd4e0ff6ed2"
+      "sha256": "cf3af24e26743cb895311aab80ca3f847db49a885ec0a993256ed0b3ce3266c4"
     },
     ".agents/skills/careops-clim365/SKILL.md": {
       "sha256": "5a014fc9b0d33cf8791e76529578ea0f79fbbfeede1857d12b8b469b7965230d"
@@ -2489,6 +2489,9 @@
     },
     "examples/credentialing_local_reporting.py": {
       "sha256": "d5adda94d27b7c7b7e9cc03b5a1db94a6d82e5281de2c131d388a47c7a5473af"
+    },
+    "osv-scanner.toml": {
+      "sha256": "65dbd27f099088bc4b7ebe4df5cf63d73ce2430d5ac4e8376adc20894b82f65a"
     },
     "powerplatform/config/component-conventions.example.json": {
       "sha256": "21a4fc9af958c24f2da9360db7dbf3757dc3b5b2ea782d325307dc4f14bcd985"
