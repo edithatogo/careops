@@ -79,6 +79,27 @@ class PackageDestination(unittest.TestCase):
 
 
 class PolicyIdentity(unittest.TestCase):
+    def test_conflict_observer_only_follows_the_unfiltered_harness(self):
+        workflows = ROOT / ".github/workflows"
+        harness = yaml.safe_load((workflows / "harness.yml").read_text())
+        observer = yaml.safe_load((workflows / "merge-conflict-reconcile.yml").read_text())
+        harness_events = harness.get("on", harness.get(True))
+        self.assertIn("pull_request", harness_events)
+        self.assertFalse(harness_events["pull_request"])
+        events = observer.get("on", observer.get(True))
+        self.assertEqual(set(events), {"push", "workflow_run", "schedule", "workflow_dispatch"})
+        self.assertEqual(events["workflow_run"], {"workflows": [harness["name"]], "types": ["completed"]})
+        self.assertEqual(events["push"], {"branches": ["main"]})
+        self.assertEqual(observer["permissions"], {"contents": "read", "pull-requests": "read"})
+        job = observer["jobs"]["reconcile"]
+        pin = job["with"]["standards_revision"]
+        self.assertRegex(pin, r"^[0-9a-f]{40}$")
+        self.assertEqual(
+            job["uses"],
+            f"edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@{pin}",
+        )
+        self.assertNotIn("secrets", job)
+
     def test_ppg_runtime_jobs_require_a_runner_for_this_attempt(self):
         workflow = yaml.safe_load((ROOT / '.github/workflows/ppg-package.yml').read_text())
         jobs = workflow['jobs']

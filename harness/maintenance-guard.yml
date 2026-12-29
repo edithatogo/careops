@@ -1,0 +1,22 @@
+# Extend the shared diff policy. The integrator owns these controls and acceptance evidence.
+guardrails:
+  protected_paths:
+    - .agents/**
+    - .careops/**
+    - .careops-security/**
+    - .claude/**
+    - .github/**
+    - .local-agent-marketplaces/**
+    - .gitmodules
+    - AGENTS.md
+    - PUBLIC_SOURCE_FILES.json
+    - conductor/**
+    - harness/**
+    - modules/**
+    - portfolio/**
+    - profiles/**
+    - requirements-ci.*
+    - scripts/local-ai-*
+    - scripts/local_ai_*
+    - scripts/local_llm_runner.py
+    - portfolio-scripts/validate_public_source.py
