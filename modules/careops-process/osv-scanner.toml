@@ -1,5 +1,0 @@
-# shortcut: GHSA-rr9w-vmjp-9cg9 has no upstream Pillow >13.0.0 fix on PyPI yet; remove when patched Pillow ships.
-[[IgnoredVulns]]
-id = "GHSA-rr9w-vmjp-9cg9"
-ignoreUntil = 2027-01-31
-reason = "Transitive via pm4py->matplotlib; careops-process does not use PIL/ImageMath and no Pillow >13.0.0 fix exists on PyPI yet."
