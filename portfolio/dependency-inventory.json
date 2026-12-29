@@ -26,32 +26,32 @@
         },
         {
           "path": ".github/workflows/approve-m365-pilot.yml",
-          "sha256": "f98c18ed4a1b50442a168e56ebad1a38a5f2d6238c8a40cd68f3bcfeadd03d48",
+          "sha256": "c19b01acc0adaad67f4ad2e51fa6dead6684855ac05dcb3d9342f991ea16f285",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/approve-reference.yml",
-          "sha256": "205a3df578deb39f3fa3f23d51b0d9ac7e1e0d673f75bda664268f5cdb7faf3c",
+          "sha256": "d1329e077bff7cc92f39ad6378e64e3b699175d9346a80ad36a16a84a48fab2c",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/approve-studio.yml",
-          "sha256": "f65c49f3f973cd9028c5bcec4652586b386445ae8fb28031c68a962aa4ac96f4",
+          "sha256": "e32cb1bd8edadfca696ab74a2f56d90e3525df52decad7ed388460fea6c26be8",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/approve.yml",
-          "sha256": "024a2f38699ef39b4fe051f4eeae2da704c98d0578b5569ec3ab682f84e90eb3",
+          "sha256": "3ebd6c36c85a5855b699586a4ae702d712b88e649daebeae4cea98682c9dc8f2",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/clinical-hub-candidate.yml",
-          "sha256": "caa956b6fe41d8051979fb306751c57652d3fad010d13acd49fc100373922711",
+          "sha256": "38186a097a3fa3618f3eec645e8cd18beab59109d38623088bf786bf24581a51",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/clinical-hub-release.yml",
-          "sha256": "91f00b30c1bdfbbe42cf3215fccc501fe22e3784e4ca5bc6fd75ea8d59492665",
+          "sha256": "123c3566e5467874d6f1af6354523dcaddd66694b50f399d248e90b3c9f5fa84",
           "kind": "workflow"
         },
         {
@@ -61,12 +61,12 @@
         },
         {
           "path": ".github/workflows/credentialing-cross-module.yml",
-          "sha256": "a8a54d27ac920788d992c3d89b1f186e500e176ea2388237b7c80d4e4bc3a605",
+          "sha256": "56ed436962ff8d2a6e61db869739e18423f6a322369f71dce44661af6c1cd2e9",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/credentialing-e2e-harness.yml",
-          "sha256": "73481cb6b2e2ac36f5138cd7491a9c8866df8f6cfc0ab421fca82145bbda4a86",
+          "sha256": "1cd82b0cf19816fb8066ad781893941dcc8a53cbffd8c93e3d8a43bce43f225d",
           "kind": "workflow"
         },
         {
@@ -76,7 +76,7 @@
         },
         {
           "path": ".github/workflows/credentialing-release-candidate.yml",
-          "sha256": "90c3e8aef2eea8a3d0cb1db9981d514864d2cc96d068eb362e5d812f92ee2068",
+          "sha256": "cbf7094d07c56860fd0bc47c60e5edcfe30de9bcbd9e3a0797793ef0515fe7d7",
           "kind": "workflow"
         },
         {
@@ -91,7 +91,7 @@
         },
         {
           "path": ".github/workflows/development-canary.yml",
-          "sha256": "c0494612920e1d74d861f8b3728d5d0cbe7d13c910dd0c747506bec7a2b4e67e",
+          "sha256": "6d2b44b521a42ea94f85e978a387c9e6f1694abfb27be578a56cb609af1ad7a0",
           "kind": "workflow"
         },
         {
@@ -101,12 +101,12 @@
         },
         {
           "path": ".github/workflows/fcd-source.yml",
-          "sha256": "dd4b6545712305c2e340bd698658df1a60622e909e422d81caf8ec208f962448",
+          "sha256": "8587d3009d727bc0f878a3ecb05627ad6ce40174e31ab4bd45ed308af302f4ef",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/finance-development-canary.yml",
-          "sha256": "21008b8799f0ecef5bec2699d88968f6a7070f08ec41d6351b855eebbac60c02",
+          "sha256": "503be0d402decc13b209aa3ff5a25f8d727705d06dce469ffa44b3656973de22",
           "kind": "workflow"
         },
         {
@@ -146,22 +146,22 @@
         },
         {
           "path": ".github/workflows/lock-refresh.yml",
-          "sha256": "b19e7af7d0416ef014e16eadff474db4f34d2398507e85b4424559c2dc2c1127",
+          "sha256": "e7919f1a8de23f8a5bacb000bb4696fa5ccbb50cd73d90afa3e6b58f8b32d8b3",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/merge-conflict-reconcile.yml",
-          "sha256": "3aca35d1b73c205c5d8019047292d9e2048c70cc8b6848e0ce8d17b3e943aae4",
+          "sha256": "5cced3d43e6607baefbbf17f1ba05f0dad5e4664ed762838953eac0f60cf39ea",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/microsoft-alm-offline.yml",
-          "sha256": "e9a74ee7b2f06434bbb38ad668bb49d93832c0d191510d1734b2cfe0343d7d4c",
+          "sha256": "ad34374e626b7dfb414b06ef185198df1c959c72e3e574fc4747097bfc3d0ddc",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/mjp-domain.yml",
-          "sha256": "91f0ae61620653ef720f0b4103f883d7d6a6ccfb6d85a24187902f72d656ff2f",
+          "sha256": "f9f2bf8864eb24deadb2107e99645c558465356e8e58c60cbe88b2ead5056dfb",
           "kind": "workflow"
         },
         {
@@ -171,7 +171,7 @@
         },
         {
           "path": ".github/workflows/offline-ai-security.yml",
-          "sha256": "47ab0b646dd4aaa1c8a941de149671d0e49323fbdde22f4addb96fbf869c65ae",
+          "sha256": "c2cce849419929122c4e0a3cf10b22644629d649d34c1feb01da71ca5901ce86",
           "kind": "workflow"
         },
         {
@@ -196,7 +196,7 @@
         },
         {
           "path": ".github/workflows/ppg-package.yml",
-          "sha256": "05c9e59b5d1dd5d9ec4b910f1a6a5358726a24c0f97e6d6a0befbc2cf001927f",
+          "sha256": "8eb5167d4e2ac1e19e6b6e17186fbf620ae352a33f8efe427b8ab2bf544a4ae0",
           "kind": "workflow"
         },
         {
@@ -206,12 +206,12 @@
         },
         {
           "path": ".github/workflows/process-package.yml",
-          "sha256": "bf70d8c5007ce662f1abdc2a0048be76ab801c06ec5f67160cf856199263f5cd",
+          "sha256": "358ab339d62d25ca061d4435c702fb62fc57c59834344ba41b7ee1f2d7190364",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/process.yml",
-          "sha256": "1a72d730ab3ca17434a583fb40402430d32c960c74f5049bca4d9a3c8fd2f15b",
+          "sha256": "0f66e728cd6c93f758c874808d991161253230ae512ac336fb5b516a26335494",
           "kind": "workflow"
         },
         {
@@ -221,7 +221,7 @@
         },
         {
           "path": ".github/workflows/registration-assurance.yml",
-          "sha256": "3e965376509c5af9370e51faf15a3614a0af0f3df2c7c190e0129a61eeae04be",
+          "sha256": "e0b06e2bc9898bdf3557f616dbfbfafea382ecd1ca12f793e1c1ff635b2a0b21",
           "kind": "workflow"
         },
         {
@@ -236,7 +236,7 @@
         },
         {
           "path": ".github/workflows/rims-platform-contracts.yml",
-          "sha256": "be8ffc54f6d09f3d1b7a260a958316a4d2de73ec222ce24f67d1563ae9ec44d3",
+          "sha256": "f6bdce07903f6f78eae712f259c49c59397de99d5c6953c6cdf7fed466c16963",
           "kind": "workflow"
         },
         {
@@ -246,12 +246,12 @@
         },
         {
           "path": ".github/workflows/solution-quality-gate.yml",
-          "sha256": "f7ea946cb23e7cf04655e6ebf3d46e0df4234a1f5d93dd73ec3809c416b8e91a",
+          "sha256": "34f375275cf5f0d11fa857331e3fc3a9bef9a9d35477de0d5a94cb14042dc708",
           "kind": "workflow"
         },
         {
           "path": ".github/workflows/source-release.yml",
-          "sha256": "60e27a664995f117577f0a36619091e31ab9295e7c9874fd9a6d7b7dea313135",
+          "sha256": "ca42330b1a7f86d8c5ad4fe9aadb36a650a9020c8feb8583ec416954871ebdc1",
           "kind": "workflow"
         },
         {
@@ -306,12 +306,12 @@
         },
         {
           "path": "careops-approve/requirements-ci.lock",
-          "sha256": "c1e6c89314dadfb5ca4aaac3c14718b7eba08328ae6b6955b96affc73b4f889d",
+          "sha256": "7c12841182a35c1faa130dcd38831f471e102e60ff96f739f7a43ef08f54afcc",
           "kind": "dependency-declaration"
         },
         {
           "path": "careops-approve/requirements-ci.txt",
-          "sha256": "31851770102bc9fc848041860db2fb4150aa412c0a309af2d8db04c0b76ceef0",
+          "sha256": "d317f75a8686df99d0a0ea229712d85799816267b092c08cac944cd00f3d8cfc",
           "kind": "dependency-declaration"
         },
         {
@@ -351,22 +351,22 @@
         },
         {
           "path": "modules/careops-costing/powerplatform/figma-exports/hospital-costing-form/package-lock.json",
-          "sha256": "3058c8a775e0045091ea6240af6f6e8331affca340bbaadd2be182fc33f858d1",
+          "sha256": "04fc8c5e80add507f7d9aa3c9003f149227671692c09d2ccdfa7153c536fbdc2",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-costing/powerplatform/figma-exports/hospital-costing-form/package.json",
-          "sha256": "ac62abb0931746c5a33395d1099fbdfc08e1dd3651634e136d14f015a5b35ad0",
+          "sha256": "510cdf3530a70524fbdbaa1d44d09728323c403bd951190a37b65f3da0c0156b",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-costing/powerplatform/figma-exports/wireframes/package-lock.json",
-          "sha256": "3058c8a775e0045091ea6240af6f6e8331affca340bbaadd2be182fc33f858d1",
+          "sha256": "04fc8c5e80add507f7d9aa3c9003f149227671692c09d2ccdfa7153c536fbdc2",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-costing/powerplatform/figma-exports/wireframes/package.json",
-          "sha256": "ac62abb0931746c5a33395d1099fbdfc08e1dd3651634e136d14f015a5b35ad0",
+          "sha256": "510cdf3530a70524fbdbaa1d44d09728323c403bd951190a37b65f3da0c0156b",
           "kind": "dependency-declaration"
         },
         {
@@ -401,7 +401,7 @@
         },
         {
           "path": "modules/careops-decisions/global.json",
-          "sha256": "bd2f7421218da3954279a68a63015aeabda5b7122ec8b47a2f7585b7e284a98d",
+          "sha256": "69d9658aa917dc1cdd909d0f192fdc3eb410c501c8ed1d28052db05e7ccd06e4",
           "kind": "dependency-declaration"
         },
         {
@@ -416,12 +416,12 @@
         },
         {
           "path": "modules/careops-decisions/powerplatform/native/DataverseIdentity/CareOps.Decisions.DataverseIdentity.csproj",
-          "sha256": "511d5650ea6a37e341a5caaecfb99553cc3f6f97ea8880a38ad3e91323f3aa55",
+          "sha256": "ea7e6f8bb4034cf37ae06c3cff3ae8756ea8209026f7b578cdc20aa561ab97c1",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-decisions/powerplatform/native/RegisterSchema/CareOps.Decisions.RegisterSchema.csproj",
-          "sha256": "88376a4d8ed3cb42f802f2fe582fce6307bb7ec8123c1dfbeae708f0e7873d09",
+          "sha256": "548fe56d052630d2521641fa710550fd10363b4795466ae333ccfde1497b8352",
           "kind": "dependency-declaration"
         },
         {
@@ -441,22 +441,22 @@
         },
         {
           "path": "modules/careops-decisions/tests/native_authority/Authority.Tests.csproj",
-          "sha256": "846a15f00413d0bbaa204602656f5d28dc3efc9d01136256de11b6e8497561ed",
+          "sha256": "c94a17382cdc9b5181bcd68782283bdfabe11fb51bb4933ec871b3ed119c2fab",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-decisions/tests/native_calendar/Calendars.Tests.csproj",
-          "sha256": "517ece1d2b7bb1b3e3467187571cd5e9fdaebfe40bc497af9f8f244bf3cef162",
+          "sha256": "03849925b0235b1d7b5052289540c75b655dbb7ca5f09b96b81eea10d25337ba",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-decisions/tests/native_identity/Identity.Tests.csproj",
-          "sha256": "82332a0364001103ccf4fd0809862fe65b4711850070f360f1db61ac58b13aa3",
+          "sha256": "8718d750f5c83127c57a9b71bdcdfd88866bb57c096c624282a7f574fee388d1",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-decisions/tests/native_register_schema/RegisterSchema.Tests.csproj",
-          "sha256": "27400e6f59e64d185baa42ecd79b3ea92d9a2917c09eee31b91c611159ac9f63",
+          "sha256": "09f4db148a307768436c23f1336eac64e63019c5c829eb4f72d73804f1bf5707",
           "kind": "dependency-declaration"
         },
         {
@@ -481,7 +481,7 @@
         },
         {
           "path": "modules/careops-improvement/pyproject.toml",
-          "sha256": "c0d3197d6425591e9c9b11ab25d4cc50cab2ee88c4a8faa004d675edb634a7ad",
+          "sha256": "46ab17ce31839dd3010816d29db0e7773d4f5a6f51464bdc5f100dc36baaaa0f",
           "kind": "dependency-declaration"
         },
         {
@@ -591,7 +591,7 @@
         },
         {
           "path": "modules/careops-ppg/tools/native-document-template/global.json",
-          "sha256": "81ae2087dbfb46027fd94748351fb4b1ab24145fbb52544a2822bf128e2e48f1",
+          "sha256": "69d9658aa917dc1cdd909d0f192fdc3eb410c501c8ed1d28052db05e7ccd06e4",
           "kind": "dependency-declaration"
         },
         {
@@ -631,12 +631,12 @@
         },
         {
           "path": "modules/careops-process/pyproject.toml",
-          "sha256": "3e9984e4da895e0ad1f49a998849674010b7a0d798291d5f033217b7bd069403",
+          "sha256": "c1d47ecacab4410882070ec9ef8a7fbd9f7bc1c507dd7b23311964211a64983c",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-process/uv.lock",
-          "sha256": "c46a5cf7237a3f30ce740581db95693bf8db670d982b722c54ed3d7be1ddcd0d",
+          "sha256": "8658a7a7410f476e8a291412db0bea7918b09b8a0928c6fb22ab7ba587657ecf",
           "kind": "dependency-declaration"
         },
         {
@@ -716,12 +716,12 @@
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
-          "sha256": "127496975eced138ceb688dcb0847d6225f7ab9f7477f04528d497ff8895d03d",
+          "sha256": "a410e1f28202945d963743d8fabe9d1a61082b48fbe92564072cb75c0a20fd27",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.txt",
-          "sha256": "17dd9ed4e7e16c9836c72730ecaacfc23d6ff4fb0e7789b2ed767da423172b81",
+          "sha256": "9654da34a7eec8a467dc983f17ff7ea5556b079bed1f11410ce5739f107051ad",
           "kind": "dependency-declaration"
         },
         {
@@ -1815,31 +1815,31 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "cachecontrol",
-          "version": "==0.14.4",
+          "version": "==0.15.0",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "certifi",
-          "version": "==2026.10.23",
+          "version": "==2026.11.20",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "charset-normalizer",
-          "version": "==3.5.2",
+          "version": "==3.5.3",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "coverage",
-          "version": "==7.17.0",
+          "version": "==7.18.0",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "cyclonedx-python-lib",
-          "version": "==11.12.0",
+          "version": "==11.14.0",
           "ecosystem": "pypi"
         },
         {
@@ -1851,13 +1851,13 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "filelock",
-          "version": "==4.3.3",
+          "version": "==4.7.0",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "idna",
-          "version": "==3.20",
+          "version": "==3.22",
           "ecosystem": "pypi"
         },
         {
@@ -1875,7 +1875,7 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "librt",
-          "version": "==0.16.0",
+          "version": "==0.17.0",
           "ecosystem": "pypi"
         },
         {
@@ -1887,7 +1887,7 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "markdown-it-py",
-          "version": "==4.2.0",
+          "version": "==4.4.0",
           "ecosystem": "pypi"
         },
         {
@@ -1899,19 +1899,19 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "msgpack",
-          "version": "==1.2.3",
+          "version": "==1.2.4",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "mypy",
-          "version": "==2.4.0",
+          "version": "==2.5.0",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "mypy-extensions",
-          "version": "==1.1.0",
+          "version": "==1.2.0",
           "ecosystem": "pypi"
         },
         {
@@ -1923,7 +1923,7 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "packaging",
-          "version": "==26.3",
+          "version": "==26.4",
           "ecosystem": "pypi"
         },
         {
@@ -1935,7 +1935,7 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "pip",
-          "version": "==26.2.2",
+          "version": "==26.3.1",
           "ecosystem": "pypi"
         },
         {
@@ -1959,25 +1959,25 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "platformdirs",
-          "version": "==4.13.5",
+          "version": "==4.16.0",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "py-serializable",
-          "version": "==2.1.0",
+          "version": "==2.2.0",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "pygments",
-          "version": "==2.21.0",
+          "version": "==2.21.1",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "pyparsing",
-          "version": "==3.3.3",
+          "version": "==3.3.4",
           "ecosystem": "pypi"
         },
         {
@@ -2001,13 +2001,13 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "rpds-py",
-          "version": "==2026.9.1",
+          "version": "==2026.12.2",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "ruff",
-          "version": "==0.17.2",
+          "version": "==0.17.8",
           "ecosystem": "pypi"
         },
         {
@@ -2031,7 +2031,7 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "types-jsonschema",
-          "version": "==4.26.0.20261006",
+          "version": "==4.26.0.20261223",
           "ecosystem": "pypi"
         },
         {
@@ -2043,31 +2043,31 @@
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "urllib3",
-          "version": "==2.8.0",
+          "version": "==2.8.1",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.lock",
           "package": "zizmor",
-          "version": "==1.32.0rc1",
+          "version": "==1.33.1",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.txt",
           "package": "coverage",
-          "version": "==7.17.0",
+          "version": "==7.18.0",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.txt",
           "package": "mypy",
-          "version": "==2.4.0",
+          "version": "==2.5.0",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.txt",
           "package": "ruff",
-          "version": "==0.17.2",
+          "version": "==0.17.8",
           "ecosystem": "pypi"
         },
         {
@@ -2079,7 +2079,7 @@
         {
           "path": "careops-approve/requirements-ci.txt",
           "package": "types-jsonschema",
-          "version": "==4.26.0.20261006",
+          "version": "==4.26.0.20261223",
           "ecosystem": "pypi"
         },
         {
@@ -2091,13 +2091,13 @@
         {
           "path": "careops-approve/requirements-ci.txt",
           "package": "zizmor",
-          "version": "==1.32.0rc1",
+          "version": "==1.33.1",
           "ecosystem": "pypi"
         },
         {
           "path": "careops-approve/requirements-ci.txt",
           "package": "certifi",
-          "version": "==2026.10.23",
+          "version": "==2026.11.20",
           "ecosystem": "pypi"
         },
         {
@@ -2871,7 +2871,7 @@
         {
           "path": "modules/careops-costing/powerplatform/figma-exports/hospital-costing-form/package.json",
           "package": "@radix-ui/react-select",
-          "version": "2.1.6",
+          "version": "3.0.0-rc.1780278394130",
           "ecosystem": "npm"
         },
         {
@@ -3099,7 +3099,7 @@
         {
           "path": "modules/careops-costing/powerplatform/figma-exports/hospital-costing-form/package.json",
           "package": "node",
-          "version": "v26.13.0",
+          "version": "v26.13.0 || 27.0.0-alpha.0.5.0",
           "ecosystem": "runtime"
         },
         {
@@ -3237,7 +3237,7 @@
         {
           "path": "modules/careops-costing/powerplatform/figma-exports/wireframes/package.json",
           "package": "@radix-ui/react-select",
-          "version": "2.1.6",
+          "version": "3.0.0-rc.1780278394130",
           "ecosystem": "npm"
         },
         {
@@ -3465,7 +3465,7 @@
         {
           "path": "modules/careops-costing/powerplatform/figma-exports/wireframes/package.json",
           "package": "node",
-          "version": "v26.13.0",
+          "version": "v26.13.0 || 27.0.0-alpha.0.5.0",
           "ecosystem": "runtime"
         },
         {
@@ -4173,19 +4173,19 @@
         {
           "path": "modules/careops-decisions/powerplatform/native/DataverseIdentity/CareOps.Decisions.DataverseIdentity.csproj",
           "package": "System.Text.Json",
-          "version": "10.0.16",
+          "version": "11.0.1",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/powerplatform/native/DataverseIdentity/CareOps.Decisions.DataverseIdentity.csproj",
           "package": "System.ServiceModel.Http",
-          "version": "10.0.652802",
+          "version": "10.1.0",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/powerplatform/native/DataverseIdentity/CareOps.Decisions.DataverseIdentity.csproj",
           "package": "System.ServiceModel.Primitives",
-          "version": "10.0.652802",
+          "version": "10.1.0",
           "ecosystem": "nuget"
         },
         {
@@ -4203,19 +4203,19 @@
         {
           "path": "modules/careops-decisions/powerplatform/native/RegisterSchema/CareOps.Decisions.RegisterSchema.csproj",
           "package": "System.Text.Json",
-          "version": "10.0.16",
+          "version": "11.0.1",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/powerplatform/native/RegisterSchema/CareOps.Decisions.RegisterSchema.csproj",
           "package": "System.ServiceModel.Http",
-          "version": "10.0.652802",
+          "version": "10.1.0",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/powerplatform/native/RegisterSchema/CareOps.Decisions.RegisterSchema.csproj",
           "package": "System.ServiceModel.Primitives",
-          "version": "10.0.652802",
+          "version": "10.1.0",
           "ecosystem": "nuget"
         },
         {
@@ -4473,25 +4473,25 @@
         {
           "path": "modules/careops-decisions/tests/native_authority/Authority.Tests.csproj",
           "package": "Microsoft.NET.Test.Sdk",
-          "version": "18.8.1",
+          "version": "18.13.0",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_authority/Authority.Tests.csproj",
           "package": "xunit.v3",
-          "version": "3.2.2",
+          "version": "4.0.4",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_authority/Authority.Tests.csproj",
           "package": "xunit.runner.visualstudio",
-          "version": "3.1.5",
+          "version": "4.0.2",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_authority/Authority.Tests.csproj",
           "package": "coverlet.msbuild",
-          "version": "10.0.1",
+          "version": "10.1.1",
           "ecosystem": "nuget"
         },
         {
@@ -4503,25 +4503,25 @@
         {
           "path": "modules/careops-decisions/tests/native_calendar/Calendars.Tests.csproj",
           "package": "Microsoft.NET.Test.Sdk",
-          "version": "18.8.1",
+          "version": "18.13.0",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_calendar/Calendars.Tests.csproj",
           "package": "xunit.v3",
-          "version": "3.2.2",
+          "version": "4.0.4",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_calendar/Calendars.Tests.csproj",
           "package": "xunit.runner.visualstudio",
-          "version": "3.1.5",
+          "version": "4.0.2",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_calendar/Calendars.Tests.csproj",
           "package": "coverlet.msbuild",
-          "version": "10.0.1",
+          "version": "10.1.1",
           "ecosystem": "nuget"
         },
         {
@@ -4533,25 +4533,25 @@
         {
           "path": "modules/careops-decisions/tests/native_identity/Identity.Tests.csproj",
           "package": "Microsoft.NET.Test.Sdk",
-          "version": "18.8.1",
+          "version": "18.13.0",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_identity/Identity.Tests.csproj",
           "package": "xunit.v3",
-          "version": "3.2.2",
+          "version": "4.0.4",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_identity/Identity.Tests.csproj",
           "package": "xunit.runner.visualstudio",
-          "version": "3.1.5",
+          "version": "4.0.2",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_identity/Identity.Tests.csproj",
           "package": "coverlet.msbuild",
-          "version": "10.0.1",
+          "version": "10.1.1",
           "ecosystem": "nuget"
         },
         {
@@ -4563,25 +4563,25 @@
         {
           "path": "modules/careops-decisions/tests/native_register_schema/RegisterSchema.Tests.csproj",
           "package": "Microsoft.NET.Test.Sdk",
-          "version": "18.8.1",
+          "version": "18.13.0",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_register_schema/RegisterSchema.Tests.csproj",
           "package": "xunit.v3",
-          "version": "3.2.2",
+          "version": "4.0.4",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_register_schema/RegisterSchema.Tests.csproj",
           "package": "xunit.runner.visualstudio",
-          "version": "3.1.5",
+          "version": "4.0.2",
           "ecosystem": "nuget"
         },
         {
           "path": "modules/careops-decisions/tests/native_register_schema/RegisterSchema.Tests.csproj",
           "package": "coverlet.msbuild",
-          "version": "10.0.1",
+          "version": "10.1.1",
           "ecosystem": "nuget"
         },
         {
@@ -5223,7 +5223,7 @@
         {
           "path": "modules/careops-improvement/pyproject.toml",
           "package": "python",
-          "version": "==3.15.2",
+          "version": "==3.15.3",
           "ecosystem": "runtime"
         },
         {
@@ -7599,7 +7599,7 @@
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "polars",
-          "version": "==2.0.0",
+          "version": "==2.2.0",
           "ecosystem": "pypi"
         },
         {
@@ -7611,19 +7611,25 @@
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "pydantic",
-          "version": "==2.14.1",
+          "version": "==2.14.4",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "hatchling",
-          "version": "==1.32.4",
+          "version": "==1.33.0",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "pm4py",
-          "version": "==2.7.23.11",
+          "version": "==2.7.23.18",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "modules/careops-process/pyproject.toml",
+          "package": "pillow",
+          "version": "==13.1.0.dev0",
           "ecosystem": "pypi"
         },
         {
@@ -7635,7 +7641,7 @@
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "hatchling",
-          "version": "==1.32.4",
+          "version": "==1.33.0",
           "ecosystem": "pypi"
         },
         {
@@ -7647,7 +7653,7 @@
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "hypothesis",
-          "version": "==6.170.27",
+          "version": "==6.177.3",
           "ecosystem": "pypi"
         },
         {
@@ -7665,7 +7671,7 @@
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "pytest",
-          "version": "==9.1.1",
+          "version": "==9.2.0",
           "ecosystem": "pypi"
         },
         {
@@ -7677,7 +7683,7 @@
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "ruff",
-          "version": "==0.17.2",
+          "version": "==0.17.8",
           "ecosystem": "pypi"
         },
         {
@@ -8853,25 +8859,25 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "cachecontrol",
-          "version": "==0.14.4",
+          "version": "==0.15.0",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "certifi",
-          "version": "==2026.10.23",
+          "version": "==2026.11.20",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "charset-normalizer",
-          "version": "==3.5.2",
+          "version": "==3.5.3",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "cyclonedx-python-lib",
-          "version": "==11.12.0",
+          "version": "==11.14.0",
           "ecosystem": "pypi"
         },
         {
@@ -8883,19 +8889,19 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "filelock",
-          "version": "==4.3.3",
+          "version": "==4.7.0",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "hypothesis",
-          "version": "==6.170.27",
+          "version": "==6.177.3",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "idna",
-          "version": "==3.20",
+          "version": "==3.22",
           "ecosystem": "pypi"
         },
         {
@@ -8931,7 +8937,7 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "markdown-it-py",
-          "version": "==4.2.0",
+          "version": "==4.4.0",
           "ecosystem": "pypi"
         },
         {
@@ -8943,7 +8949,7 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "msgpack",
-          "version": "==1.2.3",
+          "version": "==1.2.4",
           "ecosystem": "pypi"
         },
         {
@@ -8955,13 +8961,13 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "packaging",
-          "version": "==26.3",
+          "version": "==26.4",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "pip",
-          "version": "==26.2.2",
+          "version": "==26.3.1",
           "ecosystem": "pypi"
         },
         {
@@ -8985,7 +8991,7 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "platformdirs",
-          "version": "==4.13.5",
+          "version": "==4.16.0",
           "ecosystem": "pypi"
         },
         {
@@ -8997,25 +9003,25 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "py-serializable",
-          "version": "==2.1.0",
+          "version": "==2.2.0",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "pygments",
-          "version": "==2.21.0",
+          "version": "==2.21.1",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "pyparsing",
-          "version": "==3.3.3",
+          "version": "==3.3.4",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "pytest",
-          "version": "==9.1.1",
+          "version": "==9.2.0",
           "ecosystem": "pypi"
         },
         {
@@ -9027,7 +9033,7 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "pyyaml",
-          "version": "==6.0.3",
+          "version": "==6.0.5",
           "ecosystem": "pypi"
         },
         {
@@ -9051,7 +9057,7 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "rpds-py",
-          "version": "==2026.9.1",
+          "version": "==2026.12.2",
           "ecosystem": "pypi"
         },
         {
@@ -9081,7 +9087,7 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.lock",
           "package": "urllib3",
-          "version": "==2.8.0",
+          "version": "==2.8.1",
           "ecosystem": "pypi"
         },
         {
@@ -9093,13 +9099,13 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.txt",
           "package": "PyYAML",
-          "version": "==6.0.3",
+          "version": "==6.0.5",
           "ecosystem": "pypi"
         },
         {
           "path": "modules/clinical-hub-core/requirements-dev.txt",
           "package": "pytest",
-          "version": "==9.1.1",
+          "version": "==9.2.0",
           "ecosystem": "pypi"
         },
         {
@@ -9117,7 +9123,7 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.txt",
           "package": "hypothesis",
-          "version": "==6.170.27",
+          "version": "==6.177.3",
           "ecosystem": "pypi"
         },
         {
@@ -9129,7 +9135,7 @@
         {
           "path": "modules/clinical-hub-core/requirements-dev.txt",
           "package": "certifi",
-          "version": "==2026.10.23",
+          "version": "==2026.11.20",
           "ecosystem": "pypi"
         },
         {
@@ -9580,12 +9586,6 @@
       "actions": [
         {
           "path": ".github/workflows/approve-m365-pilot.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/approve-m365-pilot.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -9598,12 +9598,6 @@
         },
         {
           "path": ".github/workflows/approve-reference.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/approve-reference.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -9612,12 +9606,6 @@
           "path": ".github/workflows/approve-reference.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/approve-studio.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -9634,20 +9622,8 @@
         },
         {
           "path": ".github/workflows/approve.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/approve.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/approve.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -9682,12 +9658,6 @@
         },
         {
           "path": ".github/workflows/approve.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/approve.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -9708,12 +9678,6 @@
           "path": ".github/workflows/approve.yml",
           "action": "actions/attest",
           "revision": "1e69f48acb82d1966a394da916b4c1698aa569d6",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/approve.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -9748,12 +9712,6 @@
         },
         {
           "path": ".github/workflows/approve.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/approve.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -9762,12 +9720,6 @@
           "path": ".github/workflows/approve.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/clinical-hub-candidate.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -9796,12 +9748,6 @@
         },
         {
           "path": ".github/workflows/clinical-hub-release.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/clinical-hub-release.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -9810,12 +9756,6 @@
           "path": ".github/workflows/clinical-hub-release.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/clinical-hub-release.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -9850,12 +9790,6 @@
         },
         {
           "path": ".github/workflows/clinical-hub.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/clinical-hub.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -9868,12 +9802,6 @@
         },
         {
           "path": ".github/workflows/credentialing-cross-module.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/credentialing-cross-module.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -9887,13 +9815,7 @@
         {
           "path": ".github/workflows/credentialing-cross-module.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/credentialing-e2e-harness.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -9916,12 +9838,6 @@
         },
         {
           "path": ".github/workflows/credentialing-mvp-contracts.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/credentialing-mvp-contracts.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -9934,12 +9850,6 @@
         },
         {
           "path": ".github/workflows/credentialing-release-candidate.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/credentialing-release-candidate.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -9948,12 +9858,6 @@
           "path": ".github/workflows/credentialing-release-candidate.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/credentialing-release-candidate.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -9976,12 +9880,6 @@
         },
         {
           "path": ".github/workflows/delivery-policy.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/delivery-policy.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -9990,12 +9888,6 @@
           "path": ".github/workflows/delivery-policy.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/dependency-inventory.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -10014,12 +9906,6 @@
           "path": ".github/workflows/dependency-inventory.yml",
           "action": "actions/upload-artifact",
           "revision": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/development-canary.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -10037,7 +9923,7 @@
         {
           "path": ".github/workflows/development-canary.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10048,8 +9934,14 @@
         },
         {
           "path": ".github/workflows/fcd-package.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/fcd-package.yml",
+          "action": "actions/setup-python",
+          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
           "immutable": true
         },
         {
@@ -10066,8 +9958,14 @@
         },
         {
           "path": ".github/workflows/fcd-package.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/fcd-package.yml",
+          "action": "actions/setup-python",
+          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
           "immutable": true
         },
         {
@@ -10084,12 +9982,6 @@
         },
         {
           "path": ".github/workflows/fcd-package.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-package.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -10098,48 +9990,6 @@
           "path": ".github/workflows/fcd-package.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-package.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-package.yml",
-          "action": "actions/checkout",
-          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-package.yml",
-          "action": "actions/setup-python",
-          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-package.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-package.yml",
-          "action": "actions/checkout",
-          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-package.yml",
-          "action": "actions/setup-python",
-          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-package.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -10156,20 +10006,8 @@
         },
         {
           "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -10181,25 +10019,13 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -10223,13 +10049,7 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10241,19 +10061,13 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10282,8 +10096,14 @@
         },
         {
           "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/fcd-source.yml",
+          "action": "actions/setup-dotnet",
+          "revision": "0f4a354dd5547a28c70b7853dbd95d5b67886e73",
           "immutable": true
         },
         {
@@ -10300,12 +10120,6 @@
         },
         {
           "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -10318,12 +10132,6 @@
         },
         {
           "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -10332,30 +10140,6 @@
           "path": ".github/workflows/fcd-source.yml",
           "action": "actions/setup-dotnet",
           "revision": "0f4a354dd5547a28c70b7853dbd95d5b67886e73",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
-          "action": "actions/checkout",
-          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
-          "action": "actions/setup-dotnet",
-          "revision": "0f4a354dd5547a28c70b7853dbd95d5b67886e73",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -10367,19 +10151,13 @@
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
           "path": ".github/workflows/fcd-source.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -10392,12 +10170,6 @@
           "path": ".github/workflows/fcd-source.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/fcd-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -10408,138 +10180,12 @@
         },
         {
           "path": ".github/workflows/finance-development-canary.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/finance-development-canary.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
         },
         {
           "path": ".github/workflows/harness.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/harness.yml",
-          "action": "actions/checkout",
-          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/jmo-workforce-tests.yml",
-          "action": "actions/checkout",
-          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/jmo-workforce-tests.yml",
-          "action": "actions/setup-python",
-          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-ci-repair.yml",
-          "action": "actions/checkout",
-          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-ci-repair.yml",
-          "action": "actions/setup-python",
-          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-ci-repair.yml",
-          "action": "actions/cache/restore",
-          "revision": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-ci-repair.yml",
-          "action": "actions/cache/save",
-          "revision": "5a3ec84eff668545956fd18022155c47e93e2684",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-docs-sync.yml",
-          "action": "actions/checkout",
-          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-docs-sync.yml",
-          "action": "actions/setup-python",
-          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-docs-sync.yml",
-          "action": "actions/cache/restore",
-          "revision": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-docs-sync.yml",
-          "action": "actions/cache/save",
-          "revision": "5a3ec84eff668545956fd18022155c47e93e2684",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-issue-triage.yml",
-          "action": "actions/checkout",
-          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-issue-triage.yml",
-          "action": "actions/setup-python",
-          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-issue-triage.yml",
-          "action": "actions/cache/restore",
-          "revision": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-issue-triage.yml",
-          "action": "actions/cache/save",
-          "revision": "5a3ec84eff668545956fd18022155c47e93e2684",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-pr-ops.yml",
-          "action": "actions/checkout",
-          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-pr-ops.yml",
-          "action": "actions/setup-python",
-          "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-pr-ops.yml",
-          "action": "actions/cache/restore",
-          "revision": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-pr-ops.yml",
-          "action": "actions/cache/save",
-          "revision": "5a3ec84eff668545956fd18022155c47e93e2684",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/local-ai-pr-ops.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -10715,7 +10361,7 @@
         {
           "path": ".github/workflows/lock-refresh.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10727,7 +10373,7 @@
         {
           "path": ".github/workflows/merge-conflict-reconcile.yml",
           "action": "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml",
-          "revision": "0a8f11480cd01efcc80ec8d39b633dbda8fea39a",
+          "revision": "06cbb4d763719f0ef00ea22b519c9f496482b8de",
           "immutable": true
         },
         {
@@ -10739,7 +10385,7 @@
         {
           "path": ".github/workflows/microsoft-alm-offline.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -10752,12 +10398,6 @@
           "path": ".github/workflows/mjp-domain.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/native-m365-roadmap.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -10774,8 +10414,32 @@
         },
         {
           "path": ".github/workflows/offline-ai-security.yml",
-          "action": "edithatogo/repository-standards/.github/workflows/reusable-ai-sec-pipeline.yml",
-          "revision": "36362fa872e4ce747266a6e795fcefa3dd343f67",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/offline-ai-security.yml",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/offline-ai-security.yml",
+          "action": "actions/setup-python",
+          "revision": "5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/offline-ai-security.yml",
+          "action": "actions/setup-node",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/offline-ai-security.yml",
+          "action": "astral-sh/setup-uv",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -10883,7 +10547,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -10931,7 +10595,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -10973,7 +10637,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -11003,7 +10667,7 @@
         {
           "path": ".github/workflows/ppg-package.yml",
           "action": "actions/setup-node",
-          "revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
           "immutable": true
         },
         {
@@ -11026,12 +10690,6 @@
         },
         {
           "path": ".github/workflows/process-package.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/process-package.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -11039,13 +10697,7 @@
         {
           "path": ".github/workflows/process-package.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/process-package.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -11074,12 +10726,6 @@
         },
         {
           "path": ".github/workflows/process-package.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/process-package.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -11087,13 +10733,7 @@
         {
           "path": ".github/workflows/process-package.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/process-package.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -11110,8 +10750,14 @@
         },
         {
           "path": ".github/workflows/process.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/process.yml",
+          "action": "astral-sh/setup-uv",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -11123,25 +10769,7 @@
         {
           "path": ".github/workflows/process.yml",
           "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/process.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/process.yml",
-          "action": "actions/checkout",
-          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/process.yml",
-          "action": "astral-sh/setup-uv",
-          "revision": "1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "revision": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
           "immutable": true
         },
         {
@@ -11154,12 +10782,6 @@
           "path": ".github/workflows/public-source.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/registration-assurance.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -11202,12 +10824,6 @@
           "path": ".github/workflows/reusable-source-security.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/rims-platform-contracts.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -11291,7 +10907,7 @@
         {
           "path": ".github/workflows/solution-quality-gate.yml",
           "action": "microsoft/powerplatform-actions/actions-install",
-          "revision": "59c0b2abadc26618ca914c689ab9dc399da4d6bb",
+          "revision": "0e44beb5424af932af47250a2568eba4c259e3d8",
           "immutable": true
         },
         {
@@ -11327,7 +10943,7 @@
         {
           "path": ".github/workflows/solution-quality-gate.yml",
           "action": "microsoft/powerplatform-actions/actions-install",
-          "revision": "59c0b2abadc26618ca914c689ab9dc399da4d6bb",
+          "revision": "0e44beb5424af932af47250a2568eba4c259e3d8",
           "immutable": true
         },
         {
@@ -11345,13 +10961,13 @@
         {
           "path": ".github/workflows/solution-quality-gate.yml",
           "action": "microsoft/powerplatform-actions/actions-install",
-          "revision": "59c0b2abadc26618ca914c689ab9dc399da4d6bb",
+          "revision": "0e44beb5424af932af47250a2568eba4c259e3d8",
           "immutable": true
         },
         {
           "path": ".github/workflows/solution-quality-gate.yml",
           "action": "microsoft/powerplatform-actions/check-solution",
-          "revision": "59c0b2abadc26618ca914c689ab9dc399da4d6bb",
+          "revision": "0e44beb5424af932af47250a2568eba4c259e3d8",
           "immutable": true
         },
         {
@@ -11399,19 +11015,13 @@
         {
           "path": ".github/workflows/solution-quality-gate.yml",
           "action": "github/codeql-action/upload-sarif",
-          "revision": "915412ff23e8b7659517e607487dbeae018f2934",
+          "revision": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
           "immutable": true
         },
         {
           "path": ".github/workflows/source-release.yml",
           "action": "edithatogo/careops/.github/workflows/reusable-source-security.yml",
           "revision": "30df4953ea87c8915b4a525fc671a4c9857c3f7f",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/source-release.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -11424,12 +11034,6 @@
           "path": ".github/workflows/source-release.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/source-release.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -11464,8 +11068,8 @@
         },
         {
           "path": ".github/workflows/validate.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "action": "actions/checkout",
+          "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
         },
         {

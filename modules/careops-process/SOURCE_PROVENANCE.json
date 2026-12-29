@@ -2983,7 +2983,7 @@
       "sha256": "fedd37d73c997fdc885e558879399b5943d34ac5ddd40c3ab1b79c7b1c13c2dc"
     },
     "tests/test_dependency_inventory.py": {
-      "sha256": "6c1aa3fe94946a8ac2df5ac1059e52a01b45cb2c7950c73f0def9e4945b51775"
+      "sha256": "25f7e19e3eb3198f210ef478d9ebb184062ae6c0ccec907f235900346ed2e822"
     },
     "tests/test_discover.py": {
       "sha256": "dd90c6f1e5be700b217b178ede88c670f0491ef71faf61fe6d748c010e5fb708"
@@ -3071,6 +3071,9 @@
     },
     "tests/test_mine.py": {
       "sha256": "f21ef3f8947b6bca82a2bd851dff3aa0b7af1e7926d401ca6d7089b2d57a7ed6"
+    },
+    "tests/test_mining_dependencies.py": {
+      "sha256": "0288806a396bde43e24a26c00d5cad435bbd1816853a9741f26e0f71aebe34be"
     },
     "tests/test_ocel.py": {
       "sha256": "4acb7f488a992dfbc7210357ed1432cc65bb2523ba796cb2d43a64244a7f92d2"
