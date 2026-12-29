@@ -23,7 +23,7 @@ jobs:
         (github.repository == 'edithatogo/careops' &&
           (
             (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-              github.ref_protected && 'careops-private-main') ||
+              github.ref_protected && 'ubuntu-latest') ||
             (github.event_name == 'pull_request' &&
               github.event.pull_request.head.repo.full_name == github.repository &&
               github.event.pull_request.base.ref == 'main' &&

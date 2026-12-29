@@ -216,7 +216,7 @@
         },
         {
           "path": ".github/workflows/public-source.yml",
-          "sha256": "fe585d9a22cdd398a09bc271d7646241a3831e1e9812ee7f6798ebf84ade66e0",
+          "sha256": "a2516f3864709245bc930553c1e2eb2de90603f22f1028b3213e7d3b558f48e2",
           "kind": "workflow"
         },
         {
@@ -231,7 +231,7 @@
         },
         {
           "path": ".github/workflows/reusable-source-security.yml",
-          "sha256": "54ee1fd30e6209f2184e723d5007cdbc28cf4041fbff29d2ce7dee119d9a7d1c",
+          "sha256": "1c565de74b30f3eaecaf7fa9ef8892951001ad7f94eef40472b8b97314076cd0",
           "kind": "workflow"
         },
         {
@@ -241,7 +241,7 @@
         },
         {
           "path": ".github/workflows/security.yml",
-          "sha256": "a71c1af3557c94afa9c88f9019b9811a7328e8dd7ae3fa93b6cb5940f35f62a5",
+          "sha256": "c20e5c01d5493e1f8576b62e91b917792c4673235ea298540dfc15fc22bdb9db",
           "kind": "workflow"
         },
         {
@@ -11146,12 +11146,6 @@
         },
         {
           "path": ".github/workflows/public-source.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/public-source.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -11190,12 +11184,6 @@
           "path": ".github/workflows/research-observatory.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/reusable-source-security.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
@@ -11237,13 +11225,7 @@
         {
           "path": ".github/workflows/security.yml",
           "action": "edithatogo/careops/.github/workflows/reusable-source-security.yml",
-          "revision": "45cddcdd4fd3a189a3035ae517196220fcf6ed0b",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/security.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "revision": "ffa690813f3787a7d89e2a462a5b7838dcffa4e1",
           "immutable": true
         },
         {
@@ -11260,18 +11242,6 @@
         },
         {
           "path": ".github/workflows/security.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/security.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/security.yml",
           "action": "actions/checkout",
           "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
           "immutable": true
@@ -11280,12 +11250,6 @@
           "path": ".github/workflows/security.yml",
           "action": "actions/setup-python",
           "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/security.yml",
-          "action": "step-security/harden-runner",
-          "revision": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
           "immutable": true
         },
         {
