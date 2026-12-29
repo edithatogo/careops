@@ -73,6 +73,18 @@ on:
       - 'portfolio/rims/platform/**'
       - 'conductor/tracks/rims_native_flow_quality_20261110/**'
       - 'docs/rims/native-flow-integration-20261110.md'
+      - 'portfolio/rims/OWNERSHIP_BOUNDARY.md'
+      - 'portfolio/rims/cross-module-links.schema.v1.json'
+      - 'portfolio-scripts/checks/test_rims_boundary_ownership.py'
+      - 'portfolio/module-capabilities.json'
+      - 'modules/careops-rims/contracts/**'
+      - 'modules/careops-rims/powerbi/**'
+      - 'modules/careops-rims/scripts/validate_project.py'
+      - 'modules/careops-rims/scripts/validate_visual_standards.py'
+      - 'modules/careops-rims/scripts/webfirst_contracts.py'
+      - 'modules/careops-rims/tests/test_project.py'
+      - 'modules/careops-rims/tests/test_grants_pages.py'
+      - 'modules/careops-rims/tests/test_powerquery_schema.py'
       - '.github/workflows/rims-platform-contracts.yml'
   workflow_dispatch:
 concurrency:
@@ -234,3 +246,14 @@ jobs:
           assert reconciliation["cited_counts"]["included_unique_work_match_count"] <= reconciliation["registry_source_labelled"]["included"]
           print("CHHHS public-source snapshot identity, edge direction, QC, and aggregate accounting passed")
           PY
+      - name: RIMS integrated module contracts and PBIR/TMDL validation
+        working-directory: modules/careops-rims
+        run: |
+          python scripts/validate_project.py
+          python scripts/validate_visual_standards.py
+          python scripts/webfirst_contracts.py validate
+          python -m unittest tests/test_project.py tests/test_grants_pages.py tests/test_powerquery_schema.py -v
+      - name: RIMS portfolio boundary ownership and schema checks
+        run: |
+          python -m pip install --require-hashes -r requirements-ci.lock
+          python -m unittest discover -s portfolio-scripts/checks -p 'test_rims_boundary_ownership.py' -v

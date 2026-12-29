@@ -12,7 +12,7 @@ sys.path.insert(0,str(ROOT/'scripts'))
 from project_utils import parse_pub_date,previous_month,m_text
 from pubmed_reference import reconcile_search,reconcile_summary,facility_union
 from canonical_reference import reconcile_sources,normalize_title
-from validate_project import validate,reference_errors,m_lexical_errors
+from validate_project import validate,reference_errors,m_lexical_errors,load_model_snapshot
 from audit_pbix import expand,strings
 
 class DatePolicyTests(unittest.TestCase):
@@ -88,7 +88,7 @@ class CanonicalSourceTests(unittest.TestCase):
 
 class StaticContractTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls): cls.model=json.loads((ROOT/'audit/model.snapshot.json').read_text())['model']
+    def setUpClass(cls): cls.model=load_model_snapshot(ROOT)['model']
     def test_m_quote_escaping(self): self.assertEqual(m_text('"Cairns Hospital"[Affiliation]'),'"""Cairns Hospital""[Affiliation]"')
     def test_m_control_escaping(self): self.assertEqual(m_text('a\nb'),'"a#(lf)b"')
     def test_m_valid_nested_syntax(self): self.assertEqual(m_lexical_errors('let T=#table({"A"},{{"a""b"}}) in T'),[])
@@ -102,17 +102,22 @@ class StaticContractTests(unittest.TestCase):
         obj=expand({'config':json.dumps({'inner':json.dumps({'label':'New Hires'})})})
         self.assertIn('New Hires',json.dumps(obj))
         self.assertTrue(any('New Hires' in str(item) for item in strings(obj)))
-    def test_all_local_gates_pass(self): self.assertEqual(validate(ROOT)['status'],'PASS')
+    def test_all_local_gates_pass(self):
+        result=validate(ROOT)
+        self.assertEqual(result['status'],'PASS')
+        self.assertEqual(result['passed'],446)
+        self.assertEqual(result['failed'],0)
+        self.assertEqual(result['visuals'],84)
     def test_hidden_filter_mutation_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            for folder in ['powerbi','config','powerquery']: shutil.copytree(ROOT/folder,root/folder)
+            for folder in ['powerbi','config','powerquery','contracts']: shutil.copytree(ROOT/folder,root/folder)
             file=next((root/'powerbi').rglob('visual.json'));obj=json.loads(file.read_text());obj['filterConfig']={'filters':[{'name':'legacy','filter':{'value':'2014L'}}]};file.write_text(json.dumps(obj))
             self.assertEqual(validate(root)['status'],'FAIL')
     def test_old_cache_mutation_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            for folder in ['powerbi','config','powerquery']: shutil.copytree(ROOT/folder,root/folder)
+            for folder in ['powerbi','config','powerquery','contracts']: shutil.copytree(ROOT/folder,root/folder)
             (root/'powerbi/DataModel').write_text('old data cache')
             self.assertEqual(validate(root)['status'],'FAIL')
     def test_native_acceptance_not_falsely_closed(self):
