@@ -2490,9 +2490,6 @@
     "examples/credentialing_local_reporting.py": {
       "sha256": "d5adda94d27b7c7b7e9cc03b5a1db94a6d82e5281de2c131d388a47c7a5473af"
     },
-    "osv-scanner.toml": {
-      "sha256": "65dbd27f099088bc4b7ebe4df5cf63d73ce2430d5ac4e8376adc20894b82f65a"
-    },
     "powerplatform/config/component-conventions.example.json": {
       "sha256": "21a4fc9af958c24f2da9360db7dbf3757dc3b5b2ea782d325307dc4f14bcd985"
     },
@@ -2587,7 +2584,7 @@
       "sha256": "a4840c9b8be5b6a5730a06c39541bee6fae26122167688b6c0af5a04ba55192d"
     },
     "pyproject.toml": {
-      "sha256": "356bc317f9d360d90363d418696a9c73d4749b5b1844064e13a2df757dc714d4"
+      "sha256": "c1d47ecacab4410882070ec9ef8a7fbd9f7bc1c507dd7b23311964211a64983c"
     },
     "renovate.json": {
       "sha256": "74491406527c2254f9d11e410e68983131302b0fac8c2d7d77e66d9da758a44e"
@@ -3075,6 +3072,9 @@
     "tests/test_mine.py": {
       "sha256": "f21ef3f8947b6bca82a2bd851dff3aa0b7af1e7926d401ca6d7089b2d57a7ed6"
     },
+    "tests/test_mining_dependencies.py": {
+      "sha256": "0288806a396bde43e24a26c00d5cad435bbd1816853a9741f26e0f71aebe34be"
+    },
     "tests/test_ocel.py": {
       "sha256": "4acb7f488a992dfbc7210357ed1432cc65bb2523ba796cb2d43a64244a7f92d2"
     },
@@ -3127,7 +3127,7 @@
       "sha256": "9adb5bcba33fd115e887a64e17a914fe44299c96bc89bcf33f0aabbb7c7a5267"
     },
     "uv.lock": {
-      "sha256": "2048f4e46c80fdb59817062a68511d74dca510784263c1c7c24bb91c4e2c4990"
+      "sha256": "8658a7a7410f476e8a291412db0bea7918b09b8a0928c6fb22ab7ba587657ecf"
     }
   }
 }

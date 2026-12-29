@@ -20,7 +20,17 @@ dependencies = [
 careops-process-smoke = "careops_process.cli:main"
 
 [project.optional-dependencies]
-mining = ["pm4py==2.7.23.18"]
+mining = [
+  "pm4py==2.7.23.18",
+  "pillow==13.1.0.dev0",
+]
+
+[tool.uv.sources]
+# GHSA-rr9w-vmjp-9cg9. Replace this upstream fix with the patched PyPI release once qualified.
+# Use uv sync --locked --group dev --extra mining with a C/C++ compiler and JPEG/zlib headers.
+# PyPI lacks this source build. Also run uv run --no-sync pip-audit --strict --vulnerability-service osv.
+# The standalone PyPI-only snapshot verifier rejects this archive until a release replaces it.
+pillow = { url = "https://github.com/python-pillow/Pillow/archive/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08.tar.gz" }
 
 [dependency-groups]
 test-diagnostics = [

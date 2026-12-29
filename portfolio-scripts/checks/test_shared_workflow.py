@@ -208,6 +208,35 @@ class CommittedLock(unittest.TestCase):
         self.assertIn('!cancelled()', steps[-1]['if'])
 
 
+class ProtectedPushRouting(unittest.TestCase):
+    def test_source_checks_select_hosted_ubuntu_and_pin_the_shared_policy(self):
+        directory = ROOT / '.github/workflows'
+
+        def jobs(filename):
+            return yaml.safe_load((directory / filename).read_text())['jobs']
+
+        security = jobs('security.yml')
+        shared = security['security']
+        workflow, revision = shared['uses'].rsplit('@', 1)
+        self.assertTrue(workflow.endswith('/.github/workflows/reusable-source-security.yml'))
+        self.assertRegex(revision, r'^[a-f0-9]{40}$')
+        self.assertEqual(shared['with']['policy-revision'], revision)
+
+        checks = [
+            jobs('public-source.yml')['source'],
+            jobs('reusable-source-security.yml')['baseline'],
+            *(security[key] for key in ('fuzz', 'gate', 'source-security', 'dependency-review')),
+        ]
+        for job in checks:
+            with self.subTest(job=job['name']):
+                route = ' '.join(job['runs-on'].split())
+                self.assertIn(
+                    "(github.event_name == 'push' && github.ref == 'refs/heads/main' && "
+                    "github.ref_protected && 'ubuntu-latest')",
+                    route,
+                )
+
+
 class SecurityGate(unittest.TestCase):
     def test_consolidated_required_gate_refuses_failed_skipped_or_cancelled_children(self):
         workflow = yaml.safe_load((ROOT / '.github/workflows/security.yml').read_text())

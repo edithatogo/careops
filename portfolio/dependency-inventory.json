@@ -216,7 +216,7 @@
         },
         {
           "path": ".github/workflows/public-source.yml",
-          "sha256": "fe585d9a22cdd398a09bc271d7646241a3831e1e9812ee7f6798ebf84ade66e0",
+          "sha256": "a2516f3864709245bc930553c1e2eb2de90603f22f1028b3213e7d3b558f48e2",
           "kind": "workflow"
         },
         {
@@ -231,7 +231,7 @@
         },
         {
           "path": ".github/workflows/reusable-source-security.yml",
-          "sha256": "54ee1fd30e6209f2184e723d5007cdbc28cf4041fbff29d2ce7dee119d9a7d1c",
+          "sha256": "1c565de74b30f3eaecaf7fa9ef8892951001ad7f94eef40472b8b97314076cd0",
           "kind": "workflow"
         },
         {
@@ -241,7 +241,7 @@
         },
         {
           "path": ".github/workflows/security.yml",
-          "sha256": "a71c1af3557c94afa9c88f9019b9811a7328e8dd7ae3fa93b6cb5940f35f62a5",
+          "sha256": "c20e5c01d5493e1f8576b62e91b917792c4673235ea298540dfc15fc22bdb9db",
           "kind": "workflow"
         },
         {
@@ -631,12 +631,12 @@
         },
         {
           "path": "modules/careops-process/pyproject.toml",
-          "sha256": "356bc317f9d360d90363d418696a9c73d4749b5b1844064e13a2df757dc714d4",
+          "sha256": "c1d47ecacab4410882070ec9ef8a7fbd9f7bc1c507dd7b23311964211a64983c",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-process/uv.lock",
-          "sha256": "2048f4e46c80fdb59817062a68511d74dca510784263c1c7c24bb91c4e2c4990",
+          "sha256": "8658a7a7410f476e8a291412db0bea7918b09b8a0928c6fb22ab7ba587657ecf",
           "kind": "dependency-declaration"
         },
         {
@@ -7628,6 +7628,12 @@
         },
         {
           "path": "modules/careops-process/pyproject.toml",
+          "package": "pillow",
+          "version": "==13.1.0.dev0",
+          "ecosystem": "pypi"
+        },
+        {
+          "path": "modules/careops-process/pyproject.toml",
           "package": "pytest-rerunfailures",
           "version": "==16.7",
           "ecosystem": "pypi"
@@ -10835,7 +10841,7 @@
         {
           "path": ".github/workflows/security.yml",
           "action": "edithatogo/careops/.github/workflows/reusable-source-security.yml",
-          "revision": "45cddcdd4fd3a189a3035ae517196220fcf6ed0b",
+          "revision": "ffa690813f3787a7d89e2a462a5b7838dcffa4e1",
           "immutable": true
         },
         {

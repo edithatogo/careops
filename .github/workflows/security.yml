@@ -12,9 +12,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   security:
-    uses: edithatogo/careops/.github/workflows/reusable-source-security.yml@45cddcdd4fd3a189a3035ae517196220fcf6ed0b
+    uses: edithatogo/careops/.github/workflows/reusable-source-security.yml@ffa690813f3787a7d89e2a462a5b7838dcffa4e1
     with:
-      policy-revision: 45cddcdd4fd3a189a3035ae517196220fcf6ed0b
+      policy-revision: ffa690813f3787a7d89e2a462a5b7838dcffa4e1
   fuzz:
     name: Configuration fuzzing and dependency audit
     runs-on: >-
@@ -29,7 +29,7 @@ jobs:
         (github.repository == 'edithatogo/careops' &&
           (
             (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-              github.ref_protected && 'careops-private-main') ||
+              github.ref_protected && 'ubuntu-latest') ||
             (github.event_name == 'pull_request' &&
               github.event.pull_request.head.repo.full_name == github.repository &&
               github.event.pull_request.base.ref == 'main' &&
@@ -116,7 +116,7 @@ jobs:
         (github.repository == 'edithatogo/careops' &&
           (
             (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-              github.ref_protected && 'careops-private-main') ||
+              github.ref_protected && 'ubuntu-latest') ||
             (github.event_name == 'pull_request' &&
               github.event.pull_request.head.repo.full_name == github.repository &&
               github.event.pull_request.base.ref == 'main' &&
@@ -159,7 +159,7 @@ jobs:
         (github.repository == 'edithatogo/careops' &&
           (
             (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-              github.ref_protected && 'careops-private-main') ||
+              github.ref_protected && 'ubuntu-latest') ||
             (github.event_name == 'pull_request' &&
               github.event.pull_request.head.repo.full_name == github.repository &&
               github.event.pull_request.base.ref == 'main' &&
@@ -240,7 +240,7 @@ jobs:
         (github.repository == 'edithatogo/careops' &&
           (
             (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-              github.ref_protected && 'careops-private-main') ||
+              github.ref_protected && 'ubuntu-latest') ||
             (github.event_name == 'pull_request' &&
               github.event.pull_request.head.repo.full_name == github.repository &&
               github.event.pull_request.base.ref == 'main' &&
