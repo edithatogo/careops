@@ -1,10 +1,13 @@
 import json
+import sys
 import tempfile
 import shutil
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_project import load_model_snapshot
 
 
 class GrantsPageSurfaceTests(unittest.TestCase):
@@ -38,7 +41,7 @@ class GrantsPageSurfaceTests(unittest.TestCase):
         self.assertEqual(pages["pageOrder"][-3:], ["FundingOpportunities", "FundingCalendar", "MyFundingWatchlist"])
 
     def test_grants_model_is_empty_safe_and_explicitly_pending_native_readback(self):
-        model = json.loads((ROOT / "audit/model.snapshot.json").read_text())["model"]
+        model = load_model_snapshot(ROOT)["model"]
         grants = next(table for table in model["tables"] if table["name"] == "GrantsRegistry")
         self.assertIn("empty", grants["description"])
         self.assertIn("OpportunityKey", {column["name"] for column in grants["columns"]})
@@ -52,7 +55,7 @@ class GrantsPageSurfaceTests(unittest.TestCase):
             "FundingCalendar": {"Deadline", "DeadlinePrecision", "DeadlineTimezone", "DeadlineBrisbaneDate", "DeadlineBrisbaneTime", "DeadlineTemporalStatus", "Title", "Funder", "RoundID", "Status", "CHHHSRelevance", "URL"},
             "MyFundingWatchlist": {"Title", "Funder", "Deadline", "Status", "CHHHSRelevance", "ReviewStatus", "ReviewNotes", "URL"},
         }
-        model = json.loads((ROOT / "audit/model.snapshot.json").read_text())["model"]
+        model = load_model_snapshot(ROOT)["model"]
         registry = next(table for table in model["tables"] if table["name"] == "GrantsRegistry")
         registry_fields = {column["name"] for column in registry["columns"]}
 
@@ -121,12 +124,12 @@ class GrantsPageSurfaceTests(unittest.TestCase):
             self.assertEqual(register["position"]["height"], 480)
 
     def test_local_model_does_not_claim_calendar_or_personal_watchlist_bindings(self):
-        model = json.loads((ROOT / "audit/model.snapshot.json").read_text())["model"]
+        model = load_model_snapshot(ROOT)["model"]
         tables = {table["name"] for table in model["tables"]}
         self.assertFalse({"Funding Calendar", "My Funding Watchlist", "Funding Delivery Ledger"} & tables)
 
     def test_review_kpi_counts_only_records_needing_review(self):
-        model = json.loads((ROOT / "audit/model.snapshot.json").read_text())["model"]
+        model = load_model_snapshot(ROOT)["model"]
         grants = next(table for table in model["tables"] if table["name"] == "GrantsRegistry")
         expression = next(measure["expression"] for measure in grants["measures"]
                           if measure["name"] == "Grant Opportunities Needing Review")
@@ -136,7 +139,7 @@ class GrantsPageSurfaceTests(unittest.TestCase):
         self.assertIn(expression, tmdl)
 
     def test_source_row_url_is_a_distinct_web_link_on_the_grants_model(self):
-        model = json.loads((ROOT / "audit/model.snapshot.json").read_text())["model"]
+        model = load_model_snapshot(ROOT)["model"]
         grants = next(table for table in model["tables"] if table["name"] == "GrantsRegistry")
         row_url = next(column for column in grants["columns"] if column["name"] == "SourceRowURL")
         self.assertEqual(row_url["dataCategory"], "WebUrl")
@@ -149,7 +152,7 @@ class GrantsPageSurfaceTests(unittest.TestCase):
 
     def test_registry_partition_uses_the_canonical_transformed_query(self):
         query = (ROOT / "config/GrantsRegistry.m").read_text().splitlines()
-        snapshot = json.loads((ROOT / "audit/model.snapshot.json").read_text())["model"]
+        snapshot = load_model_snapshot(ROOT)["model"]
         expression = next(item for item in snapshot["expressions"] if item["name"] == "GrantsRegistry")
         self.assertEqual(expression["expression"], query)
         model_tmdl = (ROOT / "powerbi/CHHHS Research Publications.SemanticModel/definition/model.tmdl").read_text()

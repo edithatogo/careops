@@ -104519,6 +104519,26 @@
       "value_sha256": "bfa4c0f795f8538fb26d9ea422670c225adde9799b0a54503b18ff6fb7c30faf",
       "reason": "The adjective in the dependency maintenance comment describes a qualified certificate bundle update.",
       "reviewer": "Owner-authorised exact source review by Codex, 2026-12-26"
+    },
+    {
+      "blob_sha256": "dcdfb192dbe39e4b85c7f732ff39ab7549041eb8a8723e8a56ed7aa58eeff8b3",
+      "end": 13945,
+      "entity_index": 7,
+      "identity": "dba4fa412f0fcb33b28c996a080fef395e0c51eec4301f5fb845dfbf2eedc139",
+      "reason": "Digit character-set literal in source code; not a UK NHS number.",
+      "reviewer": "careops-source-integrator",
+      "start": 13935,
+      "value_sha256": "84d89877f0d4041efb6bf91a16f0248f2fd573e6af05c19f96bedb9f882f7882"
+    },
+    {
+      "blob_sha256": "a91ee9cbced187f27a1e9b7adb6defb4e33cd707fc01b5a1bf82ebee59951a9a",
+      "end": 3372,
+      "entity_index": 1,
+      "identity": "4e329ccf5ac25c9dd451757fa64de231927fa9efbecac675bcd89b2b93c96537",
+      "reason": "Synthetic negative-test URL userinfo fixture on example.sharepoint.com; not a real email address.",
+      "reviewer": "careops-source-integrator",
+      "start": 3341,
+      "value_sha256": "e215fd073f4bc979d2fac34048140527b1e70e269e458f0cc12c4e0b891fd17b"
     }
   ],
   "policy_sha256": "053b1a4c3c7b5b4d8ad0b2c5db440814c6823806f80dd37fde28dd900985fda1",

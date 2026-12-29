@@ -9,7 +9,7 @@ import hashlib
 import json
 import re
 import zlib
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as ET
 
 from scripts.capture_report_bound_source_union import project_current_pubmed_efetch
 from scripts.publication_xml_metadata import article_metadata
@@ -229,3 +229,137 @@ Canonical=Table.Buffer(Table.TransformColumns(Combined,{{"PublicationDate",each 
         raise ValueError('Existing explicit membership guard required')
     parts[path]['payload']=base64.b64encode(text.encode()).decode()
     return result,dict(existing_count=len(rows),appended_count=len(pmids),expected_count=len(rows)+len(pmids),appended_keys=additions,existing_source_fields_preserved=True,existing_metadata_overwrite=False,registry_writes=0)
+
+
+_AUDIT_TABLE_TMDL = """table PublicationMembershipAudit
+\tlineageTag: 8c8d4a7a-5d2c-4f2c-9a0b-3c8e7f1b4e21
+
+\tmeasure 'Unmatched Canonical Publications' = COUNTROWS(FILTER(PublicationMembershipAudit, PublicationMembershipAudit[MembershipStatus] = "Unmatched in Publication Registry"))
+\t\tformatString: #,0
+\t\tlineageTag: 4e1c2b3a-7f8e-4d9c-a1b2-5c6d7e8f9a01
+
+\tcolumn CanonicalKey
+\t\tdataType: string
+\t\tlineageTag: 1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+\t\tsummarizeBy: none
+\t\tisNameInferred
+\t\tsourceColumn: Publication[CanonicalKey]
+
+\tcolumn SourceSet
+\t\tdataType: string
+\t\tlineageTag: 2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e
+\t\tsummarizeBy: none
+\t\tisNameInferred
+\t\tsourceColumn: Publication[SourceSet]
+
+\tcolumn MembershipStatus
+\t\tdataType: string
+\t\tlineageTag: 3c4d5e6f-7a8b-4c9d-0e1f-2a3b4c5d6e7f
+\t\tsummarizeBy: none
+\t\tisNameInferred
+\t\tsourceColumn: [MembershipStatus]
+
+\tpartition PublicationMembershipAudit = calculated
+\t\tmode: import
+\t\tsource =
+\t\t\tSELECTCOLUMNS(
+\t\t\t    Publication,
+\t\t\t    "CanonicalKey", Publication[CanonicalKey],
+\t\t\t    "SourceSet", Publication[SourceSet],
+\t\t\t    "MembershipStatus", IF(ISBLANK(Publication[RegisterSourceKey]), "Unmatched in Publication Registry", "Matched in Publication Registry")
+\t\t\t)
+"""
+
+
+def unfreeze_publication_membership(model, *, expected_sha256):
+    """Remove the hardcoded ExpectedKeys freeze gate while preserving duplicate-identity guards."""
+    if fingerprint(model) != expected_sha256:
+        raise ValueError('Exact saved model preimage required')
+    result = copy.deepcopy(model)
+    parts_list = result.get('definition', {}).get('parts', [])
+    parts = {p.get('path'): p for p in parts_list}
+    pub_path = 'definition/tables/Publication.tmdl'
+    if pub_path not in parts:
+        raise ValueError('Publication.tmdl required in model preimage')
+    pub_text = base64.b64decode(parts[pub_path]['payload']).decode()
+
+    freeze_pattern = re.compile(
+        r'([ \t]*)ExpectedKeys = \{([^}]*)\},\s*\n'
+        r'[ \t]*ActualKeys = Canonical\[CanonicalKey\],\s*\n'
+        r'[ \t]*Frozen = if .*?else error "Canonical membership changed; reconcile source generation before enrichment\.",',
+        re.S,
+    )
+    match = freeze_pattern.search(pub_text)
+    if not match:
+        raise ValueError('Expected static ExpectedKeys membership freeze guard')
+    indent = match.group(1)
+    removed_count = len(re.findall(r'"[^"]+"', match.group(2)))
+    replacement = (
+        f'{indent}ActualKeys = Canonical[CanonicalKey],\n'
+        f'{indent}Frozen = if List.Count(List.Distinct(ActualKeys)) = List.Count(ActualKeys) then Canonical\n'
+        f'{indent}    else error "Duplicate canonical publication identity in source generation.",'
+    )
+    pub_text = pub_text[:match.start()] + replacement + pub_text[match.end():]
+
+    strict_relaxed = False
+    exact_universe_re = re.compile(
+        r'([ \t]*)ExactUniverse = Table\.RowCount\(Matched\) = List\.Count\(CanonicalKeys\)\s*\n'
+        r'[ \t]*and List\.Count\(List\.Distinct\(Matched\[TypedKey\]\)\) = List\.Count\(CanonicalKeys\),',
+    )
+    eu_match = exact_universe_re.search(pub_text)
+    err_target = 'else if not ExactUniverse then error "Incomplete or ambiguous canonical analytics crosswalk."'
+    if eu_match and err_target in pub_text:
+        eu_indent = eu_match.group(1)
+        pub_text = (
+            pub_text[:eu_match.start()]
+            + f'{eu_indent}UniqueMatchedKeys = List.Count(List.Distinct(Matched[TypedKey])) = Table.RowCount(Matched),'
+            + pub_text[eu_match.end():]
+        )
+        pub_text = pub_text.replace(
+            err_target,
+            'else if not UniqueMatchedKeys then error "Ambiguous canonical analytics crosswalk."',
+            1,
+        )
+        pub_text = pub_text.replace(
+            'CanonicalRows = Table.RowCount(Rows),',
+            'CanonicalRows = Table.RowCount(Rows),\n                UnmatchedCanonicalRows = List.Count(CanonicalKeys) - Table.RowCount(Rows),',
+            1,
+        )
+        strict_relaxed = True
+
+    parts[pub_path]['payload'] = base64.b64encode(pub_text.encode()).decode()
+    changed_parts = [pub_path]
+
+    audit_path = 'definition/tables/PublicationMembershipAudit.tmdl'
+    audit_part = {
+        'path': audit_path,
+        'payload': base64.b64encode(_AUDIT_TABLE_TMDL.encode()).decode(),
+        'payloadType': 'InlineBase64',
+    }
+    if audit_path in parts:
+        parts[audit_path]['payload'] = audit_part['payload']
+    else:
+        parts_list.append(audit_part)
+    changed_parts.append(audit_path)
+
+    model_path = 'definition/model.tmdl'
+    if model_path in parts:
+        model_text = base64.b64decode(parts[model_path]['payload']).decode()
+        if not re.search(r'(?m)^ref table PublicationMembershipAudit$', model_text):
+            decls = list(re.finditer(r'(?m)^ref table .+$', model_text))
+            if decls:
+                pos = decls[-1].end()
+                model_text = model_text[:pos] + '\nref table PublicationMembershipAudit' + model_text[pos:]
+            else:
+                model_text = model_text.rstrip() + '\nref table PublicationMembershipAudit\n'
+            parts[model_path]['payload'] = base64.b64encode(model_text.encode()).decode()
+            changed_parts.append(model_path)
+
+    return result, {
+        'removed_expected_keys_count': removed_count,
+        'strict_exact_universe_relaxed': strict_relaxed,
+        'duplicate_guard_preserved': True,
+        'audit_table': 'PublicationMembershipAudit',
+        'changed_parts': changed_parts,
+        'native_acceptance': False,
+    }

@@ -8,7 +8,14 @@ import unittest
 from urllib.parse import quote, unquote
 
 from scripts.export_publication_register import EXPORT_FIELDS, safe_cell
-from scripts.prepare_canonical_output import build, csv_cell, deployment_plan, html
+from scripts.prepare_canonical_output import (
+    build,
+    csv_cell,
+    deployment_plan,
+    html,
+    paged_rows_query,
+    repair_paged_export,
+)
 
 
 def evaluate(expression, value):
@@ -281,6 +288,132 @@ class CanonicalOutputTests(unittest.TestCase):
         writer['properties']['definition']['actions']['Other'] = other
         with self.assertRaises(ValueError):
             build(exporter, writer, reporting_month='2026-09')
+
+
+class PagedRegisterExportRepairTests(unittest.TestCase):
+    def monitored_exporter(self):
+        def operation(name, params, connector='shared_sharepointonline'):
+            return {'type': 'OpenApiConnection', 'inputs': {
+                'host': {'apiId': '/providers/Microsoft.PowerApps/apis/' + connector,
+                         'connectionName': connector, 'operationId': name},
+                'parameters': params}, 'runAfter': {}}
+        exporter = {'properties': {'connectionReferences': {'shared_sharepointonline': {'pin': 'sp'}},
+            'definition': {'triggers': {'Recurrence': {'type': 'Recurrence', 'recurrence': {'frequency': 'Month', 'interval': 1}}},
+            'actions': {'Export_Run': {'type': 'Scope', 'runAfter': {}, 'actions': {
+                'Save_Registered_Publications_CSV': operation('CreateFile', {'dataset': 'https://example.sharepoint.com/sites/dev', 'folderPath': '/reporting', 'name': 'old.csv', 'body': 'old'}),
+                'Printable_Read_manifest': operation('GetFileContentByPath', {'dataset': 'https://example.sharepoint.com/sites/dev', 'path': '/reporting/old.json', 'inferContentType': False}),
+                'Printable_Save_completion_manifest': operation('CreateFile', {'dataset': 'https://example.sharepoint.com/sites/dev', 'folderPath': '/reporting', 'name': 'printable-manifest.json', 'body': '{}'}),
+                'Printable_Verify_manifest': {'type': 'Compose', 'inputs': True, 'runAfter': {'Printable_Save_completion_manifest': ['Succeeded']}}}},
+                'Monitor_Success_receipt': {'type': 'Compose', 'inputs': 'success', 'runAfter': {'Export_Run': ['Succeeded']}},
+                'Monitor_Retain_failed_status': {'type': 'Terminate', 'inputs': {'runStatus': 'Failed'}, 'runAfter': {'Export_Run': ['Failed']}}}}}}
+        exporter['properties']['definition']['actions']['Export_Run']['actions']['Printable_Save_completion_manifest']['runAfter'] = {'Save_Registered_Publications_CSV': ['Succeeded']}
+        writer = {'properties': {'connectionReferences': {'shared_sharepointonline': {'pin': 'sp'}, 'shared_powerbi': {'pin': 'pbi'}},
+            'definition': {'actions': {'Query': operation('ExecuteDatasetQuery', {'groupid': 'group', 'datasetid': 'model', 'specification/query': 'old'}, 'shared_powerbi')}}}}
+        return build(exporter, writer, period_policy='previous-completed-month-brisbane')
+
+    def test_paged_rows_query_uses_keyset_pagination_and_all_fields(self):
+        query = paged_rows_query(100)
+        self.assertIn('VAR PageSize=100', query)
+        self.assertIn('TOPN(PageSize,FILTER(Publication,Publication[CanonicalKey]>AfterKey),Publication[CanonicalKey],ASC)', query)
+        self.assertIn('ORDER BY [CanonicalKey]', query)
+        for field in EXPORT_FIELDS:
+            self.assertIn(f'"{field}",Publication[{field}]', query)
+
+    def test_repair_paged_export_is_immutable_acyclic_and_manifest_atomic(self):
+        exporter = self.monitored_exporter()
+        frozen = copy.deepcopy(exporter)
+        repaired = repair_paged_export(exporter, page_size=100, max_pages=100)
+        self.assertEqual(exporter, frozen)
+        defn = repaired['properties']['definition']
+        self.assertEqual(repaired['properties']['connectionReferences'], exporter['properties']['connectionReferences'])
+        self.assertEqual(defn['triggers'], exporter['properties']['definition']['triggers'])
+
+        top = defn['actions']
+        for var_action in ('Canonical_Init_rows', 'Canonical_Init_cursor', 'Canonical_Init_done', 'Canonical_Init_pages'):
+            self.assertIn(var_action, top)
+            self.assertEqual(top[var_action]['type'], 'InitializeVariable')
+        self.assertIn('Canonical_Init_pages', top['Export_Run']['runAfter'])
+
+        inner = top['Export_Run']['actions']
+        for var_action in ('Canonical_Init_rows', 'Canonical_Init_cursor', 'Canonical_Init_done', 'Canonical_Init_pages'):
+            self.assertNotIn(var_action, inner)
+        self.assertNotIn('Canonical_Query_Rows', inner)
+        self.assertNotIn('Canonical_Check_Rows', inner)
+        self.assertIn('Canonical_Query_Rows_Pages', inner)
+        self.assertIn('Canonical_Require_all_pages', inner)
+
+        until = inner['Canonical_Query_Rows_Pages']
+        self.assertEqual(until['type'], 'Until')
+        self.assertEqual(until['limit'], {'count': 100, 'timeout': 'PT30M'})
+        self.assertEqual(until['expression'], "@equals(variables('CanonicalDone'),true)")
+        loop_actions = until['actions']
+        self.assertIn('Canonical_Query_Rows', loop_actions)
+        self.assertIn('Canonical_Check_Rows', loop_actions)
+        self.assertIn('Canonical_Page_rows', loop_actions)
+        self.assertIn('Canonical_Check_cursor', loop_actions)
+        self.assertIn('Canonical_Append_rows', loop_actions)
+        self.assertIn('Canonical_Increment_pages', loop_actions)
+        self.assertIn('Canonical_Next_state', loop_actions)
+        q_act = loop_actions['Canonical_Query_Rows']
+        self.assertEqual(q_act['inputs']['parameters']['specification/serializerSettings/includeNulls'], True)
+        self.assertEqual(q_act['inputs']['retryPolicy'], {'type': 'none'})
+        self.assertIn("replace(variables('CanonicalCursor'),'\"','\"\"')", q_act['inputs']['parameters']['specification/query'])
+
+        guard = loop_actions['Canonical_Check_Rows']['inputs']
+        cond = guard.removeprefix('@if(').removesuffix(",true,int('CANONICAL_QUERY_ERROR'))")
+        self.assertTrue(evaluate(cond, {'results': [{'tables': [{'rows': []}]}]}))
+        self.assertFalse(evaluate(cond, {'results': [{'tables': [{'rows': [], 'truncated': True}]}]}))
+
+        # Topological sort of Export_Run proves strictly acyclic and atomic manifest order
+        indegree = {k: len(v.get('runAfter') or {}) for k, v in inner.items()}
+        adj = {k: [] for k in inner}
+        for k, v in inner.items():
+            for dep in (v.get('runAfter') or {}):
+                self.assertIn(dep, inner)
+                adj[dep].append(k)
+        queue = [k for k, d in indegree.items() if d == 0]
+        order = []
+        while queue:
+            cur = queue.pop(0)
+            order.append(cur)
+            for nxt in adj[cur]:
+                indegree[nxt] -= 1
+                if indegree[nxt] == 0:
+                    queue.append(nxt)
+        self.assertEqual(len(order), len(inner))
+        self.assertLess(order.index('Canonical_Period'), order.index('Canonical_Query_Rows_Pages'))
+        self.assertLess(order.index('Canonical_Query_Rows_Pages'), order.index('Canonical_Store_manifest'))
+        self.assertLess(order.index('Canonical_Store_manifest'), order.index('Printable_Save_completion_manifest'))
+        self.assertEqual(inner['Printable_Save_completion_manifest']['runAfter'], {'Canonical_Store_manifest': ['Succeeded']})
+        self.assertEqual(inner['Canonical_Raw_Rows']['inputs'], "@variables('CanonicalRows')")
+
+        manifest_inputs = inner['Canonical_Manifest']['inputs']
+        self.assertEqual(manifest_inputs['rows_page_size'], 100)
+        self.assertEqual(manifest_inputs['rows_max_pages'], 100)
+        self.assertNotEqual(
+            manifest_inputs['query_contract_sha256'],
+            exporter['properties']['definition']['actions']['Export_Run']['actions']['Canonical_Manifest']['inputs']['query_contract_sha256'],
+        )
+
+    def test_repair_paged_export_rejects_invalid_args_and_shapes(self):
+        exporter = self.monitored_exporter()
+        for bad_size in (0, -1, 501, True, '100'):
+            with self.subTest(bad_size=bad_size), self.assertRaises(ValueError):
+                repair_paged_export(exporter, page_size=bad_size)
+        for bad_pages in (0, 501, False):
+            with self.subTest(bad_pages=bad_pages), self.assertRaises(ValueError):
+                repair_paged_export(exporter, max_pages=bad_pages)
+        repaired = repair_paged_export(exporter)
+        with self.assertRaises(ValueError):
+            repair_paged_export(repaired)
+        no_query = copy.deepcopy(exporter)
+        del no_query['properties']['definition']['actions']['Export_Run']['actions']['Canonical_Query_Rows']
+        with self.assertRaises(ValueError):
+            repair_paged_export(no_query)
+        no_export = copy.deepcopy(exporter)
+        del no_export['properties']['definition']['actions']['Export_Run']
+        with self.assertRaises(ValueError):
+            repair_paged_export(no_export)
 
 
 if __name__ == '__main__':
