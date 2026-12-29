@@ -9,7 +9,7 @@ import hashlib
 import json
 import re
 import zlib
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as ET
 
 from scripts.capture_report_bound_source_union import project_current_pubmed_efetch
 from scripts.publication_xml_metadata import article_metadata
