@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="rims_ArchiveRootPath">
+  <defaultvalue>/Shared Documents/CareOps RIMS/01 Source archive</defaultvalue>
+  <description default="Relative document library path for RIMS source archives.">
+    <label description="Relative document library path for RIMS source archives." languagecode="1033" />
+  </description>
+  <displayname default="RIMS Archive Root Path">
+    <label description="RIMS Archive Root Path" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

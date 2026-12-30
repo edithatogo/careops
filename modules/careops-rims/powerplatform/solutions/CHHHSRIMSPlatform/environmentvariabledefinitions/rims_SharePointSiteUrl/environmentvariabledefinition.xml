@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="rims_SharePointSiteUrl">
+  <defaultvalue>https://example.sharepoint.com/sites/rims</defaultvalue>
+  <description default="SharePoint site URL for RIMS source lists and archive.">
+    <label description="SharePoint site URL for RIMS source lists and archive." languagecode="1033" />
+  </description>
+  <displayname default="RIMS SharePoint Site URL">
+    <label description="RIMS SharePoint Site URL" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

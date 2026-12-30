@@ -598,6 +598,9 @@ natural observation and acceptance administration are not unfinished features.
 - [~] [Phase 4: Research Semantic Model & Visual Dashboards (Power BI)](../docs/PLATFORM_COMPLETION_PLAN.md#phase-4-power-bi-semantic-model--research-dashboards-medium-value) — **Medium Value** (TMDL model, DAX reconciliation query check, research visual suite) — local model/report definitions exist; current deployed Clinical Analytics bindings remain open
 
 ## Canonical evolution tracks
+
+> Historical module-local tracks (`E01`, `E04`, `E07`, `E10`, and `T18` below) are `[superseded — read-only provenance; active execution lives in parent follow-on queues]`.
+
 - [~] [E01_flow_automation: Power Automate Ingestion Canonicalization and Recurrence Scheduling](tracks/E01_flow_automation/plan.md) — essential path accepted; dated broad acceptance tasks are historical/scoped, not unfinished essential features.
 - [~] [E04_fluent_visual_polish: Microsoft Fluent 2 Visual Polishing and IBCS Standards](tracks/E04_fluent_visual_polish/plan.md) — local geometry/contrast tests pass; six-page native inventory is evidenced, but nine Clinical Analytics field-binding errors and visual acceptance remain open
 - [~] [E07_publication_platform_acceptance: Publication platform hardening and live evidence](tracks/E07_publication_platform_acceptance/plan.md) — essential platform/native verification accepted; broader hardening/rollout remains scoped, not reopened.
@@ -621,6 +624,8 @@ round; current read-only recommendations must account for sibling work on main.
 Use [the five-area delivery amendment](five-area-plan-20261106.md) and its linked roadmap/contract for the latest subject naming, CHHHS study registry, trial discovery, CERIF and restricted-API planning. Existing task IDs, evidence, owners and accepted work persist. This amendment does not authorise native dashboard changes or new source integrations.
 
 ## Operations tracks
+
+> Historical dated operations tracks below (`production_operations_20261121`, `source_operations_20261121`, `publication_monthly_monitoring_20261024`, and `final_delivery_and_scheduled_checks_20261107`) are `[superseded — read-only provenance; active execution lives in parent follow-on queues]`.
 
 - [ ] [Production rollout and recovery](tracks/production_operations_20261121/index.md) — authorised rollout, version promotion and service recovery.
 - [ ] [Source operations](tracks/source_operations_20261121/index.md) — natural collector occurrences, operating windows and source freshness.
