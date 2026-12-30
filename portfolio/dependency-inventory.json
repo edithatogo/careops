@@ -176,7 +176,7 @@
         },
         {
           "path": ".github/workflows/pbi-cd-deploy.yml",
-          "sha256": "981354f7d1a34a2cb9e7ed09b76373725a4b441dd21211c5dbd83e801ce2b6da",
+          "sha256": "38238ed10d5453acec81fa7cec932afd0f8297017481ad588f31588bff78e3a9",
           "kind": "workflow"
         },
         {
@@ -10450,8 +10450,26 @@
         },
         {
           "path": ".github/workflows/pbi-cd-deploy.yml",
-          "action": "edithatogo/careops/.github/workflows/pbi-cd-stage.yml",
-          "revision": "730377140c0e5c01bf408fde7bd60371a3d441b0",
+          "action": "actions/checkout",
+          "revision": "11d5960a326750d5838078e36cf38b85af677262",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-cd-deploy.yml",
+          "action": "actions/setup-python",
+          "revision": "a26af69be951a213d495a4c3e4e4022e16d87065",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-cd-deploy.yml",
+          "action": "actions/checkout",
+          "revision": "11d5960a326750d5838078e36cf38b85af677262",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-cd-deploy.yml",
+          "action": "actions/setup-python",
+          "revision": "a26af69be951a213d495a4c3e4e4022e16d87065",
           "immutable": true
         },
         {
