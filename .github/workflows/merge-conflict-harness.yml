@@ -16,12 +16,17 @@ concurrency:
 
 jobs:
   reconcile:
+    # Bind the caller to the original same-repository Harness run and its actor.
     if: >-
       github.event_name == 'workflow_run' &&
       github.event.workflow_run.name == 'Harness gate' &&
       github.event.workflow_run.path == '.github/workflows/harness.yml' &&
       github.event.workflow_run.head_repository.id == github.event.repository.id &&
-      (github.actor == github.repository_owner || github.actor == 'renovate[bot]') &&
+      ((github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main') ||
+       github.event.workflow_run.event == 'pull_request') &&
+      github.actor_id == github.event.workflow_run.actor.id &&
+      (github.event.workflow_run.actor.id == github.event.repository.owner.id ||
+       (github.event.workflow_run.actor.type == 'Bot' && github.event.workflow_run.actor.id == 29139614)) &&
       (github.triggering_actor == github.actor || github.triggering_actor == github.repository_owner)
     uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@06cbb4d763719f0ef00ea22b519c9f496482b8de
     with:

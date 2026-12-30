@@ -106,7 +106,11 @@ class PolicyIdentity(unittest.TestCase):
             "github.event.workflow_run.name == 'Harness gate' && "
             "github.event.workflow_run.path == '.github/workflows/harness.yml' && "
             "github.event.workflow_run.head_repository.id == github.event.repository.id && "
-            "(github.actor == github.repository_owner || github.actor == 'renovate[bot]') && "
+            "((github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main') || "
+            "github.event.workflow_run.event == 'pull_request') && "
+            "github.actor_id == github.event.workflow_run.actor.id && "
+            "(github.event.workflow_run.actor.id == github.event.repository.owner.id || "
+            "(github.event.workflow_run.actor.type == 'Bot' && github.event.workflow_run.actor.id == 29139614)) && "
             "(github.triggering_actor == github.actor || github.triggering_actor == github.repository_owner)",
         )
 
