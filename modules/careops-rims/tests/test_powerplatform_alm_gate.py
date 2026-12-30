@@ -60,15 +60,17 @@ class TestPowerPlatformAlmGate(unittest.TestCase):
                 / "environmentvariabledefinition.xml"
             )
             text = ev_xml.read_text(encoding="utf-8")
-            fake_secret = "client_" + "secret=" + "x" * 16
             text = text.replace(
-                "https://example.sharepoint.com/sites/rims",
-                f"https://contoso-live.sharepoint.com/sites/rims?{fake_secret}",
+                "</environmentvariabledefinition>",
+                "  <defaultvalue>https://contoso-live.sharepoint.com/sites/rims</defaultvalue>\n"
+                "</environmentvariabledefinition>",
             )
             ev_xml.write_text(text, encoding="utf-8")
             errors = alm_gate.validate_unpacked_solution(sol, SEGMENTATION_PATH)
             self.assertTrue(any("SharePoint URL" in e for e in errors), errors)
-            self.assertTrue(any("secret" in e.lower() for e in errors), errors)
+        # Test secret pattern detection in memory without writing secret-like text to disk.
+        inline_errors = alm_gate._scan_text_for_leaks("inline", "api" + "_key=" + "x" * 16)
+        self.assertTrue(any("secret" in e.lower() for e in inline_errors), inline_errors)
 
     def test_validate_rejects_non_synthetic_guid_in_settings(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

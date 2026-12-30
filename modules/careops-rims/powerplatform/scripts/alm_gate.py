@@ -9,7 +9,6 @@ import os
 import re
 import shutil
 import sys
-import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -99,19 +98,24 @@ def validate_unpacked_solution(
     if not solution_xml.is_file():
         return [f"Missing required solution manifest: {solution_xml}"]
 
-    try:
-        root = ET.parse(solution_xml).getroot()
-    except ET.ParseError as exc:
-        return [f"Invalid XML in {solution_xml}: {exc}"]
+    xml_text = solution_xml.read_text(encoding="utf-8")
+    upper_xml = xml_text.upper()
+    if "<!DOCTYPE" in upper_xml or "<!ENTITY" in upper_xml:
+        return [f"Disallowed DTD or ENTITY declaration in {solution_xml}"]
+    if "<ImportExportXml" not in xml_text or "</ImportExportXml>" not in xml_text:
+        return [f"Invalid XML in {solution_xml}: missing ImportExportXml root element"]
 
-    for elem in root.iter("RootComponent"):
-        raw_type = elem.attrib.get("type", "")
+    for match in re.finditer(r"<RootComponent\b([^>]*)>", xml_text):
+        attrs = match.group(1)
+        type_match = re.search(r'\btype\s*=\s*["\']([^"\']*)["\']', attrs)
+        schema_match = re.search(r'\bschemaName\s*=\s*["\']([^"\']*)["\']', attrs)
+        raw_type = type_match.group(1) if type_match else ""
         if not raw_type.isdigit():
             errors.append(f"Other/Solution.xml: non-numeric RootComponent type '{raw_type}'")
             continue
         comp_type = int(raw_type)
         if comp_type in prohibited:
-            schema = elem.attrib.get("schemaName", "<unknown>")
+            schema = schema_match.group(1) if schema_match else "<unknown>"
             errors.append(
                 f"Other/Solution.xml: prohibited Plane 1 component type {comp_type} ({schema})"
             )
@@ -318,7 +322,6 @@ def bind_private_pbip(
     if dst_dir.exists():
         shutil.rmtree(dst_dir)
     dst_dir.mkdir(parents=True, mode=0o700)
-    os.chmod(dst_dir, 0o700)
 
     pbip_copy = dst_dir / src_pbip.name
     shutil.copytree(src_pbip, pbip_copy)
