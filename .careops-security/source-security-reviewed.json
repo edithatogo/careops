@@ -3644,8 +3644,8 @@
     {
       "path": "modules/careops-rims/scripts/check_public_source.py",
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
-      "line": 83,
-      "sha256": "d25c021e3641d10a22047ae1c5bbdb8da99684fb0703c9afc4c23fcb35f1aa59",
+      "line": 84,
+      "sha256": "1270f923afa9d617d71b19ccbbf4bb6116c03c84ba0790dfbc263c19620ede09",
       "reason": "Starts only a local git cat-file --batch reader in the fixed module root. Validated index blob object identifiers are sent over stdin and stdout is read with fixed framing. No user-provided shell or Git subcommand is executed.",
       "reviewer": "Codex independent source review"
     },
