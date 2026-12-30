@@ -1,7 +1,5 @@
 """Prevent mutable remote execution references in shared and module workflows."""
 import importlib.util
-import shutil
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,47 +18,35 @@ class WorkflowPins(unittest.TestCase):
         steps = workflow['jobs']['source']['steps']
         checkout = next(s for s in steps if s.get('uses', '').startswith('actions/checkout@'))
         self.assertEqual(checkout['with']['fetch-depth'], 0)
-        step = next(s for s in steps if 'check_workflow_pins.py --security-base' in s.get('run', ''))
+        step = next(s for s in steps if '--print-security-pin' in s.get('run', ''))
         self.assertEqual(step['env']['PUBLISHED_BASE'], '${{ github.event.pull_request.base.sha || github.sha }}')
-        self.assertIn('--security-base "$PUBLISHED_BASE"', step['run'])
+        self.assertIn('git cat-file -t "$pin"', step['run'])
+        self.assertIn('git merge-base --is-ancestor "$pin" "$PUBLISHED_BASE"', step['run'])
+        self.assertIn('git ls-tree "$pin" -- .github/workflows/reusable-source-security.yml', step['run'])
 
-    def test_security_pin_must_already_ship_the_workflow_on_the_base(self):
+    def test_security_pin_requires_matching_immutable_policy_and_callee(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            workflows = root / '.github/workflows'
-            workflows.mkdir(parents=True)
-            git = str(Path(shutil.which('git')).resolve(strict=True))
-
-            def commit(message):
-                subprocess.run([git, 'add', '.github'], cwd=root, check=True)
-                subprocess.run([git, '-c', 'user.name=Fixture', '-c', 'user.email=fixture',
-                                'commit', '-qm', message], cwd=root, check=True)
-                return subprocess.check_output([git, 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
-
-            subprocess.run([git, 'init', '-q', '-b', 'main'], cwd=root, check=True)
-            caller = workflows / 'security.yml'
-            caller.write_text('name: Fixture\n')
-            missing = commit('Before reusable workflow')
-            (workflows / 'reusable-source-security.yml').write_text('on: workflow_call\n')
-            published = commit('Publish reusable workflow')
-            subprocess.run([git, 'switch', '-qc', 'candidate'], cwd=root, check=True)
-            caller.write_text('name: Candidate\n')
-            candidate = commit('PR-only commit with identical reusable workflow')
-
-            for pin, policy, valid in [
-                (published, published, True),
-                (candidate, candidate, False),
-                (missing, missing, False),
-                (published, candidate, False),
-                ('main', 'main', False),
-                ('a' * 40, 'a' * 40, False),
+            caller = root / '.github/workflows/security.yml'
+            caller.parent.mkdir(parents=True)
+            revision = 'a' * 40
+            callee = 'edithatogo/careops/.github/workflows/reusable-source-security.yml@'
+            valid = {'uses': callee + revision, 'with': {'policy-revision': revision}}
+            caller.write_text(yaml.safe_dump({'jobs': {'security': valid}}))
+            self.assertEqual(PINS.security_pin(root), revision)
+            for job in [
+                {},
+                {'uses': callee + revision},
+                {**valid, 'uses': callee + 'b' * 40},
+                {**valid, 'uses': 'other/repo/.github/workflows/reusable-source-security.yml@' + revision},
+                {'uses': callee + 'main', 'with': {'policy-revision': 'main'}},
+                {'uses': callee + revision[:8], 'with': {'policy-revision': revision[:8]}},
+                {**valid, 'with': {'policy-revision': None}},
             ]:
-                with self.subTest(pin=pin, policy=policy):
-                    caller.write_text(yaml.safe_dump({'jobs': {'security': {
-                        'uses': 'edithatogo/careops/.github/workflows/reusable-source-security.yml@' + pin,
-                        'with': {'policy-revision': policy},
-                    }}}))
-                    self.assertEqual(not PINS.check_security_pin(root, published), valid)
+                with self.subTest(job=job):
+                    caller.write_text(yaml.safe_dump({'jobs': {'security': job}}))
+                    with self.assertRaises(ValueError):
+                        PINS.security_pin(root)
 
     def test_remote_commit_local_workflow_and_image_digest(self):
         with tempfile.TemporaryDirectory() as tmp:

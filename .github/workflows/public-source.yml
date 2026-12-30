@@ -97,4 +97,16 @@ jobs:
             END { if(matched!=1) exit 3 }
           ' requirements-ci.lock > "$RUNNER_TEMP/pin-check.lock"
           python -I -m pip install --require-hashes --no-deps -r "$RUNNER_TEMP/pin-check.lock"
-          python -I portfolio-scripts/check_workflow_pins.py --security-base "$PUBLISHED_BASE"
+          pin=$(python -I portfolio-scripts/check_workflow_pins.py --print-security-pin)
+          [[ "$pin" =~ ^[0-9a-f]{40}$ && "$PUBLISHED_BASE" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$(git cat-file -t "$pin")" != commit ]] ||
+             ! git merge-base --is-ancestor "$pin" "$PUBLISHED_BASE"; then
+            echo 'security.yml must pin a commit already in the published base history.' >&2
+            exit 1
+          fi
+          entry=$(git ls-tree "$pin" -- .github/workflows/reusable-source-security.yml)
+          if [[ ! "$entry" =~ ^100(644|755)[[:space:]]blob[[:space:]] ]]; then
+            echo 'The pinned commit lacks the reusable source security workflow.' >&2
+            exit 1
+          fi
+          echo 'The shared security workflow and policy use a published base commit.'
