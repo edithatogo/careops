@@ -481,7 +481,7 @@
         },
         {
           "path": "modules/careops-improvement/pyproject.toml",
-          "sha256": "46ab17ce31839dd3010816d29db0e7773d4f5a6f51464bdc5f100dc36baaaa0f",
+          "sha256": "cfcd47e3b0c4c89050d485d09d373668f90f503040ede2d52c131e1e43f9bdb6",
           "kind": "dependency-declaration"
         },
         {
@@ -626,17 +626,17 @@
         },
         {
           "path": "modules/careops-process/.python-version",
-          "sha256": "585d6112e66cdcc99c5be6df30294c57bcbd9490e5b5f33056784852f68d8135",
+          "sha256": "fd81c059718aeb990462ccbf0282b57d9488a7213420e8cc637d3182b6fa7697",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-process/pyproject.toml",
-          "sha256": "420d9068822fc839426e8554da51d220669bbc00fc72325a217aff3817729e29",
+          "sha256": "43bfa1a3a52d9911d7c3183c80ddcd88e3f0ac7c664b5a99a106066cff34aba7",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-process/uv.lock",
-          "sha256": "d4c684d4d70cfdc32012f89e38a0661d82829463f43312d8f8ee836d2c2c3e1b",
+          "sha256": "c9ed1394fa464f99a7427d4d240fd299a9339c9c664535c944d3af95ba5de1d4",
           "kind": "dependency-declaration"
         },
         {
@@ -5223,7 +5223,7 @@
         {
           "path": "modules/careops-improvement/pyproject.toml",
           "package": "python",
-          "version": "==3.15.3",
+          "version": "==3.15.1",
           "ecosystem": "runtime"
         },
         {
@@ -7581,13 +7581,13 @@
         {
           "path": "modules/careops-process/.python-version",
           "package": "python",
-          "version": "3.15.3",
+          "version": "3.15.1",
           "ecosystem": "runtime"
         },
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "python",
-          "version": "==3.15.3",
+          "version": ">=3.15,<3.16",
           "ecosystem": "runtime"
         },
         {

@@ -4,11 +4,13 @@ import json
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import yaml
+from packaging.specifiers import SpecifierSet
 
 SPEC = importlib.util.spec_from_file_location('ci_delivery', Path(__file__).resolve().parents[1] / 'ci_delivery.py')
 CI = importlib.util.module_from_spec(SPEC)
@@ -17,6 +19,24 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class PythonRuntimePinTests(unittest.TestCase):
+    def test_checked_in_runtime_pins_and_package_constraints_agree(self):
+        expected = (ROOT / '.python-version').read_text().strip()
+        tracked = subprocess.check_output(
+            ['git', 'ls-files', '-z', '--', '.python-version*', '*/.python-version*',
+             'modules/*/pyproject.toml', 'modules/*/uv.lock'],
+            cwd=ROOT, text=True,
+        )
+        for name in filter(None, tracked.split('\0')):
+            path = ROOT / name
+            with self.subTest(path=name):
+                if path.name.startswith('.python-version'):
+                    self.assertEqual(path.read_text().strip(), expected)
+                else:
+                    data = tomllib.loads(path.read_text())
+                    metadata = data.get('project', {}) if path.name == 'pyproject.toml' else data
+                    if 'requires-python' in metadata:
+                        self.assertIn(expected, SpecifierSet(metadata['requires-python']))
+
     def test_workflow_python_setups_use_the_exact_repository_pin(self):
         expected = (ROOT / '.python-version').read_text().strip()
         self.assertEqual(expected, '3.15.1')
