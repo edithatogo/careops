@@ -1,6 +1,6 @@
 """Build deterministic CHHHS bibliometrics star-schema snapshots and funding triage.
 
-Pure stdlib-only transformation emitting 10 normalized star-schema and
+Pure stdlib-only transformation emitting 15 normalized star-schema and
 governance tables plus SHA-256 manifest verification.
 """
 # SPDX-License-Identifier: Apache-2.0
@@ -15,6 +15,91 @@ from pathlib import Path
 from statistics import median
 from typing import Any, Iterable
 
+ALL_17_SOURCES: tuple[str, ...] = (
+    "PubMed",
+    "DoRA",
+    "Europe PMC",
+    "OpenAlex",
+    "Semantic Scholar",
+    "Crossref",
+    "OpenCitations",
+    "DataCite",
+    "ClinicalTrials.gov",
+    "ROR",
+    "ARDC",
+    "ARC",
+    "NHMRC",
+    "MRFF",
+    "QGIP",
+    "GrantConnect",
+    "NIH",
+)
+
+ZERO_KEY_ADDED_SOURCES: tuple[str, ...] = (
+    "NIH iCite",
+    "ORCID",
+    "Unpaywall",
+    "ANZCTR",
+    "Zenodo",
+    "bioRxiv/medRxiv",
+    "DOAJ",
+    "OpenAIRE",
+)
+
+ALL_25_SOURCES: tuple[str, ...] = ALL_17_SOURCES + ZERO_KEY_ADDED_SOURCES
+
+_BIBLIOGRAPHIC_SOURCES: frozenset[str] = frozenset({
+    "PubMed",
+    "DoRA",
+    "Europe PMC",
+    "OpenAlex",
+    "Semantic Scholar",
+    "Crossref",
+    "OpenCitations",
+    "DataCite",
+    "NIH iCite",
+    "bioRxiv/medRxiv",
+    "DOAJ",
+    "OpenAIRE",
+})
+
+_CITATION_SOURCES: frozenset[str] = frozenset({
+    "OpenAlex",
+    "Crossref",
+    "Semantic Scholar",
+    "OpenCitations",
+    "NIH iCite",
+})
+
+_COLLAB_SCOPES: frozenset[str] = frozenset({
+    "Internal Cross-Site",
+    "Internal Cross-Service",
+    "External Australian",
+    "International",
+})
+
+_LINKED_ENTITY_TYPES: frozenset[str] = frozenset({
+    "Grant",
+    "ClinicalTrial",
+    "Dataset",
+})
+
+_SOURCE_ALIASES: dict[str, str] = {
+    re.sub(r"[^a-z0-9]", "", s.casefold()): s for s in ALL_25_SOURCES
+}
+_SOURCE_ALIASES.update({
+    "clinicaltrials": "ClinicalTrials.gov",
+    "icite": "NIH iCite",
+    "biorxiv": "bioRxiv/medRxiv",
+    "medrxiv": "bioRxiv/medRxiv",
+    "orcid": "ORCID",
+    "unpaywall": "Unpaywall",
+    "anzctr": "ANZCTR",
+    "zenodo": "Zenodo",
+    "doaj": "DOAJ",
+    "openaire": "OpenAIRE",
+})
+
 TABLE_NAMES = (
     "DimClinicalService",
     "DimResearcher",
@@ -26,6 +111,11 @@ TABLE_NAMES = (
     "BridgePublicationOrg",
     "GrantsTriaged",
     "SourceFreshnessSLA",
+    "FactSourcePresence",
+    "FactMultiSourceCitations",
+    "BridgeCoAuthorship",
+    "BridgeOutputGrantTrial",
+    "FactClinicalTranslation",
 )
 
 STRATEGIC_PRIORITIES: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -142,6 +232,27 @@ def _norm_orcid(value: Any) -> str:
         return ""
     text = re.sub(r"^https?://(?:www\.)?orcid\.org/", "", text, flags=re.IGNORECASE)
     return text.upper()
+
+
+def _normalize_source_name(value: Any) -> str:
+    text = _clean_text(value)
+    if not text:
+        raise ValueError("SourceName must not be empty")
+    canonical = _SOURCE_ALIASES.get(re.sub(r"[^a-z0-9]", "", text.casefold()))
+    if canonical is None:
+        raise ValueError(f"Unsupported SourceName: {text!r}")
+    return canonical
+
+
+def _normalize_fields_contributed(raw: Any) -> list[str]:
+    if raw is None:
+        return []
+    if isinstance(raw, str):
+        parts = [_clean_text(p) for p in re.split(r"[,;|]", raw)]
+        return sorted({p for p in parts if p})
+    if isinstance(raw, Iterable):
+        return sorted({_clean_text(p) for p in raw if _clean_text(p)})
+    return []
 
 
 def _parse_date(value: Any) -> date | None:
@@ -464,17 +575,20 @@ def _build_topics_and_bridge(
     for pub in publications:
         canon_key = _pub_canonical_key(pub)
         period = assign_temporal_period(pub.get("PublicationYear"))
-        raw_topics = pub.get("Topics") or []
+        raw_topics = pub.get("Topics") if pub.get("Topics") is not None else (pub.get("topics") or [])
         seen_topics: set[str] = set()
         for idx, topic in enumerate(raw_topics):
-            topic_id = _clean_text(topic.get("TopicId"))
+            topic_id = _clean_text(topic.get("TopicId") or topic.get("id"))
             if not topic_id or topic_id in seen_topics:
                 continue
             seen_topics.add(topic_id)
-            domain = _clean_text(topic.get("Domain"))
-            field = _clean_text(topic.get("Field"))
-            subfield = _clean_text(topic.get("Subfield"))
-            topic_name = _clean_text(topic.get("TopicName"))
+            raw_domain = topic.get("Domain") if topic.get("Domain") is not None else topic.get("domain")
+            raw_field = topic.get("Field") if topic.get("Field") is not None else topic.get("field")
+            raw_subfield = topic.get("Subfield") if topic.get("Subfield") is not None else topic.get("subfield")
+            domain = _clean_text(raw_domain.get("display_name") if isinstance(raw_domain, dict) else raw_domain)
+            field = _clean_text(raw_field.get("display_name") if isinstance(raw_field, dict) else raw_field)
+            subfield = _clean_text(raw_subfield.get("display_name") if isinstance(raw_subfield, dict) else raw_subfield)
+            topic_name = _clean_text(topic.get("TopicName") or topic.get("display_name"))
             topic_meta.setdefault(topic_id, {
                 "TopicId": topic_id,
                 "Domain": domain,
@@ -483,7 +597,8 @@ def _build_topics_and_bridge(
                 "TopicName": topic_name,
                 "StrategicPriorityTag": classify_strategic_priority(topic_name, domain, field, subfield),
             })
-            weight = float(topic.get("Weight", 1.0))
+            raw_weight = topic.get("Weight") if topic.get("Weight") is not None else topic.get("score")
+            weight = float(raw_weight if raw_weight is not None else 1.0)
             is_primary = bool(topic.get("IsPrimary", idx == 0))
             period_pub_topics.setdefault(period, {}).setdefault(canon_key, []).append({
                 "TopicId": topic_id,
@@ -750,12 +865,399 @@ def _build_source_freshness(inputs: dict[str, Any], ref_date: date) -> list[dict
     return rows
 
 
+def _build_fact_source_presence(
+    inputs: dict[str, Any],
+    publications: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    deduped: dict[tuple[str, str, str], dict[str, Any]] = {}
+
+    def register(row: dict[str, Any], *, default_entity_type: str = "Publication", default_key: str = "") -> None:
+        raw_src = row.get("SourceName") or row.get("Source")
+        if not _clean_text(raw_src):
+            return
+        source_name = _normalize_source_name(raw_src)
+        entity_type = _clean_text(row.get("EntityType")) or default_entity_type
+        canon_key = _clean_text(row.get("CanonicalKey")) or default_key
+        if not canon_key:
+            return
+        found_flag = bool(row.get("FoundFlag", True))
+        fields = _normalize_fields_contributed(row.get("FieldsContributed"))
+        key = (entity_type, canon_key, source_name)
+        existing = deduped.get(key)
+        if existing is None:
+            deduped[key] = {
+                "CanonicalKey": canon_key,
+                "EntityType": entity_type,
+                "FieldsContributed": fields,
+                "FirstObservedUTC": _clean_text(row.get("FirstObservedUTC")),
+                "FoundFlag": found_flag,
+                "IsUniqueToSource": False,
+                "LastVerifiedUTC": _clean_text(row.get("LastVerifiedUTC")),
+                "SourceName": source_name,
+                "SourceNativeId": _clean_text(row.get("SourceNativeId")),
+            }
+        else:
+            existing["FoundFlag"] = existing["FoundFlag"] or found_flag
+            existing["FieldsContributed"] = sorted(set(existing["FieldsContributed"]) | set(fields))
+            if not existing["SourceNativeId"]:
+                existing["SourceNativeId"] = _clean_text(row.get("SourceNativeId"))
+            first_obs = _clean_text(row.get("FirstObservedUTC"))
+            if first_obs and (not existing["FirstObservedUTC"] or first_obs < existing["FirstObservedUTC"]):
+                existing["FirstObservedUTC"] = first_obs
+            last_ver = _clean_text(row.get("LastVerifiedUTC"))
+            if last_ver and last_ver > existing["LastVerifiedUTC"]:
+                existing["LastVerifiedUTC"] = last_ver
+
+    for row in inputs.get("source_presence", []):
+        register(row)
+
+    for pub in publications:
+        canon_key = _pub_canonical_key(pub)
+        for item in pub.get("SourcePresence") or pub.get("source_presence") or []:
+            if isinstance(item, str):
+                register({"SourceName": item}, default_entity_type="Publication", default_key=canon_key)
+            else:
+                register(item, default_entity_type="Publication", default_key=canon_key)
+
+    for grant in inputs.get("grants") or inputs.get("opportunities") or []:
+        opp_key = _clean_text(grant.get("OpportunityKey"))
+        for item in grant.get("SourcePresence") or grant.get("source_presence") or []:
+            if isinstance(item, str):
+                register({"SourceName": item}, default_entity_type="Grant", default_key=opp_key)
+            else:
+                register(item, default_entity_type="Grant", default_key=opp_key)
+
+    found_sources_by_key: dict[str, set[str]] = {}
+    for row in deduped.values():
+        if row["FoundFlag"]:
+            found_sources_by_key.setdefault(row["CanonicalKey"], set()).add(row["SourceName"])
+
+    rows = list(deduped.values())
+    for row in rows:
+        row["IsUniqueToSource"] = (
+            row["FoundFlag"] and len(found_sources_by_key.get(row["CanonicalKey"], ())) == 1
+        )
+    rows.sort(key=lambda r: (r["EntityType"], r["CanonicalKey"], r["SourceName"]))
+    return rows
+
+
+def summarize_source_coverage(presence_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize per-source counts, unique counts, DoRA gap, and pairwise overlap."""
+    sources_by_key: dict[str, set[str]] = {}
+    pub_sources_by_key: dict[str, set[str]] = {}
+
+    for row in presence_rows:
+        if not bool(row.get("FoundFlag", True)):
+            continue
+        canon_key = _clean_text(row.get("CanonicalKey"))
+        raw_src = row.get("SourceName")
+        if not canon_key or not _clean_text(raw_src):
+            continue
+        source_name = _normalize_source_name(raw_src)
+        sources_by_key.setdefault(canon_key, set()).add(source_name)
+        entity_type = _clean_text(row.get("EntityType")) or "Publication"
+        if entity_type == "Publication":
+            pub_sources_by_key.setdefault(canon_key, set()).add(source_name)
+
+    source_counts: dict[str, int] = {}
+    unique_to_source_counts: dict[str, int] = {}
+    overlap_counts: dict[str, dict[str, int]] = {}
+
+    for srcs in sources_by_key.values():
+        sorted_srcs = sorted(srcs)
+        for s in sorted_srcs:
+            source_counts[s] = source_counts.get(s, 0) + 1
+            if len(sorted_srcs) == 1:
+                unique_to_source_counts[s] = unique_to_source_counts.get(s, 0) + 1
+        for s1 in sorted_srcs:
+            inner = overlap_counts.setdefault(s1, {})
+            for s2 in sorted_srcs:
+                inner[s2] = inner.get(s2, 0) + 1
+
+    dora_gap_count = sum(
+        1
+        for srcs in pub_sources_by_key.values()
+        if "DoRA" not in srcs and any(s in _BIBLIOGRAPHIC_SOURCES for s in srcs)
+    )
+
+    return {
+        "dora_gap_count": dora_gap_count,
+        "pairwise_overlap": {
+            s1: dict(sorted(overlap_counts[s1].items()))
+            for s1 in sorted(overlap_counts)
+        },
+        "source_counts": dict(sorted(source_counts.items())),
+        "unique_to_source_counts": dict(sorted(unique_to_source_counts.items())),
+    }
+
+
+def _build_fact_multi_source_citations(
+    inputs: dict[str, Any],
+    publications: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    deduped: dict[tuple[str, str], dict[str, Any]] = {}
+
+    def register(row: dict[str, Any], *, default_key: str = "") -> None:
+        canon_key = _clean_text(row.get("CanonicalKey")) or default_key
+        raw_src = row.get("SourceName") or row.get("Source")
+        if not canon_key or not _clean_text(raw_src):
+            return
+        source_name = _normalize_source_name(raw_src)
+        if source_name not in _CITATION_SOURCES:
+            raise ValueError(f"Unsupported citation source: {source_name!r}")
+        deduped[(canon_key, source_name)] = {
+            "CanonicalKey": canon_key,
+            "CitationCount": int(row.get("CitationCount") or 0),
+            "RetrievedUTC": _clean_text(row.get("RetrievedUTC")),
+            "SourceName": source_name,
+        }
+
+    for row in inputs.get("multi_source_citations", []):
+        register(row)
+
+    for pub in publications:
+        canon_key = _pub_canonical_key(pub)
+        for item in pub.get("MultiSourceCitations") or pub.get("multi_source_citations") or []:
+            register(item, default_key=canon_key)
+
+    return [deduped[k] for k in sorted(deduped)]
+
+
+def _build_bridge_co_authorship(
+    inputs: dict[str, Any],
+    publications: list[dict[str, Any]],
+    dim_researchers: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    res_by_key = {r["ResearcherKey"]: r for r in dim_researchers}
+    res_by_orcid = {r["ORCID"]: r["ResearcherKey"] for r in dim_researchers if r["ORCID"]}
+    res_by_name = {_norm_name(r["DisplayName"]): r["ResearcherKey"] for r in dim_researchers}
+
+    counts: dict[tuple[str, str, str, str, str, int | None], int] = {}
+
+    def add_pair(
+        *,
+        chhhs_key: str,
+        collab_name: str,
+        collab_orcid: str,
+        collab_ror: str,
+        scope: str,
+        year: int | None,
+        papers: int = 1,
+    ) -> None:
+        if scope not in _COLLAB_SCOPES:
+            raise ValueError(f"Unsupported CollaborationScope: {scope!r}")
+        bucket = (chhhs_key, collab_name, collab_orcid, collab_ror, scope, year)
+        counts[bucket] = counts.get(bucket, 0) + papers
+
+    for row in inputs.get("co_authorships", []):
+        chhhs_key = _clean_text(row.get("CHHHSResearcherKey"))
+        collab_name = _clean_text(row.get("CollaboratorName"))
+        if not chhhs_key or not collab_name:
+            continue
+        yr_raw = row.get("Year")
+        add_pair(
+            chhhs_key=chhhs_key,
+            collab_name=collab_name,
+            collab_orcid=_norm_orcid(row.get("CollaboratorORCID")),
+            collab_ror=_clean_text(row.get("CollaboratorOrgROR")),
+            scope=_clean_text(row.get("CollaborationScope")),
+            year=int(yr_raw) if yr_raw not in (None, "") else None,
+            papers=int(row.get("CoAuthoredPapers") or 1),
+        )
+
+    for pub in publications:
+        pub_year_raw = pub.get("PublicationYear")
+        pub_year = int(pub_year_raw) if pub_year_raw not in (None, "") else None
+        authors = pub.get("Authors")
+        if not isinstance(authors, list) or len(authors) < 2:
+            continue
+
+        chhhs_on_pub: list[str] = []
+        seen_chhhs: set[str] = set()
+        externals_on_pub: list[dict[str, str]] = []
+
+        for author in authors:
+            if isinstance(author, str):
+                a_name = _clean_text(author)
+                a_orcid = ""
+                a_ror = ""
+                a_country = ""
+                is_domestic = None
+                a_is_chhhs = None
+            else:
+                a_name = _clean_text(author.get("AuthorName") or author.get("DisplayName") or author.get("Name"))
+                a_orcid = _norm_orcid(author.get("ORCID") or author.get("AuthorORCID"))
+                a_ror = _clean_text(author.get("RORId") or author.get("OrgROR") or author.get("CollaboratorOrgROR"))
+                a_country = _clean_text(author.get("CountryCode")).upper()
+                is_domestic = author.get("IsDomestic")
+                a_is_chhhs = author.get("IsCHHHS")
+
+            res_key = res_by_orcid.get(a_orcid) if a_orcid else None
+            if not res_key and a_name:
+                res_key = res_by_name.get(_norm_name(a_name))
+
+            if res_key and a_is_chhhs is not False:
+                if res_key not in seen_chhhs:
+                    seen_chhhs.add(res_key)
+                    chhhs_on_pub.append(res_key)
+            elif a_name:
+                if a_country:
+                    scope = "External Australian" if a_country == "AU" else "International"
+                elif is_domestic is not None:
+                    scope = "External Australian" if bool(is_domestic) else "International"
+                else:
+                    scope = "External Australian"
+                externals_on_pub.append({
+                    "name": a_name,
+                    "orcid": a_orcid,
+                    "ror": a_ror,
+                    "scope": scope,
+                })
+
+        if not chhhs_on_pub:
+            continue
+
+        # Internal Cross-Site / Cross-Service pairs among CHHHS researchers
+        for i, k1 in enumerate(chhhs_on_pub):
+            r1 = res_by_key[k1]
+            for k2 in chhhs_on_pub[i + 1 :]:
+                r2 = res_by_key[k2]
+                if r1["SiteKey"] != r2["SiteKey"]:
+                    scope = "Internal Cross-Site"
+                elif r1["ServiceCode"] != r2["ServiceCode"]:
+                    scope = "Internal Cross-Service"
+                else:
+                    continue
+                add_pair(
+                    chhhs_key=k1,
+                    collab_name=r2["DisplayName"],
+                    collab_orcid=r2["ORCID"],
+                    collab_ror="",
+                    scope=scope,
+                    year=pub_year,
+                )
+                add_pair(
+                    chhhs_key=k2,
+                    collab_name=r1["DisplayName"],
+                    collab_orcid=r1["ORCID"],
+                    collab_ror="",
+                    scope=scope,
+                    year=pub_year,
+                )
+
+            for ext in externals_on_pub:
+                add_pair(
+                    chhhs_key=k1,
+                    collab_name=ext["name"],
+                    collab_orcid=ext["orcid"],
+                    collab_ror=ext["ror"],
+                    scope=ext["scope"],
+                    year=pub_year,
+                )
+
+    rows = [
+        {
+            "CHHHSResearcherKey": ck,
+            "CoAuthoredPapers": n,
+            "CollaborationScope": scope,
+            "CollaboratorName": cname,
+            "CollaboratorORCID": corcid,
+            "CollaboratorOrgROR": cror,
+            "Year": yr,
+        }
+        for (ck, cname, corcid, cror, scope, yr), n in counts.items()
+    ]
+    rows.sort(
+        key=lambda r: (
+            r["CHHHSResearcherKey"],
+            r["Year"] if r["Year"] is not None else -1,
+            r["CollaborationScope"],
+            r["CollaboratorName"],
+            r["CollaboratorORCID"],
+            r["CollaboratorOrgROR"],
+        )
+    )
+    return rows
+
+
+def _build_bridge_output_grant_trial(
+    inputs: dict[str, Any],
+    publications: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    deduped: set[tuple[str, str, str, str, str]] = set()
+
+    def register(row: dict[str, Any], *, default_key: str = "", default_type: str = "") -> None:
+        canon_key = _clean_text(row.get("CanonicalKey")) or default_key
+        entity_type = _clean_text(row.get("LinkedEntityType")) or default_type
+        linked_id = _clean_text(
+            row.get("LinkedId") or row.get("GrantId") or row.get("OpportunityKey")
+            or row.get("NCTId") or row.get("TrialId") or row.get("DatasetId") or row.get("id")
+        )
+        if not canon_key or not linked_id:
+            return
+        if entity_type not in _LINKED_ENTITY_TYPES:
+            raise ValueError(f"Unsupported LinkedEntityType: {entity_type!r}")
+        funder_or_reg = _clean_text(
+            row.get("FunderOrRegistry") or row.get("Funder") or row.get("Registry") or row.get("Repository")
+        )
+        link_source = _clean_text(row.get("LinkSource") or row.get("SourceName"))
+        deduped.add((canon_key, entity_type, linked_id, funder_or_reg, link_source))
+
+    for row in inputs.get("output_grant_trials", []):
+        register(row)
+
+    for pub in publications:
+        canon_key = _pub_canonical_key(pub)
+        for item in pub.get("OutputGrantTrials") or pub.get("output_grant_trials") or []:
+            register(item, default_key=canon_key)
+        for item in pub.get("Grants") or []:
+            register(item, default_key=canon_key, default_type="Grant")
+        for item in pub.get("ClinicalTrials") or []:
+            register(item, default_key=canon_key, default_type="ClinicalTrial")
+        for item in pub.get("Datasets") or []:
+            register(item, default_key=canon_key, default_type="Dataset")
+
+    return [
+        {
+            "CanonicalKey": ck,
+            "FunderOrRegistry": fr,
+            "LinkSource": ls,
+            "LinkedEntityType": et,
+            "LinkedId": lid,
+        }
+        for ck, et, lid, fr, ls in sorted(deduped)
+    ]
+
+
+def _build_fact_clinical_translation(inputs: dict[str, Any]) -> list[dict[str, Any]]:
+    raw_rows = inputs.get("clinical_translation") or inputs.get("icite_records") or []
+    deduped: dict[str, dict[str, Any]] = {}
+    for row in raw_rows:
+        pmid = _clean_text(row.get("PMID") or row.get("pmid"))
+        canon_key = _clean_text(row.get("CanonicalKey")) or (f"PMID:{pmid}" if pmid else "")
+        if not canon_key:
+            continue
+        deduped[canon_key] = {
+            "APT": round(float(row.get("APT") if row.get("APT") is not None else 0.0), 4),
+            "AnimalScore": round(float(row.get("AnimalScore") if row.get("AnimalScore") is not None else 0.0), 4),
+            "CanonicalKey": canon_key,
+            "CitedByClinicalCount": int(row.get("CitedByClinicalCount") or 0),
+            "HumanScore": round(float(row.get("HumanScore") if row.get("HumanScore") is not None else 0.0), 4),
+            "IsClinical": bool(row.get("IsClinical", False)),
+            "MolecularScore": round(float(row.get("MolecularScore") if row.get("MolecularScore") is not None else 0.0), 4),
+            "OAStatus": _clean_text(row.get("OAStatus")),
+            "PMID": pmid,
+            "RCR": round(float(row.get("RCR") if row.get("RCR") is not None else 0.0), 4),
+        }
+    return [deduped[k] for k in sorted(deduped)]
+
+
 def build_star_schema(
     inputs: dict[str, Any],
     *,
     reference_date: str | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
-    """Deterministically build all 10 bibliometrics star-schema and triage tables."""
+    """Deterministically build all 15 bibliometrics star-schema and triage tables."""
     ref_date = _parse_date(reference_date) if reference_date else date.today()
     if ref_date is None:
         raise ValueError(f"Invalid reference_date: {reference_date!r}")
@@ -769,8 +1271,15 @@ def build_star_schema(
     dim_org, bridge_pub_org = _build_orgs_and_bridge(inputs, publications)
     grants_triaged = _build_grants_triaged(inputs, ref_date)
     source_freshness = _build_source_freshness(inputs, ref_date)
+    fact_source_presence = _build_fact_source_presence(inputs, publications)
+    fact_multi_citations = _build_fact_multi_source_citations(inputs, publications)
+    bridge_co_authorship = _build_bridge_co_authorship(inputs, publications, dim_researcher)
+    bridge_output_grant_trial = _build_bridge_output_grant_trial(inputs, publications)
+    fact_clinical_translation = _build_fact_clinical_translation(inputs)
 
     return {
+        "BridgeCoAuthorship": bridge_co_authorship,
+        "BridgeOutputGrantTrial": bridge_output_grant_trial,
         "BridgePublicationOrg": bridge_pub_org,
         "BridgePublicationResearcher": bridge_pub_researcher,
         "BridgePublicationTopic": bridge_pub_topic,
@@ -778,7 +1287,10 @@ def build_star_schema(
         "DimCollaboratorOrg": dim_org,
         "DimResearcher": dim_researcher,
         "DimTopic": dim_topic,
+        "FactClinicalTranslation": fact_clinical_translation,
+        "FactMultiSourceCitations": fact_multi_citations,
         "FactPublicationCitationYear": fact_citation_year,
+        "FactSourcePresence": fact_source_presence,
         "GrantsTriaged": grants_triaged,
         "SourceFreshnessSLA": source_freshness,
     }

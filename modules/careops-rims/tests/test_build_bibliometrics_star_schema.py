@@ -13,11 +13,15 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from build_bibliometrics_star_schema import (  # noqa: E402
+    ALL_17_SOURCES,
+    ALL_25_SOURCES,
     TABLE_NAMES,
+    ZERO_KEY_ADDED_SOURCES,
     build_star_schema,
     classify_strategic_priority,
     filter_chhhs_attributed_awards,
     main,
+    summarize_source_coverage,
 )
 
 
@@ -204,10 +208,18 @@ def _sample_inputs() -> dict:
 
 
 class TestBuildBibliometricsStarSchema(unittest.TestCase):
-    def test_emits_all_ten_tables(self) -> None:
+    def test_emits_all_fifteen_tables(self) -> None:
         tables = build_star_schema(_sample_inputs(), reference_date="2026-04-30")
         self.assertEqual(set(tables.keys()), set(TABLE_NAMES))
-        self.assertEqual(len(tables), 10)
+        self.assertEqual(len(tables), 15)
+        for name in (
+            "FactSourcePresence",
+            "FactMultiSourceCitations",
+            "BridgeCoAuthorship",
+            "BridgeOutputGrantTrial",
+            "FactClinicalTranslation",
+        ):
+            self.assertIn(name, tables)
 
     def test_callon_quadrants_across_two_periods(self) -> None:
         tables = build_star_schema(_sample_inputs(), reference_date="2026-04-30")
@@ -286,6 +298,252 @@ class TestBuildBibliometricsStarSchema(unittest.TestCase):
                     (out_a / f"{name}.json").read_bytes(),
                     (out_b / f"{name}.json").read_bytes(),
                 )
+
+    def test_all_17_sources_presence_and_uniqueness(self) -> None:
+        self.assertEqual(len(ALL_17_SOURCES), 17)
+        inputs = _sample_inputs()
+        inputs["source_presence"] = [
+            {
+                "EntityType": "Publication",
+                "CanonicalKey": "PUB:SHARED",
+                "SourceName": "dora",
+                "SourceNativeId": "DORA-1",
+                "FoundFlag": True,
+                "FirstObservedUTC": "2026-01-01T00:00:00Z",
+                "LastVerifiedUTC": "2026-04-30T00:00:00Z",
+                "FieldsContributed": ["Title", "DOI"],
+            },
+            {
+                "EntityType": "Publication",
+                "CanonicalKey": "PUB:SHARED",
+                "SourceName": "openalex",
+                "SourceNativeId": "W123",
+                "FoundFlag": True,
+                "FieldsContributed": "Topics,Citations",
+            },
+            {
+                "EntityType": "Publication",
+                "CanonicalKey": "PUB:UNIQUE-PM",
+                "SourceName": "PubMed",
+                "SourceNativeId": "PMID:999",
+                "FoundFlag": True,
+            },
+            {
+                "EntityType": "Grant",
+                "CanonicalKey": "GRT:1",
+                "SourceName": "clinicaltrials",
+                "SourceNativeId": "NCT00000001",
+                "FoundFlag": True,
+            },
+        ]
+        tables = build_star_schema(inputs, reference_date="2026-04-30")
+        presence = tables["FactSourcePresence"]
+        by_key_src = {(r["CanonicalKey"], r["SourceName"]): r for r in presence}
+
+        self.assertEqual(by_key_src[("PUB:SHARED", "DoRA")]["IsUniqueToSource"], False)
+        self.assertEqual(by_key_src[("PUB:SHARED", "OpenAlex")]["IsUniqueToSource"], False)
+        self.assertEqual(by_key_src[("PUB:UNIQUE-PM", "PubMed")]["IsUniqueToSource"], True)
+        self.assertEqual(by_key_src[("GRT:1", "ClinicalTrials.gov")]["IsUniqueToSource"], True)
+
+        with self.assertRaises(ValueError):
+            build_star_schema(
+                {"source_presence": [{"CanonicalKey": "X", "SourceName": "UnknownSource"}]},
+                reference_date="2026-04-30",
+            )
+
+    def test_summarize_source_coverage_dora_gap_and_pairwise_overlap(self) -> None:
+        inputs = {
+            "source_presence": [
+                {"EntityType": "Publication", "CanonicalKey": "P1", "SourceName": "DoRA", "FoundFlag": True},
+                {"EntityType": "Publication", "CanonicalKey": "P1", "SourceName": "OpenAlex", "FoundFlag": True},
+                {"EntityType": "Publication", "CanonicalKey": "P2", "SourceName": "OpenAlex", "FoundFlag": True},
+                {"EntityType": "Publication", "CanonicalKey": "P2", "SourceName": "PubMed", "FoundFlag": True},
+                {"EntityType": "Publication", "CanonicalKey": "P3", "SourceName": "Europe PMC", "FoundFlag": True},
+                {"EntityType": "Publication", "CanonicalKey": "P4", "SourceName": "Crossref", "FoundFlag": False},
+            ]
+        }
+        tables = build_star_schema(inputs, reference_date="2026-04-30")
+        summary = summarize_source_coverage(tables["FactSourcePresence"])
+        self.assertEqual(summary["dora_gap_count"], 2)  # P2 and P3 absent from DoRA
+        self.assertEqual(summary["source_counts"], {"DoRA": 1, "Europe PMC": 1, "OpenAlex": 2, "PubMed": 1})
+        self.assertEqual(summary["unique_to_source_counts"], {"Europe PMC": 1})
+        self.assertEqual(summary["pairwise_overlap"]["OpenAlex"]["DoRA"], 1)
+        self.assertEqual(summary["pairwise_overlap"]["OpenAlex"]["PubMed"], 1)
+        self.assertEqual(summary["pairwise_overlap"]["PubMed"]["OpenAlex"], 1)
+
+    def test_lowercase_openalex_topics_populate_dim_topic_and_quadrants(self) -> None:
+        inputs = {
+            "publications": [
+                {
+                    "CanonicalKey": "OA:1",
+                    "PublicationYear": 2024,
+                    "topics": [
+                        {
+                            "id": "https://openalex.org/T1",
+                            "display_name": "Melioidosis sepsis",
+                            "domain": {"display_name": "Health Sciences"},
+                            "field": {"display_name": "Medicine"},
+                            "subfield": {"display_name": "Infectious Diseases"},
+                            "score": 0.91,
+                        },
+                        {
+                            "id": "https://openalex.org/T2",
+                            "display_name": "Rural telehealth",
+                            "domain": {"display_name": "Health Sciences"},
+                            "field": {"display_name": "Health Professions"},
+                            "subfield": {"display_name": "Public Health"},
+                            "score": 0.42,
+                        },
+                    ],
+                }
+            ]
+        }
+        tables = build_star_schema(inputs, reference_date="2026-04-30")
+        dim_topic = tables["DimTopic"]
+        self.assertEqual(len(dim_topic), 2)
+        by_id = {r["TopicId"]: r for r in dim_topic}
+        self.assertEqual(by_id["https://openalex.org/T1"]["TopicName"], "Melioidosis sepsis")
+        self.assertEqual(by_id["https://openalex.org/T1"]["Subfield"], "Infectious Diseases")
+        self.assertEqual(by_id["https://openalex.org/T1"]["StrategicPriorityTag"], "Tropical & Infectious Disease")
+        self.assertIn(by_id["https://openalex.org/T1"]["Quadrant"], {"Motor", "Niche", "Basic", "Emerging or Declining"})
+        self.assertEqual(len(tables["BridgePublicationTopic"]), 2)
+
+    def test_multi_source_citations_co_authorship_scopes_and_grant_trial_links(self) -> None:
+        inputs = _sample_inputs()
+        inputs["researchers"].append({
+            "DisplayName": "Dr Sam Lee",
+            "ORCID": "0000-0002-1111-2222",
+            "District": "CHHHS",
+            "SiteKey": "CAIRNS",
+            "SiteName": "Cairns Hospital",
+            "ServiceCode": "RUR-MED",
+            "ServiceName": "Rural Generalist Medicine",
+        })
+        inputs["dora_records"][0]["Authors"] = [
+            {"AuthorName": "J. Smith", "ORCID": "0000-0001-2345-6789", "AuthorPosition": 1, "Affiliation": "Cairns Hospital"},
+            {"AuthorName": "Dr Sam Lee", "ORCID": "0000-0002-1111-2222", "AuthorPosition": 2, "Affiliation": "Cairns Hospital"},
+            {"AuthorName": "Dr Alex Taylor", "AuthorPosition": 3, "Affiliation": "Atherton Hospital", "District": "CHHHS", "SiteKey": "ATHERTON", "ServiceCode": "RUR-MED"},
+            {"AuthorName": "Prof Domestic", "AuthorPosition": 4, "CountryCode": "AU", "RORId": "https://ror.org/01ej9dk98"},
+            {"AuthorName": "Prof Overseas", "AuthorPosition": 5, "CountryCode": "GB", "RORId": "https://ror.org/052gg0110"},
+        ]
+        inputs["dora_records"][0]["MultiSourceCitations"] = [
+            {"SourceName": "OpenAlex", "CitationCount": 14, "RetrievedUTC": "2026-04-30T00:00:00Z"},
+            {"SourceName": "Semantic Scholar", "CitationCount": 16, "RetrievedUTC": "2026-04-30T00:00:00Z"},
+            {"SourceName": "Crossref", "CitationCount": 12, "RetrievedUTC": "2026-04-30T00:00:00Z"},
+            {"SourceName": "OpenCitations", "CitationCount": 10, "RetrievedUTC": "2026-04-30T00:00:00Z"},
+        ]
+        inputs["dora_records"][0]["Grants"] = [
+            {"GrantId": "NHMRC-2020-1", "Funder": "NHMRC", "LinkSource": "OpenAlex"},
+        ]
+        inputs["dora_records"][0]["ClinicalTrials"] = [
+            {"NCTId": "NCT01234567", "Registry": "ClinicalTrials.gov", "LinkSource": "PubMed"},
+        ]
+        inputs["dora_records"][0]["Datasets"] = [
+            {"DatasetId": "10.5281/zenodo.12345", "Repository": "Zenodo", "LinkSource": "DataCite"},
+        ]
+
+        tables = build_star_schema(inputs, reference_date="2026-04-30")
+
+        citations = tables["FactMultiSourceCitations"]
+        self.assertEqual(len(citations), 4)
+        self.assertEqual({r["SourceName"] for r in citations}, {"OpenAlex", "Semantic Scholar", "Crossref", "OpenCitations"})
+
+        co_auth = tables["BridgeCoAuthorship"]
+        scopes = {r["CollaborationScope"] for r in co_auth}
+        self.assertEqual(
+            scopes,
+            {"Internal Cross-Site", "Internal Cross-Service", "External Australian", "International"},
+        )
+
+        links = tables["BridgeOutputGrantTrial"]
+        self.assertEqual(len(links), 3)
+        self.assertEqual({r["LinkedEntityType"] for r in links}, {"Grant", "ClinicalTrial", "Dataset"})
+
+    def test_all_25_sources_normalization_and_presence(self) -> None:
+        self.assertEqual(len(ALL_17_SOURCES), 17)
+        self.assertEqual(len(ZERO_KEY_ADDED_SOURCES), 8)
+        self.assertEqual(len(ALL_25_SOURCES), 25)
+        self.assertEqual(ALL_25_SOURCES, ALL_17_SOURCES + ZERO_KEY_ADDED_SOURCES)
+
+        alias_cases = [
+            ("icite", "NIH iCite"),
+            ("biorxiv", "bioRxiv/medRxiv"),
+            ("medrxiv", "bioRxiv/medRxiv"),
+            ("orcid", "ORCID"),
+            ("unpaywall", "Unpaywall"),
+            ("anzctr", "ANZCTR"),
+            ("zenodo", "Zenodo"),
+            ("doaj", "DOAJ"),
+            ("openaire", "OpenAIRE"),
+        ]
+        inputs = {
+            "source_presence": [
+                {
+                    "EntityType": "Publication",
+                    "CanonicalKey": f"PUB:{idx}",
+                    "SourceName": raw,
+                    "FoundFlag": True,
+                }
+                for idx, (raw, _) in enumerate(alias_cases)
+            ]
+        }
+        tables = build_star_schema(inputs, reference_date="2026-04-30")
+        by_key = {r["CanonicalKey"]: r["SourceName"] for r in tables["FactSourcePresence"]}
+        for idx, (_, expected) in enumerate(alias_cases):
+            self.assertEqual(by_key[f"PUB:{idx}"], expected)
+
+    def test_fact_clinical_translation_and_icite_citations(self) -> None:
+        inputs = {
+            "clinical_translation": [
+                {
+                    "CanonicalKey": "PUB:2024-1",
+                    "PMID": "12345678",
+                    "RCR": 2.34567,
+                    "APT": 0.75,
+                    "IsClinical": True,
+                    "CitedByClinicalCount": 4,
+                    "HumanScore": 0.8,
+                    "AnimalScore": 0.1,
+                    "MolecularScore": 0.1,
+                    "OAStatus": "gold",
+                }
+            ],
+            "multi_source_citations": [
+                {"CanonicalKey": "PUB:2024-1", "SourceName": "icite", "CitationCount": 19, "RetrievedUTC": "2026-04-30T00:00:00Z"},
+            ],
+        }
+        tables = build_star_schema(inputs, reference_date="2026-04-30")
+        ct = tables["FactClinicalTranslation"]
+        self.assertEqual(len(ct), 1)
+        self.assertEqual(
+            set(ct[0].keys()),
+            {
+                "CanonicalKey",
+                "PMID",
+                "RCR",
+                "APT",
+                "IsClinical",
+                "CitedByClinicalCount",
+                "HumanScore",
+                "AnimalScore",
+                "MolecularScore",
+                "OAStatus",
+            },
+        )
+        self.assertEqual(ct[0]["PMID"], "12345678")
+        self.assertEqual(ct[0]["RCR"], 2.3457)
+        self.assertEqual(ct[0]["APT"], 0.75)
+        self.assertTrue(ct[0]["IsClinical"])
+        self.assertEqual(ct[0]["CitedByClinicalCount"], 4)
+        self.assertEqual(ct[0]["OAStatus"], "gold")
+
+        # Also accepts icite_records alias
+        tables_alias = build_star_schema(
+            {"icite_records": [{"PMID": "87654321", "RCR": 1.2, "APT": 0.5, "IsClinical": False}]},
+            reference_date="2026-04-30",
+        )
+        self.assertEqual(tables_alias["FactClinicalTranslation"][0]["CanonicalKey"], "PMID:87654321")
+        self.assertEqual(tables["FactMultiSourceCitations"][0]["SourceName"], "NIH iCite")
 
 
 if __name__ == "__main__":

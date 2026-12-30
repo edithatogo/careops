@@ -163,6 +163,71 @@ SNAPSHOT_TABLES: list[dict[str, object]] = [
             ("SLAStatus", "string", False),
         ],
     },
+    {
+        "name": "FactSourcePresence",
+        "snapshot": "fact_source_presence.json",
+        "columns": [
+            ("EntityType", "string", False),
+            ("CanonicalKey", "string", False),
+            ("SourceName", "string", False),
+            ("SourceNativeId", "string", False),
+            ("FoundFlag", "boolean", False),
+            ("IsUniqueToSource", "boolean", False),
+            ("FirstObservedUTC", "dateTime", False),
+            ("LastVerifiedUTC", "dateTime", False),
+            ("FieldsContributed", "string", False),
+        ],
+    },
+    {
+        "name": "FactMultiSourceCitations",
+        "snapshot": "fact_multi_source_citations.json",
+        "columns": [
+            ("CanonicalKey", "string", False),
+            ("SourceName", "string", False),
+            ("CitationCount", "int64", False),
+            ("RetrievedUTC", "dateTime", False),
+        ],
+    },
+    {
+        "name": "BridgeCoAuthorship",
+        "snapshot": "bridge_co_authorship.json",
+        "columns": [
+            ("CHHHSResearcherKey", "string", False),
+            ("CollaboratorName", "string", False),
+            ("CollaboratorORCID", "string", False),
+            ("CollaboratorOrgROR", "string", False),
+            ("CollaborationScope", "string", False),
+            ("Year", "int64", False),
+            ("CoAuthoredPapers", "int64", False),
+        ],
+    },
+    {
+        "name": "BridgeOutputGrantTrial",
+        "snapshot": "bridge_output_grant_trial.json",
+        "columns": [
+            ("CanonicalKey", "string", False),
+            ("LinkedEntityType", "string", False),
+            ("LinkedId", "string", False),
+            ("FunderOrRegistry", "string", False),
+            ("LinkSource", "string", False),
+        ],
+    },
+    {
+        "name": "FactClinicalTranslation",
+        "snapshot": "fact_clinical_translation.json",
+        "columns": [
+            ("CanonicalKey", "string", True),
+            ("PMID", "string", False),
+            ("RCR", "double", False),
+            ("APT", "double", False),
+            ("IsClinical", "boolean", False),
+            ("CitedByClinicalCount", "int64", False),
+            ("HumanScore", "double", False),
+            ("AnimalScore", "double", False),
+            ("MolecularScore", "double", False),
+            ("OAStatus", "string", False),
+        ],
+    },
 ]
 
 REQUIRED_TABLE_NAMES = [str(t["name"]) for t in SNAPSHOT_TABLES]
@@ -419,6 +484,164 @@ DAX_MEASURES: list[dict[str, str]] = [
         "formatString": "#,0",
         "expression": "VAR n = [Publications] RETURN IF(n > 0 && n < 5, BLANK(), n)",
     },
+    # Multi-source coverage (25 sources)
+    {
+        "name": "Sources Reporting Entity",
+        "formatString": "#,0",
+        "expression": (
+            "CALCULATE(\n"
+            "    DISTINCTCOUNT(FactSourcePresence[SourceName]),\n"
+            "    FactSourcePresence[FoundFlag] = TRUE()\n"
+            ")"
+        ),
+    },
+    {
+        "name": "Unique-to-Source Outputs",
+        "formatString": "#,0",
+        "expression": (
+            "CALCULATE(\n"
+            "    DISTINCTCOUNT(FactSourcePresence[CanonicalKey]),\n"
+            "    FactSourcePresence[FoundFlag] = TRUE(),\n"
+            "    FactSourcePresence[IsUniqueToSource] = TRUE()\n"
+            ")"
+        ),
+    },
+    {
+        "name": "DoRA Repository Gap Count",
+        "formatString": "#,0",
+        "expression": (
+            "VAR AllPubs =\n"
+            "    CALCULATETABLE(\n"
+            "        VALUES(FactSourcePresence[CanonicalKey]),\n"
+            "        FactSourcePresence[EntityType] = \"Publication\",\n"
+            "        FactSourcePresence[FoundFlag] = TRUE()\n"
+            "    )\n"
+            "VAR InDoRA =\n"
+            "    CALCULATETABLE(\n"
+            "        VALUES(FactSourcePresence[CanonicalKey]),\n"
+            "        FactSourcePresence[EntityType] = \"Publication\",\n"
+            "        FactSourcePresence[FoundFlag] = TRUE(),\n"
+            "        FactSourcePresence[SourceName] = \"DoRA\"\n"
+            "    )\n"
+            "RETURN\n"
+            "    COUNTROWS(EXCEPT(AllPubs, InDoRA))"
+        ),
+    },
+    {
+        "name": "DoRA Coverage %",
+        "formatString": "0.0%",
+        "expression": (
+            "VAR TotalPubs =\n"
+            "    CALCULATE(\n"
+            "        DISTINCTCOUNT(FactSourcePresence[CanonicalKey]),\n"
+            "        FactSourcePresence[EntityType] = \"Publication\",\n"
+            "        FactSourcePresence[FoundFlag] = TRUE()\n"
+            "    )\n"
+            "VAR InDoRA =\n"
+            "    CALCULATE(\n"
+            "        DISTINCTCOUNT(FactSourcePresence[CanonicalKey]),\n"
+            "        FactSourcePresence[EntityType] = \"Publication\",\n"
+            "        FactSourcePresence[FoundFlag] = TRUE(),\n"
+            "        FactSourcePresence[SourceName] = \"DoRA\"\n"
+            "    )\n"
+            "RETURN\n"
+            "    DIVIDE(InDoRA, TotalPubs, 0)"
+        ),
+    },
+    {
+        "name": "Citation Consensus (Max)",
+        "formatString": "#,0",
+        "expression": "MAX(FactMultiSourceCitations[CitationCount])",
+    },
+    {
+        "name": "Citation Consensus (Median)",
+        "formatString": "#,0.0",
+        "expression": "MEDIAN(FactMultiSourceCitations[CitationCount])",
+    },
+    {
+        "name": "External Collaboration %",
+        "formatString": "0.0%",
+        "expression": (
+            "VAR TotalPairs = SUM(BridgeCoAuthorship[CoAuthoredPapers])\n"
+            "VAR ExternalPairs =\n"
+            "    CALCULATE(\n"
+            "        SUM(BridgeCoAuthorship[CoAuthoredPapers]),\n"
+            "        BridgeCoAuthorship[CollaborationScope] IN {\"External Australian\", \"International\"}\n"
+            "    )\n"
+            "RETURN\n"
+            "    DIVIDE(ExternalPairs, TotalPairs, 0)"
+        ),
+    },
+    {
+        "name": "International Collaboration %",
+        "formatString": "0.0%",
+        "expression": (
+            "VAR TotalPairs = SUM(BridgeCoAuthorship[CoAuthoredPapers])\n"
+            "VAR IntlPairs =\n"
+            "    CALCULATE(\n"
+            "        SUM(BridgeCoAuthorship[CoAuthoredPapers]),\n"
+            "        BridgeCoAuthorship[CollaborationScope] = \"International\"\n"
+            "    )\n"
+            "RETURN\n"
+            "    DIVIDE(IntlPairs, TotalPairs, 0)"
+        ),
+    },
+    {
+        "name": "Outputs Linked to Grants %",
+        "formatString": "0.0%",
+        "expression": (
+            "VAR GrantLinked =\n"
+            "    CALCULATE(\n"
+            "        DISTINCTCOUNT(BridgeOutputGrantTrial[CanonicalKey]),\n"
+            "        BridgeOutputGrantTrial[LinkedEntityType] = \"Grant\"\n"
+            "    )\n"
+            "RETURN\n"
+            "    DIVIDE(GrantLinked, [Publications], 0)"
+        ),
+    },
+    {
+        "name": "Outputs Linked to Trials or Datasets",
+        "formatString": "#,0",
+        "expression": (
+            "CALCULATE(\n"
+            "    DISTINCTCOUNT(BridgeOutputGrantTrial[CanonicalKey]),\n"
+            "    BridgeOutputGrantTrial[LinkedEntityType] IN {\"ClinicalTrial\", \"Dataset\"}\n"
+            ")"
+        ),
+    },
+    # NIH iCite translational clinical impact
+    {
+        "name": "Mean RCR",
+        "formatString": "0.00",
+        "expression": "AVERAGE(FactClinicalTranslation[RCR])",
+    },
+    {
+        "name": "Clinical Research %",
+        "formatString": "0.0%",
+        "expression": (
+            "DIVIDE(\n"
+            "    CALCULATE(DISTINCTCOUNT(FactClinicalTranslation[CanonicalKey]), FactClinicalTranslation[IsClinical] = TRUE()),\n"
+            "    DISTINCTCOUNT(FactClinicalTranslation[CanonicalKey]),\n"
+            "    0\n"
+            ")"
+        ),
+    },
+    {
+        "name": "Cited by Clinical Trials/Guidelines %",
+        "formatString": "0.0%",
+        "expression": (
+            "DIVIDE(\n"
+            "    CALCULATE(DISTINCTCOUNT(FactClinicalTranslation[CanonicalKey]), FactClinicalTranslation[CitedByClinicalCount] > 0),\n"
+            "    DISTINCTCOUNT(FactClinicalTranslation[CanonicalKey]),\n"
+            "    0\n"
+            ")"
+        ),
+    },
+    {
+        "name": "Mean APT (Translation Potential)",
+        "formatString": "0.0%",
+        "expression": "AVERAGE(FactClinicalTranslation[APT])",
+    },
 ]
 
 REQUIRED_MEASURE_NAMES = [m["name"] for m in DAX_MEASURES]
@@ -431,6 +654,7 @@ RELATIONSHIPS: list[tuple[str, str, str, str, str]] = [
     ("Rel_BridgePubOrg_Org", "BridgePublicationOrg", "OrgKey", "DimCollaboratorOrg", "OrgKey"),
     ("Rel_Grants_Service", "GrantsTriaged", "ServiceKey", "DimClinicalService", "ServiceKey"),
     ("Rel_Grants_Researcher", "GrantsTriaged", "ResearcherKey", "DimResearcher", "ResearcherKey"),
+    ("Rel_CoAuth_Researcher", "BridgeCoAuthorship", "CHHHSResearcherKey", "DimResearcher", "ResearcherKey"),
 ]
 
 # Each page defines: name, displayName, optional drillthroughFilter, visuals
@@ -544,6 +768,92 @@ PAGES_SPEC: list[dict[str, object]] = [
             {"id": "triaged_opportunities_table", "type": "tableEx", "x": 20, "y": 112, "w": 740, "h": 292, "title": "Triaged Open Opportunities", "fields": ["GrantsTriaged.Title", "GrantsTriaged.Funder", "GrantsTriaged.Status", "GrantsTriaged.DaysToClose"]},
             {"id": "closing_soon_calendar", "type": "clusteredBarChart", "x": 776, "y": 112, "w": 480, "h": 292, "title": "Closing Soon Calendar", "fields": ["GrantsTriaged.CloseDate", "BibliometricsMeasures.Closing Within 30 Days"]},
             {"id": "chhhs_attributed_awards", "type": "tableEx", "x": 20, "y": 420, "w": 1236, "h": 284, "title": "CHHHS Attributed Awards", "fields": ["GrantsTriaged.Title", "GrantsTriaged.Funder", "GrantsTriaged.AwardAmountAUD", "BibliometricsMeasures.Funding to Output Yield"]},
+        ],
+    },
+    {
+        "name": "MultiSourceCoverage",
+        "displayName": "Multi-Source Coverage",
+        "visuals": [
+            {
+                "id": "source_coverage_matrix",
+                "type": "pivotTable",
+                "x": 20,
+                "y": 16,
+                "w": 460,
+                "h": 220,
+                "title": "25-Source Coverage & Overlap Heatmap",
+                "fields": ["FactSourcePresence.SourceName", "FactSourcePresence.EntityType", "BibliometricsMeasures.Sources Reporting Entity", "BibliometricsMeasures.Unique-to-Source Outputs"],
+            },
+            {
+                "id": "dora_gap_kpi",
+                "type": "card",
+                "x": 496,
+                "y": 16,
+                "w": 200,
+                "h": 220,
+                "title": "DoRA Repository Gap Count",
+                "fields": ["BibliometricsMeasures.DoRA Repository Gap Count", "BibliometricsMeasures.DoRA Coverage %"],
+            },
+            {
+                "id": "multi_engine_citations_col",
+                "type": "clusteredColumnChart",
+                "x": 712,
+                "y": 16,
+                "w": 544,
+                "h": 220,
+                "title": "Multi-Engine Citation Comparison",
+                "fields": ["FactMultiSourceCitations.SourceName", "FactMultiSourceCitations.CitationCount", "BibliometricsMeasures.Citation Consensus (Max)", "BibliometricsMeasures.Citation Consensus (Median)"],
+            },
+            {
+                "id": "dora_missing_papers_table",
+                "type": "tableEx",
+                "x": 20,
+                "y": 252,
+                "w": 460,
+                "h": 220,
+                "title": "DoRA Missing Papers",
+                "fields": ["FactSourcePresence.CanonicalKey", "FactSourcePresence.SourceName", "FactSourcePresence.SourceNativeId", "BibliometricsMeasures.DoRA Repository Gap Count"],
+            },
+            {
+                "id": "icite_translation_scatter",
+                "type": "scatterChart",
+                "x": 496,
+                "y": 252,
+                "w": 380,
+                "h": 220,
+                "title": "NIH iCite Translational Impact (HumanScore vs APT)",
+                "fields": ["FactClinicalTranslation.HumanScore", "FactClinicalTranslation.APT", "FactClinicalTranslation.RCR", "FactClinicalTranslation.PMID"],
+            },
+            {
+                "id": "coauthorship_scope_matrix",
+                "type": "pivotTable",
+                "x": 892,
+                "y": 252,
+                "w": 364,
+                "h": 220,
+                "title": "Co-Authorship Internal vs External",
+                "fields": ["BridgeCoAuthorship.CollaborationScope", "BridgeCoAuthorship.CoAuthoredPapers", "BibliometricsMeasures.External Collaboration %", "BibliometricsMeasures.International Collaboration %"],
+            },
+            {
+                "id": "coauthorship_ror_map",
+                "type": "map",
+                "x": 20,
+                "y": 488,
+                "w": 460,
+                "h": 216,
+                "title": "Collaborator ROR Map",
+                "fields": ["DimCollaboratorOrg.Latitude", "DimCollaboratorOrg.Longitude", "DimCollaboratorOrg.OrgName", "BridgeCoAuthorship.CollaboratorOrgROR"],
+            },
+            {
+                "id": "output_grant_trial_table",
+                "type": "tableEx",
+                "x": 496,
+                "y": 488,
+                "w": 760,
+                "h": 216,
+                "title": "Output-Grant-Trial-Dataset Linkage",
+                "fields": ["BridgeOutputGrantTrial.CanonicalKey", "BridgeOutputGrantTrial.LinkedEntityType", "BridgeOutputGrantTrial.LinkedId", "BridgeOutputGrantTrial.FunderOrRegistry", "BridgeOutputGrantTrial.LinkSource"],
+            },
         ],
     },
 ]
@@ -694,6 +1004,8 @@ def build_overlay_package(output_dir: Path) -> dict[str, object]:
         },
     )
 
+    if len(PAGES_SPEC) != 5:
+        errors.append(f"Expected 5 PBIR pages, got {len(PAGES_SPEC)}")
     for page_spec in PAGES_SPEC:
         page_name = str(page_spec["name"])
         page_dir = pages_dir / page_name
@@ -799,6 +1111,8 @@ def validate_generated_package(output_dir: Path) -> list[str]:
         if not expr_path.is_file() or param not in expr_path.read_text(encoding="utf-8"):
             errors.append(f"Missing required parameter in expressions.tmdl: {param}")
 
+    if len(REQUIRED_TABLE_NAMES) != 15:
+        errors.append(f"Expected 15 TMDL tables, got {len(REQUIRED_TABLE_NAMES)}")
     for table_name in REQUIRED_TABLE_NAMES:
         t_path = tables_dir / f"{table_name}.tmdl"
         if not t_path.is_file():
@@ -808,6 +1122,8 @@ def validate_generated_package(output_dir: Path) -> list[str]:
         if "SharePoint.Files(pSharePointSiteUrl, [ApiVersion = 15])" not in text:
             errors.append(f"Table {table_name} does not read from SharePoint.Files snapshot parameter")
 
+    if len(REQUIRED_MEASURE_NAMES) < 37:
+        errors.append(f"Expected at least 37 DAX measures, got {len(REQUIRED_MEASURE_NAMES)}")
     measures_path = tables_dir / "BibliometricsMeasures.tmdl"
     if not measures_path.is_file():
         errors.append("Missing BibliometricsMeasures.tmdl")
@@ -818,6 +1134,8 @@ def validate_generated_package(output_dir: Path) -> list[str]:
             if token not in measures_text:
                 errors.append(f"Missing required DAX measure: {meas_name}")
 
+    if len(REQUIRED_ROLES) != 3:
+        errors.append(f"Expected 3 RLS roles, got {len(REQUIRED_ROLES)}")
     for role_name in REQUIRED_ROLES:
         if not (roles_dir / f"{role_name}.tmdl").is_file():
             errors.append(f"Missing TMDL RLS role: {role_name}")
@@ -861,6 +1179,8 @@ def validate_generated_package(output_dir: Path) -> list[str]:
         except json.JSONDecodeError as exc:
             errors.append(f"Invalid JSON in report/definition.pbir: {exc}")
 
+    if len(PAGES_SPEC) != 5:
+        errors.append(f"Expected 5 PBIR pages, got {len(PAGES_SPEC)}")
     for page_spec in PAGES_SPEC:
         page_name = str(page_spec["name"])
         page_dir = pages_dir / page_name
