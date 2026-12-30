@@ -71,6 +71,15 @@ class Promotion(unittest.TestCase):
     def test_release_calls_match_the_pinned_workflow_contracts(self):
         directory = ROOT / ".github/workflows"
         stages = yaml.safe_load((directory / "pbi-cd-deploy.yml").read_text(encoding="utf-8"))["jobs"]
+        # A PR-only commit can exist locally and disappear after a squash merge.
+        # Both CI callers fetch full history. Check the published base, not the test merge.
+        published = "HEAD"
+        event = os.environ.get("GITHUB_EVENT_NAME")
+        if event in {"pull_request", "merge_group"}:
+            payload = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+            published = (payload["pull_request"]["base"]["sha"] if event == "pull_request"
+                         else payload["merge_group"]["base_sha"])
+            self.assertRegex(published, r"^[0-9a-f]{40}\Z")
         calls = {
             "validate": ("pbi-ci-pr.yml", {"require_projects": True}, {"require_projects": "boolean"}),
             "dev": ("pbi-cd-stage.yml", {"target": "dev"}, {"target": "string"}),
@@ -83,15 +92,16 @@ class Promotion(unittest.TestCase):
                 path, delimiter, revision = job["uses"].partition("@")
                 self.assertEqual(path + delimiter, f"edithatogo/careops/.github/workflows/{filename}@")
                 self.assertRegex(revision, r"^[0-9a-f]{40}\Z")
-                try:
-                    pinned = subprocess.check_output(
-                        ["git", "show", f"{revision}:.github/workflows/{filename}"],
-                        cwd=ROOT, text=True, encoding="utf-8", stderr=subprocess.DEVNULL,
-                    )
-                    self.assertTrue(pinned == (directory / filename).read_text(encoding="utf-8"),
-                                    f"Repin {filename} to its current reviewed definition")
-                except subprocess.CalledProcessError:
-                    pinned = (directory / filename).read_text(encoding="utf-8")
+                ancestry = subprocess.run(
+                    ["git", "merge-base", "--is-ancestor", revision, published], cwd=ROOT, check=False,
+                )
+                self.assertEqual(ancestry.returncode, 0,
+                                 f"Pin {filename} to a commit in published base history (full checkout required)")
+                pinned = subprocess.check_output(
+                    ["git", "show", f"{revision}:.github/workflows/{filename}"], cwd=ROOT,
+                )
+                self.assertTrue(pinned == (directory / filename).read_bytes(),
+                                f"Repin {filename} to its current reviewed definition")
                 callee = yaml.safe_load(pinned)["on"]["workflow_call"]
                 self.assertEqual({key: spec["type"] for key, spec in callee["inputs"].items()}, types)
                 self.assertEqual(job["with"], arguments)

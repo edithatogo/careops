@@ -58,23 +58,23 @@ jobs:
           printf 'This run deploys through **%s**.\n' "$through" >> "$GITHUB_STEP_SUMMARY"
   validate:
     needs: target
-    uses: edithatogo/careops/.github/workflows/pbi-ci-pr.yml@835468f0394fea6c84be341cfd5c0129481b15ba
+    uses: edithatogo/careops/.github/workflows/pbi-ci-pr.yml@730377140c0e5c01bf408fde7bd60371a3d441b0
     with:
       require_projects: true
   dev:
     needs: validate
-    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@835468f0394fea6c84be341cfd5c0129481b15ba
+    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@730377140c0e5c01bf408fde7bd60371a3d441b0
     with:
       target: dev
   uat:
     needs: [target, dev]
     if: needs.target.outputs.through == 'uat' || needs.target.outputs.through == 'prod'
-    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@835468f0394fea6c84be341cfd5c0129481b15ba
+    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@730377140c0e5c01bf408fde7bd60371a3d441b0
     with:
       target: uat
   prod:
     needs: [target, uat]
     if: needs.target.outputs.through == 'prod'
-    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@835468f0394fea6c84be341cfd5c0129481b15ba
+    uses: edithatogo/careops/.github/workflows/pbi-cd-stage.yml@730377140c0e5c01bf408fde7bd60371a3d441b0
     with:
       target: prod
