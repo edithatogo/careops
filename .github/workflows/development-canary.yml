@@ -51,7 +51,13 @@ jobs:
           version: '0.13.5'
           enable-cache: false
       - name: Resolve exact preview candidates without changing the working lock
-        run: python portfolio-scripts/ci_delivery.py lock --preview --output .local/canary/requirements.lock --receipt .local/canary/candidate.json
+        env:
+          UV_CONSTRAINT: .local/canary/minimums.txt
+        run: |
+          # Preview newer tools without downgrading a qualified dependency such as pip-audit.
+          mkdir -p .local/canary
+          sed -E 's/^([a-zA-Z0-9._-]+)==/\1>=/' requirements-ci.txt > "$UV_CONSTRAINT"
+          python portfolio-scripts/ci_delivery.py lock --preview --output .local/canary/requirements.lock --receipt .local/canary/candidate.json
       - name: Install only the resolved hash-locked candidate
         run: python -m pip install --require-hashes -r .local/canary/requirements.lock
       - name: Qualify affected tools and source behaviour
