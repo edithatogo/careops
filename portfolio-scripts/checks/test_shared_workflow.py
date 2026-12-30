@@ -144,7 +144,11 @@ class PolicyIdentity(unittest.TestCase):
         local = jobs['deliver-main']['steps'][0]
         renderer = jobs['build']['steps'][1]
         self.assertEqual(renderer['if'], "github.event_name == 'pull_request'")
-        self.assertIn('poppler-utils', renderer['run'])
+        self.assertIn('--simulate --no-install-recommends install poppler-utils', renderer['run'])
+        self.assertIn('download "${packages[@]}"', renderer['run'])
+        self.assertNotIn('--download-only', renderer['run'])
+        self.assertNotIn('--allow-unauthenticated', renderer['run'])
+        self.assertEqual(renderer, jobs['tests']['steps'][1])
         for name in source_jobs | release_jobs:
             with self.subTest(job=name):
                 job = jobs[name]

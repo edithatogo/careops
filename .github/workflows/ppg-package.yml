@@ -73,7 +73,11 @@ jobs:
                 -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources
                 -o Dir::Etc::sourceparts=-)
           apt-get "${opts[@]}" update
-          apt-get "${opts[@]}" install -y --download-only --no-install-recommends poppler-utils
+          # Simulation resolves dependencies without locking the system dpkg database.
+          LC_ALL=C apt-get "${opts[@]}" --simulate --no-install-recommends install poppler-utils > "$work/plan"
+          mapfile -t packages < <(awk '$1 == "Inst" {print $2}' "$work/plan")
+          test "${#packages[@]}" -gt 0
+          (cd "$work/archives" && apt-get "${opts[@]}" download "${packages[@]}")
           for pkg in "$work"/archives/*.deb; do
             dpkg-deb --extract "$pkg" "$work/root"
           done
