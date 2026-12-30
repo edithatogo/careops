@@ -307,13 +307,13 @@ jobs:
             exit 1
           fi
           if ! dotnet tool list --tool-path "$(dirname "$pac_path")" | awk '
-            tolower($1)=="microsoft.powerapps.cli.tool" && $2=="2.16.1" && tolower($3)=="pac" { found++ }
+            tolower($1)=="microsoft.powerapps.cli.tool" && $2=="2.13.1" && tolower($3)=="pac" { found++ }
             END { exit found==1 ? 0 : 1 }
           '; then
             echo 'The installed PAC tool does not match the exact package pin.'
             exit 1
           fi
-          echo 'Verified offline PAC 2.16.1.'
+          echo 'Verified offline PAC 2.13.1.'
       - name: Verify the focused scorer tests
         run: .venv-careops-ci/bin/python -B -m unittest discover -s .github/scripts -p test_frontier_score.py
       - name: Verify the isolated tool installation and compare real releases
