@@ -211,6 +211,65 @@ def audit_zip(path, *, core_flows=()):
     }
 
 
+def evaluate_review_status_exclusion(records, *, verify_human_review=None):
+    """Exclude unreviewed source-written ReviewStatus='Included' from final reporting.
+
+    Historical human-reviewed decisions remain preserved untouched.
+    """
+    approved = []
+    excluded_source = []
+    held = []
+    for rec in records:
+        status = rec.get("ReviewStatus")
+        origin = rec.get("status_origin", "source_writer")
+        is_human_verified = (
+            origin == "human_reviewer"
+            and callable(verify_human_review)
+            and verify_human_review(rec) is True
+        )
+        if status == "Included" and is_human_verified:
+            approved.append(rec["record_id"])
+        elif status == "Included":
+            excluded_source.append(rec["record_id"])
+        else:
+            held.append(rec["record_id"])
+    return {
+        "approved_reporting": approved,
+        "excluded_unreviewed_source_included": excluded_source,
+        "other_non_included": held,
+        "historical_human_decisions_rewritten": False,
+    }
+
+
+def propose_flow_boundaries(flow_report, *, action_threshold=120):
+    """Propose minimal child-flow/scope boundaries for oversized flows.
+
+    Rejects any core flow carrying premium connector references, even in disabled branches.
+    """
+    core = set(flow_report.get("core_scope", ()))
+    proposals = []
+    rejected_core = []
+    for flow in flow_report.get("flows", ()):
+        name = flow["name"]
+        if name in core and (flow.get("premium_candidates") or flow.get("unqualified_connectors")):
+            rejected_core.append(name)
+        if flow.get("nested_actions", 0) > action_threshold:
+            proposals.append({
+                "flow_name": name,
+                "nested_actions": flow["nested_actions"],
+                "recommended_scopes": ["capture", "pagination", "validation", "commit", "reporting"],
+                "rollback_boundary": "pre_commit_manifest",
+                "native_verified": False,
+            })
+    return {
+        "action_threshold": action_threshold,
+        "refactor_proposals": proposals,
+        "rejected_core_flows": sorted(rejected_core),
+        "core_compliant": not rejected_core,
+        "source_only": True,
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Sanitised, source-only RIMS Power Automate admission audit"

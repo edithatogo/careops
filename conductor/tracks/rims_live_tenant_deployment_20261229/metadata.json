@@ -1,0 +1,16 @@
+{
+  "track_id": "rims_live_tenant_deployment_20261229",
+  "title": "RIMS live tenant deployment, migration and native qualification",
+  "type": "operations",
+  "status": "new",
+  "created": "2026-12-29",
+  "updated": "2026-12-29",
+  "owner": "RIMS native & M365 owner",
+  "module": "careops-rims",
+  "native_acceptance": false,
+  "origin_tracks": [
+    "rims_flow_lake_remediation_20261216",
+    "rims_native_flow_quality_20261110",
+    "rims_medallion_verticals_20261110"
+  ]
+}

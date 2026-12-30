@@ -224,6 +224,35 @@ class FlowAdmissionTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     snapshot.build_flow_inventory_snapshot(bad, **selected)
 
+    def test_review_status_exclusion_preserves_human_decisions(self):
+        records = [
+            {"record_id": "rec-src-1", "ReviewStatus": "Included", "status_origin": "source_writer"},
+            {"record_id": "rec-hum-1", "ReviewStatus": "Included", "status_origin": "human_reviewer"},
+            {"record_id": "rec-pend-1", "ReviewStatus": "NeedsReview", "status_origin": "source_writer"},
+        ]
+        result = audit.evaluate_review_status_exclusion(
+            records, verify_human_review=lambda r: r["record_id"] == "rec-hum-1"
+        )
+        self.assertEqual(result["approved_reporting"], ["rec-hum-1"])
+        self.assertEqual(result["excluded_unreviewed_source_included"], ["rec-src-1"])
+        self.assertEqual(result["other_non_included"], ["rec-pend-1"])
+        self.assertFalse(result["historical_human_decisions_rewritten"])
+
+    def test_propose_flow_boundaries_flags_oversized_and_rejects_premium_core(self):
+        report = {
+            "core_scope": ["CoreWithPremium"],
+            "flows": [
+                {"name": "BigFlow", "nested_actions": 150, "premium_candidates": [], "unqualified_connectors": []},
+                {"name": "SmallFlow", "nested_actions": 20, "premium_candidates": [], "unqualified_connectors": []},
+                {"name": "CoreWithPremium", "nested_actions": 5, "premium_candidates": ["CONNECTOR_shared_commondataserviceforapps"], "unqualified_connectors": []},
+            ],
+        }
+        result = audit.propose_flow_boundaries(report, action_threshold=120)
+        self.assertEqual([p["flow_name"] for p in result["refactor_proposals"]], ["BigFlow"])
+        self.assertEqual(result["rejected_core_flows"], ["CoreWithPremium"])
+        self.assertFalse(result["core_compliant"])
+        self.assertTrue(result["source_only"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,15 @@
+{
+  "schema": "careops-rims.field-product-map/1",
+  "source_id": "GrantConnect",
+  "domain": "funding",
+  "revision": "candidate-v1-unverified-retained-shape",
+  "fields": [
+    {"source_path": "/go_id", "target_field": "go_id", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/ga_id", "target_field": "ga_id", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/agency", "target_field": "agency", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/recipient", "target_field": "recipient", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/value_aud", "target_field": "value_aud", "kinds": ["number", "string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/close_date", "target_field": "close_date", "kinds": ["string"], "cardinality": "one", "transform": "date"},
+    {"source_path": "/record_type", "target_field": "record_type", "kinds": ["string"], "cardinality": "one", "transform": "identity"}
+  ]
+}

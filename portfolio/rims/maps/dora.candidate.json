@@ -1,0 +1,14 @@
+{
+  "schema": "careops-rims.field-product-map/1",
+  "source_id": "DoRA",
+  "domain": "publications",
+  "revision": "candidate-v1-unverified-retained-shape",
+  "fields": [
+    {"source_path": "/activity_id", "target_field": "activity_id", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/doi", "target_field": "doi", "kinds": ["string"], "cardinality": "one", "transform": "doi"},
+    {"source_path": "/title", "target_field": "title", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/affiliations", "target_field": "affiliations", "kinds": ["array"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/publication_date", "target_field": "publication_date", "kinds": ["string"], "cardinality": "one", "transform": "date"},
+    {"source_path": "/source_status", "target_field": "source_status", "kinds": ["string"], "cardinality": "one", "transform": "identity"}
+  ]
+}

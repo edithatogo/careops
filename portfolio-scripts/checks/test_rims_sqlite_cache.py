@@ -72,6 +72,20 @@ class SQLiteTests(unittest.TestCase):
                     verify_committed=lambda manifest: True)
             self.assertFalse((Path(d) / "ambiguous.sqlite").exists())
 
+    def test_benchmark_snapshot_vs_sqlite_reports_parity_and_default(self):
+        with tempfile.TemporaryDirectory() as d:
+            bench = cache.benchmark_snapshot_vs_sqlite(
+                self.bundle, Path(d) / "bench",
+                verify_committed=lambda manifest: True,
+            )
+        self.assertTrue(bench["parity_verified"])
+        self.assertEqual(bench["row_count"], 1)
+        self.assertEqual(bench["recommended_default"], "sharepoint_json")
+        self.assertTrue(bench["sqlite_optional_only"])
+        self.assertFalse(bench["native_authority"])
+        self.assertGreater(bench["json_bytes"], 0)
+        self.assertGreater(bench["sqlite_bytes"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

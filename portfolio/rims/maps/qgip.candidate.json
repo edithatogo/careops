@@ -1,0 +1,14 @@
+{
+  "schema": "careops-rims.field-product-map/1",
+  "source_id": "QGIP",
+  "domain": "funding",
+  "revision": "candidate-v1-unverified-retained-shape",
+  "fields": [
+    {"source_path": "/reference_id", "target_field": "reference_id", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/agency", "target_field": "agency", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/recipient", "target_field": "recipient", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/amount_aud", "target_field": "amount_aud", "kinds": ["number", "string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/approval_date", "target_field": "approval_date", "kinds": ["string"], "cardinality": "one", "transform": "date"},
+    {"source_path": "/programme", "target_field": "programme", "kinds": ["string"], "cardinality": "one", "transform": "identity"}
+  ]
+}

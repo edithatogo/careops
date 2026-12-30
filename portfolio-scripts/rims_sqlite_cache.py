@@ -83,3 +83,50 @@ def materialize(bundle, path, *, verify_committed=None):
     except Exception:
         target.unlink(missing_ok=True)
         raise
+
+
+def benchmark_snapshot_vs_sqlite(bundle, work_dir, *, verify_committed=None):
+    """Benchmark verified JSON snapshot vs optional SQLite STRICT derived copy."""
+    import time
+    import tracemalloc
+
+    directory = Path(work_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    json_path = directory / "snapshot.json"
+    sqlite_path = directory / "cache.sqlite"
+    rows = bundle["rows"]["rows"]
+    raw_json = json.dumps(bundle["rows"], ensure_ascii=False, sort_keys=True).encode("utf-8")
+
+    tracemalloc.start()
+    t0 = time.perf_counter()
+    json_path.write_bytes(raw_json)
+    loaded_json = json.loads(json_path.read_bytes().decode("utf-8"))["rows"]
+    json_ms = round((time.perf_counter() - t0) * 1000, 3)
+    _, json_peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+
+    tracemalloc.start()
+    t1 = time.perf_counter()
+    mat = materialize(bundle, sqlite_path, verify_committed=verify_committed)
+    with sqlite3.connect(sqlite_path) as conn:
+        sqlite_count = conn.execute("SELECT COUNT(*) FROM records").fetchone()[0]
+    sqlite_ms = round((time.perf_counter() - t1) * 1000, 3)
+    _, sqlite_peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+
+    parity = (len(loaded_json) == len(rows) == sqlite_count == mat["row_count"])
+    if not parity:
+        raise CacheRefused("snapshot vs sqlite row count parity mismatch")
+    return {
+        "row_count": sqlite_count,
+        "json_bytes": len(raw_json),
+        "sqlite_bytes": sqlite_path.stat().st_size,
+        "json_elapsed_ms": json_ms,
+        "sqlite_elapsed_ms": sqlite_ms,
+        "json_peak_bytes": json_peak,
+        "sqlite_peak_bytes": sqlite_peak,
+        "parity_verified": True,
+        "recommended_default": "sharepoint_json",
+        "sqlite_optional_only": True,
+        "native_authority": False,
+    }

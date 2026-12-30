@@ -12,6 +12,22 @@ import json
 from pathlib import Path
 
 LAYERS = ("bronze", "silver", "gold", "platinum")
+DOMAINS = (
+    "publications",
+    "people",
+    "organisations",
+    "projects_studies",
+    "funding",
+    "shared",
+)
+DOMAIN_POLICIES = {
+    "publications": ("canonical-publication", "publication", "ConfirmedCHHHS"),
+    "people": ("canonical-person", "person", "ReviewedPersonRecord"),
+    "organisations": ("canonical-organisation", "organisation", "VerifiedOrganisation"),
+    "projects_studies": ("canonical-project-study", "project_study", "VerifiedStudy"),
+    "funding": ("canonical-funding", "funding", "VerifiedFunding"),
+    "shared": ("canonical-shared-provenance", "shared", "VerifiedProvenance"),
+}
 
 
 class ContractViolation(ValueError):
@@ -164,8 +180,11 @@ def silver_record(bronze, *, canonical_id, entity_type, mapping,
 
 
 def gold_record(records, *, product_source_id, view_id, period, alias_version,
-                verify_decision=None, decision_by_id=None):
+                domain="publications", verify_decision=None, decision_by_id=None):
     """Approved output is identifier-only, never private raw attributes."""
+    if domain not in DOMAIN_POLICIES:
+        raise ContractViolation("unknown domain")
+    grain, assertion_type, approved_status = DOMAIN_POLICIES[domain]
     if not isinstance(records, list) or not isinstance(decision_by_id, dict):
         raise ContractViolation("records and current decisions required")
     for value, label in (
@@ -185,8 +204,8 @@ def gold_record(records, *, product_source_id, view_id, period, alias_version,
         decision = decision_by_id.get(key)
         if (
             decision and
-            decision.get("assertion_type") == "publication" and
-            decision.get("status") == "ConfirmedCHHHS" and
+            decision.get("assertion_type") == assertion_type and
+            decision.get("status") == approved_status and
             callable(verify_decision) and
             verify_decision(decision, row) is True
         ):
@@ -213,7 +232,7 @@ def gold_record(records, *, product_source_id, view_id, period, alias_version,
     return {
         "schema_version": "1", "source_id": product_source_id,
         "record_id": view_id + ":" + (period or "all") + ":" + snapshot[:16],
-        "view_id": view_id, "grain": "canonical-publication",
+        "view_id": view_id, "grain": grain,
         "period": period, "rows": approved,
         "source_revisions": sorted(source_revisions),
         "population_counts": counts, "review_status": status,
@@ -256,3 +275,39 @@ def platinum_record(gold, *, intelligence_id, hypothesis, claims,
         "human_release_required": True, "decision_owner": decision_owner,
         "input_gold_revision": gold["snapshot_sha256"],
     }
+
+
+def promote_chain(domain, raw_payload, *, source_id, record_id, canonical_id,
+                  mapping, provider, licence, capture_timestamp,
+                  retention_class, pagination, view_id, period, alias_version,
+                  decision_by_id=None, verify_decision=None, intelligence_id,
+                  hypothesis, methods, uncertainty, evidence_refs, limitations,
+                  decision_owner):
+    """Promote one synthetic/authorised record through Bronze -> Platinum."""
+    if domain not in DOMAIN_POLICIES:
+        raise ContractViolation("unknown domain")
+    entity_type = DOMAIN_POLICIES[domain][1]
+    bronze = bronze_record(
+        source_id, record_id, raw_payload,
+        provider=provider, licence=licence,
+        capture_timestamp=capture_timestamp,
+        retention_class=retention_class, pagination=pagination,
+    )
+    silver = silver_record(
+        bronze, canonical_id=canonical_id,
+        entity_type=entity_type, mapping=mapping,
+    )
+    gold = gold_record(
+        [silver], product_source_id=source_id, view_id=view_id,
+        period=period, alias_version=alias_version, domain=domain,
+        decision_by_id=decision_by_id or {},
+        verify_decision=verify_decision,
+    )
+    platinum = platinum_record(
+        gold, intelligence_id=intelligence_id, hypothesis=hypothesis,
+        claims=[{"metric": f"{domain}_approved", "value": gold["population_counts"]["approved"],
+                 "evidence_refs": list(evidence_refs)}],
+        methods=methods, uncertainty=uncertainty, evidence_refs=list(evidence_refs),
+        limitations=limitations, decision_owner=decision_owner,
+    )
+    return {"bronze": bronze, "silver": silver, "gold": gold, "platinum": platinum}
