@@ -546,7 +546,7 @@
         },
         {
           "path": "modules/careops-ppg/requirements-atlas.lock",
-          "sha256": "5f9976e479acc24dc0991119110839e7ecaeffc3b2dc354cb118f5242222d675",
+          "sha256": "110f9e22c6e1f0a420170c143da08365a72666b80fc726f91fa748d4a77bc1bc",
           "kind": "dependency-declaration"
         },
         {
@@ -631,12 +631,12 @@
         },
         {
           "path": "modules/careops-process/pyproject.toml",
-          "sha256": "c1d47ecacab4410882070ec9ef8a7fbd9f7bc1c507dd7b23311964211a64983c",
+          "sha256": "43bfa1a3a52d9911d7c3183c80ddcd88e3f0ac7c664b5a99a106066cff34aba7",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-process/uv.lock",
-          "sha256": "8658a7a7410f476e8a291412db0bea7918b09b8a0928c6fb22ab7ba587657ecf",
+          "sha256": "c9ed1394fa464f99a7427d4d240fd299a9339c9c664535c944d3af95ba5de1d4",
           "kind": "dependency-declaration"
         },
         {
@@ -6087,7 +6087,7 @@
         {
           "path": "modules/careops-ppg/requirements-atlas.lock",
           "package": "pyarrow",
-          "version": "==26.0.0",
+          "version": "==27.0.0",
           "ecosystem": "pypi"
         },
         {
@@ -7605,7 +7605,7 @@
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "pyarrow",
-          "version": "==26.0.0",
+          "version": "==27.0.0",
           "ecosystem": "pypi"
         },
         {
@@ -7653,7 +7653,7 @@
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "hypothesis",
-          "version": "==6.177.3",
+          "version": "==6.179.0",
           "ecosystem": "pypi"
         },
         {
