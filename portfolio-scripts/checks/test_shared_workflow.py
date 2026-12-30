@@ -133,8 +133,18 @@ class PolicyIdentity(unittest.TestCase):
         self.assertIn('inputs.native-attestation == true', signed['if'])
         self.assertEqual(sum('--deny-self-hosted-runners' in step.get('run', '') for step in signed['steps']), 1)
         label = 'careops-ppg-linux-${{ github.run_id }}-${{ github.run_attempt }}'
+        hosted_push = (
+            "github.event_name == 'push' && github.repository == 'edithatogo/careops' && "
+            "github.ref == 'refs/heads/main' && github.ref_protected && github.event.repository.private == false"
+        )
+        self.assertEqual(
+            ' '.join(workflow['concurrency']['group'].split()),
+            "${{ " + hosted_push + " && 'ppg-package-hosted-main' || "
+            "format('ppg-package-{0}-{1}', github.event_name, github.ref) }}",
+        )
+        self.assertEqual(workflow['concurrency']['cancel-in-progress'], "${{ github.event_name == 'pull_request' }}")
         source_label = (
-            "${{ github.event_name == 'pull_request' && 'ubuntu-latest' || "
+            "${{ (github.event_name == 'pull_request' || (" + hosted_push + ")) && 'ubuntu-latest' || "
             "format('careops-ppg-linux-{0}-{1}', github.run_id, github.run_attempt) }}"
         )
         source_jobs = {'build', 'atlas-python315', 'portable-content', 'tests'}
@@ -143,7 +153,7 @@ class PolicyIdentity(unittest.TestCase):
         source = jobs['build']['steps'][0]
         local = jobs['deliver-main']['steps'][0]
         renderer = jobs['build']['steps'][1]
-        self.assertEqual(renderer['if'], "github.event_name == 'pull_request'")
+        self.assertEqual(renderer['if'], "runner.environment == 'github-hosted'")
         self.assertIn('--simulate --no-install-recommends install poppler-utils', renderer['run'])
         self.assertIn('download "${packages[@]}"', renderer['run'])
         self.assertNotIn('--download-only', renderer['run'])
@@ -168,7 +178,7 @@ class PolicyIdentity(unittest.TestCase):
                     self.assertNotIn('actions/upload-artifact', step.get('uses', ''))
                     self.assertNotIn('gh release ', step.get('run', ''))
         admitted = {
-            'GITHUB_EVENT_NAME': 'push', 'GITHUB_REF': 'refs/heads/main', 'GITHUB_REF_PROTECTED': 'true',
+            'GITHUB_EVENT_NAME': 'workflow_dispatch', 'GITHUB_REF': 'refs/heads/main', 'GITHUB_REF_PROTECTED': 'true',
             'RUNNER_ENVIRONMENT': 'self-hosted', 'RUNNER_OS': 'Linux', 'RUNNER_ARCH': 'X64',
             'GITHUB_RUN_ID': '8', 'GITHUB_RUN_ATTEMPT': '2', 'CAREOPS_PPG_ADMITTED_RUN': '8:2',
         }
@@ -181,7 +191,7 @@ class PolicyIdentity(unittest.TestCase):
             self.assertEqual(result.returncode, expected)
 
         for step in (local, source):
-            for changes, expected in [({}, 0), ({'GITHUB_EVENT_NAME': 'workflow_dispatch'}, 0),
+            for changes, expected in [({}, 0),
                                       ({'RUNNER_ENVIRONMENT': 'github-hosted'}, 1),
                                       ({'RUNNER_ARCH': 'ARM64'}, 0), ({'RUNNER_ARCH': 'ARM'}, 1),
                                       ({'RUNNER_OS': 'Windows'}, 1),
@@ -201,6 +211,29 @@ class PolicyIdentity(unittest.TestCase):
                 'RUNNER_ENVIRONMENT': 'github-hosted', 'RUNNER_OS': 'Linux', 'RUNNER_ARCH': 'X64',
             }
             repo = 'edithatogo/careops'
+            protected = {'GITHUB_EVENT_NAME': 'push', 'GITHUB_REF': 'refs/heads/main',
+                         'GITHUB_REF_PROTECTED': 'true', 'GITHUB_EVENT_PATH': str(path)}
+            public = {'repository': {'full_name': repo, 'private': False}, 'ref': 'refs/heads/main'}
+            path.write_text(json.dumps(public))
+            verify(source, hosted | protected, 0)
+            verify(source, admitted | protected, 1)
+            for changes in ({'GITHUB_REF_PROTECTED': 'false'}, {'GITHUB_REF': 'refs/heads/topic'},
+                            {'GITHUB_EVENT_NAME': 'workflow_dispatch'}, {'RUNNER_ENVIRONMENT': 'self-hosted'},
+                            {'RUNNER_ARCH': 'ARM64'}, {'RUNNER_OS': 'Windows'}):
+                with self.subTest(push=changes):
+                    verify(source, hosted | protected | changes, 1)
+            for wrong in ({'ref': 'refs/heads/topic'}, {'repository': {'full_name': repo}},
+                          {'repository': {'full_name': 'fork/other', 'private': False}}):
+                path.write_text(json.dumps(public | wrong))
+                verify(source, hosted | protected, 1)
+                verify(source, admitted | protected, 1)
+            path.write_text(json.dumps(public | {'repository': {'full_name': repo, 'private': True}}))
+            verify(source, hosted | protected, 1)
+            verify(source, admitted | protected, 0)
+            verify(source, admitted | protected | {'RUNNER_ARCH': 'ARM64'}, 0)
+            verify(source, admitted | protected | {'CAREOPS_PPG_ADMITTED_RUN': '8:1'}, 1)
+            verify(local, admitted | protected, 0)
+            verify(local, hosted | protected, 1)
             for head, base, ref, expected in [
                 (repo, repo, 'main', 0), ('fork/other', repo, 'main', 1),
                 (repo, 'fork/other', 'main', 1), (repo, repo, 'topic', 1),

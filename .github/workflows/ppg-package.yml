@@ -17,7 +17,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ppg-package-${{ github.event_name }}-${{ github.ref }}
+  # Serialize hosted public pushes separately from outstanding local admissions.
+  group: >-
+    ${{ github.event_name == 'push' && github.repository == 'edithatogo/careops' &&
+        github.ref == 'refs/heads/main' && github.ref_protected && github.event.repository.private == false &&
+        'ppg-package-hosted-main' || format('ppg-package-{0}-{1}', github.event_name, github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
@@ -27,7 +31,10 @@ jobs:
     name: Build and exercise the actual portable toolkit package
     # The job condition admits only same-repository PRs to main or protected main.
     runs-on: &ppg_source_runner >-
-      ${{ github.event_name == 'pull_request' && 'ubuntu-latest' ||
+      ${{ (github.event_name == 'pull_request' ||
+           (github.event_name == 'push' && github.repository == 'edithatogo/careops' &&
+            github.ref == 'refs/heads/main' && github.ref_protected && github.event.repository.private == false)) &&
+          'ubuntu-latest' ||
           format('careops-ppg-linux-{0}-{1}', github.run_id, github.run_attempt) }}
     timeout-minutes: 10
     steps:
@@ -52,6 +59,18 @@ jobs:
           push|workflow_dispatch)
             test "$GITHUB_REF" = refs/heads/main
             test "$GITHUB_REF_PROTECTED" = true
+            if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+              jq -e '
+                .repository.full_name == "edithatogo/careops" and
+                .ref == "refs/heads/main" and
+                (.repository.private | type == "boolean")
+              ' "$GITHUB_EVENT_PATH" >/dev/null
+              if jq -e '.repository.private == false' "$GITHUB_EVENT_PATH" >/dev/null; then
+                test "$RUNNER_ENVIRONMENT" = github-hosted
+                test "$RUNNER_ARCH" = X64
+                exit 0
+              fi
+            fi
             test "$RUNNER_ENVIRONMENT" = self-hosted
             case "$RUNNER_ARCH" in X64|ARM64) ;; *) exit 1 ;; esac
             test "${CAREOPS_PPG_ADMITTED_RUN:-}" = "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
@@ -59,8 +78,8 @@ jobs:
           *) exit 1 ;;
         esac
     - &ppg_hosted_renderer
-      name: Prepare the PDF renderer for hosted pull requests
-      if: github.event_name == 'pull_request'
+      name: Prepare the PDF renderer for hosted source checks
+      if: runner.environment == 'github-hosted'
       working-directory: .
       shell: bash
       run: |
