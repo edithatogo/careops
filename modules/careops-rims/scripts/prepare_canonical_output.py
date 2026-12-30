@@ -267,7 +267,7 @@ def build(exporter, writer, *, reporting_month=None, period_policy=None, revisio
         'runAfter': {'Canonical_Rows': ['Succeeded']}}
     year = f"substring(concat({month},'0000000'),0,4)"
     nondigits = year
-    for digit in '0123456789':
+    for digit in map(str, range(10)):
         nondigits = f"replace({nondigits},'{digit}','')"
     valid_month_expression = (f"and(equals(length({month}),7),empty({nondigits}),"
         f"not(equals({year},'0000')),equals(substring(concat({month},'0000000'),4,1),'-'),"
@@ -464,10 +464,14 @@ def repair_paged_export(exporter, *, page_size=100, max_pages=100):
             'Canonical_Page_rows',
             'CANONICAL_CURSOR_NOT_ADVANCING',
         ),
+        'Canonical_Merged_rows': compose(
+            "@union(variables('CanonicalRows'),outputs('Canonical_Page_rows'))",
+            'Canonical_Check_cursor',
+        ),
         'Canonical_Append_rows': {
             'type': 'SetVariable',
-            'inputs': {'name': 'CanonicalRows', 'value': "@union(variables('CanonicalRows'),outputs('Canonical_Page_rows'))"},
-            'runAfter': {'Canonical_Check_cursor': ['Succeeded']},
+            'inputs': {'name': 'CanonicalRows', 'value': "@outputs('Canonical_Merged_rows')"},
+            'runAfter': {'Canonical_Merged_rows': ['Succeeded']},
         },
         'Canonical_Increment_pages': {
             'type': 'IncrementVariable',

@@ -1,0 +1,16 @@
+{
+  "schema": "careops-rims.field-product-map/1",
+  "source_id": "PubMed",
+  "domain": "publications",
+  "revision": "candidate-v1-unverified-retained-shape",
+  "fields": [
+    {"source_path": "/pmid", "target_field": "pmid", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/doi", "target_field": "doi", "kinds": ["string"], "cardinality": "one", "transform": "doi"},
+    {"source_path": "/title", "target_field": "title", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/authors", "target_field": "authors", "kinds": ["array"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/affiliations", "target_field": "affiliations", "kinds": ["array"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/grants", "target_field": "grants", "kinds": ["array"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/mesh_terms", "target_field": "mesh_terms", "kinds": ["array"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/publication_date", "target_field": "publication_date", "kinds": ["string"], "cardinality": "one", "transform": "date"}
+  ]
+}

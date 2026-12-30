@@ -45,7 +45,58 @@ class SourceMapTests(unittest.TestCase):
                 self.assertTrue(set(col["kinds"]).issubset(KINDS))
                 self.assertIn(col["transform"],TRANSFORMS)
                 self.assertIn(col["cardinality"],("one","many"))
-        self.assertEqual(mapped,6)
+        self.assertEqual(mapped,17)
+
+    def test_all_17_candidate_maps_project_synthetic_record(self):
+        import importlib.util
+        occ_spec=importlib.util.spec_from_file_location(
+            "rims_json_occurrences", ROOT/"portfolio-scripts/rims_json_occurrences.py"
+        )
+        occ=importlib.util.module_from_spec(occ_spec)
+        occ_spec.loader.exec_module(occ)
+        prod_spec=importlib.util.spec_from_file_location(
+            "rims_source_products", ROOT/"portfolio-scripts/rims_source_products.py"
+        )
+        prod=importlib.util.module_from_spec(prod_spec)
+        prod_spec.loader.exec_module(prod)
+        manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
+        for row in manifest["source_maps"]:
+            mapping=json.loads((ROOT/row["recipe_path"]).read_text(encoding="utf-8"))
+            sample={}
+            for col in mapping["fields"]:
+                parts=[p for p in col["source_path"].split("/") if p]
+                if any(p=="[]" for p in parts):
+                    continue
+                if col["transform"]=="doi":
+                    val="10.1234/syn-example"
+                elif col["transform"]=="date":
+                    val="2026-12-29"
+                elif col["transform"]=="integer":
+                    val=2026
+                elif "array" in col["kinds"]:
+                    val=[]
+                elif "object" in col["kinds"]:
+                    val={}
+                elif "string" in col["kinds"]:
+                    val="syn-val"
+                elif "boolean" in col["kinds"]:
+                    val=True
+                else:
+                    val=1
+                node=sample
+                for part in parts[:-1]:
+                    node=node.setdefault(part, {})
+                node[parts[-1]]=val
+            import hashlib
+            raw=json.dumps(sample).encode("utf-8")
+            projection=occ.expand(
+                raw, source_id=row["source"], record_id="rec-syn-001",
+                source_sha256=hashlib.sha256(raw).hexdigest(),
+                verify_source=lambda *args: True,
+            )
+            result=prod.project(projection, mapping, verify_map=lambda m: True)
+            self.assertEqual(result["source_id"], row["source"])
+            self.assertFalse(result["native_publish_authorised"])
 
     def test_strict_json_schema_references_are_local(self):
         for filename in ("private-json-occurrences.schema.json",

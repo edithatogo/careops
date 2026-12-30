@@ -1,0 +1,27 @@
+{
+  "schema": "careops-rims.deployment-locations/1",
+  "updated": "2026-12-30",
+  "module": "careops-rims",
+  "power_platform_solution": {
+    "unique_name": "CHHHSRIMSPlatform",
+    "publisher_prefix": "rims",
+    "connection_reference_mode": true,
+    "environment_variables": [
+      "rims_SharePointSiteUrl",
+      "rims_ArchiveRootPath"
+    ]
+  },
+  "storage_alignment": {
+    "target_kind": "shared_careops_team_site",
+    "archive_folder_convention": "/Shared Documents/CareOps RIMS/01 Source archive",
+    "legacy_personal_onedrive_deprecated": true,
+    "storage_profile_ref": "portfolio/rims/platform/storage-profile.json"
+  },
+  "tracking_refs": {
+    "private_binding_ref": "modules/careops-rims/private/config/shared-site-target.json",
+    "flow_reproducibility_map": "portfolio/rims/flows/reproducibility-map.json",
+    "live_deployment_track": "conductor/tracks/rims_live_tenant_deployment_20261229/plan.md",
+    "private_pilot_track": "conductor/tracks/rims_private_data_pilot_acceptance_20261229/plan.md",
+    "off_public_backup_policy": "verified_nas_and_ssd_sha256_archive"
+  }
+}

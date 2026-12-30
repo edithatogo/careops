@@ -56,7 +56,7 @@ def audit(root=None):
     return {
         "schema": "careops-rims.contract-coverage-audit/1",
         "medallion": medallion, "domains": domains,
-        "source_level_bridge_status": "publications_only_synthetic",
+        "source_level_bridge_status": "all_six_domains_synthetic",
         "cross_domain_analytics": "synthetic_descriptive_only",
         "tenant_acceptance": False,
         "all_contracts_fully_implemented": False,

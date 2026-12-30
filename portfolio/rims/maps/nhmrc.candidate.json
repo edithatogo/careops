@@ -1,0 +1,14 @@
+{
+  "schema": "careops-rims.field-product-map/1",
+  "source_id": "NHMRC",
+  "domain": "funding",
+  "revision": "candidate-v1-unverified-retained-shape",
+  "fields": [
+    {"source_path": "/app_id", "target_field": "app_id", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/title", "target_field": "title", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/administering_institution", "target_field": "administering_institution", "kinds": ["string", "object"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/investigators", "target_field": "investigators", "kinds": ["array"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/funding_amount", "target_field": "funding_amount", "kinds": ["number", "string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/award_year", "target_field": "award_year", "kinds": ["integer", "string"], "cardinality": "one", "transform": "integer"}
+  ]
+}

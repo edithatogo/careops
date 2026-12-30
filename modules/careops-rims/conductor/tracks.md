@@ -1,3 +1,16 @@
+## Active execution consolidated — 30 December 2026
+
+> **Single active RIMS queue:** Active execution has been consolidated into the
+> two parent follow-on tracks so nobody has to navigate overlapping module-local
+> registries:
+> - [rims_live_tenant_deployment_20261229](../../../conductor/tracks/rims_live_tenant_deployment_20261229/plan.md)
+> - [rims_private_data_pilot_acceptance_20261229](../../../conductor/tracks/rims_private_data_pilot_acceptance_20261229/plan.md)
+>
+> Canonical deployment locations & Dataverse environment variables:
+> [deployment-locations.json](../../../portfolio/rims/platform/deployment-locations.json).
+> Historical module-local entries below are preserved read-only for provenance
+> and `webfirst_contracts.py` link integrity.
+
 ## Implementation register
 
 Use the [implementation and operations sequence](IMPLEMENTATION_AND_OPERATIONS.md).

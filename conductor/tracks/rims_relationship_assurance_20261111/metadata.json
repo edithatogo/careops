@@ -1,0 +1,12 @@
+{
+  "track_id": "rims_relationship_assurance_20261111",
+  "title": "RIMS publication relationship assurance",
+  "type": "feature",
+  "status": "completed",
+  "created": "2026-11-11",
+  "updated": "2026-12-29",
+  "module": "careops-rims",
+  "native_acceptance": false,
+  "follow_on_track": "rims_private_data_pilot_acceptance_20261229",
+  "source_tests": "135/135 relationship assurance tests (including relationship_assurance_bridge) passed locally on Python 3.15.1"
+}

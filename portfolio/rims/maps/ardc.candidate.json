@@ -1,0 +1,14 @@
+{
+  "schema": "careops-rims.field-product-map/1",
+  "source_id": "ARDC",
+  "domain": "organisations",
+  "revision": "candidate-v1-unverified-retained-shape",
+  "fields": [
+    {"source_path": "/id", "target_field": "ardc_id", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/key", "target_field": "source_key", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/name", "target_field": "name", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/identifiers", "target_field": "identifiers", "kinds": ["array", "object"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/relationships", "target_field": "relationships", "kinds": ["array"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/updated_date", "target_field": "updated_date", "kinds": ["string"], "cardinality": "one", "transform": "date"}
+  ]
+}

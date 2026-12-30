@@ -1,0 +1,14 @@
+{
+  "schema": "careops-rims.field-product-map/1",
+  "source_id": "MRFF",
+  "domain": "funding",
+  "revision": "candidate-v1-unverified-retained-shape",
+  "fields": [
+    {"source_path": "/grant_id", "target_field": "grant_id", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/initiative", "target_field": "initiative", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/recipient_organisation", "target_field": "recipient_organisation", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/funding_amount", "target_field": "funding_amount", "kinds": ["number", "string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/award_date", "target_field": "award_date", "kinds": ["string"], "cardinality": "one", "transform": "date"},
+    {"source_path": "/record_type", "target_field": "record_type", "kinds": ["string"], "cardinality": "one", "transform": "identity"}
+  ]
+}
