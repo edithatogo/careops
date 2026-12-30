@@ -146,7 +146,7 @@ def configured_connections(service, project):
     return {model.path: binding for model in models}
 
 
-def verify_and_refresh(service, project, ids, connections=None):
+def verify_and_refresh(service, project, ids, connections=None, *, standard=False):
     for model in project.models:
         actual = service.item("datasets", ids[model.path])
         if guid(actual["id"]) != ids[model.path] or actual["name"] != model.name:
@@ -163,7 +163,8 @@ def verify_and_refresh(service, project, ids, connections=None):
     for model in project.models:
         print(f"Refreshing {model.name}", flush=True)
         dataset = ids[model.path]
-        models[model.name] = {"id": dataset, "refresh_id": service.refresh(dataset), "status": "Completed"}
+        refresh_id = service.refresh(dataset, standard=standard)
+        models[model.name] = {"id": dataset, "refresh_id": refresh_id, "status": "Completed"}
     return models
 
 
@@ -190,12 +191,14 @@ def main():
     with power_bi() as service:
         service.check_targets("datasets", project.models)
         service.check_targets("reports", project.reports)
+        standard = service.standard_refresh(args.environment)
+        print("Using standard refresh" if standard else "Using enhanced refresh", flush=True)
         connections = configured_connections(service, project)
         try:
             ids = publish(project, args.src, args.environment, service, ROOT / "parameter.yml", backend=args.backend)
         except publish_errors as error:
             raise RuntimeError(f"Fabric publish failed ({type(error).__name__}). Inspect the last reported item.") from None
-        models = verify_and_refresh(service, project, ids, connections)
+        models = verify_and_refresh(service, project, ids, connections, standard=standard)
         receipt = {"workspace": service.workspace, "environment": args.environment, "revision": revision, "models": models}
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.manifest.parent, delete=False) as stream:
