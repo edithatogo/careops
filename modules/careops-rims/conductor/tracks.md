@@ -2,7 +2,9 @@
 
 > **Single active RIMS queue:** Active execution has been consolidated into the
 > two parent follow-on tracks so nobody has to navigate overlapping module-local
-> registries:
+> registries (sequenced product-first **Waves A–D**: `RM-P01`–`RM-P06` + `RM-M01`–`RM-M16`,
+> covering ALM packaging, snapshot-backed Power BI Pro refresh, native DAX
+> bibliometrics & pyBibX temporal theming):
 > - [rims_live_tenant_deployment_20261229](../../../conductor/tracks/rims_live_tenant_deployment_20261229/plan.md)
 > - [rims_private_data_pilot_acceptance_20261229](../../../conductor/tracks/rims_private_data_pilot_acceptance_20261229/plan.md)
 >
