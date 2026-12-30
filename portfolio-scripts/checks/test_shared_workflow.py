@@ -133,27 +133,90 @@ class PolicyIdentity(unittest.TestCase):
         self.assertIn('inputs.native-attestation == true', signed['if'])
         self.assertEqual(sum('--deny-self-hosted-runners' in step.get('run', '') for step in signed['steps']), 1)
         label = 'careops-ppg-linux-${{ github.run_id }}-${{ github.run_attempt }}'
-        preflight = jobs['build']['steps'][0]
-        for name, job in jobs.items():
-            if name != 'attest-package':
-                with self.subTest(job=name):
+        source_label = (
+            "${{ github.event_name == 'pull_request' && 'ubuntu-latest' || "
+            "format('careops-ppg-linux-{0}-{1}', github.run_id, github.run_attempt) }}"
+        )
+        source_jobs = {'build', 'atlas-python315', 'portable-content', 'tests'}
+        release_jobs = {'deliver-main', 'verify-main-candidate'}
+        self.assertEqual(set(jobs), source_jobs | release_jobs | {'attest-package'})
+        source = jobs['build']['steps'][0]
+        local = jobs['deliver-main']['steps'][0]
+        renderer = jobs['build']['steps'][1]
+        self.assertEqual(renderer['if'], "github.event_name == 'pull_request'")
+        self.assertIn('--simulate --no-install-recommends install poppler-utils', renderer['run'])
+        self.assertIn('download "${packages[@]}"', renderer['run'])
+        self.assertNotIn('--download-only', renderer['run'])
+        self.assertNotIn('--allow-unauthenticated', renderer['run'])
+        self.assertEqual(renderer, jobs['tests']['steps'][1])
+        for name in source_jobs | release_jobs:
+            with self.subTest(job=name):
+                job = jobs[name]
+                self.assertTrue(all('sudo ' not in step.get('run', '') for step in job['steps']))
+                if name in release_jobs:
                     self.assertEqual(job['runs-on'], label)
-                    self.assertEqual(job['steps'][0], preflight)
-                    self.assertTrue(all('sudo ' not in step.get('run', '') for step in job['steps']))
+                    self.assertEqual(job['steps'][0], local)
+                    continue
+                self.assertEqual(' '.join(job['runs-on'].split()), source_label)
+                self.assertEqual(job['steps'][0], source)
+                self.assertEqual(job.get('permissions', workflow['permissions']), {'contents': 'read'})
+                if name in ('build', 'tests'):
+                    self.assertEqual(job['steps'][1], renderer)
+                for step in job['steps']:
+                    if step.get('uses', '').startswith('actions/checkout@'):
+                        self.assertIs(step['with']['persist-credentials'], False)
+                    self.assertNotIn('actions/upload-artifact', step.get('uses', ''))
+                    self.assertNotIn('gh release ', step.get('run', ''))
         admitted = {
+            'GITHUB_EVENT_NAME': 'push', 'GITHUB_REF': 'refs/heads/main', 'GITHUB_REF_PROTECTED': 'true',
             'RUNNER_ENVIRONMENT': 'self-hosted', 'RUNNER_OS': 'Linux', 'RUNNER_ARCH': 'X64',
             'GITHUB_RUN_ID': '8', 'GITHUB_RUN_ATTEMPT': '2', 'CAREOPS_PPG_ADMITTED_RUN': '8:2',
         }
-        for changes, expected in [({}, 0), ({'RUNNER_ENVIRONMENT': 'github-hosted'}, 1),
-                                  ({'RUNNER_ARCH': 'ARM64'}, 0), ({'RUNNER_ARCH': 'ARM'}, 1),
-                                  ({'CAREOPS_PPG_ADMITTED_RUN': '8:1'}, 1),
-                                  ({'CAREOPS_PPG_ADMITTED_RUN': ''}, 1)]:
-            with self.subTest(changes=changes):
-                result = subprocess.run(
-                    ['bash', '-s'], input=preflight['run'], text=True,
-                    env=admitted | changes, timeout=5, check=False,
-                )
-                self.assertEqual(result.returncode, expected)
+
+        def verify(step, environment, expected):
+            result = subprocess.run(
+                ['bash', '-s'], input=step['run'], text=True,
+                env={'PATH': os.environ['PATH']} | environment, timeout=5, check=False,
+            )
+            self.assertEqual(result.returncode, expected)
+
+        for step in (local, source):
+            for changes, expected in [({}, 0), ({'GITHUB_EVENT_NAME': 'workflow_dispatch'}, 0),
+                                      ({'RUNNER_ENVIRONMENT': 'github-hosted'}, 1),
+                                      ({'RUNNER_ARCH': 'ARM64'}, 0), ({'RUNNER_ARCH': 'ARM'}, 1),
+                                      ({'RUNNER_OS': 'Windows'}, 1),
+                                      ({'CAREOPS_PPG_ADMITTED_RUN': '9:2'}, 1),
+                                      ({'CAREOPS_PPG_ADMITTED_RUN': '8:1'}, 1),
+                                      ({'CAREOPS_PPG_ADMITTED_RUN': ''}, 1)]:
+                with self.subTest(step=step['name'], changes=changes):
+                    verify(step, admitted | changes, expected)
+        for changes in ({'GITHUB_REF_PROTECTED': 'false'}, {'GITHUB_REF': 'refs/heads/topic'},
+                        {'GITHUB_EVENT_NAME': 'pull_request_target'}, {'GITHUB_EVENT_NAME': 'pull_request'}):
+            verify(source, admitted | changes, 1)
+
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'event.json'
+            hosted = {
+                'GITHUB_EVENT_NAME': 'pull_request', 'GITHUB_EVENT_PATH': str(path),
+                'RUNNER_ENVIRONMENT': 'github-hosted', 'RUNNER_OS': 'Linux', 'RUNNER_ARCH': 'X64',
+            }
+            repo = 'edithatogo/careops'
+            for head, base, ref, expected in [
+                (repo, repo, 'main', 0), ('fork/other', repo, 'main', 1),
+                (repo, 'fork/other', 'main', 1), (repo, repo, 'topic', 1),
+            ]:
+                path.write_text(json.dumps({
+                    'repository': {'full_name': repo},
+                    'pull_request': {'head': {'repo': {'full_name': head}},
+                                     'base': {'repo': {'full_name': base}, 'ref': ref}},
+                }))
+                with self.subTest(head=head, base=base, ref=ref):
+                    verify(source, hosted, expected)
+                if expected == 0:
+                    for changes in ({'RUNNER_ARCH': 'ARM64'}, {'RUNNER_OS': 'Windows'},
+                                    {'RUNNER_ENVIRONMENT': 'self-hosted'}):
+                        verify(source, hosted | changes, 1)
+                    verify(local, hosted, 1)
         reviewed_event = (
             "github.repository == 'edithatogo/careops' && "
             "((github.event_name == 'pull_request' && "

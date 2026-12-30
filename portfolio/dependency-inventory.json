@@ -91,7 +91,7 @@
         },
         {
           "path": ".github/workflows/development-canary.yml",
-          "sha256": "6d2b44b521a42ea94f85e978a387c9e6f1694abfb27be578a56cb609af1ad7a0",
+          "sha256": "8c6655191398811d193ccb5eb8aa4212dffc560b554a9ee8ee2ad03dbe7f36d6",
           "kind": "workflow"
         },
         {
@@ -196,7 +196,7 @@
         },
         {
           "path": ".github/workflows/ppg-package.yml",
-          "sha256": "8eb5167d4e2ac1e19e6b6e17186fbf620ae352a33f8efe427b8ab2bf544a4ae0",
+          "sha256": "bf0154b594e969be8371d47f8fe7f00fc792a612980bb28acda8f6b769d718e4",
           "kind": "workflow"
         },
         {
@@ -481,7 +481,7 @@
         },
         {
           "path": "modules/careops-improvement/pyproject.toml",
-          "sha256": "46ab17ce31839dd3010816d29db0e7773d4f5a6f51464bdc5f100dc36baaaa0f",
+          "sha256": "cfcd47e3b0c4c89050d485d09d373668f90f503040ede2d52c131e1e43f9bdb6",
           "kind": "dependency-declaration"
         },
         {
@@ -5223,7 +5223,7 @@
         {
           "path": "modules/careops-improvement/pyproject.toml",
           "package": "python",
-          "version": "==3.15.3",
+          "version": "==3.15.1",
           "ecosystem": "runtime"
         },
         {
