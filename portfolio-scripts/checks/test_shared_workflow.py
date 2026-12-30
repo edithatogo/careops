@@ -79,45 +79,54 @@ class PackageDestination(unittest.TestCase):
 
 
 class PolicyIdentity(unittest.TestCase):
-    def test_conflict_observer_keeps_owner_events_and_unfiltered_harness(self):
+    def test_conflict_observers_split_owner_and_harness_events(self):
         workflows = ROOT / ".github/workflows"
         harness = yaml.safe_load((workflows / "harness.yml").read_text())
-        observer = yaml.safe_load((workflows / "merge-conflict-reconcile.yml").read_text())
         harness_events = harness.get("on", harness.get(True))
+        self.assertEqual(harness["name"], "Harness gate")
         self.assertIn("pull_request", harness_events)
         self.assertFalse(harness_events["pull_request"])
-        events = observer.get("on", observer.get(True))
-        self.assertEqual(harness["name"], "Harness gate")
-        self.assertEqual(
-            events,
+
+        # Keep the owner-only path independent of bot activity. No PR-target
+        # subscription may reach the provider's actor check on either path.
+        self.check_observer(
+            "merge-conflict-reconcile.yml",
             {
-                "pull_request_target": {"types": ["opened", "reopened", "synchronize"]},
-                "workflow_run": {"workflows": [harness["name"]], "types": ["completed"]},
                 "push": {"branches": ["main"]},
                 "schedule": [{"cron": "23 3 * * *"}],
                 "workflow_dispatch": None,
             },
+            "github.actor == github.repository_owner && "
+            "github.triggering_actor == github.repository_owner",
         )
+        self.check_observer(
+            "merge-conflict-harness.yml",
+            {"workflow_run": {"workflows": [harness["name"]], "types": ["completed"]}},
+            "github.event_name == 'workflow_run' && "
+            "github.event.workflow_run.name == 'Harness gate' && "
+            "github.event.workflow_run.path == '.github/workflows/harness.yml' && "
+            "github.event.workflow_run.head_repository.id == github.event.repository.id && "
+            "(github.actor == github.repository_owner || github.actor == 'renovate[bot]') && "
+            "(github.triggering_actor == github.actor || github.triggering_actor == github.repository_owner)",
+        )
+
+    def check_observer(self, filename, events, guard):
+        observer = yaml.safe_load((ROOT / ".github/workflows" / filename).read_text())
+        self.assertEqual(set(observer) - {"on", True}, {"name", "permissions", "concurrency", "jobs"})
+        self.assertEqual(observer.get("on", observer.get(True)), events)
         self.assertEqual(observer["permissions"], {"contents": "read", "pull-requests": "read"})
+        self.assertEqual(
+            observer["concurrency"],
+            {"group": "merge-conflict-reconciliation", "cancel-in-progress": False},
+        )
         self.assertEqual(set(observer["jobs"]), {"reconcile"})
         job = observer["jobs"]["reconcile"]
         # Pin the full expression so an extra OR cannot bypass an ownership check.
-        expected = (
-            "(github.event_name != 'pull_request_target' || "
-            "(github.actor == github.repository_owner && "
-            "github.triggering_actor == github.repository_owner && "
-            "github.event.pull_request.user.login == github.repository_owner && "
-            "github.event.pull_request.head.repo.id == github.event.repository.id)) && "
-            "(github.event_name != 'workflow_run' || "
-            "(github.event.workflow_run.name != 'Merge conflict reconciliation' && "
-            "github.event.workflow_run.name != 'Estate merge conflict reconciliation' && "
-            "github.event.workflow_run.name != 'Reusable merge conflict reconciliation'))"
-        )
-        self.assertEqual(" ".join(job["if"].split()), expected)
+        self.assertEqual(" ".join(job["if"].split()), guard)
         self.assertEqual(set(job), {"if", "uses", "with"})
         self.assertEqual(set(job["with"]), {"standards_revision"})
         pin = job["with"]["standards_revision"]
-        self.assertRegex(pin, r"^[0-9a-f]{40}$")
+        self.assertEqual(pin, "06cbb4d763719f0ef00ea22b519c9f496482b8de")
         self.assertEqual(
             job["uses"],
             f"edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@{pin}",
