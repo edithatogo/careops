@@ -540,7 +540,7 @@ Only well-defined source-only components currently have an implementation; no en
 ## RIMS follow-on operational and pilot tracks — 29 December 2026
 
 - [ ] **Track: RIMS live tenant deployment, migration and native qualification**
-  *Link: [./tracks/rims_live_tenant_deployment_20261229/index.md](./tracks/rims_live_tenant_deployment_20261229/index.md)* — live M365, Power Automate, SharePoint, Power BI, PAC, and roadmap tasks deferred from `rims_flow_lake_remediation_20261216`, `rims_native_flow_quality_20261110`, and `rims_medallion_verticals_20261110`.
+  *Link: [./tracks/rims_live_tenant_deployment_20261229/index.md](./tracks/rims_live_tenant_deployment_20261229/index.md)* — live M365, Power Automate, SharePoint, Power BI Pro, PAC, and product-first modernisation roadmap **Waves A–C** (`RM-M01`–`RM-M06`, `RM-M09`–`RM-M16`, `RM-P01`–`RM-P02`, `RM-P05`–`RM-P06`: pruning, ALM packaging, snapshot-backed refresh, native DAX bibliometrics & pyBibX temporal theming).
 
 - [ ] **Track: RIMS private data profiling, rights qualification and pilot acceptance**
-  *Link: [./tracks/rims_private_data_pilot_acceptance_20261229/index.md](./tracks/rims_private_data_pilot_acceptance_20261229/index.md)* — real 17-source private capture profiling, rights sign-off, live Power BI lineage, and two-cycle relationship pilot deferred from `rims_full_data_utilisation_20261110` and `rims_relationship_assurance_20261111`.
+  *Link: [./tracks/rims_private_data_pilot_acceptance_20261229/index.md](./tracks/rims_private_data_pilot_acceptance_20261229/index.md)* — 17-source profiling (`[x]`), rights sign-off, live Power BI lineage, two-cycle relationship pilot, and **Wave D** (`RM-P03`–`RM-P04`, `RM-M07`–`RM-M08`: curated researcher directory, operational funding hub, RLS/small-cell suppression, mobile PBIR layouts).

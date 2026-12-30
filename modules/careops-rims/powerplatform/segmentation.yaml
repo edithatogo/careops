@@ -1,0 +1,25 @@
+schema_version: 1
+solution_unique_name: CHHHSRIMSPlatform
+publisher_unique_name: CHHHSRIMS
+publisher_prefix: rims
+option_value_prefix: 95485
+
+planes:
+  plane1_default:
+    solution: CHHHSRIMSPlatform
+    managed_in_downstream: false
+    prohibited_component_types: [1, 20, 70, 91, 92, 95]
+    environment_variables:
+      - rims_SharePointSiteUrl
+      - rims_ArchiveRootPath
+    connection_references:
+      - rims_sharedsharepointonline
+      - rims_sharedoffice365
+      - rims_sharedcommondataserviceforapps
+  plane2_managed_promotion:
+    solution: CHHHSRIMSPlatform
+    managed_in_downstream: true
+    environments:
+      dev: https://example-dev.crm6.dynamics.com
+      qa: https://example-qa.crm6.dynamics.com
+      prod: https://example-prod.crm6.dynamics.com

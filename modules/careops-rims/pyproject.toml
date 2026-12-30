@@ -1,0 +1,13 @@
+[project]
+name = "careops-rims"
+version = "0.1.0"
+description = "Research Information Management System contracts, collectors, and Power BI PBIP source"
+requires-python = ">=3.15"
+license = "Apache-2.0"
+dependencies = [
+    "jsonschema",
+    "defusedxml",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

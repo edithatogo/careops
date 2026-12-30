@@ -1,0 +1,29 @@
+{
+  "EnvironmentVariables": [
+    {
+      "SchemaName": "rims_SharePointSiteUrl",
+      "Value": ""
+    },
+    {
+      "SchemaName": "rims_ArchiveRootPath",
+      "Value": ""
+    }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "rims_sharedsharepointonline",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+    },
+    {
+      "LogicalName": "rims_sharedoffice365",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+    },
+    {
+      "LogicalName": "rims_sharedcommondataserviceforapps",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+    }
+  ]
+}
