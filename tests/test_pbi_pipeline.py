@@ -70,7 +70,19 @@ class Promotion(unittest.TestCase):
 
     def test_release_calls_match_the_pinned_workflow_contracts(self):
         directory = ROOT / ".github/workflows"
-        stages = yaml.safe_load((directory / "pbi-cd-deploy.yml").read_text(encoding="utf-8"))["jobs"]
+        release = yaml.safe_load((directory / "pbi-cd-deploy.yml").read_text(encoding="utf-8"))
+        stages = release["jobs"]
+        self.assertEqual(set(release["on"]), {"push", "workflow_dispatch"})
+        self.assertEqual(release["on"]["push"]["branches"], ["main"])
+        self.assertEqual(release["permissions"], {"contents": "read"})
+        self.assertNotIn("env", release)
+        self.assertEqual(set(stages), {"target", "validate", "publish", "dev", "uat", "prod"})
+        self.assertEqual(stages["validate"]["needs"], "target")
+        self.assertEqual(stages["uat"]["needs"], ["target", "dev"])
+        self.assertEqual(stages["uat"]["if"],
+                         "needs.target.outputs.through == 'uat' || needs.target.outputs.through == 'prod'")
+        self.assertEqual(stages["prod"]["needs"], ["target", "uat"])
+        self.assertEqual(stages["prod"]["if"], "needs.target.outputs.through == 'prod'")
         # A PR-only commit can exist locally and disappear after a squash merge.
         # Both CI callers fetch full history. Check the published base, not the test merge.
         published = "HEAD"
@@ -82,7 +94,6 @@ class Promotion(unittest.TestCase):
             self.assertRegex(published, r"^[0-9a-f]{40}\Z")
         calls = {
             "validate": ("pbi-ci-pr.yml", {"require_projects": True}, {"require_projects": "boolean"}),
-            "dev": ("pbi-cd-stage.yml", {"target": "dev"}, {"target": "string"}),
             "uat": ("pbi-cd-stage.yml", {"target": "uat"}, {"target": "string"}),
             "prod": ("pbi-cd-stage.yml", {"target": "prod"}, {"target": "string"}),
         }
@@ -105,8 +116,38 @@ class Promotion(unittest.TestCase):
                 callee = yaml.safe_load(pinned)["on"]["workflow_call"]
                 self.assertEqual({key: spec["type"] for key, spec in callee["inputs"].items()}, types)
                 self.assertEqual(job["with"], arguments)
-                self.assertFalse(job.get("secrets"))
-                self.assertFalse(callee.get("secrets"))
+                self.assertNotIn("secrets", job)
+                self.assertNotIn("secrets", callee)
+
+        # The published stage is the reviewed template for both direct dev jobs.
+        # Only their environment, main guard, display names and dependencies differ.
+        template = yaml.safe_load((directory / "pbi-cd-stage.yml").read_bytes())["jobs"]
+        auth = {"AZURE_CLIENT_ID", "AZURE_TENANT_ID", "AZURE_CLIENT_SECRET"}
+        for name, source, dependency in (("publish", "publish", "validate"), ("dev", "dax", "publish")):
+            with self.subTest(dev_job=name):
+                expected = template[source]
+                expected["name"] = "dev / " + expected["name"]
+                expected["needs"] = dependency
+                expected["if"] = "github.ref == 'refs/heads/main' && github.ref_protected"
+                expected["environment"] = "dev"
+                expected["steps"][-1]["env"]["TARGET"] = "dev"
+                self.assertEqual(stages[name], expected)
+                keys = auth | ({"WORKFORCE_SOURCE_SITE", "WORKFORCE_SOURCE_FOLDER"} if name == "publish" else set())
+                for key in keys:
+                    self.assertEqual(stages[name]["steps"][-1]["env"][key], "${{ secrets." + key + " }}")
+                self.assertEqual(json.dumps(stages[name]).count("secrets."), len(keys))
+        self.assertEqual(stages["dev"]["steps"][-1]["env"].get("REFRESH_RECEIPT"),
+                         "${{ needs.publish.outputs.receipt }}")
+
+    def test_missing_dev_identity_stops_before_authentication(self):
+        identity = {name: uid() for name in ("AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET")}
+        for missing in identity:
+            with (self.subTest(missing=missing), patch.dict(os.environ, {**identity, missing: ""}, clear=True),
+                  patch("azure.identity.ClientSecretCredential") as credential):
+                with self.assertRaisesRegex(ValueError, missing):
+                    with pbi_service.power_bi():
+                        self.fail("An incomplete identity must stop the publisher")
+                credential.assert_not_called()
 
 
 class Discovery(unittest.TestCase):
@@ -190,7 +231,8 @@ class Discovery(unittest.TestCase):
                 active = deploy.parameter_plan(project, rules, stage)["find_replace"]
                 self.assertEqual({rule["replace_value"][stage] for rule in active},
                                  {"$ENV:WORKFORCE_SOURCE_SITE", "$ENV:WORKFORCE_SOURCE_FOLDER"})
-        for name, value in [("WORKFORCE_SOURCE_SITE", "https://example.org/sites/dev"),
+        for name, value in [("WORKFORCE_SOURCE_SITE", ""), ("WORKFORCE_SOURCE_FOLDER", ""),
+                            ("WORKFORCE_SOURCE_SITE", "https://example.org/sites/dev"),
                             ("WORKFORCE_SOURCE_SITE", "https://example.sharepoint.com/sites/dev?token=fixture"),
                             ("WORKFORCE_SOURCE_FOLDER", "../folder")]:
             with (self.subTest(name=name, value=value), patch.dict(os.environ, {**bindings, name: value}),
