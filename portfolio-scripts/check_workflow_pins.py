@@ -6,6 +6,21 @@ from pathlib import Path
 import yaml
 
 
+def security_pin(root: Path) -> str:
+    """Return only the validated SHA for the workflow's Git history checks."""
+    caller = root / '.github/workflows/security.yml'
+    callee = '.github/workflows/reusable-source-security.yml'
+    try:
+        job = yaml.safe_load(caller.read_text())['jobs']['security']
+        revision = job['with']['policy-revision']
+    except (KeyError, TypeError, yaml.YAMLError) as exc:
+        raise ValueError('security.yml must declare the shared security job and its policy revision.') from exc
+    if (not isinstance(revision, str) or not re.fullmatch(r'[0-9a-f]{40}', revision)
+            or job.get('uses') != f'edithatogo/careops/{callee}@{revision}'):
+        raise ValueError('security.yml must pin the shared workflow and policy to the same immutable commit.')
+    return revision
+
+
 def check(root: Path) -> list[str]:
     problems = []
     for path in sorted((root / '.github/workflows').glob('*')):
@@ -33,7 +48,14 @@ def check(root: Path) -> list[str]:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path('.'))
+    parser.add_argument('--print-security-pin', action='store_true', help='Validate and print the CareOps security SHA')
     args = parser.parse_args()
+    if args.print_security_pin:
+        try:
+            print(security_pin(args.root))
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from exc
+        raise SystemExit(0)
     errors = check(args.root)
     if errors:
         raise SystemExit('\n'.join(errors))

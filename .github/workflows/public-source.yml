@@ -50,6 +50,7 @@ jobs:
           test "$CAREOPS_PPG_ADMITTED_RUN" = "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
           submodules: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -57,6 +58,7 @@ jobs:
         with:
           python-version: '3.15.1'
       - name: Select verified repository-local Python
+        id: helper
         env:
           SELECTED_PYTHON: ${{ steps.python_runtime.outputs.python-path }}
           EXPECTED_PYTHON: '3.15.1'
@@ -81,3 +83,30 @@ jobs:
       - run: python -m unittest discover -s portfolio-scripts/checks -p test_incidents_composition.py -v
       - name: Verify the optional Sim source contract boundary
         run: python -m unittest discover -s portfolio-scripts/checks -p test_sim_composition.py -v
+      # A broken reusable reference can prevent every job in security.yml from starting.
+      - name: Verify the security workflow pin against published history
+        if: ${{ !cancelled() && steps.helper.outcome == 'success' }}
+        env:
+          PUBLISHED_BASE: ${{ github.event.pull_request.base.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          awk '
+            /^[a-zA-Z0-9][a-zA-Z0-9_.-]*==/ { keep=($0~/^pyyaml==/); matched+=keep }
+            keep && !/^ *#/ { print }
+            END { if(matched!=1) exit 3 }
+          ' requirements-ci.lock > "$RUNNER_TEMP/pin-check.lock"
+          python -I -m pip install --require-hashes --no-deps -r "$RUNNER_TEMP/pin-check.lock"
+          pin=$(python -I portfolio-scripts/check_workflow_pins.py --print-security-pin)
+          [[ "$pin" =~ ^[0-9a-f]{40}$ && "$PUBLISHED_BASE" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$(git cat-file -t "$pin")" != commit ]] ||
+             ! git merge-base --is-ancestor "$pin" "$PUBLISHED_BASE"; then
+            echo 'security.yml must pin a commit already in the published base history.' >&2
+            exit 1
+          fi
+          entry=$(git ls-tree "$pin" -- .github/workflows/reusable-source-security.yml)
+          if [[ ! "$entry" =~ ^100(644|755)[[:space:]]blob[[:space:]] ]]; then
+            echo 'The pinned commit lacks the reusable source security workflow.' >&2
+            exit 1
+          fi
+          echo 'The shared security workflow and policy use a published base commit.'
