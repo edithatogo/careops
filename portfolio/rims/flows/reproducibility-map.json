@@ -1,0 +1,567 @@
+{
+  "schema": "careops-rims.flow-reproducibility-map/1",
+  "snapshot_date": "2026-12-29",
+  "total_flows": 46,
+  "all_reproducible": true,
+  "backup_location_note": "Full raw definitions are stored in gitignored private RIMS ops storage under 2026-12-29-live-remediation/reproducible-archive/.",
+  "flows": [
+    {
+      "display_name": "CHHHS RIMS - GrantConnect ready register",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/additional/grantconnect-ready-register.source.json"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "7d73dce60a7b2c3fef7bea803ca1449724ad830107e1740b4b98843ec7f15bec",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS - GrantConnect RSS - Manual Bootstrap",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/additional/grantconnect-rss-bootstrap.source.json"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "6a14234b0763904630e79fc7d7ab45febd5dcc9f4ce6a617a5e2c325733a1ba7",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS - Reconciliation Exception Review",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "a6853072d6734f0d9f4de892f62e921965f2bca7f16e1e709a0d715c13186885",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Calendar | Classification signal",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/additional/calendar-classification-signal.source.json"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "be010b4ef4de024e07c3b9f3f7901b665afc2267ba637099534846c22f23cb3a",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Calendar | Deadline signal",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/additional/calendar-deadline-signal.source.json"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "57bf393496720a2b46852fc16301263703c4671b2438be18abf6dfbac71b1964",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Calendar | Live subscriptions",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/additional/calendar-subscriptions.source.json",
+        "modules/careops-rims/scripts/prepare_live_grants_calendar.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "207dceaee526131f361b67aaa5a7bf35ead33ada469f34a8286ea3b1790bbfeb",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Calendar | Preference signal",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/additional/calendar-preference-signal.source.json"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "0abf491e4c9682c7837a184e9db1c9cfbba2bee8939efab752ffc5da972dacd4",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Crossref | Incremental DOI enrichment",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/additional/crossref-incremental-doi.source.json"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "aa7638abd37c8fc5c5078f5a497aa3b33292ac6a836085be217e6695f42d39a0",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Crossref | Targeted DOI enrichment",
+      "classification": "stopped_superseded",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": "CHHHS RIMS | Crossref | Incremental DOI enrichment",
+      "repo_refs": [
+        "modules/careops-rims/scripts/prepare_crossref_targeted.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "c8a53a432669a9a5edac0255997bd6507432c3f2352f1cae8d0b68de39fbcc51",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Data spaces | ARC award source collection",
+      "classification": "paused_remediation",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "modules/careops-rims/scripts/prepare_arc_source_collection.py",
+        "modules/careops-rims/scripts/prepare_collector_resilience.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "9ccb4e86f29bc9a05bf9a09c19b21d3ec529e791d2e824c8882f81109831edc3",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Data spaces | Crossref notice collection",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "modules/careops-rims/scripts/prepare_crossref_batches.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "b4f076915dfdbf88c593c99c71c99ab5c94f7684f506798c2faee40ab67c39ce",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Data spaces | DoRA publication source collection",
+      "classification": "paused_remediation",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "modules/careops-rims/scripts/prepare_dora_publication_collection.py",
+        "modules/careops-rims/scripts/prepare_dora_pacing.py",
+        "modules/careops-rims/scripts/prepare_collector_resilience.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "b76b72a781fdf885bdebcfe0a44bad17819abfe777fda89064cebba13d900a7e",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Data spaces | MRFF workbook collection",
+      "classification": "paused_remediation",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "modules/careops-rims/scripts/prepare_mrff_source_access_guard.py",
+        "modules/careops-rims/scripts/prepare_collector_resilience.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "0a61be3037afe9ec0a65e5a608dacfef86cdfc360221cc5e86e00b99dc1289c4",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Data spaces | PubMed source collection",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "e6a9387cf722e8ffc6843909d62c3715b89c569d1a3e9dea4621dea8fdd36eb2",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Funding | Watchlist upsert",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/solution/funding-watchlist-upsert.source.json"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "bd026c98144869a8efa1f0b78052379471b6d5d1cd32629b823bcf70f8710982",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Grants | Business notifications",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/additional/grants-business-notifications.source.json",
+        "modules/careops-rims/scripts/prepare_grants_business_notifications.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "263d00d78c9691ebc607c1e6d53841eb5047767678772755234f833d16a2b168",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Grants | Cloud worker qualification",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "d8e828c5f193fc3d7c7c28c42b857164911ff3fe08785f1678c4b6d2de589bad",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Grants | GrantConnect RSS bounded capture",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "f9d24657a9010ad9903ddf80865f2dd2c0b7e88f7a9bf95eb020fabc8062a54e",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Grants | Live email worker",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/additional/grants-email-worker.source.json"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "061755cb6408f5c4dd64770cfec40bcab7b3ee0f0a3502fb2f422e60907d4a01",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | OpenCitations DOI count enrichment",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "328e675d44d04d0d39478ef90bad6e5404431f09109163471041f2c261148bf6",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | OpenCitations DOI metadata enrichment",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "4e11473f4180b10211d962b504daa52116297d144b77e0286059b1c2bc8d587b",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | OpenCitations incoming citation links",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "bdc51a5f8268e01e628d90703c9578c18a23c2a61d18ddf94da1868465d4b16d",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Projects | DoRA activity register upsert",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/solution/dora-activity-registry-upsert.source.json"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "a1620d28c40c9c43ec476a93d1100aa2744865d0eea7bddbc5c8e2876071c437",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Publications | Delivery monitor",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Suspended",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "modules/careops-rims/scripts/prepare_delivery_monitor_flow.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "5627471170f72b3d69792ec86d383cae351bd0c87fd1983f794fa51f094cee5a",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Publications | Lens enrichment",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "1d2722661b406da7803f2e96f95350f8779a72cf04d16c2e82070c86504031bf",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Publications | Open-access paper archive",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "48691286330cd47d06301245fb7051c2ba283b8ff0db2eac8975e07786a4d123",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Publications | Register export",
+      "classification": "paused_remediation",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "modules/careops-rims/scripts/prepare_canonical_output.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "9f6fc80bce8ea2bc471822b4402ed6e6f2ea02984ec04662e79c88fd8b3c7781",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Publications | Register ingestion and enrichment",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "dead9f3c3f5ec3a6682ccd54c5896a3e4334cbe00f30a0d80fa4793cdd8285c4",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Publications | Semantic Scholar enrichment",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "b6dc647cd1ea11ac88db00fb28d580f53cf7df3c898fec16b0c7ecb8687644ce",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Publications | Test weekly digest",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "modules/careops-rims/scripts/prepare_digest_production_recovery.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "1f8545a09b4e3573e0fccc8c28d665037f93aa37cd2757cb18ce3c1fd1c056bb",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Studies | ANZCTR fresh-session export qualification 20261028",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "1b0e7abd39c960aee230e3bcfc9e24cd1d92c66cd4cd6cb2b94328c215a1acd8",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Studies | ANZCTR source capture",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "13019cbe0c12eb488d4e799371086cc130ff1abbd2b0287e05532a72905a07a0",
+      "reproducible": true
+    },
+    {
+      "display_name": "CHHHS RIMS | Studies | WHO ICTRP public CSV export",
+      "classification": "stopped_production_standby",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "portfolio/rims/flows/additional/who-ictrp-public-csv.source.json"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "58def2c5002681265869ae6f35243be950ea7fe475fcef9456d56c4ed52137c7",
+      "reproducible": true
+    },
+    {
+      "display_name": "RIMS - Apply reviewed internal grant deadlines",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "baf2d844888174d160b2b67efbd1afeed1d4d2bf3bfdb6a3aac081d91af4ff87",
+      "reproducible": true
+    },
+    {
+      "display_name": "RIMS - Track internal grant applications",
+      "classification": "active_production",
+      "state_at_snapshot": "Started",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "c990dd2665456a83674bb78de3d9a105b6f94a57019660d5ef24a1f0cf8eb6c1",
+      "reproducible": true
+    },
+    {
+      "display_name": "RIMS E01-H04 isolated durable replay 20261104",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "d25456f3477e72878102a23052adba92a45f1ee17d3c77445c87e1df1e80561e",
+      "reproducible": true
+    },
+    {
+      "display_name": "RIMS E01-H04 isolated storage setup 20261104",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "7d663e80bda235474e951b2c317892056a0132756edebfdf627f4bbba4821f40",
+      "reproducible": true
+    },
+    {
+      "display_name": "RIMS E01-H04 synthetic row-envelope qualification 20261104",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "ae69ab60939bbbd70fb15f3c602e8f611812c13c83deace1e5592b0b8b09ddf6",
+      "reproducible": true
+    },
+    {
+      "display_name": "RIMS E09 no-send thread mapping qualification",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "74281d8b7d1b8cef2139d7a64b6896b221683af052cf49b72fc053be3ca8f276",
+      "reproducible": true
+    },
+    {
+      "display_name": "RIMS | ARC bounded archive recovery qualification 20261105",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "modules/careops-rims/scripts/prepare_arc_recovery_qualification.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "0dfd08dd49dd914f33957eeb6d79660a93b552d4547d0d57253d77d0b6f2534c",
+      "reproducible": true
+    },
+    {
+      "display_name": "RIMS | Collector archive recovery batch 20261105",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "modules/careops-rims/scripts/prepare_collector_archive_recovery.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "a634fd81501760de208ed44b04455d9159480d519c3485d2f165fb4944fad72e",
+      "reproducible": true
+    },
+    {
+      "display_name": "RIMS | Runtime qualification 20261103 | clinicaltrials",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "b92ca2dfd0dd66fcc149ba4f3509ca20d98d5e815267854a8780cfc83a13bb55",
+      "reproducible": true
+    },
+    {
+      "display_name": "RIMS | Runtime qualification 20261103 | datacite",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "417ddcff951f5e0aa10c157c2eec798c77c74443c189b3b89a68722a5ae87c48",
+      "reproducible": true
+    },
+    {
+      "display_name": "RIMS | Runtime qualification 20261103 | PubMed retry policy",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "7285ced8d5297e044c9b4a2a5f7d9d2394c146c3a309722e72fa897e1f489921",
+      "reproducible": true
+    },
+    {
+      "display_name": "TEST_ONLY_G04_MRFF_TIMEOUT_20261028",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [],
+      "backup_present": true,
+      "private_backup_sha256": "3c870c1b3dde272e34eea234bf9c5ff58fbcb5adf1f40839c75a0a64e691baad",
+      "reproducible": true
+    },
+    {
+      "display_name": "TEST_ONLY_G0708_20261028 downstream qualification",
+      "classification": "stopped_test_qualification",
+      "state_at_snapshot": "Stopped",
+      "in_solution": false,
+      "superseded_by": null,
+      "repo_refs": [
+        "modules/careops-rims/scripts/prepare_grants_isolated_downstream.py"
+      ],
+      "backup_present": true,
+      "private_backup_sha256": "be2a23c4ba21ffae100993ac5a4e24daf74dbfa4d3c86488344378878853c52f",
+      "reproducible": true
+    }
+  ]
+}

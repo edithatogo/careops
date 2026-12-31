@@ -45,20 +45,40 @@ class Service:
             scope = FABRIC + "/.default" if fabric else SCOPE
             root = FABRIC + "/v1" if fabric else self.root
             token = self.credential.get_token(scope).token
-            return self.session.request(method, root + "/" + path, headers={"Authorization": f"Bearer {token}"},
+            url = root + "/" + path if path else root
+            return self.session.request(method, url, headers={"Authorization": f"Bearer {token}"},
                                         timeout=(10, 60), allow_redirects=False, **kwargs)
         except (AzureError, RequestException) as error:
             raise RuntimeError(f"{'Fabric' if fabric else 'Power BI'} {method} failed ({type(error).__name__})") from None
 
     @staticmethod
-    def expect(response, *codes):
+    def expect(response, *codes, operation=None):
         if response.status_code not in codes:
-            raise RuntimeError(f"Service returned HTTP {response.status_code}")
+            message = f"Service returned HTTP {response.status_code}"
+            if operation:
+                message += f" during {operation}"
+            if (response.status_code in {401, 403} and
+                    response.headers.get("X-PowerBI-Error-Info") == "ServicePrincipalIsNotAllowedByTenantAdminSwitch"):
+                message += ". The tenant setting denies service principal access"
+            raise RuntimeError(message)
+
+    def standard_refresh(self, environment):
+        """Select the dev refresh protocol from the exact workspace before any write."""
+        if environment != "dev":
+            return False
+        response = self.request("GET", "")
+        self.expect(response, 200, operation="Power BI workspace lookup")
+        workspace = response.json()
+        if (not isinstance(workspace, dict) or str(workspace.get("id")).lower() != self.workspace
+                or not isinstance(workspace.get("isOnDedicatedCapacity"), bool)
+                or workspace.get("isReadOnly", False) is not False):
+            raise RuntimeError("Cannot verify the writable dev workspace and its capacity")
+        return not workspace["isOnDedicatedCapacity"]
 
     def sharepoint_connection(self, connection_id, site):
         connection_id = guid(connection_id)
         response = self.request("GET", "connections/" + connection_id, fabric=True)
-        self.expect(response, 200)
+        self.expect(response, 200, operation="Fabric connection lookup")
         record = response.json()
         details = record.get("connectionDetails", {})
         if (record.get("id") != connection_id or record.get("connectivityType") != "ShareableCloud"
@@ -114,7 +134,7 @@ class Service:
 
     def check_targets(self, collection, items):
         response = self.request("GET", collection)
-        self.expect(response, 200)
+        self.expect(response, 200, operation=f"Power BI {collection} inventory")
         expected = {item.name.casefold(): item.name for item in items}
         seen = set()
         for existing in response.json()["value"]:
@@ -134,7 +154,7 @@ class Service:
         while True:
             params = {"continuationToken": token} if token else {}
             response = self.request("GET", collection, fabric=True, params=params)
-            self.expect(response, 200)
+            self.expect(response, 200, operation="Fabric items inventory")
             body = response.json()
             for entry in body["value"]:
                 item = expected.get((entry["type"], entry["displayName"].casefold()))
@@ -227,10 +247,25 @@ class Service:
         seconds = max(1, int(delay)) if delay.isdigit() else 10
         pause(min(seconds, max(0, deadline - clock())))
 
-    def refresh(self, dataset_id, *, timeout=3600, pause=time.sleep, clock=time.monotonic):
+    @staticmethod
+    def history_status(body, refresh_id):
+        # A newly accepted request can be absent from history for the first few reads.
+        rows = body.get("value") if isinstance(body, dict) else None
+        if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+            raise RuntimeError("Invalid refresh history")
+        matches = [row for row in rows if str(row.get("requestId")).lower() == refresh_id]
+        if not matches:
+            return "Unknown"
+        if len(matches) != 1 or matches[0].get("refreshType") != "ViaApi":
+            raise RuntimeError("Refresh history did not identify one standard API request")
+        return matches[0].get("status")
+
+    def refresh(self, dataset_id, *, standard=False, timeout=3600, pause=time.sleep, clock=time.monotonic):
         path = f"datasets/{guid(dataset_id)}/refreshes"
-        response = self.request("POST", path, json={"type": "full", "commitMode": "transactional", "retryCount": 0})
-        self.expect(response, 202)
+        # Service principals do not use notifyOption. Shared capacity rejects enhanced options.
+        payload = {} if standard else {"type": "full", "commitMode": "transactional", "retryCount": 0}
+        response = self.request("POST", path, json=payload)
+        self.expect(response, 202, operation="Power BI refresh submission")
         location = response.headers.get("Location")
         request_id = response.headers.get("x-ms-request-id")
         if location:
@@ -246,16 +281,17 @@ class Service:
         else:
             raise RuntimeError("Refresh accepted without a correlation ID. Inspect refresh history before rerunning.")
         print(f"Polling refresh {refresh_id}", flush=True)
+        poll_path = path if standard else f"{path}/{refresh_id}"
         deadline = clock() + timeout
         while clock() < deadline:
-            poll = self.request("GET", f"{path}/{refresh_id}")
+            poll = self.request("GET", poll_path)
             if poll.status_code not in {429, 503}:
-                self.expect(poll, 200, 202)
-                body = poll.json()
-                status = body.get("status")
+                self.expect(poll, 200, 202, operation="Power BI refresh polling")
+                status = self.history_status(poll.json(), refresh_id) if standard else poll.json().get("status")
                 if poll.status_code == 200 and status == "Completed":
                     return refresh_id
                 if status not in {"Unknown", "NotStarted", "Queued", "InProgress", "Running"}:
-                    raise RuntimeError(f"Refresh {refresh_id} ended with status {status!r}")
+                    reason = status if status in {"Failed", "Cancelled", "Disabled"} else "unexpected status"
+                    raise RuntimeError(f"Refresh {refresh_id} ended with {reason}")
             self.wait_for_read(poll, deadline, clock, pause)
         raise RuntimeError(f"Timed out waiting for refresh {refresh_id}. Inspect that operation before rerunning.")

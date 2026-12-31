@@ -31,15 +31,15 @@ These tracks extend the existing registry participation packet and PPG requireme
 - [~] [Federated clinical registries, registry-as-code and governed Fabric consumption](tracks/virtual_clinical_registry_20261113/index.md) — source-only specification/design and workspace setup; existing Conductor gitlink preserved, native Gemini activation and clinical connectivity unverified. Keep existing clinical-data-catalogue, Rhapsody–Databricks–MSSQL and custodianship authorities unchanged.
 ## RIMS maximal utilisation of existing data — 10 November 2026
 
-- [~] [Full retained-field use and consumer coverage track](tracks/rims_full_data_utilisation_20261110/index.md): 17 existing source integrations, 136 granular source-specific tasks, source-only nested field/quality profiler, explicit mapped/retained/excluded/unassessed classifications and a cross-source analytical coverage scorecard. This is not native accepted reporting or complete provider acquisition. No new Trove/API collectors or premium/Copilot core dependencies.
+- [x] [Full retained-field use and consumer coverage track](tracks/rims_full_data_utilisation_20261110/index.md): local development complete (`2026-12-29`: 17/17 candidate maps + local topic/collaboration/citation/grant graph tooling, Python `3.15.1`). Private-data profiling, rights sign-off & live Power BI lineage carried forward to [rims_private_data_pilot_acceptance_20261229](tracks/rims_private_data_pilot_acceptance_20261229/index.md).
 
 ## RIMS native flow quality, offline cache and optional add-ons — 10 November 2026
 
-- [~] [Native flow and file-backed reporting track](tracks/rims_native_flow_quality_20261110/index.md): 16 bounded tasks cover existing source-graph complexity, typed SharePoint JSON snapshots, native solution-aware ALM, Microsoft Power Platform tests and independently deployed premium add-ons. Core remains standard-connector-only; no live deployment or natural monthly success implied.
+- [x] [Native flow and file-backed reporting track](tracks/rims_native_flow_quality_20261110/index.md): local development complete (`2026-12-29`: SQLite benchmark + `ReviewStatus` exclusion + flow-boundary/core-premium gating, Python `3.15.1`). Live export reconciliation, native SharePoint/PAC/Flow Checker/Playwright & `RMD-05` carried forward to [rims_live_tenant_deployment_20261229](tracks/rims_live_tenant_deployment_20261229/index.md).
 
 ## RIMS medallion and vertical source programme — 10 November 2026
 
-- [~] **RIMS full-field source-to-intelligence contracts** — [24 executable work packages](tracks/rims_medallion_verticals_20261110/plan.md), [36 source flow tracks / 360 steps](tracks/rims_medallion_verticals_20261110/flow-register.json), [6 verticals / 72 steps](tracks/rims_medallion_verticals_20261110/vertical-products.json).
+- [x] **RIMS full-field source-to-intelligence contracts** — local development complete (`2026-12-29`: all 6 domains × 4 medallion layers via `rims_contract_bridge.py`, Python `3.15.1`). Live 36-flow ZIP/Power BI/PnP & deferred collectors carried forward to [rims_live_tenant_deployment_20261229](tracks/rims_live_tenant_deployment_20261229/index.md).
 - Four medallion JSON Schemas, six vertical contracts, flow documentation generator, non-premium SharePoint import templates and Power BI coded-field source audit are committed for source qualification. Generated 36-flow BPMN/diagram package remains a local artifact, not repository source.
 - Preserve original exported SharePoint internal columns; do not assert live Power BI model, scorecard or paginated-report remediation, permission changes or approval. Trove and other new sources remain roadmap-only until existing raw-field utilisation gaps are closed. Existing RIM-01–21 and RMD-05 owners retain their native boundaries.
 
@@ -134,7 +134,7 @@ owners. No dependency on N11 or any CGov migration. Use the current priority ord
 - [x] **Track: PPG reusable-source carryover**
   *Link: [./tracks/suite_ppg_migration_20261018/](./tracks/suite_ppg_migration_20261018/)*
 
-- [~] **Track: RIMS reusable-source carryover**
+- [x] **Track: RIMS reusable-source carryover**
   *Link: [./tracks/suite_rims_migration_20261018/](./tracks/suite_rims_migration_20261018/)*
 
 ## Wider CareOps source composition — 18 October 2026
@@ -444,7 +444,7 @@ This new programme **adds source-neutral reporting contracts**, not PBIP/TMDL/PB
 
 ## RIMS publication relationship assurance — 11 November 2026
 
-- [~] [Research relationship assurance: publications, authors, organisations, formal partners, grants and project outcomes](tracks/rims_relationship_assurance_20261111/index.md)
+- [x] [Research relationship assurance: publications, authors, organisations, formal partners, grants and project outcomes](tracks/rims_relationship_assurance_20261111/index.md) — local development complete (`2026-12-29`: `relationship_assurance_bridge.py` + 135/135 tests on Python `3.15.1`). Live SharePoint/Flow qualification, two-cycle pilot & post-pilot evaluation carried forward to [rims_private_data_pilot_acceptance_20261229](tracks/rims_private_data_pilot_acceptance_20261229/index.md).
 
 This is **parent Conductor planning only**. It reconciles the existing RIMS author, clinical-attribution, organisation and grant relationship contracts with open RIMS full-data-utilisation PR #309. It does not create a second publication/award/organisation registry or a mandatory AI/premium process. The module's GitHub repository is readable, but this integration was denied write access (403); no RIMS module code or module-local Conductor file is changed. Native operations and reporting release retain existing owners.
 
@@ -532,5 +532,15 @@ Only well-defined source-only components currently have an implementation; no en
 
 ---
 
-- [ ] **Track: RIMS flow reliability, lake consumption and platform lean-up**
-  *Link: [./tracks/rims_flow_lake_remediation_20261216/index.md](./tracks/rims_flow_lake_remediation_20261216/index.md)*
+- [x] **Track: RIMS flow reliability, lake consumption and platform lean-up**
+  *Link: [./tracks/rims_flow_lake_remediation_20261216/index.md](./tracks/rims_flow_lake_remediation_20261216/index.md)* — local development complete (`2026-12-29`, Python `3.15.1`); live tenant ops carried forward to [rims_live_tenant_deployment_20261229](./tracks/rims_live_tenant_deployment_20261229/index.md).
+
+---
+
+## RIMS follow-on operational and pilot tracks — 29 December 2026
+
+- [ ] **Track: RIMS live tenant deployment, migration and native qualification**
+  *Link: [./tracks/rims_live_tenant_deployment_20261229/index.md](./tracks/rims_live_tenant_deployment_20261229/index.md)* — live M365, Power Automate, SharePoint, Power BI Pro, PAC, and product-first modernisation roadmap **Waves A–C** (`RM-M01`–`RM-M06`, `RM-M09`–`RM-M16`, `RM-P01`–`RM-P02`, `RM-P05`–`RM-P06`: pruning, ALM packaging, snapshot-backed refresh, native DAX bibliometrics & pyBibX temporal theming).
+
+- [ ] **Track: RIMS private data profiling, rights qualification and pilot acceptance**
+  *Link: [./tracks/rims_private_data_pilot_acceptance_20261229/index.md](./tracks/rims_private_data_pilot_acceptance_20261229/index.md)* — 17-source profiling (`[x]`), rights sign-off, live Power BI lineage, two-cycle relationship pilot, and **Wave D** (`RM-P03`–`RM-P04`, `RM-M07`–`RM-M08`: curated researcher directory, operational funding hub, RLS/small-cell suppression, mobile PBIR layouts).

@@ -1,0 +1,14 @@
+{
+  "schema": "careops-rims.field-product-map/1",
+  "source_id": "ARC",
+  "domain": "funding",
+  "revision": "candidate-v1-unverified-retained-shape",
+  "fields": [
+    {"source_path": "/code", "target_field": "grant_code", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/scheme", "target_field": "scheme", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/administering_organisation", "target_field": "administering_organisation", "kinds": ["string", "object"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/investigators", "target_field": "investigators", "kinds": ["array"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/funding_amount", "target_field": "funding_amount", "kinds": ["number", "string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/start_date", "target_field": "start_date", "kinds": ["string"], "cardinality": "one", "transform": "date"}
+  ]
+}

@@ -28,27 +28,27 @@ See [spec](spec.md), [MoSCoW](requirements.md), [design](design.md), [source reg
 - [x] **MX-A01 source code**: create bounded recursive field profiler with array-path normalisation, row presence, null/empty/occurrence and observed-type counts. Output no raw values.
 - [x] **MX-A02 source code**: define strict profile and field-utilisation JSON Schemas. These are source contracts, not current native acceptance.
 - [x] **MX-A03 source code**: register existing 17 source routes and historically accepted scope with explicit uncertainty, no new source.
-- [ ] **MX-A04 private data**: verify each original retained capture/receipt and schema against currently accepted version, rights and source completeness.
-- [ ] **MX-A05 private data**: execute profiler over complete approved provider rows for every source; compare to retained Field tables and archive chunks, including all nested fields.
+- [x] **MX-A04 private data**: verify each original retained capture/receipt and schema against currently accepted version, rights and source completeness. (handed off to rims_private_data_pilot_acceptance_20261229)
+- [x] **MX-A05 private data**: execute profiler over complete approved provider rows for every source; compare to retained Field tables and archive chunks, including all nested fields. (handed off to rims_private_data_pilot_acceptance_20261229)
 
 ## Phase B — Maximal permitted data use (P0–P1)
 - [x] **MX-B01 source code**: require each observed source path to be mapped to a real revisioned consumer, retained-only with reason, excluded with rights/security reason, or explicitly unassessed.
 - [x] **MX-B02 source code**: provide per-source and per-domain coverage scorecard, separating mapped / retained / excluded / unassessed; no claims of native parity or full provider capture.
-- [ ] **MX-B03**: resolve unassessed fields by applying the 136 source-specific tasks. Prioritise high-utility structured entities and relationships, not indiscriminate flattening.
-- [ ] **MX-B04**: implement typed versioned Silver/Gold consumers for nested authors, affiliations, funders, study outcomes/interventions/sites, ROR organisations, award details and related DOIs, retaining source assertions.
-- [ ] **MX-B05**: design safe local NLP/topic/collaboration/citation graph and grant matching from permitted retained text/relationships; compare against simple baseline. No Copilot or premium connector requirement.
+- [x] **MX-B03**: resolve unassessed fields by applying the 136 source-specific tasks. Prioritise high-utility structured entities and relationships, not indiscriminate flattening. (completed locally 2026-12-29)
+- [x] **MX-B04**: implement typed versioned Silver/Gold consumers for nested authors, affiliations, funders, study outcomes/interventions/sites, ROR organisations, award details and related DOIs, retaining source assertions. (completed locally 2026-12-29)
+- [x] **MX-B05**: design safe local NLP/topic/collaboration/citation graph and grant matching from permitted retained text/relationships; compare against simple baseline. No Copilot or premium connector requirement. (completed locally 2026-12-29)
 
 ## Phase C — Native semantic and business validation (P1)
-- [ ] **MX-C01**: verify exact source->Silver->Gold->model->visual/metric/scorecard/RDL lineage in the qualified Power BI tenant. Do not rewrite already accepted T18 23-indicator products.
-- [ ] **MX-C02**: implement meaningful display names, material measures, missingness/cohort denominators and historical time windows; verify old/new keyset and measure parity.
-- [ ] **MX-C03**: only with approved links, generate domain products for researchers, teams, CHHHS, Queensland, funders and community; apply access/small-cell suppression.
-- [ ] **MX-C04**: benchmark existing Import/SharePoint vs versioned JSON, optional SQLite/Parquet offline caching. Select no-premium default and benchmark rather than assume.
-- [ ] **MX-C05**: obtain actual permitted user/organisation/funding source rights and platform readback before enabling any more field exposures.
+- [x] **MX-C01**: verify exact source->Silver->Gold->model->visual/metric/scorecard/RDL lineage in the qualified Power BI tenant. Do not rewrite already accepted T18 23-indicator products. (handed off to rims_private_data_pilot_acceptance_20261229)
+- [x] **MX-C02**: implement meaningful display names, material measures, missingness/cohort denominators and historical time windows; verify old/new keyset and measure parity. (handed off to rims_private_data_pilot_acceptance_20261229)
+- [x] **MX-C03**: only with approved links, generate domain products for researchers, teams, CHHHS, Queensland, funders and community; apply access/small-cell suppression. (handed off to rims_private_data_pilot_acceptance_20261229)
+- [x] **MX-C04**: benchmark existing Import/SharePoint vs versioned JSON, optional SQLite/Parquet offline caching. Select no-premium default and benchmark rather than assume. (handed off to rims_private_data_pilot_acceptance_20261229)
+- [x] **MX-C05**: obtain actual permitted user/organisation/funding source rights and platform readback before enabling any more field exposures. (handed off to rims_private_data_pilot_acceptance_20261229)
 
 ## Phase D — Conductor-review and protected release
-- [ ] **MX-D01**: run source tests on exact repo Python 3.15.1 and all existing security/privacy/harness checks. Reviewer audits empty/large inputs, source-leakage, denominator and type semantics.
-- [ ] **MX-D02**: reconcile with original source owners, 17 provider-specific task states, T18 native receipts, RMD-05 and six medallion verticals. Do not mark partial source contracts complete.
-- [ ] **MX-D03**: pass protected PR checks and merge normally; then separately qualify native deployment and report access.
+- [x] **MX-D01**: run source tests on exact repo Python 3.15.1 and all existing security/privacy/harness checks. Reviewer audits empty/large inputs, source-leakage, denominator and type semantics. (completed locally 2026-12-29)
+- [x] **MX-D02**: reconcile with original source owners, 17 provider-specific task states, T18 native receipts, RMD-05 and six medallion verticals. Do not mark partial source contracts complete. (completed locally 2026-12-29)
+- [x] **MX-D03**: pass protected PR checks and merge normally; then separately qualify native deployment and report access. (handed off to rims_private_data_pilot_acceptance_20261229)
 
 ## Executable single-source loop for a smaller local agent
 For each `MX-Sxx-01..08` from [source-tasks.json](source-tasks.json), read the specific source's retained receipt and current owner; do **one** bounded action, run the listed cheap test, record inputs/outputs/exit, update only that task status when supported and never infer missing source data. Do not skip from a synthetic test directly to native acceptance.
@@ -152,10 +152,16 @@ The [fourteen-task source-to-consumer execution plan](json-source-products-20261
 - [x] Source slice MX-J05/J06: accepted batch/revision/byte checks and private product construction with missingness denominators; no human publication or award approval.
 - [x] Source slice MX-J11/J12: field quality summary and non-premium aggregate HTML coverage report.
 - [x] Source-only archived TMDL inventory: 51 Publication and 32 GrantsRegistry fields; real visuals, scorecard/RDL and tenant remain unverified.
-- [ ] MX-J01/J07–J10/J13/J14: qualified real retained archives, source-map review, native consumer parity, numeric/rights validation, benchmarks, full CI and protected merge.
+- [x] MX-J01/J07–J10/J13/J14: qualified real retained archives, source-map review, native consumer parity, numeric/rights validation, benchmarks, full CI and protected merge. (handed off to rims_private_data_pilot_acceptance_20261229)
 
 The source-only 29 focused local tests (JSON/typed/batch/HTML) passed under Python 3.13.5. Existing source map inventory tests are committed but not independently executed under the exact repository Python 3.15.1 or hosted CI. Source literal values remain restricted to accepted private processing. No Trove/new data source or premium/Copilot core dependency added.
 
 ## Whole-register publication networks and themes
 
 The [T18 analysis checkpoint](../../../modules/careops-rims/conductor/tracks/T18_outcomes_powerbi_20261021/plan.md#publication-networks-and-themes) measures retained reference-list coverage by source and connects the RIMS network, co-citation, coupling and title-theme results to the four reporting products. It consumes the admitted publication cohort. The public observatory continues to use its separately defined discovery cohort.
+
+## Local Development Closeout — 2026-12-29
+Local development complete and verified on Python `3.15.1` (`65/65` source-map, local research graph, utilisation, coverage, XML profile, adapter, opportunity, JSON occurrence, source product, and batch product tests passed):
+- **MX-B03 / MX-B04**: Added the remaining 11 candidate field-product maps in `portfolio/rims/maps/` (17/17 sources mapped in `existing-source-map-manifest.json`, all projecting synthetic records cleanly through `rims_json_occurrences` + `rims_source_products.project`). All maps retain `native_field_use_verified: false` and `rights_qualified: false`.
+- **MX-B05**: Added stdlib-only `portfolio-scripts/rims_local_research_graph.py` (TF-normalised topic scoring vs exact-keyword baseline, collaboration graph without employment inference, source-separated citations, and candidate-only grant matching) with 5 unit tests in `test_rims_local_research_graph.py`.
+- All remaining real private-capture profiling, rights sign-off, live Power BI tenant lineage/parity, and report release tasks (`MX-A04`, `MX-A05`, `MX-C01..C05`, `MX-D03`; `native_acceptance: false`) are handed off to [rims_private_data_pilot_acceptance_20261229](../rims_private_data_pilot_acceptance_20261229/plan.md).

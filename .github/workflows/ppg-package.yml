@@ -17,7 +17,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ppg-package-${{ github.event_name }}-${{ github.ref }}
+  # Serialize hosted public pushes separately from outstanding local admissions.
+  group: >-
+    ${{ github.event_name == 'push' && github.repository == 'edithatogo/careops' &&
+        github.ref == 'refs/heads/main' && github.ref_protected && github.event.repository.private == false &&
+        'ppg-package-hosted-main' || format('ppg-package-{0}-{1}', github.event_name, github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
@@ -25,20 +29,82 @@ jobs:
       run:
         working-directory: modules/careops-ppg
     name: Build and exercise the actual portable toolkit package
-    # Register with only this label so an isolated runner cannot pick up other jobs.
-    runs-on: &ppg_local_linux 'careops-ppg-linux-${{ github.run_id }}-${{ github.run_attempt }}'
+    # The job condition admits only same-repository PRs to main or protected main.
+    runs-on: &ppg_source_runner >-
+      ${{ (github.event_name == 'pull_request' ||
+           (github.event_name == 'push' && github.repository == 'edithatogo/careops' &&
+            github.ref == 'refs/heads/main' && github.ref_protected && github.event.repository.private == false)) &&
+          'ubuntu-latest' ||
+          format('careops-ppg-linux-{0}-{1}', github.run_id, github.run_attempt) }}
     timeout-minutes: 10
     steps:
-    - &ppg_runner_preflight
-      name: Verify local runner admission
+    - &ppg_source_preflight
+      name: Verify source runner and event before checkout
       shell: bash
       working-directory: .
       run: |
         set -euo pipefail
-        test "$RUNNER_ENVIRONMENT" = self-hosted
         test "$RUNNER_OS" = Linux
-        case "$RUNNER_ARCH" in X64|ARM64) ;; *) exit 1 ;; esac
-        test "${CAREOPS_PPG_ADMITTED_RUN:-}" = "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
+        case "$GITHUB_EVENT_NAME" in
+          pull_request)
+            test "$RUNNER_ENVIRONMENT" = github-hosted
+            test "$RUNNER_ARCH" = X64
+            jq -e '
+              .repository.full_name == "edithatogo/careops" and
+              .pull_request.head.repo.full_name == .repository.full_name and
+              .pull_request.base.repo.full_name == .repository.full_name and
+              .pull_request.base.ref == "main"
+            ' "$GITHUB_EVENT_PATH" >/dev/null
+            ;;
+          push|workflow_dispatch)
+            test "$GITHUB_REF" = refs/heads/main
+            test "$GITHUB_REF_PROTECTED" = true
+            if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+              jq -e '
+                .repository.full_name == "edithatogo/careops" and
+                .ref == "refs/heads/main" and
+                (.repository.private | type == "boolean")
+              ' "$GITHUB_EVENT_PATH" >/dev/null
+              if jq -e '.repository.private == false' "$GITHUB_EVENT_PATH" >/dev/null; then
+                test "$RUNNER_ENVIRONMENT" = github-hosted
+                test "$RUNNER_ARCH" = X64
+                exit 0
+              fi
+            fi
+            test "$RUNNER_ENVIRONMENT" = self-hosted
+            case "$RUNNER_ARCH" in X64|ARM64) ;; *) exit 1 ;; esac
+            test "${CAREOPS_PPG_ADMITTED_RUN:-}" = "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
+            ;;
+          *) exit 1 ;;
+        esac
+    - &ppg_hosted_renderer
+      name: Prepare the PDF renderer for hosted source checks
+      if: runner.environment == 'github-hosted'
+      working-directory: .
+      shell: bash
+      run: |
+        set -euo pipefail
+        if ! command -v pdftoppm >/dev/null; then
+          # Use signed Ubuntu indexes and unpack missing packages without root.
+          work=$(mktemp -d "$RUNNER_TEMP/ppg-poppler.XXXXXXXX")
+          mkdir -p "$work/lists/partial" "$work/archives/partial"
+          opts=(-o "Dir::State::lists=$work/lists" -o "Dir::Cache=$work"
+                -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources
+                -o Dir::Etc::sourceparts=-)
+          apt-get "${opts[@]}" update
+          # Simulation resolves dependencies without locking the system dpkg database.
+          LC_ALL=C apt-get "${opts[@]}" --simulate --no-install-recommends install poppler-utils > "$work/plan"
+          mapfile -t packages < <(awk '$1 == "Inst" {print $2}' "$work/plan")
+          test "${#packages[@]}" -gt 0
+          (cd "$work/archives" && apt-get "${opts[@]}" download "${packages[@]}")
+          for pkg in "$work"/archives/*.deb; do
+            dpkg-deb --extract "$pkg" "$work/root"
+          done
+          lib="$work/root/usr/lib/x86_64-linux-gnu"
+          LD_LIBRARY_PATH="$lib" "$work/root/usr/bin/pdftoppm" -v
+          echo "$work/root/usr/bin" >> "$GITHUB_PATH"
+          echo "LD_LIBRARY_PATH=$lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+        fi
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         persist-credentials: false
@@ -294,10 +360,20 @@ jobs:
       run:
         working-directory: modules/careops-ppg
     name: Build main PPG package and retain private candidate
-    runs-on: *ppg_local_linux
+    # Register with only this label so an isolated runner cannot pick up other jobs.
+    runs-on: &ppg_local_linux 'careops-ppg-linux-${{ github.run_id }}-${{ github.run_attempt }}'
     timeout-minutes: 10
     steps:
-    - *ppg_runner_preflight
+    - &ppg_runner_preflight
+      name: Verify local runner admission
+      shell: bash
+      working-directory: .
+      run: |
+        set -euo pipefail
+        test "$RUNNER_ENVIRONMENT" = self-hosted
+        test "$RUNNER_OS" = Linux
+        case "$RUNNER_ARCH" in X64|ARM64) ;; *) exit 1 ;; esac
+        test "${CAREOPS_PPG_ADMITTED_RUN:-}" = "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         persist-credentials: false
@@ -527,7 +603,7 @@ jobs:
         "$GITHUB_WORKSPACE/.venv-careops-ci/bin/python" -I -B modules/careops-ppg/scripts/ppg_candidate_evidence.py retain --directory candidate --kind bytes
   atlas-python315:
     name: Atlas pinned-source integration (Python 3.15.1)
-    if: &ppg_local_source_event >-
+    if: &ppg_source_event >-
       github.repository == 'edithatogo/careops' &&
       ((github.event_name == 'pull_request' &&
         github.event.pull_request.head.repo.full_name == github.repository &&
@@ -538,10 +614,10 @@ jobs:
     defaults:
       run:
         working-directory: modules/careops-ppg
-    runs-on: *ppg_local_linux
+    runs-on: *ppg_source_runner
     timeout-minutes: 10
     steps:
-      - *ppg_runner_preflight
+      - *ppg_source_preflight
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -586,14 +662,14 @@ jobs:
           .venv-atlas/bin/python scripts/qualify_atlas_adapter.py --atlas-root .local/atlas-python315-pin --atlas-profile
   portable-content:
     name: Portable content
-    if: *ppg_local_source_event
+    if: *ppg_source_event
     defaults:
       run:
         working-directory: modules/careops-ppg
-    runs-on: *ppg_local_linux
+    runs-on: *ppg_source_runner
     timeout-minutes: 5
     steps:
-      - *ppg_runner_preflight
+      - *ppg_source_preflight
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -628,11 +704,11 @@ jobs:
       - run: .venv/bin/python scripts/check_portable_content.py
   tests:
     name: Portable toolkit tests (${{ matrix.python }}, Node ${{ matrix.node }})
-    if: *ppg_local_source_event
+    if: *ppg_source_event
     defaults:
       run:
         working-directory: modules/careops-ppg
-    runs-on: *ppg_local_linux
+    runs-on: *ppg_source_runner
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -643,7 +719,8 @@ jobs:
           - python: '3.15.1'
             node: '26.12.1'
     steps:
-      - *ppg_runner_preflight
+      - *ppg_source_preflight
+      - *ppg_hosted_renderer
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

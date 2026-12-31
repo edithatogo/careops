@@ -33,7 +33,7 @@ class ModuleSummaryDocumentationTests(unittest.TestCase):
                 self.assertEqual(len(blocks), 1)
                 self.assertEqual(section.count("\n```"), 2)
                 self.assertRegex(blocks[0], r"(?m)^flowchart (LR|TD|RL|BT)\s*$")
-                self.assertGreaterEqual(len(re.findall(r"(?m)^\s*\S+.*-->.*$", blocks[0])), 2)
+                self.assertGreaterEqual(sum("-->" in line and bool(line.split("-->", 1)[0].strip()) for line in blocks[0].splitlines()), 2)
 
         self.assertIn("## Horizontal and vertical schema", text)
 
@@ -41,7 +41,7 @@ class ModuleSummaryDocumentationTests(unittest.TestCase):
         self.assertEqual(len(blocks), len(expected) + 1)
         for block in blocks:
             self.assertRegex(block, r"(?m)^flowchart (LR|TD|RL|BT)\s*$")
-            self.assertGreaterEqual(len(re.findall(r"(?m)^\s*\S+.*-->.*$", block)), 2)
+            self.assertGreaterEqual(sum("-->" in line and bool(line.split("-->", 1)[0].strip()) for line in block.splitlines()), 2)
 
         self.assertEqual(text.count("\n```"), (len(expected) + 1) * 2)
 

@@ -139,7 +139,7 @@ test('only the new same-site href admits SharePoint comma canonicalization',()=>
  const control={id:'comma',controlType:4,innerHTML:'<p>'+scope+'</p><a href="https://example.test/Shared%20Documents/Innovation%2C%20Research/a.md">asset</a>'};
  const desired=[...controls,control];
  const page={...before,UniqueId:'stable',Title:'Guide',Description:'Keep',LayoutWebpartsContent:'layout'};
- const saved={...page,CanvasContent1:JSON.stringify([...controls,{...control,innerHTML:control.innerHTML.replace('https://example.test','').replace('%2C',',')}]),Version:'24.0',IsPageCheckedOutToCurrentUser:false};
+ const saved={...page,CanvasContent1:JSON.stringify([...controls,{...control,innerHTML:control.innerHTML.replace('https://example.test','').replaceAll('%2C',',')}]),Version:'24.0',IsPageCheckedOutToCurrentUser:false};
  assert.doesNotThrow(()=>assertSavedAppend(page,desired,saved,'https://example.test',scope));
  assert.throws(()=>assertSavedAppend(page,desired,{...saved,CanvasContent1:saved.CanvasContent1.replace('Retained operator content','changed')},'https://example.test',scope),/Saved catalogue/);
 });

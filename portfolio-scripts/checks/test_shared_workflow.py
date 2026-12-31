@@ -79,45 +79,58 @@ class PackageDestination(unittest.TestCase):
 
 
 class PolicyIdentity(unittest.TestCase):
-    def test_conflict_observer_keeps_owner_events_and_unfiltered_harness(self):
+    def test_conflict_observers_split_owner_and_harness_events(self):
         workflows = ROOT / ".github/workflows"
         harness = yaml.safe_load((workflows / "harness.yml").read_text())
-        observer = yaml.safe_load((workflows / "merge-conflict-reconcile.yml").read_text())
         harness_events = harness.get("on", harness.get(True))
+        self.assertEqual(harness["name"], "Harness gate")
         self.assertIn("pull_request", harness_events)
         self.assertFalse(harness_events["pull_request"])
-        events = observer.get("on", observer.get(True))
-        self.assertEqual(harness["name"], "Harness gate")
-        self.assertEqual(
-            events,
+
+        # Keep the owner-only path independent of bot activity. No PR-target
+        # subscription may reach the provider's actor check on either path.
+        self.check_observer(
+            "merge-conflict-reconcile.yml",
             {
-                "pull_request_target": {"types": ["opened", "reopened", "synchronize"]},
-                "workflow_run": {"workflows": [harness["name"]], "types": ["completed"]},
                 "push": {"branches": ["main"]},
                 "schedule": [{"cron": "23 3 * * *"}],
                 "workflow_dispatch": None,
             },
+            "github.actor == github.repository_owner && "
+            "github.triggering_actor == github.repository_owner",
         )
+        self.check_observer(
+            "merge-conflict-harness.yml",
+            {"workflow_run": {"workflows": [harness["name"]], "types": ["completed"]}},
+            "github.event_name == 'workflow_run' && "
+            "github.event.workflow_run.name == 'Harness gate' && "
+            "github.event.workflow_run.path == '.github/workflows/harness.yml' && "
+            "github.event.workflow_run.head_repository.id == github.event.repository.id && "
+            "((github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main') || "
+            "github.event.workflow_run.event == 'pull_request') && "
+            "github.actor_id == github.event.workflow_run.actor.id && "
+            "(github.event.workflow_run.actor.id == github.event.repository.owner.id || "
+            "(github.event.workflow_run.actor.type == 'Bot' && github.event.workflow_run.actor.id == 29139614)) && "
+            "(github.triggering_actor == github.actor || github.triggering_actor == github.repository_owner)",
+        )
+
+    def check_observer(self, filename, events, guard):
+        observer = yaml.safe_load((ROOT / ".github/workflows" / filename).read_text())
+        self.assertEqual(set(observer) - {"on", True}, {"name", "permissions", "concurrency", "jobs"})
+        self.assertEqual(observer.get("on", observer.get(True)), events)
         self.assertEqual(observer["permissions"], {"contents": "read", "pull-requests": "read"})
+        self.assertEqual(
+            observer["concurrency"],
+            {"group": "merge-conflict-reconciliation", "cancel-in-progress": False},
+        )
         self.assertEqual(set(observer["jobs"]), {"reconcile"})
         job = observer["jobs"]["reconcile"]
         # Pin the full expression so an extra OR cannot bypass an ownership check.
-        expected = (
-            "(github.event_name != 'pull_request_target' || "
-            "(github.actor == github.repository_owner && "
-            "github.triggering_actor == github.repository_owner && "
-            "github.event.pull_request.user.login == github.repository_owner && "
-            "github.event.pull_request.head.repo.id == github.event.repository.id)) && "
-            "(github.event_name != 'workflow_run' || "
-            "(github.event.workflow_run.name != 'Merge conflict reconciliation' && "
-            "github.event.workflow_run.name != 'Estate merge conflict reconciliation' && "
-            "github.event.workflow_run.name != 'Reusable merge conflict reconciliation'))"
-        )
-        self.assertEqual(" ".join(job["if"].split()), expected)
+        self.assertEqual(" ".join(job["if"].split()), guard)
         self.assertEqual(set(job), {"if", "uses", "with"})
         self.assertEqual(set(job["with"]), {"standards_revision"})
         pin = job["with"]["standards_revision"]
-        self.assertRegex(pin, r"^[0-9a-f]{40}$")
+        self.assertEqual(pin, "06cbb4d763719f0ef00ea22b519c9f496482b8de")
         self.assertEqual(
             job["uses"],
             f"edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@{pin}",
@@ -133,27 +146,123 @@ class PolicyIdentity(unittest.TestCase):
         self.assertIn('inputs.native-attestation == true', signed['if'])
         self.assertEqual(sum('--deny-self-hosted-runners' in step.get('run', '') for step in signed['steps']), 1)
         label = 'careops-ppg-linux-${{ github.run_id }}-${{ github.run_attempt }}'
-        preflight = jobs['build']['steps'][0]
-        for name, job in jobs.items():
-            if name != 'attest-package':
-                with self.subTest(job=name):
+        hosted_push = (
+            "github.event_name == 'push' && github.repository == 'edithatogo/careops' && "
+            "github.ref == 'refs/heads/main' && github.ref_protected && github.event.repository.private == false"
+        )
+        self.assertEqual(
+            ' '.join(workflow['concurrency']['group'].split()),
+            "${{ " + hosted_push + " && 'ppg-package-hosted-main' || "
+            "format('ppg-package-{0}-{1}', github.event_name, github.ref) }}",
+        )
+        self.assertEqual(workflow['concurrency']['cancel-in-progress'], "${{ github.event_name == 'pull_request' }}")
+        source_label = (
+            "${{ (github.event_name == 'pull_request' || (" + hosted_push + ")) && 'ubuntu-latest' || "
+            "format('careops-ppg-linux-{0}-{1}', github.run_id, github.run_attempt) }}"
+        )
+        source_jobs = {'build', 'atlas-python315', 'portable-content', 'tests'}
+        release_jobs = {'deliver-main', 'verify-main-candidate'}
+        self.assertEqual(set(jobs), source_jobs | release_jobs | {'attest-package'})
+        source = jobs['build']['steps'][0]
+        local = jobs['deliver-main']['steps'][0]
+        renderer = jobs['build']['steps'][1]
+        self.assertEqual(renderer['if'], "runner.environment == 'github-hosted'")
+        self.assertIn('--simulate --no-install-recommends install poppler-utils', renderer['run'])
+        self.assertIn('download "${packages[@]}"', renderer['run'])
+        self.assertNotIn('--download-only', renderer['run'])
+        self.assertNotIn('--allow-unauthenticated', renderer['run'])
+        self.assertEqual(renderer, jobs['tests']['steps'][1])
+        for name in source_jobs | release_jobs:
+            with self.subTest(job=name):
+                job = jobs[name]
+                self.assertTrue(all('sudo ' not in step.get('run', '') for step in job['steps']))
+                if name in release_jobs:
                     self.assertEqual(job['runs-on'], label)
-                    self.assertEqual(job['steps'][0], preflight)
-                    self.assertTrue(all('sudo ' not in step.get('run', '') for step in job['steps']))
+                    self.assertEqual(job['steps'][0], local)
+                    continue
+                self.assertEqual(' '.join(job['runs-on'].split()), source_label)
+                self.assertEqual(job['steps'][0], source)
+                self.assertEqual(job.get('permissions', workflow['permissions']), {'contents': 'read'})
+                if name in ('build', 'tests'):
+                    self.assertEqual(job['steps'][1], renderer)
+                for step in job['steps']:
+                    if step.get('uses', '').startswith('actions/checkout@'):
+                        self.assertIs(step['with']['persist-credentials'], False)
+                    self.assertNotIn('actions/upload-artifact', step.get('uses', ''))
+                    self.assertNotIn('gh release ', step.get('run', ''))
         admitted = {
+            'GITHUB_EVENT_NAME': 'workflow_dispatch', 'GITHUB_REF': 'refs/heads/main', 'GITHUB_REF_PROTECTED': 'true',
             'RUNNER_ENVIRONMENT': 'self-hosted', 'RUNNER_OS': 'Linux', 'RUNNER_ARCH': 'X64',
             'GITHUB_RUN_ID': '8', 'GITHUB_RUN_ATTEMPT': '2', 'CAREOPS_PPG_ADMITTED_RUN': '8:2',
         }
-        for changes, expected in [({}, 0), ({'RUNNER_ENVIRONMENT': 'github-hosted'}, 1),
-                                  ({'RUNNER_ARCH': 'ARM64'}, 0), ({'RUNNER_ARCH': 'ARM'}, 1),
-                                  ({'CAREOPS_PPG_ADMITTED_RUN': '8:1'}, 1),
-                                  ({'CAREOPS_PPG_ADMITTED_RUN': ''}, 1)]:
-            with self.subTest(changes=changes):
-                result = subprocess.run(
-                    ['bash', '-s'], input=preflight['run'], text=True,
-                    env=admitted | changes, timeout=5, check=False,
-                )
-                self.assertEqual(result.returncode, expected)
+
+        def verify(step, environment, expected):
+            result = subprocess.run(
+                ['bash', '-s'], input=step['run'], text=True,
+                env={'PATH': os.environ['PATH']} | environment, timeout=5, check=False,
+            )
+            self.assertEqual(result.returncode, expected)
+
+        for step in (local, source):
+            for changes, expected in [({}, 0),
+                                      ({'RUNNER_ENVIRONMENT': 'github-hosted'}, 1),
+                                      ({'RUNNER_ARCH': 'ARM64'}, 0), ({'RUNNER_ARCH': 'ARM'}, 1),
+                                      ({'RUNNER_OS': 'Windows'}, 1),
+                                      ({'CAREOPS_PPG_ADMITTED_RUN': '9:2'}, 1),
+                                      ({'CAREOPS_PPG_ADMITTED_RUN': '8:1'}, 1),
+                                      ({'CAREOPS_PPG_ADMITTED_RUN': ''}, 1)]:
+                with self.subTest(step=step['name'], changes=changes):
+                    verify(step, admitted | changes, expected)
+        for changes in ({'GITHUB_REF_PROTECTED': 'false'}, {'GITHUB_REF': 'refs/heads/topic'},
+                        {'GITHUB_EVENT_NAME': 'pull_request_target'}, {'GITHUB_EVENT_NAME': 'pull_request'}):
+            verify(source, admitted | changes, 1)
+
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'event.json'
+            hosted = {
+                'GITHUB_EVENT_NAME': 'pull_request', 'GITHUB_EVENT_PATH': str(path),
+                'RUNNER_ENVIRONMENT': 'github-hosted', 'RUNNER_OS': 'Linux', 'RUNNER_ARCH': 'X64',
+            }
+            repo = 'edithatogo/careops'
+            protected = {'GITHUB_EVENT_NAME': 'push', 'GITHUB_REF': 'refs/heads/main',
+                         'GITHUB_REF_PROTECTED': 'true', 'GITHUB_EVENT_PATH': str(path)}
+            public = {'repository': {'full_name': repo, 'private': False}, 'ref': 'refs/heads/main'}
+            path.write_text(json.dumps(public))
+            verify(source, hosted | protected, 0)
+            verify(source, admitted | protected, 1)
+            for changes in ({'GITHUB_REF_PROTECTED': 'false'}, {'GITHUB_REF': 'refs/heads/topic'},
+                            {'GITHUB_EVENT_NAME': 'workflow_dispatch'}, {'RUNNER_ENVIRONMENT': 'self-hosted'},
+                            {'RUNNER_ARCH': 'ARM64'}, {'RUNNER_OS': 'Windows'}):
+                with self.subTest(push=changes):
+                    verify(source, hosted | protected | changes, 1)
+            for wrong in ({'ref': 'refs/heads/topic'}, {'repository': {'full_name': repo}},
+                          {'repository': {'full_name': 'fork/other', 'private': False}}):
+                path.write_text(json.dumps(public | wrong))
+                verify(source, hosted | protected, 1)
+                verify(source, admitted | protected, 1)
+            path.write_text(json.dumps(public | {'repository': {'full_name': repo, 'private': True}}))
+            verify(source, hosted | protected, 1)
+            verify(source, admitted | protected, 0)
+            verify(source, admitted | protected | {'RUNNER_ARCH': 'ARM64'}, 0)
+            verify(source, admitted | protected | {'CAREOPS_PPG_ADMITTED_RUN': '8:1'}, 1)
+            verify(local, admitted | protected, 0)
+            verify(local, hosted | protected, 1)
+            for head, base, ref, expected in [
+                (repo, repo, 'main', 0), ('fork/other', repo, 'main', 1),
+                (repo, 'fork/other', 'main', 1), (repo, repo, 'topic', 1),
+            ]:
+                path.write_text(json.dumps({
+                    'repository': {'full_name': repo},
+                    'pull_request': {'head': {'repo': {'full_name': head}},
+                                     'base': {'repo': {'full_name': base}, 'ref': ref}},
+                }))
+                with self.subTest(head=head, base=base, ref=ref):
+                    verify(source, hosted, expected)
+                if expected == 0:
+                    for changes in ({'RUNNER_ARCH': 'ARM64'}, {'RUNNER_OS': 'Windows'},
+                                    {'RUNNER_ENVIRONMENT': 'self-hosted'}):
+                        verify(source, hosted | changes, 1)
+                    verify(local, hosted, 1)
         reviewed_event = (
             "github.repository == 'edithatogo/careops' && "
             "((github.event_name == 'pull_request' && "

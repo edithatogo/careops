@@ -58,7 +58,7 @@ test('invalid manifests and duplicate keys fail before native reads',async()=>{
 });
 test('HTML escapes all output and makes acceptance boundary visible',()=>{
  const html=renderStatus({observedAt:'<time>',results:[{key:'<script>',status:'held',reason:'<error>'}]});
- assert.doesNotMatch(html,/<script>|<error>|<time>/);assert.match(html,/&lt;script&gt;/);
+ assert.doesNotMatch(html,/<script>|<error>|<time>/i);assert.match(html,/&lt;script&gt;/);
  assert.match(html,/Applicability is unassessed; no accreditation acceptance/);
 });
 test('missing, boolean and nondecimal native sizes cannot verify empty files',async()=>{

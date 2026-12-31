@@ -91,7 +91,7 @@
         },
         {
           "path": ".github/workflows/development-canary.yml",
-          "sha256": "6d2b44b521a42ea94f85e978a387c9e6f1694abfb27be578a56cb609af1ad7a0",
+          "sha256": "8c6655191398811d193ccb5eb8aa4212dffc560b554a9ee8ee2ad03dbe7f36d6",
           "kind": "workflow"
         },
         {
@@ -176,7 +176,7 @@
         },
         {
           "path": ".github/workflows/pbi-cd-deploy.yml",
-          "sha256": "3b7593f15509970caaa5b5bb7811f69e262289ce95d8928087a679c6c312f038",
+          "sha256": "38238ed10d5453acec81fa7cec932afd0f8297017481ad588f31588bff78e3a9",
           "kind": "workflow"
         },
         {
@@ -196,7 +196,7 @@
         },
         {
           "path": ".github/workflows/ppg-package.yml",
-          "sha256": "8eb5167d4e2ac1e19e6b6e17186fbf620ae352a33f8efe427b8ab2bf544a4ae0",
+          "sha256": "d95cba2b25e7152f51ee4fd7e89346b340abac42aa8310af77f6a423d5ae87b2",
           "kind": "workflow"
         },
         {
@@ -481,7 +481,7 @@
         },
         {
           "path": "modules/careops-improvement/pyproject.toml",
-          "sha256": "46ab17ce31839dd3010816d29db0e7773d4f5a6f51464bdc5f100dc36baaaa0f",
+          "sha256": "cfcd47e3b0c4c89050d485d09d373668f90f503040ede2d52c131e1e43f9bdb6",
           "kind": "dependency-declaration"
         },
         {
@@ -546,7 +546,7 @@
         },
         {
           "path": "modules/careops-ppg/requirements-atlas.lock",
-          "sha256": "5f9976e479acc24dc0991119110839e7ecaeffc3b2dc354cb118f5242222d675",
+          "sha256": "110f9e22c6e1f0a420170c143da08365a72666b80fc726f91fa748d4a77bc1bc",
           "kind": "dependency-declaration"
         },
         {
@@ -631,12 +631,12 @@
         },
         {
           "path": "modules/careops-process/pyproject.toml",
-          "sha256": "c1d47ecacab4410882070ec9ef8a7fbd9f7bc1c507dd7b23311964211a64983c",
+          "sha256": "43bfa1a3a52d9911d7c3183c80ddcd88e3f0ac7c664b5a99a106066cff34aba7",
           "kind": "dependency-declaration"
         },
         {
           "path": "modules/careops-process/uv.lock",
-          "sha256": "8658a7a7410f476e8a291412db0bea7918b09b8a0928c6fb22ab7ba587657ecf",
+          "sha256": "c9ed1394fa464f99a7427d4d240fd299a9339c9c664535c944d3af95ba5de1d4",
           "kind": "dependency-declaration"
         },
         {
@@ -5223,7 +5223,7 @@
         {
           "path": "modules/careops-improvement/pyproject.toml",
           "package": "python",
-          "version": "==3.15.3",
+          "version": "==3.15.1",
           "ecosystem": "runtime"
         },
         {
@@ -6087,7 +6087,7 @@
         {
           "path": "modules/careops-ppg/requirements-atlas.lock",
           "package": "pyarrow",
-          "version": "==26.0.0",
+          "version": "==27.0.0",
           "ecosystem": "pypi"
         },
         {
@@ -7605,7 +7605,7 @@
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "pyarrow",
-          "version": "==26.0.0",
+          "version": "==27.0.0",
           "ecosystem": "pypi"
         },
         {
@@ -7653,7 +7653,7 @@
         {
           "path": "modules/careops-process/pyproject.toml",
           "package": "hypothesis",
-          "version": "==6.177.3",
+          "version": "==6.179.0",
           "ecosystem": "pypi"
         },
         {
@@ -10445,25 +10445,43 @@
         {
           "path": ".github/workflows/pbi-cd-deploy.yml",
           "action": "edithatogo/careops/.github/workflows/pbi-ci-pr.yml",
-          "revision": "835468f0394fea6c84be341cfd5c0129481b15ba",
+          "revision": "730377140c0e5c01bf408fde7bd60371a3d441b0",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-cd-deploy.yml",
+          "action": "actions/checkout",
+          "revision": "11d5960a326750d5838078e36cf38b85af677262",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-cd-deploy.yml",
+          "action": "actions/setup-python",
+          "revision": "a26af69be951a213d495a4c3e4e4022e16d87065",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-cd-deploy.yml",
+          "action": "actions/checkout",
+          "revision": "11d5960a326750d5838078e36cf38b85af677262",
+          "immutable": true
+        },
+        {
+          "path": ".github/workflows/pbi-cd-deploy.yml",
+          "action": "actions/setup-python",
+          "revision": "a26af69be951a213d495a4c3e4e4022e16d87065",
           "immutable": true
         },
         {
           "path": ".github/workflows/pbi-cd-deploy.yml",
           "action": "edithatogo/careops/.github/workflows/pbi-cd-stage.yml",
-          "revision": "835468f0394fea6c84be341cfd5c0129481b15ba",
+          "revision": "730377140c0e5c01bf408fde7bd60371a3d441b0",
           "immutable": true
         },
         {
           "path": ".github/workflows/pbi-cd-deploy.yml",
           "action": "edithatogo/careops/.github/workflows/pbi-cd-stage.yml",
-          "revision": "835468f0394fea6c84be341cfd5c0129481b15ba",
-          "immutable": true
-        },
-        {
-          "path": ".github/workflows/pbi-cd-deploy.yml",
-          "action": "edithatogo/careops/.github/workflows/pbi-cd-stage.yml",
-          "revision": "835468f0394fea6c84be341cfd5c0129481b15ba",
+          "revision": "730377140c0e5c01bf408fde7bd60371a3d441b0",
           "immutable": true
         },
         {

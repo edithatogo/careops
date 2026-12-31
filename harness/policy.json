@@ -161,7 +161,7 @@
       "reason": "Guard against credentials in URLs."
     },
     "scripts/pbi_service.py": {
-      "contentSha256": "812901554c6541611748358d3d297e540bbfa1f09296aeb24d055d2e5a12c5af",
+      "contentSha256": "402e4cd23bdd2acb0b23ab63b38b2b3f57ee6019b8403a2157c86dbb6263aeef",
       "spans": [
         "credential-assignment:862:92"
       ],

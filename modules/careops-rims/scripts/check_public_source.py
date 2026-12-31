@@ -38,7 +38,8 @@ def inspect(name, raw, mode='100644'):
         if '@' not in host:
             host = re.split(r"['`](?=[\s,;)\]}+]|$)", host, maxsplit=1)[0]
         host = host.rstrip("',;)]}")
-        if 'sharepoint.com' in host and host not in EXAMPLE_HOSTS:
+        hostname = host.partition('@')[-1].partition(':')[0]
+        if (hostname == 'sharepoint.com' or hostname.endswith('.sharepoint.com')) and host not in EXAMPLE_HOSTS:
             errors.append('non-example SharePoint target')
     for identity in GUID.findall(text):
         if not (identity.startswith('00000000-0000-4000-8000-') or identity == '00000000-0000-0000-0000-000000000000'):

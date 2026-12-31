@@ -1,0 +1,13 @@
+{
+  "schema": "careops-rims.field-product-map/1",
+  "source_id": "OpenCitations",
+  "domain": "publications",
+  "revision": "candidate-v1-unverified-retained-shape",
+  "fields": [
+    {"source_path": "/oci", "target_field": "oci", "kinds": ["string"], "cardinality": "one", "transform": "identity"},
+    {"source_path": "/citing", "target_field": "citing_doi", "kinds": ["string"], "cardinality": "one", "transform": "doi"},
+    {"source_path": "/cited", "target_field": "cited_doi", "kinds": ["string"], "cardinality": "one", "transform": "doi"},
+    {"source_path": "/creation", "target_field": "creation_date", "kinds": ["string"], "cardinality": "one", "transform": "date"},
+    {"source_path": "/timespan", "target_field": "timespan", "kinds": ["string"], "cardinality": "one", "transform": "identity"}
+  ]
+}

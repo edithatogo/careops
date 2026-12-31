@@ -148,6 +148,84 @@ class ContractBridgeTests(unittest.TestCase):
                 retention_class="test", pagination={"complete": True},
             )
 
+    def test_all_24_domain_medallion_pairs_and_refusals(self):
+        self.assertEqual(len(contract.DOMAINS), 6)
+        self.assertEqual(len(contract.LAYERS), 4)
+        for domain in contract.DOMAINS:
+            grain, assertion_type, approved_status = contract.DOMAIN_POLICIES[domain]
+            cid = f"{domain}-syn-001"
+            raw = {
+                "id": f"src-{domain}-001",
+                "nested": {"tags": ["alpha", None], "items": [{"k": 1}]},
+                "extra_unmapped": ["keep"],
+            }
+            decision = {
+                "assertion_type": assertion_type,
+                "status": approved_status,
+                "decision_id": f"dec-{domain}-001",
+            }
+            chain = contract.promote_chain(
+                domain, raw, source_id="syn-source", record_id=f"rec-{domain}",
+                canonical_id=cid, mapping={"id": "source_identity", "nested": "nested"},
+                provider="Synthetic", licence="synthetic",
+                capture_timestamp="2026-12-29T00:00:00Z",
+                retention_class="test", pagination={"complete": True},
+                view_id=f"view-{domain}", period="2026-12", alias_version="v1",
+                decision_by_id={cid: decision}, verify_decision=lambda d, r: True,
+                intelligence_id=f"intel-{domain}", hypothesis="Synthetic check?",
+                methods={"method": "count"}, uncertainty={"type": "synthetic"},
+                evidence_refs=[f"ev-{domain}"], limitations=["synthetic"],
+                decision_owner="syn-reviewer",
+            )
+            self.assertEqual(chain["gold"]["grain"], grain)
+            self.assertEqual(chain["gold"]["population_counts"]["approved"], 1)
+            for layer in contract.LAYERS:
+                with self.subTest(domain=domain, layer=layer):
+                    self.assertTrue(contract.check_record_shape(layer, chain[layer]))
+            self.assertEqual(
+                chain["silver"]["typed_attributes"]["_retained_unmapped"]["extra_unmapped"],
+                ["keep"],
+            )
+        # Zero rows produces pending Gold with zero approved.
+        empty_gold = contract.gold_record(
+            [], product_source_id="syn", view_id="empty", period="2026-12",
+            alias_version="v1", domain="funding", decision_by_id={},
+        )
+        self.assertEqual(empty_gold["review_status"], "pending")
+        self.assertEqual(empty_gold["population_counts"], {"source": 0, "approved": 0, "held": 0})
+        # Unknown domain refused.
+        with self.assertRaises(contract.ContractViolation):
+            contract.gold_record(
+                [], product_source_id="syn", view_id="bad", period="2026-12",
+                alias_version="v1", domain="unknown", decision_by_id={},
+            )
+        # Missing lineage refused.
+        with self.assertRaises(contract.ContractViolation):
+            contract.gold_record(
+                [{"canonical_id": "people-syn-002"}], product_source_id="syn",
+                view_id="p", period="2026-12", alias_version="v1",
+                domain="people", decision_by_id={},
+            )
+        # Employment assertion never satisfies people domain approval.
+        bad_emp = contract.gold_record(
+            [{"canonical_id": "people-syn-003", "original_capture_sha256": "a" * 64}],
+            product_source_id="syn", view_id="p", period="2026-12",
+            alias_version="v1", domain="people",
+            decision_by_id={"people-syn-003": {
+                "assertion_type": "employment", "status": "Employed", "decision_id": "d-emp",
+            }},
+            verify_decision=lambda d, r: True,
+        )
+        self.assertEqual(bad_emp["population_counts"]["approved"], 0)
+        self.assertEqual(bad_emp["population_counts"]["held"], 1)
+        # Duplicate canonical ID refused.
+        dup_row = {"canonical_id": "pub-dup", "original_capture_sha256": "b" * 64}
+        with self.assertRaises(contract.ContractViolation):
+            contract.gold_record(
+                [dup_row, dup_row], product_source_id="syn", view_id="dup",
+                period="2026-12", alias_version="v1", decision_by_id={},
+            )
+
 
 class PortfolioTests(unittest.TestCase):
     def setUp(self):

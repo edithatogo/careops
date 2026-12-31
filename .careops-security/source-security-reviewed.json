@@ -1317,7 +1317,7 @@
       "path": "portfolio-scripts/rims_sqlite_cache.py",
       "rule": "bandit:B608",
       "line": 72,
-      "sha256": "329bfd70baff63fae92cea5e200b7fbe9d7e7df2d496b089b2f5e91b0942972c",
+      "sha256": "64348e6f4be9f8b3479d387f58d6fc26f2a0ad34a6125f9ddd923acf506a3f88",
       "reason": "Reviewed dynamic INSERT uses only a number of positional ? placeholders derived from the independently SHA256-qualified schema's field count; all row values are sqlite3-bound parameters. No caller-controlled SQL tokens or identifier interpolation occur in INSERT. Identifier injection and ambiguous-schema adversarial regression tests are added; exact-head CI remains required.",
       "reviewer": "assistant-source-security-review"
     },
@@ -1325,7 +1325,7 @@
       "path": "portfolio-scripts/rims_sqlite_cache.py",
       "rule": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
       "line": 59,
-      "sha256": "329bfd70baff63fae92cea5e200b7fbe9d7e7df2d496b089b2f5e91b0942972c",
+      "sha256": "64348e6f4be9f8b3479d387f58d6fc26f2a0ad34a6125f9ddd923acf506a3f88",
       "reason": "Reviewed dynamic CREATE TABLE is SQLite sqlite3 (not SQLAlchemy): every column identifier must match anchored ASCII identifier allowlist, is double-quoted, and each SQL type is drawn from fixed _SQL_TYPES mapping after explicit single-or-nullable-type validation. Table name and STRICT keyword are constants. Malicious identifier test added; CI qualification still required.",
       "reviewer": "assistant-source-security-review"
     },
@@ -1333,7 +1333,7 @@
       "path": "portfolio-scripts/rims_sqlite_cache.py",
       "rule": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
       "line": 72,
-      "sha256": "329bfd70baff63fae92cea5e200b7fbe9d7e7df2d496b089b2f5e91b0942972c",
+      "sha256": "64348e6f4be9f8b3479d387f58d6fc26f2a0ad34a6125f9ddd923acf506a3f88",
       "reason": "Reviewed dynamic INSERT is SQLite sqlite3 (not SQLAlchemy); SQL text contains only constant table name and a number of positional placeholders generated from validated bounded-field schema. All actual values are supplied through sqlite3 parameter binding. No untrusted raw SQL text reaches this statement.",
       "reviewer": "assistant-source-security-review"
     },
@@ -3644,8 +3644,8 @@
     {
       "path": "modules/careops-rims/scripts/check_public_source.py",
       "rule": "python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit",
-      "line": 83,
-      "sha256": "d25c021e3641d10a22047ae1c5bbdb8da99684fb0703c9afc4c23fcb35f1aa59",
+      "line": 84,
+      "sha256": "1270f923afa9d617d71b19ccbbf4bb6116c03c84ba0790dfbc263c19620ede09",
       "reason": "Starts only a local git cat-file --batch reader in the fixed module root. Validated index blob object identifiers are sent over stdin and stdout is read with fixed framing. No user-provided shell or Git subcommand is executed.",
       "reviewer": "Codex independent source review"
     },

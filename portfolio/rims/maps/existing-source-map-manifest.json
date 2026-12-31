@@ -5,24 +5,24 @@
   "source_maps": [
     {
       "source": "PubMed",
-      "recipe_path": null,
-      "status": "await_original_retained_shape",
+      "recipe_path": "portfolio/rims/maps/pubmed.candidate.json",
+      "status": "candidate_unverified_retained_shape",
       "original_complete_provider_schema_verified": false,
       "native_field_use_verified": false,
       "rights_qualified": false
     },
     {
       "source": "DoRA",
-      "recipe_path": null,
-      "status": "await_original_retained_shape",
+      "recipe_path": "portfolio/rims/maps/dora.candidate.json",
+      "status": "candidate_unverified_retained_shape",
       "original_complete_provider_schema_verified": false,
       "native_field_use_verified": false,
       "rights_qualified": false
     },
     {
       "source": "Europe PMC",
-      "recipe_path": null,
-      "status": "await_original_retained_shape",
+      "recipe_path": "portfolio/rims/maps/europe-pmc.candidate.json",
+      "status": "candidate_unverified_retained_shape",
       "original_complete_provider_schema_verified": false,
       "native_field_use_verified": false,
       "rights_qualified": false
@@ -53,8 +53,8 @@
     },
     {
       "source": "OpenCitations",
-      "recipe_path": null,
-      "status": "await_original_retained_shape",
+      "recipe_path": "portfolio/rims/maps/opencitations.candidate.json",
+      "status": "candidate_unverified_retained_shape",
       "original_complete_provider_schema_verified": false,
       "native_field_use_verified": false,
       "rights_qualified": false
@@ -85,56 +85,56 @@
     },
     {
       "source": "ARDC",
-      "recipe_path": null,
-      "status": "await_original_retained_shape",
+      "recipe_path": "portfolio/rims/maps/ardc.candidate.json",
+      "status": "candidate_unverified_retained_shape",
       "original_complete_provider_schema_verified": false,
       "native_field_use_verified": false,
       "rights_qualified": false
     },
     {
       "source": "ARC",
-      "recipe_path": null,
-      "status": "await_original_retained_shape",
+      "recipe_path": "portfolio/rims/maps/arc.candidate.json",
+      "status": "candidate_unverified_retained_shape",
       "original_complete_provider_schema_verified": false,
       "native_field_use_verified": false,
       "rights_qualified": false
     },
     {
       "source": "NHMRC",
-      "recipe_path": null,
-      "status": "await_original_retained_shape",
+      "recipe_path": "portfolio/rims/maps/nhmrc.candidate.json",
+      "status": "candidate_unverified_retained_shape",
       "original_complete_provider_schema_verified": false,
       "native_field_use_verified": false,
       "rights_qualified": false
     },
     {
       "source": "MRFF",
-      "recipe_path": null,
-      "status": "await_original_retained_shape",
+      "recipe_path": "portfolio/rims/maps/mrff.candidate.json",
+      "status": "candidate_unverified_retained_shape",
       "original_complete_provider_schema_verified": false,
       "native_field_use_verified": false,
       "rights_qualified": false
     },
     {
       "source": "QGIP",
-      "recipe_path": null,
-      "status": "await_original_retained_shape",
+      "recipe_path": "portfolio/rims/maps/qgip.candidate.json",
+      "status": "candidate_unverified_retained_shape",
       "original_complete_provider_schema_verified": false,
       "native_field_use_verified": false,
       "rights_qualified": false
     },
     {
       "source": "GrantConnect",
-      "recipe_path": null,
-      "status": "await_original_retained_shape",
+      "recipe_path": "portfolio/rims/maps/grantconnect.candidate.json",
+      "status": "candidate_unverified_retained_shape",
       "original_complete_provider_schema_verified": false,
       "native_field_use_verified": false,
       "rights_qualified": false
     },
     {
       "source": "NIH",
-      "recipe_path": null,
-      "status": "await_original_retained_shape",
+      "recipe_path": "portfolio/rims/maps/nih.candidate.json",
+      "status": "candidate_unverified_retained_shape",
       "original_complete_provider_schema_verified": false,
       "native_field_use_verified": false,
       "rights_qualified": false

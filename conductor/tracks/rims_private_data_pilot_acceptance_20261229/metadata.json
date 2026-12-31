@@ -1,0 +1,15 @@
+{
+  "track_id": "rims_private_data_pilot_acceptance_20261229",
+  "title": "RIMS private data profiling, rights qualification and pilot acceptance",
+  "type": "data-governance",
+  "status": "new",
+  "created": "2026-12-29",
+  "updated": "2026-12-29",
+  "owner": "RIMS data custodian & clinical governance owner",
+  "module": "careops-rims",
+  "native_acceptance": false,
+  "origin_tracks": [
+    "rims_full_data_utilisation_20261110",
+    "rims_relationship_assurance_20261111"
+  ]
+}

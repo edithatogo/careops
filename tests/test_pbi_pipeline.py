@@ -70,10 +70,30 @@ class Promotion(unittest.TestCase):
 
     def test_release_calls_match_the_pinned_workflow_contracts(self):
         directory = ROOT / ".github/workflows"
-        stages = yaml.safe_load((directory / "pbi-cd-deploy.yml").read_text(encoding="utf-8"))["jobs"]
+        release = yaml.safe_load((directory / "pbi-cd-deploy.yml").read_text(encoding="utf-8"))
+        stages = release["jobs"]
+        self.assertEqual(set(release["on"]), {"push", "workflow_dispatch"})
+        self.assertEqual(release["on"]["push"]["branches"], ["main"])
+        self.assertEqual(release["permissions"], {"contents": "read"})
+        self.assertNotIn("env", release)
+        self.assertEqual(set(stages), {"target", "validate", "publish", "dev", "uat", "prod"})
+        self.assertEqual(stages["validate"]["needs"], "target")
+        self.assertEqual(stages["uat"]["needs"], ["target", "dev"])
+        self.assertEqual(stages["uat"]["if"],
+                         "needs.target.outputs.through == 'uat' || needs.target.outputs.through == 'prod'")
+        self.assertEqual(stages["prod"]["needs"], ["target", "uat"])
+        self.assertEqual(stages["prod"]["if"], "needs.target.outputs.through == 'prod'")
+        # A PR-only commit can exist locally and disappear after a squash merge.
+        # Both CI callers fetch full history. Check the published base, not the test merge.
+        published = "HEAD"
+        event = os.environ.get("GITHUB_EVENT_NAME")
+        if event in {"pull_request", "merge_group"}:
+            payload = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+            published = (payload["pull_request"]["base"]["sha"] if event == "pull_request"
+                         else payload["merge_group"]["base_sha"])
+            self.assertRegex(published, r"^[0-9a-f]{40}\Z")
         calls = {
             "validate": ("pbi-ci-pr.yml", {"require_projects": True}, {"require_projects": "boolean"}),
-            "dev": ("pbi-cd-stage.yml", {"target": "dev"}, {"target": "string"}),
             "uat": ("pbi-cd-stage.yml", {"target": "uat"}, {"target": "string"}),
             "prod": ("pbi-cd-stage.yml", {"target": "prod"}, {"target": "string"}),
         }
@@ -83,20 +103,51 @@ class Promotion(unittest.TestCase):
                 path, delimiter, revision = job["uses"].partition("@")
                 self.assertEqual(path + delimiter, f"edithatogo/careops/.github/workflows/{filename}@")
                 self.assertRegex(revision, r"^[0-9a-f]{40}\Z")
-                try:
-                    pinned = subprocess.check_output(
-                        ["git", "show", f"{revision}:.github/workflows/{filename}"],
-                        cwd=ROOT, text=True, encoding="utf-8", stderr=subprocess.DEVNULL,
-                    )
-                    self.assertTrue(pinned == (directory / filename).read_text(encoding="utf-8"),
-                                    f"Repin {filename} to its current reviewed definition")
-                except subprocess.CalledProcessError:
-                    pinned = (directory / filename).read_text(encoding="utf-8")
+                ancestry = subprocess.run(
+                    ["git", "merge-base", "--is-ancestor", revision, published], cwd=ROOT, check=False,
+                )
+                self.assertEqual(ancestry.returncode, 0,
+                                 f"Pin {filename} to a commit in published base history (full checkout required)")
+                pinned = subprocess.check_output(
+                    ["git", "show", f"{revision}:.github/workflows/{filename}"], cwd=ROOT,
+                )
+                self.assertTrue(pinned == (directory / filename).read_bytes(),
+                                f"Repin {filename} to its current reviewed definition")
                 callee = yaml.safe_load(pinned)["on"]["workflow_call"]
                 self.assertEqual({key: spec["type"] for key, spec in callee["inputs"].items()}, types)
                 self.assertEqual(job["with"], arguments)
-                self.assertFalse(job.get("secrets"))
-                self.assertFalse(callee.get("secrets"))
+                self.assertNotIn("secrets", job)
+                self.assertNotIn("secrets", callee)
+
+        # The published stage is the reviewed template for both direct dev jobs.
+        # Only their environment, main guard, display names and dependencies differ.
+        template = yaml.safe_load((directory / "pbi-cd-stage.yml").read_bytes())["jobs"]
+        auth = {"AZURE_CLIENT_ID", "AZURE_TENANT_ID", "AZURE_CLIENT_SECRET"}
+        for name, source, dependency in (("publish", "publish", "validate"), ("dev", "dax", "publish")):
+            with self.subTest(dev_job=name):
+                expected = template[source]
+                expected["name"] = "dev / " + expected["name"]
+                expected["needs"] = dependency
+                expected["if"] = "github.ref == 'refs/heads/main' && github.ref_protected"
+                expected["environment"] = "dev"
+                expected["steps"][-1]["env"]["TARGET"] = "dev"
+                self.assertEqual(stages[name], expected)
+                keys = auth | ({"WORKFORCE_SOURCE_SITE", "WORKFORCE_SOURCE_FOLDER"} if name == "publish" else set())
+                for key in keys:
+                    self.assertEqual(stages[name]["steps"][-1]["env"][key], "${{ secrets." + key + " }}")
+                self.assertEqual(json.dumps(stages[name]).count("secrets."), len(keys))
+        self.assertEqual(stages["dev"]["steps"][-1]["env"].get("REFRESH_RECEIPT"),
+                         "${{ needs.publish.outputs.receipt }}")
+
+    def test_missing_dev_identity_stops_before_authentication(self):
+        identity = {name: uid() for name in ("AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET")}
+        for missing in identity:
+            with (self.subTest(missing=missing), patch.dict(os.environ, {**identity, missing: ""}, clear=True),
+                  patch("azure.identity.ClientSecretCredential") as credential):
+                with self.assertRaisesRegex(ValueError, missing):
+                    with pbi_service.power_bi():
+                        self.fail("An incomplete identity must stop the publisher")
+                credential.assert_not_called()
 
 
 class Discovery(unittest.TestCase):
@@ -180,7 +231,8 @@ class Discovery(unittest.TestCase):
                 active = deploy.parameter_plan(project, rules, stage)["find_replace"]
                 self.assertEqual({rule["replace_value"][stage] for rule in active},
                                  {"$ENV:WORKFORCE_SOURCE_SITE", "$ENV:WORKFORCE_SOURCE_FOLDER"})
-        for name, value in [("WORKFORCE_SOURCE_SITE", "https://example.org/sites/dev"),
+        for name, value in [("WORKFORCE_SOURCE_SITE", ""), ("WORKFORCE_SOURCE_FOLDER", ""),
+                            ("WORKFORCE_SOURCE_SITE", "https://example.org/sites/dev"),
                             ("WORKFORCE_SOURCE_SITE", "https://example.sharepoint.com/sites/dev?token=fixture"),
                             ("WORKFORCE_SOURCE_FOLDER", "../folder")]:
             with (self.subTest(name=name, value=value), patch.dict(os.environ, {**bindings, name: value}),
@@ -223,7 +275,7 @@ class Discovery(unittest.TestCase):
         binding = {"id": uid()}
         self.assertEqual(deploy.verify_and_refresh(web, project, ids, {self.model: binding})["Workforce"]["id"], model_id)
         web.bind_connection.assert_called_once_with(model_id, binding)
-        web.refresh.assert_called_once_with(model_id)
+        web.refresh.assert_called_once_with(model_id, standard=False)
         self.assertEqual([call[0] for call in web.method_calls][-2:], ["bind_connection", "refresh"])
 
     def test_rest_publisher_uses_returned_model_id_and_updates_the_existing_report(self):
@@ -306,6 +358,145 @@ class Refresh(unittest.TestCase):
         self.dataset, self.refresh = uid(), uid()
         self.path = f"{self.service.root}/datasets/{self.dataset}/refreshes"
         self.location = self.path + "/" + self.refresh
+
+    def test_access_errors_identify_the_read_without_disclosing_service_data(self):
+        marker = "private-response-placeholder"
+        for status in (401, 403):
+            for label, read in [
+                ("Power BI datasets", lambda: self.service.check_targets("datasets", [])),
+                ("Power BI reports", lambda: self.service.check_targets("reports", [])),
+                ("Power BI workspace", lambda: self.service.standard_refresh("dev")),
+                ("Fabric connection", lambda: self.service.sharepoint_connection(uid(), marker)),
+                ("Fabric items", lambda: self.service.fabric_targets([])),
+            ]:
+                with self.subTest(status=status, label=label):
+                    self.session.request.reset_mock()
+                    self.session.request.return_value = response(
+                        status, {"error": {"code": marker, "message": marker}},
+                        {"X-PowerBI-Error-Info": marker, "WWW-Authenticate": marker})
+                    with self.assertRaisesRegex(RuntimeError, f"HTTP {status}") as error:
+                        read()
+                    self.assertIn(label, str(error.exception))
+                    self.assertNotIn(marker, str(error.exception))
+                    self.assertNotIn(self.service.workspace, str(error.exception))
+                    self.session.request.assert_called_once()
+                    self.assertEqual(self.session.request.call_args.args[0], "GET")
+
+    def test_tenant_denial_is_distinguished_from_an_unspecified_401(self):
+        code = "ServicePrincipalIsNotAllowedByTenantAdminSwitch"
+        self.session.request.return_value = response(401, headers={"X-PowerBI-Error-Info": code})
+        with self.assertRaisesRegex(RuntimeError, "tenant setting"):
+            self.service.check_targets("datasets", [])
+        self.session.request.return_value = response(401, headers={"X-PowerBI-Error-Info": code + " extra"})
+        with self.assertRaises(RuntimeError) as error:
+            self.service.check_targets("datasets", [])
+        self.assertNotIn("tenant setting", str(error.exception))
+        self.assertNotIn(code, str(error.exception))
+
+    def test_workspace_denial_precedes_publish_and_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            receipt = Path(directory) / "receipt.json"
+            self.session.request.side_effect = [
+                response(200, {"value": []}), response(200, {"value": []}), response(403)]
+            with (patch.dict(os.environ, {"GITHUB_SHA": "fictional"}),
+                  patch.object(sys, "argv", ["deploy.py", "--environment", "dev", "--manifest", str(receipt)]),
+                  patch.object(deploy, "power_bi", return_value=contextlib.nullcontext(self.service)),
+                  patch.object(deploy, "publish") as publish,
+                  self.assertRaisesRegex(RuntimeError, "HTTP 403")):
+                deploy.main()
+            publish.assert_not_called()
+            self.assertFalse(receipt.exists())
+            self.assertEqual([c.args[0] for c in self.session.request.call_args_list], ["GET"] * 3)
+
+    def test_only_confirmed_shared_dev_selects_standard_refresh(self):
+        for stage in ("uat", "prod"):
+            self.assertIs(self.service.standard_refresh(stage), False)
+        self.session.request.assert_not_called()
+        workspace = {"id": self.service.workspace, "isReadOnly": False}
+        for dedicated in (True, False):
+            self.session.request.return_value = response(200, workspace | {"isOnDedicatedCapacity": dedicated})
+            self.assertIs(self.service.standard_refresh("dev"), not dedicated)
+            self.assertEqual(self.session.request.call_args.args, ("GET", self.service.root))
+        for change in ({}, {"isOnDedicatedCapacity": "false"}, {"isOnDedicatedCapacity": 0},
+                       {"id": uid(), "isOnDedicatedCapacity": False},
+                       {"isReadOnly": "false", "isOnDedicatedCapacity": False},
+                       {"isReadOnly": True, "isOnDedicatedCapacity": False}):
+            self.session.request.return_value = response(200, workspace | change)
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                self.service.standard_refresh("dev")
+
+    def test_shared_dev_passes_the_matching_receipt_to_dax(self):
+        project = pbi_project.discover(ROOT / "src")
+        model, = project.models
+        report, = project.reports
+        ids = {model.path: self.dataset, report.path: uid()}
+        workspace = self.service.workspace
+        self.session.request.side_effect = [
+            response(200, {"value": []}), response(200, {"value": []}),
+            response(200, {"id": workspace, "isReadOnly": False, "isOnDedicatedCapacity": False}),
+            response(200, {"id": self.dataset, "name": model.name}),
+            response(200, {"id": ids[report.path], "name": report.name, "datasetId": self.dataset}),
+            response(202, headers={"Location": self.location}),
+            response(200, {"value": [{"requestId": self.refresh, "refreshType": "ViaApi", "status": "Completed"}]}),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            receipt = Path(directory) / "receipt.json"
+            with (patch.dict(os.environ, {"GITHUB_SHA": "fictional", "WORKFORCE_SHAREPOINT_CONNECTION_ID": ""}),
+                  patch.object(sys, "argv", ["deploy.py", "--environment", "dev", "--manifest", str(receipt)]),
+                  patch.object(deploy, "power_bi", return_value=contextlib.nullcontext(self.service)),
+                  patch.object(deploy, "publish", return_value=ids)):
+                deploy.main()
+            result = json.loads(receipt.read_text())
+            self.assertEqual(result["models"][model.name]["refresh_id"], self.refresh)
+            self.assertEqual(dax.refreshed_ids(result, workspace, "dev", "fictional", [model.name]),
+                             {model.name: self.dataset})
+            writes = [call for call in self.session.request.call_args_list if call.args[0] == "POST"]
+            self.assertEqual([call.args[1] for call in writes], [self.path])
+            self.assertEqual(writes[0].kwargs["json"], {})
+
+    def test_shared_refresh_waits_for_the_accepted_request_in_history(self):
+        other = {"requestId": uid(), "status": "Completed", "refreshType": "ViaApi"}
+        entry = {"requestId": self.refresh, "refreshType": "ViaApi"}
+        self.session.request.side_effect = [
+            response(202, headers={"x-ms-request-id": self.refresh}),
+            response(200, {"value": [other]}),
+            response(429, headers={"Retry-After": "3"}),
+            response(200, {"value": [other, entry | {"status": "Unknown"}]}),
+            response(200, {"value": [other, entry | {"status": "Completed"}]}),
+        ]
+        pause = Mock()
+        self.assertEqual(self.service.refresh(self.dataset, standard=True, pause=pause), self.refresh)
+        calls = self.session.request.call_args_list
+        self.assertEqual([call.args for call in calls], [("POST", self.path)] + [("GET", self.path)] * 4)
+        self.assertEqual(calls[0].kwargs["json"], {})
+        self.assertFalse(any(call.kwargs["allow_redirects"] for call in calls))
+        self.assertEqual(pause.call_args_list[1].args, (3,))
+
+    def test_shared_refresh_fails_closed_without_reposting(self):
+        entry = {"requestId": self.refresh, "status": "Completed", "refreshType": "ViaApi"}
+        for history in ([entry, entry], [entry | {"refreshType": "Scheduled"}],
+                        [entry | {"status": "Failed"}], [entry | {"status": "Cancelled"}], None):
+            self.session.request.reset_mock()
+            self.session.request.side_effect = [
+                response(202, headers={"Location": self.location}), response(200, {"value": history})]
+            with self.subTest(history=history), self.assertRaises(RuntimeError):
+                self.service.refresh(self.dataset, standard=True, pause=Mock())
+            self.assertEqual([call.args[0] for call in self.session.request.call_args_list], ["POST", "GET"])
+        self.session.request.side_effect = [
+            response(202, headers={"x-ms-request-id": self.refresh}), response(200, {"value": []})]
+        with self.assertRaisesRegex(RuntimeError, "Timed out"):
+            self.service.refresh(self.dataset, standard=True, timeout=1,
+                                 clock=Mock(side_effect=[0, 0, 0, 1]), pause=Mock())
+
+    def test_no_resubmission_or_mode_switch_on_rejection_or_missing_receipt(self):
+        for standard in (False, True):
+            for reply in (response(400), response(401), response(429), response(202),
+                          response(202, headers={"Location": self.location, "x-ms-request-id": uid()})):
+                with self.subTest(standard=standard, status=reply.status_code), self.assertRaises(RuntimeError):
+                    self.session.request.reset_mock()
+                    self.session.request.return_value = reply
+                    self.service.refresh(self.dataset, standard=standard)
+                self.session.request.assert_called_once()
 
     def test_target_name_collision_and_eventual_readback(self):
         items = [SimpleNamespace(name="Ledger")]
