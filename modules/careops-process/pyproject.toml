@@ -44,7 +44,7 @@ dev = [
   "bandit==1.9.4",
   "hypothesis==6.179.0",
   "pip-audit==2.10.1",
-  "ty==1.5.0",
+  "pyright==1.1.414",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
   "ruff==0.17.8",
@@ -77,11 +77,11 @@ ignore = ["COM812", "D203", "D213"]
 "scripts/build-closed-run-report.py" = ["N999"]
 "scripts/validate-executive-validation.py" = ["N999"]
 
-[tool.ty.environment]
-python-version = "3.15"
-
-[tool.ty.src]
+[tool.pyright]
+pythonVersion = "3.15"
+typeCheckingMode = "strict"
 include = ["src", "tests"]
+reportUnknownMemberType = false
 
 [tool.coverage.run]
 branch = true

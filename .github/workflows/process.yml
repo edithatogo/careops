@@ -45,7 +45,7 @@ jobs:
       - run: uv run --no-sync python scripts/validate_conductor.py
       - run: uv run --no-sync ruff format --check --diff .
       - run: uv run --no-sync ruff check .
-      - run: uv run --no-sync ty check --python .venv/bin/python --baseline .ty-baseline.json
+      - run: uv run --no-sync pyright --pythonpath .venv/bin/python
       - name: Read the immutable graph verifier for offline workflow tests
         shell: bash
         run: |
