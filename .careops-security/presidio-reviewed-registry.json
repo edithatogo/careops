@@ -104539,6 +104539,16 @@
       "reviewer": "careops-source-integrator",
       "start": 3341,
       "value_sha256": "e215fd073f4bc979d2fac34048140527b1e70e269e458f0cc12c4e0b891fd17b"
+    },
+    {
+      "identity": "2e9d71bb0dbee58c9c1958758dd9dcb0c46294f8720b2ac1104e22ad99f268f3",
+      "blob_sha256": "3270d5418a90b6f1456de8e3823902a19ae7c988a8d481a451e30f3a3130d597",
+      "entity_index": 7,
+      "start": 833,
+      "end": 843,
+      "value_sha256": "7e6221dfc44e8602e3218cbf21d725e8bbf7a5c132c51d3fe3d857907f33b7ef",
+      "reason": "inspected model asset byte count.",
+      "reviewer": "source-integrator"
     }
   ],
   "policy_sha256": "053b1a4c3c7b5b4d8ad0b2c5db440814c6823806f80dd37fde28dd900985fda1",
