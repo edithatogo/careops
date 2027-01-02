@@ -1,0 +1,383 @@
+{
+  "version": 0,
+  "files": {
+    "src/careops_process/credentialing.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 34,
+        "endColumn": 49,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 31,
+        "endColumn": 46,
+        "lineCount": 1
+      }
+    ],
+    "src/careops_process/credentialing_alignment.py": [
+      {
+        "rule": "redundant-cast",
+        "startColumn": 15,
+        "endColumn": 47,
+        "lineCount": 1
+      }
+    ],
+    "src/careops_process/credentialing_renewal_quality.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 27,
+        "endColumn": 33,
+        "lineCount": 1
+      }
+    ],
+    "src/careops_process/credentialing_review_quality.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      }
+    ],
+    "src/careops_process/credentialing_temporary_quality.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 20,
+        "endColumn": 26,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 20,
+        "endColumn": 26,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 20,
+        "endColumn": 26,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 20,
+        "endColumn": 26,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 20,
+        "endColumn": 26,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 20,
+        "endColumn": 26,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 20,
+        "endColumn": 26,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 20,
+        "endColumn": 26,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 20,
+        "endColumn": 26,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-assignment",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_credentialing_capacity_evidence.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 32,
+        "endColumn": 40,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 35,
+        "endColumn": 43,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 30,
+        "endColumn": 32,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_credentialing_experience.py": [
+      {
+        "rule": "redundant-cast",
+        "startColumn": 11,
+        "endColumn": 41,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_credentialing_local_reporting.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 12,
+        "endColumn": 35,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 12,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 12,
+        "endColumn": 40,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_credentialing_renewal_quality.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 33,
+        "endColumn": 41,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_credentialing_review_quality.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 43,
+        "endColumn": 51,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_credentialing_stage_calendar.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 44,
+        "endColumn": 51,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 80,
+        "endColumn": 87,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 17,
+        "endColumn": 24,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_credentialing_submission_quality.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 45,
+        "endColumn": 53,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_credentialing_temporary_quality.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 34,
+        "endColumn": 45,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_hub_catalog.py": [
+      {
+        "rule": "invalid-assignment",
+        "startColumn": 8,
+        "endColumn": 24,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_hub_notifications.py": [
+      {
+        "rule": "redundant-cast",
+        "startColumn": 11,
+        "endColumn": 41,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_hub_probe.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 29,
+        "endColumn": 34,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_hub_projections.py": [
+      {
+        "rule": "invalid-assignment",
+        "startColumn": 8,
+        "endColumn": 31,
+        "lineCount": 1
+      }
+    ],
+    "tests/test_pipeline.py": [
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 11,
+        "endColumn": 54,
+        "lineCount": 1
+      }
+    ]
+  }
+}
