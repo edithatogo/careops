@@ -1,11 +1,11 @@
 # Exact CI-only tools; qualify generated locks before promotion.
-coverage==7.18.0
+coverage==7.18.1
 mypy==2.5.0
 ruff==0.17.8
 jsonschema==4.26.0
-types-jsonschema==4.26.0.20261223
+types-jsonschema==4.26.0.20261224
 pip-audit==2.10.1
-zizmor==1.33.1
+zizmor==1.34.0
 
 # Security-qualified CA bundle; PYSEC-2026-4320 repair.
 certifi==2026.11.20
