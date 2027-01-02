@@ -61,7 +61,11 @@ jobs:
       - name: Strict static checks
         run: |
           python -m ruff check --config tests/native_roadmap/pyproject.toml scripts/validate_native_roadmap.py tests/native_roadmap
-          python -m mypy --config-file tests/native_roadmap/pyproject.toml scripts/validate_native_roadmap.py tests/native_roadmap
+          ty_root="$(mktemp -d "$RUNNER_TEMP/ty.XXXXXXXX")"
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 --proto '=https' --proto-redir '=https' https://github.com/astral-sh/ty/releases/download/1.5.0/ty-x86_64-unknown-linux-gnu.tar.gz -o "$ty_root/ty.tar.gz"
+          printf '%s  %s\n' de0fbbcdecc1de7c6afc6f27719e342786113836ee1dc493c998b5a311e95e2e "$ty_root/ty.tar.gz" | sha256sum --check --status
+          tar -xzOf "$ty_root/ty.tar.gz" ty-x86_64-unknown-linux-gnu/ty > "$ty_root/ty" && chmod 0755 "$ty_root/ty"
+          "$ty_root/ty" check --error all --python "$(command -v python)" --python-version 3.13 scripts/validate_native_roadmap.py tests/native_roadmap
       - name: Planning regressions and actual track validation
         run: |
           python -m unittest discover -s tests/native_roadmap -v

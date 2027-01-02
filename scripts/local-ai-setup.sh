@@ -18,7 +18,7 @@ printf '%s\n' "$GITHUB_WORKSPACE/.venv-careops-local-ai/bin" >> "$GITHUB_PATH"
 if [ "$STATIC_TOOLS" = true ]; then
     .venv-careops-local-ai/bin/python -m pip install --no-cache-dir --require-hashes -r requirements-ci.lock
     tool=$(.venv-careops-local-ai/bin/python scripts/local_ai_common.py tools --tool ty --work "$RUNNER_TEMP/local-ai-tools")
-    test "$("$tool" --version | cut -d ' ' -f 2)" = "1.0.0"
+    test "$("$tool" --version | cut -d ' ' -f 2)" = "1.5.0"
     dirname "$tool" >> "$GITHUB_PATH"
 fi
 if [ "$AUDIT_TOOLS" = true ]; then
